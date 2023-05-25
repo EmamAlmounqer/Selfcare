@@ -245,12 +245,15 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 try
                 {
-                    var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
+                    var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 10 || x.ReservationStatus == 15));
+                    if (bookednumbers == null)
+                        bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
 
                     if (bookednumbers != null)
                     {
                         var usercard = db.UserCreditCard.FirstOrDefault(x => x.RegID == bookednumbers.RegId && x.IsActive && x.PaymentType == 1);
                         var saveplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId && (x.BookedNumberId == bookednumbers.ID || x.BookedNumberId == null));
+                        var CustomerOffers = db.CustomersOffers.Where(x => x.RegId == bookednumbers.RegId && x.BookedNumberId == bookednumbers.ID).ToList();
                         List<UserSelectedAddOns> extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && (p.BookedNumberId == bookednumbers.ID || p.BookedNumberId == null) && (((p.ProcessID == 1 || p.ProcessID == 3) && p.StatusId == 1) || (p.ProcessID == 2 && p.StatusId == 1))).OrderByDescending(p => p.CreationDate).ToList();
                         if (saveplan != null)
                         {
@@ -317,7 +320,7 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-                            if (!string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
+                            if (!string.IsNullOrWhiteSpace(saveplan.PromotionIDs) && CustomerOffers != null && CustomerOffers.Count > 0)
                             {
                                 SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                 saveplan.PromotionIDs.Trim();
@@ -342,7 +345,7 @@ namespace LP.WSC.Micro.ExternalApis
                             }
 
                             PromoForLater UserPromation = db.PromoForLater.FirstOrDefault(x => /*x.BookedNumberID == number.ID &&*/ x.RegID == bookednumbers.RegId && x.IsReserved == true);
-                            if (UserPromation != null)
+                            if (UserPromation != null && CustomerOffers != null && CustomerOffers.Count > 0)
                             {
 
                                 PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
@@ -3364,9 +3367,9 @@ namespace LP.WSC.Micro.ExternalApis
         {
             responseCode = ResponseCode.Success;
             PaymentHistoryLogs response = new PaymentHistoryLogs();
-            response.PaymentHistory = new List<PaymentHistory>();
+            response.PaymentHistory = new List<DataContact.ExternalApis.PaymentHistory>();
             Core.wsPaymentGateWay.PaymentTransaction[] allPaymentTransactions;
-            PaymentHistory PaymentHistoryObj = new PaymentHistory();
+            DataContact.ExternalApis.PaymentHistory PaymentHistoryObj = new DataContact.ExternalApis.PaymentHistory();
             double TotalAmount = _zero;
             string MSISDN = string.Empty;
             List<LP.WSC.DataAccess.PlanType> plantypes = new List<DataAccess.PlanType>();
@@ -3394,7 +3397,7 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     if (Convert.ToDouble(item.Amount) > _zero)
                     {
-                        PaymentHistory paymentHistory = new PaymentHistory();
+                        DataContact.ExternalApis.PaymentHistory paymentHistory = new DataContact.ExternalApis.PaymentHistory();
                         paymentHistory.ServiceTypeDetails = null;
                         paymentHistory.Datetime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(Convert.ToDateTime(item.TransactionDateTime).ToUniversalTime().ToString()));
                         paymentHistory.Amount = Convert.ToDouble(item.Amount);
@@ -3427,7 +3430,7 @@ namespace LP.WSC.Micro.ExternalApis
                         foreach (PlanServices.SubscriptionPaymentsHistory item in SubscriptionHistory)
                         {
                             string GroupingKey = Guid.NewGuid().ToString();
-                            PaymentHistory paymentHistory = new PaymentHistory();
+                            DataContact.ExternalApis.PaymentHistory paymentHistory = new DataContact.ExternalApis.PaymentHistory();
                             paymentHistory.ServiceType = ePaymentMethodServiceType.Plans.ToString();
                             paymentHistory.Datetime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(Convert.ToDateTime(item.PaymentDate).ToUniversalTime().ToString()));
                             TotalAmount = TotalAmount + Convert.ToDouble(item.BalanceConsumption + item.CreditCardConsumption);
@@ -3548,7 +3551,7 @@ namespace LP.WSC.Micro.ExternalApis
         public CustomerPromoCodesResponse GetCustomerPromoCodes(string email, out ResponseCode responseCode)
         {
             CustomerPromoCodesResponse customerPromoCodesResponse = new CustomerPromoCodesResponse();
-            customerPromoCodesResponse.CustomerPromoCodes = new List<CustomerPromoCodes>();
+            customerPromoCodesResponse.CustomerPromoCodes = new List<DataContact.ExternalApis.CustomerPromoCodes>();
             using (WSCEntities db = new WSCEntities())
             {
                 if (!db.Registration.Any(p => p.Email == email && p.IsActive))
@@ -3562,7 +3565,7 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     foreach (Booked_Numbers number in numbers)
                     {
-                        customerPromoCodesResponse.CustomerPromoCodes.Add(new CustomerPromoCodes() { MSISDN = number.BookedNumber, PromoCodes = number.PromoCode.Code, PromotionID = number.PromotionID ?? 0 });
+                        customerPromoCodesResponse.CustomerPromoCodes.Add(new DataContact.ExternalApis.CustomerPromoCodes() { MSISDN = number.BookedNumber, PromoCodes = number.PromoCode.Code, PromotionID = number.PromotionID ?? 0 });
                     }
                 }
             }
@@ -6494,13 +6497,16 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 try
                 {
-                    var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
+                    var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 10 || x.ReservationStatus == 15));
+                    if (bookednumbers == null)
+                        bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
 
                     if (bookednumbers != null)
                     {
                         var usercard = db.UserCreditCard.FirstOrDefault(x => x.RegID == bookednumbers.RegId && x.IsActive && x.PaymentType == 1);
                         var saveplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId && (x.BookedNumberId == bookednumbers.ID || x.BookedNumberId == null));
                         var extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && (p.BookedNumberId == bookednumbers.ID || p.BookedNumberId == null) && ((p.ProcessID == 1 && p.StatusId == 1) || (p.ProcessID == 2 && p.StatusId == 1))).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                        var CustomerOffers = db.CustomersOffers.Where(x => x.RegId == bookednumbers.RegId && x.BookedNumberId == bookednumbers.ID).ToList();
                         if (saveplan != null)
                         {
                             //var list = GetSubscriptionId(saveplan.SubscriptionTypeIDs);
@@ -6566,7 +6572,7 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-                            if (saveplan.PromotionIDs != null && !string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
+                            if (saveplan.PromotionIDs != null && !string.IsNullOrWhiteSpace(saveplan.PromotionIDs) && CustomerOffers != null && CustomerOffers.Count > 0)
                             {
                                 SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                 ///saveplan.PromotionIDs.Trim();
@@ -6594,7 +6600,7 @@ namespace LP.WSC.Micro.ExternalApis
                             }
 
                             PromoForLater UserPromation = db.PromoForLater.FirstOrDefault(x => /*x.BookedNumberID == number.ID &&*/ x.RegID == bookednumbers.RegId && x.IsReserved == true);
-                            if (UserPromation != null)
+                            if (UserPromation != null && CustomerOffers != null && CustomerOffers.Count > 0)
                             {
                                 PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                                 if (promocode != null && db.CustomersOffers.Any(x => x.RegId == bookednumbers.RegId && x.BookedNumberId == UserPromation.BookedNumberID && x.PromotionId == promocode.PromoID && x.PluginCode == promocode.PluginCode))
@@ -6623,7 +6629,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         }
 
                                     }
-                                    else if(db.CustomersOffers.Any(x => x.RegId == bookednumbers.RegId && x.BookedNumberId == UserPromation.BookedNumberID && x.PromotionId == promocode.PromoID && x.PluginCode == promocode.PluginCode))
+                                    else if (db.CustomersOffers.Any(x => x.RegId == bookednumbers.RegId && x.BookedNumberId == UserPromation.BookedNumberID && x.PromotionId == promocode.PromoID && x.PluginCode == promocode.PluginCode))
                                     {
                                         SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                         PromotionIDs Promotion = new PromotionIDs();

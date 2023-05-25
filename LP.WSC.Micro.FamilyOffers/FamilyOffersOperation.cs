@@ -878,6 +878,7 @@ namespace LP.WSC.Micro.FamilyOffers
             if (ClientContext.Instance != null)
             {
                 CustomersOffers SelectedOffers = new CustomersOffers();
+                UserSelectedPlan oUserSelectedPlan = new UserSelectedPlan();
                 string[] strList = PromotionId.Split(',');
                 List<string> PromosList = new List<string>();
                 for (int i = 0; i < strList.Length; i++)
@@ -898,6 +899,7 @@ namespace LP.WSC.Micro.FamilyOffers
                         {
                             List<OffersDetail> offersList = db.OffersDetail.ToList();
                             SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == MainRegId && x.BookedNumberId == oBooked_Numbers.ID);
+                            oUserSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == (int)oBooked_Numbers.RegId && x.BookedNumberId == oBooked_Numbers.ID);
                             foreach (string promo in PromosList)
                             {
                                 string[] strPromo = promo.Split('_');
@@ -927,6 +929,8 @@ namespace LP.WSC.Micro.FamilyOffers
                                         AddCustomerOffer.PluginCode = PromoDetailsList[1];
                                         AddCustomerOffer.GroupName = offer.GroupName;
                                         db.CustomersOffers.Add(AddCustomerOffer);
+                                        if (oUserSelectedPlan != null)
+                                            oUserSelectedPlan.PromotionIDs = PromotionId;
                                         db.SaveChanges();
                                     }
                                 }
@@ -941,6 +945,8 @@ namespace LP.WSC.Micro.FamilyOffers
                                     AddCustomerOffer.PluginCode = PromoDetailsList[1];
                                     AddCustomerOffer.GroupName = offer.GroupName;
                                     db.CustomersOffers.Add(AddCustomerOffer);
+                                    if (oUserSelectedPlan != null)
+                                        oUserSelectedPlan.PromotionIDs = PromotionId;
                                     db.SaveChanges();
                                 }
                                 else if (offer == null)
@@ -952,6 +958,8 @@ namespace LP.WSC.Micro.FamilyOffers
                                     AddCustomerOffer.PluginCode = PromoDetailsList[1];
                                     AddCustomerOffer.GroupName = null;
                                     db.CustomersOffers.Add(AddCustomerOffer);
+                                    if (oUserSelectedPlan != null)
+                                        oUserSelectedPlan.PromotionIDs = PromotionId;
                                     db.SaveChanges();
                                 }
                                 else
@@ -1012,6 +1020,7 @@ namespace LP.WSC.Micro.FamilyOffers
                     {
 
                         CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == MainRegId);
+                        oUserSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == (int)oCustomerAgeRange.SubRegId && x.BookedNumberId == oCustomerAgeRange.BookedNumberId);
                         if (oCustomerAgeRange != null)
                         {
                             List<OffersDetail> offersList = db.OffersDetail.ToList();
@@ -1072,6 +1081,8 @@ namespace LP.WSC.Micro.FamilyOffers
                                         if (oCustomerAgeRange.Booked_Numbers != null)
                                             AddCustomerOffer.BookedNumberId = oCustomerAgeRange.BookedNumberId;
                                         db.CustomersOffers.Add(AddCustomerOffer);
+                                        if (oUserSelectedPlan != null)
+                                            oUserSelectedPlan.PromotionIDs = PromotionId;
                                         db.SaveChanges();
                                     }
                                 }
@@ -1088,6 +1099,8 @@ namespace LP.WSC.Micro.FamilyOffers
                                     if (oCustomerAgeRange.Booked_Numbers != null)
                                         AddCustomerOffer.BookedNumberId = oCustomerAgeRange.BookedNumberId;
                                     db.CustomersOffers.Add(AddCustomerOffer);
+                                    if (oUserSelectedPlan != null)
+                                        oUserSelectedPlan.PromotionIDs = PromotionId;
                                     db.SaveChanges();
                                 }
                                 else if (offer == null)
@@ -1101,6 +1114,8 @@ namespace LP.WSC.Micro.FamilyOffers
                                     if (oCustomerAgeRange.Booked_Numbers != null)
                                         AddCustomerOffer.BookedNumberId = oCustomerAgeRange.BookedNumberId;
                                     db.CustomersOffers.Add(AddCustomerOffer);
+                                    if (oUserSelectedPlan != null)
+                                        oUserSelectedPlan.PromotionIDs = PromotionId;
                                     db.SaveChanges();
                                 }
                                 else

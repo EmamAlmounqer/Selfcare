@@ -655,6 +655,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         public DataContract.SaveSelectedPlansV3.PackSubscribeResponse PackSubscribe(string MSISDN, string packCode, bool AutoRenew)
         {
             ResultCode result = new ResultCode();
+
             try
             {
                 DataContract.SaveSelectedPlansV3.PackSubscribeResponse response = new DataContract.SaveSelectedPlansV3.PackSubscribeResponse();
@@ -683,6 +684,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     //var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
 
+
+
                     if (bookednumber == null)
                     {
                         return new DataContract.SaveSelectedPlansV3.PackSubscribeResponse
@@ -692,6 +695,35 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     }
                     using (POPlanServices Client = new POPlanServices())
                     {
+                        ResultCode Plansresult = new ResultCode();
+                        if (PromoDetailsList[0] == "Mix" || PromoDetailsList[0] == "Pack")
+                        {
+                            var lstGetPredefinedPlans = Client.GetPredefinedPlans(new ServiceRequest() { ProductCode = Convert.ToInt32(bookednumber.ProductCode), PackageTypeID = 7 }, out Plansresult);
+                            var Plan = lstGetPredefinedPlans.FirstOrDefault(x => x.Code == Code);
+                            var lstChargingType = Plan.ServiceList.Select(x => x.ChargingType);
+                            if (!lstChargingType.All(x => x == eServiceChargingType.StandaloneRenewable || x == eServiceChargingType.ConsumptionBasedRenewable))
+                            {
+                                AutoRenew = true;
+                            }
+                        }
+                        else
+                        {
+                            var lstServicesList =  Client.GetServices(new ServiceRequest()
+                            {
+                                ProductCode = Convert.ToInt32(bookednumber.ProductCode),
+                                ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.ConsumptionBasedOnetime, eServiceChargingType.ConsumptionBasedRenewable,
+                                                                                       eServiceChargingType.NonRenewableBundle, eServiceChargingType.RenewableBundle, eServiceChargingType.StandaloneRenewable}
+                            }, out Plansresult);
+                            var service = lstServicesList.Where(x => x.Id == planId).FirstOrDefault();
+
+                            if (service.ChargingType != eServiceChargingType.StandaloneRenewable && service.ChargingType != eServiceChargingType.ConsumptionBasedRenewable)
+                            {
+                                AutoRenew = true;
+                            }
+
+                        }
+
+
                         if (Code != string.Empty)
                         {
                             if (AutoRenew)

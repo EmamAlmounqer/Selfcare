@@ -3225,18 +3225,17 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         PredefinedPlan PredefinedPlan = PredefinedPlanService.FirstOrDefault();
                         List<string> PacksCountries = new List<string>();
-                        availablePacks pack = new availablePacks();
-                        pack.ID = PredefinedPlan.Id.ToString();
-                        pack.Countries = PacksCountries.Distinct().ToList();
-                        pack.PackageType = PredefinedPlan.PackageType;
-                        pack.Price = PredefinedPlan.PlanPrice.NetCostVATExc;
-                        pack.ValidityInDays = PredefinedPlan.ServiceList.Select(x => x.DurationInDays).FirstOrDefault();
-                        pack.ExpiryDate = PredefinedPlan.Validity.ToWSCFormat();
-                        pack.ChargingType = PredefinedPlan.ServiceList.Select(x => x.ChargingType).FirstOrDefault().ToString();
-                        pack.packCode = "Mix" + "_" + PredefinedPlan.PredefinedPlanNameEn;
-                        pack.Zones = new List<string>();
+                        PackDetailsResponseObj.ID = PredefinedPlan.Id.ToString();
+                        PackDetailsResponseObj.Countries = PacksCountries.Distinct().ToList();
+                        PackDetailsResponseObj.PackageType = PredefinedPlan.PackageType;
+                        PackDetailsResponseObj.Price = PredefinedPlan.PlanPrice.NetCostVATExc;
+                        PackDetailsResponseObj.ValidityInDays = PredefinedPlan.ServiceList.Select(x => x.DurationInDays).FirstOrDefault();
+                        PackDetailsResponseObj.ExpiryDate = PredefinedPlan.Validity.ToWSCFormat();
+                        PackDetailsResponseObj.ChargingType = PredefinedPlan.ServiceList.Select(x => x.ChargingType).FirstOrDefault().ToString();
+                        PackDetailsResponseObj.packCode = "Mix" + "_" + PredefinedPlan.PredefinedPlanNameEn;
+                        PackDetailsResponseObj.Zones = new List<string>();
 
-                        pack.Services = new List<DataContract.GetPlans.Services>();
+                        PackDetailsResponseObj.Services = new List<DataContract.GetPlans.Services>();
                         foreach (var Service in PredefinedPlan.ServiceList)
                         {
                             DataContract.GetPlans.Services services = new DataContract.GetPlans.Services();
@@ -3267,10 +3266,10 @@ namespace LP.WSC.Micro.GetPlans.API
                             services.TimeSegment = Service.TimeSegment.ToString();
 
 
-                            pack.Services.Add(services);
+                            PackDetailsResponseObj.Services.Add(services);
                         }
 
-                        PackDetailsResponseObj.packDetails = pack;
+                   
 
                         responseCode = "000";
                         return PackDetailsResponseObj;
@@ -3284,8 +3283,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
 
-                        availablePacks pack = new availablePacks();
-                        pack.Services = new List<DataContract.GetPlans.Services>();
+                        PackDetailsResponseObj.Services = new List<DataContract.GetPlans.Services>();
                         DataContract.GetPlans.Services services = new DataContract.GetPlans.Services();
                         services.ID = availableService.Id;
                         //services.IsChangeBase = ;
@@ -3333,21 +3331,17 @@ namespace LP.WSC.Micro.GetPlans.API
                                 //}
                             }
                         }
-                        pack.Services.Add(services);
-                        pack.ID = availableService.Id.ToString();
-                        pack.Code = "Single" + "_" + availableService.Id;
-                        pack.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;
-                        pack.Price = availableService.CostVATExc;
-                        pack.ValidityInDays = availableService.DurationInDays;
+                        PackDetailsResponseObj.Services.Add(services);
+                        PackDetailsResponseObj.ID = availableService.Id.ToString();
+                        PackDetailsResponseObj.Code = "Single" + "_" + availableService.Id;
+                        PackDetailsResponseObj.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;
+                        PackDetailsResponseObj.Price = availableService.CostVATExc;
+                        PackDetailsResponseObj.ValidityInDays = availableService.DurationInDays;
                         //pack.ExpiryDate = availableService.va.ToWSCFormat();
-                        pack.ChargingType = availableService.ChargingType.ToString();
-                        pack.packCode = "Single" + "_" + availableService.Id;
-                        pack.Countries = new List<string>();
-                        pack.Zones = new List<string>();
-
-                        PackDetailsResponseObj.packDetails = pack;
-
-
+                        PackDetailsResponseObj.ChargingType = availableService.ChargingType.ToString();
+                        PackDetailsResponseObj.packCode = "Single" + "_" + availableService.Id;
+                        PackDetailsResponseObj.Countries = new List<string>();
+                        PackDetailsResponseObj.Zones = new List<string>();
 
                         responseCode = "000";
                         return PackDetailsResponseObj;

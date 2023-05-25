@@ -14,7 +14,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Micro.RechargeAccountBalance;
 using LP.WSC.Micro.RegisterCCWVerify;
-
+using LP.WSC.Core.eNETIntegration;
 
 namespace LP.WSC.Micro.PaymentManagement.API
 {
@@ -314,7 +314,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         {
                             Registration userRegistration = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId);
                             parameterList = new List<EventParam>();
-                            parameterList.Add(new EventParam() { Name = "RT7_NET_PRICE", Value = servicepayment.Amount.ToString() }); 
+                            parameterList.Add(new EventParam() { Name = "RT7_NET_PRICE", Value = servicepayment.Amount.ToString() });
                             parameterList.Add(new EventParam() { Name = "MSISDN", Value = servicepayment.MSISDN });
 
                             notification.CallNotification("CreditCard/PayForEsim", userRegistration.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
@@ -329,6 +329,73 @@ namespace LP.WSC.Micro.PaymentManagement.API
                             {
                                 recharge.Status = 3;
                             }
+                            Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
+
+                            if (IseNET)
+                            {
+                                var user = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId);
+                                var CustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == servicepayment.RegId);
+                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == CustomerAgeRange.SubRegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial ) && x.BookingStatus == 0);
+
+                                if (number != null)
+                                {
+                                    using (var pay = new PaymentGateWayAPIs())
+                                    {
+                                        var paymentTransactions = pay.GetPaymentTransactionsAllStatusesWithDetailsByUID(user.AccountNumber, servicepayment.CreationDate.AddMinutes(-10), servicepayment.CreationDate.AddMinutes(30));
+                                        var transaction = paymentTransactions.FirstOrDefault(x => x.paymentTransactionID == servicepayment.PaymentTransactionId);
+                                        if (transaction != null)
+                                        {
+                                            if (number.IsMNP)
+                                            {
+
+                                                var payment = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding);
+
+                                                if (payment != null)
+                                                {
+                                                    var amount = payment.Amount;
+                                                    if (amount > 0)
+                                                    {
+                                                        string prefixes = System.Configuration.ConfigurationManager.AppSettings["prefixes"].ToString();
+                                                        var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                                                        Dictionary<string, string> dict = new Dictionary<string, string>();
+                                                        foreach (var item in prefixesList)
+                                                        {
+                                                            dict.Add(item[0], item[1]);
+                                                        }
+
+                                                        string MSISDNWithoutCountry = number.BookedNumber;
+
+                                                        if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                                        {
+                                                            MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                                        }
+
+                                                        List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
+
+                                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+                                                        if (accountVerification.MobileType == "PostPaid")
+                                                        {
+                                                            if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                                                accountVerification.CurrentBalance = 0;
+
+                                                            if (accountVerification.CurrentBalance > 0)
+                                                            {
+                                                                string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                                if (!string.IsNullOrEmpty(transactionId))
+                                                                    eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+                                                            }
+                                                        }
+
+                                                    }
+
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.ExtrasPayment)
                         {
@@ -337,7 +404,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                             db.SaveChanges();
 
                         }
-                        if(servicepayment.ServiceId == (int)Core.Utilites.Services.SIMChangeFee)
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.SIMChangeFee)
                         {
                             servicepayment.IsConfirmed = true;
                             servicepayment.IsServiceDelivered = true;
@@ -380,7 +447,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                             db.SaveChanges();
                         }
 
-
+                     
                     }
                 }
                 responseCode = 0;
