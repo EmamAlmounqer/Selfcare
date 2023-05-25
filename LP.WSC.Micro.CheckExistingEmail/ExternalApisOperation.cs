@@ -18,6 +18,8 @@ namespace LP.WSC.Micro.ExternalApis
         private static bool SkipRefundProcess = Convert.ToBoolean(ConfigurationManager.AppSettings["SkipRefundProcess"]);
         private static bool IsKuwait = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKuwait"]);
         private int MNPNumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings.Get("MNPNumberOfRetries"));
+        private static string expiryDuration = System.Configuration.ConfigurationManager.AppSettings["ExpiryRedeemedDuration"];
+        private static string channles = System.Configuration.ConfigurationManager.AppSettings["Channles"];
 
         public booleanResult CheckExistingEmail(string email)
         {
@@ -1990,6 +1992,209 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
+        #region DealerApp promo reservation services
+        public EvaluateDealerAppPromoResponse EvaluateDealerAppPromo(string MSISDN, string promoCode, int DummyID)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                EvaluateDealerAppPromoResponse response = new EvaluateDealerAppPromoResponse();
+                try
+                {
+                    if (DummyID <= 0)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.DummyIDShouldBeGreaterThanZero].Result;
+                        return response;
+                    }
+                    if (promoCode == null)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;;
+                        return response;
+                    }
+                    var promoCodeData = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                    if (promoCodeData == null)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
+                        return response;
+                    }
+                    int numberOfRedeemedPromotionFromSC, maxNumberOfUses, numberOfRedeemedPromotion, promoForLatersCount;
+                    maxNumberOfUses = promoCodeData.MaxNumberOfUses;
+                    if ((promoCodeData.MaxNumberOfUses != 0 && promoCodeData.MaxNumberOfUses != -1) && db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == promoCodeData.ID) >= promoCodeData.MaxNumberOfUses)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
+                        return response;
+
+                    }
+                    if (db.RedeemedPromotion.Count(x => x.PromoCodeID == promoCodeData.ID) >= promoCodeData.MaxNumberOfUses)
+                    {
+                        if (promoCodeData.MaxNumberOfUses != 0 && promoCodeData.MaxNumberOfUses != -1)
+                        {
+                            response.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
+                            return response;
+                        }
+                    }
+                    if (promoCodeData.PluginCode == null)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.PromoCodeNotExistOrExpired].Result;
+                        return response;
+                    }
+
+                    List<string> permissionList = promoCodeData.Permission.ToStringList();
+                    List<string> channelList = channles.ToStringList();
+                    bool permission = permissionList.Any(s => channelList.Contains(s));
+                    if (!permission)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.YouDonotHavePermissionToReserveThisPromoCode].Result;
+                        return response;
+                    }
+
+                    // DummyId will be unique for each reservation
+                    var expiredReservedData = db.DealerAppReservePromo.Where(x => x.DummyID == DummyID).FirstOrDefault();
+                    if (expiredReservedData != null)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.TheReservationAlreadyExist].Result;
+                        return response;
+                    }
+                    var reservedData = db.DealerAppReservePromo.Where(x => x.IsRedeem == true && x.PromoCode == promoCode && x.DummyID == DummyID).FirstOrDefault();
+                    if (reservedData != null)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.TheCustomerAlreadyRedeemedTheCode].Result;
+                        return response;
+                    }
+
+                    // if there exist active reservation for the same dummy Id, so he will not be able to make new reservation
+                    var activeReservedData = db.DealerAppReservePromo.Where(x => x.IsRedeem == false && x.PromoCode == promoCode && x.ExpiryDate > DateTime.Now && x.DummyID == DummyID).FirstOrDefault();
+                    if (activeReservedData != null)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.PromoCodeAlreadyReserved].Result;
+                        return response;
+                    }
+
+                    numberOfRedeemedPromotion = db.RedeemedPromotion.Where(x => x.PromoCodeID == promoCodeData.ID).Count();
+               
+                    promoForLatersCount = db.PromoForLater
+                        .Where(x => (x.IsReserved == true && x.PromoCodeID == promoCodeData.ID) && !db.RedeemedPromotion.Any(y => y.RegID == x.RegID && y.PromoCodeID == promoCodeData.ID && x.BookedNumberID == y.BookedNumberID))
+                        .Count();
+
+                    numberOfRedeemedPromotionFromSC = promoForLatersCount + numberOfRedeemedPromotion;
+
+                    var numberOfReservationsFromDealerApp = db.DealerAppReservePromo.Where(x => x.PromoCode == promoCode && x.IsRedeem == true || (x.ExpiryDate < DateTime.Now && x.IsRedeem == false)).Count();
+                    if ((numberOfReservationsFromDealerApp + numberOfRedeemedPromotionFromSC) >= maxNumberOfUses)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
+                        return response;
+                    }
+
+                    DealerAppReservePromo reservePromo = new DealerAppReservePromo()
+                    {
+                        PromoCode = promoCode,
+                        ExpiryDate = Intervalfun(expiryDuration),
+                        MSISDN = MSISDN,
+                        DummyID = DummyID,
+                    };
+                    db.DealerAppReservePromo.Add(reservePromo);
+                    db.SaveChanges();
+
+                    response.PromoID = promoCodeData.PromoID;
+                    response.PluginCode = promoCodeData.PluginCode;
+
+                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return response;
+
+
+                }
+                catch (Exception ex)
+                {
+                    return new EvaluateDealerAppPromoResponse() { PluginCode = "", PromoID = 0 };
+
+                }
+            }
+        }
+        public booleanResult RedeemDealerAppPromoCode(string MSISDN, string promoCode)
+        {
+            booleanResult response = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (string.IsNullOrEmpty(MSISDN))
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return response;
+                }
+                var reservedPromoData = db.DealerAppReservePromo.Where(x => x.MSISDN == MSISDN && x.PromoCode == promoCode && x.IsRedeem == false && x.ExpiryDate > DateTime.Now).FirstOrDefault();
+                if (reservedPromoData == null)
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.ThereIsNoReservedPromoToRedeem].Result;
+                    return response;
+                }
+                else
+                {
+                    reservedPromoData.IsRedeem = true;
+                    db.SaveChanges();
+
+                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return response;
+                }
+            }
+        }
+
+        public booleanResult AssignPromo(string MSISDN, int UID, int DummyID)
+        {
+            booleanResult response = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (string.IsNullOrEmpty(MSISDN))
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return response;
+                }
+                if (UID <= 0)
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.UIDShouldBeGreaterThanZero].Result;
+                    return response;
+                }
+                var reservedData = db.DealerAppReservePromo.Where(x => x.DummyID == DummyID && x.IsRedeem == false && x.ExpiryDate > DateTime.Now).FirstOrDefault();
+                if (reservedData == null)
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.TheReservationNotExist].Result;
+                    return response;
+                }
+                var numberOfReservationsForThisCustomer = db.DealerAppReservePromo.Where(x => x.MSISDN == MSISDN && x.PromoCode == reservedData.PromoCode && x.IsRedeem == false && x.ExpiryDate > DateTime.Now).Count();
+                if (numberOfReservationsForThisCustomer > 1)
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.TheReservationAlreadyExist].Result;
+                    return response;
+                }
+
+                reservedData.MSISDN = MSISDN;
+                reservedData.UID = UID;
+                db.SaveChanges();
+
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return response;
+            }
+        }
+        private DateTime Intervalfun(string resarvationPeriod)
+        {
+            string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
+            string partOne = splitSpace[0];
+            string partTwo = splitSpace[1];
+            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+            int MonthS = int.Parse(splitColonPartOne[0]);
+            int DayS = int.Parse(splitColonPartOne[1]);
+
+            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+            int HourS = int.Parse(splitColonPartTwo[0]);
+            int MinuteS = int.Parse(splitColonPartTwo[1]);
+
+            DateTime ExpiryreservationDate = DateTime.Now;
+            ExpiryreservationDate = DateTime.Now.AddMinutes(MinuteS);
+            ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
+            ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
+            ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
+
+            return ExpiryreservationDate;
+        }
+
+        #endregion
 
     }
 }
