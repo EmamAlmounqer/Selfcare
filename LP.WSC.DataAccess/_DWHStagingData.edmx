@@ -733,8 +733,6 @@ warning 6002: The table/view 'DWHStagingData.dbo.simbox' does not have a primary
             <Parameter Name="fromDate" Mode="In" Type="DateTime" />
             <Parameter Name="toDate" Mode="In" Type="DateTime" />
           </FunctionImport>
-          <EntitySet Name="C_adjustment_details_old1_" EntityType="DWHStagingDataModel.C_adjustment_details_old1_" />
-          <EntitySet Name="C_dbo___adjustment_details_old_" EntityType="DWHStagingDataModel.C_dbo___adjustment_details_old_" />
           <EntitySet Name="adjustment_details" EntityType="DWHStagingDataModel.adjustment_details" />
           <EntitySet Name="call_details" EntityType="DWHStagingDataModel.call_details" />
           <EntitySet Name="call_details_Freindi" EntityType="DWHStagingDataModel.call_details_Freindi" />
@@ -1194,44 +1192,6 @@ warning 6002: The table/view 'DWHStagingData.dbo.simbox' does not have a primary
           <Property Type="String" Name="serialno" Nullable="true" MaxLength="100" />
           <Property Type="String" Name="msisdn" Nullable="true" MaxLength="50" />
         </ComplexType>
-        <EntityType Name="C_adjustment_details_old1_">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="adjustmenttype" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="adjustment_reason" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="reasonproductname" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="additional_info" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="admin_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="accessmethod" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="vouchertype" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="serialno" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="msisdn" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="C_dbo___adjustment_details_old_">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="adjustmenttype" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="adjustment_reason" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="reasonproductname" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="additional_info" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="admin_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="accessmethod" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="vouchertype" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="serialno" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="msisdn" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="adjustment_details">
           <Key>
             <PropertyRef Name="ID" />

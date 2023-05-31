@@ -249,5 +249,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         booleanResult RedeemDealerAppPromoCode(string MSISDN, string promoCode);
         [OperationContract]
         booleanResult AssignPromo(string MSISDN, int UID, int DummyID);
+
+        [OperationContract]
+        GetCustomerContactNumberResponse GetCustomerContactNumber(string MSISDN);
+
+
     }
 }

@@ -2685,5 +2685,15 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class GetCustomerContactNumberResponse : ReturnResponse
+    {
+        [DataMember]
+        public string ContactNumber { get; set; }
+        [DataMember]
+        public string Email { get; set; }
+    }
 }
 

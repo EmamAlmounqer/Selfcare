@@ -176,7 +176,7 @@ namespace LP.WSC.Micro.Offers.Api.Controllers
         [APIResponse(-8002, "Invalid MSISDN.")]
         [APIResponse(-27, "Please call login first.")]
         #endregion
-        [HttpDelete]
+        [HttpPost]
         [Route("Remove")]
         public RemoveOfferResponse Remove(string MSISDN, string PromotionId)
         {
