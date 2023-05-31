@@ -451,13 +451,14 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             booked_numbers.BookingExpiryDate = InitialexpiryDate;
             booked_numbers.Email = Email;
             booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
-            booked_numbers.VanityLevelId = vanityDetails.Id;  // change to save the vanitylevel Table Id insted of the vanity level ID 
+            booked_numbers.VanityLevelId = vanityDetails==null? 0 : vanityDetails.Id;  // change to save the vanitylevel Table Id insted of the vanity level ID 
             booked_numbers.Language = lang;
             booked_numbers.IsPrimary = true;
             booked_numbers.ProductCode = product.ProductCode.ToString();//"1";
 
             //--------------Check If A canceld Or expired Paied For the Customer ----------------------
-            Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == vanityDetails.Id && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
+            int vanityId = vanityDetails == null ?0 : vanityDetails.Id;
+            Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == vanityId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
             if (paidNumber != null && IsRandomOrResserveWitheNumber != "ReservRandomNumber")
             {
 
@@ -492,13 +493,13 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             }
 
             db.SaveChanges();
-            HttpClientContext.Add("VanityLevelId", vanityDetails.VanityID.ToString());
-            HttpClientContext.Add("VanityName", vanityDetails.Description.ToString());
-            //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
-            //{
-            //  ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
-            //}
-            var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
+            HttpClientContext.Add("VanityLevelId", vanityDetails == null ? "0" : vanityDetails.Id.ToString());
+            HttpClientContext.Add("VanityName", vanityDetails == null ? "free" : vanityDetails.Description.ToString()); 
+          //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
+          //{
+          //  ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
+          //}
+          var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
             var EsimDetails = db.ESimDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == registration.ID);
             if (SavedPlan != null)
             {

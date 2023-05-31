@@ -20,12 +20,13 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V5.API.Controllers
         #endregion
         [Route("PreDefined")]
         [HttpGet]
-        public GetPreDefinedBundlesByProductCodeV3Response PreDefined(string productCodes, string MSISDN, bool? isIncludePromotion = false, bool? iS5GPlan = false)
+        public GetPreDefinedBundlesByProductCodeV3Response PreDefined(string productCodes, string MSISDN,  bool Is5G ,bool? isIncludePromotion = false )
         {
             var param = new Dictionary<string, object>();
 
             param.Add("productCode", productCodes);
             param.Add("MSISDN", MSISDN);
+            param.Add("iS5G", Is5G);
             var outParam = new Dictionary<string, object>();
             GetPreDefinedBundlesByProductCodeV3Response getPreDefinedBundlesResponse = new GetPreDefinedBundlesByProductCodeV3Response();
             WebAPIResponse faildresponse;
@@ -35,14 +36,14 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V5.API.Controllers
                 {
                     using (GetPreDefinedBundleOperation getPreDefinedBundleOperation = new GetPreDefinedBundleOperation())
                     {
-                        getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes, MSISDN);
+                        getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes, MSISDN, Is5G);
                         #region Static code
 
 
                         #endregion
 
                         outParam.Add("getPreDefinedBundlesResponse", getPreDefinedBundlesResponse);
-                        audit.NotifyOutputParameters(outParam, "", "GetPreDefinedBundlesByProductCodeV3");
+                        audit.NotifyOutputParameters(outParam, "", "GetPreDefinedBundlesByProductCodeV4");
 
                     }
                 }

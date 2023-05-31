@@ -43,10 +43,10 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                     if (a.ExtraPromoCode != null && a.ExtraPromoCode.Count > 0)
                     {
-                        result.PromoCode.ExtraPromoCode = new List<ExtraPromoCode>();
+                        result.PromoCode.ExtraPromoCode = new List<DataContact.ExternalApis.ExtraPromoCode>();
                         foreach (var promo in a.ExtraPromoCode)
                         {
-                            ExtraPromoCode _extraPromoCode = new ExtraPromoCode();
+                            DataContact.ExternalApis.ExtraPromoCode _extraPromoCode = new DataContact.ExternalApis.ExtraPromoCode();
                             _extraPromoCode.PluginCode = promo.PluginCode;
                             _extraPromoCode.PluginID = promo.PromoID ?? 0;
                             result.PromoCode.ExtraPromoCode.Add(_extraPromoCode);
@@ -143,6 +143,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                                     WarbaAD.StartDate = DateTime.Now;
                                     WarbaAD.EndDate = p.ExpiryDate;
                                     WarbaAD.PromoNature = "Warba";
+                                    WarbaAD.Brand = "Virgin";
                                     WarbaAD.ID = lastId + 1;
                                     db.PromotionalAds.Add(WarbaAD);
                                     db.SaveChanges();
@@ -331,9 +332,9 @@ namespace LP.WSC.Micro.ExternalApisV2
                                          StatusID = usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() == 0 ? 1 : usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() == a.MaxNumberOfUses ? 3 : 2,
                                          ActualNumberOfUses = getActualNumberOfUses ? usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() : 0,
                                          Deeplink = a.Deeplink,
-                                         ExtraPromoCode = new List<ExtraPromoCode>()
+                                         ExtraPromoCode = new List<DataContact.ExternalApis.ExtraPromoCode>()
                                          {
-                                             new ExtraPromoCode()
+                                             new DataContact.ExternalApis.ExtraPromoCode()
                                              {
                                                  PluginCode=a.ExtraPromoCode.Select(x=>x.PluginCode).FirstOrDefault(),
                                                  PluginID=a.ExtraPromoCode.Select(x=>x.PromoID).FirstOrDefault()??0,
@@ -2161,7 +2162,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                         if (UserIdentity.Documents != null)
                         {
-                            foreach (Documents Doc in UserIdentity.Documents)
+                            foreach (DataContact.ExternalApis.Documents Doc in UserIdentity.Documents)
                             {
                                 if (oUserIdentity.IdentityImages.FirstOrDefault(x => x.Type == Doc.TypeID) != null)
                                 {

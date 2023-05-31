@@ -1017,4 +1017,16 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         [DataMember]
         public string Message { set; get; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class EvaluateDealerAppPromoResponse : ReturnResponse
+    {
+        [DataMember]
+        public int PromoID { get; set; }
+        [DataMember]
+        public string PluginCode { get; set; }
+        //[DataMember]
+        //public string DummyUserID { get; set; }
+    }
 }

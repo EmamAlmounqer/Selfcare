@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.Offers.Api
         private string DefaultPromo = System.Configuration.ConfigurationManager.AppSettings["DefaultPromo"];
         private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
 
-        public OffersListResponse OffersList(string MSISDN)
+        public OffersListResponse OffersList(string MSISDN, bool Is5G)
         {
             bool isApplied = false;
             int ProductCode = 1;
@@ -71,59 +71,94 @@ namespace LP.WSC.Micro.Offers.Api
                     List<OfferListOb> OffersList = new List<OfferListOb>();
                     if (EnablePreProdOffers)
                     {
-                        //List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                        List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
-
-                        //foreach (var Offer in DBOffer)
-                        //{
-                        //    OfferListOb ObOffer = new OfferListOb()
-                        //    {
-                        //        Id = Offer.Id,
-                        //        PromotionId = Offer.PromotionId,
-                        //        PluginCode = Offer.PluginCode,
-                        //        OfferType = Offer.OfferType,
-                        //        NavigationKey = Offer.NavigationKey,
-                        //        PreRequisite = Offer.PreRequisite,
-                        //        GroupName = Offer.GroupName,
-                        //        IsAdvertising = Offer.IsAdvertising
-                        //    };
-                        //    OffersList.Add(ObOffer);
-                        //}
-
-                        foreach (var Offer in DBOffer_preprod)
+                        if (Is5G == false)
                         {
-                            OfferListOb ObOffer = new OfferListOb()
+
+                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.Where(x=>x.PreRequisite!="5G").ToList();
+
+
+
+                            foreach (var Offer in DBOffer_preprod)
                             {
-                                Id = Offer.Id,
-                                PromotionId = Offer.PromotionId,
-                                PluginCode = Offer.PluginCode,
-                                OfferType = Offer.OfferType,
-                                NavigationKey = Offer.NavigationKey,
-                                PreRequisite = Offer.PreRequisite,
-                                GroupName = Offer.GroupName,
-                                IsAdvertising = Offer.IsAdvertising
-                            };
-                            OffersList.Add(ObOffer);
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
+                        }
+                        else
+                        {
+                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.Where(x => x.PreRequisite == "5G").ToList();
+
+
+
+                            foreach (var Offer in DBOffer_preprod)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
                         }
 
                     }
                     else
                     {
-                        List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                        foreach (var Offer in DBOffer)
+                        if (Is5G == false)
                         {
-                            OfferListOb ObOffer = new OfferListOb()
+
+
+                            List<OffersDetail> DBOffer = db.OffersDetail.Where(x => x.PreRequisite != "5G").ToList();
+                            foreach (var Offer in DBOffer)
                             {
-                                Id = Offer.Id,
-                                PromotionId = Offer.PromotionId,
-                                PluginCode = Offer.PluginCode,
-                                OfferType = Offer.OfferType,
-                                NavigationKey = Offer.NavigationKey,
-                                PreRequisite = Offer.PreRequisite,
-                                GroupName = Offer.GroupName,
-                                IsAdvertising = Offer.IsAdvertising
-                            };
-                            OffersList.Add(ObOffer);
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
+                        }
+                        else
+                        {
+                            List<OffersDetail> DBOffer = db.OffersDetail.Where(x => x.PreRequisite == "5G").ToList();
+                            foreach (var Offer in DBOffer)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
                         }
                     }
 
@@ -413,8 +448,8 @@ namespace LP.WSC.Micro.Offers.Api
 
                             if (lstApplayedOffer != null && lstApplayedOffer.Count() > 0)
                             {
-                                if (lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId && x.PluginCode == Offer.PluginCode) != null && lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId && x.PluginCode == Offer.PluginCode).Count() > 0)
-                                {
+                                if (lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId && (x.PluginCode == Offer.PluginCode|| string.IsNullOrWhiteSpace(x.PluginCode)  )) != null && lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId && (x.PluginCode == Offer.PluginCode || string.IsNullOrWhiteSpace(x.PluginCode))).Count() > 0)
+                                { 
                                     _IsApplied = true;
                                 }
                                 else

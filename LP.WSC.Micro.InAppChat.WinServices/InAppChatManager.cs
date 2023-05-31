@@ -15,12 +15,15 @@ using System.Runtime.Caching;
 using static LP.WSC.Micro.InAppChat.API.Utilities;
 using LP.Core.Utilities.Logging;
 using System.Net;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
 
 namespace LP.WSC.Micro.InAppChat.WinServices
 {
     public class InAppChatManager
     {
-        private static string _ChatBasePath = ConfigurationManager.AppSettings["ChatBasePath"];
+        private static string _VMChatBasePath = ConfigurationManager.AppSettings["VirginChatBasePath"];
+        private static string _FMChatBasePath = ConfigurationManager.AppSettings["FriendiChatBasePath"];
         private static string _TimeToRefreshInSeconds = ConfigurationManager.AppSettings["TimeToRefreshInSeconds"];
         private static string _MaxThread = ConfigurationManager.AppSettings["MaxThreadForMemoryCache"];
         private static string _CacheHost = ConfigurationManager.AppSettings["CacheHost"];
@@ -29,6 +32,7 @@ namespace LP.WSC.Micro.InAppChat.WinServices
         private static string _FilterOnEntryTimestamp = ConfigurationManager.AppSettings["FilterOnEntryTimestamp"];
         private static string _CacheDetailsMonitor = ConfigurationManager.AppSettings["CacheDetailsMonitor"];
         private static string _LogToEventViewer = ConfigurationManager.AppSettings["LogToEventViewer"];
+        private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
         private bool IsMonitor
         {
             get
@@ -180,10 +184,10 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             try
             {
                 NotificationIntegration notificationIntegration = new NotificationIntegration();
-                PostEventData postEventData = new PostEventData();
-                postEventData.EventParam.Add(new EventParam { Name = "UserId", Value = item.userID });
-                postEventData.EventParam.Add(new EventParam { Name = "ChatId", Value = item.chatSessionId });
-                postEventData.EventParam.Add(new EventParam { Name = "MessageIndex", Value = item.msgIndex.ToString() });
+                _CheckDeliveryStatus.PostEventData postEventData = new _CheckDeliveryStatus.PostEventData();
+                postEventData.EventParam.Add(new _CheckDeliveryStatus.EventParam { Name = "UserId", Value = item.userID });
+                postEventData.EventParam.Add(new _CheckDeliveryStatus.EventParam { Name = "ChatId", Value = item.chatSessionId });
+                postEventData.EventParam.Add(new _CheckDeliveryStatus.EventParam { Name = "MessageIndex", Value = item.msgIndex.ToString() });
                 var _responseStatusCode = isEnded ? "SessionEnded" : "NewMessage";
                 Task.Run(async () =>
                  await notificationIntegration.CallNotification("TrackChat", postEventData, item.email ?? "", _responseStatusCode));
@@ -215,8 +219,31 @@ namespace LP.WSC.Micro.InAppChat.WinServices
 
         private bool isNewindex(InAppChatData item, ref int newIndex, ref bool isEnded)
         {
+            string brand = "virgin";
+            //------------check brand of teh email-----------
+            WSCEntities db = new WSCEntities();
+
+            var BookedNumber = db.Booked_Numbers.Where(z => z.Email == item.email && z.ReservationStatus == (int)ReservationType.commit && z.BookingStatus == 1).FirstOrDefault();
+            LP.WSC.Core.Logs.Logs.Information(item.email, "InAppWindowsService");
+            string subscriptionType = string.Empty;
+            if (BookedNumber != null)
+            {
+                LP.WSC.Core.Logs.Logs.Information(BookedNumber.BookedNumber, "InAppWindowsService");
+                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(BookedNumber.BookedNumber, out subscriptionType);
+
+                if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                {
+                    brand = "friendi";
+
+                }
+
+                LP.WSC.Core.Logs.Logs.Information(subscriptionType, "InAppWindowsService");
+            }
+            //-----------------------------------------------
             string _RefreshChatAPIURL = "/refresh";
-            var RefreshPath = _ChatBasePath + item.chatSessionId + _RefreshChatAPIURL;
+            var RefreshPath = _VMChatBasePath + item.chatSessionId + _RefreshChatAPIURL;
+            if (brand == "friendi")
+                RefreshPath = _FMChatBasePath + item.chatSessionId + _RefreshChatAPIURL;
             Informative($"Trak chat path : {RefreshPath}");
 
             var refreshChatResult = new RefreshChatResponse();
@@ -259,7 +286,7 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             bool.TryParse(_InformativeLog, out _write);
             if (_write)
             {
-                LP.WSC.Core.Logs.Logs.Information(message,"InAppWindowsService");
+                LP.WSC.Core.Logs.Logs.Information(message, "InAppWindowsService");
             }
         }
     }

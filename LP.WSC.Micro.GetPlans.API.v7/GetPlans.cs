@@ -44,6 +44,10 @@ namespace LP.WSC.Micro.GetPlans.API
         private string SRE_PromotionClass = ConfigurationManager.AppSettings["SRE_PromotionClass"];
         private string FriendiCommitment = ConfigurationManager.AppSettings["FriendiCommitment"];
         private bool EnableRenewableBundle = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableRenewableBundle"));
+
+        private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
+        private bool EnableNewPoService = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableNewPoService"]);
+        private bool IsKuwait = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsKuwait"]);
         /// <summary>
         /// Get Package Price
         /// </summary>
@@ -651,6 +655,393 @@ namespace LP.WSC.Micro.GetPlans.API
             Freeservices.TimeSegment = AvailableService.FirstOrDefault(x => x.Id == _freePlanService.ID)?.TimeSegment.ToString() ?? null; //_freePlanService.TimeSegment.ToString();
 
             pack.Services.Add(Freeservices);
+        }
+
+
+        public List<AvailablePlansWithPackagesPricing> GetAvailablePlansByProductCodeAsync(string productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN,bool Is5G, bool isIncludePromotion, out string responseCode)
+        {
+            List<AvailablePlansWithPackagesPricing> AvailablePlansWithPackagesPricingList = new List<AvailablePlansWithPackagesPricing>();
+
+            foreach (var item in productCode.ToIntegerList())
+            {
+                AvailablePlansWithPackagesPricingList.Add(GetAvailablePlansByProductCode(item, includeVanityPlan, regId, serviceTypes, MSISDN, Is5G, isIncludePromotion, out responseCode));
+            }
+            responseCode = "000";
+            return AvailablePlansWithPackagesPricingList;
+        }
+        public AvailablePlansWithPackagesPricing GetAvailablePlansByProductCode(int productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN,bool Is5G, bool isIncludePromotion, out string responseCode)
+        {
+            responseCode = "0";
+            AvailablePlansWithPackagesPricing result = new AvailablePlansWithPackagesPricing();
+            List<PurchasablePlan> plans = new List<PurchasablePlan>();
+            List<int> RecommendedPlans = new List<int>();
+            DateTime PlanRecommendationDate = DateTime.MinValue;
+            ResultCode resultCode;
+            List<PlanPrice> packagePriceTables = new List<PlanPrice>();
+            List<Service> AvailableService = null;
+            List<Service> AvailableAngamiService = null;
+            List<Service> AvailableSTARZPLAYService = null;
+            List<Service> AvailableOSNService = null;
+            List<Service> AvailableUFCService = null;
+            List<Service> AvailableDiscoveryService = null;
+            List<Service> AvailableBluTVService = null;
+            bool ExtractStandAllownServesis = true;
+            if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
+            {
+                responseCode = "-1";
+                return result;
+            }
+            List<int> ListIDs = serviceTypes.ToIntegerList();
+
+
+
+            if (ListIDs.Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) || ListIDs.Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
+            {
+                ListIDs.Add((int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL);
+                ListIDs.Add((int)LP.WSC.Core.Utilites.PlanType.DATA);
+            }
+            ListIDs = ListIDs.Distinct().ToList();
+            using (WSCEntities db = new WSCEntities())
+            {
+                POPlanServices POclient = new POPlanServices();
+                var productDetails = POclient.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = productCode.ToString() });
+
+                string _simType = "both";
+                var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules");
+                if (eligiblityrules != null)
+                {
+                    _simType = eligiblityrules.Value.Replace("{\"SimType\":\"", "").Replace("\"}", "");
+                    if (_simType == "ESim,physicalSim")
+                        _simType = "both";
+                }
+                List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => ListIDs.Contains(p.ID)).ToList();
+                using (POPlanServices client = new POPlanServices())
+                {
+                    productCode = productCode <= 0 ? client.GetProductCode(regId) : productCode;
+
+                    if (!ListIDs.Contains((int)eServiceType.ANGHAMI) && !ListIDs.Contains((int)eServiceType.STARZPLAY) && !ListIDs.Contains((int)eServiceType.OSN) && !ListIDs.Contains((int)eServiceType.UFC) && !ListIDs.Contains((int)eServiceType.Discovery) && !ListIDs.Contains((int)eServiceType.BluTV))
+                    {
+                        if (productCode == 5)
+                        {
+                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle } }, out resultCode);
+                        }
+                        else
+                        {
+                            if (IsKuwait)
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = null, ProductCode = productCode, ServiceChargingType = null }, out resultCode);
+                            else
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+                        }
+                        //AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+                    }
+                    else
+                    {
+                        LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
+                        contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI, out resultCode);
+                        if (productCode == 5)
+                        {
+                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle } }, out resultCode);
+                        }
+                        else
+                        {
+                            if (IsKuwait)
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = null, ProductCode = productCode, ServiceChargingType = null }, out resultCode);
+                            else
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+                        }
+                        //AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+                        if (ListIDs.Contains((int)eServiceType.ANGHAMI))
+                        {
+                            AvailableAngamiService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.ANGHAMI }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            foreach (Service AngamiService in AvailableAngamiService)
+                            {
+                                if (contentSubscriptionStatus.IsEligibleForTrialPeriod != false)
+                                {
+                                    AvailableService.Add(AngamiService);
+                                }
+                                else
+                                {
+                                    if (AngamiService.Id != 181) AvailableService.Add(AngamiService);
+
+                                }
+                            }
+                        }
+                        if (ListIDs.Contains((int)eServiceType.STARZPLAY))
+                        {
+                            AvailableSTARZPLAYService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.STARZPLAY }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            foreach (var STARZPLAY in AvailableSTARZPLAYService)
+                            {
+                                AvailableService.Add(STARZPLAY);
+                            }
+
+                        }
+
+                        if (ListIDs.Contains((int)eServiceType.OSN))
+                        {
+                            AvailableOSNService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.OSN }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            foreach (var OSN in AvailableOSNService)
+                            {
+                                AvailableService.Add(OSN);
+                            }
+
+                        }
+
+
+                        if (ListIDs.Contains((int)eServiceType.UFC))
+                        {
+                            AvailableUFCService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.UFC }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            foreach (var UFC in AvailableUFCService)
+                            {
+                                AvailableService.Add(UFC);
+                            }
+
+                        }
+
+                        if (ListIDs.Contains((int)eServiceType.Discovery))
+                        {
+                            AvailableDiscoveryService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.Discovery }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            foreach (var Discovery in AvailableDiscoveryService)
+                            {
+                                AvailableService.Add(Discovery);
+                            }
+
+                        }
+
+                        if (ListIDs.Contains((int)eServiceType.BluTV))
+                        {
+                            AvailableBluTVService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.BluTV }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            foreach (var BluTV in AvailableBluTVService)
+                            {
+                                AvailableService.Add(BluTV);
+                            }
+
+                        }
+
+
+
+                    }
+                    responseCode = resultCode.ErrorCode;
+
+                    if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                    {
+                        if (!includeVanityPlan)
+                        {
+                            List<Service> lstExcludedVanityPlans = AvailableService.Where(p => ServiceIdToExcludedPlanVanityIDs.Any(c => c == p.Id)).ToList();
+                            lstExcludedVanityPlans.ForEach(p => AvailableService.Remove(p));
+                        }
+                        if (serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) && !serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
+                        {
+                            AvailableService = AvailableService.Where(p => p.ServiceType != eServiceType.DATA_SOCIAL).ToList();
+                        }
+                        if (!serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) && serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
+                        {
+                            AvailableService = AvailableService.Where(p => p.ServiceType != eServiceType.DATA || p.ServiceType != eServiceType.DATA_SOCIAL).ToList();
+                        }
+
+                        foreach (Service service in AvailableService)
+                        {
+                            double orignalSize = 0;
+                            string orignalUnit = string.Empty;
+                            if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA)
+                            {
+                                orignalSize = GetSizeType(service.InitialValue).Size;
+                                orignalUnit = GetSizeType(service.InitialValue).Type;
+                            }
+                            PurchasablePlan purchasablePlan = new PurchasablePlan();
+                            purchasablePlan.ID = service.Id;
+                            purchasablePlan.Name = service.Name;
+                            purchasablePlan.Price = (float)service.Cost;
+                            purchasablePlan.Type = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType)?.ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType)?.Name.ToString() : service.ServiceType.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
+                            purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
+                            purchasablePlan.Validity = service.DurationInDays == -1 ? Validity : purchasablePlan.Validity = service.DurationInDays.ToString();
+                            purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
+                            purchasablePlan.VATPercentage = service.VATPercentage;
+                            purchasablePlan.PriceVATExc = service.CostVATExc;
+                            purchasablePlan.PriceDetails = service.PriceDetails == null ? null : service.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                            purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType);
+                            if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                            {
+                                purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
+                                purchasablePlan.Unit = "milliseconds";
+                            }
+
+
+                            //if(service.Promotions.Count>0)
+                            //{
+                            //    purchasablePlan.PromotionCode = service.Promotions.Select(x => x.PromotionId).FirstOrDefault() + "_" + service.Promotions.Select(x => x.PluginCode).FirstOrDefault();
+                            //}
+
+                            purchasablePlan.Commitment = 1;
+                            purchasablePlan.isEligible = service.IsEnabled;
+                            purchasablePlan.simType = _simType;
+
+                            plans.Add(purchasablePlan);
+                        }
+                    }
+                    result.AvailablePlans = plans;
+                    //--------------------------------------------Change To call the GetPackagePriceListByCustomer if the Customer Had Active Number ----------------------------------------------------
+                    if (MSISDN != null)
+                    {
+
+                        packagePriceTables = client.GetPackagePriceListByCustomer(productCode, MSISDN, out resultCode);
+
+                    }
+                    else
+                    {
+                        List<OfferListOb> OffersList = new List<OfferListOb>();
+                        if (EnablePreProdOffers)
+                        {
+                            List<OffersDetail> dboffer = db.OffersDetail.ToList();
+                            List<OffersDetail_preprod> dboffer_preprod = db.OffersDetail_preprod.ToList();
+
+                            foreach (var offer in dboffer)
+                            {
+                                OfferListOb oboffer = new OfferListOb()
+                                {
+                                    Id = offer.Id,
+                                    PromotionId = offer.PromotionId,
+                                    PluginCode = offer.PluginCode,
+                                    OfferType = offer.OfferType,
+                                    NavigationKey = offer.NavigationKey,
+                                    PreRequisite = offer.PreRequisite,
+                                    GroupName = offer.GroupName,
+                                    IsAdvertising = offer.IsAdvertising
+                                };
+                                OffersList.Add(oboffer);
+                            }
+
+                            foreach (var offer in dboffer_preprod)
+                            {
+                                OfferListOb oboffer = new OfferListOb()
+                                {
+                                    Id = offer.Id,
+                                    PromotionId = offer.PromotionId,
+                                    PluginCode = offer.PluginCode,
+                                    OfferType = offer.OfferType,
+                                    NavigationKey = offer.NavigationKey,
+                                    PreRequisite = offer.PreRequisite,
+                                    GroupName = offer.GroupName,
+                                    IsAdvertising = offer.IsAdvertising
+                                };
+                                OffersList.Add(oboffer);
+                            }
+
+                        }
+                        else
+                        {
+                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                            foreach (var Offer in DBOffer)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
+                        }
+
+                        List<PromoCode> BTLList = db.PromoCode.ToList();
+                        List<PromoForLater> BTLPromotion = null;
+                        List<CustomersOffers> ApplayedOffer = null;
+                        List<PromotionRequest> PoPromoList = new List<PromotionRequest>();
+                        BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && /*x.BookedNumberID == NumberDetails.ID &&*/ x.IsReserved == true).ToList();
+                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId /*&& x.BookedNumberId == null*/).ToList();
+                        if ((ApplayedOffer != null && ApplayedOffer.Count > 0) /*|| (BTLPromotion != null && BTLPromotion.Count > 0)*/)
+                        {
+                            if (ApplayedOffer != null && ApplayedOffer.Count > 0)
+                            {
+                                foreach (var offre in ApplayedOffer)
+                                {
+                                    PromotionRequest PoPromo = new PromotionRequest();
+                                    var Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offre.PromotionId);
+                                    Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                                    if (Offerdetails != null)
+                                    {
+                                        PoPromo.PluginCode = Offerdetails.PluginCode;
+                                        PoPromo.PromotionId = Offerdetails.PromotionId;
+                                    }
+                                    else
+                                    {
+                                        var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offre.PromotionId && x.PluginCode == offre.PluginCode && x.ExpiryDate > DateTime.Now);
+                                        if (PromoDetails != null)
+                                        {
+                                            PoPromo.PluginCode = PromoDetails.PluginCode;
+                                            PoPromo.PromotionId = PromoDetails.PromoID;
+                                        }
+                                    }
+
+                                    ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
+                                    if (simDetails != null && simDetails.IsESIM == true)
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                    }
+                                    else
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                                    }
+                                    PoPromo.PromotionDetails = _PromotionDetails;
+                                    PoPromoList.Add(PoPromo);
+                                }
+                            }
+
+                           
+                            packagePriceTables = client.GetPackagePriceListV2(new ServiceRequest { ProductCode = productCode, Promotions = PoPromoList, IncludeOptionalServices = isIncludePromotion }, out resultCode);
+                        }
+                        else
+                        {
+                            packagePriceTables = client.GetPackagePriceList(productCode, isIncludePromotion, out resultCode);
+                        }
+                    }
+                    if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                    {
+                        result.PackagesPricingTable = new List<PackagesPricingTable>();
+
+                        List<Service> services = client.GetServices(new ServiceRequest { ProductCode = productCode, ServiceTypes = new List<int> { (int)eServiceType.SERVICE_CHARGE } }, out resultCode);
+                        foreach (PlanPrice item in packagePriceTables)
+                        {
+                            // code to fix IOT to be removed later -- Adham 
+
+                            foreach (Service service in services)
+                            {
+                                item.ServiceIds.Remove(service.Id);
+                            }
+                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost, simType = _simType };
+
+                            //Ala'aldin : fill promotions from PO response.
+                            #region Fill Promotions 
+                            if (item.Promotions != null && item.Promotions.Count > 0)
+                            {
+                                packPriceTable.Promotions = new List<PackagePromotion>();
+                                item.Promotions.ForEach(p =>
+                                {
+                                    if (p.PromotionDTO != null)
+                                    {
+                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-"), PromotionCode = p.PromotionId + "_" + p.PluginCode, ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0 }); ;
+                                    }
+                                    else if (p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
+                                    {
+                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = null, Value = null, PromotionCode = p.PromotionId + "_" + p.PluginCode });
+                                    }
+
+                                });
+                                #endregion
+                            }
+                            result.PackagesPricingTable.Add(packPriceTable);
+
+                        }
+                    }
+                    result.ProductCode = productCode;
+                }
+                return result;
+            }
+
         }
     }
 

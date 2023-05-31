@@ -1272,7 +1272,7 @@ namespace LP.WSC.Core.POPlanServices
         {
             using (WSCEntities db = new WSCEntities())
             {
-                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3 || x.ReservationStatus == 10 || x.ReservationStatus == 15));
                 if (BookedNumberDetails != null && BookedNumberDetails.ProductCode != null)
                     return Convert.ToInt32(BookedNumberDetails.ProductCode);
                 else

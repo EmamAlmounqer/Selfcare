@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.Offers.Api.Controllers
         #endregion
         [HttpGet]
         [Route("List")]
-        public OffersListResponse OffersList(string MSISDN)
+        public OffersListResponse OffersList(string MSISDN , bool? Is5G=false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.Offers.Api.Controllers
                 {
                     using (OffersOperation opration = new OffersOperation())
                     {
-                        returnParam = opration.OffersList(MSISDN);
+                        returnParam = opration.OffersList(MSISDN, Is5G??false);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "OffersList");
                     }
@@ -176,7 +176,7 @@ namespace LP.WSC.Micro.Offers.Api.Controllers
         [APIResponse(-8002, "Invalid MSISDN.")]
         [APIResponse(-27, "Please call login first.")]
         #endregion
-        [HttpDelete]
+        [HttpPost]
         [Route("Remove")]
         public RemoveOfferResponse Remove(string MSISDN, string PromotionId)
         {

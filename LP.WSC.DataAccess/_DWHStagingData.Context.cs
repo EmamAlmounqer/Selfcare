@@ -27,6 +27,24 @@ namespace LP.WSC.DataAccess
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<adjustment_details> adjustment_details { get; set; }
+        public virtual DbSet<call_details> call_details { get; set; }
+        public virtual DbSet<call_details_Freindi> call_details_Freindi { get; set; }
+        public virtual DbSet<call_details_staging> call_details_staging { get; set; }
+        public virtual DbSet<call_details_Staging_Freindi> call_details_Staging_Freindi { get; set; }
+        public virtual DbSet<CallsIndex> CallsIndex { get; set; }
+        public virtual DbSet<counter_record> counter_record { get; set; }
+        public virtual DbSet<DailyCustomerComsumption> DailyCustomerComsumption { get; set; }
+        public virtual DbSet<DailyRoamOutCallsCustomerConsumtion> DailyRoamOutCallsCustomerConsumtion { get; set; }
+        public virtual DbSet<DataIndex> DataIndex { get; set; }
+        public virtual DbSet<event_details> event_details { get; set; }
+        public virtual DbSet<pads_details> pads_details { get; set; }
+        public virtual DbSet<pads_details_old> pads_details_old { get; set; }
+        public virtual DbSet<sms_details> sms_details { get; set; }
+        public virtual DbSet<SMSIndex> SMSIndex { get; set; }
+        public virtual DbSet<CallZones> CallZones { get; set; }
+        public virtual DbSet<lastDaysPadsDeatils> lastDaysPadsDeatils { get; set; }
+        public virtual DbSet<simbox> simbox { get; set; }
     
         [DbFunction("DWHStagingDataEntities", "GetNumberChangeHistory")]
         public virtual IQueryable<GetNumberChangeHistory_Result> GetNumberChangeHistory(string msisdn)
@@ -79,23 +97,6 @@ namespace LP.WSC.DataAccess
                 new ObjectParameter("toDate", typeof(System.DateTime));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetInternationalCalls_Result>("GetInternationalCalls", msisdnParameter, fromDateParameter, toDateParameter);
-        }
-    
-        public virtual ObjectResult<GetInternationalSMS_Result> GetInternationalSMS(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
-        {
-            var msisdnParameter = msisdn != null ?
-                new ObjectParameter("msisdn", msisdn) :
-                new ObjectParameter("msisdn", typeof(string));
-    
-            var fromDateParameter = fromDate.HasValue ?
-                new ObjectParameter("fromDate", fromDate) :
-                new ObjectParameter("fromDate", typeof(System.DateTime));
-    
-            var toDateParameter = toDate.HasValue ?
-                new ObjectParameter("toDate", toDate) :
-                new ObjectParameter("toDate", typeof(System.DateTime));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetInternationalSMS_Result>("GetInternationalSMS", msisdnParameter, fromDateParameter, toDateParameter);
         }
     
         public virtual ObjectResult<GetLocalCalls_Result> GetLocalCalls(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
@@ -342,6 +343,244 @@ namespace LP.WSC.DataAccess
                 new ObjectParameter("toDate", typeof(System.DateTime));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetNationalSMS_Backup_1", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual ObjectResult<GetCounterNames_Result> GetCounterNames(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetCounterNames_Result>("GetCounterNames", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual int GetDataUsage_Bkp(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetDataUsage_Bkp", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual int GetDataUsage_Cursor(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetDataUsage_Cursor", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual int GetDataUsage_Test(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetDataUsage_Test", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual int GetInternationalCalls_Bkp(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetInternationalCalls_Bkp", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual ObjectResult<GetInternationalCalls_Test_Result> GetInternationalCalls_Test(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetInternationalCalls_Test_Result>("GetInternationalCalls_Test", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual int GetInternationalSMS_Bkp(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetInternationalSMS_Bkp", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual int GetLocalCalls_Bkp(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetLocalCalls_Bkp", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual int GetNationalSMS_Bkp(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetNationalSMS_Bkp", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual int GetRoamInCalls_Bkp(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetRoamInCalls_Bkp", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual int GetRoamingDataUsage_Bkp(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetRoamingDataUsage_Bkp", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual int GetRoamingSMS_bkp(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetRoamingSMS_bkp", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual int GetRoamOutCalls_Bkp(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetRoamOutCalls_Bkp", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual int GetInternationalSMS(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetInternationalSMS", msisdnParameter, fromDateParameter, toDateParameter);
         }
     }
 }

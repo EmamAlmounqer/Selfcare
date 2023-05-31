@@ -1639,20 +1639,22 @@ namespace LP.WSC.Micro.Login.API
                     return logindata;
                 }
                 //---------------Prodact Type ---------------------
+                Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
                 string brand = HttpClientContext.Get("Virgin-Brand");
                 string process = "Virgin";
                 if (brand != null && brand.ToLower() == "friendi")
                     process = "Friendi";
-
                 else
+                {
                     process = "Virgin";
+                    dicSelectorConfig["Process"] = ConfigurationManager.AppSettings["productAttribute"];
+                }
                 POPlanServices client = new POPlanServices();
                 Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
 
-                Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
                 dicSelectorConfig["Brand"] = process;
 
-                product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                var products = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
                 if (user == null)
                 {
 
@@ -1664,7 +1666,7 @@ namespace LP.WSC.Micro.Login.API
                         IsActive = true,
                         ChannelID = ChannelID,
                         DeviceId = deviceId,
-                        ProductCode = product.ProductCode.ToString()
+                        ProductCode = products.OrderBy(x => x.ProductId).FirstOrDefault().ProductCode.ToString()
                     };
                     db.Registration.Add(user);
                     db.SaveChanges();
@@ -1678,7 +1680,11 @@ namespace LP.WSC.Micro.Login.API
                         db.CustomerFlowStatusFlags.RemoveRange(customerFlowStatusFlags);
 
                     }
-                    if (user.ProductCode == null || user.ProductCode == "0" || process == "Friendi" || process == "Virgin") user.ProductCode = product.ProductCode.ToString();
+                    if (user.ProductCode == null || user.ProductCode == "0")
+                        user.ProductCode = products.OrderBy(x => x.ProductId).FirstOrDefault().ProductCode.ToString();
+                  
+                    if (!products.Any(x => x.ProductCode == Convert.ToInt32(user.ProductCode)))   //get ProductCodes and check if the user ProductCode is friendi and the brand is virgin, update it to be virgin.
+                        user.ProductCode = products.OrderBy(x => x.ProductId).FirstOrDefault().ProductCode.ToString();
                     db.SaveChanges();
                 }
                 ClientContext.Instance.Add("RegId", user.ID.ToString());
