@@ -140,6 +140,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
                                         RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ReservationApiURL"], RestSharp.Method.POST);
                                         request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                                         request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+
+                                        request.AddHeader("Channelid", ChannelID);
+                                        request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                        request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                        request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                        request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
                                         request.AddParameter("MSISDN", Available5GNumbers.Numbers.FirstOrDefault().Value, ParameterType.QueryString);
 
                                         request.AddParameter("lang", "en", ParameterType.QueryString);

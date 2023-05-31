@@ -327,6 +327,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public decimal DiscountedPrice { get; set; }
 
+        [DataMember]
+        public bool AllowChangePlan { get; set; }
+        
 
 
     }

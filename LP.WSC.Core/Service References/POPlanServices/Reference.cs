@@ -3537,6 +3537,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool AllowChangePlanField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> AutomaticResumeDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3579,6 +3582,19 @@ namespace LP.WSC.Core.POPlanServices {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool AllowChangePlan {
+            get {
+                return this.AllowChangePlanField;
+            }
+            set {
+                if ((this.AllowChangePlanField.Equals(value) != true)) {
+                    this.AllowChangePlanField = value;
+                    this.RaisePropertyChanged("AllowChangePlan");
+                }
             }
         }
         
