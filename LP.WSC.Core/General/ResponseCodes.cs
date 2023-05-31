@@ -2935,7 +2935,38 @@ namespace LP.WSC.Core.General
         [Description("Cutomer reached the maximum number of standalone subscriptions")]
         [WSCEnumAttribute("-183")]
         CutomerReachedMaxNumberOfStandaloneSubscriptions,
+
+        [Description("There is no reserved promo to redeem.")]
+        [WSCEnumAttribute("-521")]
+        ThereIsNoReservedPromoToRedeem,
+
+        [Description("You don't have permission to reserve this promo code.")]
+        [WSCEnumAttribute("-522")]
+        YouDonotHavePermissionToReserveThisPromoCode,
+    
+
+        [Description("The reservation not exist.")]
+        [WSCEnumAttribute("-523")]
+        TheReservationNotExist,
+
+        [Description("The Customer Already Redeemed the Code.")]
+        [WSCEnumAttribute("-524")]
+        TheCustomerAlreadyRedeemedTheCode,
+
+        [Description("DummyID should be greater than ZERO.")]
+        [WSCEnumAttribute("-525")]
+        DummyIDShouldBeGreaterThanZero,
+
+        [Description("UID should be greater than ZERO.")]
+        [WSCEnumAttribute("-526")]
+        UIDShouldBeGreaterThanZero,
+
+        [Description("The reservation already exist.")]
+        [WSCEnumAttribute("-527")]
+        TheReservationAlreadyExist,
+
     }
+    
 
     public class ValidationMsg
     {

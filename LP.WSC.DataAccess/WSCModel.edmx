@@ -729,6 +729,18 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="CVMPromo" Type="nchar" MaxLength="20" />
           <Property Name="PoPromo" Type="nchar" MaxLength="20" />
         </EntityType>
+        <EntityType Name="DealerAppReservePromo">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="PromoCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MSISDN" Type="nchar" MaxLength="15" />
+          <Property Name="ExpiryDate" Type="datetime" />
+          <Property Name="IsRedeem" Type="bit" Nullable="false" />
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UID" Type="int" />
+          <Property Name="DummyID" Type="int" />
+        </EntityType>
         <EntityType Name="DeepLinkingParams">
           <Key>
             <PropertyRef Name="ID" />
@@ -1791,6 +1803,7 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="BookedNumberId" Type="int" />
           <Property Name="IsRemovable" Type="bit" />
           <Property Name="Deeplink" Type="nvarchar" MaxLength="50" />
+          <Property Name="Permission" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="PromoDiscount">
           <Key>
@@ -4617,6 +4630,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="CustomerSurvey" EntityType="Self.CustomerSurvey" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerVATDetails" EntityType="Self.CustomerVATDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CVMPromo" EntityType="Self.CVMPromo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DealerAppReservePromo" EntityType="Self.DealerAppReservePromo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeepLinkingParams" EntityType="Self.DeepLinkingParams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryCancellationReason" EntityType="Self.DeliveryCancellationReason" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryLookUPs" EntityType="Self.DeliveryLookUPs" Schema="dbo" store:Type="Tables" />
@@ -6291,6 +6305,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="PromotionalAds_Preprod" EntitySet="PromotionalAds_Preprod" />
             <End Role="ProAdsParams_Preprod" EntitySet="ProAdsParams_Preprod" />
           </AssociationSet>
+          <EntitySet Name="DealerAppReservePromo" EntityType="WSCModel.DealerAppReservePromo" />
           </EntityContainer>
         <EntityType Name="ActivationModuleDependency">
           <Key>
@@ -10924,6 +10939,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <NavigationProperty Name="CustomerPromoCodes" Relationship="WSCModel.FK_CustomerPromoCodes_PromoCode" FromRole="PromoCode" ToRole="CustomerPromoCodes" />
           <NavigationProperty Name="ExtraPromoCode" Relationship="WSCModel.FK_ExtraPromoCode_PromoCode1" FromRole="PromoCode" ToRole="ExtraPromoCode" />
           <NavigationProperty Name="PromoType" Relationship="WSCModel.FK_PromoCode_PromoCode" FromRole="PromoCode" ToRole="PromoType" />
+          <Property Name="Permission" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_Booked_Numbers_PromoCode">
           <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="0..1" />
@@ -11036,6 +11052,18 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="DealerAppReservePromo">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="PromoCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MSISDN" Type="String" MaxLength="15" FixedLength="true" Unicode="true" />
+          <Property Name="ExpiryDate" Type="DateTime" Precision="3" />
+          <Property Name="IsRedeem" Type="Boolean" Nullable="false" />
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UID" Type="Int32" />
+          <Property Name="DummyID" Type="Int32" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -14042,6 +14070,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySetMapping Name="PromoCode">
             <EntityTypeMapping TypeName="WSCModel.PromoCode">
               <MappingFragment StoreEntitySet="PromoCode">
+                <ScalarProperty Name="Permission" ColumnName="Permission" />
                 <ScalarProperty Name="Deeplink" ColumnName="Deeplink" />
                 <ScalarProperty Name="IsRemovable" ColumnName="IsRemovable" />
                 <ScalarProperty Name="BookedNumberId" ColumnName="BookedNumberId" />
@@ -14094,6 +14123,19 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
                 <ScalarProperty Name="ParamKey" ColumnName="ParamKey" />
                 <ScalarProperty Name="ProAdID" ColumnName="ProAdID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DealerAppReservePromo">
+            <EntityTypeMapping TypeName="WSCModel.DealerAppReservePromo">
+              <MappingFragment StoreEntitySet="DealerAppReservePromo">
+                <ScalarProperty Name="DummyID" ColumnName="DummyID" />
+                <ScalarProperty Name="UID" ColumnName="UID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="IsRedeem" ColumnName="IsRedeem" />
+                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+                <ScalarProperty Name="PromoCode" ColumnName="PromoCode" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

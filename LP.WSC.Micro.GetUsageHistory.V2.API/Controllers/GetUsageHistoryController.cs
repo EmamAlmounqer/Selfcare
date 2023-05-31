@@ -136,7 +136,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
                         }
                         else
                         {
-                            returnParam = opration.GetUsageHistoryDetails(planTypes, MSISDN, filterId);
+                            returnParam = opration.GetUsageHistoryDetails(planTypes, MSISDN, filterId, brand);
                         }
 
                         outParam.Add("returnParam", returnParam);
@@ -311,9 +311,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
             UsageSummaryPDFResponse PDFRespose = new UsageSummaryPDFResponse();
             string format = "pdf";
             string UsageSummaryName = "UsageSummaryFor_" + MSISDN + "." + format.ToLower();
-
+            string brand = HttpClientContext.Get("Virgin-Brand");
             GetUsageHistoryOperation opration = new GetUsageHistoryOperation();
-            PDFRespose = opration.DownloadUsageSummary(MSISDN);
+            PDFRespose = opration.DownloadUsageSummary(MSISDN, brand);
 
             var dataStream = new MemoryStream(PDFRespose.dataBytes);
             return new eUsageSummary(dataStream, Request, UsageSummaryName);

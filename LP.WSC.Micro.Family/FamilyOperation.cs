@@ -118,13 +118,19 @@ namespace LP.WSC.Micro.Family
             Registration reg = new Registration();
             Registration regUsingDeviceID = null;
             int RegistarionId = 0;
+            string Brand = "";
             booleanResult result = new booleanResult();
             RegexUtilities regUtil = new RegexUtilities();
             using (WSCEntities db = new WSCEntities())
             {
                 try
                 {
-
+                    if (HttpClientContext.Get("Virgin-Brand") != null && HttpClientContext.Get("Virgin-Brand") != "")
+                    {
+                        Brand = HttpClientContext.Get("Virgin-Brand");
+                    }
+                    else
+                        Brand = "Virgin";
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                     //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                     //int FatherRegidInt = int.Parse(FatherRegid);
@@ -144,6 +150,8 @@ namespace LP.WSC.Micro.Family
                     string process = "family_new_email_onboarding";
                     Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
                     dicSelectorConfig["OnBoardingSubflowName"] = process;
+                    dicSelectorConfig["Brand"] = Brand;
+                    
                     product = cleint.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
 
                     //customerDetails["FamilyMember"] = "true";

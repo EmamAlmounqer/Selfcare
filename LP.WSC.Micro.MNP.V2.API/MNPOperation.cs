@@ -148,6 +148,7 @@ namespace LP.WSC.Micro.MNP.V2.API
         {
             bool IfUserHasBookedNumber = false;
             string contactNumber = null;
+            string Brand = "";
             Registration UserRegistration = new Registration();
             string bookingCode = BookingCodeGenerator.GetBookingCode(MNPNumber.Substring(MNPNumber.Length - 7, 7));
             DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
@@ -155,6 +156,12 @@ namespace LP.WSC.Micro.MNP.V2.API
             bool IsPrimary = true;
             SubmitFormAndVerifyResponse Result = new SubmitFormAndVerifyResponse();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (HttpClientContext.Get("Virgin-Brand") != null && HttpClientContext.Get("Virgin-Brand") != "")
+            {
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            }
+            else
+                Brand = "Virgin";
             if (regId != 0)
             {
                 if (ContactNumber != null)
@@ -219,6 +226,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                         Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
                         Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
                         dicSelectorConfig["OnBoardingSubflowName"] = process;
+                        dicSelectorConfig["Brand"] = Brand;
                         product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
 
 

@@ -2086,15 +2086,15 @@ namespace LP.WSC.Micro.ExternalApisV2
             Promotion promotion = new Promotion();
             switch (promoDiscount.DiscountTypeID)
             {
-                case (int)PromoDiscountType.RefererCode:
+                case (int)DataContact.ExternalApis.PromoDiscountType.RefererCode:
                     promotion.Type = promoDiscount.Name;
                     promotion.Value = Convert.ToInt32(promoDiscount.PromotionPackID);
                     break;
-                case (int)PromoDiscountType.Recurring:
+                case (int)DataContact.ExternalApis.PromoDiscountType.Recurring:
                     promotion.Type = promoDiscount.Name;
                     promotion.Value = Convert.ToInt32(promoDiscount.PromotionPackID);
                     break;
-                case (int)PromoDiscountType.AmountDiscount:
+                case (int)DataContact.ExternalApis.PromoDiscountType.AmountDiscount:
                     using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
                     {
                         var resultCode = client.GetPromotionEquation((int)promoDiscount.PricingEquationID, out promotionequation);
@@ -2105,13 +2105,13 @@ namespace LP.WSC.Micro.ExternalApisV2
                                 switch (promotionequation.Type.ToLower())
                                 {
                                     case "percentage":
-                                        promotion.Type = PromotionType.DiscountEquation.ToString();
+                                        promotion.Type = DataContact.ExternalApis.PromotionType.DiscountEquation.ToString();
                                         break;
                                     case "fixedamount":
-                                        promotion.Type = PromotionType.DiscountEquation.ToString();
+                                        promotion.Type = DataContact.ExternalApis.PromotionType.DiscountEquation.ToString();
                                         break;
                                     default:
-                                        promotion.Type = PromotionType.FreePlan.ToString();
+                                        promotion.Type = DataContact.ExternalApis.PromotionType.FreePlan.ToString();
                                         break;
                                 }
                                 promotion.Value = (int)promoDiscount.PricingEquationID;
@@ -2831,9 +2831,9 @@ namespace LP.WSC.Micro.ExternalApisV2
         {
             responseCode = ResponseCode.Success;
             PaymentHistoryLogs response = new PaymentHistoryLogs();
-            response.PaymentHistory = new List<PaymentHistory>();
+            response.PaymentHistory = new List<DataContact.ExternalApis.PaymentHistory>();
             Core.wsPaymentGateWay.PaymentTransaction[] allPaymentTransactions;
-            PaymentHistory PaymentHistoryObj = new PaymentHistory();
+            DataContact.ExternalApis.PaymentHistory PaymentHistoryObj = new DataContact.ExternalApis.PaymentHistory();
             double TotalAmount = _zero;
             string MSISDN = string.Empty;
             List<LP.WSC.DataAccess.PlanType> plantypes = new List<DataAccess.PlanType>();
@@ -2861,7 +2861,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 {
                     if (Convert.ToDouble(item.Amount) > _zero)
                     {
-                        PaymentHistory paymentHistory = new PaymentHistory();
+                        DataContact.ExternalApis.PaymentHistory paymentHistory = new DataContact.ExternalApis.PaymentHistory();
                         paymentHistory.ServiceTypeDetails = null;
                         paymentHistory.Datetime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(Convert.ToDateTime(item.TransactionDateTime).ToUniversalTime().ToString()));
                         paymentHistory.Amount = Convert.ToDouble(item.Amount);
@@ -2894,7 +2894,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         foreach (PlanServices.SubscriptionPaymentsHistory item in SubscriptionHistory)
                         {
                             string GroupingKey = Guid.NewGuid().ToString();
-                            PaymentHistory paymentHistory = new PaymentHistory();
+                            DataContact.ExternalApis.PaymentHistory paymentHistory = new DataContact.ExternalApis.PaymentHistory();
                             paymentHistory.ServiceType = ePaymentMethodServiceType.Plans.ToString();
                             paymentHistory.Datetime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(Convert.ToDateTime(item.PaymentDate).ToUniversalTime().ToString()));
                             TotalAmount = TotalAmount + Convert.ToDouble(item.BalanceConsumption + item.CreditCardConsumption);
@@ -3013,7 +3013,7 @@ namespace LP.WSC.Micro.ExternalApisV2
         public CustomerPromoCodesResponse GetCustomerPromoCodes(string email, out ResponseCode responseCode)
         {
             CustomerPromoCodesResponse customerPromoCodesResponse = new CustomerPromoCodesResponse();
-            customerPromoCodesResponse.CustomerPromoCodes = new List<CustomerPromoCodes>();
+            customerPromoCodesResponse.CustomerPromoCodes = new List<DataContact.ExternalApis.CustomerPromoCodes>();
             using (WSCEntities db = new WSCEntities())
             {
                 if (!db.Registration.Any(p => p.Email == email && p.IsActive))
@@ -3027,7 +3027,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 {
                     foreach (Booked_Numbers number in numbers)
                     {
-                        customerPromoCodesResponse.CustomerPromoCodes.Add(new CustomerPromoCodes() { MSISDN = number.BookedNumber, PromoCodes = number.PromoCode.Code, PromotionID = number.PromotionID ?? 0 });
+                        customerPromoCodesResponse.CustomerPromoCodes.Add(new DataContact.ExternalApis.CustomerPromoCodes() { MSISDN = number.BookedNumber, PromoCodes = number.PromoCode.Code, PromotionID = number.PromotionID ?? 0 });
                     }
                 }
             }
@@ -5751,7 +5751,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         {
                             Results.CustomerDocuments.Add(new CustomerDocuments()
                             {
-                                Type = ((IdentityImageType)img.Type).ToString(),
+                                Type = ((DataContact.ExternalApis.IdentityImageType)img.Type).ToString(),
                                 DocumentId = img.Base64String
                             });
                         }
@@ -5944,11 +5944,11 @@ namespace LP.WSC.Micro.ExternalApisV2
                         DataAccess.DeviceProperty UserDeviceProperty = db.DeviceProperty.Where(x => _userDevice.Contains(x.DeviceId)).FirstOrDefault();
                         List<DataAccess.DeviceProperty> UserDeviceProperties = db.DeviceProperty.Where(x => x.DeviceId == UserDeviceProperty.DeviceId).ToList();
 
-                        Results.DeviceProperties = new List<DeviceProperty>();
+                        Results.DeviceProperties = new List<DataContact.ExternalApis.DeviceProperty>();
 
                         foreach (var Property in UserDeviceProperties)
                         {
-                            DeviceProperty _deviceProperty = new DeviceProperty();
+                            DataContact.ExternalApis.DeviceProperty _deviceProperty = new DataContact.ExternalApis.DeviceProperty();
                             _deviceProperty.Type = Property.Key;
                             _deviceProperty.Value = Property.Value;
                             Results.DeviceProperties.Add(_deviceProperty);
@@ -5979,12 +5979,12 @@ namespace LP.WSC.Micro.ExternalApisV2
             {
                 List<DataAccess.DeviceProperty> UserDeviceProperties = db.DeviceProperty.Where(x => x.DeviceId == deviceId).ToList();
 
-                Results.DeviceProperties = new List<DeviceProperty>();
+                Results.DeviceProperties = new List<DataContact.ExternalApis.DeviceProperty>();
                 if (UserDeviceProperties.Count != 0 && UserDeviceProperties != null)
                 {
                     foreach (var Property in UserDeviceProperties)
                     {
-                        DeviceProperty _deviceProperty = new DeviceProperty();
+                        DataContact.ExternalApis.DeviceProperty _deviceProperty = new DataContact.ExternalApis.DeviceProperty();
                         _deviceProperty.Type = Property.Key;
                         _deviceProperty.Value = Property.Value;
                         Results.DeviceProperties.Add(_deviceProperty);
@@ -6140,7 +6140,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 if (response.StatusCode == System.Net.HttpStatusCode.OK)
                 {
                     PaymentTransactionsLogs oPaymentTransactionsLogs = JsonConvert.DeserializeObject<PaymentTransactionsLogs>(response.Content);
-                    Response.PaymentTransaction = new List<PaymentTransactions>();
+                    Response.PaymentTransaction = new List<DataContact.ExternalApis.PaymentTransactions>();
                     foreach (var item in oPaymentTransactionsLogs.PaymentTransaction)
                     {
                         Response.PaymentTransaction.Add(item);

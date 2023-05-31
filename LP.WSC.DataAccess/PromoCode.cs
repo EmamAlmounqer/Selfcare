@@ -34,6 +34,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> BookedNumberId { get; set; }
         public Nullable<bool> IsRemovable { get; set; }
         public string Deeplink { get; set; }
+        public string Permission { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }

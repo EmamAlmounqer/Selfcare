@@ -1154,7 +1154,44 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     public class PackDetailsResponse : ReturnResponse
     {
         [DataMember]
-        public availablePacks packDetails { set; get; }
+        public string ID { set; get; }
+        [DataMember]
+        public string Code { set; get; }
+        [DataMember]
+        public int SubscriptionId { set; get; }
+        [DataMember]
+        public List<Services> Services { set; get; }
+        [DataMember]
+        public string Validity { set; get; }
+        [DataMember]
+        public decimal Price { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public int packagestatus { set; get; }
+        [DataMember]
+        public bool PausedRenewal { set; get; }
+        [DataMember]
+        public string ChargingType { set; get; }
+        [DataMember]
+        public string PackageType { set; get; }
+        [DataMember]
+        public double ValidityInDays { set; get; }
+        [DataMember]
+        public string packCode { get; set; }
+        [DataMember]
+        public List<string> Countries { set; get; }
+        [DataMember]
+        public List<string> Zones { set; get; }
+
+        [DataMember]
+        public bool? IsEligible { set; get; }
+
+        [DataMember]
+        public int? Weight { set; get; }
+
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
     }
 
     [Serializable]
