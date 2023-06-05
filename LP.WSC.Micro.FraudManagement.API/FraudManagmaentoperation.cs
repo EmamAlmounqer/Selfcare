@@ -139,7 +139,7 @@ namespace LP.WSC.Micro.FraudManagement.API
 
             /* if (!ReportedMSISDN.StartsWith(COUNTRY_CODE))*/
             ReportedMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportedMSISDN);
-            if (!ReportingMSISDN.StartsWith(COUNTRY_CODE)) ReportingMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportingMSISDN);
+            //if (!ReportingMSISDN.StartsWith(COUNTRY_CODE)) ReportingMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportingMSISDN);
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == ReportedMSISDN && p.Code == OTP && p.Status == 1);
             if (ChannelID.ToLower() == "web")
             {

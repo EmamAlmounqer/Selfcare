@@ -3926,10 +3926,13 @@ namespace LP.WSC.Core.Utilites
         IdentityVerified = 77,
 
         [EnumMember]
-        isfamily5gplanselected = 78,
+        is_family_broadband_plan_selected = 78,
         [EnumMember]
-        is5gplanselected = 79,
-       
+        is_broadband_plan_selected = 79,
+
+        [EnumMember]
+        plan_type_selected = 80,
+
 
 
 
