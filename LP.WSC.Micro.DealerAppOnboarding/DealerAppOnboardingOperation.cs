@@ -1526,6 +1526,11 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         response.Response = (new ValidationMsg())[ResponseCode.DummyIDShouldBeGreaterThanZero].Result;
                         return response;
                     }
+                    if (db.DealerAppReservePromo.Where(x => x.DummyID == DummyID).Count() > 0)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.DummyIDShouldBeUnique].Result;
+                        return response;
+                    }
                     if (promoCode == null)
                     {
                         response.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result; ;

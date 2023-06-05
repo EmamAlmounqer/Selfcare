@@ -2965,6 +2965,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-527")]
         TheReservationAlreadyExist,
 
+        [Description("Dummy ID should be unique.")]
+        [WSCEnumAttribute("-528")]
+        DummyIDShouldBeUnique,
+
     }
     
 
