@@ -1459,7 +1459,7 @@ namespace LP.WSC.Micro.Offers.Api
             db.SaveChanges();
         }
 
-        public void vUpdateUserSelectedPlan(UserSelectedPlan oUserSelectedPlan, int RegId, string PromotionId, WSCEntities db)
+        public void vUpdateUserSelectedPlan(UserSelectedPlan oUserSelectedPlan, int RegId, string PromotionId,  WSCEntities db)
         {
             if (oUserSelectedPlan != null)
             {
