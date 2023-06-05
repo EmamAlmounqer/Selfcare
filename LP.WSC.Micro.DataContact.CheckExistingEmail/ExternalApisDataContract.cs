@@ -138,6 +138,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public List<ExtraPromoCode> ExtraPromoCode { get; set; }
+        [DataMember]
+        public string Permission { get; set; }
     }
 
     [Serializable]

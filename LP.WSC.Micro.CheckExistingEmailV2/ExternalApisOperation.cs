@@ -37,7 +37,8 @@ namespace LP.WSC.Micro.ExternalApisV2
                         PluginID = a.PromoID,
                         StatusID = a.Status,
                         StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status),
-                        Deeplink = a.Deeplink
+                        Deeplink = a.Deeplink,
+                        Permission =a.Permission
 
                     };
 
