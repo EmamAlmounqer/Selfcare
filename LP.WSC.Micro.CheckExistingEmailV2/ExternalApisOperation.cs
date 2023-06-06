@@ -242,6 +242,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                             }
                         }
+                        entity.Permission = promoCode.Permission;
                         db.SaveChanges();
                         result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }
