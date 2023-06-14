@@ -539,6 +539,7 @@
   <xs:element name="SubscriptionRecommendedPlans" nillable="true" type="tns:SubscriptionRecommendedPlans" />
   <xs:complexType name="NextRenewalDetails">
     <xs:sequence>
+      <xs:element minOccurs="0" name="AllowChangePlan" type="xs:boolean" />
       <xs:element minOccurs="0" name="AutomaticResumeDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="CardPaymentSupport" type="tns:eCardPaymentSupport" />
       <xs:element minOccurs="0" name="ContractRemainingRenewal" type="xs:int" />
@@ -1968,19 +1969,6 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PlanPricePerProduct" nillable="true" type="tns:PlanPricePerProduct" />
-  <xs:complexType name="ArrayOfEligibileContentServices">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="EligibileContentServices" nillable="true" type="tns:EligibileContentServices" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ArrayOfEligibileContentServices" nillable="true" type="tns:ArrayOfEligibileContentServices" />
-  <xs:complexType name="EligibileContentServices">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="IsSelected" type="xs:boolean" />
-      <xs:element minOccurs="0" name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="EligibileContentServices" nillable="true" type="tns:EligibileContentServices" />
   <xs:complexType name="ArrayOfRetryRenewSubscription">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="RetryRenewSubscription" nillable="true" type="tns:RetryRenewSubscription" />
@@ -1997,6 +1985,19 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="RetryRenewSubscription" nillable="true" type="tns:RetryRenewSubscription" />
+  <xs:complexType name="ArrayOfEligibileContentServices">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="EligibileContentServices" nillable="true" type="tns:EligibileContentServices" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfEligibileContentServices" nillable="true" type="tns:ArrayOfEligibileContentServices" />
+  <xs:complexType name="EligibileContentServices">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IsSelected" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EligibileContentServices" nillable="true" type="tns:EligibileContentServices" />
   <xs:complexType name="ManageSubscriptionsRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />

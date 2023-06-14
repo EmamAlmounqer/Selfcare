@@ -572,7 +572,7 @@ namespace LP.WSC.Micro.Family.V2
             booked_numbers.BookingExpiryDate = InitialexpiryDate;
             booked_numbers.Email = Email;
             booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
-            booked_numbers.VanityLevelId = vanityDetails.Id /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
+            booked_numbers.VanityLevelId = vanityDetails == null ? 0 : vanityDetails.Id /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
             booked_numbers.Language = lang;
             booked_numbers.ProductCode = productcodes.FirstOrDefault();
 
@@ -786,7 +786,7 @@ namespace LP.WSC.Micro.Family.V2
                                     {
                                         bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
                                         if (!_redeemed)
-                                            Customeroffer.BookedNumberId = booked_id;                                     
+                                            Customeroffer.BookedNumberId = booked_id;
                                     }
                                     else
                                     {
@@ -812,7 +812,7 @@ namespace LP.WSC.Micro.Family.V2
                                         {
                                             bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
                                             if (!_redeemed)
-                                                Customeroffer.BookedNumberId = booked_id;                                           
+                                                Customeroffer.BookedNumberId = booked_id;
                                         }
                                         else
                                         {
@@ -936,7 +936,8 @@ namespace LP.WSC.Micro.Family.V2
             }
 
             //------------------------------------------------------------------------------------------------------------------------
-            Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.ServicePaymentId != null && x.ServicePayment.IsConfirmed == true && x.VanityLevelId == vanityDetails.Id && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
+            int vanityId = vanityDetails != null ? vanityDetails.Id : 0;
+            Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.ServicePaymentId != null && x.ServicePayment.IsConfirmed == true && x.VanityLevelId == vanityId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
             if (paidNumber != null && !(db.Booked_Numbers.Any(x => x.ServicePaymentId == paidNumber.ServicePaymentId && x.ReservationStatus == 3)))
             {
                 var plan = db.UserSelectedPlan.FirstOrDefault(x => x.ServicePaymentId == paidNumber.ServicePaymentId);
@@ -946,7 +947,7 @@ namespace LP.WSC.Micro.Family.V2
                     booked_numbers.ServicePaymentId = paidNumber.ServicePaymentId;
                     VanityLevels vanitylevels = new VanityLevels();
                     string commitPeriod = "";
-                    commitPeriod = vanityDetails.CommitPeriod;
+                    commitPeriod = vanityDetails != null ? vanityDetails.CommitPeriod : "";
                     booked_numbers.CommitReservationTime = DateTime.Now;
                     DateTime commitexpiryDate = Intervalfun(commitPeriod);
                     booked_numbers.BookingExpiryDate = commitexpiryDate;

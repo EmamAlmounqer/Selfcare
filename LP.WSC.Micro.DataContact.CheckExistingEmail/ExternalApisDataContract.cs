@@ -138,6 +138,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public List<ExtraPromoCode> ExtraPromoCode { get; set; }
+        [DataMember]
+        public string Permission { get; set; }
     }
 
     [Serializable]
@@ -2684,6 +2686,16 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     public class RedeemDealerAppPromoCodeResponse : ReturnResponse
     {
 
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetCustomerContactNumberResponse : ReturnResponse
+    {
+        [DataMember]
+        public string ContactNumber { get; set; }
+        [DataMember]
+        public string Email { get; set; }
     }
 }
 

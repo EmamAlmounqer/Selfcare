@@ -22,7 +22,8 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
 {
     internal class InAppChatOperation : OperationBase
     {
-        private static string _ChatBasePath = ConfigurationManager.AppSettings["ChatBasePath"];
+        private static string _VMChatBasePath = ConfigurationManager.AppSettings["VirginChatBasePath"];
+        private static string _FMChatBasePath = ConfigurationManager.AppSettings["FriendiChatBasePath"];
 
         private static string _CheckAgentAvailabilityBasePath = ConfigurationManager.AppSettings["CheckAgentAvailabilityBasePath"];
         private static string _genesys_Param_name = ConfigurationManager.AppSettings["genesys_Param_name"];
@@ -103,10 +104,26 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                         }
                     }
                     //----------------------------------
+                    //--------------Check brand--------------//---------------------------------------
+                    string Brand = null;
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                        Brand = HttpClientContext.Get("Virgin-Brand");
+                    else
+                    {
+                        if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                            Brand = HttpClientContext.Get("Brand");
+                    }
+                    if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
+                    else Brand = "virgin";
+                    //------------------------------------------------------------------------------------
+
 
                     ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
                     var requestChatResult = new RequestChatResponse();
-                    var requsetChatClient = new RestClient(_ChatBasePath);
+                    var requsetChatClient = new RestClient(_VMChatBasePath);
+                    if (Brand == "friendi")
+                        requsetChatClient = new RestClient(_FMChatBasePath);
+
                     var requsetChatRequest = new RestRequest(Method.POST);
                     requsetChatRequest.AddHeader("Content-Type", "application/x-www-form-urlencoded");
                     requsetChatRequest.AddParameter("firstname", firstname);
@@ -119,7 +136,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                     requsetChatRequest.AddParameter("userDataKey2", userDataKey2);
                     requsetChatRequest.AddParameter("userDataValue2", userDataValue2);
 
-                    if(numberdetails!=null)
+                    if (numberdetails != null)
                         requsetChatRequest.AddParameter("PhoneNumber", numberdetails.BookedNumber);
                     IRestResponse requsetChatResponse = requsetChatClient.Execute(requsetChatRequest);
                     if (requsetChatResponse.IsSuccessful)
@@ -134,7 +151,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                             msgIndex = requestChatResult.nextPosition,
                             nextRefreshTimestamp = DateTime.Now.AddMinutes(1),
                             secureKey = requestChatResult.secureKey,
-                                                       
+
                         };
                         SetCacheUsingRedis(_CacheHost, _Cachekey, _CacheData);
                         requestChatResult.Response.IsSuccess = true;
@@ -195,7 +212,21 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             }
 
             ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
-            var RefreshPath = _ChatBasePath + _chatId + _RefreshChatAPIURL;
+            //--------------Check brand--------------//---------------------------------------
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
+            else Brand = "virgin";
+            //------------------------------------------------------------------------------------
+            var RefreshPath = _VMChatBasePath + _chatId + _RefreshChatAPIURL;
+            if (Brand == "friendi")
+                RefreshPath = _FMChatBasePath + _chatId + _RefreshChatAPIURL;
             var refreshChatResult = new RefreshChatResponse();
             var refreshChatClient = new RestClient(RefreshPath);
             var refreshChatRequest = new RestRequest(Method.POST);
@@ -245,7 +276,21 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             }
 
             ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
-            var DisconnectPath = _ChatBasePath + _chatId + _DeleteSessionAPIURL;
+            //--------------Check brand--------------//---------------------------------------
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
+            else Brand = "virgin";
+            //------------------------------------------------------------------------------------
+            var DisconnectPath = _VMChatBasePath + _chatId + _DeleteSessionAPIURL;
+            if (Brand == "friendi")
+                DisconnectPath = _FMChatBasePath + _chatId + _DeleteSessionAPIURL;
             var disconnectChatResult = new DisconnectResponse();
             var disconnectClient = new RestClient(DisconnectPath);
             var disconnectRequest = new RestRequest(Method.POST);

@@ -2007,7 +2007,7 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     if (promoCode == null)
                     {
-                        response.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;;
+                        response.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result; ;
                         return response;
                     }
                     var promoCodeData = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
@@ -2070,7 +2070,7 @@ namespace LP.WSC.Micro.ExternalApis
                     }
 
                     numberOfRedeemedPromotion = db.RedeemedPromotion.Where(x => x.PromoCodeID == promoCodeData.ID).Count();
-               
+
                     promoForLatersCount = db.PromoForLater
                         .Where(x => (x.IsReserved == true && x.PromoCodeID == promoCodeData.ID) && !db.RedeemedPromotion.Any(y => y.RegID == x.RegID && y.PromoCodeID == promoCodeData.ID && x.BookedNumberID == y.BookedNumberID))
                         .Count();
@@ -2192,6 +2192,47 @@ namespace LP.WSC.Micro.ExternalApis
             ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
 
             return ExpiryreservationDate;
+        }
+
+
+        public GetCustomerContactNumberResponse GetCustomerContactNumber(string MSISDN)
+        {
+            GetCustomerContactNumberResponse response = new GetCustomerContactNumberResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (string.IsNullOrEmpty(MSISDN))
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return response;
+                }
+
+                //---------------------number details------------
+                Booked_Numbers numbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                if (numbersDetails == null)
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return response;
+                }
+
+                //---------------------
+
+                //---------------------------CustomerContactInfo
+                CustomerContactInfo ContactInfo = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == numbersDetails.RegId);
+                if(ContactInfo!=null)
+                {
+                    response.ContactNumber = ContactInfo.ContactNumber;
+                    response.Email = numbersDetails.Email;
+
+                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return response;
+                }
+                else
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.ThereIsNoContactNumber].Result;
+                    return response;
+                }
+            }
+
         }
 
         #endregion

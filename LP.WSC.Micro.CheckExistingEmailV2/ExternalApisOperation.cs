@@ -37,7 +37,8 @@ namespace LP.WSC.Micro.ExternalApisV2
                         PluginID = a.PromoID,
                         StatusID = a.Status,
                         StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status),
-                        Deeplink = a.Deeplink
+                        Deeplink = a.Deeplink,
+                        Permission =a.Permission
 
                     };
 
@@ -241,6 +242,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                             }
                         }
+                        entity.Permission = promoCode.Permission;
                         db.SaveChanges();
                         result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }

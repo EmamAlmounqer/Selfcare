@@ -3917,12 +3917,26 @@ namespace LP.WSC.Core.Utilites
         OCRSubmitted = 70,
         [EnumMember]
         SignatureSubmitted = 71,
+
         [EnumMember]
         AddressSubmitted = 72,
         [EnumMember]
         NumberPaymentPending = 76,
         [EnumMember]
-        IdentityVerified = 77
+        IdentityVerified = 77,
+
+        [EnumMember]
+        is_family_broadband_plan_selected = 78,
+        [EnumMember]
+        is_broadband_plan_selected = 79,
+
+        [EnumMember]
+        plan_type_selected = 80,
+
+
+
+
+
 
     }
     public enum ScannedDocumentPageID

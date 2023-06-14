@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.FamilyOffers
     public class FamilyOffersOperation : OperationBase
     {
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
-        public FamilyOffersListResponse OffersList(string MSISDN)
+        public FamilyOffersListResponse OffersList(string MSISDN,bool Is5G)
         {
             FamilyOffersListResponse Response = new FamilyOffersListResponse();
             ResponseCode responseCode;
@@ -38,7 +38,12 @@ namespace LP.WSC.Micro.FamilyOffers
                 CustomerAgeRange pendingNumber = null;
                 using (WSCEntities db = new WSCEntities())
                 {
-                    List<OffersDetail> OffersList = db.OffersDetail.ToList();
+                    List<OffersDetail> OffersList = null;
+                    if (Is5G==false)
+                     OffersList = db.OffersDetail.Where(x=>x.PreRequisite!="5G").ToList();
+                    else
+                        OffersList = db.OffersDetail.Where(x => x.PreRequisite == "5G").ToList();
+
                     if (MSISDN != null)
                     {
                         if (!MSISDN.StartsWith(COUNTRY_CODE))

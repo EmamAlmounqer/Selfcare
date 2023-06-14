@@ -2928,6 +2928,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7294")]
         RefereeOlderThanReferrer,
 
+        [Description("No Available 5G numbers")]
+        [WSCEnumAttribute("-7295")]
+        NoAvailable5Gnumbers,
+
         [Description("Cutomer reached the maximum number of standalone subscriptions")]
         [WSCEnumAttribute("-183")]
         CutomerReachedMaxNumberOfStandaloneSubscriptions,
@@ -2960,6 +2964,10 @@ namespace LP.WSC.Core.General
         [Description("The reservation already exist.")]
         [WSCEnumAttribute("-527")]
         TheReservationAlreadyExist,
+
+        [Description("Dummy ID should be unique.")]
+        [WSCEnumAttribute("-528")]
+        DummyIDShouldBeUnique,
 
     }
     
