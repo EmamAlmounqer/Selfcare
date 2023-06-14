@@ -1270,6 +1270,9 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.ResponseResult ResponseField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -1277,6 +1280,112 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.ResponseResult Response {
+            get {
+                return this.ResponseField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ResponseField, value) != true)) {
+                    this.ResponseField = value;
+                    this.RaisePropertyChanged("Response");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
+    [System.SerializableAttribute()]
+    public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ErrorMessageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSuccessField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SuccessMessageField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((this.CodeField.Equals(value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ErrorMessage {
+            get {
+                return this.ErrorMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ErrorMessageField, value) != true)) {
+                    this.ErrorMessageField = value;
+                    this.RaisePropertyChanged("ErrorMessage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSuccess {
+            get {
+                return this.IsSuccessField;
+            }
+            set {
+                if ((this.IsSuccessField.Equals(value) != true)) {
+                    this.IsSuccessField = value;
+                    this.RaisePropertyChanged("IsSuccess");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SuccessMessage {
+            get {
+                return this.SuccessMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SuccessMessageField, value) != true)) {
+                    this.SuccessMessageField = value;
+                    this.RaisePropertyChanged("SuccessMessage");
+                }
             }
         }
         
@@ -1364,7 +1473,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.ResponseResult ResponseField;
+        private LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.ResponseResult1 ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1377,7 +1486,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.ResponseResult Response {
+        public LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.ResponseResult1 Response {
             get {
                 return this.ResponseField;
             }
@@ -1403,7 +1512,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/DocumentsGenerator")]
     [System.SerializableAttribute()]
-    public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class ResponseResult1 : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -1916,6 +2025,12 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
         private LP.WSC.Micro.DataContract.GetUsageHistory.Data_Details[] DataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DataContract.GetUsageHistory.SMS_INT_Details[] INTSMSField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.DataContract.GetUsageHistory.Calls_INT_Details[] IntCallsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.DataContract.GetUsageHistory.SMS_Details[] SMSField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -1950,6 +2065,32 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
                 if ((object.ReferenceEquals(this.DataField, value) != true)) {
                     this.DataField = value;
                     this.RaisePropertyChanged("Data");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DataContract.GetUsageHistory.SMS_INT_Details[] INTSMS {
+            get {
+                return this.INTSMSField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.INTSMSField, value) != true)) {
+                    this.INTSMSField = value;
+                    this.RaisePropertyChanged("INTSMS");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.DataContract.GetUsageHistory.Calls_INT_Details[] IntCalls {
+            get {
+                return this.IntCallsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IntCallsField, value) != true)) {
+                    this.IntCallsField = value;
+                    this.RaisePropertyChanged("IntCalls");
                 }
             }
         }

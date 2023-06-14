@@ -30,7 +30,12 @@ namespace LP.WSC.Micro.Promotion.API.v2
         private string Currency = System.Configuration.ConfigurationManager.AppSettings["Currency"];
         private string AppBonus_Credit = System.Configuration.ConfigurationManager.AppSettings["AppBonus_Credit"].ToString();
         private string STW_RO1 = System.Configuration.ConfigurationManager.AppSettings["STW_RO1"].ToString();
+        private string TopupBonusAdjustmentReason = System.Configuration.ConfigurationManager.AppSettings["TopupBonusAdjustmentReason"].ToString();
+        private string CashBackAdjustmentReason = System.Configuration.ConfigurationManager.AppSettings["CashBackAdjustmentReason"].ToString();
+        private string TopupBonusPercent = System.Configuration.ConfigurationManager.AppSettings["TopupBonusPercent"].ToString();
+        private string CashBackPercent = System.Configuration.ConfigurationManager.AppSettings["CashBackPercent"].ToString();
         private bool AllowedPreprodEvent = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["AllowedPreprodEvent"]);
+        private int ExpiryInDays = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryInDays"]);
         private int MGMExpiryPeriodInMin = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MGMExpiryPeriodInMin"]);
 
 
@@ -270,8 +275,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                 }
 
-                PromoCode PromoDetails = db.PromoCode.Include("ExtraPromoCode").FirstOrDefault(x => x.Code == Code);
-
+                PromoCode PromoDetails = db.PromoCode.Include("ExtraPromoCode").FirstOrDefault(x => x.Code == Code && x.ExpiryDate >= DateTime.Now);
                 if (PromoDetails != null)
                 {
                     if (db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == PromoDetails.ID) >= PromoDetails.MaxNumberOfUses && PromoDetails.MaxNumberOfUses != 0 && PromoDetails.MaxNumberOfUses != -1)
@@ -286,9 +290,10 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     {
                         isChildRedeemedPromotion = db.RedeemedPromotion.Any(x => x.PromoCodeID == PromoDetails.ID && x.RegID == oCustomerAgeRange.SubRegId);
                     }
+                    //#1
                     PromoForLater IfHadpromo = db.PromoForLater.FirstOrDefault(x => x.RegID == regId);
                     foreach (var code in db.PromoForLater.Where(x => x.RegID == regId && x.PromoCodeID != PromoDetails.ID).ToList())
-                    {
+                    {                      
                         var promocode = db.PromoCode.Include("ExtraPromoCode").FirstOrDefault(x => x.ID == code.PromoCodeID);
                         var oCustomersOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == regId && x.PromotionId == promocode.PromoID && x.PluginCode == promocode.PluginCode);
                         if (oCustomersOffers != null)
@@ -343,6 +348,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                     else if (IfHadpromo != null && !isChildRedeemedPromotion)
                     {
+                        //#2
                         IfHadpromo.BookedNumberID = BookedNumberDetails?.ID ?? 0;
                         IfHadpromo.PromoCodeID = PromoDetails.ID;
                         IfHadpromo.RegID = regId;
@@ -380,7 +386,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 }
                 else
                 {
-                    Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                    Result.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
                     return Result;
                 }
 
@@ -1155,7 +1161,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 {
                     if (item.eventTypeField == NobillCommunicator.eEventType.adjustments.ToString())
                     {
-                        PromoHistory.Add(new GetAdjustmentDetails_Result() { additional_info = item.amountField, amount = Convert.ToDecimal(item.amountField), /*duration = Convert.ToInt32(item.durationField),*/ timestamp = Convert.ToDateTime(item.dateTimeOrdering), msisdn = item.phoneNumberField, internalreferenceid = item.InternalReferenceId/*, countertypename = item.CounterTypeName*/, adjustmenttype = item.adjustmentTypeField, adjustment_reason = item.adjustmentReasonField, accessmethod = item.TransactionGroupingKey });
+                        PromoHistory.Add(new GetAdjustmentDetails_Result() { additional_info = item.amountField, amount = !string.IsNullOrEmpty(item.amountField) ? Convert.ToDecimal(item.amountField) : 0, /*duration = Convert.ToInt32(item.durationField),*/ timestamp = Convert.ToDateTime(item.dateTimeOrdering), msisdn = item.phoneNumberField, internalreferenceid = item.InternalReferenceId/*, countertypename = item.CounterTypeName*/, adjustmenttype = item.adjustmentTypeField, adjustment_reason = item.adjustmentReasonField, accessmethod = item.TransactionGroupingKey });
                     }
                 }
                 // --------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1214,9 +1220,17 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         totalAmount += reward.Amount;
                         Response.Rewards.Add(reward);
                     }
+                    else if (promo.adjustment_reason == CashBackAdjustmentReason || promo.adjustment_reason == TopupBonusAdjustmentReason)
+                    {
+                        reward.Amount = Convert.ToDouble(promo.amount);
+                        reward.Datetime = promo.timestamp.ToWSCFormat();
+                        reward.Percentage = promo.adjustment_reason == CashBackAdjustmentReason ? Convert.ToDouble(CashBackPercent) : promo.adjustment_reason == TopupBonusAdjustmentReason ? Convert.ToDouble(TopupBonusPercent) : 0;
+                        reward.Type = promo.adjustment_reason;
+                        reward.ExpiryDate = Convert.ToDateTime(promo.timestamp).AddDays(ExpiryInDays).ToWSCFormat();
 
-
-
+                        totalAmount += Convert.ToDouble(promo.amount);
+                        Response.Rewards.Add(reward);
+                    }
                 }
                 totalAmount = Math.Round(totalAmount, 2);
                 Response.TotalRewards = totalAmount;

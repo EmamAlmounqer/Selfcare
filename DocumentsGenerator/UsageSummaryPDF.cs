@@ -29,6 +29,7 @@ namespace DocumentsGenerator
         private static string _phoneNumberIcon = ConfigurationManager.AppSettings["phoneNumberIcon"];
         private static string _homeIcon = ConfigurationManager.AppSettings["homeIcon"];
         private static string _headerImg = ConfigurationManager.AppSettings["headerImg"];
+        private static string _FriendiheaderImg = ConfigurationManager.AppSettings["FriendiheaderImg"];
         private static string _headerImgAR = ConfigurationManager.AppSettings["headerImg_AR"];
         private static string _Arabic = ConfigurationManager.AppSettings["Arabic"];
 
@@ -1048,7 +1049,7 @@ namespace DocumentsGenerator
                 #endregion ---------Fonts----------
                 #region ---------Header----------
 
-                iTextSharp.text.Image headerImg = iTextSharp.text.Image.GetInstance(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_headerImg));
+                iTextSharp.text.Image headerImg = iTextSharp.text.Image.GetInstance(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_FriendiheaderImg));
                 headerImg.ScalePercent(50f);
                 headerImg.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 headerImg.BorderWidth = 10f;
@@ -1178,9 +1179,19 @@ namespace DocumentsGenerator
 
                 if (UsageSummaryPDFData.Calls != null)
                 {
-
-
                     foreach (var record in UsageSummaryPDFData.Calls)
+                    {
+                        AddEmtyDetailsCell(Callstable, "", false, false, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(Callstable, record.Destination.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(Callstable, record.Timestamp == null ? string.Empty : record.Timestamp, true, true, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(Callstable, record.Duration.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(Callstable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+
+                    }
+                }
+                if (UsageSummaryPDFData.IntCalls != null)
+                {
+                    foreach (var record in UsageSummaryPDFData.IntCalls)
                     {
                         AddEmtyDetailsCell(Callstable, "", false, false, PdfPCell.ALIGN_CENTER);
                         AddDetailsCell(Callstable, record.Destination.ToString(), true, true, PdfPCell.ALIGN_CENTER);
@@ -1250,9 +1261,17 @@ namespace DocumentsGenerator
                         AddDetailsCell(SMSstable, record.Destination.ToString(), true, true, PdfPCell.ALIGN_CENTER);
                         AddDetailsCell(SMSstable, record.Timestamp == null ? string.Empty : record.Timestamp, true, true, PdfPCell.ALIGN_CENTER);
                         AddDetailsCell(SMSstable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                    }
+                }
+                if (UsageSummaryPDFData.INTSMS != null)
+                {
+                    foreach (var record in UsageSummaryPDFData.INTSMS)
+                    {
 
-
-
+                        AddEmtyDetailsCell(SMSstable, "", false, false, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(SMSstable, record.Destination.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(SMSstable, record.Timestamp == null ? string.Empty : record.Timestamp, true, true, PdfPCell.ALIGN_CENTER);
+                        AddDetailsCell(SMSstable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
                     }
                 }
                 document.Add(SMSstable);
