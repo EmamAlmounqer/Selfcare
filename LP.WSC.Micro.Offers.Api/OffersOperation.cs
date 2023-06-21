@@ -74,7 +74,7 @@ namespace LP.WSC.Micro.Offers.Api
                         if (Is5G == false)
                         {
 
-                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.Where(x=>x.PreRequisite!="5G").ToList();
+                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.Where(x => x.PreRequisite != "5G").ToList();
 
 
 
@@ -448,8 +448,8 @@ namespace LP.WSC.Micro.Offers.Api
 
                             if (lstApplayedOffer != null && lstApplayedOffer.Count() > 0)
                             {
-                                if (lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId && (x.PluginCode == Offer.PluginCode|| string.IsNullOrWhiteSpace(x.PluginCode)  )) != null && lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId && (x.PluginCode == Offer.PluginCode || string.IsNullOrWhiteSpace(x.PluginCode))).Count() > 0)
-                                { 
+                                if (lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId && (x.PluginCode == Offer.PluginCode || string.IsNullOrWhiteSpace(x.PluginCode))) != null && lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId && (x.PluginCode == Offer.PluginCode || string.IsNullOrWhiteSpace(x.PluginCode))).Count() > 0)
+                                {
                                     _IsApplied = true;
                                 }
                                 else
@@ -1459,11 +1459,19 @@ namespace LP.WSC.Micro.Offers.Api
             db.SaveChanges();
         }
 
-        public void vUpdateUserSelectedPlan(UserSelectedPlan oUserSelectedPlan, int RegId, string PromotionId,  WSCEntities db)
+        public void vUpdateUserSelectedPlan(UserSelectedPlan oUserSelectedPlan, int RegId, string PromotionId, WSCEntities db)
         {
             if (oUserSelectedPlan != null)
             {
-                oUserSelectedPlan.PromotionIDs = PromotionId;
+                if (oUserSelectedPlan.PromotionIDs != null)
+                {
+                    List<string> offers = oUserSelectedPlan.PromotionIDs.ToStringList();
+                    if (!offers.Contains(PromotionId))
+                        oUserSelectedPlan.PromotionIDs = oUserSelectedPlan.PromotionIDs + ',' + PromotionId;
+                }
+
+                else
+                    oUserSelectedPlan.PromotionIDs = PromotionId;
                 db.SaveChanges();
             }
         }

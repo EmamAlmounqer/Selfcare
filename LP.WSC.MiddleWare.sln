@@ -892,7 +892,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.AutoRechargeDe
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContact.DealerAppOnboarding", "LP.WSC.Micro.DataContact.DealerAppOnboarding\LP.WSC.Micro.DataContact.DealerAppOnboarding.csproj", "{A0B7F68E-E2D6-44E2-8838-D9B00BD65A93}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DealerAppOnboarding", "LP.WSC.Micro.DealerAppOnboarding\LP.WSC.Micro.DealerAppOnboarding.csproj", "{39A3AB78-F565-4636-9168-5965C94E3463}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.cc", "LP.WSC.Micro.DealerAppOnboarding\LP.WSC.Micro.cc.csproj", "{39A3AB78-F565-4636-9168-5965C94E3463}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UserIdentity", "UserIdentity", "{2E817F41-22AE-4D6F-9BB4-DCF18E1C514F}"
 EndProject
@@ -20280,8 +20280,8 @@ Global
 		{9FCABB27-F542-4AE7-A1DA-D7381B759E33} = {A31C37B3-8914-4214-9E9A-1F6187E10FFD}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
 	EndGlobalSection
 EndGlobal

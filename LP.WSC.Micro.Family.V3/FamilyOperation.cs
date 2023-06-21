@@ -108,6 +108,8 @@ namespace LP.WSC.Micro.Family.V3
                                                     response = client.Execute(request);
                                                     ReservationResponse Reserveresult = JsonConvert.DeserializeObject<ReservationResponse>(response.Content);
 
+                                                    oCustomerAgeRange= db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == MainRegId);
+
                                                     //----------------Reserve 5G Numbers -----------------------------------------//
                                                 }
                                                 else
@@ -166,6 +168,8 @@ namespace LP.WSC.Micro.Family.V3
                                             response = client.Execute(request);
                                             ReservationResponse Reserveresult = JsonConvert.DeserializeObject<ReservationResponse>(response.Content);
 
+                                            oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == MainRegId);
+
                                             //----------------Reserve 5G Numbers -----------------------------------------//
 
 
@@ -223,7 +227,20 @@ namespace LP.WSC.Micro.Family.V3
                                                 db.UserSelectedPlan.Add(UserSelectedPlanobj);
                                                 //oBooked_Numbers.ProductCode = productCode;
                                                 if (oCustomerAgeRange.Booked_Numbers != null)
-                                                    oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+                                                {
+                                                    if (oCustomerAgeRange.Booked_Numbers.ReservationStatus == 1 || oCustomerAgeRange.Booked_Numbers.ReservationStatus == 3)
+                                                        oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+                                                    else
+                                                    {
+                                                        Booked_Numbers usernumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == MainRegId && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 && x.BookingStatus != 1)));
+                                                        if (usernumbers != null)
+                                                        {
+                                                            oCustomerAgeRange.BookedNumberId = usernumbers.ID;
+                                                            usernumbers.ProductCode = productCode;
+                                                        }
+                                                    }
+                                                }
+
                                                 db.SaveChanges();
                                                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                             }
@@ -235,7 +252,20 @@ namespace LP.WSC.Micro.Family.V3
                                             {
                                                 vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes, productCode);
                                                 //oBooked_Numbers.ProductCode = productCode;
-                                                oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+                                                if (oCustomerAgeRange.Booked_Numbers != null)
+                                                {
+                                                    if (oCustomerAgeRange.Booked_Numbers.ReservationStatus == 1 || oCustomerAgeRange.Booked_Numbers.ReservationStatus == 3)
+                                                        oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+                                                    else
+                                                    {
+                                                        Booked_Numbers usernumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == MainRegId && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 && x.BookingStatus != 1)));
+                                                        if (usernumbers != null)
+                                                        {
+                                                            oCustomerAgeRange.BookedNumberId = usernumbers.ID;
+                                                            usernumbers.ProductCode = productCode;
+                                                        }
+                                                    }
+                                                }
                                                 db.SaveChanges();
                                                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                             }
@@ -252,8 +282,20 @@ namespace LP.WSC.Micro.Family.V3
                                                 ProductCode = productCode,
                                             };
                                             db.UserSelectedPlan.Add(UserSelectedPlanobj);
-                                            if (oBooked_Numbers != null && !(oBooked_Numbers != null && oBooked_Numbers.ReservationStatus == 3 && oBooked_Numbers.BookingStatus == 1))
-                                                oBooked_Numbers.ProductCode = productCode;
+                                            if (oCustomerAgeRange.Booked_Numbers != null)
+                                            {
+                                                if (oCustomerAgeRange.Booked_Numbers.ReservationStatus == 1 || oCustomerAgeRange.Booked_Numbers.ReservationStatus == 3)
+                                                    oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+                                                else
+                                                {
+                                                    Booked_Numbers usernumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == MainRegId && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 && x.BookingStatus != 1)));
+                                                    if (usernumbers != null)
+                                                    {
+                                                        oCustomerAgeRange.BookedNumberId = usernumbers.ID;
+                                                        usernumbers.ProductCode = productCode;
+                                                    }
+                                                }
+                                            }
                                             db.SaveChanges();
                                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                             //vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes);
@@ -264,6 +306,20 @@ namespace LP.WSC.Micro.Family.V3
                                     else
                                     {
                                         vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes, productCode);
+                                        if (oCustomerAgeRange.Booked_Numbers != null)
+                                        {
+                                            if (oCustomerAgeRange.Booked_Numbers.ReservationStatus == 1 || oCustomerAgeRange.Booked_Numbers.ReservationStatus == 3)
+                                                oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+                                            else
+                                            {
+                                                Booked_Numbers usernumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == MainRegId && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 && x.BookingStatus != 1)));
+                                                if (usernumbers != null)
+                                                {
+                                                    oCustomerAgeRange.BookedNumberId = usernumbers.ID;
+                                                    usernumbers.ProductCode = productCode;
+                                                }
+                                            }
+                                        }
                                         db.SaveChanges();
                                         Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                     }
@@ -285,7 +341,7 @@ namespace LP.WSC.Micro.Family.V3
                                         BookedNumberId = ChildNumber?.ID
                                     };
                                     db.UserSelectedPlan.Add(UserSelectedPlanobj);
-                                    oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+                                    ChildNumber.ProductCode = productCode;
                                     db.SaveChanges();
                                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
@@ -441,8 +497,21 @@ namespace LP.WSC.Micro.Family.V3
                                             if (registration != null)
                                                 registration.ProductCode = productCode;
                                             Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.ID == oUserSelectedPlan.BookedNumberId);
-                                            //oBooked_Numbers.ProductCode = productCode;
-                                            oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+                                            oBooked_Numbers.ProductCode = productCode;
+                                            if (oCustomerAgeRange.Booked_Numbers != null)
+                                            {
+                                                if (oCustomerAgeRange.Booked_Numbers.ReservationStatus == 1 || oCustomerAgeRange.Booked_Numbers.ReservationStatus == 3)
+                                                    oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+                                                else
+                                                {
+                                                    Booked_Numbers usernumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 && x.BookingStatus != 1)));
+                                                    if (usernumbers != null)
+                                                    {
+                                                        oCustomerAgeRange.BookedNumberId = usernumbers.ID;
+                                                        usernumbers.ProductCode = productCode;
+                                                    }
+                                                }
+                                            }
                                             db.SaveChanges();
                                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         }
@@ -456,6 +525,21 @@ namespace LP.WSC.Micro.Family.V3
                                         var registration = db.Registration.FirstOrDefault(x => x.ID == oCustomerAgeRange.SubRegId);
                                         if (registration != null)
                                             registration.ProductCode = productCode;
+
+                                        if (oCustomerAgeRange.Booked_Numbers != null)
+                                        {
+                                            if (oCustomerAgeRange.Booked_Numbers.ReservationStatus == 1 || oCustomerAgeRange.Booked_Numbers.ReservationStatus == 3)
+                                                oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+                                            else
+                                            {
+                                                Booked_Numbers usernumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 && x.BookingStatus != 1)));
+                                                if (usernumbers != null)
+                                                {
+                                                    oCustomerAgeRange.BookedNumberId = usernumbers.ID;
+                                                    usernumbers.ProductCode = productCode;
+                                                }
+                                            }
+                                        }
 
                                         db.SaveChanges();
                                         Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -476,7 +560,19 @@ namespace LP.WSC.Micro.Family.V3
                                     };
                                     db.UserSelectedPlan.Add(UserSelectedPlanobj);
                                     if (oCustomerAgeRange.Booked_Numbers != null)
-                                        oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+                                    {
+                                        if (oCustomerAgeRange.Booked_Numbers.ReservationStatus == 1 || oCustomerAgeRange.Booked_Numbers.ReservationStatus == 3)
+                                            oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+                                        else
+                                        {
+                                            Booked_Numbers usernumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 && x.BookingStatus != 1)));
+                                            if (usernumbers != null)
+                                            {
+                                                oCustomerAgeRange.BookedNumberId = usernumbers.ID;
+                                                usernumbers.ProductCode = productCode;
+                                            }
+                                        }
+                                    }
                                     var registration = db.Registration.FirstOrDefault(x => x.ID == oCustomerAgeRange.SubRegId);
                                     if (registration != null)
                                         registration.ProductCode = productCode;
@@ -489,6 +585,41 @@ namespace LP.WSC.Micro.Family.V3
                         }
                         else
                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                        //-----add new check for number product code -------------------
+                       
+                        if (oCustomerAgeRange.Booked_Numbers != null)
+                        {
+                            if (oCustomerAgeRange.Booked_Numbers.ReservationStatus == 1 || oCustomerAgeRange.Booked_Numbers.ReservationStatus == 3)
+                            {
+                                oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
+
+                                UserSelectedPlan oUserSelectedPlan = db.UserSelectedPlan.OrderByDescending(x=>x.CreationDate).FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId);
+                                if (oUserSelectedPlan.BookedNumberId == null || oUserSelectedPlan.BookedNumberId == 0)
+                                    oUserSelectedPlan.BookedNumberId = oCustomerAgeRange.Booked_Numbers.ID;
+                            }
+                           
+
+                            db.SaveChanges();
+                        }
+                        else
+                        {
+
+                            Booked_Numbers usernumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 && x.BookingStatus != 1)));
+                            if (usernumbers != null)
+                            {
+                                oCustomerAgeRange.BookedNumberId = usernumbers.ID;
+                                usernumbers.ProductCode = productCode;
+
+                                UserSelectedPlan oUserSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId);
+                                if (oUserSelectedPlan.BookedNumberId == null || oUserSelectedPlan.BookedNumberId == 0)
+                                    oUserSelectedPlan.BookedNumberId = usernumbers.ID;
+                            }
+
+                            db.SaveChanges();
+                        }
+
+                        //-----add new check for number product code -------------------
                     }
                 }
                 else

@@ -40,6 +40,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
         private static bool SavePlanFlag = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SavePlanFlag"]);
         private string CommitexpiryDateWithPromo = System.Configuration.ConfigurationManager.AppSettings["commitexpiryDateWithPromo"];
         private string NumPrefix = System.Configuration.ConfigurationManager.AppSettings["NumPrefix"] ?? "0";
+        private string searchPattern = System.Configuration.ConfigurationManager.AppSettings["searchPattern"];
+        private List<int> lstVanityIds = System.Configuration.ConfigurationManager.AppSettings["lstVanityIds"].ToIntegerList();
+        private int pageSize = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageSize"]);
+        private int pageIndex = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageIndex"]);
+        private List<string> productcategoryfor5G = (System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"]).ToStringList() ?? null;
 
         public bool InitialReservation(string Email, string MSISDN, string lang, out string _bookingCode, out string reservationDate, out int responseCode)
         {
@@ -451,13 +456,13 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             booked_numbers.BookingExpiryDate = InitialexpiryDate;
             booked_numbers.Email = Email;
             booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
-            booked_numbers.VanityLevelId = vanityDetails==null? 0 : vanityDetails.Id;  // change to save the vanitylevel Table Id insted of the vanity level ID 
+            booked_numbers.VanityLevelId = vanityDetails == null ? 0 : vanityDetails.Id;  // change to save the vanitylevel Table Id insted of the vanity level ID 
             booked_numbers.Language = lang;
             booked_numbers.IsPrimary = true;
             booked_numbers.ProductCode = product.ProductCode.ToString();//"1";
 
             //--------------Check If A canceld Or expired Paied For the Customer ----------------------
-            int vanityId = vanityDetails == null ?0 : vanityDetails.Id;
+            int vanityId = vanityDetails == null ? 0 : vanityDetails.Id;
             Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == vanityId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
             if (paidNumber != null && IsRandomOrResserveWitheNumber != "ReservRandomNumber")
             {
@@ -494,12 +499,12 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
             db.SaveChanges();
             HttpClientContext.Add("VanityLevelId", vanityDetails == null ? "0" : vanityDetails.Id.ToString());
-            HttpClientContext.Add("VanityName", vanityDetails == null ? "free" : vanityDetails.Description.ToString()); 
-          //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
-          //{
-          //  ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
-          //}
-          var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
+            HttpClientContext.Add("VanityName", vanityDetails == null ? "free" : vanityDetails.Description.ToString());
+            //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
+            //{
+            //  ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
+            //}
+            var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
             var EsimDetails = db.ESimDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == registration.ID);
             if (SavedPlan != null)
             {
@@ -736,7 +741,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 }
                 if (!string.IsNullOrEmpty(Email) || regId != -1)
                 {
-                   
+
 
                     var booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookingExpiryDate >= DateTime.Now && x.ReservationStatus == (int)ReservationType.initial);
                     if (booked_numbers != null)
@@ -764,25 +769,64 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     responseCode = 6;
                     return false;
                 }
-                var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "Numbers_ReserveRandom", (string)HttpClientContext.Get("APISessionId"), !string.IsNullOrEmpty(Email) ? Email : null);
-                if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
+                //------------------------------add logic to reserve 5g number if the numbes is expired --------------------
+                bool IS5G = false;
+
+                UserSelectedPlan plandetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                if (plandetails != null)
                 {
-                    if (numberCollection.Numbers[0].Value != null)
+                    if (plandetails.ProductCode != null ? productcategoryfor5G.Contains(plandetails.ProductCode) ? true : false : false)
                     {
-                        MSISDN = numberCollection.Numbers[0].Value; if (MSISDN.StartsWith("0")) MSISDN.Remove(0, 1); if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
+                        IS5G = true;
+                       
+                        var  Available5GNumbers = NumberBookingAPIs.SearchNumbersWithVanity(searchPattern, lstVanityIds.ToArray(), pageSize, pageIndex);
+
+                        if (Available5GNumbers!=null && Available5GNumbers.Code == 0 && Available5GNumbers.Numbers.Count() >= 1)
+                        {
+                            int Reserve5GNumber = NumberBookingAPIs.ReserveVanityNumber(Available5GNumbers.Numbers.FirstOrDefault().Value.ToString(), lstVanityIds.FirstOrDefault());
+                            if (Reserve5GNumber == 0)
+                            {
+                                MSISDN = Available5GNumbers.Numbers.FirstOrDefault().Value.ToString();
+                            }
+                            else
+                            {
+                                responseCode = 11;
+                                LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers-numberCollection-NULL", "DeviceID =" + (string)HttpClientContext.Get("Virgin-Device-Id"));
+                                return false;
+                            }
+                        }
+                        else
+                        {
+                            responseCode = 11;
+                            LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers-numberCollection-NULL", "DeviceID =" + (string)HttpClientContext.Get("Virgin-Device-Id"));
+                            return false;
+                        }
+
+                    }
+                }
+                //----------------------------------------------------------------------------------------------------------
+                if (!IS5G)
+                {
+                    var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "Numbers_ReserveRandom", (string)HttpClientContext.Get("APISessionId"), !string.IsNullOrEmpty(Email) ? Email : null);
+                    if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
+                    {
+                        if (numberCollection.Numbers[0].Value != null)
+                        {
+                            MSISDN = numberCollection.Numbers[0].Value; if (MSISDN.StartsWith("0")) MSISDN.Remove(0, 1); if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
+                        }
+                        else
+                        {
+                            responseCode = 11;
+                            LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers-numberCollection-NULL", "DeviceID =" + (string)HttpClientContext.Get("Virgin-Device-Id"));
+                            return false;
+                        }
                     }
                     else
                     {
-                        responseCode = 11;
-                        LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers-numberCollection-NULL", "DeviceID =" + (string)HttpClientContext.Get("Virgin-Device-Id"));
+                        responseCode = 12;
+                        LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers", "DeviceID =" + (string)HttpClientContext.Get("Virgin-Device-Id") + " Message:" + numberCollection.Message);
                         return false;
                     }
-                }
-                else
-                {
-                    responseCode = 12;
-                    LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers", "DeviceID =" + (string)HttpClientContext.Get("Virgin-Device-Id") + " Message:" + numberCollection.Message);
-                    return false;
                 }
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
                 if (registrationTbl != null && regId != -1)

@@ -52,7 +52,10 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 string ProductsCategory = oCustomerAgeRange.MainRegId == oCustomerAgeRange.SubRegId ? System.Configuration.ConfigurationManager.AppSettings["productAttribute"] : System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
                                 POPlanServices POClient = new POPlanServices();
                                 var POFamilyProdact = POClient.GetProductsByCategory(ProductsCategory);
+                                var PO5GProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["5GAttribute"]);
                                 productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                                productcodes.AddRange(PO5GProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
+                                
                                 product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == Process.ToLower());
                             }
                             else
@@ -72,11 +75,15 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         if (UIProcess.ToLower() == "family")
                         {
                             string ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["productAttribute"];
+                            string Products5GCategory = System.Configuration.ConfigurationManager.AppSettings["5GAttribute"];
+
                             if (oCustomerAgeRange != null)
                                 ProductsCategory = oCustomerAgeRange.MainRegId == oCustomerAgeRange.SubRegId ? System.Configuration.ConfigurationManager.AppSettings["productAttribute"] : System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
                             POPlanServices POClient = new POPlanServices();
                             var POFamilyProdact = POClient.GetProductsByCategory(ProductsCategory);
+                            var PO5GProdact = POClient.GetProductsByCategory(Products5GCategory);
                             productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                            productcodes.AddRange(PO5GProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
                         }
                         else
                         {

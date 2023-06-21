@@ -2608,8 +2608,8 @@ namespace LP.WSC.Core.Utilites
 
                                 }
 
-                                flowStatusFlags.Add(item.FlagsName, false);
-                                break;
+                                //flowStatusFlags.Add(item.FlagsName, false);
+                                //break;
                                 if (!flowStatusFlags.ContainsKey(item.FlagsName))
                                 {
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2721,7 +2721,7 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsAgeRangeSelected:
-                                if (AgeRange != null && AgeRange.BookedNumberId == null)
+                                if (AgeRange != null && AgeRange.BookedNumberId == null  )
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else if (AgeRange != null && AgeRange.Booked_Numbers.BookingStatus == 0)
                                     flowStatusFlags.Add(item.FlagsName, true);

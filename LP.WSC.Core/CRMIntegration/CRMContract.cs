@@ -450,6 +450,9 @@ namespace LP.WSC.Core.CRMIntegration
         public int StatusCode { get; set; }
         public string Status { get; set; }
         public string Message { get; set; }
+        public string ContactNumber { get; set; }
+
+        
 
     }
 

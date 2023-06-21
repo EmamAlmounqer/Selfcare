@@ -683,7 +683,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
                                 Value = string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
                                 PlanID = (int)plan.Id,
-                                ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType)
+                                ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
+                                Validity = plan.DurationInDays
 
                             });
 
@@ -757,11 +758,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                         new PreDefinedBundleV3()
                         {
                             IsPopular = service.IsPopular,
-                            //DiscountedPrice = service.PlanPrice.NetCost,
+                            ////DiscountedPrice = service.PlanPrice.NetCost,
                             DiscountPercentage = service.PlanPrice.DiscountPercent,
                             ID = service.Id,
                             Name = service.PredefinedPlanNameEn,
-                            //Validity = service.Validity.Year == 9999 ? "N/A" : service.Validity.ToString(),
+                            ////Validity = service.Validity.Year == 9999 ? "N/A" : service.Validity.ToString(),
                             OriginalPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount),
                             DiscountedPrice = service.PlanPrice.NetCost, //((service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) - service.PlanPrice.PromotionDiscountAmount),
                             DiscountValue = service.PlanPrice.PromotionDiscountAmount,

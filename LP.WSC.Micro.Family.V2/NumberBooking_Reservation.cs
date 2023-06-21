@@ -766,6 +766,8 @@ namespace LP.WSC.Micro.Family.V2
                     else if (db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial))
                     {
                         oCustomerAgeRange.BookedNumberId = booked_id;
+
+                        
                         if (UserPlan != null && db.Booked_Numbers.Any(x => x.ID == UserPlan.BookedNumberId && x.ReservationStatus != (int)ReservationType.commit))
                         {
                             booked_numbers.ProductCode = UserPlan.ProductCode;
@@ -829,6 +831,8 @@ namespace LP.WSC.Micro.Family.V2
                                 }
                             }
                         }
+
+                        db.SaveChanges();
                     }
                 }
                 else if (UserPlan == null && oCustomerAgeRange != null)
