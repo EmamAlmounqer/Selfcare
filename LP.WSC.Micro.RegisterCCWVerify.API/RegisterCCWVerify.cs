@@ -62,7 +62,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         private string CRMOnboardingPayment = System.Configuration.ConfigurationManager.AppSettings[" CRMOnboardingPayment"];
         private static string _eSBSubscriberURL = ConfigurationManager.AppSettings["ESBSubscriberURL"];
         private static int CheckOldPaymentperiod = Convert.ToInt16(ConfigurationManager.AppSettings["CheckOldPaymentperiod"]);
-
+        private int MaximumAllowedWalletAmount = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAllowedWalletAmount"]);
+        private int _maximumAmountAllowedForOfflinePayment = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAmountAllowedForOfflinePayment"] ?? "200");
 
         /// <summary>
         /// RegisterCCWVerificationPayFort 
@@ -1040,8 +1041,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                                         }
 
                                                         List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
-
+                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
                                                         eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
                                                         if (accountVerification.MobileType == "PostPaid")
                                                         {
@@ -4062,6 +4062,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             POPlanServices planServices = new POPlanServices();
             KNETPaymentResults kNETPayment = new KNETPaymentResults();
             CartSummary cartResponse = new CartSummary();
+            AccountData accountDetails = null;
             using (WSCEntities db = new WSCEntities())
             {
                 try
@@ -4118,6 +4119,21 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     if (Process.ToUpper() == "TOPUP")
                     {
                         AmountWithVat = Amount + (Amount * VATAmount);
+                        int Code = CreditManagementAPIs.GetAccountData(MSISDN, out accountDetails);
+                        if (Code == CreditManagementAPIs.NobillSuccessCode)
+                        {
+                            if (Convert.ToDecimal(accountDetails.Balance) + AmountWithVat > MaximumAllowedWalletAmount)
+                            {
+                                responseCode = ResponseCode.CustomerReachedTheMaximumAllowedRechargeAmount;
+                                kNETPayment.Response.IsSuccess = false;
+                                return kNETPayment;
+                            }
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetAccountData", "MSISDN=" + MSISDN + ",responseCode=" + Code);
+                        }
+                      
                         var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
                         paymentRequest.Items = lstpayment.ToArray();
                         paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();

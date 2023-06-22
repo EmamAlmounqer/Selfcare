@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/DocumentsGenerator" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/DocumentsGenerator" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentHistoryV2" />
-  <xs:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUsageHistory" />
+  <xs:import schemaLocation="http://10.4.1.27/SCAPI.Digital/DocumentGenerator/DocumentsGeneratorService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentHistoryV2" />
+  <xs:import schemaLocation="http://10.4.1.27/SCAPI.Digital/DocumentGenerator/DocumentsGeneratorService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUsageHistory" />
   <xs:complexType name="AccountStatementData">
     <xs:sequence>
       <xs:element minOccurs="0" name="AccountNo" nillable="true" type="xs:string" />
@@ -92,7 +92,9 @@
     <xs:sequence>
       <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUsageHistory" minOccurs="0" name="Calls" nillable="true" type="q2:ArrayOfCalls_Details" />
       <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUsageHistory" minOccurs="0" name="Data" nillable="true" type="q3:ArrayOfData_Details" />
-      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUsageHistory" minOccurs="0" name="SMS" nillable="true" type="q4:ArrayOfSMS_Details" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUsageHistory" minOccurs="0" name="INTSMS" nillable="true" type="q4:ArrayOfSMS_INT_Details" />
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUsageHistory" minOccurs="0" name="IntCalls" nillable="true" type="q5:ArrayOfCalls_INT_Details" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUsageHistory" minOccurs="0" name="SMS" nillable="true" type="q6:ArrayOfSMS_Details" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="UsageSummaryPDFDetails" nillable="true" type="tns:UsageSummaryPDFDetails" />

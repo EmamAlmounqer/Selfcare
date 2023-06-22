@@ -733,8 +733,8 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     //    }
                     //}
                     Booked_Numbers PrimaryNumber = null;
-                    if (user != null) PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == _MSISDNOrEmail && (x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true) || (x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
-                    if (PrimaryNumber == null)
+                    if (user != null) PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == _MSISDNOrEmail && x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
+                    if (PrimaryNumber == null && !db.Booked_Numbers.Any(x => x.Email == _MSISDNOrEmail && (x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber)))
                     {
                         return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                     }
@@ -767,11 +767,24 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     }
                     else
                     {
+                        //NotificationEngine notification = new NotificationEngine();
                         HttpClientContext.Add("ResponseCode", "OTP");
                         HttpClientContext.Add("uniqueDeviceId", PrimaryNumber.BookedNumber);
                         HttpClientContext.Add("VerficationCode", verficationCode);
+                        //HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
+                        //List<@params> param = new List<@params>();
 
                         HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
+
+                        //param.Add(new @params { key = "email", value = PrimaryNumber.Email });
+                        //param.Add(new @params { key = "code", value = verficationCode });
+
+                        //List<EventParam> parameterList = new List<EventParam>();
+                        //PostEventData postEventData = new PostEventData();
+                        //postEventData.EventParam.Add(new EventParam() { Name = "BookedNumber", Value = PrimaryNumber.BookedNumber });
+                        //postEventData.EventParam.Add(new EventParam() { Name = "VerficationCode", Value = verficationCode });
+                        //postEventData.EventParam.Add(new EventParam() { Name = "Lang", Value = HttpClientContext.Get("Lang") });
+                        //notification.CallNotification("Password/ResetPassword", PrimaryNumber.BookedNumber, postEventData, HttpClientContext.Get("ResponseCode")).GetAwaiter().GetResult();
                     }
 
 

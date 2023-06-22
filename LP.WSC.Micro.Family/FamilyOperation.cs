@@ -151,7 +151,7 @@ namespace LP.WSC.Micro.Family
                     Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
                     dicSelectorConfig["OnBoardingSubflowName"] = process;
                     dicSelectorConfig["Brand"] = Brand;
-                    
+
                     product = cleint.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
 
                     //customerDetails["FamilyMember"] = "true";
@@ -1962,6 +1962,10 @@ namespace LP.WSC.Micro.Family
                                     }
                                 }
                             }
+                        }
+                        if (PendingCustomer.SubRegId != MainRegId)
+                        {
+                            PendingCustomer.Registration.Email = "";
                         }
 
                         if (PendingCustomer != null)

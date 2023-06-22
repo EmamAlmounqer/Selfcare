@@ -1492,8 +1492,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                         returnParam = opration.KNETPayment(MSISDN, Process, Amount);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "KNETPayment");
-
-                        return returnParam;
                     }
 
                     //returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";

@@ -478,25 +478,25 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService.wsdl" />
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService5.xsd">
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService7.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService51.xsd">
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService71.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService52.xsd">
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService72.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService53.xsd">
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService73.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService54.xsd">
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService74.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService55.xsd">
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService75.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService56.xsd">
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService76.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\DocumentsGeneratorService\Reference.svcmap">

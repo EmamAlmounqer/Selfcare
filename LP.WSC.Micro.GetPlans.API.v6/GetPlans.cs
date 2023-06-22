@@ -47,6 +47,7 @@ namespace LP.WSC.Micro.GetPlans.API
         private string RepurchaseBonusPromotionClass = ConfigurationManager.AppSettings["RepurchaseBonusPromotionClass"];
         private string Reward_ChargingType = ConfigurationManager.AppSettings["Reward.ChargingType"];
         private string Reward_PromotionClass = ConfigurationManager.AppSettings["Reward.PromotionClass"];
+        private bool IncludeZonesInPack = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IncludeZonesInPack") ?? "true");
 
 
         /// <summary>
@@ -3186,12 +3187,12 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else packs.CanBuyAgain = false;
                     packs.Countries = new List<string>();
-                    if (PackCountries.Count > 0)
+                    if (PackCountries.Count > 0 && IncludeZonesInPack)
                     {
                         packs.Countries = PackCountries.Distinct().ToList();
                     }
                     packs.Zones = new List<string>();
-                    if (PackZones.Count > 0)
+                    if (PackZones.Count > 0 && IncludeZonesInPack)
                     {
                         packs.Zones = PackZones.Distinct().ToList();
                     }
