@@ -837,7 +837,10 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
                 if (StatusId == (int)eUINumberStatus.INITIAL_N_CHANGE)
                 {
                     UIStatusIds.Add((int)ReservationType.InitialToChangeNumber);
-
+                }
+                if (StatusId == (int)eUINumberStatus.Commit_N_CHANGE)
+                {
+                    UIStatusIds.Add((int)ReservationType.commitToChangeNumber);
                 }
 
             }
