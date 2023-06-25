@@ -309,7 +309,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 {
                                     if (EnableRenewableBundle)
                                         AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Promotion, eServiceChargingType.StandaloneRenewable }, ProductCode = productCodes }, out resultCode);
-                                    else if(IsKWT)
+                                    else if (IsKWT)
                                         AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.NonRenewableBundle, eServiceChargingType.Promotion, eServiceChargingType.StandaloneRenewable }, ProductCode = productCodes }, out resultCode);
                                     else
                                         AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.Promotion, eServiceChargingType.StandaloneRenewable }, ProductCode = productCodes }, out resultCode);
@@ -328,7 +328,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     {
                                         if (EnableRenewableBundle)
                                             AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Promotion, eServiceChargingType.StandaloneRenewable } }, out resultCode);
-                                        else if(IsKWT)
+                                        else if (IsKWT)
                                             AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.NonRenewableBundle, eServiceChargingType.Promotion, eServiceChargingType.StandaloneRenewable } }, out resultCode);
                                         else
                                             AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.Promotion, eServiceChargingType.StandaloneRenewable } }, out resultCode);
@@ -669,7 +669,7 @@ namespace LP.WSC.Micro.GetPlans.API
         }
 
 
-        public List<AvailablePlansWithPackagesPricing> GetAvailablePlansByProductCodeAsync(string productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN,bool Is5G, bool isIncludePromotion, out string responseCode)
+        public List<AvailablePlansWithPackagesPricing> GetAvailablePlansByProductCodeAsync(string productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN, bool Is5G, bool isIncludePromotion, out string responseCode)
         {
             List<AvailablePlansWithPackagesPricing> AvailablePlansWithPackagesPricingList = new List<AvailablePlansWithPackagesPricing>();
 
@@ -680,7 +680,7 @@ namespace LP.WSC.Micro.GetPlans.API
             responseCode = "000";
             return AvailablePlansWithPackagesPricingList;
         }
-        public AvailablePlansWithPackagesPricing GetAvailablePlansByProductCode(int productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN,bool Is5G, bool isIncludePromotion, out string responseCode)
+        public AvailablePlansWithPackagesPricing GetAvailablePlansByProductCode(int productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN, bool Is5G, bool isIncludePromotion, out string responseCode)
         {
             responseCode = "0";
             AvailablePlansWithPackagesPricing result = new AvailablePlansWithPackagesPricing();
@@ -1002,7 +1002,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 }
                             }
 
-                           
+
                             packagePriceTables = client.GetPackagePriceListV2(new ServiceRequest { ProductCode = productCode, Promotions = PoPromoList, IncludeOptionalServices = isIncludePromotion }, out resultCode);
                         }
                         else
@@ -1054,6 +1054,32 @@ namespace LP.WSC.Micro.GetPlans.API
             }
 
         }
+
+
+        public EnableOPTinResponse OPTinCustomer(string MSISDN, int regId, out string responseCode)
+        {
+            responseCode = "0";
+            EnableOPTinResponse result = new EnableOPTinResponse();
+            ResultCode resultCode;
+            using (WSCEntities db = new WSCEntities())
+            {
+                var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                if (oBooked_Numbers != null)
+                {
+                    POPlanServices POclient = new POPlanServices();
+                    using (POPlanServices client = new POPlanServices())
+                    {
+                        bool IsSuccess = client.OptInCustomer(MSISDN, out resultCode);
+                        responseCode = IsSuccess ? resultCode.ErrorCode : "-999";
+                    }
+                }
+                else
+                    responseCode = "-1";
+                return result;
+            }
+
+        }
+
     }
 
 }

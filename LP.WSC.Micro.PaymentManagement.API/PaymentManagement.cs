@@ -355,16 +355,8 @@ namespace LP.WSC.Micro.PaymentManagement.API
                                                     var amount = payment.Amount;
                                                     if (amount > 0)
                                                     {
-                                                        string prefixes = System.Configuration.ConfigurationManager.AppSettings["prefixes"].ToString();
-                                                        var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
 
-                                                        Dictionary<string, string> dict = new Dictionary<string, string>();
-                                                        foreach (var item in prefixesList)
-                                                        {
-                                                            dict.Add(item[0], item[1]);
-                                                        }
-
-                                                        string MSISDNWithoutCountry = number.BookedNumber;
+                                                       string MSISDNWithoutCountry = number.BookedNumber;
 
                                                         if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
                                                         {
@@ -372,7 +364,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                                                         }
 
                                                         List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
+                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
 
                                                         eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
                                                         if (accountVerification.MobileType == "PostPaid")

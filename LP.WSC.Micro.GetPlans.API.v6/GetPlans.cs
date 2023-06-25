@@ -2739,6 +2739,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
             if (currents.CustomerServices != null && currents.CustomerServices.Count > 0)
             {
+                CurrentPacksResponseobj.showBuyAndEarn = currents.ShowOptIn;
                 var GroubServeses = currents.CustomerServices.Where(y => y.SubscriptionServiceId != 0 && y.ServiceType != eServiceType.AIRTIME).GroupBy(x => x.SubscriptionId).ToList();
 
                 var ServiceWith0sub = currents.CustomerServices.Where(y => y.SubscriptionServiceId == 0).GroupBy(p => p.CurrentServiceID).ToList();
@@ -3235,7 +3236,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         PackDetailsResponseObj.ChargingType = PredefinedPlan.ServiceList.Select(x => x.ChargingType).FirstOrDefault().ToString();
                         PackDetailsResponseObj.packCode = "Mix" + "_" + PredefinedPlan.PredefinedPlanNameEn;
                         PackDetailsResponseObj.Zones = new List<string>();
-
+                        if (PredefinedPlan.PlanPrice?.PriceDetails == null)
+                            PackDetailsResponseObj.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = PredefinedPlan.PlanPrice.NetCost } };
+                        else
+                            PackDetailsResponseObj.PriceDetails = PredefinedPlan.PlanPrice.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                         PackDetailsResponseObj.Services = new List<DataContract.GetPlans.Services>();
                         foreach (var Service in PredefinedPlan.ServiceList)
                         {
@@ -3270,7 +3274,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             PackDetailsResponseObj.Services.Add(services);
                         }
 
-                   
+
 
                         responseCode = "000";
                         return PackDetailsResponseObj;
@@ -3343,7 +3347,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         PackDetailsResponseObj.packCode = "Single" + "_" + availableService.Id;
                         PackDetailsResponseObj.Countries = new List<string>();
                         PackDetailsResponseObj.Zones = new List<string>();
-
+                        if (availableService.PriceDetails == null)
+                            PackDetailsResponseObj.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.CostVATExc } };
+                        else
+                            PackDetailsResponseObj.PriceDetails = availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                         responseCode = "000";
                         return PackDetailsResponseObj;
                     }

@@ -1963,7 +1963,7 @@ namespace LP.WSC.Micro.Family
                                 }
                             }
                         }
-                        if (PendingCustomer.SubRegId != MainRegId)
+                        if (PendingCustomer != null && PendingCustomer.SubRegId != null  && PendingCustomer.SubRegId != MainRegId)
                         {
                             PendingCustomer.Registration.Email = "";
                         }

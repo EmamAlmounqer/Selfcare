@@ -2935,7 +2935,7 @@ namespace LP.WSC.Core.POPlanServices
         //}
 
 
-        public List<PlanPrice> GetAllPackagePriceListByCustomer(int ProductCode, bool isIncludePromotion,string MSISDN, out ResultCode resultCode)
+        public List<PlanPrice> GetAllPackagePriceListByCustomer(int ProductCode, bool isIncludePromotion, string MSISDN, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             List<PlanPrice> planPrice = new List<PlanPrice>();
@@ -2946,7 +2946,7 @@ namespace LP.WSC.Core.POPlanServices
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        planPrice = client.GetAllPackagePriceListByCustomer(ProductCode, isIncludePromotion,MSISDN);
+                        planPrice = client.GetAllPackagePriceListByCustomer(ProductCode, isIncludePromotion, MSISDN);
                     }
                 }
             }
@@ -2963,6 +2963,37 @@ namespace LP.WSC.Core.POPlanServices
             }
             return planPrice;
         }
+
+        public bool OptInCustomer(string MSISDN, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            bool IsSuccess = false;
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        IsSuccess = client.OptInCustomer(MSISDN);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "OptInCustomer-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+            }
+            return IsSuccess;
+        }
+
     }
 }
 

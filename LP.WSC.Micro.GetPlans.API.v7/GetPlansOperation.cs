@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.GetPlans.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
 
-     
+
 
         public availablePacksResponse AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort)
         {
@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response.Packs = getPlansObj.AvailablePacks(MSISDN, producCodes, ServiceTypes, packType, filter, sort,regId, out responseCode);
+            Response.Packs = getPlansObj.AvailablePacks(MSISDN, producCodes, ServiceTypes, packType, filter, sort, regId, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
@@ -42,7 +42,7 @@ namespace LP.WSC.Micro.GetPlans.API
             return Response;
         }
 
-        public AvailablePlansByProductCodeResponse GetAvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN, bool Is5G , bool isIncludePromotion)
+        public AvailablePlansByProductCodeResponse GetAvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN, bool Is5G, bool isIncludePromotion)
         {
             AvailablePlansByProductCodeResponse Response = new AvailablePlansByProductCodeResponse();
             string Email = null;
@@ -58,7 +58,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response.AvailablePlansWithPackagesPricing = getPlansObj.GetAvailablePlansByProductCodeAsync(productCodes, includeVanityPlan, regId, serviceTypes, MSISDN, Is5G , isIncludePromotion, out responseCode);
+            Response.AvailablePlansWithPackagesPricing = getPlansObj.GetAvailablePlansByProductCodeAsync(productCodes, includeVanityPlan, regId, serviceTypes, MSISDN, Is5G, isIncludePromotion, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
@@ -70,5 +70,26 @@ namespace LP.WSC.Micro.GetPlans.API
             return Response;
 
         }
+
+        public EnableOPTinResponse OPTinCustomer(string MSISDN)
+        {
+            EnableOPTinResponse Response = new EnableOPTinResponse();
+            int regId = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            GetPlans oGetPlans = new GetPlans();
+            string responseCode = "-1";
+            Response = oGetPlans.OPTinCustomer(MSISDN, regId, out responseCode);
+            if (responseCode == "-1")
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+            if (Response != null && responseCode == "000")
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (responseCode == "-999")
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return Response;
+        }
+
     }
 }
