@@ -88,6 +88,7 @@
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -98,6 +99,7 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\Desktop\Dlls\Dlls\System.Web.Http.WebHost.dll</HintPath>
     </Reference>
+    <Reference Include="System.Web.Services" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Abstractions" />
@@ -165,14 +167,97 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Connected Services\PromotionService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\StoreFrontReference\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Controllers\StoreFrontController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="NumberManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
     <Compile Include="StoreFrontOperation.cs" />
+    <Compile Include="VanityManager.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Connected Services\PromotionService\LP.WSC.Micro.StoreFront.API.PromotionService.PromotionBenefit.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\PromotionService\LP.WSC.Micro.StoreFront.API.PromotionService.PromotionDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\PromotionService\PromotionService.disco" />
+    <None Include="Connected Services\PromotionService\configuration91.svcinfo" />
+    <None Include="Connected Services\PromotionService\configuration.svcinfo" />
+    <None Include="Connected Services\PromotionService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.DeleteMainCategoriesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.DeleteSubCategoryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChangePlanCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetMainCategoriesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoriesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetWebHomePageCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.LookupsReponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.StoreFrontTreeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\PromotionService\PromotionService.wsdl" />
+    <None Include="Connected Services\PromotionService\PromotionService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontReference\StoreFront.disco" />
+    <None Include="Connected Services\StoreFrontReference\configuration91.svcinfo" />
+    <None Include="Connected Services\StoreFrontReference\configuration.svcinfo" />
+    <None Include="Connected Services\StoreFrontReference\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -181,6 +266,26 @@
     <Content Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
+    <None Include="Connected Services\StoreFrontReference\StoreFront.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontReference\StoreFront1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontReference\StoreFront2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontReference\StoreFront3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontReference\StoreFront4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontReference\StoreFrontServices.wsdl" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -197,10 +302,25 @@
       <Project>{31E06681-30A3-422C-8760-B9EF7EF49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.StoreFront.DataContract\LP.WSC.Micro.StoreFront.DataContract.csproj">
       <Project>{D7EE3096-0895-45CD-9E88-30A8652CA409}</Project>
       <Name>LP.WSC.Micro.StoreFront.DataContract</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+      <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
+      <Name>LP.WSC.NobillCommunicator</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\PromotionService\" />
+    <WCFMetadataStorage Include="Connected Services\StoreFrontReference\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

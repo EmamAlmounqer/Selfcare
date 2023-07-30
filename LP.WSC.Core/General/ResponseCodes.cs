@@ -2968,9 +2968,61 @@ namespace LP.WSC.Core.General
         [Description("Dummy ID should be unique.")]
         [WSCEnumAttribute("-528")]
         DummyIDShouldBeUnique,
+        
+        //*************************Storefront
+        [Description("Main Category Not Found.")]
+        [WSCEnumAttribute("-800")]
+        MainCategoryNotFound,
+        
+        [Description("Id should be greater than ZERO.")]
+        [WSCEnumAttribute("-801")]
+        IdShouldBeGreaterThanZERO,
+        
+        [Description("BrandId should be greater than ZERO.")]
+        [WSCEnumAttribute("-802")]
+        BrandIdShouldBeGreaterThanZERO,
 
+        [Description("Invalid Name.")]
+        [WSCEnumAttribute("-803")]
+        InvalidName,
+
+        [Description("Sub Category Not Found.")]
+        [WSCEnumAttribute("-804")]
+        SubCategoryNotFound,
+
+        [Description("Invalid ShapeId.")]
+        [WSCEnumAttribute("-805")]
+        InvalidCardShapeId,
+
+        [Description("Card Not Found.")]
+        [WSCEnumAttribute("-806")]
+        CardNotFound,
+
+        [Description("Invalid ImageSizeId.")]
+        [WSCEnumAttribute("-807")]
+        InvalidImageSizeId,
+
+        [Description("Invalid CardTypeId.")]
+        [WSCEnumAttribute("-808")]
+        InvalidCardTypeId,
+
+        [Description("You exceeds max number of change plan cards.")]
+        [WSCEnumAttribute("-808")]
+        YouExceedsMaxNumberOfChangePlanCards,
+
+        [Description("Invalid number of cards.")]
+        [WSCEnumAttribute("-809")]
+        InvalidNumberOfCards,
+
+        [Description("Invalid channel.")]
+        [WSCEnumAttribute("-810")]
+        InvalidChannel,
+
+        [Description("Invalid system.")]
+        [WSCEnumAttribute("-811")]
+        InvalidSystem,
     }
-    
+
 
     public class ValidationMsg
     {

@@ -3,7 +3,11 @@ using LP.WSC.Micro.StoreFront.DataContract;
 using System;
 using System.Collections.Generic;
 using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.ServiceModel;
+using System.ServiceModel.Channels;
+using System.Text;
 using System.Web.Http;
 using VMSA.Common.AuditLog;
 
@@ -17,6 +21,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
         [Route("Categories")]
         public CategoryListResponse CategoryList()
         {
+
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
             CategoryListResponse returnParam = new CategoryListResponse();
@@ -30,10 +35,8 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                         returnParam = frontOperation.CategoryList();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CategoryList");
-
                     }
                 }
-
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="884a9ad2dea44b95bd9efcd724292733" Name="Diagram1" ZoomLevel="87">
+        <EntityTypeShape EntityType="StoreFrontModel.Brands" Width="1.5" PointX="4.875" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="StoreFrontModel.CardShapes" Width="1.5" PointX="5.75" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="StoreFrontModel.CardTypes" Width="1.5" PointX="1.625" PointY="15.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="StoreFrontModel.Channels" Width="1.5" PointX="0.75" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="StoreFrontModel.ChannelsConfiguration" Width="1.5" PointX="3" PointY="11" IsExpanded="true" />
+        <EntityTypeShape EntityType="StoreFrontModel.DigitalServices" Width="1.5" PointX="14.125" PointY="12.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="StoreFrontModel.Systems" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="StoreFrontModel.FK__CardShape__Brand__22AA2996" ManuallyRouted="false" />
+        <AssociationConnector Association="StoreFrontModel.FK__CardTypes__Brand__25869641" ManuallyRouted="false" />
+        <AssociationConnector Association="StoreFrontModel.FK__ChannelsC__Brand__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="StoreFrontModel.FK__ChannelsC__Chann__4D94879B" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="StoreFrontModel.MainCategories" Width="1.5" PointX="3.25" PointY="18.375" />
+        <AssociationConnector Association="StoreFrontModel.FK__MainCateg__Brand__182C9B23" />
+        <EntityTypeShape EntityType="StoreFrontModel.SubCategoryOrdering" Width="1.5" PointX="6.875" PointY="18.875" />
+        <AssociationConnector Association="StoreFrontModel.FK__SubCatego__MainC__1A14E395" />
+        <EntityTypeShape EntityType="StoreFrontModel.SubCategories" Width="1.5" PointX="8.75" PointY="13.25" />
+        <AssociationConnector Association="StoreFrontModel.FK__SubCatego__Brand__1920BF5C" />
+        <AssociationConnector Association="StoreFrontModel.FK__SubCatego__SubCa__1B0907CE" />
+        <EntityTypeShape EntityType="StoreFrontModel.CardsOrdering" Width="1.5" PointX="13.5" PointY="18.625" />
+        <AssociationConnector Association="StoreFrontModel.FK__CardsOrde__SubCa__34C8D9D1" />
+        <EntityTypeShape EntityType="StoreFrontModel.ImageSize" Width="1.5" PointX="3" PointY="7.125" />
+        <AssociationConnector Association="StoreFrontModel.FK__ImageSize__Brand__531856C7" />
+        <EntityTypeShape EntityType="StoreFrontModel.DigitalServicesForCards" Width="1.5" PointX="13.5" PointY="7.125" />
+        <AssociationConnector Association="StoreFrontModel.FK__DigitalSe__Digit__3C69FB99" />
+        <EntityTypeShape EntityType="StoreFrontModel.Cards" Width="1.5" PointX="11" PointY="13" />
+        <AssociationConnector Association="StoreFrontModel.FK__Cards__BrandId__267ABA7A" />
+        <AssociationConnector Association="StoreFrontModel.FK__Cards__CardShapI__276EDEB3" />
+        <AssociationConnector Association="StoreFrontModel.FK__CardsOrde__CardI__33D4B598" />
+        <EntityTypeShape EntityType="StoreFrontModel.OffersForCards" Width="1.5" PointX="19.5" PointY="11.625" />
+        <EntityTypeShape EntityType="StoreFrontModel.CardDetails" Width="1.5" PointX="17.25" PointY="8.75" />
+        <AssociationConnector Association="StoreFrontModel.FK__CardDetai__CardI__4E53A1AA" />
+        <AssociationConnector Association="StoreFrontModel.FK__CardDetai__CardT__489AC854" />
+        <AssociationConnector Association="StoreFrontModel.FK__CardDetai__Image__2D27B809" />
+        <AssociationConnector Association="StoreFrontModel.FK__DigitalSe__CardD__4F47C5E3" />
+        <AssociationConnector Association="StoreFrontModel.FK_OffersForCards_CardDetails" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

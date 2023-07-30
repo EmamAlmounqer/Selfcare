@@ -9,6 +9,193 @@ using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.StoreFront.DataContract
 {
+    [Serializable]
+    [DataContract]
+    public class OfferListOb
+    {
+
+        [DataMember]
+        public int Id { get; set; }
+        [DataMember]
+        public int PromotionId { get; set; }
+        [DataMember]
+        public string PluginCode { get; set; }
+        [DataMember]
+        public string OfferType { get; set; }
+        [DataMember]
+        public string NavigationKey { get; set; }
+        [DataMember]
+        public string PreRequisite { get; set; }
+        [DataMember]
+        public string GroupName { get; set; }
+        [DataMember]
+        public Nullable<bool> IsAdvertising { get; set; }
+    }
+
+    public class VanityNumbers
+    {
+        public int Vanity { get; set; }
+        public int NumberOfCards { get; set; }
+    }
+    public class AvaiableNumbersForCards
+    {
+        public int Vanity { get; set; }
+        public string Number { get; set; }
+    }
+    public class AvaiableNumbersWithDetails
+    {
+        public List<AvaiableNumbersForCards> avaiables { get; set; }
+        public VanityDetailsResponse Details { get; set; }
+        public string ExtraDetails { get; set; }
+        public int Vanity { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class VanityDetailsResponse 
+    {
+        [DataMember]
+        public List<VanityDetailsData> VanityDetailsDataContracts { set; get; }
+
+        public VanityDetailsResponse()
+           : base()
+        {
+            VanityDetailsDataContracts = new List<VanityDetailsData>();
+        }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PackagePromotion
+    {
+        [DataMember] public string Type { get; set; }
+        [DataMember] public string Value { get; set; }
+        [DataMember] public string PromoDTO { get; set; }
+        [DataMember] public string PromotionCode { get; set; }
+        [DataMember] public int ExtendedValidity { get; set; }
+
+    }
+    [Serializable]
+    [DataContract]
+    public class VanityPlansDetails
+    {
+
+        #region Public Properties
+
+        [DataMember]
+        public int ID { get; set; }
+
+        [DataMember]
+        public bool IsChangeBase { get; set; }
+
+        [DataMember]
+        public string Name { get; set; }
+
+        [DataMember]
+        public decimal Price { get; set; }
+
+        [DataMember]
+        public decimal Discountprice { get; set; }
+
+        [DataMember]
+        public int SubscriptionID { get; set; }
+
+        [DataMember]
+        public string Type { get; set; }
+
+        [DataMember]
+        public string Unit { get; set; }
+
+        [DataMember]
+        public string Validity { get; set; }
+
+        [DataMember]
+        public int Value { get; set; }
+
+        [DataMember]
+        public string ChargingType { get; set; }
+
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
+
+        #endregion Public Properties
+
+    }
+    [Serializable]
+    [DataContract]
+    public class VanityDetailsData
+    {
+        #region Public Constructors
+
+        public VanityDetailsData()
+        {
+            Plans = new List<VanityPlansDetails>();
+
+        }
+
+        #endregion Public Constructors
+
+        #region Public Properties
+
+        [DataMember]
+        public string Commitment { get; set; }
+
+        [DataMember]
+        public string Name { get; set; }
+
+        [DataMember]
+        public List<VanityPlansDetails> Plans { get; set; }
+
+        [DataMember]
+        public decimal Price { get; set; }
+
+        [DataMember]
+        public decimal Discountprice { get; set; }
+
+        [DataMember]
+        public int VanityID { get; set; }
+
+        [DataMember]
+        public string Vanity_Name { get; set; }
+
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
+
+        #endregion Public Properties
+    }
+    [Serializable]
+    [DataContract]
+    public class AvailableNumbersWithVanityLevelResponse 
+    {
+        [DataMember]
+        public List<AvailableNumbersWithVanityLevel> AvailableNumbers { set; get; }
+        public AvailableNumbersWithVanityLevelResponse()
+            : base()
+        {
+            AvailableNumbers = new List<AvailableNumbersWithVanityLevel>();
+        }
+    }
+    [Serializable]
+    [DataContract]
+    public class AvailableNumbersWithVanityLevel
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public int VanityLevel { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class AvailableNumbers
+    {
+        [DataMember]
+        public string phoneNumber { set; get; }
+        [DataMember]
+        public int VanityLevel { set; get; }
+
+    }
+
     [DataContract]
     [Serializable]
     public class Mesurment
@@ -21,7 +208,7 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public string Unit { get; set; }
     }
 
-  
+
     public class HomePageCardsResponse : ReturnResponse
     {
         [DataMember(EmitDefaultValue = false)]
@@ -51,6 +238,8 @@ namespace LP.WSC.Micro.StoreFront.DataContract
     public class MainCategory
     {
         [DataMember(EmitDefaultValue = false)]
+        public string DeepLink { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public string Name { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int Order { get; set; }
@@ -68,6 +257,8 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public string Description { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int Order { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string CTA { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public List<Card> Cards { get; set; }
 
@@ -114,17 +305,21 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         [DataMember(EmitDefaultValue = false)]
         public string PlanName { get; set; }
         [DataMember(EmitDefaultValue = false)]
+        public int ProductCode { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string SimType { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public string ImageSize { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public bool WebImage { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public List<Details> DigitalServices { get; set; }//PackagePromotion
-        
+
         [DataMember(EmitDefaultValue = false)]
         public int Order { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string CTA { get; set; }
-      [DataMember]
+        [DataMember]
         public string ExtraDetails { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string Title { get; set; }
@@ -132,7 +327,7 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public string Description1 { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string Description2 { get; set; }
-   
+
         [DataMember(EmitDefaultValue = false)]
         public string Number { get; set; }
 
@@ -173,4 +368,47 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public List<Details> DigitalServices { get; set; }
     }
 
+    #region Enums
+    public enum Brands
+    {
+        Virgin = 1,
+        Friendi = 2,
+    }
+    
+    public enum Channels
+    {
+        Web = 1,
+        App = 2,
+    }
+
+    public enum VirginCardShapes
+    {
+        SingleBanner = 1,
+        SliderBanner = 2,
+        SwipeBanner = 3,
+        VerticalCard = 4,
+        HorizontalCard = 5,
+        NumberCard = 6,
+    }
+    public enum VirginCardTypes
+    {
+        PredefinedPlanBanner = 1,
+        CustomisedPlanBanner = 2,
+        NumbersBanner = 3,
+        MNPBanner = 4,
+        DefaultBanner = 5,
+        RechargeCards = 6,
+        CVMCard = 7,
+    }
+    public enum FriendiCardTypes
+    {
+        PredefinedPlanBanner = 8,
+        CustomisedPlanBanner = 9,
+        NumbersBanner = 10,
+        MNPBanner = 11,
+        DefaultBanner = 12,
+        RechargeCards = 13,
+        CVMCard = 14,
+    }
+    #endregion
 }
