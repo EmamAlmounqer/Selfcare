@@ -70,7 +70,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
                 RegisterCreditCardWithVerificationResults.Response.IsSuccess = true;
             }
-            else if(responseCode==0)
+            else if (responseCode == 0)
             {
                 RegisterCreditCardWithVerificationResults.Response = RegisterCreditCardWithVerificationResults.Response;
             }
@@ -455,11 +455,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
                 RegisterCreditCardWithVerificationResults.Response.IsSuccess = true;
             }
-            else if(responseCode == 0)
+            else if (responseCode == 0)
             {
                 RegisterCreditCardWithVerificationResults.Response = RegisterCreditCardWithVerificationResults.Response;
             }
-            else 
+            else
             {
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[responseCode].Result;
             }
@@ -520,6 +520,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             {
                 KNETPaymentResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
                 KNETPaymentResults.Response.IsSuccess = true;
+            }
+            else if (responseCode == ResponseCode.CustomerReachedTheMaximumAllowedRechargeAmount)
+            {
+                KNETPaymentResults.Response = (new ValidationMsg())[responseCode].Result;
+                KNETPaymentResults.Response.IsSuccess = false;
             }
             else
             {

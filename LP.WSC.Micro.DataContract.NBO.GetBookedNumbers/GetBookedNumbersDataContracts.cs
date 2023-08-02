@@ -507,6 +507,7 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
         INITIAL_MNP = 10,
         [EnumMember]
         LOST_SIM = 11,
-
+        [EnumMember]
+        Commit_N_CHANGE = 12,
     }
 }

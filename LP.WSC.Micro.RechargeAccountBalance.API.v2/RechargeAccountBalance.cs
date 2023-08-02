@@ -100,7 +100,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     {
                         if (amount >= _maximumAmountAllowedForOfflinePayment)
                         {
-                            responseCode = 6;
+                            responseCode = 34;
                             result = false;
                             return result;
                         }

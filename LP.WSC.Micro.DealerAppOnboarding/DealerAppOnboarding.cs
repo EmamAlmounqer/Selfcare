@@ -4955,7 +4955,26 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
             List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
             eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MSISDN[3].ToString()]);
-            OperatorId = donor.CompanyID;
+            MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDN_To_Send });
+            if (broadcast.recipientId != null)
+            {
+                donorID = broadcast.recipientId;
+                string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
+                var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                Dictionary<string, string> mapDict = new Dictionary<string, string>();
+                foreach (var item in mappingList)
+                {
+                    mapDict.Add(item[0], item[1]);
+                }
+                donorID = mapDict[donorID];
+                donor = donorsList.FirstOrDefault(x => x.DonorId == Convert.ToInt16(donorID));
+                OperatorId = donor.CompanyID;
+            }
+            else
+            {
+                donorID = donor.DonorId.ToString();
+                OperatorId = donor.CompanyID;
+            }
             using (WSCEntities db = new WSCEntities())
             {
                 if (!string.IsNullOrEmpty(Email))

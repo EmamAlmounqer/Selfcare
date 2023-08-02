@@ -19,18 +19,18 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.1.132.99/SCAPI/DocumentsGeneratorService/DocumentsGeneratorService.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.4.1.27/SCAPI.Digital/DocumentGenerator/DocumentsGeneratorService.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="DocumentsGeneratorService5.xsd" MetadataType="Schema" ID="9de1fdfd-b707-4e32-999b-9fe147fe8b77" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd6" />
-    <MetadataFile FileName="DocumentsGeneratorService51.xsd" MetadataType="Schema" ID="17dc84df-36c2-4865-b7f3-a79c5b1f0448" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd5" />
-    <MetadataFile FileName="DocumentsGeneratorService52.xsd" MetadataType="Schema" ID="54b3b59f-b818-4131-95da-89462377368d" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd4" />
-    <MetadataFile FileName="DocumentsGeneratorService53.xsd" MetadataType="Schema" ID="d191610f-75a0-4460-8dfe-920ec477889c" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd3" />
-    <MetadataFile FileName="DocumentsGeneratorService.wsdl" MetadataType="Wsdl" ID="6cb52732-dc66-464e-b563-4f9236cd31c3" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?wsdl" />
-    <MetadataFile FileName="DocumentsGeneratorService54.xsd" MetadataType="Schema" ID="1457c7d9-3179-4755-9806-1c33422af2b6" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd2" />
-    <MetadataFile FileName="DocumentsGeneratorService55.xsd" MetadataType="Schema" ID="7a405676-9ed3-429d-9945-80d90b5f6e71" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd0" />
-    <MetadataFile FileName="DocumentsGeneratorService56.xsd" MetadataType="Schema" ID="4fa7349a-b03d-4c46-8550-f2326a7a8ddb" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd1" />
-    <MetadataFile FileName="DocumentsGeneratorService.disco" MetadataType="Disco" ID="0d146a3a-8ebf-4ecd-9f75-d18e47e8f3c1" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?disco" />
+    <MetadataFile FileName="DocumentsGeneratorService.wsdl" MetadataType="Wsdl" ID="fa6aa8c7-1cfd-4bd7-a17a-07334b6450a8" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/DocumentGenerator/DocumentsGeneratorService.svc?wsdl" />
+    <MetadataFile FileName="DocumentsGeneratorService7.xsd" MetadataType="Schema" ID="2e00b90c-fdc5-4743-952d-ff70812203b0" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/DocumentGenerator/DocumentsGeneratorService.svc?xsd=xsd5" />
+    <MetadataFile FileName="DocumentsGeneratorService71.xsd" MetadataType="Schema" ID="f0cd542d-21f4-462e-bba6-c821fc41ef12" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/DocumentGenerator/DocumentsGeneratorService.svc?xsd=xsd3" />
+    <MetadataFile FileName="DocumentsGeneratorService72.xsd" MetadataType="Schema" ID="c9ad4fcf-def8-48fd-bc21-583a4d23de25" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/DocumentGenerator/DocumentsGeneratorService.svc?xsd=xsd4" />
+    <MetadataFile FileName="DocumentsGeneratorService73.xsd" MetadataType="Schema" ID="5eab3097-97a0-4b04-9586-7c453577f2ee" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/DocumentGenerator/DocumentsGeneratorService.svc?xsd=xsd6" />
+    <MetadataFile FileName="DocumentsGeneratorService74.xsd" MetadataType="Schema" ID="9bfaadf9-1069-473d-9ee5-495b440157eb" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/DocumentGenerator/DocumentsGeneratorService.svc?xsd=xsd0" />
+    <MetadataFile FileName="DocumentsGeneratorService75.xsd" MetadataType="Schema" ID="71438f3e-461e-424c-bfe3-764172338edc" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/DocumentGenerator/DocumentsGeneratorService.svc?xsd=xsd1" />
+    <MetadataFile FileName="DocumentsGeneratorService76.xsd" MetadataType="Schema" ID="23d66b3c-b711-496a-80aa-a9a24c6224ba" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/DocumentGenerator/DocumentsGeneratorService.svc?xsd=xsd2" />
+    <MetadataFile FileName="DocumentsGeneratorService.disco" MetadataType="Disco" ID="9c81fa61-3ac1-4482-ad6c-76702aed940d" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/DocumentGenerator/DocumentsGeneratorService.svc?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

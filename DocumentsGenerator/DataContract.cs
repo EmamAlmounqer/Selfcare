@@ -194,11 +194,15 @@ namespace DocumentsGenerator
     public class UsageSummaryPDFDetails
     {
         [DataMember]
+        public List<Calls_INT_Details> IntCalls { set; get; }
+        [DataMember]
         public List<Calls_Details> Calls { set; get; }
         [DataMember]
         public List<Data_Details> Data { set; get; }
         [DataMember]
-        public List<SMS_Details> SMS { set; get; }
+        public List<SMS_Details> SMS { set; get; }   
+        [DataMember]
+        public List<SMS_INT_Details> INTSMS { set; get; }
 
     }
 

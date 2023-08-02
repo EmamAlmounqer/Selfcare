@@ -399,7 +399,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     [DataContract]
     public class CurrentPacksResponse : ReturnResponse
     {
-
+        [DataMember]
+        public bool showBuyAndEarn { set; get; }
         [DataMember]
         public List<Pack> Packs { set; get; }
     }
@@ -1235,4 +1236,12 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     }
 
 
+    [Serializable]
+    [DataContract]
+    public class EnableOPTinResponse : ReturnResponse
+    {
+
+
+
+    }
 }
