@@ -443,7 +443,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                         var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
                                         UserActivationDateTime = ActivationDetails.ActivationDate;
                                     }
-                                    catch
+                                    catch(Exception ex)
                                     {
                                         LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
                                         responseCode = ResponseCode.UnknownErrorFromNobil;
@@ -553,7 +553,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                             if (planDetails != null )
                             {
-                                if(bookednumber.BookingStatus != 1 && promocode.Deeplink == null)
+                                if((bookednumber == null || bookednumber.BookingStatus != 1  ) && promocode.Deeplink == null)
                                 { 
                                 List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
                                 int[] ArServicesList = servicesList.ToArray();

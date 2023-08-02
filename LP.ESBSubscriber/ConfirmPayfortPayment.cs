@@ -22,7 +22,7 @@ namespace LP.ESBSubscriber
             NumberBooking numberBookingObj = new NumberBooking();
             RegisterCCWVerify registerCCWVerify = new RegisterCCWVerify();
             RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance();
-           // ChangeNumber changenumber = new ChangeNumber();
+            // ChangeNumber changenumber = new ChangeNumber();
             ConfirmDelivery confirmdelivery = new ConfirmDelivery();
 
             var paymentTransaction = GetPaymentById(paymentTransactionID);
@@ -46,7 +46,6 @@ namespace LP.ESBSubscriber
                     break;
                 case (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge:
                 case (int)LP.WSC.Core.Utilites.Services.TopUp:
-
                 case (int)LP.WSC.Core.Utilites.Services.QuickRecharge:
                     if (bool.Parse(System.Configuration.ConfigurationManager.AppSettings["IgnorefirstRechargeCall"]) && DeliveryCount <= 1)
                     {
@@ -60,7 +59,7 @@ namespace LP.ESBSubscriber
                 case (int)LP.WSC.Core.Utilites.Services.CancellationDeliveryFees:
                     result = confirmdelivery.ConfirmCancelDeliveryOnlinePaymentCallBack(paymentTransactionID, orderId, status, callBackData, out responseCode);
                     break;
-                
+
                 case (int)LP.WSC.Core.Utilites.Services.VerifyCCWithRecharge:
                     result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
                     result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);

@@ -466,315 +466,217 @@ namespace LP.WSC.Micro.Family.V2
             _bookingCode = string.Empty;
             ReservationDate = string.Empty;
             DateTime InitialexpiryDate;
-            string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
-            NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
-            List<Core.POPlanServices.Service> AvailableService = null;
-            if (IsRandomNumber)
+            try
             {
-                responseCode = 0;
-            }
-            else
-            {
-                if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
+                string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
+                NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
+                List<Core.POPlanServices.Service> AvailableService = null;
+                if (IsRandomNumber)
                 {
-                    responseCode = NumberBookingAPIs.ReserveVanityNumber(MSISDN, numberResponse.Number.Category);
-                    if (responseCode != 0)
+                    responseCode = 0;
+                }
+                else
+                {
+                    if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
+                    {
+                        responseCode = NumberBookingAPIs.ReserveVanityNumber(MSISDN, numberResponse.Number.Category);
+                        if (responseCode != 0)
+                        {
+                            return responseCode = 2;
+                        }
+                    }
+                    else
                     {
                         return responseCode = 2;
                     }
                 }
-                else
+                //-------------------Extra Check if the main Account Terminated And the user try to add IOT Device 
+                if (process.ToLower() == "iot")
                 {
-                    return responseCode = 2;
-                }
-            }
-            //-------------------Extra Check if the main Account Terminated And the user try to add IOT Device 
-            if (process.ToLower() == "iot")
-            {
-                if (!db.Booked_Numbers.Any(x => x.ProductCode == "1" && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == registration.ID))
-                {
-                    return responseCode = 14;
-                }
-            }
-
-
-            string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
-            //string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
-            int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            if (process.ToLower() == "family")
-            {
-                if (registration.ID == FatherRegidInt)
-                {
-                    process = "family_same_email_onboarding";
-                    ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["productAttribute"];
-                }
-                else
-                {
-                    process = "family_new_email_onboarding";
-                    ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
-                }
-            }
-            else
-            {
-                process = "iot_onboarding";
-                ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["iotAttribute"];
-            }
-
-            if (!isUserHaveEmail)
-            {
-                InitialexpiryDate = Intervalfun(InitialReserveUsingdeviceIdPeriod);
-                HttpClientContext.Add("InitialReservePeriod", InitialReserveUsingdeviceIdPeriod);
-                HttpClientContext.Add("ResponseCode", "9");
-            }
-            else
-            {
-
-                if (IsRandomNumber && process != "iot_onboarding") InitialexpiryDate = Intervalfun(InitialReservePeriodBeforConfirm);
-                else InitialexpiryDate = Intervalfun(InitialReservePeriod);
-                HttpClientContext.Add("InitialReservePeriod", InitialReservePeriod);
-                HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
-
-            }
-            HttpClientContext.Add("BookedNumber", MSISDN);
-            POPlanServices client = new POPlanServices();
-            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
-            Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
-
-            dicSelectorConfig["OnBoardingSubflowName"] = process;
-            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
-
-
-
-            POPlanServices POClient = new POPlanServices();
-            var POFamilyProdact = POClient.GetProductsByCategory(ProductsCategory);
-            var productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
-            //--------------------------------check if the number is reserve Befor for the Same Account And Had Tag name -----------------------------------------------------
-            string TageName = string.Empty;
-            Booked_Numbers NumberDetails = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == registration.ID && (x.ReservationStatus == (int)ReservationType.autoCancel || x.ReservationStatus == (int)ReservationType.cancel));
-            if (NumberDetails != null && NumberDetails.TagName != null)
-            {
-                TageName = NumberDetails.TagName;
-            }
-            //-----------------------------------------------------------------------------------------------------------------------------------------------------------------
-            //vanity change 
-            VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
-            //--------promo code list ----------------------
-
-            List<PromoCode> promocods = db.PromoCode.ToList();
-            //----------------------------
-            Booked_Numbers booked_numbers = new Booked_Numbers();
-            booked_numbers.RegId = registration.ID;
-            booked_numbers.BookedNumber = MSISDN;
-            booked_numbers.ReservationTime = DateTime.Now;
-            booked_numbers.ReservationStatus = (int)ReservationType.initial;
-            booked_numbers.BookingStatus = 0;
-            booked_numbers.NumberBookingCode = bookingCode;
-            booked_numbers.BookingExpiryDate = InitialexpiryDate;
-            booked_numbers.Email = Email;
-            booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
-            booked_numbers.VanityLevelId = vanityDetails == null ? 0 : vanityDetails.Id /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
-            booked_numbers.Language = lang;
-            booked_numbers.ProductCode = productcodes.FirstOrDefault();
-
-            db.Booked_Numbers.Add(booked_numbers);
-
-            db.SaveChanges();
-
-            var chickIfHavePrimaryNumber = db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.IsPrimary == true && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
-            if (chickIfHavePrimaryNumber == false)
-            {
-                IRestResponse response = null;
-                RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSetPrimaryURL"]);
-                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["SetPrimaryApiURL"], Method.POST);
-                request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-                request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-                request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
-
-
-                response = client1.Execute(request);
-
-                var responseResult = new { ErrorCode = "", ErrorMessage = "" };
-                dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
-            }
-
-
-            if (FatherRegidInt != registration.ID)
-            {
-                int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
-                Access acces = new Access();
-                acces.RegID = FatherRegidInt;
-                acces.BookedNumberID = booked_id;
-                acces.AccessTypeID = 1;
-                acces.TagName = TageName;
-                db.Access.Add(acces);
-                //add booked Number Id in user selected plan table 
-                UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
-                if (UserPlan != null)
-                {
-                    UserPlan.BookedNumberId = booked_id;
-                    if (UserPlan.ProductCode != null && productcodes.Contains(UserPlan.ProductCode))
-                        booked_numbers.ProductCode = UserPlan.ProductCode;
-                }
-                //add booked Number Id in CustomerAgeRange table 
-                CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == registration.ID);
-                if (oCustomerAgeRange != null)
-                {
-                    oCustomerAgeRange.BookedNumberId = booked_id;
-                    List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == registration.ID).ToList();
-                    if (Customeroffer != null && Customeroffer.Count > 0)
+                    if (!db.Booked_Numbers.Any(x => x.ProductCode == "1" && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == registration.ID))
                     {
-                        Customeroffer.ForEach(x => x.BookedNumberId = booked_id);
-                        //db.SaveChanges();
+                        return responseCode = 14;
                     }
                 }
 
-                ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
-                if (SimDetails != null)
+
+                string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
+                //string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                if (process.ToLower() == "family")
                 {
-                    SimDetails.BookedNumberID = booked_id;
+                    if (registration.ID == FatherRegidInt)
+                    {
+                        process = "family_same_email_onboarding";
+                        ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["productAttribute"];
+                    }
+                    else
+                    {
+                        process = "family_new_email_onboarding";
+                        ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
+                    }
+                }
+                else
+                {
+                    process = "iot_onboarding";
+                    ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["iotAttribute"];
                 }
 
-
-                //-------------------ReAssigne Extras ----//
-                List<UserSelectedAddOns> userAddOns = db.UserSelectedAddOns.Where(x => x.RegID == registration.ID && x.BookedNumberId != null).ToList();
-                userAddOns.ForEach(x => x.BookedNumberId = booked_id);
-                //-------------------ReAssigne Extras ----//
-
-                PromoForLater _promoforlater = db.PromoForLater.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegID == registration.ID && x.IsReserved == true);
-                if (_promoforlater != null)
+                if (!isUserHaveEmail)
                 {
-                    _promoforlater.BookedNumberID = booked_id;
-                    _promoforlater.RegID = registration.ID;
+                    InitialexpiryDate = Intervalfun(InitialReserveUsingdeviceIdPeriod);
+                    HttpClientContext.Add("InitialReservePeriod", InitialReserveUsingdeviceIdPeriod);
+                    HttpClientContext.Add("ResponseCode", "9");
                 }
+                else
+                {
+
+                    if (IsRandomNumber && process != "iot_onboarding") InitialexpiryDate = Intervalfun(InitialReservePeriodBeforConfirm);
+                    else InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                    HttpClientContext.Add("InitialReservePeriod", InitialReservePeriod);
+                    HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
+
+                }
+                HttpClientContext.Add("BookedNumber", MSISDN);
+                POPlanServices client = new POPlanServices();
+                Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+                Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
+
+                dicSelectorConfig["OnBoardingSubflowName"] = process;
+                product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+
+
+
+                POPlanServices POClient = new POPlanServices();
+                var POFamilyProdact = POClient.GetProductsByCategory(ProductsCategory);
+                var productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                //--------------------------------check if the number is reserve Befor for the Same Account And Had Tag name -----------------------------------------------------
+                string TageName = string.Empty;
+                Booked_Numbers NumberDetails = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == registration.ID && (x.ReservationStatus == (int)ReservationType.autoCancel || x.ReservationStatus == (int)ReservationType.cancel));
+                if (NumberDetails != null && NumberDetails.TagName != null)
+                {
+                    TageName = NumberDetails.TagName;
+                }
+                //-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+                //vanity change 
+                VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
+                //--------promo code list ----------------------
+
+                List<PromoCode> promocods = db.PromoCode.ToList();
+                //----------------------------
+                Booked_Numbers booked_numbers = new Booked_Numbers();
+                booked_numbers.RegId = registration.ID;
+                booked_numbers.BookedNumber = MSISDN;
+                booked_numbers.ReservationTime = DateTime.Now;
+                booked_numbers.ReservationStatus = (int)ReservationType.initial;
+                booked_numbers.BookingStatus = 0;
+                booked_numbers.NumberBookingCode = bookingCode;
+                booked_numbers.BookingExpiryDate = InitialexpiryDate;
+                booked_numbers.Email = Email;
+                booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
+                booked_numbers.VanityLevelId = vanityDetails == null ? 0 : vanityDetails.Id /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
+                booked_numbers.Language = lang;
+                booked_numbers.ProductCode = productcodes.FirstOrDefault();
+
+                db.Booked_Numbers.Add(booked_numbers);
 
                 db.SaveChanges();
 
-
-            }
-            else
-            {
-                booked_numbers.TagName = TageName;
-                //add booked Number Id in user selected plan table 
-                int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
-                var FatherbookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.BookingStatus == 1 && x.IsPrimary);
-                UserSelectedPlan UserPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == FatherRegidInt);
-                CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == FatherRegidInt);
-                List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == FatherRegidInt).ToList();
-                if (UserPlan != null && UserPlan.BookedNumberId == null)
+                var chickIfHavePrimaryNumber = db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.IsPrimary == true && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
+                if (chickIfHavePrimaryNumber == false)
                 {
-                    ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == null);
-                    if (SimDetails != null)
-                        SimDetails.BookedNumberID = booked_id;
+                    IRestResponse response = null;
+                    RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSetPrimaryURL"]);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["SetPrimaryApiURL"], Method.POST);
+                    request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                    request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                    request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                    request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                    request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                    request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                    request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
 
-                    UserPlan.BookedNumberId = booked_id;
-                    if (UserPlan.ProductCode != null && productcodes.Contains(UserPlan.ProductCode))
-                        booked_numbers.ProductCode = UserPlan.ProductCode;
-                    oCustomerAgeRange.BookedNumberId = booked_id;
-                    if (Customeroffers != null)
+
+                    response = client1.Execute(request);
+
+                    var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                    dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+                }
+
+
+                if (FatherRegidInt != registration.ID)
+                {
+                    int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
+                    Access acces = new Access();
+                    acces.RegID = FatherRegidInt;
+                    acces.BookedNumberID = booked_id;
+                    acces.AccessTypeID = 1;
+                    acces.TagName = TageName;
+                    db.Access.Add(acces);
+                    //add booked Number Id in user selected plan table 
+                    UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
+                    if (UserPlan != null)
                     {
-                        List<int> LOBookedNumberID = Customeroffers.Where(y => y.BookedNumberId != null).Select(y => y.BookedNumberId ?? 0).ToList();
-                        List<Booked_Numbers> CustomerofferNumberDetails = db.Booked_Numbers.Where(x => LOBookedNumberID.Contains(x.ID)).ToList();
-                        foreach (var Customeroffer in Customeroffers)
+                        UserPlan.BookedNumberId = booked_id;
+                        if (UserPlan.ProductCode != null && productcodes.Contains(UserPlan.ProductCode))
+                            booked_numbers.ProductCode = UserPlan.ProductCode;
+                    }
+                    //add booked Number Id in CustomerAgeRange table 
+                    CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == registration.ID);
+                    if (oCustomerAgeRange != null)
+                    {
+                        oCustomerAgeRange.BookedNumberId = booked_id;
+                        List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == registration.ID).ToList();
+                        if (Customeroffer != null && Customeroffer.Count > 0)
                         {
-                            if (Customeroffer.BookedNumberId == null)
-                            {
-                                PromoCode promocode = promocods.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
-                                if (promocode != null)
-                                {
-                                    bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
-                                    if (!_redeemed)
-                                        Customeroffer.BookedNumberId = booked_id;
-                                }
-                                else
-                                {
-                                    var oExtraPromoCode = db.ExtraPromoCode.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
-                                    if (oExtraPromoCode != null)
-                                    {
-                                        bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
-                                        if (!_redeemed)
-                                            Customeroffer.BookedNumberId = booked_id;
-                                    }
-                                }
-
-                            }
-                            else
-                            {
-                                // get Booked number detais
-                                bool isNumberValed = CustomerofferNumberDetails.Any(x => x.ID == Customeroffer.BookedNumberId && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
-                                if (isNumberValed)
-                                    Customeroffer.BookedNumberId = booked_id;
-                            }
+                            Customeroffer.ForEach(x => x.BookedNumberId = booked_id);
+                            //db.SaveChanges();
                         }
                     }
-                }
-                else if (UserPlan != null && UserPlan.BookedNumberId != null)
-                {
-                    if (db.Booked_Numbers.Any(x => x.ID == UserPlan.BookedNumberId && x.BookingStatus == 0))
+
+                    ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
+                    if (SimDetails != null)
                     {
-                        ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == UserPlan.BookedNumberId);
+                        SimDetails.BookedNumberID = booked_id;
+                    }
+
+
+                    //-------------------ReAssigne Extras ----//
+                    List<UserSelectedAddOns> userAddOns = db.UserSelectedAddOns.Where(x => x.RegID == registration.ID && x.BookedNumberId != null).ToList();
+                    userAddOns.ForEach(x => x.BookedNumberId = booked_id);
+                    //-------------------ReAssigne Extras ----//
+
+                    PromoForLater _promoforlater = db.PromoForLater.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegID == registration.ID && x.IsReserved == true);
+                    if (_promoforlater != null)
+                    {
+                        _promoforlater.BookedNumberID = booked_id;
+                        _promoforlater.RegID = registration.ID;
+                    }
+
+                    db.SaveChanges();
+
+
+                }
+                else
+                {
+                    booked_numbers.TagName = TageName;
+                    //add booked Number Id in user selected plan table 
+                    int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
+                    var FatherbookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.BookingStatus == 1 && x.IsPrimary);
+                    UserSelectedPlan UserPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == FatherRegidInt);
+                    CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == FatherRegidInt);
+                    List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == FatherRegidInt).ToList();
+                    if (UserPlan != null && UserPlan.BookedNumberId == null)
+                    {
+                        ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == null);
                         if (SimDetails != null)
                             SimDetails.BookedNumberID = booked_id;
+
                         UserPlan.BookedNumberId = booked_id;
-                        oCustomerAgeRange.BookedNumberId = booked_id;
-                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == booked_id);
-                        if (UserPlan.ProductCode != null)
-                            BookedNumber.ProductCode = UserPlan.ProductCode;
-                        if (Customeroffers != null)
-                        {
-                            List<int> LOBookedNumberID = Customeroffers.Where(y => y.BookedNumberId != null).Select(y => y.BookedNumberId ?? 0).ToList();
-                            List<Booked_Numbers> CustomerofferNumberDetails = db.Booked_Numbers.Where(x => LOBookedNumberID.Contains(x.ID)).ToList();
-                            foreach (var Customeroffer in Customeroffers)
-                            {
-                                if (Customeroffer.BookedNumberId == UserPlan.BookedNumberId)
-                                {
-                                    Customeroffer.BookedNumberId = booked_id;
-                                }
-                                else
-                                {
-                                    // get Booked number detais
-                                    bool isNumberValed = CustomerofferNumberDetails.Any(x => x.ID == Customeroffer.BookedNumberId && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
-                                    if (isNumberValed)
-                                    {
-
-                                        PromoCode promocode = promocods.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
-                                        if (promocode != null)
-                                        {
-                                            bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
-                                            if (!_redeemed)
-                                                Customeroffer.BookedNumberId = booked_id;
-                                        }
-                                        else
-                                        {
-                                            var oExtraPromoCode = db.ExtraPromoCode.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
-                                            if (oExtraPromoCode != null)
-                                            {
-                                                bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
-                                                if (!_redeemed)
-                                                    Customeroffer.BookedNumberId = booked_id;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    else if (db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial))
-                    {
-                        oCustomerAgeRange.BookedNumberId = booked_id;
-
-                        
-                        if (UserPlan != null && db.Booked_Numbers.Any(x => x.ID == UserPlan.BookedNumberId && x.ReservationStatus != (int)ReservationType.commit))
-                        {
+                        if (UserPlan.ProductCode != null && productcodes.Contains(UserPlan.ProductCode))
                             booked_numbers.ProductCode = UserPlan.ProductCode;
-                            if (UserPlan.BookedNumberId != FatherbookedNumber.ID)
-                                UserPlan.BookedNumberId = booked_id;
-                        }
-
+                        oCustomerAgeRange.BookedNumberId = booked_id;
                         if (Customeroffers != null)
                         {
                             List<int> LOBookedNumberID = Customeroffers.Where(y => y.BookedNumberId != null).Select(y => y.BookedNumberId ?? 0).ToList();
@@ -807,8 +709,82 @@ namespace LP.WSC.Micro.Family.V2
                                     // get Booked number detais
                                     bool isNumberValed = CustomerofferNumberDetails.Any(x => x.ID == Customeroffer.BookedNumberId && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                                     if (isNumberValed)
+                                        Customeroffer.BookedNumberId = booked_id;
+                                }
+                            }
+                        }
+                    }
+                    else if (UserPlan != null && UserPlan.BookedNumberId != null)
+                    {
+                        if (db.Booked_Numbers.Any(x => x.ID == UserPlan.BookedNumberId && x.BookingStatus == 0))
+                        {
+                            ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == UserPlan.BookedNumberId);
+                            if (SimDetails != null)
+                                SimDetails.BookedNumberID = booked_id;
+                            UserPlan.BookedNumberId = booked_id;
+                            oCustomerAgeRange.BookedNumberId = booked_id;
+                            var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == booked_id);
+                            if (UserPlan.ProductCode != null)
+                                BookedNumber.ProductCode = UserPlan.ProductCode;
+                            if (Customeroffers != null)
+                            {
+                                List<int> LOBookedNumberID = Customeroffers.Where(y => y.BookedNumberId != null).Select(y => y.BookedNumberId ?? 0).ToList();
+                                List<Booked_Numbers> CustomerofferNumberDetails = db.Booked_Numbers.Where(x => LOBookedNumberID.Contains(x.ID)).ToList();
+                                foreach (var Customeroffer in Customeroffers)
+                                {
+                                    if (Customeroffer.BookedNumberId == UserPlan.BookedNumberId)
                                     {
+                                        Customeroffer.BookedNumberId = booked_id;
+                                    }
+                                    else
+                                    {
+                                        // get Booked number detais
+                                        bool isNumberValed = CustomerofferNumberDetails.Any(x => x.ID == Customeroffer.BookedNumberId && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                        if (isNumberValed)
+                                        {
 
+                                            PromoCode promocode = promocods.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                            if (promocode != null)
+                                            {
+                                                bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
+                                                if (!_redeemed)
+                                                    Customeroffer.BookedNumberId = booked_id;
+                                            }
+                                            else
+                                            {
+                                                var oExtraPromoCode = db.ExtraPromoCode.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                                if (oExtraPromoCode != null)
+                                                {
+                                                    bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
+                                                    if (!_redeemed)
+                                                        Customeroffer.BookedNumberId = booked_id;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        else if (db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial))
+                        {
+                            oCustomerAgeRange.BookedNumberId = booked_id;
+
+
+                            if (UserPlan != null && db.Booked_Numbers.Any(x => x.ID == UserPlan.BookedNumberId && x.ReservationStatus != (int)ReservationType.commit))
+                            {
+                                booked_numbers.ProductCode = UserPlan.ProductCode;
+                                if (UserPlan.BookedNumberId != FatherbookedNumber.ID)
+                                    UserPlan.BookedNumberId = booked_id;
+                            }
+
+                            if (Customeroffers != null)
+                            {
+                                List<int> LOBookedNumberID = Customeroffers.Where(y => y.BookedNumberId != null).Select(y => y.BookedNumberId ?? 0).ToList();
+                                List<Booked_Numbers> CustomerofferNumberDetails = db.Booked_Numbers.Where(x => LOBookedNumberID.Contains(x.ID)).ToList();
+                                foreach (var Customeroffer in Customeroffers)
+                                {
+                                    if (Customeroffer.BookedNumberId == null)
+                                    {
                                         PromoCode promocode = promocods.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
                                         if (promocode != null)
                                         {
@@ -826,51 +802,52 @@ namespace LP.WSC.Micro.Family.V2
                                                     Customeroffer.BookedNumberId = booked_id;
                                             }
                                         }
+
                                     }
-
-                                }
-                            }
-                        }
-
-                        db.SaveChanges();
-                    }
-                }
-                else if (UserPlan == null && oCustomerAgeRange != null)
-                {
-                    oCustomerAgeRange.BookedNumberId = booked_id;
-
-                    if (Customeroffers != null)
-                    {
-                        List<int> LOBookedNumberID = Customeroffers.Where(y => y.BookedNumberId != null).Select(y => y.BookedNumberId ?? 0).ToList();
-                        List<Booked_Numbers> CustomerofferNumberDetails = db.Booked_Numbers.Where(x => LOBookedNumberID.Contains(x.ID)).ToList();
-                        foreach (var Customeroffer in Customeroffers)
-                        {
-                            if (Customeroffer.BookedNumberId == null)
-                            {
-
-                                PromoCode promocode = promocods.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
-                                if (promocode != null)
-                                {
-                                    bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
-                                    if (!_redeemed)
-                                        Customeroffer.BookedNumberId = booked_id;
-                                }
-                                else
-                                {
-                                    var oExtraPromoCode = db.ExtraPromoCode.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
-                                    if (oExtraPromoCode != null)
+                                    else
                                     {
-                                        bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
-                                        if (!_redeemed)
-                                            Customeroffer.BookedNumberId = booked_id;
+                                        // get Booked number detais
+                                        bool isNumberValed = CustomerofferNumberDetails.Any(x => x.ID == Customeroffer.BookedNumberId && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                        if (isNumberValed)
+                                        {
+
+                                            PromoCode promocode = promocods.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                            if (promocode != null)
+                                            {
+                                                bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
+                                                if (!_redeemed)
+                                                    Customeroffer.BookedNumberId = booked_id;
+                                            }
+                                            else
+                                            {
+                                                var oExtraPromoCode = db.ExtraPromoCode.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                                if (oExtraPromoCode != null)
+                                                {
+                                                    bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
+                                                    if (!_redeemed)
+                                                        Customeroffer.BookedNumberId = booked_id;
+                                                }
+                                            }
+                                        }
+
                                     }
                                 }
                             }
-                            else
+
+                            db.SaveChanges();
+                        }
+                    }
+                    else if (UserPlan == null && oCustomerAgeRange != null)
+                    {
+                        oCustomerAgeRange.BookedNumberId = booked_id;
+
+                        if (Customeroffers != null)
+                        {
+                            List<int> LOBookedNumberID = Customeroffers.Where(y => y.BookedNumberId != null).Select(y => y.BookedNumberId ?? 0).ToList();
+                            List<Booked_Numbers> CustomerofferNumberDetails = db.Booked_Numbers.Where(x => LOBookedNumberID.Contains(x.ID)).ToList();
+                            foreach (var Customeroffer in Customeroffers)
                             {
-                                // get Booked number detais
-                                bool isNumberValed = CustomerofferNumberDetails.Any(x => x.ID == Customeroffer.BookedNumberId && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
-                                if (isNumberValed)
+                                if (Customeroffer.BookedNumberId == null)
                                 {
 
                                     PromoCode promocode = promocods.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
@@ -891,81 +868,116 @@ namespace LP.WSC.Micro.Family.V2
                                         }
                                     }
                                 }
+                                else
+                                {
+                                    // get Booked number detais
+                                    bool isNumberValed = CustomerofferNumberDetails.Any(x => x.ID == Customeroffer.BookedNumberId && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                    if (isNumberValed)
+                                    {
+
+                                        PromoCode promocode = promocods.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                        if (promocode != null)
+                                        {
+                                            bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
+                                            if (!_redeemed)
+                                                Customeroffer.BookedNumberId = booked_id;
+                                        }
+                                        else
+                                        {
+                                            var oExtraPromoCode = db.ExtraPromoCode.FirstOrDefault(x => x.PromoID == Customeroffer.PromotionId && x.PluginCode == Customeroffer.PluginCode);
+                                            if (oExtraPromoCode != null)
+                                            {
+                                                bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
+                                                if (!_redeemed)
+                                                    Customeroffer.BookedNumberId = booked_id;
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
-                }
 
-                //-------------------------ReAssigned Extras ---------------------//
-                Booked_Numbers OldNumberdetails = null;
-                List<UserSelectedAddOns> userAddOns = db.UserSelectedAddOns.Where(x => x.RegID == registration.ID && x.BookedNumberId != null).ToList();
-                int OldBookednumberId = userAddOns.OrderByDescending(x => x.CreationDate).Select(x => x.BookedNumberId).FirstOrDefault() ?? 0;
+                    //-------------------------ReAssigned Extras ---------------------//
+                    Booked_Numbers OldNumberdetails = null;
+                    List<UserSelectedAddOns> userAddOns = db.UserSelectedAddOns.Where(x => x.RegID == registration.ID && x.BookedNumberId != null).ToList();
+                    int OldBookednumberId = userAddOns.OrderByDescending(x => x.CreationDate).Select(x => x.BookedNumberId).FirstOrDefault() ?? 0;
 
-                if (OldBookednumberId != 0)
-                    OldNumberdetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == OldBookednumberId && !(x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                    if (OldBookednumberId != 0)
+                        OldNumberdetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == OldBookednumberId && !(x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
 
-                if (OldNumberdetails != null)
-                    userAddOns.Where(x => x.BookedNumberId == OldNumberdetails.ID).ToList().ForEach(x => x.BookedNumberId = booked_id);
+                    if (OldNumberdetails != null)
+                        userAddOns.Where(x => x.BookedNumberId == OldNumberdetails.ID).ToList().ForEach(x => x.BookedNumberId = booked_id);
 
-                //---------------------------------------------------------------//
-
-
-                PromoForLater _promoforlater = db.PromoForLater.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsReserved == true);
-                if (_promoforlater != null)
-                {
+                    //---------------------------------------------------------------//
 
 
-                    bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == _promoforlater.PromoCodeID);
-
-                    if (!_redeemed)
+                    PromoForLater _promoforlater = db.PromoForLater.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsReserved == true);
+                    if (_promoforlater != null)
                     {
-                        _promoforlater.BookedNumberID = booked_id;
-                        _promoforlater.RegID = registration.ID;
+
+
+                        bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == _promoforlater.PromoCodeID);
+
+                        if (!_redeemed)
+                        {
+                            _promoforlater.BookedNumberID = booked_id;
+                            _promoforlater.RegID = registration.ID;
+                        }
+
                     }
 
-                }
-
-                db.SaveChanges();
-            }
-            //----------------------------------------ReAssigned Allowance for the sub Account------------------------------------
-            Booked_Numbers UserExpiredNumber = db.Booked_Numbers.OrderByDescending(z => z.BookingExpiryDate).FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.autoCancel);
-            if (UserExpiredNumber != null)
-            {
-                UserSelectedAddOns userAddOns = db.UserSelectedAddOns.FirstOrDefault(x => x.RegID == UserExpiredNumber.RegId && x.BookedNumberId == UserExpiredNumber.ID);
-                if (userAddOns != null)
-                {
-                    userAddOns.BookedNumberId = booked_numbers.ID;
                     db.SaveChanges();
                 }
-            }
-
-            //------------------------------------------------------------------------------------------------------------------------
-            int vanityId = vanityDetails != null ? vanityDetails.Id : 0;
-            Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.ServicePaymentId != null && x.ServicePayment.IsConfirmed == true && x.VanityLevelId == vanityId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
-            if (paidNumber != null && !(db.Booked_Numbers.Any(x => x.ServicePaymentId == paidNumber.ServicePaymentId && x.ReservationStatus == 3)))
-            {
-                var plan = db.UserSelectedPlan.FirstOrDefault(x => x.ServicePaymentId == paidNumber.ServicePaymentId);
-                if (!(db.Booked_Numbers.Any(x => x.ID == plan.BookedNumberId && x.ReservationStatus == 3 && x.BookingStatus == 1)))
+                //----------------------------------------ReAssigned Allowance for the sub Account------------------------------------
+                Booked_Numbers UserExpiredNumber = db.Booked_Numbers.OrderByDescending(z => z.BookingExpiryDate).FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.autoCancel);
+                if (UserExpiredNumber != null)
                 {
-                    booked_numbers.ReservationStatus = (int)ReservationType.commit;
-                    booked_numbers.ServicePaymentId = paidNumber.ServicePaymentId;
-                    VanityLevels vanitylevels = new VanityLevels();
-                    string commitPeriod = "";
-                    commitPeriod = vanityDetails != null ? vanityDetails.CommitPeriod : "";
-                    booked_numbers.CommitReservationTime = DateTime.Now;
-                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
-                    booked_numbers.BookingExpiryDate = commitexpiryDate;
-                    booked_numbers.ProductCode = paidNumber.ProductCode;
-                    var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
-                    booked_numbers.Registration.CustomerID = FatherRegistration.CustomerID;
-                    booked_numbers.CRMAccountID = paidNumber.CRMAccountID;
-
-                    db.SaveChanges();
+                    UserSelectedAddOns userAddOns = db.UserSelectedAddOns.FirstOrDefault(x => x.RegID == UserExpiredNumber.RegId && x.BookedNumberId == UserExpiredNumber.ID);
+                    if (userAddOns != null)
+                    {
+                        userAddOns.BookedNumberId = booked_numbers.ID;
+                        db.SaveChanges();
+                    }
                 }
+
+                //------------------------------------------------------------------------------------------------------------------------
+                int vanityId = vanityDetails != null ? vanityDetails.Id : 0;
+                Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.ServicePaymentId != null && x.ServicePayment.IsConfirmed == true && x.VanityLevelId == vanityId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
+                if (paidNumber != null && !(db.Booked_Numbers.Any(x => x.ServicePaymentId == paidNumber.ServicePaymentId && x.ReservationStatus == 3)))
+                {
+                    var plan = db.UserSelectedPlan.FirstOrDefault(x => x.ServicePaymentId == paidNumber.ServicePaymentId);
+                    if (!(db.Booked_Numbers.Any(x => x.ID == plan.BookedNumberId && x.ReservationStatus == 3 && x.BookingStatus == 1)))
+                    {
+                        booked_numbers.ReservationStatus = (int)ReservationType.commit;
+                        booked_numbers.ServicePaymentId = paidNumber.ServicePaymentId;
+                        VanityLevels vanitylevels = new VanityLevels();
+                        string commitPeriod = "";
+                        commitPeriod = vanityDetails != null ? vanityDetails.CommitPeriod : "";
+                        booked_numbers.CommitReservationTime = DateTime.Now;
+                        DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                        booked_numbers.BookingExpiryDate = commitexpiryDate;
+                        booked_numbers.ProductCode = paidNumber.ProductCode;
+                        var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
+                        booked_numbers.Registration.CustomerID = FatherRegistration.CustomerID;
+                        booked_numbers.CRMAccountID = paidNumber.CRMAccountID;
+
+                        db.SaveChanges();
+                    }
+                }
+                _bookingCode = booked_numbers.NumberBookingCode;
+                ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
+                return 0;
             }
-            _bookingCode = booked_numbers.NumberBookingCode;
-            ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
-            return 0;
+            catch (Exception ex)
+            {
+                int NumbermangmentResponse = -1;
+                Booked_Numbers unreservednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                if (unreservednumber == null)
+                    NumbermangmentResponse = NumberBookingAPIs.UnReserveNumber(MSISDN);
+                LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetFamilyRandomNumbers", "DeviceID =" + (string)HttpClientContext.Get("Virgin-Device-Id"), ex + "Numbermangmentresponse" + '=' + NumbermangmentResponse);
+                return 0;
+            }
         }
 
         public DateTime Intervalfun(string resarvationPeriod)
@@ -1235,7 +1247,7 @@ namespace LP.WSC.Micro.Family.V2
                 }
                 else
                 {
-                    var booked_numbers = db.Booked_Numbers.FirstOrDefault(x => /*x.Registration.DeviceId == deviceID && string.IsNullOrEmpty(x.Registration.Email)*/  x.BookingExpiryDate >= DateTime.Now && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                    var booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookingExpiryDate >= DateTime.Now && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                     if (booked_numbers != null && FatherRegidInt != regId)
                     {
                         if (booked_numbers.ReservationStatus == (int)ReservationType.initial)
@@ -1246,7 +1258,16 @@ namespace LP.WSC.Micro.Family.V2
                         }
                     }
                 }
+                var pindingnumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookingExpiryDate >= DateTime.Now && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)));
+                if (pindingnumber != null)
+                {
+                    bookedNumber = GetUserInitialBookedNumbers((int)pindingnumber.RegId);
+                    responseCode = 0;
+                    return true;
+                }
                 var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "FamilyV2_ReservRandomNumber", (string)HttpClientContext.Get("APISessionId"), !string.IsNullOrEmpty(Email) ? Email : null);
+
+
                 if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                 {
                     if (numberCollection.Numbers[0].Value != null)
@@ -1328,6 +1349,7 @@ namespace LP.WSC.Micro.Family.V2
                     responseCode = 4;
                     return false;
                 }
+
             }
         }
 

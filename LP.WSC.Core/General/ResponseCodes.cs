@@ -2970,7 +2970,7 @@ namespace LP.WSC.Core.General
         DummyIDShouldBeUnique,
 
 
-        [Description("Can not loging with 5G Number")]
+        [Description("Can not log in with 5G Number.")]
         [WSCEnumAttribute("-7296")]
         Cannotlogingwith5GNumber,
     }

@@ -55,6 +55,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
+        
     }
 
 
@@ -84,6 +85,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public string ChargingType { get; set; }
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
+        [DataMember]
+        public int PlanValidity { set; get; }
     }
 
     [Serializable]
@@ -196,6 +199,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public double OutstandingAmount { set; get; }
         [DataMember]
         public int PlanCommitmentPeriod { set; get; }
+        
         [DataMember]
         public bool IsNumberPaid { set; get; }
     }

@@ -55,7 +55,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 var PO5GProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["5GAttribute"]);
                                 productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
                                 productcodes.AddRange(PO5GProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
-                                
+
                                 product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == Process.ToLower());
                             }
                             else
@@ -598,7 +598,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             if (PromoForLater != null)
                             {
                                 List<int> serviceId = userSelectedPlan.SubscriptionTypeIDs.ToIntegerList();
-                                var promoCode = db.PromoCode.FirstOrDefault(z => z.ID == PromoForLater.PromoCodeID);                                
+                                var promoCode = db.PromoCode.FirstOrDefault(z => z.ID == PromoForLater.PromoCodeID);
                                 ResultCode responseResult;
                                 PromotionBenefit benefit = Client.EvalutePromotion(productCode, promoCode.PromoID, promoCode.PluginCode, null, serviceId, out responseResult);
                                 if (responseResult.ErrorCode == "000" && benefit != null && benefit.PromotionDTO != null && !promoCode.PluginCode.ToLower().Contains("warba"))
@@ -765,7 +765,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 Value = item.Value,
                                 ChargingType = item.ChargingType,
                                 IsChangeBase = false,
-                                SubscriptionID = 0
+                                SubscriptionID = 0,
+                                PlanValidity=item.planValidity
                             });
                         }
 
@@ -833,6 +834,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                             purchasablePlan.Unit = "milliseconds";
                         }
+                        purchasablePlan.planValidity = service.DurationInDays;
                         plans.Add(purchasablePlan);
                     }
                 }

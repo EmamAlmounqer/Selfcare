@@ -44,6 +44,8 @@ namespace LP.WSC.Micro.Login.API
         private string AllowedChannel = ConfigurationManager.AppSettings["AllowedChannel"];
         private bool UpdateCRMLANG = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UpdateCRMLANG"]);
         private bool UpdateNobillLANG = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UpdateNobillLANG"]);
+        private List<int> productCodefor5G = System.Configuration.ConfigurationManager.AppSettings["productCodefor5G"].ToIntegerList();
+
 
 
         private ResponseResult Result;
@@ -952,6 +954,10 @@ namespace LP.WSC.Micro.Login.API
                   ));
 
 
+
+
+
+
                 //-----------------------Block Push Notification
                 WSCEntities db = new WSCEntities();
                 var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);
@@ -977,6 +983,44 @@ namespace LP.WSC.Micro.Login.API
 
                 }
                 //---------------------------------------------------------------------
+
+                //------------------Send Contact number-----------------------------
+                try{
+                    string Contactnumber = null;
+                    Booked_Numbers numbersdetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == logindata.Profile.UID && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true);
+                    if (numbersdetails != null)
+                    {
+                        if (numbersdetails.ProductCode != null ? productCodefor5G.Contains(Convert.ToInt16(numbersdetails.ProductCode)) ? true : false : false)
+                        {
+                            CustomerContactInfo _customerContactnumber = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == logindata.Profile.UID);
+                            if (_customerContactnumber != null)
+                                Contactnumber = _customerContactnumber.ContactNumber;
+                        }
+                    }
+
+                    Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                    {
+                        Lang = Language,//HttpClientContext.Get("Lang"),
+                        DeviceId = new List<string>() { DeviceId/*(string)HttpClientContext.Get("Virgin-Device-Id")*/ },
+                        Email = Email,
+                        OperationType = "ChangeContactNumber",
+                        WaitResponse = false,
+                        ContactNumber = Contactnumber,
+                        MSISDN=new List<string>()
+                        {
+                            numbersdetails.BookedNumber
+                        }
+
+
+
+                    }
+                ));
+                }
+                catch
+                {
+
+                }
+                //------------------Send Contact number-----------------------------
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
 
@@ -987,544 +1031,549 @@ namespace LP.WSC.Micro.Login.API
                 ClientContext.Instance.Add("IsSocialLogin", "False");
                 logindata.Response = validationMsg[ResponseCode.Success].Result;
                 return logindata;
-            }
+                }
             if (logindata.ValidationResponse.loginStatus == LoginStatus.WrongUserNameOrPassword)
-            {
-                logindata.Response = validationMsg[ResponseCode.WrongUserNameOrPassword].Result;
-                return logindata;
-            }
-            if (logindata.ValidationResponse.loginStatus == LoginStatus.yourPasswordIsNotSet)
-            {
-                var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
-                //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
-                ClientContext.Instance.Add("Email", Email);
-                ClientContext.Instance.Add("IsSocialLogin", "False");
-                userdata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
-                logindata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
-                if (SkipPassword != true && !SkipVerificationEmail)
-                    SendVerificationEmailToSetPassword(logindata.Profile.UID, Email);
-                return logindata;
-            }
-            if (logindata.ValidationResponse.loginStatus == LoginStatus.NumberBlockedDueToFailureRetry)
-            {
-                logindata.Response = validationMsg[ResponseCode.LoginBlocked].Result;
-                logindata.Response.ErrorMessage = string.Format(logindata.Response.ErrorMessage, "your account will be released after " + ClientContext.Instance["ReleaseBlockedTime"] + " minutes");
-                logindata.ReleaseBlockedTime = ClientContext.Instance["ReleaseBlockedTime"];
-                return logindata;
-            }
-            if (logindata.ValidationResponse.loginStatus == LoginStatus.Terminated)
-            {
-                logindata.Response = validationMsg[ResponseCode.YourEmailAlreadyTerminated].Result;
-                return logindata;
-            }
-            logindata.Response = validationMsg[ResponseCode.Failure].Result;
-            return logindata;
-        }
-
-
-        private bool SendVerificationEmailToSetPassword(int regId, string email)
-        {
-            //using (PasswordMGMT.SCPasswordManagementClient client = new PasswordMGMT.SCPasswordManagementClient())
-            //{
-            string SecTokn = (string)HttpClientContext.Get("SecTokn") ?? "";
-            string UserIP = (string)HttpClientContext.Get("UserIP") ?? "";
-            string LoginId = (string)HttpClientContext.Get("LoginId") ?? "";
-            string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") ?? "";
-
-            //    //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", (string)HttpClientContext.Get("LoginId") ?? "");
-
-            //    using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
-            //    {
-            //        //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", SecTokn);
-            //        //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", UserIP);
-            //        //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginId);
-            //        //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
-            IRestResponse response = null;
-            RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBasePasswordMGMTURL"]);
-            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["PasswordMGMTApiURL"], RestSharp.Method.POST);
-            //request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-            request.AddHeader("Loginid", LoginId);
-            request.AddHeader("Sectokn", SecTokn);
-            request.AddHeader("Userip", UserIP);
-            request.AddHeader("Virgin-Device-Id", DeviceId);
-            request.AddParameter("email", email, ParameterType.QueryString);
-
-
-            using (WSCEntities db = new WSCEntities())
-            {
-                Verification verification = db.Verification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == regId);
-                if (verification == null || (verification != null && verification.ExpiryDate < DateTime.Now))
-                    // return client.SendResetPasswordEmail(email).Response.IsSuccess;
-                    response = client.Execute(request);
-                if (response != null && response.StatusCode == System.Net.HttpStatusCode.OK)
-                    return true;
-                return false;
-            }
-            //}
-            //}
-        }
-
-        public LoginData SocialLogin(string token, SocialMediaType socialMediaType, string lang)
-        {
-
-            LoginData logindata = new LoginData();
-            int registrationID;
-            int socialRegistrationID;
-            int providerType = (int)socialMediaType;
-            string AppID = string.Empty;
-            string SecretID = string.Empty;
-            using (var db = new WSCEntities())
-            {
-
-                UserSocialProfile SocialLoginResult = new UserSocialProfile();
-                switch (socialMediaType)
                 {
-                    case SocialMediaType.facebook:
-
-
-                        var provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.facebook);
-                        AppID = provider.ApplicationId;
-                        SecretID = provider.SecretId;
-
-                        SocialLoginResult = FaceBook.GetFaceBookUserData(token, AppID, SecretID);
-                        break;
-                    case SocialMediaType.google:
-
-                        var googleProvider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.google);
-                        SocialLoginResult = Google.GetGoogleUserInfo(token, googleProvider.ApplicationId);
-                        break;
-                    case SocialMediaType.Google_Android:
-
-                        var Google_Android_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Google_Android);
-                        SocialLoginResult = Google.GetGoogleUserInfo(token, Google_Android_Provider.ApplicationId);
-                        break;
-                    case SocialMediaType.Google_Web:
-                        var web_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Google_Web);
-                        SocialLoginResult = Google.GetGoogleUserInfo(token, web_Provider.ApplicationId);
-                        break;
-                    case SocialMediaType.Apple:
-                        var Apple_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Apple);
-                        SocialLoginResult = Apple.GetUserInfo(token, Apple_Provider.ApplicationId, Apple_Provider.SecretId);
-                        break;
-                    default:
-                        logindata.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
-                        return logindata;
-                }
-                if (SocialLoginResult == null)
-                {
-                    if (socialMediaType == SocialMediaType.facebook)
-                        LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-facebook");
-                    else if (socialMediaType == SocialMediaType.google)
-                        LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-google");
-                    else if (socialMediaType == SocialMediaType.Google_Android)
-                        LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-Google_Android");
-                    else if (socialMediaType == SocialMediaType.Apple)
-                        LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-Apple");
-                    logindata.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
+                    logindata.Response = validationMsg[ResponseCode.WrongUserNameOrPassword].Result;
                     return logindata;
                 }
-
-                //Registration registration = null;
-
-                if (socialMediaType == SocialMediaType.Apple && SocialLoginResult.email == null)
+                if (logindata.ValidationResponse.loginStatus == LoginStatus.yourPasswordIsNotSet)
                 {
-                    //registration = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.Registration;
-                    //SocialLoginResult.email = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.Registration?.Email;
-                    SocialLoginResult.email = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.RegistrationLoginProviderDetails.FirstOrDefault()?.Email;
-                }
-                else
-                {
-                    //registration = db.Registration.FirstOrDefault(x => x.Email == SocialLoginResult.email.Trim() && x.TerminationDate != null && !x.IsActive);
-                }
-
-                Registration registration = db.Registration.FirstOrDefault(x => x.Email == SocialLoginResult.email.Trim() && x.TerminationDate != null && !x.IsActive);
-
-                if (string.IsNullOrEmpty(SocialLoginResult.email))
-                {
-                    logindata.Response = validationMsg[ResponseCode.SocailLoginEmailNotFound].Result;
+                    var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
+                    //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
+                    ClientContext.Instance.Add("Email", Email);
+                    ClientContext.Instance.Add("IsSocialLogin", "False");
+                    userdata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
+                    logindata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
+                    if (SkipPassword != true && !SkipVerificationEmail)
+                        SendVerificationEmailToSetPassword(logindata.Profile.UID, Email);
                     return logindata;
                 }
-                else if (registration != null)
+                if (logindata.ValidationResponse.loginStatus == LoginStatus.NumberBlockedDueToFailureRetry)
+                {
+                    logindata.Response = validationMsg[ResponseCode.LoginBlocked].Result;
+                    logindata.Response.ErrorMessage = string.Format(logindata.Response.ErrorMessage, "your account will be released after " + ClientContext.Instance["ReleaseBlockedTime"] + " minutes");
+                    logindata.ReleaseBlockedTime = ClientContext.Instance["ReleaseBlockedTime"];
+                    return logindata;
+                }
+                if (logindata.ValidationResponse.loginStatus == LoginStatus.Terminated)
                 {
                     logindata.Response = validationMsg[ResponseCode.YourEmailAlreadyTerminated].Result;
                     return logindata;
                 }
-                //check if user registered
-
-                var registrationObj = db.Registration.FirstOrDefault(x => x.Email.Equals(SocialLoginResult.email, StringComparison.OrdinalIgnoreCase));
-                var socialRegistrationObj = db.RegistrationLoginProvider.FirstOrDefault(x => (x.UserId == SocialLoginResult.userId && x.ProviderId == providerType));
-
-                registrationID = (registrationObj == null) ? 0 : registrationObj.ID;
-                socialRegistrationID = (socialRegistrationObj == null) ? 0 : socialRegistrationObj.Id;
-
-                //Not Registered user OR  email is updated
-                if (registrationID == 0)
-                {
-                    if (socialRegistrationID == 0)
-                    {
-                        //First Registration
-                        //ADD Registration
-                        registrationID = NewSocialRegistration(SocialLoginResult, providerType, token);
-                        if (registrationID == -1)
-                        {
-                            logindata.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
-                            return logindata;
-                        }
-                    }
-                    else
-                    {
-                        AddLoginProviderDetails(SocialLoginResult, socialRegistrationID, token);
-                    }
-                }
-                else
-                {
-                    if (socialRegistrationID == 0)
-                    {
-
-                        AddLoginProviderWithDetails(SocialLoginResult, registrationID, providerType, token);
-                        registrationObj.IsEmailVerified = true;
-                        db.SaveChanges();
-                    }
-                    else
-                    {
-                        AddLoginProviderDetails(SocialLoginResult, socialRegistrationID, token);
-                    }
-                }
-                //bool skipPassword = string.IsNullOrEmpty(registrationObj?.Password) ? true : false;
-                //string Password = CommonSecurity.DecryptPassword(registrationObj?.Password);
-                logindata = Login(SocialLoginResult.email, null/*Password*/, lang, true /*skipPassword*/, true);
-                logindata.Profile.isSocialLogin = true;
-                if (ClientContext.Instance != null)
-                    ClientContext.Instance.Add("IsSocialLogin", "True");
-
-            }
-            return logindata;
-        }
-
-        int NewSocialRegistration(UserSocialProfile SocialLoginResult, int providerType, string token)
-        {
-            string DeviceId = string.Empty;
-            string ChannelID = "Web";
-            int registrationID = 0;
-            if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")))
-            {
-                DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
-            }
-            AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = SocialLoginResult.email });
-            if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || AddCusomer.Data.ContactId == null || AddCusomer.Data.AccountNo == null)
-            {
-                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in SocialRegistration  , Email=" + SocialLoginResult.email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
-                return -1;
-            }
-            if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
-            {
-                ChannelID = (string)HttpClientContext.Get("ChannelID");
-            }
-            using (var db = new WSCEntities())
-            {
-                Registration registrationTbl = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceId && p.Email.Trim() == "");
-                if (registrationTbl == null)
-                {
-                    registrationTbl = new Registration
-                    {
-                        Email = SocialLoginResult.email,
-                        DateTime = DateTime.Now,
-                        AcountStatus = 1,
-                        IsActive = true,
-                        ChannelID = ChannelID,
-                        DeviceId = DeviceId,
-                        IsEmailValidated = true,
-                    };
-                    if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
-                    {
-                        registrationTbl.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
-                        registrationTbl.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
-                    }
-                    else
-                    {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in SocialRegistration  , Email=" + SocialLoginResult.email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status);
-                        return -1;
-                    }
-                    db.Registration.Add(registrationTbl);
-                }
-                else
-                {
-                    registrationTbl.Email = SocialLoginResult.email;
-                    registrationTbl.DateTime = DateTime.Now;
-                    registrationTbl.AcountStatus = 1;
-                    registrationTbl.IsActive = true;
-                    registrationTbl.ChannelID = ChannelID;
-                    registrationTbl.DeviceId = DeviceId;
-                    registrationTbl.IsEmailValidated = true;
-                    if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
-                    {
-                        registrationTbl.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
-                        registrationTbl.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
-                    }
-                    else
-                    {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in SocialRegistration  , Email=" + SocialLoginResult.email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status);
-                        return -1;
-                    }
-                }
-                //ADD RegistrationLoginProvider
-                RegistrationLoginProvider RegistrationLoginProviderTbl = (new RegistrationLoginProvider
-                {
-                    //RegId = registrationTbl.ID,
-                    ProviderId = providerType,
-                    UserId = SocialLoginResult.userId,
-                    Status = 1
-                });
-                registrationTbl.RegistrationLoginProvider.Add(RegistrationLoginProviderTbl);
-                RegistrationLoginProviderDetails RegistrationLoginProviderDetailsTbl = (new RegistrationLoginProviderDetails
-                {
-                    Username = SocialLoginResult.name,
-                    FirstName = SocialLoginResult.firstName,
-                    LastName = SocialLoginResult.lastName,
-                    Email = SocialLoginResult.email,
-                    AvatarURL = SocialLoginResult.imagePath,
-                    Datetime = DateTime.Now,
-                    Token = token
-                });
-                RegistrationLoginProviderTbl.RegistrationLoginProviderDetails.Add(RegistrationLoginProviderDetailsTbl);
-                registrationTbl.IsEmailVerified = true;
-                db.SaveChanges();
-                if (!CommonUtilites.UpdateNotification(registrationTbl.ID, DeviceId, "Register", lang: (string)HttpClientContext.Get("Lang")))
-                {
-
-                }
-                registrationID = registrationTbl.ID;
-            }
-            return registrationID;
-        }
-
-        void AddLoginProviderDetails(UserSocialProfile SocialLoginResult, int registrationID, string token)
-        {
-            using (var db = new WSCEntities())
-            {
-
-                RegistrationLoginProviderDetails RegistrationLoginProviderDetailsTbl = (new RegistrationLoginProviderDetails
-                {
-                    RegLoginProviderId = registrationID,
-                    Username = SocialLoginResult.name,
-                    FirstName = SocialLoginResult.firstName,
-                    LastName = SocialLoginResult.lastName,
-                    Email = SocialLoginResult.email,
-                    AvatarURL = SocialLoginResult.imagePath,
-                    Datetime = DateTime.Now,
-                    Token = token
-                });
-                db.RegistrationLoginProviderDetails.Add(RegistrationLoginProviderDetailsTbl);
-                db.SaveChanges();
-            }
-
-        }
-
-        void AddLoginProviderWithDetails(UserSocialProfile SocialLoginResult, int registrationID, int providerType, string token)
-        {
-            using (var db = new WSCEntities())
-            {
-                int registrationLoginProviderID = 0;
-                RegistrationLoginProvider RegistrationLoginProviderTbl = (new RegistrationLoginProvider
-                {
-                    RegId = registrationID,
-                    ProviderId = providerType,
-                    UserId = SocialLoginResult.userId,
-                    Status = 1
-                });
-                db.RegistrationLoginProvider.Add(RegistrationLoginProviderTbl);
-                db.SaveChanges();
-                registrationLoginProviderID = RegistrationLoginProviderTbl.Id;
-                RegistrationLoginProviderDetails RegistrationLoginProviderDetailsTbl = (new RegistrationLoginProviderDetails
-                {
-                    RegLoginProviderId = registrationLoginProviderID,
-                    Username = SocialLoginResult.name,
-                    FirstName = SocialLoginResult.firstName,
-                    LastName = SocialLoginResult.lastName,
-                    Email = SocialLoginResult.email,
-                    AvatarURL = SocialLoginResult.imagePath,
-                    Datetime = DateTime.Now,
-                    Token = token
-
-                });
-                db.RegistrationLoginProviderDetails.Add(RegistrationLoginProviderDetailsTbl);
-                db.SaveChanges();
+                logindata.Response = validationMsg[ResponseCode.Failure].Result;
+                return logindata;
             }
 
 
-        }
-
-        public bool IsFrozenNumber(List<Booked_Numbers> MsisdnList)
-        {
-
-            NobillCommunicator.VMNobillAPIs.SubscribtionData subscribtionData;
-            foreach (var msisdn in MsisdnList)
+            private bool SendVerificationEmailToSetPassword(int regId, string email)
             {
-                subscribtionData = null;
-                int responseResult = NobillCustomerDetails.GetSubscribtionData(msisdn.BookedNumber, out subscribtionData);
-                if (subscribtionData.status == status.activeForzen)
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        private DateTime Intervalfun(string resarvationPeriod)
-        {
-            string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
-            string partOne = splitSpace[0];
-            string partTwo = splitSpace[1];
-            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
-            int MonthS = int.Parse(splitColonPartOne[0]);
-            int DayS = int.Parse(splitColonPartOne[1]);
-
-            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
-            int HourS = int.Parse(splitColonPartTwo[0]);
-            int MinuteS = int.Parse(splitColonPartTwo[1]);
-
-            DateTime ExpiryreservationDate = DateTime.Now;
-            ExpiryreservationDate = DateTime.Now.AddMinutes(MinuteS);
-            ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
-            ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
-            ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
-
-            return ExpiryreservationDate;
-        }
-
-        private void AssignInitialBookingToUserUsingDeviceId(int regId, string deviceID)
-        {
-            using (WSCEntities db = new WSCEntities())
-            {
-                Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
-                DateTime InitialexpiryDate = Intervalfun(ExtendedInitialReservePeriod);
-                foreach (Booked_Numbers item in db.Booked_Numbers.Where(p => p.RegId == user.ID && p.Email == null && user.Email != ""))
-                {
-                    item.Email = user.Email;
-                    item.BookingExpiryDate = InitialexpiryDate;
-                }
-                db.SaveChanges();
-
-                new System.Threading.Tasks.Task(() => CheckMaximumCountOfReservedNumbers(regId, deviceID, user)).Start();
-                // get pending bookings for the device id
-
-                //List<Booked_Numbers> numberWithPaidPlan = user.Booked_Numbers.Where(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial)).OrderByDescending(p => p.ID).ToList();
-                //foreach (Booked_Numbers item in numberWithPaidPlan)
+                //using (PasswordMGMT.SCPasswordManagementClient client = new PasswordMGMT.SCPasswordManagementClient())
                 //{
-                //    int responseCode = -1;
-                //    if (!Core.ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(item.RegId ?? 0, item.BookedNumber))
+                string SecTokn = (string)HttpClientContext.Get("SecTokn") ?? "";
+                string UserIP = (string)HttpClientContext.Get("UserIP") ?? "";
+                string LoginId = (string)HttpClientContext.Get("LoginId") ?? "";
+                string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") ?? "";
+
+                //    //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", (string)HttpClientContext.Get("LoginId") ?? "");
+
+                //    using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
                 //    {
-                //        responseCode = NumberBookingAPIs.UnReserveNumber(item.BookedNumber);
-                //        if (responseCode == 0)
-                //        {
-                //            Core.ValidateVanityNumberWithPlans.CancelUserSelectedPlan(item.RegId ?? 0);
-                //            item.ReservationStatus = (int)ReservationType.autoCancel;
-                //            item.CancelReservationTime = DateTime.Now;
-                //            db.SaveChanges();
-                //        }
-                //    }
+                //        //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", SecTokn);
+                //        //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", UserIP);
+                //        //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginId);
+                //        //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
+                IRestResponse response = null;
+                RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBasePasswordMGMTURL"]);
+                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["PasswordMGMTApiURL"], RestSharp.Method.POST);
+                //request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                request.AddHeader("Loginid", LoginId);
+                request.AddHeader("Sectokn", SecTokn);
+                request.AddHeader("Userip", UserIP);
+                request.AddHeader("Virgin-Device-Id", DeviceId);
+                request.AddParameter("email", email, ParameterType.QueryString);
+
+
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Verification verification = db.Verification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == regId);
+                    if (verification == null || (verification != null && verification.ExpiryDate < DateTime.Now))
+                        // return client.SendResetPasswordEmail(email).Response.IsSuccess;
+                        response = client.Execute(request);
+                    if (response != null && response.StatusCode == System.Net.HttpStatusCode.OK)
+                        return true;
+                    return false;
+                }
+                //}
                 //}
             }
-        }
 
-        private void CheckMaximumCountOfReservedNumbers(int regId, string deviceID, Registration user)
-        {
-            using (WSCEntities db = new WSCEntities())
+            public LoginData SocialLogin(string token, SocialMediaType socialMediaType, string lang)
             {
-                var bookings = db.Booked_Numbers.Where(p => p.RegId == user.ID).ToList();
-                // check if there is any
-                if (bookings == null || bookings.Count == 0)
-                {
-                    return;
-                }
-                if (user == null)
-                    return;
-                List<Booked_Numbers> countOfInitialBooking = bookings.Where(p => (p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 0)).ToList();
-                List<Booked_Numbers> countOfCommitedBooking = bookings.Where(p => (p.ReservationStatus == (int)ReservationType.commit || (p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 2))).ToList();
-                List<Booked_Numbers> MNPNumbers = bookings.Where(p => p.ReservationStatus == (int)ReservationType.MNPInitial).ToList();
-                if (MaximumCountOfReservedNumbers < (countOfInitialBooking.Count + countOfCommitedBooking.Count))
-                {
-                    if (MaximumCountOfReservedNumbers < countOfCommitedBooking.Count)
-                    {
-                        countOfCommitedBooking = countOfCommitedBooking.OrderBy(p => p.ID).Take(countOfCommitedBooking.Count - MaximumCountOfReservedNumbers).ToList();
 
-                        foreach (Booked_Numbers number in countOfCommitedBooking)
+                LoginData logindata = new LoginData();
+                int registrationID;
+                int socialRegistrationID;
+                int providerType = (int)socialMediaType;
+                string AppID = string.Empty;
+                string SecretID = string.Empty;
+                using (var db = new WSCEntities())
+                {
+
+                    UserSocialProfile SocialLoginResult = new UserSocialProfile();
+                    switch (socialMediaType)
+                    {
+                        case SocialMediaType.facebook:
+
+
+                            var provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.facebook);
+                            AppID = provider.ApplicationId;
+                            SecretID = provider.SecretId;
+
+                            SocialLoginResult = FaceBook.GetFaceBookUserData(token, AppID, SecretID);
+                            break;
+                        case SocialMediaType.google:
+
+                            var googleProvider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.google);
+                            SocialLoginResult = Google.GetGoogleUserInfo(token, googleProvider.ApplicationId);
+                            break;
+                        case SocialMediaType.Google_Android:
+
+                            var Google_Android_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Google_Android);
+                            SocialLoginResult = Google.GetGoogleUserInfo(token, Google_Android_Provider.ApplicationId);
+                            break;
+                        case SocialMediaType.Google_Web:
+                            var web_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Google_Web);
+                            SocialLoginResult = Google.GetGoogleUserInfo(token, web_Provider.ApplicationId);
+                            break;
+                        case SocialMediaType.Apple:
+                            var Apple_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Apple);
+                            SocialLoginResult = Apple.GetUserInfo(token, Apple_Provider.ApplicationId, Apple_Provider.SecretId);
+                            break;
+                        default:
+                            logindata.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
+                            return logindata;
+                    }
+                    if (SocialLoginResult == null)
+                    {
+                        if (socialMediaType == SocialMediaType.facebook)
+                            LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-facebook");
+                        else if (socialMediaType == SocialMediaType.google)
+                            LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-google");
+                        else if (socialMediaType == SocialMediaType.Google_Android)
+                            LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-Google_Android");
+                        else if (socialMediaType == SocialMediaType.Apple)
+                            LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-Apple");
+                        logindata.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
+                        return logindata;
+                    }
+
+                    //Registration registration = null;
+
+                    if (socialMediaType == SocialMediaType.Apple && SocialLoginResult.email == null)
+                    {
+                        //registration = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.Registration;
+                        //SocialLoginResult.email = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.Registration?.Email;
+                        SocialLoginResult.email = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.RegistrationLoginProviderDetails.FirstOrDefault()?.Email;
+                    }
+                    else
+                    {
+                        //registration = db.Registration.FirstOrDefault(x => x.Email == SocialLoginResult.email.Trim() && x.TerminationDate != null && !x.IsActive);
+                    }
+
+                    Registration registration = db.Registration.FirstOrDefault(x => x.Email == SocialLoginResult.email.Trim() && x.TerminationDate != null && !x.IsActive);
+
+                    if (string.IsNullOrEmpty(SocialLoginResult.email))
+                    {
+                        logindata.Response = validationMsg[ResponseCode.SocailLoginEmailNotFound].Result;
+                        return logindata;
+                    }
+                    else if (registration != null)
+                    {
+                        logindata.Response = validationMsg[ResponseCode.YourEmailAlreadyTerminated].Result;
+                        return logindata;
+                    }
+                    //check if user registered
+
+                    var registrationObj = db.Registration.FirstOrDefault(x => x.Email.Equals(SocialLoginResult.email, StringComparison.OrdinalIgnoreCase));
+                    var socialRegistrationObj = db.RegistrationLoginProvider.FirstOrDefault(x => (x.UserId == SocialLoginResult.userId && x.ProviderId == providerType));
+
+                    registrationID = (registrationObj == null) ? 0 : registrationObj.ID;
+                    socialRegistrationID = (socialRegistrationObj == null) ? 0 : socialRegistrationObj.Id;
+
+                    //Not Registered user OR  email is updated
+                    if (registrationID == 0)
+                    {
+                        if (socialRegistrationID == 0)
                         {
-                            CancelReserveExtraNumber(number.BookedNumber, user.ID, MNPNumbers);
+                            //First Registration
+                            //ADD Registration
+                            registrationID = NewSocialRegistration(SocialLoginResult, providerType, token);
+                            if (registrationID == -1)
+                            {
+                                logindata.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
+                                return logindata;
+                            }
+                        }
+                        else
+                        {
+                            AddLoginProviderDetails(SocialLoginResult, socialRegistrationID, token);
                         }
                     }
+                    else
+                    {
+                        if (socialRegistrationID == 0)
+                        {
+
+                            AddLoginProviderWithDetails(SocialLoginResult, registrationID, providerType, token);
+                            registrationObj.IsEmailVerified = true;
+                            db.SaveChanges();
+                        }
+                        else
+                        {
+                            AddLoginProviderDetails(SocialLoginResult, socialRegistrationID, token);
+                        }
+                    }
+                    //bool skipPassword = string.IsNullOrEmpty(registrationObj?.Password) ? true : false;
+                    //string Password = CommonSecurity.DecryptPassword(registrationObj?.Password);
+                    logindata = Login(SocialLoginResult.email, null/*Password*/, lang, true /*skipPassword*/, true);
+                    logindata.Profile.isSocialLogin = true;
+                    if (ClientContext.Instance != null)
+                        ClientContext.Instance.Add("IsSocialLogin", "True");
+
+                }
+                return logindata;
+            }
+
+            int NewSocialRegistration(UserSocialProfile SocialLoginResult, int providerType, string token)
+            {
+                string DeviceId = string.Empty;
+                string ChannelID = "Web";
+                int registrationID = 0;
+                if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")))
+                {
+                    DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
+                }
+                AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = SocialLoginResult.email });
+                if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || AddCusomer.Data.ContactId == null || AddCusomer.Data.AccountNo == null)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in SocialRegistration  , Email=" + SocialLoginResult.email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                    return -1;
+                }
+                if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
+                {
+                    ChannelID = (string)HttpClientContext.Get("ChannelID");
+                }
+                using (var db = new WSCEntities())
+                {
+                    Registration registrationTbl = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceId && p.Email.Trim() == "");
+                    if (registrationTbl == null)
+                    {
+                        registrationTbl = new Registration
+                        {
+                            Email = SocialLoginResult.email,
+                            DateTime = DateTime.Now,
+                            AcountStatus = 1,
+                            IsActive = true,
+                            ChannelID = ChannelID,
+                            DeviceId = DeviceId,
+                            IsEmailValidated = true,
+                        };
+                        if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
+                        {
+                            registrationTbl.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
+                            registrationTbl.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in SocialRegistration  , Email=" + SocialLoginResult.email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status);
+                            return -1;
+                        }
+                        db.Registration.Add(registrationTbl);
+                    }
+                    else
+                    {
+                        registrationTbl.Email = SocialLoginResult.email;
+                        registrationTbl.DateTime = DateTime.Now;
+                        registrationTbl.AcountStatus = 1;
+                        registrationTbl.IsActive = true;
+                        registrationTbl.ChannelID = ChannelID;
+                        registrationTbl.DeviceId = DeviceId;
+                        registrationTbl.IsEmailValidated = true;
+                        if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
+                        {
+                            registrationTbl.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
+                            registrationTbl.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in SocialRegistration  , Email=" + SocialLoginResult.email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status);
+                            return -1;
+                        }
+                    }
+                    //ADD RegistrationLoginProvider
+                    RegistrationLoginProvider RegistrationLoginProviderTbl = (new RegistrationLoginProvider
+                    {
+                        //RegId = registrationTbl.ID,
+                        ProviderId = providerType,
+                        UserId = SocialLoginResult.userId,
+                        Status = 1
+                    });
+                    registrationTbl.RegistrationLoginProvider.Add(RegistrationLoginProviderTbl);
+                    RegistrationLoginProviderDetails RegistrationLoginProviderDetailsTbl = (new RegistrationLoginProviderDetails
+                    {
+                        Username = SocialLoginResult.name,
+                        FirstName = SocialLoginResult.firstName,
+                        LastName = SocialLoginResult.lastName,
+                        Email = SocialLoginResult.email,
+                        AvatarURL = SocialLoginResult.imagePath,
+                        Datetime = DateTime.Now,
+                        Token = token
+                    });
+                    RegistrationLoginProviderTbl.RegistrationLoginProviderDetails.Add(RegistrationLoginProviderDetailsTbl);
+                    registrationTbl.IsEmailVerified = true;
+                    db.SaveChanges();
+                    if (!CommonUtilites.UpdateNotification(registrationTbl.ID, DeviceId, "Register", lang: (string)HttpClientContext.Get("Lang")))
+                    {
+
+                    }
+                    registrationID = registrationTbl.ID;
+                }
+                return registrationID;
+            }
+
+            void AddLoginProviderDetails(UserSocialProfile SocialLoginResult, int registrationID, string token)
+            {
+                using (var db = new WSCEntities())
+                {
+
+                    RegistrationLoginProviderDetails RegistrationLoginProviderDetailsTbl = (new RegistrationLoginProviderDetails
+                    {
+                        RegLoginProviderId = registrationID,
+                        Username = SocialLoginResult.name,
+                        FirstName = SocialLoginResult.firstName,
+                        LastName = SocialLoginResult.lastName,
+                        Email = SocialLoginResult.email,
+                        AvatarURL = SocialLoginResult.imagePath,
+                        Datetime = DateTime.Now,
+                        Token = token
+                    });
+                    db.RegistrationLoginProviderDetails.Add(RegistrationLoginProviderDetailsTbl);
+                    db.SaveChanges();
+                }
+
+            }
+
+            void AddLoginProviderWithDetails(UserSocialProfile SocialLoginResult, int registrationID, int providerType, string token)
+            {
+                using (var db = new WSCEntities())
+                {
+                    int registrationLoginProviderID = 0;
+                    RegistrationLoginProvider RegistrationLoginProviderTbl = (new RegistrationLoginProvider
+                    {
+                        RegId = registrationID,
+                        ProviderId = providerType,
+                        UserId = SocialLoginResult.userId,
+                        Status = 1
+                    });
+                    db.RegistrationLoginProvider.Add(RegistrationLoginProviderTbl);
+                    db.SaveChanges();
+                    registrationLoginProviderID = RegistrationLoginProviderTbl.Id;
+                    RegistrationLoginProviderDetails RegistrationLoginProviderDetailsTbl = (new RegistrationLoginProviderDetails
+                    {
+                        RegLoginProviderId = registrationLoginProviderID,
+                        Username = SocialLoginResult.name,
+                        FirstName = SocialLoginResult.firstName,
+                        LastName = SocialLoginResult.lastName,
+                        Email = SocialLoginResult.email,
+                        AvatarURL = SocialLoginResult.imagePath,
+                        Datetime = DateTime.Now,
+                        Token = token
+
+                    });
+                    db.RegistrationLoginProviderDetails.Add(RegistrationLoginProviderDetailsTbl);
+                    db.SaveChanges();
+                }
+
+
+            }
+
+            public bool IsFrozenNumber(List<Booked_Numbers> MsisdnList)
+            {
+
+                NobillCommunicator.VMNobillAPIs.SubscribtionData subscribtionData;
+                foreach (var msisdn in MsisdnList)
+                {
+                    subscribtionData = null;
+                    int responseResult = NobillCustomerDetails.GetSubscribtionData(msisdn.BookedNumber, out subscribtionData);
+                    if (subscribtionData.status == status.activeForzen)
+                    {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            private DateTime Intervalfun(string resarvationPeriod)
+            {
+                string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
+                string partOne = splitSpace[0];
+                string partTwo = splitSpace[1];
+                string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+                int MonthS = int.Parse(splitColonPartOne[0]);
+                int DayS = int.Parse(splitColonPartOne[1]);
+
+                string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+                int HourS = int.Parse(splitColonPartTwo[0]);
+                int MinuteS = int.Parse(splitColonPartTwo[1]);
+
+                DateTime ExpiryreservationDate = DateTime.Now;
+                ExpiryreservationDate = DateTime.Now.AddMinutes(MinuteS);
+                ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
+                ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
+                ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
+
+                return ExpiryreservationDate;
+            }
+
+            private void AssignInitialBookingToUserUsingDeviceId(int regId, string deviceID)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
+                    DateTime InitialexpiryDate = Intervalfun(ExtendedInitialReservePeriod);
+                    foreach (Booked_Numbers item in db.Booked_Numbers.Where(p => p.RegId == user.ID && p.Email == null && user.Email != ""))
+                    {
+                        item.Email = user.Email;
+                        item.BookingExpiryDate = InitialexpiryDate;
+                    }
+                    db.SaveChanges();
+
+                    new System.Threading.Tasks.Task(() => CheckMaximumCountOfReservedNumbers(regId, deviceID, user)).Start();
+                    // get pending bookings for the device id
+
+                    //List<Booked_Numbers> numberWithPaidPlan = user.Booked_Numbers.Where(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial)).OrderByDescending(p => p.ID).ToList();
+                    //foreach (Booked_Numbers item in numberWithPaidPlan)
+                    //{
+                    //    int responseCode = -1;
+                    //    if (!Core.ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(item.RegId ?? 0, item.BookedNumber))
+                    //    {
+                    //        responseCode = NumberBookingAPIs.UnReserveNumber(item.BookedNumber);
+                    //        if (responseCode == 0)
+                    //        {
+                    //            Core.ValidateVanityNumberWithPlans.CancelUserSelectedPlan(item.RegId ?? 0);
+                    //            item.ReservationStatus = (int)ReservationType.autoCancel;
+                    //            item.CancelReservationTime = DateTime.Now;
+                    //            db.SaveChanges();
+                    //        }
+                    //    }
+                    //}
+                }
+            }
+
+            private void CheckMaximumCountOfReservedNumbers(int regId, string deviceID, Registration user)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var bookings = db.Booked_Numbers.Where(p => p.RegId == user.ID).ToList();
+                    // check if there is any
+                    if (bookings == null || bookings.Count == 0)
+                    {
+                        return;
+                    }
+                    if (user == null)
+                        return;
+                    List<Booked_Numbers> countOfInitialBooking = bookings.Where(p => (p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 0)).ToList();
+                    List<Booked_Numbers> countOfCommitedBooking = bookings.Where(p => (p.ReservationStatus == (int)ReservationType.commit || (p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 2))).ToList();
+                    List<Booked_Numbers> MNPNumbers = bookings.Where(p => p.ReservationStatus == (int)ReservationType.MNPInitial).ToList();
                     if (MaximumCountOfReservedNumbers < (countOfInitialBooking.Count + countOfCommitedBooking.Count))
                     {
-                        countOfInitialBooking = countOfInitialBooking.OrderBy(p => p.ID).Take((countOfInitialBooking.Count + countOfCommitedBooking.Count) - MaximumCountOfReservedNumbers).ToList();
-                        foreach (Booked_Numbers item in countOfInitialBooking)
+                        if (MaximumCountOfReservedNumbers < countOfCommitedBooking.Count)
                         {
-                            CancelReserveExtraNumber(item.BookedNumber, user.ID, MNPNumbers);
-                        }
-                    }
-                }
-            }
-        }
+                            countOfCommitedBooking = countOfCommitedBooking.OrderBy(p => p.ID).Take(countOfCommitedBooking.Count - MaximumCountOfReservedNumbers).ToList();
 
-        private void CancelReserveExtraNumber(string MSISDN, int regId, List<Booked_Numbers> NMPlist)
-        {
-            using (WSCEntities db = new WSCEntities())
-            {
-                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-                var bookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.MNPInitial || z.ReservationStatus == (int)ReservationType.commit) && z.BookingStatus != 1).ToList();
-                int responseCode = -1;
-                foreach (var number in bookedNumber)
-                {
-                    responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
-                    if (responseCode == 0)
-                    {
-                        try
-                        {
-                            number.ReservationStatus = (int)ReservationType.autoCancel;
-                            number.CancelReservationTime = DateTime.Now;
-                            Booked_Numbers MNP = NMPlist.FirstOrDefault(p => p.MNPReferenceId == number.ID);
-                            if (MNP != null)
+                            foreach (Booked_Numbers number in countOfCommitedBooking)
                             {
-                                Booked_Numbers MNPnumber = db.Booked_Numbers.FirstOrDefault(p => p.ID == MNP.ID);
-                                MNPnumber.ReservationStatus = (int)ReservationType.autoCancel;
-                                MNPnumber.CancelReservationTime = DateTime.Now;
+                                CancelReserveExtraNumber(number.BookedNumber, user.ID, MNPNumbers);
                             }
-                            db.SaveChanges();
                         }
-                        catch (Exception ex)
+                        if (MaximumCountOfReservedNumbers < (countOfInitialBooking.Count + countOfCommitedBooking.Count))
                         {
-                            LP.WSC.Core.Logs.Logs.Error(ex, null);
-                            responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
-                            number.ReservationStatus = (int)ReservationType.initial;
-                            db.SaveChanges();
+                            countOfInitialBooking = countOfInitialBooking.OrderBy(p => p.ID).Take((countOfInitialBooking.Count + countOfCommitedBooking.Count) - MaximumCountOfReservedNumbers).ToList();
+                            foreach (Booked_Numbers item in countOfInitialBooking)
+                            {
+                                CancelReserveExtraNumber(item.BookedNumber, user.ID, MNPNumbers);
+                            }
                         }
                     }
                 }
             }
-        }
 
-        private int ValidationIsSocialLogin(string email, bool isSocial)
-        {
-            using (WSCEntities db = new WSCEntities())
+            private void CancelReserveExtraNumber(string MSISDN, int regId, List<Booked_Numbers> NMPlist)
             {
-                var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.Email == email && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                if (bookednumbers != null)
+                using (WSCEntities db = new WSCEntities())
                 {
-                    var registrationloginProvider = db.RegistrationLoginProvider.FirstOrDefault(x => x.RegId == bookednumbers.RegId);
-
-                    if (registrationloginProvider != null && isSocial != true)
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    var bookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.MNPInitial || z.ReservationStatus == (int)ReservationType.commit) && z.BookingStatus != 1).ToList();
+                    int responseCode = -1;
+                    foreach (var number in bookedNumber)
                     {
-                        switch (registrationloginProvider.ProviderId)
+                        responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
+                        if (responseCode == 0)
                         {
-                            case (int)SocialMediaType.facebook:
-                                return 1;
-                            case (int)SocialMediaType.google:
-                                return 2;
-                            case (int)SocialMediaType.Google_Android:
-                                return 2;
-                            case (int)SocialMediaType.Google_Web:
-                                return 2;
-                            default:
-                                return 0;
+                            try
+                            {
+                                number.ReservationStatus = (int)ReservationType.autoCancel;
+                                number.CancelReservationTime = DateTime.Now;
+                                Booked_Numbers MNP = NMPlist.FirstOrDefault(p => p.MNPReferenceId == number.ID);
+                                if (MNP != null)
+                                {
+                                    Booked_Numbers MNPnumber = db.Booked_Numbers.FirstOrDefault(p => p.ID == MNP.ID);
+                                    MNPnumber.ReservationStatus = (int)ReservationType.autoCancel;
+                                    MNPnumber.CancelReservationTime = DateTime.Now;
+                                }
+                                db.SaveChanges();
+                            }
+                            catch (Exception ex)
+                            {
+                                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
+                                number.ReservationStatus = (int)ReservationType.initial;
+                                db.SaveChanges();
+                            }
+                        }
+                    }
+                }
+            }
+
+            private int ValidationIsSocialLogin(string email, bool isSocial)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.Email == email && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                    if (bookednumbers != null)
+                    {
+                        var registrationloginProvider = db.RegistrationLoginProvider.FirstOrDefault(x => x.RegId == bookednumbers.RegId);
+
+                        if (registrationloginProvider != null && isSocial != true)
+                        {
+                            switch (registrationloginProvider.ProviderId)
+                            {
+                                case (int)SocialMediaType.facebook:
+                                    return 1;
+                                case (int)SocialMediaType.google:
+                                    return 2;
+                                case (int)SocialMediaType.Google_Android:
+                                    return 2;
+                                case (int)SocialMediaType.Google_Web:
+                                    return 2;
+                                default:
+                                    return 0;
+                            }
+                        }
+                        else
+                        {
+                            return 0;
                         }
                     }
                     else
@@ -1532,595 +1581,590 @@ namespace LP.WSC.Micro.Login.API
                         return 0;
                     }
                 }
-                else
+
+            }
+
+            private int GetRegId(string email)
+            {
+                using (WSCEntities db = new WSCEntities())
                 {
-                    return 0;
+                    var userreg = db.Registration.FirstOrDefault(x => x.Email == email && (x.AccountStatus != (int)AccountStatus.Terminated && x.IsActive));
+                    if (userreg != null)
+                    {
+                        return userreg.ID;
+                    }
+                    else
+                    {
+                        return 0;
+                    }
                 }
             }
 
-        }
-
-        private int GetRegId(string email)
-        {
-            using (WSCEntities db = new WSCEntities())
+            private int GetRegIdByDeviceId(string deviceId)
             {
-                var userreg = db.Registration.FirstOrDefault(x => x.Email == email && (x.AccountStatus != (int)AccountStatus.Terminated && x.IsActive));
-                if (userreg != null)
+                using (WSCEntities db = new WSCEntities())
                 {
-                    return userreg.ID;
-                }
-                else
-                {
-                    return 0;
+                    var userreg = db.Registration.FirstOrDefault(x => x.DeviceId == deviceId && (x.AccountStatus != (int)AccountStatus.Terminated && x.IsActive));
+                    if (userreg != null)
+                    {
+                        return userreg.ID;
+                    }
+                    else
+                    {
+                        return 0;
+                    }
                 }
             }
-        }
 
-        private int GetRegIdByDeviceId(string deviceId)
-        {
-            using (WSCEntities db = new WSCEntities())
+            private string GetActivatedNumber(Registration user)
             {
-                var userreg = db.Registration.FirstOrDefault(x => x.DeviceId == deviceId && (x.AccountStatus != (int)AccountStatus.Terminated && x.IsActive));
-                if (userreg != null)
+                string activatednumber = string.Empty;
+                var bookednumber = user.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                if (bookednumber != null)
                 {
-                    return userreg.ID;
+                    activatednumber = bookednumber.BookedNumber;
                 }
-                else
-                {
-                    return 0;
-                }
+                return activatednumber;
             }
-        }
 
-        private string GetActivatedNumber(Registration user)
-        {
-            string activatednumber = string.Empty;
-            var bookednumber = user.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-            if (bookednumber != null)
+            private bool GetNextPlanRenewal(string MSISDN)
             {
-                activatednumber = bookednumber.BookedNumber;
-            }
-            return activatednumber;
-        }
-
-        private bool GetNextPlanRenewal(string MSISDN)
-        {
-            string nextrenewaldatetime = string.Empty;
-            Core.POPlanServices.ResultCode resultcode = null;
-            bool IsHibernate = false;
-            POPlanServices planservice = new POPlanServices();
-            try
-            {
-                Core.POPlanServices.NextRenewalDetails nextRenewalDetails = planservice.GetNextRenewalDetails(MSISDN, 0, out resultcode);
-                if (resultcode.ErrorCode == "000")
+                string nextrenewaldatetime = string.Empty;
+                Core.POPlanServices.ResultCode resultcode = null;
+                bool IsHibernate = false;
+                POPlanServices planservice = new POPlanServices();
+                try
                 {
+                    Core.POPlanServices.NextRenewalDetails nextRenewalDetails = planservice.GetNextRenewalDetails(MSISDN, 0, out resultcode);
+                    if (resultcode.ErrorCode == "000")
+                    {
 
-                    return nextRenewalDetails.CurrentPlansStatus == eSubscriptionStatus.Hibernated ? true : false;
+                        return nextRenewalDetails.CurrentPlansStatus == eSubscriptionStatus.Hibernated ? true : false;
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("PlanPause-GetNextRenewalDate", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
+                        return IsHibernate;
+                    }
                 }
-                else
+                catch (Exception ex)
                 {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("PlanPause-GetNextRenewalDate", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("PlanPause-GetNextPlanRenewal", " ex: " + ex);
                     return IsHibernate;
                 }
-            }
-            catch (Exception ex)
-            {
-                LP.WSC.Core.Logs.Logs.IntegrationError("PlanPause-GetNextPlanRenewal", " ex: " + ex);
-                return IsHibernate;
+
             }
 
-        }
-
-        public LoginData LoginByDeviceID(string password)
-        {
-            string SJoiningDate = null;
-            string NewSessionId = HttpClientContext.Get("APISessionId").ToString();
-            UserProfileData userdata = new UserProfileData();
-            LoginData logindata = new LoginData();
-            if (string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")))
+            public LoginData LoginByDeviceID(string password)
             {
-                logindata.Response = validationMsg[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
-                return logindata;
-            }
-            using (WSCEntities db = new WSCEntities())
-            {
-                ClientContext.APISessionId(NewSessionId);
-                if (ClientContext.Instance == null)
-                    ClientContext.Instance = new APISession();
-                string ChannelID = string.Empty;
-                ChannelID = string.IsNullOrEmpty((string)HttpClientContext.Get("ChannelID")) ? "Web" : (string)HttpClientContext.Get("ChannelID");
-                string deviceId = string.Empty;
-                deviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
-                ClientContext.Instance.Add("DeviceID", (string)HttpClientContext.Get("Virgin-Device-Id"));
-                var user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true && z.Email.Trim() == "").FirstOrDefault();
-                if (!string.IsNullOrWhiteSpace(password))
+                string SJoiningDate = null;
+                string NewSessionId = HttpClientContext.Get("APISessionId").ToString();
+                UserProfileData userdata = new UserProfileData();
+                LoginData logindata = new LoginData();
+                if (string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")))
                 {
-                    logindata.Response = validationMsg[ResponseCode.WrongUserNameOrPassword].Result;
+                    logindata.Response = validationMsg[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
                     return logindata;
                 }
-                //---------------Prodact Type ---------------------
-                Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
-                string brand = HttpClientContext.Get("Virgin-Brand");
-                string process = "Virgin";
-                if (brand != null && brand.ToLower() == "friendi")
-                    process = "Friendi";
-                else
+                using (WSCEntities db = new WSCEntities())
                 {
-                    process = "Virgin";
-                    dicSelectorConfig["Process"] = ConfigurationManager.AppSettings["productAttribute"];
-                }
-                POPlanServices client = new POPlanServices();
-                Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
-
-                dicSelectorConfig["Brand"] = process;
-
-                var products = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
-                if (user == null)
-                {
-
-                    user = new Registration()
+                    ClientContext.APISessionId(NewSessionId);
+                    if (ClientContext.Instance == null)
+                        ClientContext.Instance = new APISession();
+                    string ChannelID = string.Empty;
+                    ChannelID = string.IsNullOrEmpty((string)HttpClientContext.Get("ChannelID")) ? "Web" : (string)HttpClientContext.Get("ChannelID");
+                    string deviceId = string.Empty;
+                    deviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
+                    ClientContext.Instance.Add("DeviceID", (string)HttpClientContext.Get("Virgin-Device-Id"));
+                    var user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true && z.Email.Trim() == "").FirstOrDefault();
+                    if (!string.IsNullOrWhiteSpace(password))
                     {
-                        Email = string.Empty,
-                        AcountStatus = (int)StatusCode.RegisteredInWSC,
-                        DateTime = DateTime.Now,
-                        IsActive = true,
-                        ChannelID = ChannelID,
-                        DeviceId = deviceId,
-                        ProductCode = products.OrderBy(x => x.ProductId).FirstOrDefault().ProductCode.ToString()
-                    };
-                    db.Registration.Add(user);
-                    db.SaveChanges();
-                }
-                else
-                {
-                    //Clear User Falgs 
-                    List<CustomerFlowStatusFlags> customerFlowStatusFlags = db.CustomerFlowStatusFlags.Where(x => x.RegId == user.ID).ToList();
-                    if (customerFlowStatusFlags.Count > 0)
-                    {
-                        db.CustomerFlowStatusFlags.RemoveRange(customerFlowStatusFlags);
-
+                        logindata.Response = validationMsg[ResponseCode.WrongUserNameOrPassword].Result;
+                        return logindata;
                     }
-                    if (user.ProductCode == null || user.ProductCode == "0")
-                        user.ProductCode = products.OrderBy(x => x.ProductId).FirstOrDefault().ProductCode.ToString();
-                  
-                    if (!products.Any(x => x.ProductCode == Convert.ToInt32(user.ProductCode)))   //get ProductCodes and check if the user ProductCode is friendi and the brand is virgin, update it to be virgin.
-                        user.ProductCode = products.OrderBy(x => x.ProductId).FirstOrDefault().ProductCode.ToString();
-                    db.SaveChanges();
-                }
-                ClientContext.Instance.Add("RegId", user.ID.ToString());
-                ClientContext.Instance.Add("ChannelID", ChannelID);
-                ClientContext.Instance.Add("IsConnected", "True");
-                ClientContext.Instance.Add("DeviceID", deviceId);
-
-                if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("AppVersion")))
-                {
-                    ClientContext.Instance.Add("AppVersion", (string)HttpClientContext.Get("AppVersion"));
-                }
-
-                if (GetActivationDate)
-                {
-                    SubscribtionData subscribtionDetails = null;
-                    Booked_Numbers NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                    if (NumbersDetails != null)
+                    //---------------Prodact Type ---------------------
+                    Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
+                    string brand = HttpClientContext.Get("Virgin-Brand");
+                    string process = "Virgin";
+                    if (brand != null && brand.ToLower() == "friendi")
+                        process = "Friendi";
+                    else
                     {
-                        int result = NobillCustomerDetails.GetSubscribtionData(NumbersDetails.BookedNumber, out subscribtionDetails);
+                        process = "Virgin";
+                        dicSelectorConfig["Process"] = ConfigurationManager.AppSettings["productAttribute"];
+                    }
+                    POPlanServices client = new POPlanServices();
+                    Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
 
-                        if (result == 0)
+                    dicSelectorConfig["Brand"] = process;
+
+                    var products = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                    if (user == null)
+                    {
+
+                        user = new Registration()
                         {
-                            string accountNumber = subscribtionDetails.account_number;
-                            ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
-                            try
-                            {
+                            Email = string.Empty,
+                            AcountStatus = (int)StatusCode.RegisteredInWSC,
+                            DateTime = DateTime.Now,
+                            IsActive = true,
+                            ChannelID = ChannelID,
+                            DeviceId = deviceId,
+                            ProductCode = products.OrderBy(x => x.ProductId).FirstOrDefault().ProductCode.ToString()
+                        };
+                        db.Registration.Add(user);
+                        db.SaveChanges();
+                    }
+                    else
+                    {
+                        //Clear User Falgs 
+                        List<CustomerFlowStatusFlags> customerFlowStatusFlags = db.CustomerFlowStatusFlags.Where(x => x.RegId == user.ID).ToList();
+                        if (customerFlowStatusFlags.Count > 0)
+                        {
+                            db.CustomerFlowStatusFlags.RemoveRange(customerFlowStatusFlags);
 
-                                userdata.JoiningDate = Client.GetActivationDateByAccountNo(accountNumber).ToWSCFormat();
-                                if (userdata.JoiningDate == null)
+                        }
+                        if (user.ProductCode == null || user.ProductCode == "0")
+                            user.ProductCode = products.OrderBy(x => x.ProductId).FirstOrDefault().ProductCode.ToString();
+
+                        if (!products.Any(x => x.ProductCode == Convert.ToInt32(user.ProductCode)))   //get ProductCodes and check if the user ProductCode is friendi and the brand is virgin, update it to be virgin.
+                            user.ProductCode = products.OrderBy(x => x.ProductId).FirstOrDefault().ProductCode.ToString();
+                        db.SaveChanges();
+                    }
+                    ClientContext.Instance.Add("RegId", user.ID.ToString());
+                    ClientContext.Instance.Add("ChannelID", ChannelID);
+                    ClientContext.Instance.Add("IsConnected", "True");
+                    ClientContext.Instance.Add("DeviceID", deviceId);
+
+                    if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("AppVersion")))
+                    {
+                        ClientContext.Instance.Add("AppVersion", (string)HttpClientContext.Get("AppVersion"));
+                    }
+
+                    if (GetActivationDate)
+                    {
+                        SubscribtionData subscribtionDetails = null;
+                        Booked_Numbers NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                        if (NumbersDetails != null)
+                        {
+                            int result = NobillCustomerDetails.GetSubscribtionData(NumbersDetails.BookedNumber, out subscribtionDetails);
+
+                            if (result == 0)
+                            {
+                                string accountNumber = subscribtionDetails.account_number;
+                                ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                                try
+                                {
+
+                                    userdata.JoiningDate = Client.GetActivationDateByAccountNo(accountNumber).ToWSCFormat();
+                                    if (userdata.JoiningDate == null)
+                                    {
+                                        userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                                    }
+                                }
+                                catch
                                 {
                                     userdata.JoiningDate = user.DateTime.ToWSCFormat();
                                 }
                             }
-                            catch
-                            {
-                                userdata.JoiningDate = user.DateTime.ToWSCFormat();
-                            }
                         }
+                        else
+                        {
+                            userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                        }
+
                     }
                     else
                     {
                         userdata.JoiningDate = user.DateTime.ToWSCFormat();
                     }
 
-                }
-                else
-                {
-                    userdata.JoiningDate = user.DateTime.ToWSCFormat();
-                }
-
-                userdata.force_3ds = Convert.ToBoolean(Force_3ds);
-                userdata.RefererCode = null; //user?.PromoCode?.Code;
-                //Core.CRMIntegration.ReadCustomerResponse CustomerData;
-                userdata.FlowStatus = (int)CommonUtilites.GetFlowStatusLight(user.ID/*, out CustomerData*/);
-                userdata.isSocialLogin = false;
-                logindata.Profile = userdata;
-                if (userdata.FirstName == null && userdata.LastName == null)
-                {
-                    userdata.FirstName = string.Empty;
-                    userdata.LastName = string.Empty;
-                }
-
-                logindata.Profile.UID = GetRegIdByDeviceId(deviceId);
-                logindata.SessionID = logindata.ValidationResponse.SessionID;
-                logindata.SessionID = NewSessionId;
-                userdata.Response = validationMsg[ResponseCode.Success].Result;
-                //TO:DO Concurrent-Sessions should be 1 and valid for 1 hour
-                var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(ClientContext.Instance["RegId"], ClientContext.Instance["ChannelID"] ?? "Web"));
-                //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
-                ClientContext.Instance.Add("IsLogin", "True");
-                ClientContext.Instance.Add("IsConnected", "True");
-                ClientContext.Instance.Add("IsSocialLogin", "False");
-                logindata.Response = validationMsg[ResponseCode.Success].Result;
-
-                NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                {
-                    Lang = HttpClientContext.Get("Lang"),
-                    DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") }
-                    ,
-                    OperationType = "UPDATELANG",
-                    WaitResponse = false,
-
-                }
-                ));
-
-                //-----------------------Block Push Notification
-                string DeviceId = Convert.ToString(HttpClientContext.Get("Virgin-Device-Id"));
-                var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);
-                if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && UserDetails != null && UserDetails.Booked_Numbers.Any(x => x.BookingStatus == 1 && x.ReservationStatus == 3))
-                {
-                    bool block = false;
-                    if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != string.Empty)
-                        block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
-                    if (block)
+                    userdata.force_3ds = Convert.ToBoolean(Force_3ds);
+                    userdata.RefererCode = null; //user?.PromoCode?.Code;
+                                                 //Core.CRMIntegration.ReadCustomerResponse CustomerData;
+                    userdata.FlowStatus = (int)CommonUtilites.GetFlowStatusLight(user.ID/*, out CustomerData*/);
+                    userdata.isSocialLogin = false;
+                    logindata.Profile = userdata;
+                    if (userdata.FirstName == null && userdata.LastName == null)
                     {
-                        Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                        {
+                        userdata.FirstName = string.Empty;
+                        userdata.LastName = string.Empty;
+                    }
 
-                            OperationType = "CHANGECHANNELPERMISSIONS",
-                            userChannelPermission = new NotificationContract.UserChannelPermission { Informative_PushIsEnable = false, Campaign_PushIsEnable = false },
-                            MSISDN = new List<string>() { UserDetails.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.ReservationStatus == 3 && x.IsPrimary == true).BookedNumber },
-                            Email = UserDetails.Email,
-                            DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") },
+                    logindata.Profile.UID = GetRegIdByDeviceId(deviceId);
+                    logindata.SessionID = logindata.ValidationResponse.SessionID;
+                    logindata.SessionID = NewSessionId;
+                    userdata.Response = validationMsg[ResponseCode.Success].Result;
+                    //TO:DO Concurrent-Sessions should be 1 and valid for 1 hour
+                    var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(ClientContext.Instance["RegId"], ClientContext.Instance["ChannelID"] ?? "Web"));
+                    //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
+                    ClientContext.Instance.Add("IsLogin", "True");
+                    ClientContext.Instance.Add("IsConnected", "True");
+                    ClientContext.Instance.Add("IsSocialLogin", "False");
+                    logindata.Response = validationMsg[ResponseCode.Success].Result;
+
+                    NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                    Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                    {
+                        Lang = HttpClientContext.Get("Lang"),
+                        DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") }
+                        ,
+                        OperationType = "UPDATELANG",
+                        WaitResponse = false,
+
+                    }
+                    ));
+
+                    //-----------------------Block Push Notification
+                    string DeviceId = Convert.ToString(HttpClientContext.Get("Virgin-Device-Id"));
+                    var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);
+                    if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && UserDetails != null && UserDetails.Booked_Numbers.Any(x => x.BookingStatus == 1 && x.ReservationStatus == 3))
+                    {
+                        bool block = false;
+                        if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != string.Empty)
+                            block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
+                        if (block)
+                        {
+                            Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                            {
+
+                                OperationType = "CHANGECHANNELPERMISSIONS",
+                                userChannelPermission = new NotificationContract.UserChannelPermission { Informative_PushIsEnable = false, Campaign_PushIsEnable = false },
+                                MSISDN = new List<string>() { UserDetails.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.ReservationStatus == 3 && x.IsPrimary == true).BookedNumber },
+                                Email = UserDetails.Email,
+                                DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") },
+
+                            }
+                            ));
 
                         }
-                        ));
 
                     }
 
-                }
-
-                return logindata;
-            }
-        }
-
-        public GetEmailByTokenResponse GetEmailByToken(string token, SocialMediaType socialMediaType)
-        {
-            GetEmailByTokenResponse getEmailByTokenResponse = new GetEmailByTokenResponse();
-            int providerType = (int)socialMediaType;
-            string AppID = string.Empty;
-            string SecretID = string.Empty;
-            using (var db = new WSCEntities())
-            {
-                UserSocialProfile SocialLoginResult = new UserSocialProfile();
-                switch (socialMediaType)
-                {
-                    case SocialMediaType.facebook:
-                        var provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.facebook);
-                        AppID = provider.ApplicationId;
-                        SecretID = provider.SecretId;
-                        SocialLoginResult = FaceBook.GetFaceBookUserData(token, AppID, SecretID);
-                        break;
-                    case SocialMediaType.google:
-                        var googleProvider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.google);
-                        SocialLoginResult = Google.GetGoogleUserInfo(token, googleProvider.ApplicationId);
-                        break;
-                    case SocialMediaType.Google_Android:
-                        var Google_Android_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Google_Android);
-                        SocialLoginResult = Google.GetGoogleUserInfo(token, Google_Android_Provider.ApplicationId);
-                        break;
-                    default:
-                        getEmailByTokenResponse.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
-                        return getEmailByTokenResponse;
-                }
-                if (SocialLoginResult == null)
-                {
-                    if (socialMediaType == SocialMediaType.facebook)
-                        LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-facebook");
-                    else if (socialMediaType == SocialMediaType.google)
-                        LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-google");
-                    else if (socialMediaType == SocialMediaType.Google_Android)
-                        LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-Google_Android");
-                    getEmailByTokenResponse.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
-                }
-                else
-                {
-                    getEmailByTokenResponse.Email = SocialLoginResult.email;
-                    getEmailByTokenResponse.Response = validationMsg[ResponseCode.Success].Result;
-                }
-                return getEmailByTokenResponse;
-            }
-        }
-
-
-        public string GetEmailByMSISD(string MSISDN)
-        {
-
-
-            // Convert from Arabic Digit to English 
-            MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
-            ///////////////////////////////////////////////////////////////////////////////////
-
-            if (!MSISDN.StartsWith(COUNTRY_CODE))
-            {
-                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-            }
-
-            using (WSCEntities db = new WSCEntities())
-            {
-                Booked_Numbers msisdn = db.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && z.ReservationStatus == (int)ReservationType.commit).FirstOrDefault();
-                if (msisdn != null)
-                {
-                    var email = db.Registration.Where(z => z.ID == msisdn.RegId).FirstOrDefault().Email;
-                    return email;
-                }
-
-                return null;
-            }
-        }
-
-        internal LoginData LoginByOTP(string MSISDN, string Email, string OTP, string Lang, bool SkipPassword = false, bool isSocial = false)
-        {
-            OTP = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(OTP);
-            string parentNumber = null;
-            UserProfileData userdata = new UserProfileData();
-            LoginData logindata = new LoginData();
-            RegexUtilities regUtil = new RegexUtilities();
-            if (string.IsNullOrWhiteSpace(Email))
-            {
-                logindata.Response = validationMsg[ResponseCode.PhoneNumberNotFound].Result;
-                return logindata;
-            }
-            if (string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")))
-            {
-                logindata.Response = validationMsg[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
-                return logindata;
-            }
-            if (!regUtil.IsValidEmail(Email))
-            {
-                userdata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
-                logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
-                return logindata;
-            }
-            if (!string.IsNullOrEmpty(MSISDN))
-            {
-                string subscriptionType = string.Empty;
-                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
-                if (!string.IsNullOrWhiteSpace(NobillAccountNo))
-                {
-                    //Validate the subscription type before proceed with registrtion
-                    if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
-                    {
-                        logindata.Response = validationMsg[ResponseCode.SubscriptionTypeIsNotDigital].Result;
-                        return logindata;
-
-                    }
-                }
-            }
-            else
-            {
-                logindata.Response = validationMsg[ResponseCode.PhoneNumberNotFound].Result;
-                return logindata;
-            }
-
-            logindata.ValidationResponse = CheckUserDataBYOTP(MSISDN, Email, OTP, Lang, out userdata, SkipPassword, isSocial);
-            if (string.IsNullOrEmpty(userdata?.EmailAddress))
-                userdata = new UserProfileData { EmailAddress = Email, OwnerEmail = Email };
-            if (logindata.ValidationResponse.loginStatus == LoginStatus.Faild)
-            {
-                logindata.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
-                return logindata;
-            }
-            if (logindata.ValidationResponse.loginStatus == LoginStatus.InValidMSISDN)
-            {
-                logindata.Response = validationMsg[ResponseCode.InvalidMSISDN].Result;
-                return logindata;
-            }
-            if (logindata.ValidationResponse.loginStatus == LoginStatus.WrongOTPORExpired)
-            {
-                logindata.Response = validationMsg[ResponseCode.InvalidOTP].Result;
-                return logindata;
-            }
-            userdata.isSocialLogin = false;
-            logindata.Profile = userdata;
-            logindata.Profile.UID = GetRegId(Email);
-            logindata.SessionID = logindata.ValidationResponse.SessionID;
-            string channelId = (string)HttpClientContext.Get("ChannelID") ?? "Web";
-            if (logindata.ValidationResponse.loginStatus == LoginStatus.EmailAddressNotVerfied)
-            {
-                var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
-                // DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
-                ClientContext.Instance.Add("IsLogin", "True");
-                ClientContext.Instance.Add("IsConnected", "True");
-                ClientContext.Instance.Add("IsSocialLogin", "False");
-                logindata.Response = validationMsg[ResponseCode.EmailNotVerifyed].Result;
-                return logindata;
-            }
-
-            if (logindata.ValidationResponse.loginStatus == LoginStatus.Loggedin)
-            {
-                string Language = HttpClientContext.Get("Lang");
-                string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
-
-                NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                {
-                    Lang = Language,//HttpClientContext.Get("Lang"),
-                    DeviceId = new List<string>() { DeviceId/*(string)HttpClientContext.Get("Virgin-Device-Id")*/ },
-                    Email = Email,
-                    OperationType = "UPDATELANG",
-                    WaitResponse = false
-
-
-                }
-                  ));
-                //-------------------------------------------------------------
-                // WSCEntities db = new WSCEntities();
-                // var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);
-                if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && MSISDN != null)
-                {
-                    bool block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
-                    if (block)
-                    {
-                        UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                        {
-
-                            OperationType = "CHANGECHANNELPERMISSIONS",
-                            userChannelPermission = new NotificationContract.UserChannelPermission { Informative_PushIsEnable = false, Campaign_PushIsEnable = false },
-                            MSISDN = new List<string>() { MSISDN },
-                            Email = Email,
-                            DeviceId = new List<string>() { DeviceId },
-
-                        }
-                        );
-                    }
-
-                }
-                //---------------------------------------------------------------------------------
-                userdata.Response = validationMsg[ResponseCode.Success].Result;
-                var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
-                //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
-                ClientContext.Instance.Add("IsLogin", "True");
-                ClientContext.Instance.Add("Email", Email);
-                ClientContext.Instance.Add("IsConnected", "True");
-                ClientContext.Instance.Add("IsSocialLogin", "False");
-                logindata.Response = validationMsg[ResponseCode.Success].Result;
-                return logindata;
-            }
-            if (logindata.ValidationResponse.loginStatus == LoginStatus.WrongUserNameOrPassword)
-            {
-                logindata.Response = validationMsg[ResponseCode.WrongUserNameOrPassword].Result;
-                return logindata;
-            }
-            if (logindata.ValidationResponse.loginStatus == LoginStatus.yourPasswordIsNotSet)
-            {
-                var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
-                //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
-                ClientContext.Instance.Add("Email", Email);
-                ClientContext.Instance.Add("IsSocialLogin", "False");
-                userdata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
-                logindata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
-                if (SkipPassword != true && !SkipVerificationEmail)
-                    SendVerificationEmailToSetPassword(logindata.Profile.UID, Email);
-                return logindata;
-            }
-            if (logindata.ValidationResponse.loginStatus == LoginStatus.NumberBlockedDueToFailureRetry)
-            {
-                logindata.Response = validationMsg[ResponseCode.LoginBlocked].Result;
-                logindata.Response.ErrorMessage = string.Format(logindata.Response.ErrorMessage, "your account will be released after " + ClientContext.Instance["ReleaseBlockedTime"] + " minutes");
-                logindata.ReleaseBlockedTime = ClientContext.Instance["ReleaseBlockedTime"];
-                return logindata;
-            }
-            if (logindata.ValidationResponse.loginStatus == LoginStatus.Terminated)
-            {
-                logindata.Response = validationMsg[ResponseCode.YourEmailAlreadyTerminated].Result;
-                return logindata;
-            }
-            logindata.Response = validationMsg[ResponseCode.Failure].Result;
-            return logindata;
-        }
-
-
-        internal bool RegisterAndLogin(string MSISDN, string Email, string OTP, string lang)
-        {
-            bool SkipPassword = true;
-            bool isSocial = false;
-            string parentNumber = null;
-            UserProfileData userdata = new UserProfileData();
-            bool logindata = false;
-            RegexUtilities regUtil = new RegexUtilities();
-            using (var db = new WSCEntities())
-            {
-                var CheckMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit);
-                if (CheckMSISDN == null)
-                {
-                    string ChannelID = "Android";
-                    if (!string.IsNullOrEmpty(HttpClientContext.Get("ChannelID")))
-                    {
-                        ChannelID = (string)HttpClientContext.Get("ChannelID").ToString();
-                    }
-                    string DeviceID = string.Empty;
-                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
-                    {
-                        DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
-                    }
-                    IRestResponse response = null;
-                    RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
-                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterByOTPApiURL"], RestSharp.Method.POST);
-                    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-                    request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                    request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                    request.AddHeader("Channelid", ChannelID);
-                    request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                    request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                    request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                    request.AddHeader("Virgin-Brand", HttpClientContext.Get("Virgin-Brand"));
-                    request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
-                    request.AddParameter("Email", Email, ParameterType.QueryString);
-                    request.AddParameter("password", "", ParameterType.QueryString);
-                    request.AddParameter("OTP", OTP, ParameterType.QueryString);
-                    request.AddParameter("lang", lang, ParameterType.QueryString);
-
-                    response = client.Execute(request);
-
-                    if (response.StatusCode == System.Net.HttpStatusCode.OK)
-                    {
-
-                        logindata = true;
-
-                        return logindata;
-                    }
-                    else
-                    {
-                        logindata = false;
-                        return logindata;
-                    }
-                }
-                else
-                {
-                    logindata = true;
                     return logindata;
                 }
             }
+
+            public GetEmailByTokenResponse GetEmailByToken(string token, SocialMediaType socialMediaType)
+            {
+                GetEmailByTokenResponse getEmailByTokenResponse = new GetEmailByTokenResponse();
+                int providerType = (int)socialMediaType;
+                string AppID = string.Empty;
+                string SecretID = string.Empty;
+                using (var db = new WSCEntities())
+                {
+                    UserSocialProfile SocialLoginResult = new UserSocialProfile();
+                    switch (socialMediaType)
+                    {
+                        case SocialMediaType.facebook:
+                            var provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.facebook);
+                            AppID = provider.ApplicationId;
+                            SecretID = provider.SecretId;
+                            SocialLoginResult = FaceBook.GetFaceBookUserData(token, AppID, SecretID);
+                            break;
+                        case SocialMediaType.google:
+                            var googleProvider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.google);
+                            SocialLoginResult = Google.GetGoogleUserInfo(token, googleProvider.ApplicationId);
+                            break;
+                        case SocialMediaType.Google_Android:
+                            var Google_Android_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Google_Android);
+                            SocialLoginResult = Google.GetGoogleUserInfo(token, Google_Android_Provider.ApplicationId);
+                            break;
+                        default:
+                            getEmailByTokenResponse.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
+                            return getEmailByTokenResponse;
+                    }
+                    if (SocialLoginResult == null)
+                    {
+                        if (socialMediaType == SocialMediaType.facebook)
+                            LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-facebook");
+                        else if (socialMediaType == SocialMediaType.google)
+                            LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-google");
+                        else if (socialMediaType == SocialMediaType.Google_Android)
+                            LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-Google_Android");
+                        getEmailByTokenResponse.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
+                    }
+                    else
+                    {
+                        getEmailByTokenResponse.Email = SocialLoginResult.email;
+                        getEmailByTokenResponse.Response = validationMsg[ResponseCode.Success].Result;
+                    }
+                    return getEmailByTokenResponse;
+                }
+            }
+
+
+            public string GetEmailByMSISD(string MSISDN)
+            {
+
+
+                // Convert from Arabic Digit to English 
+                MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
+                ///////////////////////////////////////////////////////////////////////////////////
+
+                if (!MSISDN.StartsWith(COUNTRY_CODE))
+                {
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                }
+
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Booked_Numbers msisdn = db.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && z.ReservationStatus == (int)ReservationType.commit).FirstOrDefault();
+                    if (msisdn != null)
+                    {
+                        var email = db.Registration.Where(z => z.ID == msisdn.RegId).FirstOrDefault().Email;
+                        return email;
+                    }
+
+                    return null;
+                }
+            }
+
+            internal LoginData LoginByOTP(string MSISDN, string Email, string OTP, string Lang, bool SkipPassword = false, bool isSocial = false)
+            {
+                OTP = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(OTP);
+                string parentNumber = null;
+                UserProfileData userdata = new UserProfileData();
+                LoginData logindata = new LoginData();
+                RegexUtilities regUtil = new RegexUtilities();
+                if (string.IsNullOrWhiteSpace(Email))
+                {
+                    logindata.Response = validationMsg[ResponseCode.PhoneNumberNotFound].Result;
+                    return logindata;
+                }
+                if (string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")))
+                {
+                    logindata.Response = validationMsg[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
+                    return logindata;
+                }
+                if (!regUtil.IsValidEmail(Email))
+                {
+                    userdata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                    logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                    return logindata;
+                }
+                if (!string.IsNullOrEmpty(MSISDN))
+                {
+                    string subscriptionType = string.Empty;
+                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+                    if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                    {
+                        //Validate the subscription type before proceed with registrtion
+                        if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                        {
+                            logindata.Response = validationMsg[ResponseCode.SubscriptionTypeIsNotDigital].Result;
+                            return logindata;
+
+                        }
+                    }
+                }
+                else
+                {
+                    logindata.Response = validationMsg[ResponseCode.PhoneNumberNotFound].Result;
+                    return logindata;
+                }
+
+                logindata.ValidationResponse = CheckUserDataBYOTP(MSISDN, Email, OTP, Lang, out userdata, SkipPassword, isSocial);
+                if (string.IsNullOrEmpty(userdata?.EmailAddress))
+                    userdata = new UserProfileData { EmailAddress = Email, OwnerEmail = Email };
+                if (logindata.ValidationResponse.loginStatus == LoginStatus.Faild)
+                {
+                    logindata.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
+                    return logindata;
+                }
+                if (logindata.ValidationResponse.loginStatus == LoginStatus.InValidMSISDN)
+                {
+                    logindata.Response = validationMsg[ResponseCode.InvalidMSISDN].Result;
+                    return logindata;
+                }
+                if (logindata.ValidationResponse.loginStatus == LoginStatus.WrongOTPORExpired)
+                {
+                    logindata.Response = validationMsg[ResponseCode.InvalidOTP].Result;
+                    return logindata;
+                }
+                userdata.isSocialLogin = false;
+                logindata.Profile = userdata;
+                logindata.Profile.UID = GetRegId(Email);
+                logindata.SessionID = logindata.ValidationResponse.SessionID;
+                string channelId = (string)HttpClientContext.Get("ChannelID") ?? "Web";
+                if (logindata.ValidationResponse.loginStatus == LoginStatus.EmailAddressNotVerfied)
+                {
+                    var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
+                    // DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
+                    ClientContext.Instance.Add("IsLogin", "True");
+                    ClientContext.Instance.Add("IsConnected", "True");
+                    ClientContext.Instance.Add("IsSocialLogin", "False");
+                    logindata.Response = validationMsg[ResponseCode.EmailNotVerifyed].Result;
+                    return logindata;
+                }
+
+                if (logindata.ValidationResponse.loginStatus == LoginStatus.Loggedin)
+                {
+                    string Language = HttpClientContext.Get("Lang");
+                    string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
+
+                    NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                    Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                    {
+                        Lang = Language,//HttpClientContext.Get("Lang"),
+                        DeviceId = new List<string>() { DeviceId/*(string)HttpClientContext.Get("Virgin-Device-Id")*/ },
+                        Email = Email,
+                        OperationType = "UPDATELANG",
+                        WaitResponse = false
+
+
+                    }
+                      ));
+                    //-------------------------------------------------------------
+                    // WSCEntities db = new WSCEntities();
+                    // var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);
+                    if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && MSISDN != null)
+                    {
+                        bool block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
+                        if (block)
+                        {
+                            UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                            {
+
+                                OperationType = "CHANGECHANNELPERMISSIONS",
+                                userChannelPermission = new NotificationContract.UserChannelPermission { Informative_PushIsEnable = false, Campaign_PushIsEnable = false },
+                                MSISDN = new List<string>() { MSISDN },
+                                Email = Email,
+                                DeviceId = new List<string>() { DeviceId },
+
+                            }
+                            );
+                        }
+
+                    }
+                    //---------------------------------------------------------------------------------
+                    userdata.Response = validationMsg[ResponseCode.Success].Result;
+                    var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
+                    //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
+                    ClientContext.Instance.Add("IsLogin", "True");
+                    ClientContext.Instance.Add("Email", Email);
+                    ClientContext.Instance.Add("IsConnected", "True");
+                    ClientContext.Instance.Add("IsSocialLogin", "False");
+                    logindata.Response = validationMsg[ResponseCode.Success].Result;
+                    return logindata;
+                }
+                if (logindata.ValidationResponse.loginStatus == LoginStatus.WrongUserNameOrPassword)
+                {
+                    logindata.Response = validationMsg[ResponseCode.WrongUserNameOrPassword].Result;
+                    return logindata;
+                }
+                if (logindata.ValidationResponse.loginStatus == LoginStatus.yourPasswordIsNotSet)
+                {
+                    var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
+                    //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
+                    ClientContext.Instance.Add("Email", Email);
+                    ClientContext.Instance.Add("IsSocialLogin", "False");
+                    userdata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
+                    logindata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
+                    if (SkipPassword != true && !SkipVerificationEmail)
+                        SendVerificationEmailToSetPassword(logindata.Profile.UID, Email);
+                    return logindata;
+                }
+                if (logindata.ValidationResponse.loginStatus == LoginStatus.NumberBlockedDueToFailureRetry)
+                {
+                    logindata.Response = validationMsg[ResponseCode.LoginBlocked].Result;
+                    logindata.Response.ErrorMessage = string.Format(logindata.Response.ErrorMessage, "your account will be released after " + ClientContext.Instance["ReleaseBlockedTime"] + " minutes");
+                    logindata.ReleaseBlockedTime = ClientContext.Instance["ReleaseBlockedTime"];
+                    return logindata;
+                }
+                if (logindata.ValidationResponse.loginStatus == LoginStatus.Terminated)
+                {
+                    logindata.Response = validationMsg[ResponseCode.YourEmailAlreadyTerminated].Result;
+                    return logindata;
+                }
+                logindata.Response = validationMsg[ResponseCode.Failure].Result;
+                return logindata;
+            }
+
+
+            internal bool RegisterAndLogin(string MSISDN, string Email, string OTP, string lang)
+            {
+                bool SkipPassword = true;
+                bool isSocial = false;
+                string parentNumber = null;
+                UserProfileData userdata = new UserProfileData();
+                bool logindata = false;
+                RegexUtilities regUtil = new RegexUtilities();
+                using (var db = new WSCEntities())
+                {
+                    var CheckMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit);
+                    if (CheckMSISDN == null)
+                    {
+                        string ChannelID = "Android";
+                        if (!string.IsNullOrEmpty(HttpClientContext.Get("ChannelID")))
+                        {
+                            ChannelID = (string)HttpClientContext.Get("ChannelID").ToString();
+                        }
+                        string DeviceID = string.Empty;
+                        if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+                        {
+                            DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+                        }
+                        IRestResponse response = null;
+                        RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
+                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterByOTPApiURL"], RestSharp.Method.POST);
+                        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                        request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        request.AddHeader("Channelid", ChannelID);
+                        request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        request.AddHeader("Virgin-Brand", HttpClientContext.Get("Virgin-Brand"));
+                        request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
+                        request.AddParameter("Email", Email, ParameterType.QueryString);
+                        request.AddParameter("password", "", ParameterType.QueryString);
+                        request.AddParameter("OTP", OTP, ParameterType.QueryString);
+                        request.AddParameter("lang", lang, ParameterType.QueryString);
+
+                        response = client.Execute(request);
+
+                        if (response.StatusCode == System.Net.HttpStatusCode.OK)
+                        {
+
+                            logindata = true;
+
+                            return logindata;
+                        }
+                        else
+                        {
+                            logindata = false;
+                            return logindata;
+                        }
+                    }
+                    else
+                    {
+                        logindata = true;
+                        return logindata;
+                    }
+                }
+            }
+
+            //private static void Register(string LoginId, WSCAPISession WSCAPISession, string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial)
+            //{
+            //    IRestResponse response = null;
+            //    RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
+            //    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterApiURL"], Method.GET);
+            //    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+            //    request.AddParameter("sessionId", WSCAPISession.WSCAPISessionID);
+            //    request.AddHeader("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
+            //    request.AddHeader("UserIP", "10.10.10.10");
+            //    request.AddHeader("ChannelID", "Web");
+            //    request.AddHeader("LoginId", LoginId);
+            //    request.AddParameter("Email", Email);
+            //    request.AddParameter("Password", password);
+            //    request.AddParameter("lang", lang);
+            //    request.AddParameter("ChannelID", ChannelID);
+            //    request.AddParameter("DeviceID", DeviceID);
+            //    request.AddParameter("isSocia", isSocial);
+            //    response = client.Execute(request);
+
+            //}
         }
-
-        //private static void Register(string LoginId, WSCAPISession WSCAPISession, string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial)
-        //{
-        //    IRestResponse response = null;
-        //    RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
-        //    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterApiURL"], Method.GET);
-        //    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-        //    request.AddParameter("sessionId", WSCAPISession.WSCAPISessionID);
-        //    request.AddHeader("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
-        //    request.AddHeader("UserIP", "10.10.10.10");
-        //    request.AddHeader("ChannelID", "Web");
-        //    request.AddHeader("LoginId", LoginId);
-        //    request.AddParameter("Email", Email);
-        //    request.AddParameter("Password", password);
-        //    request.AddParameter("lang", lang);
-        //    request.AddParameter("ChannelID", ChannelID);
-        //    request.AddParameter("DeviceID", DeviceID);
-        //    request.AddParameter("isSocia", isSocial);
-        //    response = client.Execute(request);
-
-        //}
     }
-}
 

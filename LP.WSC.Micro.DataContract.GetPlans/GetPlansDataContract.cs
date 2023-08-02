@@ -332,7 +332,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public bool AllowChangePlan { get; set; }
-        
+
+        //[DataMember]
+        //public bool AllowRenewNow { get; set; }
+
 
 
     }

@@ -925,7 +925,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 Value = item.Value,
                                 ChargingType = item.ChargingType,
                                 IsChangeBase = false,
-                                SubscriptionID = 0
+                                SubscriptionID = 0,
+                                PlanValidity=item.PlanValidity
                             });
                         }
 
@@ -986,6 +987,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
                         purchasablePlan.Validity = service.DurationInDays.ToString();
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
+                        purchasablePlan.PlanValidity = service.DurationInDays;
                         purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType);
                         if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
@@ -1542,12 +1544,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 promotionBenefit = client.EvaluatePromotion(ProductCode, Convert.ToInt16(extra.PromoID), extra.PluginCode, null, null, _promotionDetails);
                                 if (promotionBenefit != null && promotionBenefit.IsAllowed == true && UserSelectedOffers.Any(x => x.PromotionId == extra.PromoID && x.PluginCode == extra.PluginCode))
                                 {
-                                    if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
+                                    if (promotionBenefit.PromotionDTO!=null  && promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
                                     {
                                         return vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                     }
-                                    else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                    else if (promotionBenefit.PromotionDTO != null && promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                     {
                                         return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
@@ -1563,12 +1565,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             promotionBenefit = client.EvaluatePromotion(ProductCode, Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
                             if (promotionBenefit != null && promotionBenefit.IsAllowed == true /*&& UserSelectedOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode)*/)
                             {
-                                if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
+                                if (promotionBenefit.PromotionDTO != null && promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
                                 {
                                     return vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                 }
-                                else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                else if (promotionBenefit.PromotionDTO != null && promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                 {
                                     return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 

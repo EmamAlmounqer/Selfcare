@@ -48,7 +48,7 @@ namespace LP.WSC.Micro.GetPlans.API
         private string Reward_ChargingType = ConfigurationManager.AppSettings["Reward.ChargingType"];
         private string Reward_PromotionClass = ConfigurationManager.AppSettings["Reward.PromotionClass"];
 
-
+        
         /// <summary>
         /// Get Package Price
         /// </summary>
@@ -627,14 +627,18 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.Local.PlanPauseStartDate = currents.HibernateStartDate?.ToWSCFormat();
                         CurrentPlansResponseobj.Local.RenewalStatus = (int)currents.NextRenewalDetails.CurrentPlansStatus;
                         CurrentPlansResponseobj.Local.canBoost = IfCanBoost;
+                        
 
-                        CurrentPlansResponseobj.Local.FetchTime = DateTime.Now.ToWSCFormat();
+                       
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails = new NextPlansRenewalDetails();
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.IsPlanPaused = currents.NextRenewalDetails.IsPaused;
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.RenewalDate = currents.NextRenewalDetails.NextRenewalDate.ToWSCFormat();
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PaymentDate = currents.NextRenewalDetails.NextPaymentDate.ToWSCFormat();
                         CurrentPlansResponseobj.Local.PackName = currents.CustomerServices.Where(y => y.ServiceChargingType == eServiceChargingType.RenewableBundle).Select(x => x.PackCode).FirstOrDefault();
                         CurrentPlansResponseobj.Local.AllowChangePlan = currents.NextRenewalDetails.AllowChangePlan;
+                        //CurrentPlansResponseobj.Local.AllowRenewNow = currents.NextRenewalDetails.AllowChangePlan;
+
+
                         foreach (var current in currents.CustomerServices)
                         {
                             if (current.IsSocial)
@@ -718,7 +722,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                     ServiceStatus = subscription.ServiceStatus.ToString(),
                                     CanSwitch = subscription.CanSwitch,
                                     IsScheduled = subscription.IsScheduled,
-                                    simType = _simType
+                                    simType = _simType,
+                                    PlanValidity= subscription.DurationInDays
                                 }
 
                                 );

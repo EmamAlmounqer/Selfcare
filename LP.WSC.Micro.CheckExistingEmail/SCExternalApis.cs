@@ -365,7 +365,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    //returnParam = opration.GetUserBookedNumbers(Email);
+                    returnParam = opration.GetUserBookedNumbers(Email);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetUserBookedNumbers");
                     return returnParam;

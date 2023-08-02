@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.FamilyOffers
     public class FamilyOffersOperation : OperationBase
     {
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
-        public FamilyOffersListResponse OffersList(string MSISDN,bool Is5g)
+        public FamilyOffersListResponse OffersList(string MSISDN, bool Is5g)
         {
             FamilyOffersListResponse Response = new FamilyOffersListResponse();
             ResponseCode responseCode;
@@ -38,7 +38,11 @@ namespace LP.WSC.Micro.FamilyOffers
                 CustomerAgeRange pendingNumber = null;
                 using (WSCEntities db = new WSCEntities())
                 {
-                    List<OffersDetail> OffersList = db.OffersDetail.ToList();
+                    List<OffersDetail> OffersList = new List<OffersDetail>();
+                    if (Is5g)
+                        OffersList = db.OffersDetail.Where(x => x.PreRequisite == "5G").ToList();
+                    else
+                        OffersList = db.OffersDetail.Where(x => x.PreRequisite != "5G").ToList();
                     if (MSISDN != null)
                     {
                         if (!MSISDN.StartsWith(COUNTRY_CODE))
@@ -47,7 +51,7 @@ namespace LP.WSC.Micro.FamilyOffers
                         }
 
                         NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == NumbersDetails.RegId && x.BookedNumberId == NumbersDetails.ID).ToList();
+                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == NumbersDetails.RegId && (x.BookedNumberId == NumbersDetails.ID || x.BookedNumberId == null)).ToList();
                     }
 
 
@@ -95,7 +99,7 @@ namespace LP.WSC.Micro.FamilyOffers
                         {
                             if (pendingNumber.BookedNumberId != null && pendingNumber.Booked_Numbers != null && (pendingNumber.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || pendingNumber.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && pendingNumber.Booked_Numbers.BookingStatus == 0)
                             {
-                                ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == pendingNumber.MainRegId && x.BookedNumberId == pendingNumber.BookedNumberId).ToList();
+                                ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == pendingNumber.MainRegId && (x.BookedNumberId == pendingNumber.BookedNumberId || x.BookedNumberId == null)).ToList();
                                 SimType = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == pendingNumber.BookedNumberId && x.IsValid == true);
 
                                 UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == pendingNumber.BookedNumberId);
@@ -577,7 +581,7 @@ namespace LP.WSC.Micro.FamilyOffers
                             if (oBooked_Numbers != null)
                             {
                                 int PromoId = Convert.ToInt16(PromoDetailsList[0]);
-                                CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oBooked_Numbers.RegId && x.BookedNumberId == oBooked_Numbers.ID && x.PromotionId == PromoId);
+                                CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oBooked_Numbers.RegId && (x.BookedNumberId == oBooked_Numbers.ID || x.BookedNumberId==null) && x.PromotionId == PromoId);
                                 ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oBooked_Numbers.RegId && x.IsValid == true && x.BookedNumberID == oBooked_Numbers.ID);
                                 if (OffersDetails != null)
                                     SelectedOffer = offerDetails.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
@@ -632,7 +636,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     {
                                         PromoDetailsList.Add(strPromo[i].Trim());
                                     }
-                                    CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && x.BookedNumberId == oCustomerAgeRange.Booked_Numbers.ID && x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
+                                    CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && (x.BookedNumberId == oCustomerAgeRange.Booked_Numbers.ID || x.BookedNumberId == null) && x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
                                     ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.BookedNumberID == oCustomerAgeRange.Booked_Numbers.ID);
                                     if (OffersDetails != null)
                                         SelectedOffer = offerDetails.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
@@ -759,7 +763,7 @@ namespace LP.WSC.Micro.FamilyOffers
                         if (oBooked_Numbers != null)
                         {
                             List<OffersDetail> offersList = db.OffersDetail.ToList();
-                            SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == MainRegId && x.BookedNumberId == oBooked_Numbers.ID);
+                            SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == MainRegId && (x.BookedNumberId == oBooked_Numbers.ID || x.BookedNumberId == null));
                             foreach (string promo in PromosList)
                             {
                                 string[] strPromo = promo.Split('_');

@@ -41,6 +41,7 @@ namespace LP.WSC.Micro.Login.API.V2
         private string AllowedChannel = System.Configuration.ConfigurationManager.AppSettings["AllowedChannel"];
         private bool UpdateCRMLANG = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UpdateCRMLANG"]);
         private bool UpdateNobillLANG = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UpdateNobillLANG"]);
+        private List<int> productCodefor5G = System.Configuration.ConfigurationManager.AppSettings["productCodefor5G"].ToIntegerList();
 
         private ResponseResult Result;
         private ValidationMsg validationMsg;
@@ -572,6 +573,46 @@ namespace LP.WSC.Micro.Login.API.V2
 
                 }
                   ));
+
+                //------------------Send Contact number-----------------------------
+                try
+                {
+                    WSCEntities db = new WSCEntities();
+                    string Contactnumber = null;
+                    Booked_Numbers numbersdetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == logindata.Profile.UID && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true);
+                    if (numbersdetails != null)
+                    {
+                        if (numbersdetails.ProductCode != null ? productCodefor5G.Contains(Convert.ToInt16(numbersdetails.ProductCode)) ? true : false : false)
+                        {
+                            CustomerContactInfo _customerContactnumber = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == logindata.Profile.UID);
+                            if (_customerContactnumber != null)
+                                Contactnumber = _customerContactnumber.ContactNumber;
+                        }
+                    }
+
+                    Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                    {
+                        Lang = Language,//HttpClientContext.Get("Lang"),
+                        DeviceId = new List<string>() { DeviceId/*(string)HttpClientContext.Get("Virgin-Device-Id")*/ },
+                        Email = Email,
+                        OperationType = "ChangeContactNumber",
+                        WaitResponse = false,
+                        ContactNumber = Contactnumber,
+                        MSISDN = new List<string>()
+                        {
+                            numbersdetails.BookedNumber
+                        }
+
+
+
+                    }
+                ));
+                }
+                catch
+                {
+
+                }
+                //------------------Send Contact number-----------------------------
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
                 // Task.Run(() => CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { LanguagePreference = Lang }));

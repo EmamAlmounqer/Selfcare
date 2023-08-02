@@ -367,236 +367,248 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             {
                 return responseCode = 6;
             }
-
-            string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
-            NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
-            if (IsRandomNumber)
+            try
             {
-                responseCode = 0;
-            }
-            else
-            {
-                if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
+                string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
+                NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
+                if (IsRandomNumber)
                 {
-                    responseCode = NumberBookingAPIs.ReserveVanityNumber(MSISDN, numberResponse.Number.Category);
-                    if (responseCode != 0)
+                    responseCode = 0;
+                }
+                else
+                {
+                    if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
+                    {
+                        responseCode = NumberBookingAPIs.ReserveVanityNumber(MSISDN, numberResponse.Number.Category);
+                        if (responseCode != 0)
+                        {
+                            return responseCode = 2;
+                        }
+                    }
+                    else
                     {
                         return responseCode = 2;
                     }
                 }
-                else
+
+                if (!isUserHaveEmail)
                 {
-                    return responseCode = 2;
-                }
-            }
 
-            if (!isUserHaveEmail)
-            {
-
-                InitialexpiryDate = Intervalfun(InitialReserveUsingdeviceIdPeriod);
-                HttpClientContext.Add("InitialReservePeriod", InitialReserveUsingdeviceIdPeriod);
-                var IMSE_Details = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
-                if (IMSE_Details != null)
-                {
-                    HttpClientContext.Add("ResponseCode", "QuickActivation");
-                }
-                else
-                {
-                    HttpClientContext.Add("ResponseCode", "9");
-                }
-
-            }
-            else
-            {
-                if (IsRandomOrResserveWitheNumber == "ReservRandomNumber") { InitialexpiryDate = Intervalfun(InitialReservePeriodBeforConfirmation); }
-                else
-                {
-                    if (!string.IsNullOrEmpty(registration.Email)/* && registration.Password != null*/) InitialexpiryDate = Intervalfun(InitialReserveAfterAccountCreation);
-
-                    else InitialexpiryDate = Intervalfun(InitialReservePeriod);
-                }
-                HttpClientContext.Add("InitialReservePeriod", InitialReservePeriod);
-                HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
-                var IMSE_Details = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
-                if (IMSE_Details != null)
-                {
-                    HttpClientContext.Add("ResponseCode", "QuickActivation");
-                }
-            }
-            POPlanServices client = new POPlanServices();
-            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
-
-            //---------------Prodact Type ---------------------
-            string brand = HttpClientContext.Get("Virgin-Brand");
-            string process = "Virgin";
-            if (brand != null && brand.ToLower() == "friendi")
-                process = "Friendi";
-
-            else
-                process = "Virgin";
-
-
-            Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
-            dicSelectorConfig["Brand"] = process;
-
-            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
-
-            //vanity change 
-            VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
-            //------------------------------
-            HttpClientContext.Add("BookedNumber", MSISDN);
-            HttpClientContext.Add("uniqueDeviceId", registration?.DeviceId);
-            Booked_Numbers booked_numbers = new Booked_Numbers();
-            booked_numbers.RegId = registration.ID;
-            booked_numbers.BookedNumber = MSISDN;
-            booked_numbers.ReservationTime = DateTime.Now;
-            booked_numbers.ReservationStatus = (int)ReservationType.initial;
-            booked_numbers.BookingStatus = 0;
-            booked_numbers.NumberBookingCode = bookingCode;
-            booked_numbers.BookingExpiryDate = InitialexpiryDate;
-            booked_numbers.Email = Email;
-            booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
-            booked_numbers.VanityLevelId = vanityDetails == null ? 0 : vanityDetails.Id;  // change to save the vanitylevel Table Id insted of the vanity level ID 
-            booked_numbers.Language = lang;
-            booked_numbers.IsPrimary = true;
-            booked_numbers.ProductCode = product.ProductCode.ToString();//"1";
-
-            //--------------Check If A canceld Or expired Paied For the Customer ----------------------
-            int vanityId = vanityDetails == null ? 0 : vanityDetails.Id;
-            Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == vanityId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
-            if (paidNumber != null && IsRandomOrResserveWitheNumber != "ReservRandomNumber")
-            {
-
-                booked_numbers.ReservationStatus = (int)ReservationType.commit;
-                booked_numbers.ServicePaymentId = paidNumber.ServicePaymentId;
-
-                VanityLevels vanitylevels = new VanityLevels();
-
-                string commitPeriod = "";
-                commitPeriod = vanityDetails.CommitPeriod;
-                booked_numbers.CommitReservationTime = DateTime.Now;
-                DateTime commitexpiryDate = Intervalfun(commitPeriod);
-                booked_numbers.BookingExpiryDate = commitexpiryDate;
-                booked_numbers.ProductCode = paidNumber.ProductCode;
-
-
-            }
-
-
-
-            db.Booked_Numbers.Add(booked_numbers);
-            Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == registration.ID);
-
-            if (UserRegistration.ProductCode == null)
-            {
-                var POProdact = client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
-                UserRegistration.ProductCode = Convert.ToString(POProdact.FirstOrDefault().ProductCode);
-            }
-            else if (UserRegistration.ProductCode != booked_numbers.ProductCode)
-            {
-                UserRegistration.ProductCode = booked_numbers.ProductCode;
-            }
-
-            db.SaveChanges();
-            HttpClientContext.Add("VanityLevelId", vanityDetails == null ? "0" : vanityDetails.Id.ToString());
-            HttpClientContext.Add("VanityName", vanityDetails == null ? "free" : vanityDetails.Description.ToString());
-            //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
-            //{
-            //  ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
-            //}
-            var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
-            var EsimDetails = db.ESimDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == registration.ID);
-            if (SavedPlan != null)
-            {
-
-                SavedPlan.BookedNumberId = booked_numbers.ID;
-                if (SavedPlan.ProductCode != null)
-                {
-                    UserRegistration.ProductCode = SavedPlan.ProductCode;
-                    booked_numbers.ProductCode = SavedPlan.ProductCode;
-                }
-
-
-                if (SavedPlan.IsPlanPaid)
-                {
-                    DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
-                    booked_numbers.BookingExpiryDate = commitexpiryDateWithPromo;
-
-                }
-                db.SaveChanges();
-
-            }
-            if (EsimDetails != null)
-            {
-                EsimDetails.BookedNumberID = booked_numbers.ID;
-                db.SaveChanges();
-            }
-
-            var SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
-
-            if (SimDetails != null)
-            {
-
-                SimDetails.BookedNumberID = booked_numbers.ID;
-                db.SaveChanges();
-
-            }
-            List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == registration.ID).ToList();
-            if (Customeroffer != null && Customeroffer.Count > 0)
-            {
-                Customeroffer.ForEach(x => x.BookedNumberId = booked_numbers.ID);
-                db.SaveChanges();
-            }
-
-            _bookingCode = booked_numbers.NumberBookingCode;
-            ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
-
-
-            try
-            {
-                using (PromotionService.PromotionServiceClient promotionService = new PromotionService.PromotionServiceClient())
-                {
-                    int productCode = product.ProductCode;
-                    PromotionService.PromotionDetails promotionDetails = promotionService.GetPromotionDetailsWithFilters(productCode, 7, new Dictionary<string, string> { { "VanityLevelID", vanityDetails.Id.ToString() } });
-                    if (promotionDetails.PromotionBenefit.RenewablePackage != null)
+                    InitialexpiryDate = Intervalfun(InitialReserveUsingdeviceIdPeriod);
+                    HttpClientContext.Add("InitialReservePeriod", InitialReserveUsingdeviceIdPeriod);
+                    var IMSE_Details = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
+                    if (IMSE_Details != null)
                     {
-                        string servicesIDs = string.Join(",", promotionDetails.PromotionBenefit.RenewablePackage.ServiceIDs);
+                        HttpClientContext.Add("ResponseCode", "QuickActivation");
+                    }
+                    else
+                    {
+                        HttpClientContext.Add("ResponseCode", "9");
+                    }
 
-                        db.UserSelectedPlan.Add(new UserSelectedPlan()
-                        {
-                            RegId = registration.ID,
-                            MSISDN = MSISDN,
-                            BookedNumberId = booked_numbers.ID,
-                            CreationDate = DateTime.Now,
-                            SubscriptionTypeIDs = servicesIDs,
-                            ProductCode = productCode.ToString(),
-                            PromotionId = vanityDetails.PromotionID
-                        });
+                }
+                else
+                {
+                    if (IsRandomOrResserveWitheNumber == "ReservRandomNumber") { InitialexpiryDate = Intervalfun(InitialReservePeriodBeforConfirmation); }
+                    else
+                    {
+                        if (!string.IsNullOrEmpty(registration.Email)/* && registration.Password != null*/) InitialexpiryDate = Intervalfun(InitialReserveAfterAccountCreation);
 
-
-                        Booked_Numbers booked_number = db.Booked_Numbers.FirstOrDefault(x => x.ID == booked_numbers.ID && x.RegId == registration.ID);
-                        if (booked_number != null)
-                        {
-                            booked_number.ProductCode = productCode.ToString();
-                        }
-
-                        Registration reg = db.Registration.FirstOrDefault(x => x.ID == registration.ID);
-                        if (reg != null)
-                        {
-                            registration.ProductCode = productCode.ToString();
-                        }
-
-
-                        db.SaveChanges();
+                        else InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                    }
+                    HttpClientContext.Add("InitialReservePeriod", InitialReservePeriod);
+                    HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
+                    var IMSE_Details = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
+                    if (IMSE_Details != null)
+                    {
+                        HttpClientContext.Add("ResponseCode", "QuickActivation");
                     }
                 }
+                POPlanServices client = new POPlanServices();
+                Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+
+                //---------------Prodact Type ---------------------
+                string brand = HttpClientContext.Get("Virgin-Brand");
+                string process = "Virgin";
+                if (brand != null && brand.ToLower() == "friendi")
+                    process = "Friendi";
+
+                else
+                    process = "Virgin";
+
+
+                Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
+                dicSelectorConfig["Brand"] = process;
+
+                product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+
+                //vanity change 
+                VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
+                //------------------------------
+                HttpClientContext.Add("BookedNumber", MSISDN);
+                HttpClientContext.Add("uniqueDeviceId", registration?.DeviceId);
+                Booked_Numbers booked_numbers = new Booked_Numbers();
+                booked_numbers.RegId = registration.ID;
+                booked_numbers.BookedNumber = MSISDN;
+                booked_numbers.ReservationTime = DateTime.Now;
+                booked_numbers.ReservationStatus = (int)ReservationType.initial;
+                booked_numbers.BookingStatus = 0;
+                booked_numbers.NumberBookingCode = bookingCode;
+                booked_numbers.BookingExpiryDate = InitialexpiryDate;
+                booked_numbers.Email = Email;
+                booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
+                booked_numbers.VanityLevelId = vanityDetails == null ? 0 : vanityDetails.Id;  // change to save the vanitylevel Table Id insted of the vanity level ID 
+                booked_numbers.Language = lang;
+                booked_numbers.IsPrimary = true;
+                booked_numbers.ProductCode = product.ProductCode.ToString();//"1";
+
+                //--------------Check If A canceld Or expired Paied For the Customer ----------------------
+                int vanityId = vanityDetails == null ? 0 : vanityDetails.Id;
+                Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == vanityId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
+                if (paidNumber != null && IsRandomOrResserveWitheNumber != "ReservRandomNumber")
+                {
+
+                    booked_numbers.ReservationStatus = (int)ReservationType.commit;
+                    booked_numbers.ServicePaymentId = paidNumber.ServicePaymentId;
+
+                    VanityLevels vanitylevels = new VanityLevels();
+
+                    string commitPeriod = "";
+                    commitPeriod = vanityDetails.CommitPeriod;
+                    booked_numbers.CommitReservationTime = DateTime.Now;
+                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                    booked_numbers.BookingExpiryDate = commitexpiryDate;
+                    booked_numbers.ProductCode = paidNumber.ProductCode;
+
+
+                }
+
+
+
+                db.Booked_Numbers.Add(booked_numbers);
+                Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == registration.ID);
+
+                if (UserRegistration.ProductCode == null)
+                {
+                    var POProdact = client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
+                    UserRegistration.ProductCode = Convert.ToString(POProdact.FirstOrDefault().ProductCode);
+                }
+                else if (UserRegistration.ProductCode != booked_numbers.ProductCode)
+                {
+                    UserRegistration.ProductCode = booked_numbers.ProductCode;
+                }
+
+                db.SaveChanges();
+                HttpClientContext.Add("VanityLevelId", vanityDetails == null ? "0" : vanityDetails.Id.ToString());
+                HttpClientContext.Add("VanityName", vanityDetails == null ? "free" : vanityDetails.Description.ToString());
+                //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
+                //{
+                //  ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
+                //}
+                var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
+                var EsimDetails = db.ESimDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == registration.ID);
+                if (SavedPlan != null)
+                {
+
+                    SavedPlan.BookedNumberId = booked_numbers.ID;
+                    if (SavedPlan.ProductCode != null)
+                    {
+                        UserRegistration.ProductCode = SavedPlan.ProductCode;
+                        booked_numbers.ProductCode = SavedPlan.ProductCode;
+                    }
+
+
+                    if (SavedPlan.IsPlanPaid)
+                    {
+                        DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
+                        booked_numbers.BookingExpiryDate = commitexpiryDateWithPromo;
+
+                    }
+                    db.SaveChanges();
+
+                }
+                if (EsimDetails != null)
+                {
+                    EsimDetails.BookedNumberID = booked_numbers.ID;
+                    db.SaveChanges();
+                }
+
+                var SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
+
+                if (SimDetails != null)
+                {
+
+                    SimDetails.BookedNumberID = booked_numbers.ID;
+                    db.SaveChanges();
+
+                }
+                List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == registration.ID).ToList();
+                if (Customeroffer != null && Customeroffer.Count > 0)
+                {
+                    Customeroffer.ForEach(x => x.BookedNumberId = booked_numbers.ID);
+                    db.SaveChanges();
+                }
+
+                _bookingCode = booked_numbers.NumberBookingCode;
+                ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
+
+
+                try
+                {
+                    using (PromotionService.PromotionServiceClient promotionService = new PromotionService.PromotionServiceClient())
+                    {
+                        int productCode = product.ProductCode;
+                        PromotionService.PromotionDetails promotionDetails = promotionService.GetPromotionDetailsWithFilters(productCode, 7, new Dictionary<string, string> { { "VanityLevelID", vanityDetails.Id.ToString() } });
+                        if (promotionDetails.PromotionBenefit.RenewablePackage != null)
+                        {
+                            string servicesIDs = string.Join(",", promotionDetails.PromotionBenefit.RenewablePackage.ServiceIDs);
+
+                            db.UserSelectedPlan.Add(new UserSelectedPlan()
+                            {
+                                RegId = registration.ID,
+                                MSISDN = MSISDN,
+                                BookedNumberId = booked_numbers.ID,
+                                CreationDate = DateTime.Now,
+                                SubscriptionTypeIDs = servicesIDs,
+                                ProductCode = productCode.ToString(),
+                                PromotionId = vanityDetails.PromotionID
+                            });
+
+
+                            Booked_Numbers booked_number = db.Booked_Numbers.FirstOrDefault(x => x.ID == booked_numbers.ID && x.RegId == registration.ID);
+                            if (booked_number != null)
+                            {
+                                booked_number.ProductCode = productCode.ToString();
+                            }
+
+                            Registration reg = db.Registration.FirstOrDefault(x => x.ID == registration.ID);
+                            if (reg != null)
+                            {
+                                registration.ProductCode = productCode.ToString();
+                            }
+
+
+                            db.SaveChanges();
+                        }
+                    }
+                }
+                catch (Exception)
+                {
+                    return 0;
+                }
+
+                return 0;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                int NumbermangmentResponse = -1;
+                Booked_Numbers unreservednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                if (unreservednumber == null)
+                    NumbermangmentResponse = NumberBookingAPIs.UnReserveNumber(MSISDN);
+                LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers", "DeviceID =" + (string)HttpClientContext.Get("Virgin-Device-Id"), ex+"Numbermangmentresponse"+'='+ NumbermangmentResponse);
                 return 0;
             }
 
-            return 0;
         }
 
 
@@ -778,10 +790,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     if (plandetails.ProductCode != null ? productcategoryfor5G.Contains(plandetails.ProductCode) ? true : false : false)
                     {
                         IS5G = true;
-                       
-                        var  Available5GNumbers = NumberBookingAPIs.SearchNumbersWithVanity(searchPattern, lstVanityIds.ToArray(), pageSize, pageIndex);
 
-                        if (Available5GNumbers!=null && Available5GNumbers.Code == 0 && Available5GNumbers.Numbers.Count() >= 1)
+                        var Available5GNumbers = NumberBookingAPIs.SearchNumbersWithVanity(searchPattern, lstVanityIds.ToArray(), pageSize, pageIndex);
+
+                        if (Available5GNumbers != null && Available5GNumbers.Code == 0 && Available5GNumbers.Numbers.Count() >= 1)
                         {
                             int Reserve5GNumber = NumberBookingAPIs.ReserveVanityNumber(Available5GNumbers.Numbers.FirstOrDefault().Value.ToString(), lstVanityIds.FirstOrDefault());
                             if (Reserve5GNumber == 0)
@@ -807,6 +819,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 //----------------------------------------------------------------------------------------------------------
                 if (!IS5G)
                 {
+                    if (db.Booked_Numbers.Any(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now))
+                    {
+                        responseCode = 6;
+                        return false;
+                    }
                     var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "Numbers_ReserveRandom", (string)HttpClientContext.Get("APISessionId"), !string.IsNullOrEmpty(Email) ? Email : null);
                     if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                     {

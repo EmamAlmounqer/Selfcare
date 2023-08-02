@@ -368,6 +368,9 @@ namespace LP.WSC.Micro.DataContract.Cart
 
         [DataMember]
         public string ChargingType { get; set; }
+
+        [DataMember]
+        public int PlanValidity { get; set; }
     }
 
     //[Serializable]
@@ -549,6 +552,9 @@ namespace LP.WSC.Micro.DataContract.Cart
         public string PromotionExpiryDate { get; set; }
         [DataMember]
         public string PromotionCode { get; set; }
+
+        [DataMember]
+        public int planValidity { get; set; }
 
     }
 
