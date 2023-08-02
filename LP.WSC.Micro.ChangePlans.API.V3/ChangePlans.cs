@@ -41,7 +41,7 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
             {
 
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = productCode , MSISDN= MSISDN }, ProcessAction = eProcessAction.Renew }, true, out resultCode);
+                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = MSISDN }, ProcessAction = eProcessAction.Renew }, true, out resultCode);
                 planRefund = Client.GetPlanRefund(MSISDN, out resultCode);
             }
             result = resultCode;
@@ -66,7 +66,7 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
 
         }
 
-        public booleanResult IsUpgradePlan(string MSISDN, string DistinationPlanIds,string ProductCode, out Core.POPlanServices.ResultCode result, out int code)
+        public booleanResult IsUpgradePlan(string MSISDN, string DistinationPlanIds, string ProductCode, out Core.POPlanServices.ResultCode result, out int code)
         {
             if (string.IsNullOrEmpty(DistinationPlanIds) || DistinationPlanIds.StartsWith(",") || !(Regex.Match(DistinationPlanIds.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(DistinationPlanIds.Trim(), @"([0-9]){1}$").Success))
             {
@@ -254,7 +254,8 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                     customerPlanInfo = Client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
                     var CustomerServices = customerPlanInfo.CustomerServices.Where(x => x.ServiceType == eServiceType.VOICE_LCL || x.ServiceType == eServiceType.DATA);
-                    if (CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.VOICE_LCL).ServiceChargingType == eServiceChargingType.PAYG && CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.DATA).ServiceChargingType == eServiceChargingType.PAYG)
+
+                    if ((CustomerServices.Count() > 1 && CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.VOICE_LCL).ServiceChargingType == eServiceChargingType.PAYG && CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.DATA).ServiceChargingType == eServiceChargingType.PAYG) || CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.DATA).ServiceChargingType == eServiceChargingType.PAYG)
                     {
                         Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Subscribe, CustomerInfo = new SRECustomerInfo { Email = bookedNumber.Registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Convert.ToInt32(ProductCode) }, ServiceIds = servicesList, Promotions = promotionRequest ?? new List<PromotionRequest>() }, out resultCode);
                     }
@@ -287,7 +288,7 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
             }
         }
 
-       
+
 
     }
 }

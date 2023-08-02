@@ -683,8 +683,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V5.API
                                 Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
                                 Value = string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
                                 PlanID = (int)plan.Id,
-                                ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType)
-
+                                ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
+                                Validity = plan.DurationInDays
+                                
                             });
 
 
@@ -774,7 +775,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V5.API
                             PlanCode = service.PredefinedPlanNameEn,
                             MonthlyNetCost = service.PlanPrice.MonthlyNetCost,
                             MonthlyDiscountedPrice = service.PlanPrice.NetCost / service.PlanPrice.CommitmentPeriod,
-                            simType = _simType
+                            simType = _simType,
+                            
 
                         });
                     }

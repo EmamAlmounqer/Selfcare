@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
         private static string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
         private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
-       
+
         private string period = System.Configuration.ConfigurationManager.AppSettings["period"];
         /// <summary>
         /// Get Auto Recharge Details
@@ -81,7 +81,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 {
                     using (V3.PromotionService.PromotionServiceClient client = new V3.PromotionService.PromotionServiceClient())
                     {
-                        _evaluatePromotion = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null,null);
+                        _evaluatePromotion = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null, null);
                     };
                     Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1 && x.IsActive == 1);
                     if (objThreshold != null && objThreshold.Amount > 0)
@@ -233,7 +233,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     {
                                         using (V3.PromotionService.PromotionServiceClient client = new V3.PromotionService.PromotionServiceClient())
                                         {
-                                            client.RedeemPromotion(GetProductCodeByMSISDN(RegId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null,null);
+                                            client.RedeemPromotion(GetProductCodeByMSISDN(RegId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null, null);
                                         };
                                     }
                                 }
@@ -260,7 +260,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 db.SaveChanges();
                                 response = 0;
 
-                              
+
                                 string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
 
                                 if (!string.IsNullOrWhiteSpace(NobillAccountNo))
@@ -1077,20 +1077,27 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
 
                             paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
-                            if (Convert.ToInt32(paymentresponse.Status) == -100)
+                            try
                             {
-                                responseCode = 27;
-                                return paymentonetimeresults;
+                                if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
+                                {
+                                    responseCode = 27;
+                                    return paymentonetimeresults;
+                                }
+                                else if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == 13)
+                                {
+                                    responseCode = -7;
+                                    return paymentonetimeresults;
+                                }
+                                else if (paymentresponse.NCERROR != null && paymentresponse.NCERROR.All(char.IsDigit) && Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                                {
+                                    responseCode = -8;
+                                    return paymentonetimeresults;
+                                }
                             }
-                            else if (Convert.ToInt32(paymentresponse.Status) == 13)
+                            catch(Exception ex)
                             {
-                                responseCode = -7;
-                                return paymentonetimeresults;
-                            }
-                            else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
-                            {
-                                responseCode = -8;
-                                return paymentonetimeresults;
+
                             }
                             var servicepayment = new ServicePayment
                             {
@@ -1186,21 +1193,27 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             paymentRequest.IsOnlinePayment = false;
 
                             paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            try
+                            {
+                                if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
+                                {
+                                    responseCode = 27;
+                                    return paymentonetimeresults;
+                                }
+                                else if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == 13)
+                                {
+                                    responseCode = -7;
+                                    return paymentonetimeresults;
+                                }
+                                else if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                                {
+                                    responseCode = -8;
+                                    return paymentonetimeresults;
+                                }
+                            }
+                            catch (Exception ex )
+                            {
 
-                            if (Convert.ToInt32(paymentresponse.Status) == -100)
-                            {
-                                responseCode = 27;
-                                return paymentonetimeresults;
-                            }
-                            else if (Convert.ToInt32(paymentresponse.Status) == 13)
-                            {
-                                responseCode = -7;
-                                return paymentonetimeresults;
-                            }
-                            else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
-                            {
-                                responseCode = -8;
-                                return paymentonetimeresults;
                             }
                             var servicepayment = new ServicePayment
                             {
@@ -1375,8 +1388,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
             using (V3.PromotionService.PromotionServiceClient client = new V3.PromotionService.PromotionServiceClient())
             {
-                _evaluatePromotionAutoTopup = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null,null);
-                _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null,null);
+                _evaluatePromotionAutoTopup = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null, null);
+                _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null, null);
             };
             using (WSCEntities db = new WSCEntities())
             {
@@ -1418,7 +1431,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         {
                             Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
                             BonusPercentage = BonusPercentageTopUp,//_evaluatePromotionOneOff.BonusPercentage,
-                                WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
+                            WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
                         };
 
                     Results.DenominationsTopUp.Add(OneOffDenomination);

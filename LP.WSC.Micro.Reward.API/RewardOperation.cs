@@ -69,13 +69,15 @@ namespace LP.WSC.Micro.Reward.API.V1
         }
         public EligibilityResponse DailyRewardsEligibility(string msisdn)
         {
+            EligibilityResponse _eligibilityResponse = new EligibilityResponse();
             using (RewardEngine.SRewardEngineClient client = new RewardEngine.SRewardEngineClient())
             {
                 int regId = default;
                 try { regId = Convert.ToInt32(ClientContext.Instance["RegId"]); }
                 catch
                 {
-                    return new EligibilityResponse() { Response = new ValidationMsg()[ResponseCode.CallloginFirst].Result };
+                    _eligibilityResponse.Response = new ValidationMsg()[ResponseCode.CallloginFirst].Result;
+                    return _eligibilityResponse;
                 }
 
                 using (WSCEntities db = new WSCEntities())
@@ -83,17 +85,17 @@ namespace LP.WSC.Micro.Reward.API.V1
                     var booked_Number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == msisdn && p.BookingStatus == 1);
                     if (booked_Number == null)
                     {
-                        return new EligibilityResponse { Response = new ValidationMsg()[ResponseCode.Incorrect_PhoneNumber].Result };
+                        _eligibilityResponse.Response = new ValidationMsg()[ResponseCode.Incorrect_PhoneNumber].Result;
+                        return _eligibilityResponse;
                     }
                 }
 
                 var result = client.GetRewardListWithChances(msisdn);
                 if (result == null || (result != null && !result.Response.IsSuccess))
                 {
-                    return new EligibilityResponse
-                    {
-                        Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result,
-                    };
+                    _eligibilityResponse.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return _eligibilityResponse;
+
                 }
                 Tuple<bool, string> remainingTime = GetRemainingTime(result.Date);
 
@@ -101,27 +103,29 @@ namespace LP.WSC.Micro.Reward.API.V1
                 if (result.Date == DateTime.MinValue)
                     RedemptionDate = null;
 
-                return new EligibilityResponse()
+                //return new EligibilityResponse()
+                //{
+                _eligibilityResponse.Response = new ResponseResult()
                 {
-                    Response = new ResponseResult()
-                    {
-                        Code = result.Response.Code,
-                        ErrorMessage = result.Response.ErrorMessage,
-                        IsSuccess = result.Response.IsSuccess,
-                        SuccessMessage = result.Response.SuccessMessage
-                    },
-                    Date = RedemptionDate.ToWSCFormat(),
-                    SuggestedSliceId = result.SuggestedSliceId,
-                    RemainingTime = remainingTime == null ? "" : remainingTime.Item2,
-                    CanSpin = remainingTime == null ? default : remainingTime.Item1,
-                    Rewards = result.RewardList.Select(x => new LP.WSC.Micro.DataContract.Reward.Reward()
-                    {
-                        Id = x.SliceId,
-                        RewardId = x.RewardID,
-                        Name = x.Name,
-                        Percentage = Decimal.Round(x.Chance, 2)
-                    }).ToList()
+                    Code = result.Response.Code,
+                    ErrorMessage = result.Response.ErrorMessage,
+                    IsSuccess = result.Response.IsSuccess,
+                    SuccessMessage = result.Response.SuccessMessage
                 };
+                _eligibilityResponse.Date = RedemptionDate.ToWSCFormat();
+                _eligibilityResponse.SuggestedSliceId = result.SuggestedSliceId;
+                _eligibilityResponse.RemainingTime = remainingTime == null ? "" : remainingTime.Item2;
+                _eligibilityResponse.CanSpin = remainingTime == null ? default : remainingTime.Item1;
+                _eligibilityResponse.Rewards = result.RewardList.Select(x => new LP.WSC.Micro.DataContract.Reward.Reward()
+                {
+                    Id = x.SliceId,
+                    RewardId = x.RewardID,
+                    Name = x.Name,
+                    Percentage = Decimal.Round(x.Chance, 2)
+                }).ToList();
+                //};
+
+                return _eligibilityResponse;
             }
         }
         private Tuple<bool, string> GetRemainingTime(DateTime lastRedeemDate)
@@ -142,7 +146,7 @@ namespace LP.WSC.Micro.Reward.API.V1
 
             if (now < nextSpinTime)
                 return Tuple.Create(false, remainingTime.ToString());
-          
+
             return null;
         }
     }

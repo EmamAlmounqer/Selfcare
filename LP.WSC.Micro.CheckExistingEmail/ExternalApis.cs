@@ -320,7 +320,7 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-                            if (!string.IsNullOrWhiteSpace(saveplan.PromotionIDs) && CustomerOffers != null && CustomerOffers.Count > 0)
+                            if (!string.IsNullOrWhiteSpace(saveplan.PromotionIDs) /*&& CustomerOffers != null && CustomerOffers.Count > 0*/)
                             {
                                 SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                 saveplan.PromotionIDs.Trim();
@@ -593,6 +593,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         if (promotion?.PromotionDTO != null)
                                         {
                                             _isDigitalPromo = true;
+                                           
                                         }
                                         else
                                         {
@@ -789,8 +790,8 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityID = number.VanityLevels.VanityID,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = vanitydetails.Price,
-                        VanityDiscountedPrice = VanityDiscountedPriceCalculation(UserReg.ID, vanitydetails, Convert.ToInt16(number.ProductCode), out DiscountedAmount),
-                        DiscountedAmount = DiscountedAmount,
+                        //VanityDiscountedPrice = VanityDiscountedPriceCalculation(UserReg.ID, vanitydetails, Convert.ToInt16(number.ProductCode), out DiscountedAmount),
+                        //DiscountedAmount = DiscountedAmount,
                         SimPrice = _simPrice,
                         VanityNobillCS = _vanityNobillCS,/*vanitydetails.NOBILL_CS_Name*/
                         VanityCommitmentPeriod = vanitydetails.CommitmentPeriod,
@@ -891,8 +892,8 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityID = access.Booked_Numbers.VanityLevels.Id,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = _vanityPrice,//price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
-                        VanityDiscountedPrice = VanityDiscountedPriceCalculation(UserReg.ID, vanitydetails, Convert.ToInt16(access.Booked_Numbers.ProductCode), out DiscountedAmount),
-                        DiscountedAmount = DiscountedAmount,
+                        //VanityDiscountedPrice = VanityDiscountedPriceCalculation(UserReg.ID, vanitydetails, Convert.ToInt16(access.Booked_Numbers.ProductCode), out DiscountedAmount),
+                        //DiscountedAmount = DiscountedAmount,
                         SimPrice = _simPrice,
                         VanityNobillCS = _vanityNobillCS,//vanitydetails.NOBILL_CS_Name,
                         Email = access.Booked_Numbers.Registration.Email,
@@ -6572,7 +6573,7 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-                            if (saveplan.PromotionIDs != null && !string.IsNullOrWhiteSpace(saveplan.PromotionIDs) && CustomerOffers != null && CustomerOffers.Count > 0)
+                            if (saveplan.PromotionIDs != null && !string.IsNullOrWhiteSpace(saveplan.PromotionIDs) /*&& CustomerOffers != null && CustomerOffers.Count > 0*/)
                             {
                                 SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                 ///saveplan.PromotionIDs.Trim();

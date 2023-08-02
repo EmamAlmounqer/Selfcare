@@ -1797,7 +1797,7 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="MaxNumberOfUses" Type="int" Nullable="false" />
           <Property Name="ExpiryDate" Type="datetime" Nullable="false" />
           <Property Name="Status" Type="int" Nullable="false" />
-          <Property Name="PluginCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="PluginCode" Type="nvarchar" MaxLength="50" />
           <Property Name="PromoTypeID" Type="int" Nullable="false" />
           <Property Name="IsMGM" Type="bit" />
           <Property Name="BookedNumberId" Type="int" />
@@ -1869,6 +1869,7 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="PluginCode" Type="nvarchar" MaxLength="50" />
           <Property Name="Brand" Type="nvarchar" MaxLength="50" />
           <Property Name="PromoNature" Type="nvarchar" MaxLength="50" />
+          <Property Name="PlanType" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="PromotionalAds_Preprod">
           <Key>
@@ -1882,6 +1883,7 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="PluginCode" Type="nvarchar" MaxLength="50" />
           <Property Name="Brand" Type="nvarchar" MaxLength="50" />
           <Property Name="PromoNature" Type="nvarchar" MaxLength="50" />
+          <Property Name="PlanType" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="PromotionDenominations">
           <Key>
@@ -8157,6 +8159,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <NavigationProperty Name="ProAdsParams" Relationship="WSCModel.FK_ProAdsParams_PromotionalAds" FromRole="PromotionalAds" ToRole="ProAdsParams" />
           <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="PromoNature" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PlanType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="PromotionDenominations">
           <Key>
@@ -10928,7 +10931,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="MaxNumberOfUses" Type="Int32" Nullable="false" />
           <Property Name="ExpiryDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="Status" Type="Int32" Nullable="false" />
-          <Property Name="PluginCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="PromoTypeID" Type="Int32" Nullable="false" />
           <Property Name="IsMGM" Type="Boolean" />
           <Property Name="BookedNumberId" Type="Int32" />
@@ -11029,6 +11032,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="PromoNature" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="ProAdsParams_Preprod" Relationship="WSCModel.FK_ProAdsParamsPreprod_PromotionalAdsPreprod" FromRole="PromotionalAds_Preprod" ToRole="ProAdsParams_Preprod" />
+          <Property Name="PlanType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="ProAdsParams_Preprod">
           <Key>
@@ -12894,6 +12898,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySetMapping Name="PromotionalAds">
             <EntityTypeMapping TypeName="WSCModel.PromotionalAds">
               <MappingFragment StoreEntitySet="PromotionalAds">
+                <ScalarProperty Name="PlanType" ColumnName="PlanType" />
                 <ScalarProperty Name="PromoNature" ColumnName="PromoNature" />
                 <ScalarProperty Name="Brand" ColumnName="Brand" />
                 <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
@@ -14105,6 +14110,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySetMapping Name="PromotionalAds_Preprod">
             <EntityTypeMapping TypeName="WSCModel.PromotionalAds_Preprod">
               <MappingFragment StoreEntitySet="PromotionalAds_Preprod">
+                <ScalarProperty Name="PlanType" ColumnName="PlanType" />
                 <ScalarProperty Name="PromoNature" ColumnName="PromoNature" />
                 <ScalarProperty Name="Brand" ColumnName="Brand" />
                 <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />

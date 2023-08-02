@@ -402,7 +402,7 @@
         <EntityTypeShape EntityType="WSCModel.IdentityProviders1" Width="1.5" PointX="0.54200023437943323" PointY="30.980346157672045" />
         <EntityTypeShape EntityType="WSCModel.VanityLevelPromotions_bkp_11_7" Width="1.5" PointX="4.625" PointY="15.625" />
         <AssociationConnector Association="WSCModel.FK_AvailableEventParams_AvailableEventsLookUps" />
-        <EntityTypeShape EntityType="WSCModel.PromoCode" Width="1.5" PointX="6.5" PointY="3.75" />
+        <EntityTypeShape EntityType="WSCModel.PromoCode" Width="1.5" PointX="7.75" PointY="3.75" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_PromoCode_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_CustomerPromoCodes_PromoCode" />
@@ -413,6 +413,19 @@
         <EntityTypeShape EntityType="WSCModel.ProAdsParams_Preprod" Width="1.5" PointX="2.7457827342421668" PointY="23.179858605926789" />
         <AssociationConnector Association="WSCModel.FK_ProAdsParamsPreprod_PromotionalAdsPreprod" />
         <EntityTypeShape EntityType="WSCModel.DealerAppReservePromo" Width="1.5" PointX="4.0337240267702024" PointY="9.1735620988409785" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_BookingStatus" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_City" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_IDType" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Nationality" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ReservationStatus" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Salutation" />
+        <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoCode" />
+        <AssociationConnector Association="WSCModel.FK_Registration_PromoCode" />
+        <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoDiscount" />
+        <AssociationConnector Association="WSCModel.FK_Registration_Registration" />
+        <AssociationConnector Association="WSCModel.FK_Registration_Registration1" />
+        <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoEligibilityType1" />
         
         
         

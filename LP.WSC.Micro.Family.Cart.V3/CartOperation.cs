@@ -245,8 +245,12 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 POPlanServices POClient = new POPlanServices();
                                 var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
                                 var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                                var PO5GProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["5GAttribute"]);
+                               
                                 productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());
                                 productcodes.AddRange(POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
+                                productcodes.AddRange(PO5GProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
+                               
 
                             }
                             else

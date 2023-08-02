@@ -726,21 +726,29 @@ namespace LP.WSC.Micro.SimReplacement.API
                 paymentRequest.IsOnlinePayment = false;
                 paymentRequest.Benefited_UID = BenefitedUID;
 
+
                 paymentresponse = paymentgateway.Pay(paymentRequest, numberDetails.BookedNumber);
-                if (Convert.ToInt32(paymentresponse.Status) == -100)
+                try
                 {
-                    responseCode = 27;
-                    return CreditCard;
+                    if (Convert.ToInt32(paymentresponse.Status) == -100)
+                    {
+                        responseCode = 27;
+                        return CreditCard;
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 13)
+                    {
+                        responseCode = -7;
+                        return CreditCard;
+                    }
+                    else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                    {
+                        responseCode = -8;
+                        return CreditCard;
+                    }
                 }
-                else if (Convert.ToInt32(paymentresponse.Status) == 13)
+                catch (Exception ex)
                 {
-                    responseCode = -7;
-                    return CreditCard;
-                }
-                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
-                {
-                    responseCode = -8;
-                    return CreditCard;
+
                 }
                 int ServiceId;
                 if (isIntoEsim) ServiceId = (int)Core.Utilites.Services.EsimPayment;

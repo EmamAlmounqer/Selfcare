@@ -74,6 +74,18 @@
   <wsdl:message name="INumberManagementCalls_UpdateNumberToWrongStatus_OutputMessage">
     <wsdl:part name="parameters" element="tns:UpdateNumberToWrongStatusResponse" />
   </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_GetAndReserveFreeNumbers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAndReserveFreeNumbers" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_GetAndReserveFreeNumbers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAndReserveFreeNumbersResponse" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_ChangeNumberStatustoInUse_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeNumberStatustoInUse" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_ChangeNumberStatustoInUse_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeNumberStatustoInUseResponse" />
+  </wsdl:message>
   <wsdl:portType name="INumberManagementCalls">
     <wsdl:operation name="ReserveSpecialNumber">
       <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/ReserveSpecialNumber" message="tns:INumberManagementCalls_ReserveSpecialNumber_InputMessage" />
@@ -118,6 +130,14 @@
     <wsdl:operation name="UpdateNumberToWrongStatus">
       <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/UpdateNumberToWrongStatus" message="tns:INumberManagementCalls_UpdateNumberToWrongStatus_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/UpdateNumberToWrongStatusResponse" message="tns:INumberManagementCalls_UpdateNumberToWrongStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAndReserveFreeNumbers">
+      <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/GetAndReserveFreeNumbers" message="tns:INumberManagementCalls_GetAndReserveFreeNumbers_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/GetAndReserveFreeNumbersResponse" message="tns:INumberManagementCalls_GetAndReserveFreeNumbers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeNumberStatustoInUse">
+      <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/ChangeNumberStatustoInUse" message="tns:INumberManagementCalls_ChangeNumberStatustoInUse_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/ChangeNumberStatustoInUseResponse" message="tns:INumberManagementCalls_ChangeNumberStatustoInUse_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_INumberManagementCalls" type="tns:INumberManagementCalls">
@@ -214,6 +234,24 @@
     </wsdl:operation>
     <wsdl:operation name="UpdateNumberToWrongStatus">
       <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/UpdateNumberToWrongStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAndReserveFreeNumbers">
+      <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/GetAndReserveFreeNumbers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeNumberStatustoInUse">
+      <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/ChangeNumberStatustoInUse" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

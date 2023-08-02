@@ -14,6 +14,10 @@ using LP.WSC.Core.POPlanServices;
 using System.Text.RegularExpressions;
 using System.Runtime.Remoting.Messaging;
 using System.Threading.Tasks;
+using RestSharp;
+using Newtonsoft.Json;
+using LP.WSC.NobillCommunicator.NumberManagementCalls;
+using LP.WSC.Micro.DataContact.NBO.ReserveNumbers;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API
 {
@@ -31,6 +35,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         private Boolean ReplaceSubscriptionTypeIDsWith50 = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceSubscriptionTypeIDsWith50"]);
         private Decimal VATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
         private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
+
 
         /// Save User Selected Plans
         /// </summary>
@@ -300,8 +305,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 //isPlansPaid = db.ServicePayment.Any(x => x.ID == userSelectedPlan.ServicePaymentId && x.PaymentStatus ==  (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed && x.IsConfirmed == true);
 
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
-                //if (bookednumber != null && bookednumber.PromotionID != null)
-                //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
+
                 if (userSelectedPlan != null /*&& userSelectedPlan.IsPlanPaid==false*/)
                 {
                     result.Plans = new List<SubscriptionType>();
@@ -393,9 +397,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             {
                                 foreach (var promo in ApplayedOffer)
                                 {
-                                    OfferListOb Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == promo.PromotionId && x.PluginCode == promo.PluginCode);
+                                    OfferListOb Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == promo.PromotionId /*&& x.PluginCode == promo.PluginCode*/);
 
-                                    PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now && x.PluginCode == promo.PluginCode);
+                                    PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now /*&& x.PluginCode == promo.PluginCode*/);
                                     var PoPromo = new PromotionRequest();
                                     if (Offerdetails != null)
                                     {
@@ -527,6 +531,16 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                         {
 
                                             List<string> promolist = (userSelectedPlan.PromotionIDs.ToStringList());
+                                            if (ApplayedOffer != null && ApplayedOffer.Count == 1)
+                                            {
+                                                foreach (var offer in ApplayedOffer)
+                                                {
+                                                    string offre = (offer.PromotionId.ToString() + '_' + offer.PluginCode);
+                                                    if (!(userSelectedPlan.PromotionIDs.Contains(offre)))
+                                                        promolist.Add(offre);
+                                                }
+                                            }
+
                                             List<string> PluginCodes = new List<string>();
                                             foreach (string promo in promolist)
                                             {
@@ -542,18 +556,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                                             }
 
-
                                             if (p.FreePlan != null && p.FreePlan.IsOptional && (PluginCodes.Contains(p.PluginCode) || string.IsNullOrEmpty(PluginCodes.FirstOrDefault()) || p.PluginCode == null))
                                             {
-                                                //if(!userSelectedPlan.PromotionIDs.Contains(p.PromotionId + "_" + p.PluginCode))
-                                                //{
-                                                //    IsSelected = "false";
-                                                //}
-                                                //else
-                                                //{
-                                                //    IsSelected = "true";
-                                                //}
-                                                if (userSelectedPlan.PromotionIDs.Contains(p.PromotionId + "_" + p.PluginCode))
+
+                                                if (promolist.Contains(p.PromotionId + "_" + p.PluginCode))
                                                 {
                                                     result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode, ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0 });
                                                 }
@@ -570,6 +576,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                                 if (_offersDetail != null)
                                                     result.PlanPromotions.FirstOrDefault(x => x.PromotionCode == "25_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
                                             }
+
+
                                         }
                                         else if (ApplayedOffer != null && ApplayedOffer.Count == 1)
                                         {
@@ -917,7 +925,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 Value = item.Value,
                                 ChargingType = item.ChargingType,
                                 IsChangeBase = false,
-                                SubscriptionID = 0
+                                SubscriptionID = 0,
+                                PlanValidity=item.PlanValidity
                             });
                         }
 
@@ -978,6 +987,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
                         purchasablePlan.Validity = service.DurationInDays.ToString();
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
+                        purchasablePlan.PlanValidity = service.DurationInDays;
                         purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType);
                         if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
@@ -1241,11 +1251,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             return service;
         }
 
-        public List<BookedNumber> GetNumberDetails(int RegId, out List<SubscriptionType> promotions, out bool isPlanPaid)
+        public List<DataContract.SaveSelectedPlansV3.BookedNumber> GetNumberDetails(int RegId, out List<SubscriptionType> promotions, out bool isPlanPaid)
         {
             bool IsEsim;
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
-            List<BookedNumber> response = new List<BookedNumber>();
+            List<DataContract.SaveSelectedPlansV3.BookedNumber> response = new List<DataContract.SaveSelectedPlansV3.BookedNumber>();
 
             VanityLevels vanity = new VanityLevels();
             //VanityLevelsWithNoPromo vanityWithNoPromo = new VanityLevelsWithNoPromo();
@@ -1266,11 +1276,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                 foreach (Booked_Numbers number in numbers)
                 {
-                    BookedNumber bookedNumber = new BookedNumber();
+                    DataContract.SaveSelectedPlansV3.BookedNumber bookedNumber = new DataContract.SaveSelectedPlansV3.BookedNumber();
 
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
                     IsEsim = context.ESimDetails.Any(x => x.BookedNumberID == number.ID && x.RegID == number.RegId && x.IsESIM == true && x.IsValid == true);
-                    bookedNumber = new BookedNumber()
+                    bookedNumber = new DataContract.SaveSelectedPlansV3.BookedNumber()
                     {
                         MSISDN = number.BookedNumber,
                         VanityLevelID = vanity.VanityID,
@@ -1336,7 +1346,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 if (numbers.Count() == 0)
                 {
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == 0).FirstOrDefault();
-                    BookedNumber bookedNumber = new BookedNumber()
+                    DataContract.SaveSelectedPlansV3.BookedNumber bookedNumber = new DataContract.SaveSelectedPlansV3.BookedNumber()
                     {
                         MSISDN = null,
                         VanityLevelID = vanity.VanityID,
@@ -1355,10 +1365,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             return response;
         }
 
-        public List<BookedNumber> GetNumberDetailsByMSISDN(int RegId, out List<SubscriptionType> promotions, out bool isPlanPaid)
+        public List<DataContract.SaveSelectedPlansV3.BookedNumber> GetNumberDetailsByMSISDN(int RegId, out List<SubscriptionType> promotions, out bool isPlanPaid)
         {
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
-            List<BookedNumber> response = new List<BookedNumber>();
+            List<DataContract.SaveSelectedPlansV3.BookedNumber> response = new List<DataContract.SaveSelectedPlansV3.BookedNumber>();
 
             VanityLevels vanity = new VanityLevels();
 
@@ -1380,7 +1390,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 {
 
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
-                    BookedNumber bookedNumber = new BookedNumber()
+                    DataContract.SaveSelectedPlansV3.BookedNumber bookedNumber = new DataContract.SaveSelectedPlansV3.BookedNumber()
                     {
                         MSISDN = number.BookedNumber,
                         VanityLevelID = vanity.VanityID,
@@ -1534,12 +1544,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 promotionBenefit = client.EvaluatePromotion(ProductCode, Convert.ToInt16(extra.PromoID), extra.PluginCode, null, null, _promotionDetails);
                                 if (promotionBenefit != null && promotionBenefit.IsAllowed == true && UserSelectedOffers.Any(x => x.PromotionId == extra.PromoID && x.PluginCode == extra.PluginCode))
                                 {
-                                    if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
+                                    if (promotionBenefit.PromotionDTO!=null  && promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
                                     {
                                         return vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                     }
-                                    else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                    else if (promotionBenefit.PromotionDTO != null && promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                     {
                                         return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
@@ -1555,12 +1565,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             promotionBenefit = client.EvaluatePromotion(ProductCode, Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
                             if (promotionBenefit != null && promotionBenefit.IsAllowed == true /*&& UserSelectedOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode)*/)
                             {
-                                if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
+                                if (promotionBenefit.PromotionDTO != null && promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
                                 {
                                     return vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                 }
-                                else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
+                                else if (promotionBenefit.PromotionDTO != null && promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                 {
                                     return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 

@@ -38,7 +38,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         StatusID = a.Status,
                         StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status),
                         Deeplink = a.Deeplink,
-                        Permission =a.Permission
+                        Permission = a.Permission
 
                     };
 
@@ -56,8 +56,11 @@ namespace LP.WSC.Micro.ExternalApisV2
                     }
                 }
                 var redeemedQuery = db.RedeemedPromotion;
+                var DealerAppredeemedQuery = db.DealerAppReservePromo;
+
                 var bookedQuery = db.Booked_Numbers;
-                result.PromoCode.ActualNumberOfUses = redeemedQuery.Where(x => x.PromoCodeID == id).Count();
+                result.PromoCode.ActualNumberOfUses = (redeemedQuery.Where(x => x.PromoCodeID == id).Count() + DealerAppredeemedQuery.Where(x => x.PromoCode == a.Code && x.IsRedeem).Count());
+
                 result.PromoCode.PromoCustomers = (from r in redeemedQuery
                                                    join aa in bookedQuery on r.BookedNumberID equals aa.ID
                                                    where r.PromoCodeID == id
@@ -126,7 +129,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                                     PromoID = p.PluginID,
                                     Deeplink = p.Deeplink,
                                     IsRemovable = false,
-                                    Permission= p.Permission,
+                                    Permission = p.Permission,
 
                                 });
                                 db.PromoCode.AddRange(insertedList);
@@ -136,18 +139,23 @@ namespace LP.WSC.Micro.ExternalApisV2
                                     //--------------We need to Ad t as ads and Events 
 
                                     //---------------ADS------------
-                                    int lastId = db.PromotionalAds.OrderByDescending(x => x.ID).FirstOrDefault().ID;
-                                    PromotionalAds WarbaAD = new PromotionalAds();
-                                    WarbaAD.Action = System.Configuration.ConfigurationManager.AppSettings["WarbaADSAction"];
-                                    WarbaAD.PluginCode = p.PluginCode;
-                                    WarbaAD.PromotionId = p.PluginID;
-                                    WarbaAD.StartDate = DateTime.Now;
-                                    WarbaAD.EndDate = p.ExpiryDate;
-                                    WarbaAD.PromoNature = "Warba";
-                                    WarbaAD.Brand = "Virgin";
-                                    WarbaAD.ID = lastId + 1;
-                                    db.PromotionalAds.Add(WarbaAD);
-                                    db.SaveChanges();
+                                    List<PromotionalAds> AllpromoAds = db.PromotionalAds.ToList();
+                                    PromotionalAds promoADD = AllpromoAds.FirstOrDefault(x => x.PluginCode == p.PluginCode && x.PromotionId == p.PluginID);
+                                    if (promoADD == null)
+                                    {
+                                        int lastId = db.PromotionalAds.OrderByDescending(x => x.ID).FirstOrDefault().ID;
+                                        PromotionalAds WarbaAD = new PromotionalAds();
+                                        WarbaAD.Action = System.Configuration.ConfigurationManager.AppSettings["WarbaADSAction"];
+                                        WarbaAD.PluginCode = p.PluginCode;
+                                        WarbaAD.PromotionId = p.PluginID;
+                                        WarbaAD.StartDate = DateTime.Now;
+                                        WarbaAD.EndDate = p.ExpiryDate;
+                                        WarbaAD.PromoNature = "Warba";
+                                        WarbaAD.Brand = "Virgin";
+                                        WarbaAD.ID = lastId + 1;
+                                        db.PromotionalAds.Add(WarbaAD);
+                                        db.SaveChanges();
+                                    }
                                     //------------Events------------
                                     AvailableEventsLookUps warbaEvent = new AvailableEventsLookUps();
                                     warbaEvent.EventName = System.Configuration.ConfigurationManager.AppSettings["WarbaEventName"];
@@ -218,6 +226,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         entity.PromoID = promoCode.PluginID;
                         entity.MaxNumberOfUses = promoCode.NumberOfUses;
                         entity.Deeplink = promoCode.Deeplink;
+                        entity.Permission = promoCode.Permission;
                         if (promoCode.StatusID > 0) entity.Status = promoCode.StatusID;
                         if (promoCode.ExtraPromoCode != null && promoCode.ExtraPromoCode.Count > 0)
                         {
@@ -322,6 +331,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
 
                 IQueryable<RedeemedPromotion> usedPromoQuery = context.RedeemedPromotion;
+                IQueryable<DealerAppReservePromo> DealerAppusedPromoQuery = context.DealerAppReservePromo;
                 result.PromoCodes = (from a in query
                                      select new PromoCodeModel
                                      {
@@ -332,7 +342,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                                          PluginCode = a.PluginCode,
                                          PluginID = a.PromoID,
                                          StatusID = usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() == 0 ? 1 : usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() == a.MaxNumberOfUses ? 3 : 2,
-                                         ActualNumberOfUses = getActualNumberOfUses ? usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() : 0,
+                                         ActualNumberOfUses = getActualNumberOfUses ? (usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() + DealerAppusedPromoQuery.Where(x => x.PromoCode == a.Code && x.IsRedeem).Count()) : 0,
                                          Deeplink = a.Deeplink,
                                          ExtraPromoCode = new List<DataContact.ExternalApis.ExtraPromoCode>()
                                          {
@@ -342,7 +352,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                                                  PluginID=a.ExtraPromoCode.Select(x=>x.PromoID).FirstOrDefault()??0,
                                              }
                                          },
-                                         Permission= a.Permission,
+                                         Permission = a.Permission,
 
 
 

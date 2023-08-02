@@ -251,7 +251,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V4
                         responseCode = 3;
                         return saveSelectedPlanResponse;
                     }
-                 
+
 
                     if (bookedNumberId != 0)
                     {
@@ -621,7 +621,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V4
                                 Value = item.Value,
                                 ChargingType = item.ChargingType,
                                 IsChangeBase = false,
-                                SubscriptionID = 0
+                                SubscriptionID = 0,
+                                PlanValidity = item.PlanValidity
                             });
                         }
 
@@ -682,6 +683,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V4
                         purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
                         purchasablePlan.Validity = service.DurationInDays.ToString();
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
+                        purchasablePlan.PlanValidity = service.DurationInDays;
                         purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType);
                         if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {

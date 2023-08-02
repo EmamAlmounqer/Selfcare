@@ -23,6 +23,7 @@ namespace LP.WSC.Micro.Ads.v2.API
         private static bool IsKuwait = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKuwait"]);
 
         private static bool AllowedPreprodEvent = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedPreprodEvent"]);
+        private List<string> productcategoryfor5G = (System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"]).ToStringList() ?? null;
 
 
         public DismissAdSResponse Dismiss(string MSISDN, int UID)
@@ -126,9 +127,20 @@ namespace LP.WSC.Micro.Ads.v2.API
 
 
                 if (!AllowedPreprodEvent)
-                    ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand).OrderByDescending(p => p.ID).ToList();
+                {
+                    if (productcategoryfor5G.Contains(number.ProductCode))
+                        ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand && (p.PlanType=="Both"|| p.PlanType=="5G")).OrderByDescending(p => p.ID).ToList();
+                    else
+                        ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand && (p.PlanType == "Both" || p.PlanType == "NormalPlan")).OrderByDescending(p => p.ID).ToList();
+
+                }
                 else
-                    ads_Preprod = db.PromotionalAds_Preprod./*Include("ProAdsParams").*/Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand).OrderByDescending(p => p.ID).ToList();
+                {
+                    if (productcategoryfor5G.Contains(number.ProductCode))
+                        ads_Preprod = db.PromotionalAds_Preprod./*Include("ProAdsParams").*/Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand && (p.PlanType == "Both" || p.PlanType == "5G")).OrderByDescending(p => p.ID).ToList();
+                    else
+                        ads_Preprod = db.PromotionalAds_Preprod./*Include("ProAdsParams").*/Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand && (p.PlanType == "Both" || p.PlanType == "NormalPlan")).OrderByDescending(p => p.ID).ToList();
+                }
 
                 Dictionary<string, string> NextRenewalParams = new Dictionary<string, string>();
                 Results.ListOfAds = new List<GetAdS>();
@@ -295,8 +307,8 @@ namespace LP.WSC.Micro.Ads.v2.API
                                 _listOfAds.Extras = Params;
                                 if (promotion != null && promotion.PromotionDTO != null)
                                 {
-                                    if(ad.PromoNature== "Warba" && promotion.Name == "VanityPercentDiscount"  )
-                                    _listOfAds.DTO = promotion.PromotionDTO.Value + "%";
+                                    if (ad.PromoNature == "Warba" && promotion.Name == "VanityPercentDiscount")
+                                        _listOfAds.DTO = promotion.PromotionDTO.Value + "%";
 
                                     else
                                         _listOfAds.DTO = promotion.PromotionDTO.Value;
@@ -364,7 +376,8 @@ namespace LP.WSC.Micro.Ads.v2.API
                                                 {
                                                     using (PromotionService.PromotionServiceClient POclient = new PromotionService.PromotionServiceClient())
                                                     {
-                                                        /*PromotionService.PromotionBenefit*/ promotion = POclient.GetPromotionDetails(productCode, ad.PromotionId ?? 0, ad.PluginCode).PromotionBenefit;
+                                                        /*PromotionService.PromotionBenefit*/
+                                                        promotion = POclient.GetPromotionDetails(productCode, ad.PromotionId ?? 0, ad.PluginCode).PromotionBenefit;
 
                                                     }
                                                 }
@@ -449,10 +462,10 @@ namespace LP.WSC.Micro.Ads.v2.API
                                 _listOfAds.UID = ad.ID;
                                 _listOfAds.Action = ad.Action;
                                 _listOfAds.Extras = Params;
-                               if (promotion != null && promotion.PromotionDTO != null)
+                                if (promotion != null && promotion.PromotionDTO != null)
                                 {
-                                    if(ad.PromoNature.Replace(" ", "") == "Warba" && (promotion.PromotionDTO.Type == "VanityPercentDiscount"|| promotion.PromotionDTO.Type == "PercentDiscount")  )
-                                    _listOfAds.DTO = promotion.PromotionDTO.Value + "%";
+                                    if (ad.PromoNature.Replace(" ", "") == "Warba" && (promotion.PromotionDTO.Type == "VanityPercentDiscount" || promotion.PromotionDTO.Type == "PercentDiscount"))
+                                        _listOfAds.DTO = promotion.PromotionDTO.Value + "%";
 
                                     else
                                         _listOfAds.DTO = promotion.PromotionDTO.Value;

@@ -3021,6 +3021,11 @@ namespace LP.WSC.Core.General
         [Description("Invalid system.")]
         [WSCEnumAttribute("-811")]
         InvalidSystem,
+
+
+        [Description("Can not log in with 5G Number.")]
+        [WSCEnumAttribute("-7296")]
+        Cannotlogingwith5GNumber,
     }
 
 

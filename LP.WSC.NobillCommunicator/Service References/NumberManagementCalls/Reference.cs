@@ -406,6 +406,18 @@ namespace LP.WSC.NobillCommunicator.NumberManagementCalls {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/UpdateNumberToWrongStatus", ReplyAction="http://tempuri.org/INumberManagementCalls/UpdateNumberToWrongStatusResponse")]
         System.Threading.Tasks.Task<int> UpdateNumberToWrongStatusAsync(string number);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/GetAndReserveFreeNumbers", ReplyAction="http://tempuri.org/INumberManagementCalls/GetAndReserveFreeNumbersResponse")]
+        LP.WSC.NobillCommunicator.NumberManagementCalls.Response GetAndReserveFreeNumbers(int category, int count);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/GetAndReserveFreeNumbers", ReplyAction="http://tempuri.org/INumberManagementCalls/GetAndReserveFreeNumbersResponse")]
+        System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.Response> GetAndReserveFreeNumbersAsync(int category, int count);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/ChangeNumberStatustoInUse", ReplyAction="http://tempuri.org/INumberManagementCalls/ChangeNumberStatustoInUseResponse")]
+        int ChangeNumberStatustoInUse(string number);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/ChangeNumberStatustoInUse", ReplyAction="http://tempuri.org/INumberManagementCalls/ChangeNumberStatustoInUseResponse")]
+        System.Threading.Tasks.Task<int> ChangeNumberStatustoInUseAsync(string number);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -521,6 +533,22 @@ namespace LP.WSC.NobillCommunicator.NumberManagementCalls {
         
         public System.Threading.Tasks.Task<int> UpdateNumberToWrongStatusAsync(string number) {
             return base.Channel.UpdateNumberToWrongStatusAsync(number);
+        }
+        
+        public LP.WSC.NobillCommunicator.NumberManagementCalls.Response GetAndReserveFreeNumbers(int category, int count) {
+            return base.Channel.GetAndReserveFreeNumbers(category, count);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.Response> GetAndReserveFreeNumbersAsync(int category, int count) {
+            return base.Channel.GetAndReserveFreeNumbersAsync(category, count);
+        }
+        
+        public int ChangeNumberStatustoInUse(string number) {
+            return base.Channel.ChangeNumberStatustoInUse(number);
+        }
+        
+        public System.Threading.Tasks.Task<int> ChangeNumberStatustoInUseAsync(string number) {
+            return base.Channel.ChangeNumberStatustoInUseAsync(number);
         }
     }
 }
