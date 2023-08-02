@@ -207,6 +207,18 @@ namespace LP.StoreFront.Core.DataContract
         public int CardShapeId { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
+        public string Shape { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public bool IsWebHomePageCard { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public bool IsChangePlanCard { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public int ChannelId { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
         public List<CardDetail> CardList { get; set; }
 
     }
@@ -246,12 +258,18 @@ namespace LP.StoreFront.Core.DataContract
         [DataMember(EmitDefaultValue = false)]
         public int? ImageSizeId { get; set; }
         
+        [DataMember(EmitDefaultValue = false)]
+        public string ImageSize { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public bool IsWebImage { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public int CardTypeId { get; set; }
+        
+
+        [DataMember(EmitDefaultValue = false)]
+        public string CardType { get; set; }
         
 
         [DataMember(EmitDefaultValue = false)]
@@ -316,6 +334,9 @@ namespace LP.StoreFront.Core.DataContract
         public decimal? DiscountedPercent { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public decimal? DiscountedAmount { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public List<string> NameListForDigitalServices { get; set; }//PackagePromotion
 
     }
     [DataContract]
@@ -568,6 +589,9 @@ namespace LP.StoreFront.Core.DataContract
             public DateTime DeletionDate { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
+            public int ChannelId { get; set; }
+
+            [DataMember(EmitDefaultValue = false)]
             public IEnumerable<Tree.CardDetail> CardList { get; set; }
 
         }
@@ -654,7 +678,7 @@ namespace LP.StoreFront.Core.DataContract
 
 
             [DataMember(EmitDefaultValue = false)]
-            public double Price { get; set; }
+            public decimal? Price { get; set; }
 
 
             [DataMember(EmitDefaultValue = false)]
@@ -734,9 +758,11 @@ namespace LP.StoreFront.Core.DataContract
     public enum Channels
     {
         [EnumMember]
-        App = 1,
+        Web = 1,
         [EnumMember]
-        Web = 2,
+        App = 2,
+        [EnumMember]
+        Both = 3,
     }
 
     [Serializable]
@@ -759,6 +785,7 @@ namespace LP.StoreFront.Core.DataContract
         Friendi = 2,
         [EnumMember]
         Both = 3,
+       
     }
     #endregion
 

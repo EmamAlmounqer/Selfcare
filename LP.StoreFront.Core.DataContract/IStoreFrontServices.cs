@@ -27,6 +27,8 @@ namespace LP.StoreFront.Core.DataContract
         booleanResult RestoreMainCategory(int mainCategoryId);
         [OperationContract]
         booleanResult AttachToMainCategory(int mainCategoryId, List<int> subCategoryIds);
+        [OperationContract]
+        booleanResult AttachToListOfMainCategory(List<int> mainCategoryIds, int subCategoryId);
         // subcategories
         [OperationContract]
         GetSubCategoriesResponse GetSubCategories(int brandId);
@@ -44,6 +46,8 @@ namespace LP.StoreFront.Core.DataContract
         booleanResult SortSubCategories(List<int> subCategoryList, int mainCtegoryId);
         [OperationContract]
         booleanResult AttachToSubCategory(int subCategoryId, List<int> cardIds);
+        [OperationContract]
+        booleanResult AttachToListOfSubCategory(List<int> subCategoryIds, int cardId);
         // cards
         [OperationContract]
         GetCardsResponse GetCards(int brandId);
@@ -64,9 +68,9 @@ namespace LP.StoreFront.Core.DataContract
         [OperationContract]
         StoreFrontTreeResponse GetStoreFrontTree(int brandId);
         [OperationContract]
-        GetChangePlanCardsResponse GetChangePlanCards();
+        GetChangePlanCardsResponse GetChangePlanCards(int brandId);
         [OperationContract]
-        GetWebHomePageCardsResponse GetWebHomePageCards();
+        GetWebHomePageCardsResponse GetWebHomePageCards(int brandId);
 
 
     }

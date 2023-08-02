@@ -115,6 +115,21 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="AttachToListOfMainCategory">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="mainCategoryIds" nillable="true" type="q13:ArrayOfint" />
+        <xs:element minOccurs="0" name="subCategoryId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AttachToListOfMainCategoryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="AttachToListOfMainCategoryResult" nillable="true" type="q14:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="GetSubCategories">
     <xs:complexType>
       <xs:sequence>
@@ -125,35 +140,35 @@
   <xs:element name="GetSubCategoriesResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetSubCategoriesResult" nillable="true" type="q13:GetSubCategoriesResponse" />
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetSubCategoriesResult" nillable="true" type="q15:GetSubCategoriesResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="AddSubCategory">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="request" nillable="true" type="q14:SubCategoryRequest" />
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="request" nillable="true" type="q16:SubCategoryRequest" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="AddSubCategoryResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="AddSubCategoryResult" nillable="true" type="q15:booleanResult" />
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="AddSubCategoryResult" nillable="true" type="q17:booleanResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="UpdateSubCategory">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="request" nillable="true" type="q16:SubCategoryRequest" />
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="request" nillable="true" type="q18:SubCategoryRequest" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="UpdateSubCategoryResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="UpdateSubCategoryResult" nillable="true" type="q17:booleanResult" />
+        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="UpdateSubCategoryResult" nillable="true" type="q19:booleanResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -167,7 +182,7 @@
   <xs:element name="DeleteSubCategoryResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="DeleteSubCategoryResult" nillable="true" type="q18:DeleteSubCategoryResponse" />
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="DeleteSubCategoryResult" nillable="true" type="q20:DeleteSubCategoryResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -181,7 +196,7 @@
   <xs:element name="RestoreSubCategoryResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="RestoreSubCategoryResult" nillable="true" type="q19:booleanResult" />
+        <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="RestoreSubCategoryResult" nillable="true" type="q21:booleanResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -195,14 +210,14 @@
   <xs:element name="ChangeSubCategoryVisibilityResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="ChangeSubCategoryVisibilityResult" nillable="true" type="q20:booleanResult" />
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="ChangeSubCategoryVisibilityResult" nillable="true" type="q22:booleanResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="SortSubCategories">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q21="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="subCategoryList" nillable="true" type="q21:ArrayOfint" />
+        <xs:element xmlns:q23="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="subCategoryList" nillable="true" type="q23:ArrayOfint" />
         <xs:element minOccurs="0" name="mainCtegoryId" type="xs:int" />
       </xs:sequence>
     </xs:complexType>
@@ -210,7 +225,7 @@
   <xs:element name="SortSubCategoriesResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="SortSubCategoriesResult" nillable="true" type="q22:booleanResult" />
+        <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="SortSubCategoriesResult" nillable="true" type="q24:booleanResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -218,14 +233,29 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="subCategoryId" type="xs:int" />
-        <xs:element xmlns:q23="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="cardIds" nillable="true" type="q23:ArrayOfint" />
+        <xs:element xmlns:q25="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="cardIds" nillable="true" type="q25:ArrayOfint" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="AttachToSubCategoryResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="AttachToSubCategoryResult" nillable="true" type="q24:booleanResult" />
+        <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="AttachToSubCategoryResult" nillable="true" type="q26:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AttachToListOfSubCategory">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="subCategoryIds" nillable="true" type="q27:ArrayOfint" />
+        <xs:element minOccurs="0" name="cardId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AttachToListOfSubCategoryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="AttachToListOfSubCategoryResult" nillable="true" type="q28:booleanResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -239,35 +269,35 @@
   <xs:element name="GetCardsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetCardsResult" nillable="true" type="q25:GetCardsResponse" />
+        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetCardsResult" nillable="true" type="q29:GetCardsResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="AddCard">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="request" nillable="true" type="q26:CardRequest" />
+        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="request" nillable="true" type="q30:CardRequest" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="AddCardResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="AddCardResult" nillable="true" type="q27:booleanResult" />
+        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="AddCardResult" nillable="true" type="q31:booleanResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="UpdateCard">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="request" nillable="true" type="q28:CardRequest" />
+        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="request" nillable="true" type="q32:CardRequest" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="UpdateCardResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="UpdateCardResult" nillable="true" type="q29:booleanResult" />
+        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="UpdateCardResult" nillable="true" type="q33:booleanResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -281,14 +311,14 @@
   <xs:element name="ChangeCardVisibilityResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="ChangeCardVisibilityResult" nillable="true" type="q30:booleanResult" />
+        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="ChangeCardVisibilityResult" nillable="true" type="q34:booleanResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="SortCards">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q31="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="cardList" nillable="true" type="q31:ArrayOfint" />
+        <xs:element xmlns:q35="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="cardList" nillable="true" type="q35:ArrayOfint" />
         <xs:element minOccurs="0" name="subCategoryId" type="xs:int" />
       </xs:sequence>
     </xs:complexType>
@@ -296,7 +326,7 @@
   <xs:element name="SortCardsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="SortCardsResult" nillable="true" type="q32:booleanResult" />
+        <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="SortCardsResult" nillable="true" type="q36:booleanResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -310,7 +340,7 @@
   <xs:element name="DeleteCardResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="DeleteCardResult" nillable="true" type="q33:booleanResult" />
+        <xs:element xmlns:q37="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="DeleteCardResult" nillable="true" type="q37:booleanResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -324,7 +354,7 @@
   <xs:element name="RestoreCardResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="RestoreCardResult" nillable="true" type="q34:booleanResult" />
+        <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="RestoreCardResult" nillable="true" type="q38:booleanResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -338,7 +368,7 @@
   <xs:element name="GetLookupsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q35="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetLookupsResult" nillable="true" type="q35:LookupsReponse" />
+        <xs:element xmlns:q39="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetLookupsResult" nillable="true" type="q39:LookupsReponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -352,31 +382,35 @@
   <xs:element name="GetStoreFrontTreeResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetStoreFrontTreeResult" nillable="true" type="q36:StoreFrontTreeResponse" />
+        <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetStoreFrontTreeResult" nillable="true" type="q40:StoreFrontTreeResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="GetChangePlanCards">
     <xs:complexType>
-      <xs:sequence />
+      <xs:sequence>
+        <xs:element minOccurs="0" name="brandId" type="xs:int" />
+      </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="GetChangePlanCardsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q37="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetChangePlanCardsResult" nillable="true" type="q37:GetChangePlanCardsResponse" />
+        <xs:element xmlns:q41="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetChangePlanCardsResult" nillable="true" type="q41:GetChangePlanCardsResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="GetWebHomePageCards">
     <xs:complexType>
-      <xs:sequence />
+      <xs:sequence>
+        <xs:element minOccurs="0" name="brandId" type="xs:int" />
+      </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="GetWebHomePageCardsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetWebHomePageCardsResult" nillable="true" type="q38:GetWebHomePageCardsResponse" />
+        <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetWebHomePageCardsResult" nillable="true" type="q42:GetWebHomePageCardsResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

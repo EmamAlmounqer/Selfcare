@@ -774,6 +774,52 @@ namespace LP.Storefront.Core
                 }
             }
         }
+        booleanResult IStoreFrontServices.AttachToListOfMainCategory(List<int> mainCategoryIds, int subCategoryId)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "subCategoryId", subCategoryId }, { "mainCategoryIds", mainCategoryIds } };
+            booleanResult returnParam = new booleanResult();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = StoreFrontOperations.AttachToListOfMainCategory(mainCategoryIds, subCategoryId);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "AttachToListOfMainCategory");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
 
 
         #endregion
@@ -1171,11 +1217,57 @@ namespace LP.Storefront.Core
                 }
             }
         }
+        booleanResult IStoreFrontServices.AttachToListOfSubCategory(List<int> subCategoryIds, int cardId)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "cardId", cardId }, { "subCategoryIds", subCategoryIds } };
+            booleanResult returnParam = new booleanResult();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = StoreFrontOperations.AttachToListOfSubCategory(subCategoryIds, cardId);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "AttachToListOfSubCategory");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
 
         #endregion
 
         #region Web Home Page Cards
-       
+
         #endregion
 
         #region Change Plan Cards
@@ -1290,20 +1382,18 @@ namespace LP.Storefront.Core
             }
         }
 
-        GetChangePlanCardsResponse IStoreFrontServices.GetChangePlanCards()
+        GetChangePlanCardsResponse IStoreFrontServices.GetChangePlanCards(int brandId)
         {
             // will get channel and brand in the geader
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
             GetChangePlanCardsResponse returnParam = new GetChangePlanCardsResponse();
 
-            var permissionAndChannel = GetPermissionAndChannel();
-
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
-                    returnParam = StoreFrontOperations.GetChangePlanCards(permissionAndChannel.Item1, "");
+                    returnParam = StoreFrontOperations.GetChangePlanCards(brandId);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "StoreFront.GetChangePlanCards");
                     return returnParam;
@@ -1341,22 +1431,20 @@ namespace LP.Storefront.Core
         }
 
 
-        GetWebHomePageCardsResponse IStoreFrontServices.GetWebHomePageCards()
+        GetWebHomePageCardsResponse IStoreFrontServices.GetWebHomePageCards(int brandId)
         {
             // will get channel and brand in the geader
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
             GetWebHomePageCardsResponse returnParam = new GetWebHomePageCardsResponse();
 
-            var permissionAndChannel = GetPermissionAndChannel();
-
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
-                    returnParam = StoreFrontOperations.GetWebHomePageCards("");
+                    returnParam = StoreFrontOperations.GetWebHomePageCards(brandId);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "StoreFront.GetChangePlanCards");
+                    audit.NotifyOutputParameters(outParam, "", "SF.GetWebHomePageCards");
                     return returnParam;
                 }
                 catch (FaultException ex)

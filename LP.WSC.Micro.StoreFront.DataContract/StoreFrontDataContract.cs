@@ -51,7 +51,7 @@ namespace LP.WSC.Micro.StoreFront.DataContract
     }
     [Serializable]
     [DataContract]
-    public class VanityDetailsResponse 
+    public class VanityDetailsResponse
     {
         [DataMember]
         public List<VanityDetailsData> VanityDetailsDataContracts { set; get; }
@@ -165,7 +165,7 @@ namespace LP.WSC.Micro.StoreFront.DataContract
     }
     [Serializable]
     [DataContract]
-    public class AvailableNumbersWithVanityLevelResponse 
+    public class AvailableNumbersWithVanityLevelResponse
     {
         [DataMember]
         public List<AvailableNumbersWithVanityLevel> AvailableNumbers { set; get; }
@@ -272,7 +272,6 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         [DataMember(EmitDefaultValue = false)]
         public string Shape { get; set; }
         [DataMember(EmitDefaultValue = false)]
-
         public List<CardDetails> CardList { get; set; }
 
     }
@@ -287,8 +286,8 @@ namespace LP.WSC.Micro.StoreFront.DataContract
 
     }
 
-    [Serializable]
-    [DataContract]
+    //[DataContract]
+    //[Serializable]
     public class Details
     {
 
@@ -306,7 +305,7 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public string PlanName { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int ProductCode { get; set; }
-        [DataMember(EmitDefaultValue = false)]
+        [DataMember]
         public string SimType { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string ImageSize { get; set; }
@@ -333,6 +332,9 @@ namespace LP.WSC.Micro.StoreFront.DataContract
 
         [DataMember(EmitDefaultValue = false)]
         public string PlanType { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public List<string> Offers { get; set; }
 
     }
     [Serializable]
@@ -374,11 +376,12 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         Virgin = 1,
         Friendi = 2,
     }
-    
+
     public enum Channels
     {
         Web = 1,
         App = 2,
+        Both = 3
     }
 
     public enum VirginCardShapes

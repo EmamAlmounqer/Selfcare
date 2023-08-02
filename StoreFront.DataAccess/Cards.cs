@@ -16,8 +16,8 @@ namespace StoreFront.DataAccess
     {
         public Cards()
         {
-            this.CardsOrdering = new HashSet<CardsOrdering>();
             this.CardDetails = new HashSet<CardDetails>();
+            this.CardsOrdering = new HashSet<CardsOrdering>();
         }
     
         public int Id { get; set; }
@@ -28,10 +28,11 @@ namespace StoreFront.DataAccess
         public int BrandId { get; set; }
         public bool IsWebHomePageCard { get; set; }
         public bool IsChangePlanCard { get; set; }
+        public int ChannelId { get; set; }
     
         public virtual Brands Brands { get; set; }
+        public virtual ICollection<CardDetails> CardDetails { get; set; }
         public virtual CardShapes CardShapes { get; set; }
         public virtual ICollection<CardsOrdering> CardsOrdering { get; set; }
-        public virtual ICollection<CardDetails> CardDetails { get; set; }
     }
 }

@@ -57,6 +57,12 @@
   <wsdl:message name="IStoreFrontServices_AttachToMainCategory_OutputMessage">
     <wsdl:part name="parameters" element="tns:AttachToMainCategoryResponse" />
   </wsdl:message>
+  <wsdl:message name="IStoreFrontServices_AttachToListOfMainCategory_InputMessage">
+    <wsdl:part name="parameters" element="tns:AttachToListOfMainCategory" />
+  </wsdl:message>
+  <wsdl:message name="IStoreFrontServices_AttachToListOfMainCategory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AttachToListOfMainCategoryResponse" />
+  </wsdl:message>
   <wsdl:message name="IStoreFrontServices_GetSubCategories_InputMessage">
     <wsdl:part name="parameters" element="tns:GetSubCategories" />
   </wsdl:message>
@@ -104,6 +110,12 @@
   </wsdl:message>
   <wsdl:message name="IStoreFrontServices_AttachToSubCategory_OutputMessage">
     <wsdl:part name="parameters" element="tns:AttachToSubCategoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IStoreFrontServices_AttachToListOfSubCategory_InputMessage">
+    <wsdl:part name="parameters" element="tns:AttachToListOfSubCategory" />
+  </wsdl:message>
+  <wsdl:message name="IStoreFrontServices_AttachToListOfSubCategory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AttachToListOfSubCategoryResponse" />
   </wsdl:message>
   <wsdl:message name="IStoreFrontServices_GetCards_InputMessage">
     <wsdl:part name="parameters" element="tns:GetCards" />
@@ -204,6 +216,10 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/AttachToMainCategory" message="tns:IStoreFrontServices_AttachToMainCategory_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IStoreFrontServices/AttachToMainCategoryResponse" message="tns:IStoreFrontServices_AttachToMainCategory_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="AttachToListOfMainCategory">
+      <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/AttachToListOfMainCategory" message="tns:IStoreFrontServices_AttachToListOfMainCategory_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IStoreFrontServices/AttachToListOfMainCategoryResponse" message="tns:IStoreFrontServices_AttachToListOfMainCategory_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="GetSubCategories">
       <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/GetSubCategories" message="tns:IStoreFrontServices_GetSubCategories_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IStoreFrontServices/GetSubCategoriesResponse" message="tns:IStoreFrontServices_GetSubCategories_OutputMessage" />
@@ -235,6 +251,10 @@
     <wsdl:operation name="AttachToSubCategory">
       <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/AttachToSubCategory" message="tns:IStoreFrontServices_AttachToSubCategory_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IStoreFrontServices/AttachToSubCategoryResponse" message="tns:IStoreFrontServices_AttachToSubCategory_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AttachToListOfSubCategory">
+      <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/AttachToListOfSubCategory" message="tns:IStoreFrontServices_AttachToListOfSubCategory_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IStoreFrontServices/AttachToListOfSubCategoryResponse" message="tns:IStoreFrontServices_AttachToListOfSubCategory_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="GetCards">
       <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/GetCards" message="tns:IStoreFrontServices_GetCards_InputMessage" />
@@ -355,6 +375,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="AttachToListOfMainCategory">
+      <soap:operation soapAction="http://tempuri.org/IStoreFrontServices/AttachToListOfMainCategory" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetSubCategories">
       <soap:operation soapAction="http://tempuri.org/IStoreFrontServices/GetSubCategories" style="document" />
       <wsdl:input>
@@ -420,6 +449,15 @@
     </wsdl:operation>
     <wsdl:operation name="AttachToSubCategory">
       <soap:operation soapAction="http://tempuri.org/IStoreFrontServices/AttachToSubCategory" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AttachToListOfSubCategory">
+      <soap:operation soapAction="http://tempuri.org/IStoreFrontServices/AttachToListOfSubCategory" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

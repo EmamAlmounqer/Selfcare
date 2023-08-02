@@ -8,6 +8,8 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.ServiceModel;
+using Brands = LP.StoreFront.Core.DataContract.Brands;
+using Channels = LP.StoreFront.Core.DataContract.Channels;
 
 namespace LP.Storefront.Core
 {
@@ -18,27 +20,32 @@ namespace LP.Storefront.Core
     {
         #region channels and permissions
         private static string Systems = System.Configuration.ConfigurationManager.AppSettings["Systems"];
+        /// <summary>
+        /// returns channel, system permission and system name
+        /// </summary>
         private static Tuple<string, bool, string> GetPermissionAndChannel()
         {
             // returns permission for the system and channel
             string channel = string.Empty, system = String.Empty, brand = string.Empty;
-            bool Permission = true;
+            bool permission = true;
 
             if (OperationContext.Current.IncomingMessageHeaders.FindHeader("System", "http://tempuri.org") != -1)
             {
                 system = OperationContext.Current.IncomingMessageHeaders.GetHeader<string>("System", "http://tempuri.org");
 
                 List<string> systemList = Systems.ToStringList();
-                bool permission = systemList.Any(x => x.Contains(system));
-                if (!permission)
+                bool systemPermission = systemList.Any(x => x.Contains(system));
+                if (!systemPermission)
                     permission = false;
             }
-
-            if (OperationContext.Current.IncomingMessageHeaders.FindHeader("Channel" +
-                "", "http://tempuri.org") != -1)
+            else
+            {
+                permission = false;
+            }
+            if (OperationContext.Current.IncomingMessageHeaders.FindHeader("Channel", "http://tempuri.org") != -1)
                 channel = OperationContext.Current.IncomingMessageHeaders.GetHeader<string>("Channel", "http://tempuri.org");
 
-            return Tuple.Create(channel, Permission, system);
+            return Tuple.Create(channel, permission, system);
         }
         #endregion
         #region MainCategoy
@@ -50,6 +57,12 @@ namespace LP.Storefront.Core
         public static GetMainCategoriesResponse GetMainCategories(int brandId)
         {
             GetMainCategoriesResponse response = new GetMainCategoriesResponse();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (brandId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -57,12 +70,7 @@ namespace LP.Storefront.Core
             }
             using (SFEntities db = new SFEntities())
             {
-                var main = db.MainCategories.AsQueryable();
-
-                if (brandId != (int)LP.StoreFront.Core.DataContract.Brands.Both)
-                    main = main.Where(x => x.BrandId == brandId || x.BrandId == (int)LP.StoreFront.Core.DataContract.Brands.Both);
-
-                response.List = main.Select(x => new MainCategory()
+                response.List = db.MainCategories.Where(x => x.BrandId == brandId).Select(x => new MainCategory()
                 {
                     Id = x.Id,
                     Name = x.Name,
@@ -88,6 +96,12 @@ namespace LP.Storefront.Core
         public static booleanResult AddMainCategory(MainCategoryRequest request)
         {
             booleanResult response = new booleanResult();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (request.BrandId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
@@ -123,7 +137,12 @@ namespace LP.Storefront.Core
         public static booleanResult UpdateMainCategory(MainCategoryRequest request)
         {
             booleanResult response = new booleanResult();
-
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (request.Id <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -165,7 +184,12 @@ namespace LP.Storefront.Core
         public static booleanResult SortMainCategories(List<int> mainCategoryList)
         {
             booleanResult response = new booleanResult();
-
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             using (SFEntities db = new SFEntities())
             {
                 List<MainCategories> main = db.MainCategories.ToList();
@@ -181,6 +205,12 @@ namespace LP.Storefront.Core
         public static booleanResult ChangeMainCategoryVisibility(int mainCategoryId)
         {
             booleanResult response = new booleanResult();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (mainCategoryId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -211,6 +241,12 @@ namespace LP.Storefront.Core
         public static DeleteMainCategoriesResponse DeleteMainCategory(int Id)
         {
             DeleteMainCategoriesResponse response = new DeleteMainCategoriesResponse();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (Id <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -277,7 +313,12 @@ namespace LP.Storefront.Core
         public static booleanResult RestoreCategory(int mainCategoryId)
         {
             booleanResult response = new booleanResult();
-
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (mainCategoryId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -330,10 +371,47 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
+        public static booleanResult AttachToListOfMainCategory(List<int> mainCategoryIds, int subCategoryId)
+        {
+            booleanResult response = new booleanResult();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
+            if (subCategoryId <= 0)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
+                return response;
+            }
+            using (SFEntities db = new SFEntities())
+            {
+                foreach (var id in mainCategoryIds)
+                {
+                    var lst = db.SubCategoryOrdering.Where(x => x.MainCategoryId == id).ToList();
+                    SubCategoryOrdering subCategory = new SubCategoryOrdering();
+                    subCategory.SubCategoryId = subCategoryId;
+                    subCategory.MainCategoryId = id;
+                    subCategory.Order = lst != null && lst.Count() > 0 ? lst.Select(x => x.Order).Max() + 1 : 1;
+
+                    db.SubCategoryOrdering.Add(subCategory);
+                }
+                db.SaveChanges();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+
         public static booleanResult AttachToMainCategory(int mainCategoryId, List<int> subCategoryIds)
         {
             booleanResult response = new booleanResult();
-
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (mainCategoryId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -370,6 +448,12 @@ namespace LP.Storefront.Core
         public static GetSubCategoriesResponse GetSubCategories(int brandId)
         {
             GetSubCategoriesResponse response = new GetSubCategoriesResponse();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (brandId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
@@ -377,12 +461,7 @@ namespace LP.Storefront.Core
             }
             using (SFEntities db = new SFEntities())
             {
-                var subs = db.SubCategories.AsQueryable();
-
-                if (brandId != (int)LP.StoreFront.Core.DataContract.Brands.Both)
-                    subs = subs.Where(x => x.BrandId == brandId || x.BrandId == (int)LP.StoreFront.Core.DataContract.Brands.Both);
-
-                response.List = subs.Select(x => new SubCategory()
+                response.List = db.SubCategories.Where(x => x.BrandId == brandId).Select(x => new SubCategory()
                 {
                     Id = x.Id,
                     Name = x.Name,
@@ -406,6 +485,12 @@ namespace LP.Storefront.Core
         public static booleanResult AddSubCategory(SubCategoryRequest request)
         {
             booleanResult response = new booleanResult();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (request.BrandId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
@@ -439,7 +524,12 @@ namespace LP.Storefront.Core
         public static booleanResult UpdateSubCategory(SubCategoryRequest request)
         {
             booleanResult response = new booleanResult();
-
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (request.Id <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -448,6 +538,11 @@ namespace LP.Storefront.Core
             if (request.BrandId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
+                return response;
+            }
+            if (request.NumberOfCardsForApp <= 0 || request.NumberOfCardsForWeb <= 0)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidNumberOfCards].Result;
                 return response;
             }
             using (SFEntities db = new SFEntities())
@@ -475,6 +570,12 @@ namespace LP.Storefront.Core
         public static booleanResult ChangeSubCategoryVisibility(int subCategoryId)
         {
             booleanResult response = new booleanResult();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (subCategoryId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -482,13 +583,14 @@ namespace LP.Storefront.Core
             }
             using (SFEntities db = new SFEntities())
             {
-                SubCategories main = db.SubCategories.Where(x => x.Id == subCategoryId).FirstOrDefault();
-                if (main == null)
+                SubCategories sub = db.SubCategories.Where(x => x.Id == subCategoryId).FirstOrDefault();
+                if (sub == null)
                 {
                     response.Response = (new ValidationMsg())[ResponseCode.SubCategoryNotFound].Result;
                     return response;
                 }
-                main.IsHidden = !main.IsHidden;
+                sub.IsHidden = !sub.IsHidden;
+                sub.SubCategoryOrdering.ForEach(x => x.IsHidden = !x.IsHidden);
                 db.SaveChanges();
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -497,6 +599,12 @@ namespace LP.Storefront.Core
         public static booleanResult SortSubCategories(List<int> subCategoryList, int mainCtegoryId)
         {
             booleanResult response = new booleanResult();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (mainCtegoryId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -524,6 +632,12 @@ namespace LP.Storefront.Core
             // do the checking if there is plan related to other sub category 
             // if exist return list of cards that could not be deleted
             DeleteSubCategoryResponse response = new DeleteSubCategoryResponse();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (Id <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -572,7 +686,12 @@ namespace LP.Storefront.Core
         public static booleanResult RestoreSubCategory(int subCategoryId)
         {
             booleanResult response = new booleanResult();
-
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (subCategoryId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -629,7 +748,12 @@ namespace LP.Storefront.Core
         public static booleanResult AttachToSubCategory(int subCategoryId, List<int> cardIdList)
         {
             booleanResult response = new booleanResult();
-
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (subCategoryId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -653,13 +777,48 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
-
+        public static booleanResult AttachToListOfSubCategory(List<int> subCategoryIds, int cardId)
+        {
+            booleanResult response = new booleanResult();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
+            if (cardId <= 0)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
+                return response;
+            }
+            using (SFEntities db = new SFEntities())
+            {
+                foreach (var id in subCategoryIds)
+                {
+                    var cards = db.CardsOrdering.Where(x => x.SubCategoryId == id).ToList();
+                    CardsOrdering cardsOrdering = new CardsOrdering();
+                    cardsOrdering.SubCategoryId = id;
+                    cardsOrdering.CardId = cardId;
+                    cardsOrdering.Order = cards != null && cards.Count() > 0 ? cards.Max(x => x.Order) + 1 : 1;
+                    db.CardsOrdering.Add(cardsOrdering);
+                }
+                db.SaveChanges();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
         #endregion
 
         #region Cards
         public static GetCardsResponse GetCards(int brandId)
         {
             GetCardsResponse response = new GetCardsResponse();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (brandId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
@@ -668,38 +827,36 @@ namespace LP.Storefront.Core
             List<Card> CardList = new List<Card>();//datacontact
             using (SFEntities db = new SFEntities())
             {
-                var cards = db.Cards.AsQueryable();
-
-                if (brandId != (int)LP.StoreFront.Core.DataContract.Brands.Both)
-                    cards = cards.Where(x => x.BrandId == brandId || x.BrandId == (int)LP.StoreFront.Core.DataContract.Brands.Both);
-
-                response.Cards = cards.Select(x => new Card()
+                response.Cards = db.Cards.Where(x => x.BrandId == brandId).Select(x => new Card()
                 {
                     Id = x.Id,
                     BrandId = x.BrandId,
                     CardShapeId = x.CardShapId,
                     IsHidden = x.IsHidden,
+                    IsChangePlanCard = x.IsChangePlanCard,
+                    IsWebHomePageCard = x.IsWebHomePageCard,
+                    ChannelId = x.ChannelId,
                     CardList = x.CardDetails.Select(y => new CardDetail()
                     {
                         Id = y.Id,
                         ServiceIds = y.ServiceIds,
-                        CTA = y.CTA,
+                        CTA = y.CTA,//**
                         SubscriptionPerid = y.SubscriptionPeriod,
-                        CardTypeId = y.CardTypeId,
+                        CardTypeId = y.CardTypeId,//****
                         IsHidden = y.IsHidden,
-                        ImageSizeId = y.ImageSizeId,
-                        Description1 = y.Description1,
+                        ImageSizeId = y.ImageSizeId,//***
+                        Description1 = y.Description1,//***
                         GBs = y.GBs.Value,
                         Minutes = y.Minutes,
-                        Description2 = y.Description2,
+                        Description2 = y.Description2,//***
                         eSIM = y.IsEsim.Value,
-                        IsWebImage = y.IsWebImage.Value,
-                        Number = y.Number,
-                        Order = y.Order.Value,
+                        IsWebImage = y.IsWebImage.Value,//*****
+                        Number = y.Number,//****
+                        Order = y.Order.Value,//***
                         PackCode = y.PackCode,
-                        ProductCode = y.ProductCode.Value,
-                        PlanName = y.PlanName,
-                        PlanType = y.PlanType,
+                        ProductCode = y.ProductCode.Value,//****
+                        PlanName = y.PlanName,//***
+                        PlanType = y.PlanType,//***
                         Title = y.Title,
                         Vanity = y.Vanity.Value,
                         Price = y.Price.Value,
@@ -707,7 +864,7 @@ namespace LP.Storefront.Core
                         DiscountedPercent = y.DiscountedPercent.Value,
                         DiscountedAmount = y.DiscountedAmount.Value,
                         Offers = y.OffersForCards.Select(w => w.OfferDetail).ToList(),
-                        DigitalServices = y.DigitalServicesForCards.Select(zx => zx.DigitalServiceId).ToList(),
+                        DigitalServices = y.DigitalServicesForCards.Select(zx => zx.DigitalServiceId).ToList(),//*****
 
                     }).ToList()
                 }).ToList();
@@ -720,6 +877,12 @@ namespace LP.Storefront.Core
         {
             // add iswebhomepagecard
             booleanResult response = new booleanResult();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (request.BrandId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
@@ -767,6 +930,7 @@ namespace LP.Storefront.Core
                     IsWebHomePageCard = request.IsWebHomePageCards,
                     IsChangePlanCard = request.IsChangePlanCards,
                     IsHidden = request.IsHidden,
+                    ChannelId = request.ChannelId,
                     CardDetails = request.CardDetailList.Select(a => new CardDetails()
                     {
                         ServiceIds = a.ServiceIds,
@@ -819,6 +983,12 @@ namespace LP.Storefront.Core
         public static booleanResult UpdateCard(CardRequest request)
         {
             booleanResult response = new booleanResult();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (request.BrandId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
@@ -867,7 +1037,9 @@ namespace LP.Storefront.Core
                 }
 
                 var digitalServicesForCardsList = card.CardDetails.SelectMany(x => x.DigitalServicesForCards);
+                var offersForCardsList = card.CardDetails.SelectMany(x => x.OffersForCards);
                 db.DigitalServicesForCards.RemoveRange(digitalServicesForCardsList);
+                db.OffersForCards.RemoveRange(offersForCardsList);
                 db.CardDetails.RemoveRange(card.CardDetails);
                 db.SaveChanges();
 
@@ -876,6 +1048,7 @@ namespace LP.Storefront.Core
                 card.IsWebHomePageCard = request.IsWebHomePageCards;
                 card.IsChangePlanCard = request.IsChangePlanCards;
                 card.IsHidden = request.IsHidden;
+                card.ChannelId = request.ChannelId;
 
                 card.CardDetails = request.CardDetailList.Select(a => new CardDetails()
                 {
@@ -905,7 +1078,7 @@ namespace LP.Storefront.Core
                     DiscountedPrice = a.DiscountedPrice,
                     DiscountedAmount = a.DiscountedAmount,
                     DiscountedPercent = a.DiscountedPercent,
-                    OffersForCards = a.Offers.Select(w => new OffersForCards() { OfferDetail = w }).ToList(),
+                    OffersForCards = a.Offers != null && a.Offers.Count() > 0 ? a.Offers.Select(w => new OffersForCards() { OfferDetail = w }).ToList() : null,
                     DigitalServicesForCards = a.DigitalServices != null && a.DigitalServices.Count() > 0 ? a.DigitalServices.Select(t => new DigitalServicesForCards() { DigitalServiceId = t }).ToList() : null,
 
                 }).ToList();
@@ -928,6 +1101,12 @@ namespace LP.Storefront.Core
         public static booleanResult ChangeCardVisibility(int cardId)
         {
             booleanResult response = new booleanResult();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (cardId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -942,6 +1121,7 @@ namespace LP.Storefront.Core
                     return response;
                 }
                 card.IsHidden = !card.IsHidden;
+                card.CardsOrdering.ForEach(x => x.IsHidden = !x.IsHidden);
                 db.SaveChanges();
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -950,6 +1130,12 @@ namespace LP.Storefront.Core
         public static booleanResult SortCards(List<int> cardIdList, int subCategoryId)
         {
             booleanResult response = new booleanResult();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (subCategoryId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -972,6 +1158,12 @@ namespace LP.Storefront.Core
             // do the checking if there is plan related to other sub category 
             // delete with all relations
             booleanResult response = new booleanResult();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (cardId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -989,10 +1181,11 @@ namespace LP.Storefront.Core
                 card.IsDeleted = true;
 
 
-                card.CardsOrdering.ForEach(x => x.DeletionDate = DateTime.Now);
-                card.CardsOrdering.ForEach(x => x.IsDeleted = true);
+                card.CardsOrdering.Where(x => !x.IsDeleted).ForEach(x => x.DeletionDate = DateTime.Now);
+                card.CardsOrdering.Where(x => !x.IsDeleted).ForEach(x => x.IsDeleted = true);
+                card.CardDetails.Where(x => !x.IsDeleted).ForEach(y => y.DeletionDate = DateTime.Now);
+                card.CardDetails.Where(x => !x.IsDeleted).ForEach(y => y.IsDeleted = true);
 
-                // should add digital services
                 db.SaveChanges();
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1004,6 +1197,12 @@ namespace LP.Storefront.Core
             // do the checking if there is plan related to other sub category 
             // delete with all relations
             booleanResult response = new booleanResult();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (cardId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.IdShouldBeGreaterThanZERO].Result;
@@ -1020,8 +1219,11 @@ namespace LP.Storefront.Core
                 card.DeletionDate = null;
                 card.IsDeleted = false;
 
-                card.CardsOrdering.ForEach(x => x.IsDeleted = false);
-                card.CardsOrdering.ForEach(x => x.DeletionDate = null);
+                card.CardsOrdering.Where(x => x.IsDeleted).ForEach(x => x.DeletionDate = null);
+                card.CardsOrdering.Where(x => x.IsDeleted).ForEach(x => x.IsDeleted = false);
+                card.CardDetails.Where(x => x.IsDeleted).ForEach(y => y.DeletionDate = null);
+                card.CardDetails.Where(x => x.IsDeleted).ForEach(y => y.IsDeleted = false);
+
 
                 db.SaveChanges();
             }
@@ -1034,23 +1236,30 @@ namespace LP.Storefront.Core
         /// <summary>
         /// Called by SelfeCare to get ChangePlan Cards for app channel
         /// </summary>
-        public static GetChangePlanCardsResponse GetChangePlanCards(string chennel, string brand)
+        public static GetChangePlanCardsResponse GetChangePlanCards(int brandId)
         {
             GetChangePlanCardsResponse response = new GetChangePlanCardsResponse();
-            if (string.IsNullOrEmpty(brand))
+            // channel, syste, permission and system name
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
+            if (brandId <= 0)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
+                return response;
+            }
+            if (brandId == (int)LP.StoreFront.Core.DataContract.Brands.Both)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.InvalidBrand].Result;
                 return response;
             }
-            int channelId = default;
-            if (!string.IsNullOrEmpty(chennel))
-                channelId = chennel == LP.StoreFront.Core.DataContract.Channels.App.ToString() ? (int)LP.StoreFront.Core.DataContract.Channels.App : (int)LP.StoreFront.Core.DataContract.Channels.Web;
-
-            int brandId = LP.StoreFront.Core.DataContract.Brands.Virgin.ToString() == brand ? (int)LP.StoreFront.Core.DataContract.Brands.Virgin : (int)LP.StoreFront.Core.DataContract.Brands.Friendi;
-
             using (SFEntities db = new SFEntities())
             {
-                int maxNumberAllowedInChangePlan = Convert.ToInt32(db.ChannelsConfiguration.Where(x => x.BrandId == brandId && (x.ChannelId != default && x.ChannelId == channelId) && x.Key == "MaxNumberAllowedInChangePlan").FirstOrDefault().Value);
+                int channelId = permissionAndChannel.Item1 == LP.StoreFront.Core.DataContract.Channels.Web.ToString() ? (int)LP.StoreFront.Core.DataContract.Channels.Web : (int)LP.StoreFront.Core.DataContract.Channels.App;
+                int maxNumberAllowedInChangePlan = Convert.ToInt32(db.ChannelsConfiguration.Where(x => x.BrandId == brandId && x.ChannelId == channelId && x.Key == "MaxNumberAllowedInChangePlan").FirstOrDefault().Value);
 
                 response.Cards = db.Cards.Where(x => !x.IsDeleted && !x.IsHidden && x.BrandId == brandId).Take(maxNumberAllowedInChangePlan).Select(x => new Card()
                 {
@@ -1059,6 +1268,10 @@ namespace LP.Storefront.Core
                     IsHidden = x.IsHidden,
                     CardList = x.CardDetails.Select(q => new CardDetail()
                     {
+                        DiscountedAmount = q.DiscountedAmount,
+                        DiscountedPercent = q.DiscountedPercent,
+                        DiscountedPrice = q.DiscountedPrice,
+                        Id = x.Id,
                         IsWebImage = q.IsWebImage.Value,
                         CTA = q.CTA,
                         CardTypeId = q.CardTypeId,
@@ -1069,6 +1282,8 @@ namespace LP.Storefront.Core
                         Description2 = q.Description2,
                         GBs = q.GBs,
                         ImageSizeId = q.ImageSizeId,
+                        ImageSize = q.ImageSize.Size,
+                        CardType = q.CardTypes.Type,
                         Minutes = q.Minutes,
                         Number = q.Number,
                         Order = q.Order.Value,
@@ -1079,7 +1294,9 @@ namespace LP.Storefront.Core
                         PlanType = q.PlanType,
                         ServiceIds = q.ServiceIds,
                         Price = q.Price.Value,
+                        Offers = q.OffersForCards.Select(w => w.OfferDetail).ToList(),
                         DigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServiceId).ToList(),
+                        NameListForDigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServices.Service).ToList(),
                     }).ToList()
                 }).ToList();
             }
@@ -1092,16 +1309,25 @@ namespace LP.Storefront.Core
         /// <summary>
         /// called by SelfCare for only web channel to get home page cards depend on brand
         /// </summary>
-        public static GetWebHomePageCardsResponse GetWebHomePageCards(string brand)
+        public static GetWebHomePageCardsResponse GetWebHomePageCards(int brandId)
         {
             GetWebHomePageCardsResponse response = new GetWebHomePageCardsResponse();
-            if (string.IsNullOrEmpty(brand))
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
+            if (brandId <= 0)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
+                return response;
+            }
+            if (brandId == (int)LP.StoreFront.Core.DataContract.Brands.Both)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.InvalidBrand].Result;
                 return response;
             }
-            int brandId = brand == LP.StoreFront.Core.DataContract.Brands.Virgin.ToString() ? (int)LP.StoreFront.Core.DataContract.Brands.Virgin : (int)LP.StoreFront.Core.DataContract.Brands.Friendi;
-
             using (SFEntities db = new SFEntities())
             {
                 int webHomePageCardsNumber = Convert.ToInt32(db.ChannelsConfiguration.Where(x => x.BrandId == brandId && x.Key == "WebHomePageCardsNumber").FirstOrDefault().Value);
@@ -1109,9 +1335,14 @@ namespace LP.Storefront.Core
                 {
                     Id = x.Id,
                     CardShapeId = x.CardShapId,
+                    Shape = x.CardShapes.Shape,
                     IsHidden = x.IsHidden,
                     CardList = x.CardDetails.Select(q => new CardDetail()
                     {
+                        DiscountedAmount = q.DiscountedAmount,
+                        DiscountedPercent = q.DiscountedPercent,
+                        DiscountedPrice = q.DiscountedPrice,
+                        Id = x.Id,
                         IsWebImage = q.IsWebImage.Value,
                         CTA = q.CTA,
                         CardTypeId = q.CardTypeId,
@@ -1122,6 +1353,8 @@ namespace LP.Storefront.Core
                         Description2 = q.Description2,
                         GBs = q.GBs,
                         ImageSizeId = q.ImageSizeId,
+                        ImageSize = q.ImageSize.Size,
+                        CardType = q.CardTypes.Type,
                         Minutes = q.Minutes,
                         Number = q.Number,
                         Order = q.Order.Value,
@@ -1132,7 +1365,9 @@ namespace LP.Storefront.Core
                         PlanType = q.PlanType,
                         ServiceIds = q.ServiceIds,
                         Price = q.Price.Value,
+                        Offers = q.OffersForCards.Select(w => w.OfferDetail).ToList(),
                         DigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServiceId).ToList(),
+                        NameListForDigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServices.Service).ToList(),
                     }).ToList()
                 }).ToList();
             }
@@ -1142,9 +1377,18 @@ namespace LP.Storefront.Core
         #endregion
 
         #region Lookups Services
+        /// <summary>
+        /// calls by support tool to get system lookups 
+        /// </summary>
         public static LookupsReponse GetLookups(int brandId)
         {
             LookupsReponse response = new LookupsReponse();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
             if (brandId <= 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
@@ -1156,17 +1400,17 @@ namespace LP.Storefront.Core
                 new Lookup()
                 {
                     Name= "ImageSize",
-                    List= db.ImageSize.Where(x=>x.IsDeleted==false&&x.BrandId==brandId).Select(x=>new Value(){Id=x.Id,Name=x.Size }).ToList()
+                    List= db.ImageSize.Where(x=>!x.IsDeleted && x.BrandId==brandId).Select(x=>new Value(){Id=x.Id,Name=x.Size }).ToList()
                 },
                 new Lookup()
                 {
                     Name= "CardShapes",
-                    List= db.CardShapes.Where(x=>x.IsDeleted==false&&x.BrandId==brandId).Select(x=>new Value(){Id=x.Id,Name=x.Shape }).ToList()
+                    List= db.CardShapes.Where(x=>!x.IsDeleted&& x.BrandId==brandId).Select(x=>new Value(){Id=x.Id,Name=x.Shape }).ToList()
                 },
                 new Lookup()
                 {
                     Name= "CardTypes",
-                    List= db.CardTypes.Where(x=>x.IsDeleted==false&&x.BrandId==brandId).Select(x=>new Value(){Id=x.Id,Name=x.Type }).ToList()
+                    List= db.CardTypes.Where(x=>!x.IsDeleted&& x.BrandId==brandId).Select(x=>new Value(){Id=x.Id,Name=x.Type }).ToList()
                 },
                 new Lookup()
                 {
@@ -1181,7 +1425,7 @@ namespace LP.Storefront.Core
                 new Lookup()
                 {
                     Name= "DigitalServices",
-                    List= db.DigitalServices.Where(x=>x.IsDeleted==false).Select(x=>new Value(){Id=x.Id,Name=x.Service }).ToList()
+                    List= db.DigitalServices.Where(x=>!x.IsDeleted).Select(x=>new Value(){Id=x.Id,Name=x.Service }).ToList()
                 },
                 };
             }
@@ -1213,11 +1457,7 @@ namespace LP.Storefront.Core
                 response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
                 return response;
             }
-            if (brandId == (int)LP.StoreFront.Core.DataContract.Brands.Both)
-            {
-                response.Response = (new ValidationMsg())[ResponseCode.InvalidBrand].Result;
-                return response;
-            }
+
 
             bool isSupportTool = permissionAndChannel.Item3 == StoreFront.Core.DataContract.Systems.SelfCare.ToString() ? false : true;
 
@@ -1227,7 +1467,7 @@ namespace LP.Storefront.Core
 
             using (SFEntities db = new SFEntities())
             {
-                var main = db.MainCategories.Where(x => x.BrandId == brandId || x.BrandId == (int)LP.StoreFront.Core.DataContract.Brands.Both);
+                var main = db.MainCategories.Where(x => x.BrandId == brandId);
                 if (!isSupportTool)
                     main = main.Where(x => !x.IsDeleted && !x.IsHidden && x.DisplayInStoreFront);
                 #region one statement
@@ -1297,7 +1537,7 @@ namespace LP.Storefront.Core
 
                 List<Tree.MainCategory> mainCategoryList = new List<Tree.MainCategory>();
 
-                foreach (var mainCategoryData in main)
+                foreach (var mainCategoryData in main.OrderBy(x => x.Order))
                 {
                     Tree.MainCategory mainCategory = new Tree.MainCategory();
                     mainCategory.Id = mainCategoryData.Id;
@@ -1319,7 +1559,7 @@ namespace LP.Storefront.Core
                     foreach (var subCategoryData in subCategoryOrderingData)
                     {
                         Tree.SubCategory subCategory = new Tree.SubCategory();
-                        subCategory.Id = subCategoryData.Id;
+                        subCategory.Id = subCategoryData.SubCategoryId;
                         subCategory.CTA = subCategoryData.SubCategories.CTA;
                         subCategory.IsCTAEnabled = subCategoryData.SubCategories.IsCTAEnabled;
                         subCategory.DisplayInStoreFront = subCategoryData.SubCategories.DisplayInStoreFront;
@@ -1339,7 +1579,10 @@ namespace LP.Storefront.Core
 
                         var subCategoriesData = subCategoryData.SubCategories.CardsOrdering
                             .Where(x =>
-                         !isSupportTool ? !x.Cards.IsHidden && !x.IsDeleted && (x.Cards.BrandId == brandId || x.Cards.BrandId == (int)LP.StoreFront.Core.DataContract.Brands.Both) : x.Cards.BrandId == brandId || x.Cards.BrandId == (int)LP.StoreFront.Core.DataContract.Brands.Both
+                                                    x.Cards.ChannelId == (int)Channels.Both ? x.Cards.ChannelId == (int)Channels.Both || x.Cards.ChannelId == (int)Channels.App || x.Cards.ChannelId == (int)Channels.Web : x.Cards.ChannelId == channelId
+                            &&
+                         !isSupportTool ? !x.Cards.IsHidden && !x.IsDeleted && x.Cards.BrandId == brandId : (!x.Cards.IsHidden || x.Cards.IsHidden) && (!x.IsDeleted || x.IsDeleted) && (x.Cards.ChannelId == (int)Channels.Both ? x.Cards.ChannelId == (int)Channels.Both || x.Cards.ChannelId == (int)Channels.App || x.Cards.ChannelId == (int)Channels.Web : x.Cards.ChannelId == channelId
+                            )
                             ).OrderBy(m => m.Order).Take(numberOfCards);
 
                         foreach (var cardData in subCategoriesData)
@@ -1352,9 +1595,13 @@ namespace LP.Storefront.Core
                             card.Order = cardData.Order;
                             card.IsHidden = cardData.Cards.IsHidden;
                             card.IsDeleted = cardData.IsDeleted;
+                            card.ChannelId = cardData.Cards.ChannelId;
+
                             card.DeletionDate = cardData.DeletionDate.HasValue ? cardData.DeletionDate.Value : DateTime.MinValue;
                             card.CardList = cardData.Cards.CardDetails
-                                .Where(v => !isSupportTool ? !v.IsHidden && !v.IsDeleted : (v.IsHidden == false || v.IsHidden == true) && (v.IsDeleted == false || v.IsDeleted == true))
+                                .Where(v => !isSupportTool ? !v.IsHidden && !v.IsDeleted : (v.IsHidden == false || v.IsHidden == true) && (v.IsDeleted == false || v.IsDeleted == true)
+
+                                )
                                 .Select(q => new Tree.CardDetail()
                                 {
                                     WebImage = q.IsWebImage.Value,
@@ -1378,7 +1625,7 @@ namespace LP.Storefront.Core
                                     ProductCode = q.ProductCode.Value,
                                     PlanType = String.IsNullOrEmpty(q.PlanType) ? null : q.PlanType,
                                     ServiceIds = q.ServiceIds,
-                                    Price = (double)q.Price,
+                                    Price = q.Price,
                                     Type = q.CardTypes.Type,
                                     DigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServiceId).ToList(),
                                     Offers = q.OffersForCards.Select(c => c.OfferDetail).ToList(),

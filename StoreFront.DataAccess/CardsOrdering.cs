@@ -20,6 +20,7 @@ namespace StoreFront.DataAccess
         public int Order { get; set; }
         public bool IsDeleted { get; set; }
         public Nullable<System.DateTime> DeletionDate { get; set; }
+        public bool IsHidden { get; set; }
     
         public virtual SubCategories SubCategories { get; set; }
         public virtual Cards Cards { get; set; }

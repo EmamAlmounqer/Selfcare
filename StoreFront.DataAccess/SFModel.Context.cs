@@ -35,11 +35,11 @@ namespace StoreFront.DataAccess
         public DbSet<MainCategories> MainCategories { get; set; }
         public DbSet<SubCategoryOrdering> SubCategoryOrdering { get; set; }
         public DbSet<SubCategories> SubCategories { get; set; }
-        public DbSet<CardsOrdering> CardsOrdering { get; set; }
         public DbSet<ImageSize> ImageSize { get; set; }
         public DbSet<DigitalServicesForCards> DigitalServicesForCards { get; set; }
-        public DbSet<Cards> Cards { get; set; }
         public DbSet<OffersForCards> OffersForCards { get; set; }
         public DbSet<CardDetails> CardDetails { get; set; }
+        public DbSet<CardsOrdering> CardsOrdering { get; set; }
+        public DbSet<Cards> Cards { get; set; }
     }
 }

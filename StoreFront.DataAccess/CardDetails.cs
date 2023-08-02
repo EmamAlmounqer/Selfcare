@@ -49,10 +49,10 @@ namespace StoreFront.DataAccess
         public Nullable<decimal> DiscountedPercent { get; set; }
         public Nullable<decimal> DiscountedAmount { get; set; }
     
-        public virtual Cards Cards { get; set; }
         public virtual CardTypes CardTypes { get; set; }
         public virtual ImageSize ImageSize { get; set; }
         public virtual ICollection<DigitalServicesForCards> DigitalServicesForCards { get; set; }
         public virtual ICollection<OffersForCards> OffersForCards { get; set; }
+        public virtual Cards Cards { get; set; }
     }
 }

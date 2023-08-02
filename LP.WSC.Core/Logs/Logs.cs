@@ -56,7 +56,7 @@ namespace LP.WSC.Core.Logs
                 {
                     LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
                 }
-                LogObj.Source = InvokedMethodName==null? String.Empty:String.Empty;
+                LogObj.Source = InvokedMethodName;
                 LogObj.Message = !string.IsNullOrEmpty(message) ? message : "";
                 LogObj.Details = details.ToString();
                 LogObj.Type = LogsType.Exception.ToString();
