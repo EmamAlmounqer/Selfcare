@@ -8,6 +8,7 @@ using System.Net.Http.Headers;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
 using System.Text;
+using System.Threading.Tasks;
 using System.Web.Http;
 using VMSA.Common.AuditLog;
 
@@ -32,7 +33,9 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                 {
                     using (StoreFrontOperation frontOperation = new StoreFrontOperation())
                     {
-                        returnParam = frontOperation.CategoryList();
+                        Task<CategoryListResponse> asyncTask = frontOperation.CategoryList();
+                        CategoryListResponse result = asyncTask.Result;
+                        returnParam = result;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CategoryList");
                     }
