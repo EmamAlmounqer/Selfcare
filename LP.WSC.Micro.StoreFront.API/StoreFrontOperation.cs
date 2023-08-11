@@ -23,55 +23,70 @@ namespace LP.WSC.Micro.StoreFront.API
     public class StoreFrontOperation : OperationBase
     {
         #region Keys
-        private static string systemName = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("System.Name")) ? "SelfCare" : ConfigurationManager.AppSettings.Get("System.Name");
-        private static bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
-        private string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");
-
+        private static readonly string systemName = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("System.Name")) ? "SelfCare" : ConfigurationManager.AppSettings.Get("System.Name");
+        private static readonly bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
+        private readonly string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");
         #endregion
 
         // 1- Getting vanity details for current customer by RegID if StoreFrontTree contains any number card
-        // 2- Calling PredefinedService if StoreFrontTree contains any predefined card
+        // 2- Getting PredefinedPlans for each product if StoreFrontTree contains any predefined card
         // 3- Calling GetAvailableNumbers if StoreFrontTree contains any number card
         // 4- Calculate count of numbers should be fetched for each vanity 
         // 5- Calling GetAvailableNumbers for each vanity
         // 6- GetExtraDetails for each card
 
         // contains vanity details for current customer
-        static VanityDetailsResponse VanityDetailsResponse = new VanityDetailsResponse();
+        static readonly VanityDetailsResponse VanityDetailsResponse = new VanityDetailsResponse();
 
-        // contains list of avaialable number, vanity, vanity details and extra details for each of them
-        static List<AvaiableNumbersWithDetails> numbersData = new List<AvaiableNumbersWithDetails>();
+        // contains list of avaialable numbers, vanity, vanity details, CardDetailIdList and extra details for each vanity
+        static readonly List<AvaiableNumbersWithDetails> numbersData = new List<AvaiableNumbersWithDetails>();
 
-        // contains list of predefined plans
-        private long ConvertMillisecondsToMinutes(double milliseconds)
-        {
-            return Convert.ToInt64(milliseconds);
-        }
-        private string UnitMaping(eMeasurementUnit unit)
-        {
-            if (unit == eMeasurementUnit.MilliSeconds)
-            {
-                return "milliseconds";
-            }
-            else if (unit == eMeasurementUnit.SMSs)
-            {
-                return "sms";
-            }
-            else if (unit == eMeasurementUnit.BYTES)
-            {
-                return "bytes";
-            }
-            return string.Empty;
-        }
-        static List<PreDefinedBundleV3> preDefinedBundleV3List = new List<PreDefinedBundleV3>();
-        static List<GetPreDefinedBundlesByProductCodeV3> bundlesByProductCodeV3 = new List<GetPreDefinedBundlesByProductCodeV3>();
+        // contains list of predefined plans for each product code
+        static readonly List<GetPreDefinedBundlesByProductCodeV3> predefinedPlanList = new List<GetPreDefinedBundlesByProductCodeV3>();
 
         #region Calling Predefined Service
+        private async Task<bool> GetPredefinedPlansListByProductCodesForHomePageCards(int regId, GetWebHomePageCardsResponse tree, int predefinedTypeId)
+        {
+            List<int> productCodes = new List<int>();
+            productCodes = tree.Cards.SelectMany(x => x.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n => n.ProductCode > 0).Select(v => v.ProductCode)).ToList();
+
+        checkPlans:
+            if (Parallel.ForEach(productCodes, item => CallPredefinedService(regId, item)).IsCompleted == false)
+            {
+                goto checkPlans;
+            }
+            return true;
+        }
+        private async Task<bool> GetPredefinedPlansListByProductCodesForChangePlansCards(int regId, GetChangePlanCardsResponse tree, int predefinedTypeId)
+        {
+            List<int> productCodes = new List<int>();
+            productCodes = tree.Cards.SelectMany(x => x.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n => n.ProductCode > 0).Select(v => v.ProductCode)).Distinct().ToList();
+
+        checkPlans:
+            if (Parallel.ForEach(productCodes, item => CallPredefinedService(regId, item)).IsCompleted == false)
+            {
+                goto checkPlans;
+            }
+            return true;
+        }
+
+        // getting all productcodes in store front tree and calling predefined service for each of them
+        private async Task<bool> GetPredefinedPlansListByProductCodes(int regId, StoreFrontTreeResponse tree, int predefinedTypeId)
+        {
+            List<int> productCodes = new List<int>();
+            productCodes = tree.List.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n => n.ProductCode > 0).Select(v => v.ProductCode)))).Distinct().ToList();
+
+        checkPlans:
+            if (Parallel.ForEach(productCodes, item => CallPredefinedService(regId, item)).IsCompleted == false)
+            {
+                goto checkPlans;
+            }
+            return true;
+        }
         private async Task<GetPreDefinedBundlesByProductCodeV3> CallPredefinedService(int regId, int productCode)
         {
-            Stopwatch stopwatch = new Stopwatch();
-            stopwatch.Start();
             Booked_Numbers NumberDetails = null;
+            string MSISDN = null;
             int Channel = 1;
             List<LP.WSC.Core.POPlanServices.PredefinedPlan> PredefinedPlanService = null;
             GetPreDefinedBundlesByProductCodeV3 getPreDefinedBundlesResponse = new GetPreDefinedBundlesByProductCodeV3();
@@ -83,21 +98,19 @@ namespace LP.WSC.Micro.StoreFront.API
             using (WSCEntities db = new WSCEntities())
             {
                 // get msisdv
-                string MSISDN = null;
+                NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.IsPrimary && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                 //-----------------------Check If the MSISDN Active Or Not ------------------------------
-                if (MSISDN != null)
+                if (NumberDetails != null && NumberDetails.BookedNumber != null && NumberDetails.BookingStatus == 1)
                 {
-                    NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
-                    if (NumberDetails != null && NumberDetails.BookingStatus == 1)
-                    {
-                        Channel = 4;
-                    }
-                    else
-                    {
-                        Channel = 1;
-                    }
-                    // is primary equal to true
+                    MSISDN = NumberDetails.BookedNumber;
+                    Channel = 4;
                 }
+                else
+                {
+                    Channel = 1;
+                }
+                // is primary equal to true
+
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
                 ResultCode resultCode;
                 using (POPlanServices client = new POPlanServices())
@@ -147,7 +160,6 @@ namespace LP.WSC.Micro.StoreFront.API
                                 };
                                 OffersList.Add(ObOffer);
                             }
-
                         }
                         else
                         {
@@ -233,7 +245,6 @@ namespace LP.WSC.Micro.StoreFront.API
                                 {
                                     PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = MSISDN, Promotion = null }, out resultCode);
                                 }
-
                             }
                             else
                             {
@@ -290,8 +301,6 @@ namespace LP.WSC.Micro.StoreFront.API
                                     PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotion = null }, out resultCode);
                                 }
                             }
-
-
                         }
                         else
                         {
@@ -419,11 +428,6 @@ namespace LP.WSC.Micro.StoreFront.API
                         if (_simType == "ESim,physicalSim")
                             _simType = "both";
                     }
-
-
-
-
-
                     foreach (PredefinedPlan service in PredefinedPlanService)
                     {
                         plans = new List<PreDefinedPlan>();
@@ -536,21 +540,60 @@ namespace LP.WSC.Micro.StoreFront.API
                 //{
                 //    getPreDefinedBundlesResponse.PreDefinedBundle.ForEach(x => x.PlanCode = x.PlanCode + _PlanCode);
                 //}
-                bundlesByProductCodeV3.Add(getPreDefinedBundlesResponse);
-
-                stopwatch.Stop();
-                LP.WSC.Core.Logs.Logs.Information(String.Format("Predefined time is : {0}", stopwatch.ElapsedMilliseconds), null);
-
+                predefinedPlanList.Add(getPreDefinedBundlesResponse);
                 return getPreDefinedBundlesResponse;
             }
-
-
-
-
-
         }
+        private long ConvertMillisecondsToMinutes(double milliseconds)
+        {
+            return Convert.ToInt64(milliseconds);
+        }
+        private string UnitMaping(eMeasurementUnit unit)
+        {
+            if (unit == eMeasurementUnit.MilliSeconds)
+            {
+                return "milliseconds";
+            }
+            else if (unit == eMeasurementUnit.SMSs)
+            {
+                return "sms";
+            }
+            else if (unit == eMeasurementUnit.BYTES)
+            {
+                return "bytes";
+            }
+            return string.Empty;
+        }
+        public class SizeType
+        {
+            public string Type { set; get; }
+            public double Size { set; get; }
+        }
+        private SizeType GetSizeType(double byteCount)
+        {
+            SizeType data = new SizeType() { Type = "GB", Size = 0 };
+            data.Size = byteCount;
+            data.Type = "bytes";
+            return data;
+        }
+        private static string GetSimType(int regId)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)));
+                if (bookedNumber != null)
+                {
+                    ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == bookedNumber.ID);
 
-
+                    if (simDetails != null && simDetails.IsESIM == true)
+                        return "esim";
+                    else
+                        return "Normal";
+                }
+                return null;
+            }
+        }
+        #endregion
 
         #region Calling AvaialableNumbers Service and VanityDetails Service
         /// <param name="vanity">represents vanity level (0,1,2,3,4,5)</param>
@@ -575,57 +618,11 @@ namespace LP.WSC.Micro.StoreFront.API
                 Vanity_Name = vanityData.Vanity_Name,
                 Discountprice = vanityData.Discountprice,
                 Promotions = vanityData.Promotions
-            }).ToList(); ;
-
+            }).ToList();
             return VanityDetailsResponse;
         }
-        private async Task<bool> GetPredefinedPlansListByProductCodes(int regId, StoreFrontTreeResponse tree, int predefinedTypeId)
-        {
-            Stopwatch stopwatch = new Stopwatch();
-            List<int> productCodes = new List<int>();
-            productCodes = tree.List.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n => n.ProductCode > 0).Select(v => v.ProductCode)))).Distinct().ToList();
 
-        checkPlans:
-            if (Parallel.ForEach(productCodes, item =>
-             CallPredefinedService(regId, item)
-            ).IsCompleted == false)
-            {
-                goto checkPlans;
-            }
-            stopwatch.Stop();
-            LP.WSC.Core.Logs.Logs.Information(String.Format("GetPredefinedPlansListByProductCodes time is : {0}", stopwatch.ElapsedMilliseconds), null);
-
-            return true;
-        }
-        private async Task<bool> GetPredefinedPlansListByProductCodesForHomePageCards(int regId, GetWebHomePageCardsResponse tree, int predefinedTypeId)
-        {
-            List<int> productCodes = new List<int>();
-            productCodes = tree.Cards.SelectMany(x => x.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n => n.ProductCode > 0).Select(v => v.ProductCode)).ToList();
-
-        checkPlans:
-            if (Parallel.ForEach(productCodes, item =>
-             CallPredefinedService(regId, item)
-            ).IsCompleted == false)
-            {
-                goto checkPlans;
-            }
-            return true;
-        }
-        private async Task<bool> GetPredefinedPlansListByProductCodesForChangePlansCards(int regId, GetChangePlanCardsResponse tree, int predefinedTypeId)
-        {
-            List<int> productCodes = new List<int>();
-            productCodes = tree.Cards.SelectMany(x => x.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n => n.ProductCode > 0).Select(v => v.ProductCode)).Distinct().ToList();
-
-        checkPlans:
-            if (Parallel.ForEach(productCodes, item =>
-             CallPredefinedService(regId, item)
-            ).IsCompleted == false)
-            {
-                goto checkPlans;
-            }
-            return true;
-        }
-        //1- calculate count of numbers should be fetched for each vanity depend on number of cards
+        //calculate count of numbers should be fetched for each vanity depend on number of cards
         private async Task<bool> GetAvailableNumbersAndVanityDetails(int regId, StoreFrontTreeResponse tree, int numberCardTypeId)
         {
             Stopwatch stopwatch = Stopwatch.StartNew();
@@ -633,14 +630,12 @@ namespace LP.WSC.Micro.StoreFront.API
             var vanityList = tree.List.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == numberCardTypeId).Select(v => v.Vanity)))).Distinct().ToList();
             numberOfCardsForEachVanity = vanityList.Select(x => new VanityNumbers()
             {
+                Ids = tree.List.SelectMany(p => p.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(v => v.CardTypeId == numberCardTypeId && v.Vanity == x).Select(m => m.Id)))).ToList(),
                 Vanity = x,
                 NumberOfCards = tree.List.SelectMany(p => p.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(v => v.CardTypeId == numberCardTypeId && v.Vanity == x)))).Count(),
             }).ToList();
 
-        // calling avaialble and vanity details
-
-        //var vanityDetails = GetVanityDetails(regId);
-
+        // calling GetAvailableNumbers service for each vanity with number of cards
         checkNumbers:
             if (Parallel.ForEach(numberOfCardsForEachVanity, item =>
              GetNumbers(item, VanityDetailsResponse)
@@ -648,31 +643,37 @@ namespace LP.WSC.Micro.StoreFront.API
             {
                 goto checkNumbers;
             }
-            // calling GetAvailableNumbers service for each vanity with number of cards
-
-            //Parallel.ForEach(numberOfCardsForEachVanity, item =>
-            //await GetNumbers(item, VanityDetailsResponse)
-            //);
-            stopwatch.Stop();
-            LP.WSC.Core.Logs.Logs.Information(String.Format("GetAvailableNumbersAndVanityDetails time is : {0}", stopwatch.ElapsedMilliseconds), null);
             return true;
         }
-        // 2- calling numbers services
         private void GetNumbers(VanityNumbers item, VanityDetailsResponse vanityDetails)
         {
             AvaiableNumbersWithDetails withDetails = new AvaiableNumbersWithDetails();
-            // var result = await GetAvailableNumbersByVanityAndNumberOfCards(item.Vanity, item.NumberOfCards);
             var result = Task.Run(async () => await GetAvailableNumbersByVanityAndNumberOfCards(item.Vanity, item.NumberOfCards));
         repeat:
             if (result.IsCompleted == false) goto repeat;
+
             withDetails.Vanity = item.Vanity;
-            withDetails.avaiables = result.Result.AvailableNumbers.Select(c => new AvaiableNumbersForCards() { Number = c.MSISDN, Vanity = c.VanityLevel }).ToList();
+            int index = 0;
+            List<AvaiableNumbersForCards> lst = new List<AvaiableNumbersForCards>();
+
+            foreach (var m in result.Result.AvailableNumbers)
+            {
+                AvaiableNumbersForCards avaiable = new AvaiableNumbersForCards
+                {
+                    Number = m.MSISDN,
+                    Vanity = m.VanityLevel,
+                    CardId = item.Ids[index]
+                };
+                lst.Add(avaiable); index++;
+            }
+            withDetails.avaiables = lst;
             withDetails.Details = result.Result.AvailableNumbers.Any(r => r.VanityLevel == item.Vanity) ? vanityDetails : null;
+
             var dataForExtraDetails = vanityDetails.VanityDetailsDataContracts.Where(x => x.VanityID == item.Vanity).FirstOrDefault();
             withDetails.ExtraDetails = GetExtraDetailsForNumber(dataForExtraDetails.VanityID, dataForExtraDetails.Price, dataForExtraDetails.Discountprice);
+
             numbersData.Add(withDetails);
         }
-        // 4- Get extra details for each card number
         private string GetExtraDetailsForNumber(int vanity, decimal price, decimal discountPrice)
         {
             return JsonConvert.SerializeObject(new ExtraDetails()
@@ -684,51 +685,28 @@ namespace LP.WSC.Micro.StoreFront.API
                 DiscountAmount = discountPrice > 0 && price > 0 ? (price - (discountPrice * ((100 * discountPrice) / price))) : 0,
             });
         }
-        List<Calls> calls = new List<Calls>();
-        private class Calls
-        {
-            public int NumberOfCalls { get; set; }
-            public int Vanity { get; set; }
-        }
 
-        // 5- Select one number of avaialable list and after use it in any card, remove it from the list
-        private static SemaphoreSlim semaphore = new SemaphoreSlim(1);
-        private async Task<string> GetNumberByVanityTask(int vanity)
+        // Select one number of avaialable list that linked with carddetail
+        private string GetNumberByVanity(int vanity, int cardId)
         {
-
             string number = String.Empty;
             try
             {
                 var numbersWithDetails = numbersData != null && numbersData.Count() > 0 ? numbersData.Where(num => num.Vanity == vanity).FirstOrDefault() : null;
                 if (numbersWithDetails != null)
                 {
-                    List<AvaiableNumbersForCards> numbersForCards = numbersWithDetails.avaiables;
-                    number = numbersForCards != null && numbersForCards.Count() > 0 ? numbersForCards.FirstOrDefault().Number : string.Empty;
-                    AvaiableNumbersForCards avaiableNumbers = numbersForCards.FirstOrDefault();
-                    // numbersData.Where(num => num.Vanity == vanity).FirstOrDefault().avaiables.Remove(avaiableNumbers);
+                    AvaiableNumbersForCards numbersForCards = numbersWithDetails.avaiables.Where(x => x.CardId == cardId && x.Vanity == vanity).FirstOrDefault();
+                    number = numbersForCards != null ? numbersForCards.Number : string.Empty;
+                   // numbersData.Where(x => x.Vanity == vanity).FirstOrDefault().avaiables.Remove(numbersForCards);
                 }
             }
             catch (Exception ex)
             {
-
                 LP.WSC.Core.Logs.Logs.Information(ex.Message + ex.StackTrace, "store");
             }
-            
-
             return number;
         }
-        private string GetNum(int vanity)
-        {
-            Task<string> result = Task.Run(async () =>
-            {
-                return await GetNumberByVanityTask(vanity);
-            });
-            //Task<string> asyncTask = GetNumberByVanityTask(vanity);
-            //string result = asyncTask.Result;
 
-            return result.Result;
-        }
-        #endregion
 
         #region GetExtraDetails for each card
         private string GetExtraDetails(int CardTypeId, string planName, int vanity, int productCode)
@@ -738,24 +716,21 @@ namespace LP.WSC.Micro.StoreFront.API
             {
                 if (CardTypeId == (int)FriendiCardTypes.PredefinedPlanBanner || CardTypeId == (int)VirginCardTypes.PredefinedPlanBanner)
                 {
-                    if (!string.IsNullOrEmpty(planName) && bundlesByProductCodeV3 != null && bundlesByProductCodeV3.Where(x => x.ProductCode == productCode) != null)
+                    if (!string.IsNullOrEmpty(planName) && predefinedPlanList != null && predefinedPlanList.Where(x => x.ProductCode == productCode) != null)
                     {
-                        details = JsonConvert.SerializeObject(bundlesByProductCodeV3.Where(x => x.ProductCode == productCode).FirstOrDefault().PreDefinedBundle.Where(x => x.Name == planName));
+                        details = JsonConvert.SerializeObject(predefinedPlanList.Where(x => x.ProductCode == productCode).FirstOrDefault().PreDefinedBundle.Where(x => x.Name == planName));
                         details = details.Remove(0, 1);
                         details = details.Remove(details.Length - 1, 1);
-
                     }
-
                 }
                 else if (CardTypeId == (int)FriendiCardTypes.NumbersBanner || CardTypeId == (int)VirginCardTypes.NumbersBanner && numbersData != null && numbersData.Count() > 0 && numbersData.Where(van => van.Vanity == vanity) != null && numbersData.Where(van => van.Vanity == vanity).FirstOrDefault() != null)
                 {
                     details = numbersData.Where(van => van.Vanity == vanity).FirstOrDefault().ExtraDetails;
                 }
-
             }
             catch (Exception ex)
             {
-                //LP.WSC.Core.Logs.Logs.Information(ex.Message + ex.StackTrace, "SF.GetExtraDetails");
+                LP.WSC.Core.Logs.Logs.Information(ex.Message + ex.StackTrace, "SF.GetExtraDetails");
                 return details;
             }
             return details;
@@ -789,26 +764,19 @@ namespace LP.WSC.Micro.StoreFront.API
             }).ToList();
 
         // calling avaialble and vanity details
-        //var vanityDetails = GetVanityDetails(regId);
         checkNumbers:
             if (Parallel.ForEach(numberOfCardsForEachVanity, item =>
-             GetNumbers(item, VanityDetailsResponse)
+            GetNumbers(item, VanityDetailsResponse)
             ).IsCompleted == false)
             {
                 goto checkNumbers;
             }
-            // calling GetAvailableNumbers service for each vanity with number of cards
-
-            //Parallel.ForEach(numberOfCardsForEachVanity, item =>
-            //await GetNumbers(item, VanityDetailsResponse)
-            //);
-
             return true;
         }
-
-        //private  CategoryListResponse cachedData = CategoryList(); // Fetch the cached data
-
-
+        #endregion
+        /// <summary>
+        /// 
+        /// </summary>
         public async Task<CategoryListResponse> CategoryList()
         {
             CategoryListResponse response = new CategoryListResponse();
@@ -862,18 +830,11 @@ namespace LP.WSC.Micro.StoreFront.API
             bool isTreeHasNumberCard = (storeFrontTreeResponse.List.Any(x => x.SubCategoryList.Any(y => y.Cards.Any(d => d.CardList.Any(v => v.CardTypeId == numberCardTypeId)))));
             bool isTreeHasPlanCard = storeFrontTreeResponse.List.Any(x => x.SubCategoryList.Any(y => y.Cards.Any(d => d.CardList.Any(v => v.CardTypeId == preCardTypeId))));
 
-            bool GetNumbers = default;
-
             if (isTreeHasNumberCard)
                 GetVanityDetails(RegId);
 
-            Stopwatch stopwatch1 = new Stopwatch(); stopwatch1.Start();
             await ParallelInvokeAsync(RegId, storeFrontTreeResponse, preCardTypeId, numberCardTypeId, isTreeHasPlanCard, isTreeHasNumberCard);
-            stopwatch1.Stop();
-            LP.WSC.Core.Logs.Logs.Information(String.Format("ParallelInvokeAsync time is : {0}", stopwatch1.ElapsedMilliseconds), null);
 
-            Stopwatch re = new Stopwatch();
-            re.Start();
             List<DataContract.MainCategory> mainList = new List<DataContract.MainCategory>();
             Parallel.ForEach(storeFrontTreeResponse.List.OrderBy(x => x.Order), main =>
               {
@@ -891,13 +852,12 @@ namespace LP.WSC.Micro.StoreFront.API
                           CTA = sub.CTA,
                           Description = sub.Description,
                           Vanity = sub.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == numberCardTypeId)) ? sub.Cards.Where(p => p.CardList.Any(y => y.CardTypeId == numberCardTypeId)).FirstOrDefault().CardList.FirstOrDefault().Vanity : (int?)null,
-
                           Cards = sub.Cards.AsParallel().OrderBy(card => card.Order).Select(card => new DataContract.Card()
                           {
                               Id = card.Id,
                               Order = card.Order,
                               Shape = card.CardShape,
-                              CardList = card.CardList.OrderBy(de => de.Order).Select(detail => new CardDetails()
+                              CardList = card.CardList.AsParallel().OrderBy(de => de.Order).Select(detail => new CardDetails()
                               {
                                   Id = detail.Id,
                                   CTA = detail.CTA,
@@ -909,7 +869,7 @@ namespace LP.WSC.Micro.StoreFront.API
                                   ProductCode = detail.ProductCode,
                                   Title = detail.Title,
                                   PlanType = detail.PlanType,
-                                  Number = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNum(detail.Vanity) : null,
+                                  Number = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(detail.Vanity, detail.Id) : null,
                                   Order = detail.Order,
                                   WebImage = detail.WebImage,
                                   Type = detail.Type,
@@ -920,92 +880,17 @@ namespace LP.WSC.Micro.StoreFront.API
                               }).ToList()
                           }).ToList()
                       }).ToList()
-
                   });
-
               });
-            response.MainCategoryList = mainList;
-            //response.MainCategoryList = storeFrontTreeResponse.List.AsParallel().OrderBy(mainOrder => mainOrder.Order).Select(main => new DataContract.MainCategory()
-            //{
-            //    Id = main.Id,
-            //    Name = main.Name,
-            //    Order = main.Order,
-            //    DeepLink = main.DeeplLink,
-            //    SubCategoryList = main.SubCategoryList.AsParallel().OrderBy(sub => sub.Order).Select(sub => new DataContract.SubCategory()
-            //    {
-            //        Id = sub.Id,
-            //        Name = sub.Name,
-            //        Order = sub.Order,
-            //        CTA = sub.CTA,
-            //        Description = sub.Description,
-            //        Vanity = sub.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == numberCardTypeId)) ? sub.Cards.Where(p => p.CardList.Any(y => y.CardTypeId == numberCardTypeId)).FirstOrDefault().CardList.FirstOrDefault().Vanity : (int?)null,
-
-            //        Cards = sub.Cards.AsParallel().OrderBy(card => card.Order).Select(card => new DataContract.Card()
-            //        {
-            //            Id = card.Id,
-            //            Order = card.Order,
-            //            Shape = card.CardShape,
-            //            CardList = card.CardList.AsParallel().OrderBy(de => de.Order).Select(detail => new CardDetails()
-            //            {
-            //                Id = detail.Id,
-            //                CTA = detail.CTA,
-            //                Description1 = detail.Description1,
-            //                Description2 = detail.Description2,
-            //                ImageSize = detail.ImageSize,
-            //                PlanName = detail.PlanName,
-            //                eSIM = detail.eSIM.HasValue ? detail.eSIM.Value : (bool?)null,
-            //                ProductCode = detail.ProductCode,
-            //                Title = detail.Title,
-            //                PlanType = detail.PlanType,
-            //                Number = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(detail.Vanity) : null,
-            //                Order = detail.Order,
-            //                WebImage = detail.WebImage,
-            //                Type = detail.Type,
-            //                SimType = GetSimType(RegId),
-            //                Offers = detail.Offers != null && detail.Offers.Count() > 0 ? detail.Offers.AsParallel().Select(offer => offer).ToList() : null,
-            //                DigitalServices = detail.NameListForDigitalServices != null && detail.NameListForDigitalServices.Count() > 0 ? detail.NameListForDigitalServices?.AsParallel().Select(service => new Details() { Name = service }).ToList() : null,
-            //                ExtraDetails = GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode),
-            //            }).ToList()
-            //        }).ToList()
-            //    }).ToList()
-            //}).ToList();
-
-
-            re.Stop();
-            LP.WSC.Core.Logs.Logs.Information(String.Format("re time is : {0}", re.ElapsedMilliseconds), null);
-
-
-
+            response.MainCategoryList = mainList.OrderBy(x=>x.Order).ToList();
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-
             return response;
         }
 
 
-        private SizeType GetSizeType(double byteCount)
-        {
-            SizeType data = new SizeType() { Type = "GB", Size = 0 };
-            data.Size = byteCount;
-            data.Type = "bytes";
-            return data;
-        }
-        private static string GetSimType(int regId)
-        {
-            using (WSCEntities db = new WSCEntities())
-            {
-                var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)));
-                if (bookedNumber != null)
-                {
-                    ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == bookedNumber.ID);
-
-                    if (simDetails != null && simDetails.IsESIM == true)
-                        return "esim";
-                    else
-                        return "Normal";
-                }
-                return null;
-            }
-        }
+      /// <summary>
+      /// /
+      /// </summary>
         public HomePageCardsResponse HomePageCards()
         {
             HomePageCardsResponse response = new HomePageCardsResponse();
@@ -1076,7 +961,7 @@ namespace LP.WSC.Micro.StoreFront.API
                         ProductCode = detail.ProductCode,
                         Title = detail.Title,
                         PlanType = detail.PlanType,
-                        //    Number = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(detail.Vanity) : null,
+                        Number = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(detail.Vanity, detail.Id) : null,
                         Order = detail.Order,
                         WebImage = detail.WebImage,
                         Type = detail.CardType,
@@ -1196,7 +1081,7 @@ namespace LP.WSC.Micro.StoreFront.API
                         ProductCode = detail.ProductCode,
                         Title = detail.Title,
                         PlanType = detail.PlanType,
-                        //   Number = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(detail.Vanity) : null,
+                        Number = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(detail.Vanity, detail.Id) : null,
                         Order = detail.Order,
                         WebImage = detail.WebImage,
                         Type = detail.CardType,
@@ -1208,12 +1093,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 }).ToList()
             };
         }
-        public class SizeType
-        {
-            public string Type { set; get; }
-            public double Size { set; get; }
-        }
 
-        #endregion
+
     }
 }

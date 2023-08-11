@@ -131,11 +131,13 @@ namespace LP.WSC.Micro.StoreFront.DataContract
 
     public class VanityNumbers
     {
+        public List<int> Ids { get; set; }
         public int Vanity { get; set; }
         public int NumberOfCards { get; set; }
     }
     public class AvaiableNumbersForCards
     {
+        public int CardId { get; set; }
         public int Vanity { get; set; }
         public string Number { get; set; }
     }
