@@ -17,8 +17,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.DeleteMainCategoriesResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoriesResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.DeleteSubCategoryResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetCardsResponse))]
@@ -28,6 +29,8 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.StoreFrontTreeResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChangePlanCardsResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetWebHomePageCardsResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelConfigurationsResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.ChannelConfiguration))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetMainCategoriesResponse))]
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -165,9 +168,25 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AddResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
     [System.SerializableAttribute()]
-    public partial class booleanResult : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
+    public partial class AddResponse : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -207,6 +226,13 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 }
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class booleanResult : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -294,6 +320,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int CardShapeIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ChannelIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -349,6 +378,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.CardShapeIdField.Equals(value) != true)) {
                     this.CardShapeIdField = value;
                     this.RaisePropertyChanged("CardShapeId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int ChannelId {
+            get {
+                return this.ChannelIdField;
+            }
+            set {
+                if ((this.ChannelIdField.Equals(value) != true)) {
+                    this.ChannelIdField = value;
+                    this.RaisePropertyChanged("ChannelId");
                 }
             }
         }
@@ -683,6 +725,100 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((object.ReferenceEquals(this.CardsField, value) != true)) {
                     this.CardsField = value;
                     this.RaisePropertyChanged("Cards");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetChannelConfigurationsResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class GetChannelConfigurationsResponse : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.StoreFront.API.StoreFrontReference.ChannelConfiguration[] ListField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.ChannelConfiguration[] List {
+            get {
+                return this.ListField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ListField, value) != true)) {
+                    this.ListField = value;
+                    this.RaisePropertyChanged("List");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ChannelConfiguration", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class ChannelConfiguration : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int BrandIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ChaneelIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string KeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValueField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int BrandId {
+            get {
+                return this.BrandIdField;
+            }
+            set {
+                if ((this.BrandIdField.Equals(value) != true)) {
+                    this.BrandIdField = value;
+                    this.RaisePropertyChanged("BrandId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int ChaneelId {
+            get {
+                return this.ChaneelIdField;
+            }
+            set {
+                if ((this.ChaneelIdField.Equals(value) != true)) {
+                    this.ChaneelIdField = value;
+                    this.RaisePropertyChanged("ChaneelId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Key {
+            get {
+                return this.KeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.KeyField, value) != true)) {
+                    this.KeyField = value;
+                    this.RaisePropertyChanged("Key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValueField, value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
                 }
             }
         }
@@ -1221,10 +1357,10 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int VanityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool WebImageField;
+        private System.Nullable<bool> WebImageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool eSIMField;
+        private System.Nullable<bool> eSIMField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1627,7 +1763,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public bool WebImage {
+        public System.Nullable<bool> WebImage {
             get {
                 return this.WebImageField;
             }
@@ -1640,7 +1776,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public bool eSIM {
+        public System.Nullable<bool> eSIM {
             get {
                 return this.eSIMField;
             }
@@ -2264,6 +2400,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int CardShapeIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ChannelIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime DeletionDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2339,6 +2478,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.CardShapeIdField.Equals(value) != true)) {
                     this.CardShapeIdField = value;
                     this.RaisePropertyChanged("CardShapeId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int ChannelId {
+            get {
+                return this.ChannelIdField;
+            }
+            set {
+                if ((this.ChannelIdField.Equals(value) != true)) {
+                    this.ChannelIdField = value;
+                    this.RaisePropertyChanged("ChannelId");
                 }
             }
         }
@@ -2531,10 +2683,10 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int VanityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool WebImageField;
+        private System.Nullable<bool> WebImageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool eSIMField;
+        private System.Nullable<bool> eSIMField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -2937,7 +3089,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public bool WebImage {
+        public System.Nullable<bool> WebImage {
             get {
                 return this.WebImageField;
             }
@@ -2950,7 +3102,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public bool eSIM {
+        public System.Nullable<bool> eSIM {
             get {
                 return this.eSIMField;
             }
@@ -3329,10 +3481,10 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetMainCategoriesResponse> GetMainCategoriesAsync(int brandId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/AddMainCategory", ReplyAction="http://tempuri.org/IStoreFrontServices/AddMainCategoryResponse")]
-        LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult AddMainCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request);
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse AddMainCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/AddMainCategory", ReplyAction="http://tempuri.org/IStoreFrontServices/AddMainCategoryResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult> AddMainCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse> AddMainCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/DeleteMainCategory", ReplyAction="http://tempuri.org/IStoreFrontServices/DeleteMainCategoryResponse")]
         LP.WSC.Micro.StoreFront.API.StoreFrontReference.DeleteMainCategoriesResponse DeleteMainCategory(int mainCategoryId);
@@ -3383,10 +3535,10 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoriesResponse> GetSubCategoriesAsync(int brandId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/AddSubCategory", ReplyAction="http://tempuri.org/IStoreFrontServices/AddSubCategoryResponse")]
-        LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult AddSubCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request);
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse AddSubCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/AddSubCategory", ReplyAction="http://tempuri.org/IStoreFrontServices/AddSubCategoryResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult> AddSubCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse> AddSubCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/UpdateSubCategory", ReplyAction="http://tempuri.org/IStoreFrontServices/UpdateSubCategoryResponse")]
         LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult UpdateSubCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request);
@@ -3437,10 +3589,10 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetCardsResponse> GetCardsAsync(int brandId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/AddCard", ReplyAction="http://tempuri.org/IStoreFrontServices/AddCardResponse")]
-        LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult AddCard(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request);
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse AddCard(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/AddCard", ReplyAction="http://tempuri.org/IStoreFrontServices/AddCardResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult> AddCardAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse> AddCardAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/UpdateCard", ReplyAction="http://tempuri.org/IStoreFrontServices/UpdateCardResponse")]
         LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult UpdateCard(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request);
@@ -3495,6 +3647,12 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetWebHomePageCards", ReplyAction="http://tempuri.org/IStoreFrontServices/GetWebHomePageCardsResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetWebHomePageCardsResponse> GetWebHomePageCardsAsync(int brandId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetChannelConfigurations", ReplyAction="http://tempuri.org/IStoreFrontServices/GetChannelConfigurationsResponse")]
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelConfigurationsResponse GetChannelConfigurations();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetChannelConfigurations", ReplyAction="http://tempuri.org/IStoreFrontServices/GetChannelConfigurationsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelConfigurationsResponse> GetChannelConfigurationsAsync();
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -3532,11 +3690,11 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             return base.Channel.GetMainCategoriesAsync(brandId);
         }
         
-        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult AddMainCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request) {
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse AddMainCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request) {
             return base.Channel.AddMainCategory(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult> AddMainCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse> AddMainCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request) {
             return base.Channel.AddMainCategoryAsync(request);
         }
         
@@ -3604,11 +3762,11 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             return base.Channel.GetSubCategoriesAsync(brandId);
         }
         
-        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult AddSubCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request) {
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse AddSubCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request) {
             return base.Channel.AddSubCategory(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult> AddSubCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse> AddSubCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request) {
             return base.Channel.AddSubCategoryAsync(request);
         }
         
@@ -3676,11 +3834,11 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             return base.Channel.GetCardsAsync(brandId);
         }
         
-        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult AddCard(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request) {
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse AddCard(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request) {
             return base.Channel.AddCard(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult> AddCardAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse> AddCardAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request) {
             return base.Channel.AddCardAsync(request);
         }
         
@@ -3754,6 +3912,14 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetWebHomePageCardsResponse> GetWebHomePageCardsAsync(int brandId) {
             return base.Channel.GetWebHomePageCardsAsync(brandId);
+        }
+        
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelConfigurationsResponse GetChannelConfigurations() {
+            return base.Channel.GetChannelConfigurations();
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelConfigurationsResponse> GetChannelConfigurationsAsync() {
+            return base.Channel.GetChannelConfigurationsAsync();
         }
     }
 }

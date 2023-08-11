@@ -1,6 +1,7 @@
 ﻿using LP.WSC.Core.General;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.Serialization;
 
 namespace LP.StoreFront.Core.DataContract
@@ -52,6 +53,14 @@ namespace LP.StoreFront.Core.DataContract
     public class booleanResult : ReturnResponse
     {
 
+    }
+    
+    [Serializable]
+    [DataContract]
+    public class AddResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public int Id { get; set; }
     }
 
     [Serializable]
@@ -253,7 +262,7 @@ namespace LP.StoreFront.Core.DataContract
         public string Description2 { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
-        public bool eSIM { get; set; }
+        public bool? eSIM { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public int? ImageSizeId { get; set; }
@@ -262,7 +271,7 @@ namespace LP.StoreFront.Core.DataContract
         public string ImageSize { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
-        public bool IsWebImage { get; set; }
+        public bool? IsWebImage { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public int CardTypeId { get; set; }
@@ -289,7 +298,7 @@ namespace LP.StoreFront.Core.DataContract
      
 
         [DataMember(EmitDefaultValue = false)]
-        public bool WebImage { get; set; }//???
+        public bool? WebImage { get; set; }//???
 
 
         [DataMember(EmitDefaultValue = false)]
@@ -468,6 +477,31 @@ namespace LP.StoreFront.Core.DataContract
         public List<Card> Cards { get; set; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class GetChannelConfigurationsResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<ChannelConfiguration> List { get; set; }
+    }
+    
+    [Serializable]
+    [DataContract]
+    public class ChannelConfiguration : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public int ChaneelId { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public int BrandId { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string Key { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string Value { get; set; }
+    }
+
     #region Tree
     [Serializable]
     [DataContract]
@@ -592,7 +626,7 @@ namespace LP.StoreFront.Core.DataContract
             public int ChannelId { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
-            public IEnumerable<Tree.CardDetail> CardList { get; set; }
+            public List<Tree.CardDetail> CardList { get; set; }
 
         }
 
@@ -618,7 +652,7 @@ namespace LP.StoreFront.Core.DataContract
             public string Description2 { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
-            public bool eSIM { get; set; }
+            public bool? eSIM { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
             public int? ImageSizeId { get; set; }
@@ -656,7 +690,7 @@ namespace LP.StoreFront.Core.DataContract
             public List<string> NameListForDigitalServices { get; set; }//PackagePromotion
 
             [DataMember(EmitDefaultValue = false)]
-            public bool WebImage { get; set; }//???
+            public bool? WebImage { get; set; }//???
 
 
             [DataMember(EmitDefaultValue = false)]

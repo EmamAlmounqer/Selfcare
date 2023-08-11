@@ -11,8 +11,9 @@ namespace StoreFront.DataAccess
 {
     using System;
     using System.Data.Entity;
+    using System.Data.Entity.Core.Objects;
     using System.Data.Entity.Infrastructure;
-    
+
     public partial class SFEntities : DbContext
     {
         public SFEntities()
@@ -41,5 +42,22 @@ namespace StoreFront.DataAccess
         public DbSet<CardDetails> CardDetails { get; set; }
         public DbSet<CardsOrdering> CardsOrdering { get; set; }
         public DbSet<Cards> Cards { get; set; }
+    
+        public virtual ObjectResult<StoreFrontTree_Result2> StoreFrontTree(Nullable<int> channelId, Nullable<int> brandId, Nullable<bool> isSupportTool)
+        {
+            var channelIdParameter = channelId.HasValue ?
+                new ObjectParameter("ChannelId", channelId) :
+                new ObjectParameter("ChannelId", typeof(int));
+    
+            var brandIdParameter = brandId.HasValue ?
+                new ObjectParameter("BrandId", brandId) :
+                new ObjectParameter("BrandId", typeof(int));
+    
+            var isSupportToolParameter = isSupportTool.HasValue ?
+                new ObjectParameter("IsSupportTool", isSupportTool) :
+                new ObjectParameter("IsSupportTool", typeof(bool));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<StoreFrontTree_Result2>("StoreFrontTree", channelIdParameter, brandIdParameter, isSupportToolParameter);
+        }
     }
 }

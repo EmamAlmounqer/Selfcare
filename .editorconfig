@@ -1,0 +1,4 @@
+﻿[*.{cs,vb}]
+
+# IDE0030: Use coalesce expression
+dotnet_diagnostic.IDE0030.severity = none

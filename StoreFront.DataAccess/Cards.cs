@@ -34,5 +34,6 @@ namespace StoreFront.DataAccess
         public virtual ICollection<CardDetails> CardDetails { get; set; }
         public virtual CardShapes CardShapes { get; set; }
         public virtual ICollection<CardsOrdering> CardsOrdering { get; set; }
+        public virtual Channels Channels { get; set; }
     }
 }

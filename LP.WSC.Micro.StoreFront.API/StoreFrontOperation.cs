@@ -22,6 +22,7 @@ using System.Net.Http;
 using System.Security.Policy;
 using System.Web.UI.WebControls;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
+using System.Diagnostics;
 
 namespace LP.WSC.Micro.StoreFront.API
 {/// <summary>
@@ -32,6 +33,8 @@ namespace LP.WSC.Micro.StoreFront.API
         #region Keys
         private static string systemName = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("System.Name")) ? "SelfCare" : ConfigurationManager.AppSettings.Get("System.Name");
         private static bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
+        private string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");
+
         #endregion
 
         // 1- Getting vanity details for current customer by RegID if StoreFrontTree contains any number card
@@ -48,167 +51,509 @@ namespace LP.WSC.Micro.StoreFront.API
         List<AvaiableNumbersWithDetails> numbersData = new List<AvaiableNumbersWithDetails>();
 
         // contains list of predefined plans
-        List<PredefinedPlan> PredefinedPlanService = null;
+        private long ConvertMillisecondsToMinutes(double milliseconds)
+        {
+            return Convert.ToInt64(milliseconds);
+        }
+        private string UnitMaping(eMeasurementUnit unit)
+        {
+            if (unit == eMeasurementUnit.MilliSeconds)
+            {
+                return "milliseconds";
+            }
+            else if (unit == eMeasurementUnit.SMSs)
+            {
+                return "sms";
+            }
+            else if (unit == eMeasurementUnit.BYTES)
+            {
+                return "bytes";
+            }
+            return string.Empty;
+        }
+        List<PreDefinedBundleV3> preDefinedBundleV3List = new List<PreDefinedBundleV3>();
+        List<GetPreDefinedBundlesByProductCodeV3> bundlesByProductCodeV3 = new List<GetPreDefinedBundlesByProductCodeV3>();
 
         #region Calling Predefined Service
-        private async Task<List<PredefinedPlan>> CallPredefinedService(int regId)
+        private async Task<GetPreDefinedBundlesByProductCodeV3> CallPredefinedService(int regId, int productCode)
         {
-            //   string simType = GetSimType(regId);
 
-            //ResultCode resultCode;
-            //using (POPlanServices client = new POPlanServices())
-            //{
-            //    PredefinedPlanService= client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId) }, out resultCode);
-            //    return PredefinedPlanService;
-            //}
-            #region
+               Booked_Numbers NumberDetails = null;
+                int Channel = 1;
+                List<LP.WSC.Core.POPlanServices.PredefinedPlan> PredefinedPlanService = null;
+                GetPreDefinedBundlesByProductCodeV3 getPreDefinedBundlesResponse = new GetPreDefinedBundlesByProductCodeV3();
+                getPreDefinedBundlesResponse.PreDefinedBundle = new List<PreDefinedBundleV3>();
+                List<PreDefinedPlan> plans = null;
+                List<PackagePromotion> Promotion = null;
 
-            using (WSCEntities db = new WSCEntities())
-            {
-                using (POPlanServices client = new POPlanServices())
+                List<LP.WSC.Core.POPlanServices.PredefinedPlan> PredefinedPlanService2 = new List<PredefinedPlan>();
+                using (WSCEntities db = new WSCEntities())
                 {
-                    int productCode = client.GetProductCode(regId);
-                    List<OfferListOb> OffersList = new List<OfferListOb>();
-                    if (EnablePreProdOffers)
+                // get msisdv
+                string MSISDN = null;
+                //-----------------------Check If the MSISDN Active Or Not ------------------------------
+                if (MSISDN != null)
+                {
+                    NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                    if (NumberDetails != null && NumberDetails.BookingStatus == 1)
                     {
-                        List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                        List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
-
-                        foreach (var Offer in DBOffer)
-                        {
-                            OfferListOb ObOffer = new OfferListOb()
-                            {
-                                Id = Offer.Id,
-                                PromotionId = Offer.PromotionId,
-                                PluginCode = Offer.PluginCode,
-                                OfferType = Offer.OfferType,
-                                NavigationKey = Offer.NavigationKey,
-                                PreRequisite = Offer.PreRequisite,
-                                GroupName = Offer.GroupName,
-                                IsAdvertising = Offer.IsAdvertising
-                            };
-                            OffersList.Add(ObOffer);
-                        }
-
-                        foreach (var Offer in DBOffer_preprod)
-                        {
-                            OfferListOb ObOffer = new OfferListOb()
-                            {
-                                Id = Offer.Id,
-                                PromotionId = Offer.PromotionId,
-                                PluginCode = Offer.PluginCode,
-                                OfferType = Offer.OfferType,
-                                NavigationKey = Offer.NavigationKey,
-                                PreRequisite = Offer.PreRequisite,
-                                GroupName = Offer.GroupName,
-                                IsAdvertising = Offer.IsAdvertising
-                            };
-                            OffersList.Add(ObOffer);
-                        }
-
+                        Channel = 4;
                     }
                     else
                     {
-                        List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                        OffersList = DBOffer.Select(x => new OfferListOb()
-                        {
-                            Id = x.Id,
-                            PromotionId = x.PromotionId,
-                            PluginCode = x.PluginCode,
-                            OfferType = x.OfferType,
-                            NavigationKey = x.NavigationKey,
-                            PreRequisite = x.PreRequisite,
-                            GroupName = x.GroupName,
-                            IsAdvertising = x.IsAdvertising
-
-                        }).ToList();
-
-                        #region
-                        //foreach (var Offer in DBOffer)
-                        //{
-                        //    OfferListOb ObOffer = new OfferListOb()
-                        //    {
-                        //        Id = Offer.Id,
-                        //        PromotionId = Offer.PromotionId,
-                        //        PluginCode = Offer.PluginCode,
-                        //        OfferType = Offer.OfferType,
-                        //        NavigationKey = Offer.NavigationKey,
-                        //        PreRequisite = Offer.PreRequisite,
-                        //        GroupName = Offer.GroupName,
-                        //        IsAdvertising = Offer.IsAdvertising
-                        //    };
-                        //    OffersList.Add(ObOffer);
-                        //}
-                        #endregion
+                        Channel = 1;
                     }
-                    List<PromoCode> BTLList = db.PromoCode.ToList();
-
-                    List<PromotionRequest> Promotions = new List<PromotionRequest>();
-                    List<CustomersOffers> ApplayedOffer = null;
-                    List<PromoForLater> BTLPromotion = null;
-                    Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
-                    ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
-                    ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId).ToList();
-                    BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && x.IsReserved == true).ToList();
-                    if (ApplayedOffer != null && ApplayedOffer.Count > 0 /*|| BTLPromotion != null && BTLPromotion.Count > 0*/)
+                    // is primary equal to true
+                }
+                List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
+                    ResultCode resultCode;
+                    using (POPlanServices client = new POPlanServices())
                     {
-                        if (ApplayedOffer != null && ApplayedOffer.Count > 0)
+                        productCode = productCode <= 0 ? client.GetProductCode(regId) : productCode;
+                        string free_balance_flag = db.BusinessSettings.FirstOrDefault(x => x.Key == "free_balance_flag").Value;
+                        if (free_balance_flag == "True")
                         {
-                            foreach (var offer in ApplayedOffer)
+                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = (!string.IsNullOrEmpty(MSISDN) && !string.IsNullOrWhiteSpace(MSISDN)) ? MSISDN : null, ChannelID = Channel }, out resultCode);
+                        }
+                        else
+                        {
+                            List<OfferListOb> OffersList = new List<OfferListOb>();
+                            if (EnablePreProdOffers)
                             {
-                                PromotionRequest poPromo = new PromotionRequest();
-                                OfferListOb Offerdetails;
-                                if (offer.PluginCode != null)
-                                    Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode == offer.PluginCode);
-                                else
-                                    Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
-                                if (Offerdetails != null)
+                                List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                                List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+
+                                foreach (var Offer in DBOffer)
                                 {
-                                    poPromo.PromotionId = Offerdetails.PromotionId;
-                                    poPromo.PluginCode = Offerdetails.PluginCode;
+                                    OfferListOb ObOffer = new OfferListOb()
+                                    {
+                                        Id = Offer.Id,
+                                        PromotionId = Offer.PromotionId,
+                                        PluginCode = Offer.PluginCode,
+                                        OfferType = Offer.OfferType,
+                                        NavigationKey = Offer.NavigationKey,
+                                        PreRequisite = Offer.PreRequisite,
+                                        GroupName = Offer.GroupName,
+                                        IsAdvertising = Offer.IsAdvertising
+                                    };
+                                    OffersList.Add(ObOffer);
+                                }
+
+                                foreach (var Offer in DBOffer_preprod)
+                                {
+                                    OfferListOb ObOffer = new OfferListOb()
+                                    {
+                                        Id = Offer.Id,
+                                        PromotionId = Offer.PromotionId,
+                                        PluginCode = Offer.PluginCode,
+                                        OfferType = Offer.OfferType,
+                                        NavigationKey = Offer.NavigationKey,
+                                        PreRequisite = Offer.PreRequisite,
+                                        GroupName = Offer.GroupName,
+                                        IsAdvertising = Offer.IsAdvertising
+                                    };
+                                    OffersList.Add(ObOffer);
+                                }
+
+                            }
+                            else
+                            {
+                                List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                                foreach (var Offer in DBOffer)
+                                {
+                                    OfferListOb ObOffer = new OfferListOb()
+                                    {
+                                        Id = Offer.Id,
+                                        PromotionId = Offer.PromotionId,
+                                        PluginCode = Offer.PluginCode,
+                                        OfferType = Offer.OfferType,
+                                        NavigationKey = Offer.NavigationKey,
+                                        PreRequisite = Offer.PreRequisite,
+                                        GroupName = Offer.GroupName,
+                                        IsAdvertising = Offer.IsAdvertising
+                                    };
+                                    OffersList.Add(ObOffer);
+                                }
+                            }
+                            List<PromoCode> BTLList = db.PromoCode.ToList();
+                            //if (list != null)
+                            //{
+                            CustomerAgeRange PendingNumberDetails = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == regId);
+                            if (PendingNumberDetails == null || NumberDetails != null)
+                            {
+                                int PromotionId = 0;
+                                string PluginCode = null;
+
+                                List<CustomersOffers> ApplayedOffer = null;
+                                List<PromoForLater> BTLPromotion = null;
+                                if (NumberDetails != null)
+                                {
+                                    List<PromotionRequest> Promotions = new List<PromotionRequest>();
+                                    Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                                    ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == NumberDetails.ID);
+                                    ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == NumberDetails.ID).ToList();
+                                    BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && x.BookedNumberID == NumberDetails.ID && x.IsReserved == true).ToList();
+                                    if ((ApplayedOffer != null && ApplayedOffer.Count > 0) /*|| BTLPromotion != null && BTLPromotion.Count > 1*/)
+                                    {
+                                        if (ApplayedOffer != null && ApplayedOffer.Count > 0)
+                                        {
+                                            foreach (var offer in ApplayedOffer)
+                                            {
+                                                PromotionRequest poPromo = new PromotionRequest();
+                                                OfferListOb Offerdetails;
+                                                if (offer.PluginCode != null)
+                                                    Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode == offer.PluginCode);
+                                                else
+                                                    Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
+                                                if (Offerdetails != null)
+                                                {
+                                                    poPromo.PromotionId = Offerdetails.PromotionId;
+                                                    poPromo.PluginCode = Offerdetails.PluginCode;
+                                                }
+                                                else
+                                                {
+                                                    var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offer.PromotionId && x.ExpiryDate > DateTime.Now && x.PluginCode == offer.PluginCode);
+                                                    if (PromoDetails != null)
+                                                    {
+                                                        poPromo.PromotionId = PromoDetails.PromoID;
+                                                        poPromo.PluginCode = PromoDetails.PluginCode;
+                                                    }
+                                                }
+
+                                                if (simDetails != null && simDetails.IsESIM == true)
+                                                {
+                                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                                }
+                                                else
+                                                {
+                                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+
+                                                }
+                                                poPromo.PromotionDetails = _PromotionDetails;
+                                                Promotions.Add(poPromo);
+                                            }
+                                        }
+                                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = MSISDN, Promotions = Promotions }, out resultCode);
+
+                                    }
+                                    else
+                                    {
+                                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = MSISDN, Promotion = null }, out resultCode);
+                                    }
+
                                 }
                                 else
                                 {
-                                    var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offer.PromotionId && x.ExpiryDate > DateTime.Now && x.PluginCode == offer.PluginCode);
-                                    if (PromoDetails != null)
+                                    List<PromotionRequest> Promotions = new List<PromotionRequest>();
+                                    Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                                    ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
+                                    ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId).ToList();
+                                    BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && x.IsReserved == true).ToList();
+                                    if (ApplayedOffer != null && ApplayedOffer.Count > 0 /*|| BTLPromotion != null && BTLPromotion.Count > 0*/)
                                     {
-                                        poPromo.PromotionId = PromoDetails.PromoID;
-                                        poPromo.PluginCode = PromoDetails.PluginCode;
+                                        if (ApplayedOffer != null && ApplayedOffer.Count > 0)
+                                        {
+                                            foreach (var offer in ApplayedOffer)
+                                            {
+                                                PromotionRequest poPromo = new PromotionRequest();
+                                                OfferListOb Offerdetails;
+                                                if (offer.PluginCode != null)
+                                                    Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode == offer.PluginCode);
+                                                else
+                                                    Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
+                                                if (Offerdetails != null)
+                                                {
+                                                    poPromo.PromotionId = Offerdetails.PromotionId;
+                                                    poPromo.PluginCode = Offerdetails.PluginCode;
+                                                }
+                                                else
+                                                {
+                                                    var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offer.PromotionId && x.ExpiryDate > DateTime.Now && x.PluginCode == offer.PluginCode);
+                                                    if (PromoDetails != null)
+                                                    {
+                                                        poPromo.PromotionId = PromoDetails.PromoID;
+                                                        poPromo.PluginCode = PromoDetails.PluginCode;
+                                                    }
+                                                }
+
+                                                if (simDetails != null && simDetails.IsESIM == true)
+                                                {
+                                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                                }
+                                                else
+                                                {
+                                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+
+                                                }
+                                                poPromo.PromotionDetails = _PromotionDetails;
+                                                Promotions.Add(poPromo);
+                                            }
+                                        }
+                                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions/*Promotion = new PromotionRequest { PromotionId = PromotionId, PluginCode = PluginCode, PromotionDetails = _PromotionDetails } */}, out resultCode);
+
+                                    }
+                                    else
+                                    {
+                                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotion = null }, out resultCode);
                                     }
                                 }
 
-                                if (simDetails != null && simDetails.IsESIM == true)
+
+                            }
+                            else
+                            {
+                                List<PromotionRequest> Promotions = new List<PromotionRequest>();
+                                List<CustomersOffers> ApplayedOffer = null;
+                                List<PromoForLater> BTLPromotion = null;
+                                Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                                if (PendingNumberDetails != null)
                                 {
-                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                    POPlanServices POClient = new POPlanServices();
+                                    var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                                    var productcodes = POFamilyProdact.ConvertAll<int>(y => y.ProductCode);
+
+                                    ESimDetails simDetails = new ESimDetails();
+
+                                    if (productcodes.Contains(productCode))
+                                    {
+                                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == PendingNumberDetails.SubRegId).ToList();
+                                        simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingNumberDetails.SubRegId && x.IsValid == true && x.BookedNumberID == null);
+                                        BTLPromotion = db.PromoForLater.Where(x => x.RegID == PendingNumberDetails.SubRegId).ToList();
+                                    }
+                                    else
+                                    {
+                                        var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.initial);
+                                        bool CheckBookedNumber = oBooked_Numbers != null;
+                                        if (CheckBookedNumber)
+                                        {
+                                            ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == oBooked_Numbers.ID).ToList();
+                                            simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingNumberDetails.MainRegId && x.IsValid == true && x.BookedNumberID == oBooked_Numbers.ID);
+                                            BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && x.BookedNumberID == oBooked_Numbers.ID).ToList();
+                                        }
+                                        else
+                                        {
+                                            ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == null).ToList();
+                                            simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingNumberDetails.MainRegId && x.IsValid == true && x.BookedNumberID == null);
+                                            BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && x.BookedNumberID == null).ToList();
+                                        }
+                                    }
+                                    if (simDetails != null && simDetails.IsESIM == true)
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                    }
+                                    else
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                                    }
                                 }
                                 else
                                 {
-                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
-
+                                    ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == PendingNumberDetails.BookedNumberId).ToList();
+                                    ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == PendingNumberDetails.BookedNumberId);
+                                    if (simDetails != null && simDetails.IsESIM == true)
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                    }
+                                    else
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                                    }
                                 }
-                                poPromo.PromotionDetails = _PromotionDetails;
-                                Promotions.Add(poPromo);
+                                if (ApplayedOffer != null && ApplayedOffer.Count > 0 /*|| (BTLPromotion != null && BTLPromotion.Count > 0)*/)
+                                {
+                                    if (ApplayedOffer != null && ApplayedOffer.Count > 0)
+                                    {
+                                        foreach (var offer in ApplayedOffer)
+                                        {
+                                            PromotionRequest poPromo = new PromotionRequest();
+
+                                            OfferListOb OfferDetails;
+                                            if (offer.PluginCode != null)
+                                                OfferDetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode == offer.PluginCode);
+                                            else
+                                                OfferDetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
+                                            //var OfferDetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode == offer.PluginCode && x.PluginCode == offer.PluginCode);
+                                            if (OfferDetails != null)
+                                            {
+                                                poPromo.PromotionId = OfferDetails.PromotionId;
+                                                poPromo.PluginCode = OfferDetails.PluginCode;
+                                            }
+                                            else
+                                            {
+                                                var PromoDetails = BTLList.FirstOrDefault(x => x.PromoID == offer.PromotionId && x.ExpiryDate > DateTime.Now && x.PluginCode == offer.PluginCode && x.PluginCode == offer.PluginCode);
+                                                if (PromoDetails != null)
+                                                {
+                                                    poPromo.PromotionId = PromoDetails.PromoID;
+                                                    poPromo.PluginCode = PromoDetails.PluginCode;
+                                                }
+                                            }
+                                            poPromo.PromotionDetails = _PromotionDetails;
+                                            Promotions.Add(poPromo);
+
+                                        }
+
+                                    }
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions /*Promotion = new PromotionRequest { PromotionId = OfferDetails.PromotionId, PluginCode = OfferDetails.PluginCode, PromotionDetails = _PromotionDetails }*/ }, out resultCode);
+                                }
+                                else
+                                {
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotion = null }, out resultCode);
+                                }
                             }
+
+                        }
+                    }
+
+                    if (!string.IsNullOrEmpty(_excludedPredefinedPlansIds))
+                    {
+                        List<int> excludedPredefinedPlansIds = _excludedPredefinedPlansIds.Split(',').Select(p => int.Parse(p)).ToList();
+                        if (excludedPredefinedPlansIds.Count > 0)
+                        {
+                            PredefinedPlanService = PredefinedPlanService.Where(p => !excludedPredefinedPlansIds.Contains(p.Id)).ToList();
+                        }
+                    }
+
+                    if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                    {
+                        POPlanServices POclient = new POPlanServices();
+                        var productDetails = POclient.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ProductId = productCode.ToString() });
+
+                        string _simType = "both";
+                        var eligiblityrules = productDetails.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == "eligiblityrules");
+                        if (eligiblityrules != null)
+                        {
+                            _simType = eligiblityrules.Value.Replace("{\"SimType\":\"", "").Replace("\"}", "");
+                            if (_simType == "ESim,physicalSim")
+                                _simType = "both";
                         }
 
+
+
+
+
+                        foreach (PredefinedPlan service in PredefinedPlanService)
+                        {
+                            plans = new List<PreDefinedPlan>();
+
+                            foreach (Service plan in service.ServiceList)
+                            {
+                                double orignalSize = 0;
+                                string orignalUnit = string.Empty;
+                                if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
+                                {
+                                    orignalSize = GetSizeType(plan.InitialValue).Size;
+                                    orignalUnit = GetSizeType(plan.InitialValue).Type;
+                                }
+                                if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                                {
+                                    orignalSize = ConvertMillisecondsToMinutes(plan.InitialValue);
+
+                                }
+                                plans.Add(new PreDefinedPlan()
+                                {
+                                    Name = plan.Name,
+                                    Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                    Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
+                                    Value = string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
+                                    PlanID = (int)plan.Id,
+                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
+                                    Validity = plan.DurationInDays
+
+                                });
+
+
+                            }
+
+                            Promotion = new List<PackagePromotion>();
+
+                            if (service.PlanPrice.Promotions != null && service.PlanPrice.Promotions.Count > 0)
+                            {
+
+                                service.PlanPrice.Promotions.ForEach(p =>
+                                {
+                                    if (p.PromotionDTO != null)
+                                    {
+                                        Promotion.Add(new PackagePromotion()
+                                        {
+                                            Type = p.PromotionDTO?.Type,
+                                            Value = p.PromotionDTO?.Value == null ? null : p.PromotionDTO.Value.Replace("_", "-"),
+                                            PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                            IsMetrics = p.FreePlan?.IsMetrics ?? false,
+                                            Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
+                                            ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
+                                        });
+                                    }
+                                    else if (p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
+                                    {
+                                        Promotion.Add(new PackagePromotion()
+                                        {
+
+                                            Type = null,
+                                            Value = null,
+                                            PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                            IsMetrics = false,
+
+                                        });
+                                    }
+                                });
+
+                                if (Promotion.FirstOrDefault(x => x.PromotionCode == "36_") != null)
+                                {
+                                    OffersDetail _offersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == 36);
+                                    if (_offersDetail != null)
+                                        Promotion.FirstOrDefault(x => x.PromotionCode == "36_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
+                                }
+
+                                if (Promotion.FirstOrDefault(x => x.PromotionCode == "25_") != null)
+                                {
+                                    OffersDetail _offersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == 25);
+                                    if (_offersDetail != null)
+                                        Promotion.FirstOrDefault(x => x.PromotionCode == "25_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
+                                }
+                            }
+                            getPreDefinedBundlesResponse.PreDefinedBundle.Add(
+                            new PreDefinedBundleV3()
+                            {
+                                IsPopular = service.IsPopular,
+                                ////DiscountedPrice = service.PlanPrice.NetCost,
+                                DiscountPercentage = service.PlanPrice.DiscountPercent,
+                                ID = service.Id,
+                                Name = service.PredefinedPlanNameEn,
+                                ////Validity = service.Validity.Year == 9999 ? "N/A" : service.Validity.ToString(),
+                                OriginalPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount),
+                                DiscountedPrice = service.PlanPrice.NetCost, //((service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) - service.PlanPrice.PromotionDiscountAmount),
+                                DiscountValue = service.PlanPrice.PromotionDiscountAmount,
+                                DiscountedPriceVATExc = service.PlanPrice.NetCostVATExc,
+                                OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
+                                VATPercentage = service.PlanPrice.VATPercentage,
+                                Plan = plans,
+                                Promotions = Promotion,
+                                PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
+                                PlanCode = service.PredefinedPlanNameEn,
+                                MonthlyNetCost = service.PlanPrice.MonthlyNetCost,
+                                MonthlyDiscountedPrice = service.PlanPrice.NetCost / service.PlanPrice.CommitmentPeriod,
+                                simType = _simType
+
+                            });
+                        }
+                        getPreDefinedBundlesResponse.ProductCode = productCode;
                     }
-                    ResultCode resultCode;
-                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions/*Promotion = new PromotionRequest { PromotionId = PromotionId, PluginCode = PluginCode, PromotionDetails = _PromotionDetails } */}, out resultCode);
 
-                    return PredefinedPlanService;
-                    //   string simType = GetSimType(regId);
-
-
-                    //using (POPlanServices client = new POPlanServices())
-                    //    return client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotions = Promotions }, out resultCode);
-                    // }
-                    //     }
-                    #endregion
-
+                //if(AllowPlanCodeChange && MSISDN == null)
+                //{
+                //    getPreDefinedBundlesResponse.PreDefinedBundle.ForEach(x => x.PlanCode = x.PlanCode + _PlanCode);
+                //}
+                bundlesByProductCodeV3.Add(getPreDefinedBundlesResponse);
+                    return getPreDefinedBundlesResponse;
                 }
-            }
+            
+
+
+
+
         }
-        #endregion
+
+
 
         #region Calling AvaialableNumbers Service and VanityDetails Service
         /// <param name="vanity">represents vanity level (0,1,2,3,4,5)</param>
@@ -237,20 +582,64 @@ namespace LP.WSC.Micro.StoreFront.API
 
             return VanityDetailsResponse;
         }
+        private async Task<bool> GetPredefinedPlansListByProductCodes(int regId, StoreFrontTreeResponse tree, int predefinedTypeId)
+        {
+            List<int> productCodes = new List<int>();
+            productCodes = tree.List.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n=>n.ProductCode > 0).Select(v => v.ProductCode)))).Distinct().ToList();
 
+        checkPlans:
+            if (Parallel.ForEach(productCodes, item =>
+             CallPredefinedService(regId, item)
+            ).IsCompleted == false)
+            {
+                goto checkPlans;
+            }
+            return true;
+        }
+        private async Task<bool> GetPredefinedPlansListByProductCodesForHomePageCards(int regId, GetWebHomePageCardsResponse tree, int predefinedTypeId)
+        {
+            List<int> productCodes = new List<int>();
+            productCodes = tree.Cards.SelectMany(x => x.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n=>n.ProductCode > 0).Select(v => v.ProductCode)).ToList();
+
+        checkPlans:
+            if (Parallel.ForEach(productCodes, item =>
+             CallPredefinedService(regId, item)
+            ).IsCompleted == false)
+            {
+                goto checkPlans;
+            }
+            return true;
+        }
+        private async Task<bool> GetPredefinedPlansListByProductCodesForChangePlansCards(int regId, GetChangePlanCardsResponse tree, int predefinedTypeId)
+        {
+            List<int> productCodes = new List<int>();
+            productCodes = tree.Cards.SelectMany(x => x.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n=>n.ProductCode > 0).Select(v => v.ProductCode)).Distinct().ToList();
+
+        checkPlans:
+            if (Parallel.ForEach(productCodes, item =>
+             CallPredefinedService(regId, item)
+            ).IsCompleted == false)
+            {
+                goto checkPlans;
+            }
+            return true;
+        }
         //1- calculate count of numbers should be fetched for each vanity depend on number of cards
         private async Task<bool> GetAvailableNumbersAndVanityDetails(int regId, StoreFrontTreeResponse tree, int numberCardTypeId)
         {
+            Stopwatch stopwatch = Stopwatch.StartNew();
             List<VanityNumbers> numberOfCardsForEachVanity = new List<VanityNumbers>();
-            var vanityList = tree.List.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == numberCardTypeId).Select(v => v.Vanity)))).ToList();
+            var vanityList = tree.List.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == numberCardTypeId).Select(v => v.Vanity)))).Distinct().ToList();
             numberOfCardsForEachVanity = vanityList.Select(x => new VanityNumbers()
             {
                 Vanity = x,
-                NumberOfCards = tree.List.SelectMany(s => s.SubCategoryList.SelectMany(y => y.Cards.Select(d => d.CardList.Where(v => v.Vanity == x)))).Count(),
+                NumberOfCards = tree.List.SelectMany(p => p.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(v => v.CardTypeId== numberCardTypeId && v.Vanity == x)))).Count(),
             }).ToList();
 
         // calling avaialble and vanity details
+
         //var vanityDetails = GetVanityDetails(regId);
+
         checkNumbers:
             if (Parallel.ForEach(numberOfCardsForEachVanity, item =>
              GetNumbers(item, VanityDetailsResponse)
@@ -263,7 +652,8 @@ namespace LP.WSC.Micro.StoreFront.API
             //Parallel.ForEach(numberOfCardsForEachVanity, item =>
             //await GetNumbers(item, VanityDetailsResponse)
             //);
-
+            stopwatch.Stop();
+            LP.WSC.Core.Logs.Logs.Information(String.Format("GetAvailableNumbersAndVanityDetails time is : {0}", stopwatch.ElapsedMilliseconds), null);
             return true;
         }
         // 2- calling numbers services
@@ -299,11 +689,11 @@ namespace LP.WSC.Micro.StoreFront.API
             string number = String.Empty;
             try
             {
-                var numbersWithDetails = numbersData != null && numbersData.Count() > 0 && numbersData.Where(num => num.Vanity == vanity) != null && numbersData.Where(num => num.Vanity == vanity).FirstOrDefault() != null ? numbersData.Where(num => num.Vanity == vanity).FirstOrDefault() : null;
+                var numbersWithDetails = numbersData != null && numbersData.Count() > 0 ? numbersData.Where(num => num.Vanity == vanity).FirstOrDefault() : null;
                 if (numbersWithDetails != null)
                 {
                     List<AvaiableNumbersForCards> numbersForCards = numbersWithDetails.avaiables;
-                    number = numbersForCards != null && numbersForCards.Count() > 0 && numbersForCards.FirstOrDefault() != null && numbersForCards.FirstOrDefault().Number != null ? numbersForCards.FirstOrDefault().Number : string.Empty;
+                    number = numbersForCards != null && numbersForCards.Count() > 0 ? numbersForCards.FirstOrDefault().Number : string.Empty;
                     AvaiableNumbersForCards avaiableNumbers = numbersForCards.FirstOrDefault();
                     numbersData.Where(num => num.Vanity == vanity).FirstOrDefault().avaiables.Remove(avaiableNumbers);
                 }
@@ -319,43 +709,49 @@ namespace LP.WSC.Micro.StoreFront.API
         #endregion
 
         #region GetExtraDetails for each card
-        private string GetExtraDetails(int CardTypeId, string planName, int vanity)
+        private string GetExtraDetails(int CardTypeId, string planName, int vanity, int productCode)
         {
             string details = null;
             try
             {
                 if (CardTypeId == (int)FriendiCardTypes.PredefinedPlanBanner || CardTypeId == (int)VirginCardTypes.PredefinedPlanBanner)
                 {
-                    if (PredefinedPlanService != null)
-                        details = JsonConvert.SerializeObject(PredefinedPlanService.Where(x => x.PredefinedPlanNameEn == planName));
+                    if (!string.IsNullOrEmpty(planName) && bundlesByProductCodeV3 != null && bundlesByProductCodeV3.Where(x=>x.ProductCode==productCode) != null)
+                    {
+                        details = JsonConvert.SerializeObject(bundlesByProductCodeV3.Where(x=>x.ProductCode==productCode).FirstOrDefault().PreDefinedBundle.Where(x => x.Name == planName));
+                        details = details.Remove(0, 1);
+                        details = details.Remove(details.Length - 1, 1);
+
+                    }
+
                 }
-                else
+                else if (CardTypeId == (int)FriendiCardTypes.NumbersBanner || CardTypeId == (int)VirginCardTypes.NumbersBanner && numbersData != null && numbersData.Count() > 0 && numbersData.Where(van => van.Vanity == vanity) != null && numbersData.Where(van => van.Vanity == vanity).FirstOrDefault() != null)
                 {
-                    if (numbersData != null && numbersData.Count() > 0 && numbersData.Where(van => van.Vanity == vanity) != null && numbersData.Where(van => van.Vanity == vanity).FirstOrDefault() != null)
-                        details = numbersData.Where(van => van.Vanity == vanity).FirstOrDefault().ExtraDetails;
+                    details = numbersData.Where(van => van.Vanity == vanity).FirstOrDefault().ExtraDetails;
                 }
+
             }
             catch (Exception ex)
             {
-                LP.WSC.Core.Logs.Logs.Information(ex.Message + ex.StackTrace, "SF.GetExtraDetails");
+                //LP.WSC.Core.Logs.Logs.Information(ex.Message + ex.StackTrace, "SF.GetExtraDetails");
                 return details;
             }
             return details;
         }
         #endregion
 
-        async Task ParallelInvokeAsync(int RegId, StoreFrontTreeResponse storeFrontTreeResponse, int numberCardTypeId, bool pre, bool num)
+        async Task ParallelInvokeAsync(int RegId, StoreFrontTreeResponse storeFrontTreeResponse,int predefindType, int numberCardTypeId, bool pre, bool num)
         {
             Task plans, numbers;
-            plans = this.CallPredefinedService(RegId);
+            plans = this.GetPredefinedPlansListByProductCodes(RegId, storeFrontTreeResponse, predefindType);
             numbers = this.GetAvailableNumbersAndVanityDetails(RegId, storeFrontTreeResponse, numberCardTypeId);
 
             await Task.WhenAll(pre ? plans : null, num ? numbers : null);
         }
-        async Task ParallelInvokeForHomePageWebCardsAsync(int RegId, GetWebHomePageCardsResponse homePageCardsResponse, int numberCardTypeId, bool pre, bool num)
+        async Task ParallelInvokeForHomePageWebCardsAsync(int RegId, GetWebHomePageCardsResponse homePageCardsResponse, int numberCardTypeId, bool pre, bool num, int predefindType)
         {
             Task plans, numbers;
-            plans = this.CallPredefinedService(RegId);
+            plans = this.GetPredefinedPlansListByProductCodesForHomePageCards(RegId, homePageCardsResponse, predefindType);
             numbers = this.GetAvailableNumbersAndVanityDetailsForHomePageWebCards(RegId, homePageCardsResponse, numberCardTypeId);
 
             await Task.WhenAll(pre ? plans : null, num ? numbers : null);
@@ -363,11 +759,11 @@ namespace LP.WSC.Micro.StoreFront.API
         private async Task<bool> GetAvailableNumbersAndVanityDetailsForHomePageWebCards(int regId, GetWebHomePageCardsResponse cards, int numberCardTypeId)
         {
             List<VanityNumbers> numberOfCardsForEachVanity = new List<VanityNumbers>();
-            var vanityList = cards.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == numberCardTypeId).Select(v => v.Vanity)).ToList();
+            var vanityList = cards.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == numberCardTypeId).Select(v => v.Vanity)).Distinct().ToList();
             numberOfCardsForEachVanity = vanityList.Select(x => new VanityNumbers()
             {
                 Vanity = x,
-                NumberOfCards = cards.Cards.Select(d => d.CardList.Where(v => v.Vanity == x)).Count(),
+                NumberOfCards = cards.Cards.Select(d => d.CardList.Where(v => v.CardTypeId == numberCardTypeId && v.Vanity == x)).Count(),
             }).ToList();
 
         // calling avaialble and vanity details
@@ -387,6 +783,8 @@ namespace LP.WSC.Micro.StoreFront.API
 
             return true;
         }
+
+
         public CategoryListResponse CategoryList()
         {
             CategoryListResponse response = new CategoryListResponse();
@@ -414,9 +812,12 @@ namespace LP.WSC.Micro.StoreFront.API
             {
                 using (new OperationContextScope(client.InnerChannel))
                 {
+                    Stopwatch stopwatch = new Stopwatch();
+                    stopwatch.Start();
                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
                     storeFrontTreeResponse = client.GetStoreFrontTree(brandId);
+                    stopwatch.Stop();
                     if (storeFrontTreeResponse.Response.Code == -811)
                     {
                         response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
@@ -440,38 +841,39 @@ namespace LP.WSC.Micro.StoreFront.API
             if (isTreeHasNumberCard)
                 GetVanityDetails(RegId);
 
+            ParallelInvokeAsync(RegId,  storeFrontTreeResponse, preCardTypeId, numberCardTypeId, isTreeHasPlanCard, isTreeHasNumberCard);
 
-            // var task = Task.Run(async () => await ParallelInvokeAsync(RegId, storeFrontTreeResponse, numberCardTypeId, isTreeHasPlanCard, isTreeHasNumberCard));
-
-            ParallelInvokeAsync(RegId, storeFrontTreeResponse, numberCardTypeId, isTreeHasPlanCard, isTreeHasNumberCard);
-
-            //Parallel.Invoke(
-            //        () => PredefinedPlanService = storeFrontTreeResponse.List.Any(x => x.SubCategoryList.Any(y => y.Cards.Any(d => d.CardList.Any(v => v.CardTypeId == preCardTypeId)))) ? CallPredefinedService(RegId) : new List<PredefinedPlan>(),
-            //        () => GetNumbers = isTreeHasNumberCard ? GetAvailableNumbersAndVanityDetails(RegId, storeFrontTreeResponse, numberCardTypeId) : default
-            //    );
-
-
-            response.MainCategoryList = storeFrontTreeResponse.List.OrderBy(mainOrder => mainOrder.Order).Select(main => new DataContract.MainCategory()
+            Stopwatch re = new Stopwatch();
+            re.Start();
+            response.MainCategoryList = storeFrontTreeResponse.List.AsParallel().OrderBy(mainOrder => mainOrder.Order).Select(main => new DataContract.MainCategory()
             {
+                Id = main.Id,
                 Name = main.Name,
                 Order = main.Order,
                 DeepLink = main.DeeplLink,
-                SubCategoryList = main.SubCategoryList.OrderBy(sub => sub.Order).Select(sub => new DataContract.SubCategory()
+                SubCategoryList = main.SubCategoryList.AsParallel().OrderBy(sub => sub.Order).Select(sub => new DataContract.SubCategory()
                 {
+                    Id = sub.Id,
                     Name = sub.Name,
                     Order = sub.Order,
                     CTA = sub.CTA,
-                    Cards = sub.Cards.OrderBy(card => card.Order).Select(card => new DataContract.Card()
+                    Description = sub.Description,
+                    Vanity = sub.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == numberCardTypeId)) ? sub.Cards.Where(p => p.CardList.Any(y => y.CardTypeId == numberCardTypeId)).FirstOrDefault().CardList.FirstOrDefault().Vanity : (int?)null,
+
+                    Cards = sub.Cards.AsParallel().OrderBy(card => card.Order).Select(card => new DataContract.Card()
                     {
+                        Id = card.Id,
                         Order = card.Order,
                         Shape = card.CardShape,
-                        CardList = card.CardList.OrderBy(de => de.Order).Select(detail => new CardDetails()
+                        CardList = card.CardList.AsParallel().OrderBy(de => de.Order).Select(detail => new CardDetails()
                         {
+                            Id = detail.Id,
                             CTA = detail.CTA,
                             Description1 = detail.Description1,
                             Description2 = detail.Description2,
                             ImageSize = detail.ImageSize,
                             PlanName = detail.PlanName,
+                            eSIM = detail.eSIM.HasValue ? detail.eSIM.Value : (bool?)null,
                             ProductCode = detail.ProductCode,
                             Title = detail.Title,
                             PlanType = detail.PlanType,
@@ -480,1126 +882,26 @@ namespace LP.WSC.Micro.StoreFront.API
                             WebImage = detail.WebImage,
                             Type = detail.Type,
                             SimType = GetSimType(RegId),
-                            DigitalServices = detail.NameListForDigitalServices != null && detail.NameListForDigitalServices.Count() > 0 ? detail.NameListForDigitalServices?.Select(service => new Details() { Name = service }).ToList() : null,
-                            ExtraDetails = GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity),
+                            Offers = detail.Offers != null && detail.Offers.Count() > 0 ? detail.Offers.AsParallel().Select(offer => offer).ToList() : null,
+                            DigitalServices = detail.NameListForDigitalServices != null && detail.NameListForDigitalServices.Count() > 0 ? detail.NameListForDigitalServices?.AsParallel().Select(service => new Details() { Name = service }).ToList() : null,
+                            ExtraDetails = GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode),
                         }).ToList()
                     }).ToList()
                 }).ToList()
             }).ToList();
 
+            re.Stop();
 
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
             return response;
-
-
-            #region extra details for numbers
-            //ExtraDetails extraForNumber = new ExtraDetails()
-            //{
-            //    Vanity = 0,
-            //    OriginalPrice = 0,
-            //    DiscountedPrice = 0,
-            //    DiscountPercentage = 0,
-            //    DiscountAmount = 0,
-            //};
-            //ExtraDetails extraForPredefinedPlan = new ExtraDetails()
-            //{
-            //    Minutes = new Mesurment() { Value = 300000000, Unit = "milliseconds" },
-            //    GBs = new Mesurment() { Value = 85899345920, Unit = "bytes" },
-            //    SubscriptionPeriod = 30,
-            //    OriginalPrice = 215,
-            //    DiscountedPrice = 215,
-            //    DiscountPercentage = 0,
-            //    DiscountAmount = 0,
-            //    OfferDetails = new List<Details>
-            //     {
-            //            new Details(){  Name="Multi3M50Discount"},
-            //     }
-            //};
-            //ExtraDetails extraForNumber2 = new ExtraDetails()
-            //{
-            //    Vanity = 0,
-            //    OriginalPrice = 0,
-            //    DiscountedPrice = 0,
-            //    DiscountPercentage = 0,
-            //    DiscountAmount = 0,
-            //};
-            //ExtraDetails extraForValueNumber = new ExtraDetails()
-            //{
-            //    Vanity = 1,
-            //    OriginalPrice = 80,
-            //    DiscountedPrice = 40,
-            //    DiscountPercentage = 50,
-            //    DiscountAmount = 40,
-
-            //};
-            //ExtraDetails extraForRareNumber = new ExtraDetails()
-            //{
-            //    Vanity = 2,
-            //    OriginalPrice = 400,
-            //    DiscountedPrice = 0,
-            //    DiscountPercentage = 0,
-            //    DiscountAmount = 0,
-
-            //};
-            //ExtraDetails extraForLegendaryNumber = new ExtraDetails()
-            //{
-            //    Vanity = 4,
-            //    OriginalPrice = 200,
-            //    DiscountedPrice = 0,
-            //    DiscountPercentage = 0,
-            //    DiscountAmount = 0,
-
-            //};
-            //ExtraDetails extraForExoticNumber = new ExtraDetails()
-            //{
-            //    Vanity = 4,
-            //    OriginalPrice = 2000,
-            //    DiscountedPrice = 0,
-            //    DiscountPercentage = 0,
-            //    DiscountAmount = 0,
-
-            //};
-            #endregion
-
-            #region stubs v1
-
-
-            //return new CategoryListResponse()
-            //{
-            //    Response = (new ValidationMsg())[ResponseCode.Success].Result,
-
-            //    //    MainCategoryList = new List<MainCategory>()
-            //    //    {
-            //    //         new MainCategory(){
-            //    //          Name = "Plans",
-            //    //          Order=1,
-
-            //    //          SubCategoryList=new List<SubCategory>()
-            //    //          {
-            //    //              // SliderBanner ( DefaultBanner + Predefined plan banner) + VerticalCard(PredefinedPlanBanner) + VerticalCard(CustomizedPlanBanner) + HorizontalCard(CustomizedPlanBanner)
-            //    //              new SubCategory(){
-
-            //    //                  Name="Handpicked plans for you",
-            //    //                  //Description=String.Empty,
-            //    //                  Order=1,
-            //    //                  CTA="CTA",
-            //    //                  Cards=new List<Card>()
-            //    //                  {
-
-            //    //                     new Card()
-            //    //                      {
-            //    //                          Order=1,
-            //    //                          Shape="SliderBanner",
-
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  Type="CustomizedPlanBanner",
-            //    //                                  ImageSize="Small",//??
-            //    //                                  Title="Create your plan",
-            //    //                                  Description1 = "lorem ipsum is simply dummy text for printing and typesetting industry.",
-            //    //                                  Order=1,
-            //    //                                  CTA="Create your plan",
-            //    //                              },
-            //    //                               new CardDetails()
-            //    //                              {
-            //    //                                  //general values for store front
-            //    //                                  Type="PredefinedPlanBanner",// store front
-            //    //                                  PlanName="Super215New",//store front
-            //    //                                  ImageSize="Small",
-            //    //                                  WebImage =true,
-            //    //                                  DigitalServices=new List<Details>//sf
-            //    //                                  {
-            //    //                                         new Details(){  Name="Anghami"},
-            //    //                                         new Details(){  Name="OSN"},
-            //    //                                         new Details(){  Name="StarzPlay"},
-
-            //    //                                     },
-            //    //                                    Order=2,//sf
-            //    //                                    CTA="PredefinedSpecificPlan",
-            //    //                                     EsimType="",
-            //    //                                     ProductCode=1,
-            //    //                                    ExtraDetails=JsonConvert.SerializeObject(PredefinedPlanService.Where(x=>x.PredefinedPlanNameEn=="Super215New")),
-
-            //    //                              }
-
-            //    //                          }
-            //    //                      },
-            //    //                     // VerticalCard(PredefinedPlanBanner)
-            //    //                     new Card()
-            //    //                      {
-            //    //                          Order =2,
-            //    //                          Shape="VerticalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  //general values for store front
-            //    //                                  Type="PredefinedPlanBanner",// store front
-            //    //                                  PlanName="Super215New",//store front
-            //    //                                  ImageSize="Small",
-            //    //                                  WebImage =true,
-            //    //                                  DigitalServices=new List<Details>//sf
-            //    //                                  {
-            //    //                                         new Details(){  Name="Anghami"},
-            //    //                                         new Details(){  Name="OSN"},
-            //    //                                         new Details(){  Name="StarzPlay"},
-
-            //    //                                  },
-            //    //                                  Order=1,//sf
-            //    //                                  CTA="PredefinedSpecificPlan",
-            //    //                                    ExtraDetails=JsonConvert.SerializeObject(PredefinedPlanService.Where(x=>x.PredefinedPlanNameEn=="Super215New")),
-
-            //    //                              }
-
-            //    //                          }
-            //    //                     },   
-            //    //                     // VerticalCard(PredefinedPlanBanner)
-            //    //                     new Card()
-            //    //                      {
-            //    //                          Order=3,
-            //    //                          Shape="VerticalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  //general values for store front
-            //    //                                  Type="CustomizedPlanBanner",// store front
-            //    //                                  Title="Create your custom plan",
-            //    //                                  Description1="Create your custom plan",
-            //    //                                  //Description2="",
-            //    //                                  Order=1,
-
-            //    //                              }
-
-            //    //                          }
-            //    //                      },
-            //    //                   // HorizontalCard(CustomizedPlanBanner)
-
-            //    //                            new Card()
-            //    //                      {
-            //    //                          Order=4,
-            //    //                          Shape="HorizontalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  //general values for store front
-            //    //                                  Type="CustomizedPlanBanner",// store front
-            //    //                                  Title="Create your custom plan",
-            //    //                                  Description1="Create your custom plan",
-            //    //                                  Description2="Create your custom plan",
-            //    //                                  Order=1,
-
-            //    //                              }
-
-            //    //                          }
-
-            //    //}
-            //    //                   },
-            //    //              },
-            //    //              // HorizontalCard ( PredefinedPlanBanner)
-            //    //              new SubCategory()
-            //    //              {
-            //    //                  Name="E-SIM - only plans",
-            //    //                  //Description=String.Empty,
-            //    //                  Order=2,
-            //    //                   CTA="CTA",
-            //    //                  Cards=new List<Card>()
-            //    //                  {
-            //    //                      new Card()
-            //    //                      {
-            //    //                          Order = 1,
-            //    //                          Shape="HorizontalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  //general values for store front
-            //    //                                  Type="PredefinedPlanBanner",// store front
-            //    //                                  PlanName="Super215New",//store front
-            //    //                                  ImageSize="Small",
-            //    //                                  WebImage =true,
-
-            //    //                                     DigitalServices=new List<Details>//sf
-            //    //                                  {
-            //    //                                         new Details(){  Name="Anghami"},
-            //    //                                         new Details(){  Name="OSN"},
-            //    //                                         new Details(){  Name="StarzPlay"},
-
-            //    //                                     },
-            //    //                                     EsimType="",
-            //    //                                     ProductCode=1,
-            //    //                                    Order=1,//sf
-            //    //                                    CTA="PredefinedSpecificPlan",
-            //    //                                    ExtraDetails=JsonConvert.SerializeObject(PredefinedPlanService.Where(x=>x.PredefinedPlanNameEn=="Super215New")),
-
-            //    //                              }
-            //    //                      },
-
-            //    //                      },
-
-
-            //    //                   },
-            //    //              }
-            //    //          },
-
-            //    //          },
-            //    //          new MainCategory(){
-            //    //          Name = "Numbers",
-            //    //          Order=2,
-
-            //    //           SubCategoryList=new List<SubCategory>()
-            //    //          {
-            //    //              // SwipeCard + DefaultBanner
-            //    //              new SubCategory()
-            //    //              {
-            //    //                 // Name= String.Empty,
-            //    //                 // Description=String.Empty,
-            //    //                  CTA="CTA",
-            //    //                  Order=1,
-
-            //    //                  Cards=new List<Card>()
-            //    //                  {
-            //    //                       new Card()
-            //    //                      {
-            //    //                          Order=1,
-            //    //                          Shape="SwipeCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  Type="DefaultBanner",
-            //    //                                  ImageSize="Small",
-            //    //                                  Description1 = "Bring your own number",
-            //    //                                  Order=1,
-            //    //                                  CTA="Select number"
-            //    //                              },
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  Type="DefaultBanner",
-            //    //                                  ImageSize="Small",
-            //    //                                  Title="Generate number",
-            //    //                                  Description1 = "we will pick fancy number only for you",
-            //    //                                  Order=2,
-            //    //                                  CTA="Generate number"
-
-            //    //                              },
-            //    //                            // offers banners
-
-            //    //                          }
-            //    //                      }
-            //    //                       ,
-
-
-
-            //    //                      }
-            //    //               },
-            //    //              //Basic Numbers HorizontalCard + NumberBanner + DefaultBanner
-            //    //              new SubCategory(){
-
-            //    //                  Name="Basic Numbers",
-            //    //                  //Description=String.Empty,
-            //    //                  Order = 2,
-            //    //                  CTA="CTA",
-            //    //                  Cards =new List<Card>()
-            //    //                 {
-            //    //                      new Card()
-            //    //                      {
-            //    //                          Order=1,
-            //    //                          Shape="HorizontalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  Type="NumberBanner",
-            //    //                                  Title="Basic Number",
-            //    //                                  Number = "0575676523",
-            //    //                                  Order=1,
-            //    //                                  ExtraDetails=JsonConvert.SerializeObject(extraForNumber),
-            //    //                                  CTA="confirmation pop-up",
-            //    //                              }
-            //    //                          }
-            //    //                      },
-            //    //                       new Card()
-            //    //                      {
-            //    //                          Order=2,
-            //    //                          Shape="HorizontalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  Type="NumberBanner",
-            //    //                                  Title="Basic Number",
-            //    //                                  Number = "0575676523",
-            //    //                                  Order=2,
-            //    //                                                                                CTA="confirmation pop-up",
-
-            //    //                                  ExtraDetails=JsonConvert.SerializeObject(extraForNumber)
-
-            //    //                              }
-
-            //    //                          }
-            //    //                      },
-            //    //                        new Card()
-            //    //                      {
-            //    //                          Order=3,
-            //    //                          Shape="HorizontalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  Type="DefaultBanner",
-            //    //                                  ImageSize="Large",
-            //    //                                  Title="0575676523",
-            //    //                                  Description1 = "we picked this fancy number only for you. Hope you like it.",
-            //    //                                  Order=3,
-            //    //                                  CTA = "Select number"
-
-
-            //    //                              }
-
-            //    //                          }
-            //    //                        }
-            //    //                  },
-            //    //              },
-            //    //              //Value Numbers HorizontalCard + NumberBanner
-            //    //              new SubCategory()
-            //    //              {
-            //    //                  Name="Value Numbers",
-            //    //                  Description="Get 1 month 4GB & 50min Free (worth 140 SR)",
-            //    //                  CTA="CTA",
-            //    //                  Order=3,
-
-            //    //                  Cards=new List<Card>()
-            //    //                  {
-
-            //    //                        new Card()
-            //    //                      {
-            //    //                            Order=1,
-            //    //                          Shape="HorizontalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  Type="NumberBanner",
-            //    //                                  Title="Value Number",
-            //    //                                  Number = "0575438877",
-            //    //                                  Order=1,
-            //    //                                  ExtraDetails=JsonConvert.SerializeObject(extraForValueNumber),
-            //    //                                  CTA="confirmation pop-up",
-
-            //    //                              }
-            //    //                          }
-
-            //    //                      },
-            //    //                           new Card()
-            //    //                      {
-            //    //                          Order =2,
-            //    //                          Shape="HorizontalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  Type="NumberBanner",
-            //    //                                  Title="Value Number",
-            //    //                                  Number = "0575438877",
-            //    //                                  Order=2,
-            //    //                                  ExtraDetails=JsonConvert.SerializeObject(extraForValueNumber),
-            //    //                                  CTA="confirmation pop-up",
-
-            //    //                              }
-
-            //    //                          }
-            //    //                           },
-
-            //    //                      }
-            //    //               },
-            //    //              //Value Numbers HorizontalCard + NumberBanner 
-            //    //              new SubCategory()
-            //    //              {
-            //    //                  Name="Rare Numbers",
-            //    //                  Description="Get 2 month 40 GB & 50min Free (worth 212 SR)",
-            //    //                  Order=4,
-
-            //    //                  CTA="CTA",
-
-            //    //                  Cards=new List<Card>()
-            //    //                  {
-
-            //    //                        new Card()
-            //    //                      {
-            //    //                            Order=1,
-            //    //                          Shape="HorizontalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  Type="NumberBanner",
-            //    //                                  Title="Rare Number",
-            //    //                                  Number = "0575676556",
-            //    //                                  Order=1,
-            //    //                                  ExtraDetails=JsonConvert.SerializeObject(extraForRareNumber),
-            //    //                                  CTA="confirmation pop-up",
-
-            //    //                              }
-
-            //    //                          }
-            //    //                      }
-            //    //                        ,
-            //    //                         new Card()
-            //    //                      {Order = 2,
-            //    //                          Shape="HorizontalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  Type="NumberBanner",
-            //    //                                  Title="Rare Number",
-            //    //                                  Number = "0575676556",
-            //    //                                  Order=2,
-            //    //                                  ExtraDetails=JsonConvert.SerializeObject(extraForRareNumber),
-            //    //                                                                                CTA="confirmation pop-up",
-
-            //    //                              }
-
-            //    //                          }
-            //    //                      }
-            //    //                        ,
-            //    //                      }
-            //    //               },
-            //    //              //Legendary Numbers HorizontalCard + NumberBanner
-            //    //              new SubCategory()
-            //    //              {
-            //    //                  Name="Legendary Numbers",
-            //    //                  Description="Get 3 month 40 GB & 50min Free (worth 318 SR)",
-            //    //                  Order=5,
-            //    //                   CTA="CTA",
-
-            //    //                  Cards=new List<Card>()
-            //    //                  {
-
-            //    //                        new Card()
-            //    //                      {Order = 1,
-            //    //                          Shape="HorizontalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  Type="NumberBanner",
-            //    //                                  Title="Legendary Number",
-            //    //                                  Number = "0575438877",
-            //    //                                  Order=1,
-            //    //                                  ExtraDetails=JsonConvert.SerializeObject(extraForLegendaryNumber),
-            //    //                                  CTA="confirmation pop-up",
-
-            //    //                              }
-
-            //    //                          }
-            //    //                      }
-            //    //                        ,
-            //    //                           new Card()
-            //    //                      {Order = 2,
-            //    //                          Shape="HorizontalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  Type="NumberBanner",
-            //    //                                  Title="Legendary Number",
-            //    //                                  Number = "0575438877",
-            //    //                                  Order=2,
-            //    //                                  ExtraDetails=JsonConvert.SerializeObject(extraForLegendaryNumber),
-            //    //                                  CTA="confirmation pop-up",
-
-            //    //                              }
-
-            //    //                          }
-            //    //                      }
-            //    //                        ,
-            //    //                      }
-            //    //               },
-            //    //               //Exotic Numbers HorizontalCard + NumberBanner
-            //    //              new SubCategory()
-            //    //              {
-            //    //                  Name="Exotic Numbers",
-            //    //                  Description="Get 3 month 6 GB & 120min Free (worth 379 SR)",
-            //    //                  Order=6,
-            //    //                                                CTA="CTA",
-
-            //    //                  Cards=new List<Card>()
-            //    //                  {
-
-            //    //                        new Card()
-            //    //                      { Order = 1,
-            //    //                          Shape="HorizontalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  Type="NumberBanner",
-            //    //                                  Title="Exotic Number",
-            //    //                                  Number = "0575585555",
-            //    //                                  Order=1,
-            //    //                                  CTA="confirmation pop-up",
-            //    //                                  ExtraDetails=JsonConvert.SerializeObject(extraForExoticNumber)
-            //    //                              },
-
-
-            //    //                          }
-            //    //                      }
-            //    //                        ,
-            //    //                           new Card()
-            //    //                      {Order = 2,
-            //    //                          Shape="HorizontalCard",
-            //    //                          CardList=new List<CardDetails>
-            //    //                          {
-
-            //    //                              new CardDetails()
-            //    //                              {
-            //    //                                  Type="NumberBanner",
-            //    //                                  Title="Exotic Number",
-            //    //                                  Number = "0575585555",
-            //    //                                  Order=2,
-            //    //                                  ExtraDetails=JsonConvert.SerializeObject(extraForLegendaryNumber),
-            //    //                                                                                CTA="confirmation pop-up",
-
-            //    //                              }
-
-            //    //                          }
-            //    //                      }
-            //    //                        ,
-
-            //    //                      }
-            //    //               },
-            //    //          }
-            //    //       },
-            //    //    }
-            //};
-            #endregion
-            #region stubs
-            //return new CategoryListResponse()
-            //{
-            //    Response = (new ValidationMsg())[ResponseCode.Success].Result,
-
-            //    MainCategoryList = new List<MainCategory>()
-            //    {
-            //         new MainCategory(){
-            //          Name = "Plans",
-            //          Order=1,
-
-            //          SubCategoryList=new List<SubCategory>()
-            //          {
-            //              // SliderBanner ( DefaultBanner + Predefined plan banner) + VerticalCard(PredefinedPlanBanner) + VerticalCard(CustomizedPlanBanner) + HorizontalCard(CustomizedPlanBanner)
-            //              new SubCategory(){
-
-            //                  Name="Handpicked plans for you",
-            //                  //Description=String.Empty,
-            //                  Order=1,
-            //                  CTA="CTA",
-            //                  Cards=new List<Card>()
-            //                  {
-
-            //                     new Card()
-            //                      {
-            //                          Order=1,
-            //                          Shape="SliderBanner",
-
-            //                          CardList=new List<CardDetails>
-            //                          {
-            //                              new CardDetails()
-            //                              {
-            //                                  Type="CustomizedPlanBanner",
-            //                                  ImageSize="Small",//??
-            //                                  Title="Create your plan",
-            //                                  Description1 = "lorem ipsum is simply dummy text for printing and typesetting industry.",
-            //                                  Order=1,
-            //                                  CTA="Create your plan",
-            //                              },
-            //                               new CardDetails()
-            //                              {
-            //                                  //general values for store front
-            //                                  Type="PredefinedPlanBanner",// store front
-            //                                  PlanName="Super215New",//store front
-            //                                  ImageSize="Small",
-            //                                  WebImage =true,
-            //                                  DigitalServices=new List<Details>//sf
-            //                                  {
-            //                                         new Details(){  Name="Anghami"},
-            //                                         new Details(){  Name="OSN"},
-            //                                         new Details(){  Name="StarzPlay"},
-
-            //                                     },
-            //                                    Order=2,//sf
-            //                                    CTA="PredefinedSpecificPlan",
-            //                                     EsimType="",
-            //                                     ProductCode=1,
-            //                                    ExtraDetails=JsonConvert.SerializeObject(PredefinedPlanService.Where(x=>x.PredefinedPlanNameEn=="Super215New")),
-
-            //                              }
-
-            //                          }
-            //                      },
-            //                     // VerticalCard(PredefinedPlanBanner)
-            //                     new Card()
-            //                      {
-            //                          Order =2,
-            //                          Shape="VerticalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-            //                              new CardDetails()
-            //                              {
-            //                                  //general values for store front
-            //                                  Type="PredefinedPlanBanner",// store front
-            //                                  PlanName="Super215New",//store front
-            //                                  ImageSize="Small",
-            //                                  WebImage =true,
-            //                                  DigitalServices=new List<Details>//sf
-            //                                  {
-            //                                         new Details(){  Name="Anghami"},
-            //                                         new Details(){  Name="OSN"},
-            //                                         new Details(){  Name="StarzPlay"},
-
-            //                                  },
-            //                                  Order=1,//sf
-            //                                  CTA="PredefinedSpecificPlan",
-            //                                    ExtraDetails=JsonConvert.SerializeObject(PredefinedPlanService.Where(x=>x.PredefinedPlanNameEn=="Super215New")),
-
-            //                              }
-
-            //                          }
-            //                     },   
-            //                     // VerticalCard(PredefinedPlanBanner)
-            //                     new Card()
-            //                      {
-            //                          Order=3,
-            //                          Shape="VerticalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-            //                              new CardDetails()
-            //                              {
-            //                                  //general values for store front
-            //                                  Type="CustomizedPlanBanner",// store front
-            //                                  Title="Create your custom plan",
-            //                                  Description1="Create your custom plan",
-            //                                  //Description2="",
-            //                                  Order=1,
-
-            //                              }
-
-            //                          }
-            //                      },
-            //                   // HorizontalCard(CustomizedPlanBanner)
-
-            //                            new Card()
-            //                      {
-            //                          Order=4,
-            //                          Shape="HorizontalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-            //                              new CardDetails()
-            //                              {
-            //                                  //general values for store front
-            //                                  Type="CustomizedPlanBanner",// store front
-            //                                  Title="Create your custom plan",
-            //                                  Description1="Create your custom plan",
-            //                                  Description2="Create your custom plan",
-            //                                  Order=1,
-
-            //                              }
-
-            //                          }
-
-            //}
-            //                   },
-            //              },
-            //              // HorizontalCard ( PredefinedPlanBanner)
-            //              new SubCategory()
-            //              {
-            //                  Name="E-SIM - only plans",
-            //                  //Description=String.Empty,
-            //                  Order=2,
-            //                   CTA="CTA",
-            //                  Cards=new List<Card>()
-            //                  {
-            //                      new Card()
-            //                      {
-            //                          Order = 1,
-            //                          Shape="HorizontalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-            //                              new CardDetails()
-            //                              {
-            //                                  //general values for store front
-            //                                  Type="PredefinedPlanBanner",// store front
-            //                                  PlanName="Super215New",//store front
-            //                                  ImageSize="Small",
-            //                                  WebImage =true,
-
-            //                                     DigitalServices=new List<Details>//sf
-            //                                  {
-            //                                         new Details(){  Name="Anghami"},
-            //                                         new Details(){  Name="OSN"},
-            //                                         new Details(){  Name="StarzPlay"},
-
-            //                                     },
-            //                                     EsimType="",
-            //                                     ProductCode=1,
-            //                                    Order=1,//sf
-            //                                    CTA="PredefinedSpecificPlan",
-            //                                    ExtraDetails=JsonConvert.SerializeObject(PredefinedPlanService.Where(x=>x.PredefinedPlanNameEn=="Super215New")),
-
-            //                              }
-            //                      },
-
-            //                      },
-
-
-            //                   },
-            //              }
-            //          },
-
-            //          },
-            //          new MainCategory(){
-            //          Name = "Numbers",
-            //          Order=2,
-
-            //           SubCategoryList=new List<SubCategory>()
-            //          {
-            //              // SwipeCard + DefaultBanner
-            //              new SubCategory()
-            //              {
-            //                 // Name= String.Empty,
-            //                 // Description=String.Empty,
-            //                  CTA="CTA",
-            //                  Order=1,
-
-            //                  Cards=new List<Card>()
-            //                  {
-            //                       new Card()
-            //                      {
-            //                          Order=1,
-            //                          Shape="SwipeCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-            //                              new CardDetails()
-            //                              {
-            //                                  Type="DefaultBanner",
-            //                                  ImageSize="Small",
-            //                                  Description1 = "Bring your own number",
-            //                                  Order=1,
-            //                                  CTA="Select number"
-            //                              },
-            //                              new CardDetails()
-            //                              {
-            //                                  Type="DefaultBanner",
-            //                                  ImageSize="Small",
-            //                                  Title="Generate number",
-            //                                  Description1 = "we will pick fancy number only for you",
-            //                                  Order=2,
-            //                                  CTA="Generate number"
-
-            //                              },
-            //                            // offers banners
-
-            //                          }
-            //                      }
-            //                       ,
-
-
-
-            //                      }
-            //               },
-            //              //Basic Numbers HorizontalCard + NumberBanner + DefaultBanner
-            //              new SubCategory(){
-
-            //                  Name="Basic Numbers",
-            //                  //Description=String.Empty,
-            //                  Order = 2,
-            //                  CTA="CTA",
-            //                  Cards =new List<Card>()
-            //                 {
-            //                      new Card()
-            //                      {
-            //                          Order=1,
-            //                          Shape="HorizontalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-            //                              new CardDetails()
-            //                              {
-            //                                  Type="NumberBanner",
-            //                                  Title="Basic Number",
-            //                                  Number = "0575676523",
-            //                                  Order=1,
-            //                                  ExtraDetails=JsonConvert.SerializeObject(extraForNumber),
-            //                                  CTA="confirmation pop-up",
-            //                              }
-            //                          }
-            //                      },
-            //                       new Card()
-            //                      {
-            //                          Order=2,
-            //                          Shape="HorizontalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-
-            //                              new CardDetails()
-            //                              {
-            //                                  Type="NumberBanner",
-            //                                  Title="Basic Number",
-            //                                  Number = "0575676523",
-            //                                  Order=2,
-            //                                                                                CTA="confirmation pop-up",
-
-            //                                  ExtraDetails=JsonConvert.SerializeObject(extraForNumber)
-
-            //                              }
-
-            //                          }
-            //                      },
-            //                        new Card()
-            //                      {
-            //                          Order=3,
-            //                          Shape="HorizontalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-            //                              new CardDetails()
-            //                              {
-            //                                  Type="DefaultBanner",
-            //                                  ImageSize="Large",
-            //                                  Title="0575676523",
-            //                                  Description1 = "we picked this fancy number only for you. Hope you like it.",
-            //                                  Order=3,
-            //                                  CTA = "Select number"
-
-
-            //                              }
-
-            //                          }
-            //                        }
-            //                  },
-            //              },
-            //              //Value Numbers HorizontalCard + NumberBanner
-            //              new SubCategory()
-            //              {
-            //                  Name="Value Numbers",
-            //                  Description="Get 1 month 4GB & 50min Free (worth 140 SR)",
-            //                  CTA="CTA",
-            //                  Order=3,
-
-            //                  Cards=new List<Card>()
-            //                  {
-
-            //                        new Card()
-            //                      {
-            //                            Order=1,
-            //                          Shape="HorizontalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-            //                              new CardDetails()
-            //                              {
-            //                                  Type="NumberBanner",
-            //                                  Title="Value Number",
-            //                                  Number = "0575438877",
-            //                                  Order=1,
-            //                                  ExtraDetails=JsonConvert.SerializeObject(extraForValueNumber),
-            //                                  CTA="confirmation pop-up",
-
-            //                              }
-            //                          }
-
-            //                      },
-            //                           new Card()
-            //                      {
-            //                          Order =2,
-            //                          Shape="HorizontalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-            //                              new CardDetails()
-            //                              {
-            //                                  Type="NumberBanner",
-            //                                  Title="Value Number",
-            //                                  Number = "0575438877",
-            //                                  Order=2,
-            //                                  ExtraDetails=JsonConvert.SerializeObject(extraForValueNumber),
-            //                                  CTA="confirmation pop-up",
-
-            //                              }
-
-            //                          }
-            //                           },
-
-            //                      }
-            //               },
-            //              //Value Numbers HorizontalCard + NumberBanner 
-            //              new SubCategory()
-            //              {
-            //                  Name="Rare Numbers",
-            //                  Description="Get 2 month 40 GB & 50min Free (worth 212 SR)",
-            //                  Order=4,
-
-            //                  CTA="CTA",
-
-            //                  Cards=new List<Card>()
-            //                  {
-
-            //                        new Card()
-            //                      {
-            //                            Order=1,
-            //                          Shape="HorizontalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-            //                              new CardDetails()
-            //                              {
-            //                                  Type="NumberBanner",
-            //                                  Title="Rare Number",
-            //                                  Number = "0575676556",
-            //                                  Order=1,
-            //                                  ExtraDetails=JsonConvert.SerializeObject(extraForRareNumber),
-            //                                  CTA="confirmation pop-up",
-
-            //                              }
-
-            //                          }
-            //                      }
-            //                        ,
-            //                         new Card()
-            //                      {Order = 2,
-            //                          Shape="HorizontalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-
-            //                              new CardDetails()
-            //                              {
-            //                                  Type="NumberBanner",
-            //                                  Title="Rare Number",
-            //                                  Number = "0575676556",
-            //                                  Order=2,
-            //                                  ExtraDetails=JsonConvert.SerializeObject(extraForRareNumber),
-            //                                                                                CTA="confirmation pop-up",
-
-            //                              }
-
-            //                          }
-            //                      }
-            //                        ,
-            //                      }
-            //               },
-            //              //Legendary Numbers HorizontalCard + NumberBanner
-            //              new SubCategory()
-            //              {
-            //                  Name="Legendary Numbers",
-            //                  Description="Get 3 month 40 GB & 50min Free (worth 318 SR)",
-            //                  Order=5,
-            //                   CTA="CTA",
-
-            //                  Cards=new List<Card>()
-            //                  {
-
-            //                        new Card()
-            //                      {Order = 1,
-            //                          Shape="HorizontalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-            //                              new CardDetails()
-            //                              {
-            //                                  Type="NumberBanner",
-            //                                  Title="Legendary Number",
-            //                                  Number = "0575438877",
-            //                                  Order=1,
-            //                                  ExtraDetails=JsonConvert.SerializeObject(extraForLegendaryNumber),
-            //                                  CTA="confirmation pop-up",
-
-            //                              }
-
-            //                          }
-            //                      }
-            //                        ,
-            //                           new Card()
-            //                      {Order = 2,
-            //                          Shape="HorizontalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-
-            //                              new CardDetails()
-            //                              {
-            //                                  Type="NumberBanner",
-            //                                  Title="Legendary Number",
-            //                                  Number = "0575438877",
-            //                                  Order=2,
-            //                                  ExtraDetails=JsonConvert.SerializeObject(extraForLegendaryNumber),
-            //                                  CTA="confirmation pop-up",
-
-            //                              }
-
-            //                          }
-            //                      }
-            //                        ,
-            //                      }
-            //               },
-            //               //Exotic Numbers HorizontalCard + NumberBanner
-            //              new SubCategory()
-            //              {
-            //                  Name="Exotic Numbers",
-            //                  Description="Get 3 month 6 GB & 120min Free (worth 379 SR)",
-            //                  Order=6,
-            //                                                CTA="CTA",
-
-            //                  Cards=new List<Card>()
-            //                  {
-
-            //                        new Card()
-            //                      { Order = 1,
-            //                          Shape="HorizontalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-            //                              new CardDetails()
-            //                              {
-            //                                  Type="NumberBanner",
-            //                                  Title="Exotic Number",
-            //                                  Number = "0575585555",
-            //                                  Order=1,
-            //                                  CTA="confirmation pop-up",
-            //                                  ExtraDetails=JsonConvert.SerializeObject(extraForExoticNumber)
-            //                              },
-
-
-            //                          }
-            //                      }
-            //                        ,
-            //                           new Card()
-            //                      {Order = 2,
-            //                          Shape="HorizontalCard",
-            //                          CardList=new List<CardDetails>
-            //                          {
-
-            //                              new CardDetails()
-            //                              {
-            //                                  Type="NumberBanner",
-            //                                  Title="Exotic Number",
-            //                                  Number = "0575585555",
-            //                                  Order=2,
-            //                                  ExtraDetails=JsonConvert.SerializeObject(extraForLegendaryNumber),
-            //                                                                                CTA="confirmation pop-up",
-
-            //                              }
-
-            //                          }
-            //                      }
-            //                        ,
-
-            //                      }
-            //               },
-            //          }
-            //       },
-            //    }
-            //};
-            #endregion
+        }
+        private SizeType GetSizeType(double byteCount)
+        {
+            SizeType data = new SizeType() { Type = "GB", Size = 0 };
+            data.Size = byteCount;
+            data.Type = "bytes";
+            return data;
         }
         private string GetSimType(int regId)
         {
@@ -1655,6 +957,7 @@ namespace LP.WSC.Micro.StoreFront.API
                     }
                 }
             }
+
             int preCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.PredefinedPlanBanner : (int)FriendiCardTypes.PredefinedPlanBanner;
             int numberCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.NumbersBanner : (int)FriendiCardTypes.NumbersBanner;
 
@@ -1666,116 +969,44 @@ namespace LP.WSC.Micro.StoreFront.API
             if (isThereNumberCard)
                 GetVanityDetails(RegId);
 
-            ParallelInvokeForHomePageWebCardsAsync(RegId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard);
+            ParallelInvokeForHomePageWebCardsAsync(RegId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, preCardTypeId);
 
             return new HomePageCardsResponse()
             {
                 Response = (new ValidationMsg())[ResponseCode.Success].Result,
                 HomePageCards = cardsResponse.Cards.Select(card => new DataContract.Card()
                 {
-                    Shape = card.Shape,
                     Order = card.Order,
-                    CardList = card.CardList.Select(data => new CardDetails()
+                    Shape = card.Shape,
+                    CardList = card.CardList.Select(detail => new CardDetails()
                     {
-                        CTA = string.IsNullOrEmpty(data.CTA) ? null : data.CTA,
-                        Description1 = String.IsNullOrEmpty(data.Description1) ? null : data.Description1,
-                        Description2 = String.IsNullOrEmpty(data.Description2) ? null : data.Description2,
-                        ImageSize = String.IsNullOrEmpty(data.ImageSize) ? null : data.ImageSize,
-                        PlanName = String.IsNullOrEmpty(data.PlanName) ? null : data.PlanName,
-                        ProductCode = data.ProductCode,
-                        Title = String.IsNullOrEmpty(data.Title) ? null : data.Title,
-                        PlanType = String.IsNullOrEmpty(data.PlanType) ? null : data.PlanType,
-                        Number = data.CardTypeId == (int)FriendiCardTypes.NumbersBanner || data.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(data.Vanity) : null,
-                        WebImage = data.WebImage,
-                        Type = data.CardType,
+                        Id = detail.Id,
+                        CTA = detail.CTA,
+                        Description1 = detail.Description1,
+                        Description2 = detail.Description2,
+                        ImageSize = detail.ImageSize,
+                        PlanName = detail.PlanName,
+                        eSIM = detail.eSIM.HasValue ? detail.eSIM.Value : (bool?)null,
+                        ProductCode = detail.ProductCode,
+                        Title = detail.Title,
+                        PlanType = detail.PlanType,
+                        Number = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(detail.Vanity) : null,
+                        Order = detail.Order,
+                        WebImage = detail.WebImage,
+                        Type = detail.CardType,
                         SimType = GetSimType(RegId),
-                        DigitalServices = data.NameListForDigitalServices?.Select(service => new Details() { Name = service }).ToList(),
-                        ExtraDetails = GetExtraDetails(data.CardTypeId, data.PlanName, data.Vanity),
+                        Offers = detail.Offers != null && detail.Offers.Count() > 0 ? detail.Offers.AsParallel().Select(offer => offer).ToList() : null,
+                        DigitalServices = detail.NameListForDigitalServices != null && detail.NameListForDigitalServices.Count() > 0 ? detail.NameListForDigitalServices?.AsParallel().Select(service => new Details() { Name = service }).ToList() : null,
+                        ExtraDetails = GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode),
                     }).ToList()
                 }).ToList()
             };
 
-            #region stub
-            //ExtraDetails extraForPredefinedPlan = new ExtraDetails()
-            //{
-            //    Minutes = new Mesurment() { Value = 300000000, Unit = "milliseconds" },
-            //    GBs = new Mesurment() { Value = 85899345920, Unit = "milliseconds" },
-            //    SubscriptionPeriod = 30,
-            //    OriginalPrice = 215,
-            //    DiscountedPrice = 215,
-            //    DiscountPercentage = 0,
-            //    DiscountAmount = 0,
-            //    OfferDetails = new List<Details>
-            //     {
-            //            new Details(){  Name="Multi3M50Discount"},
-
-            //     }
-
-
-            //};
-            //return new HomePageCardsResponse()
-            //{
-            //    Response = (new ValidationMsg())[ResponseCode.Success].Result,
-
-            //    HomePageCards = new List<DataContract.Card>()
-            //    {
-            //        // HorizontalCard(PredefinedPlanBanner)
-            //          new DataContract.Card()
-            //          {
-            //              Order =1,
-            //              Shape="HorizontalCard",
-            //              CardList=new List<CardDetails>
-            //              {
-            //                  new CardDetails()
-            //                  {
-            //                      //general values for store front
-            //                      Type="PredefinedPlanBanner",// store front
-            //                      PlanName="Super215New",//store front
-            //                      ImageSize="Small",
-            //                      WebImage =true,
-            //                         DigitalServices=new List<Details>//sf
-            //                      {
-            //                             new Details(){  Name="Anghami"},
-            //                             new Details(){  Name="OSN"},
-            //                             new Details(){  Name="StarzPlay"},
-
-            //                         },
-            //                        Order=1,//sf
-            //                        CTA="PredefinedSpecificPlan",
-            //                        ExtraDetails=JsonConvert.SerializeObject(extraForPredefinedPlan),
-
-            //                  }
-
-            //              },
-            //          },
-            //        // SingleBanner(DefaultBanner)
-            //          new DataContract.Card()
-            //           {
-            //               Order=2,
-            //               Shape="HorizontalCard",
-            //               CardList=new List<CardDetails>
-            //               {
-            //                   new CardDetails()
-            //                   {
-            //                       Type="DefaultBanner",
-            //                       ImageSize="Large",
-            //                       Title="Explore all plans",
-            //                       Description1 = "Choose any plan you want for your number.",
-            //                       CTA="Explore plans",
-            //                       Order=1,
-            //                   }
-
-            //               }
-            //    }
-            //    }
-            //};
-
-            #endregion
         }
-        async Task ParallelInvokeForChangePlanCardsAsync(int RegId, GetChangePlanCardsResponse getChangePlan, int numberCardTypeId, bool pre, bool num)
+        async Task ParallelInvokeForChangePlanCardsAsync(int RegId,int predefinedTypeId , GetChangePlanCardsResponse getChangePlan, int numberCardTypeId, bool pre, bool num)
         {
             Task plans, numbers;
-            plans = this.CallPredefinedService(RegId);
+            plans = this.GetPredefinedPlansListByProductCodesForChangePlansCards(RegId, getChangePlan,predefinedTypeId);
             numbers = this.GetAvailableNumbersAndVanityDetailsForChangePlanCards(RegId, getChangePlan, numberCardTypeId);
 
             await Task.WhenAll(pre ? plans : null, num ? numbers : null);
@@ -1783,11 +1014,11 @@ namespace LP.WSC.Micro.StoreFront.API
         private async Task<bool> GetAvailableNumbersAndVanityDetailsForChangePlanCards(int regId, GetChangePlanCardsResponse cards, int numberCardTypeId)
         {
             List<VanityNumbers> numberOfCardsForEachVanity = new List<VanityNumbers>();
-            var vanityList = cards.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == numberCardTypeId).Select(v => v.Vanity)).ToList();
+            var vanityList = cards.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == numberCardTypeId).Select(v => v.Vanity)).Distinct().ToList();
             numberOfCardsForEachVanity = vanityList.Select(x => new VanityNumbers()
             {
                 Vanity = x,
-                NumberOfCards = cards.Cards.Select(d => d.CardList.Where(v => v.Vanity == x)).Count(),
+                NumberOfCards = cards.Cards.Select(d => d.CardList.Where(v => v.CardTypeId == numberCardTypeId && v.Vanity == x)).Count(),
             }).ToList();
 
         // calling avaialble and vanity details
@@ -1858,109 +1089,45 @@ namespace LP.WSC.Micro.StoreFront.API
             if (isThereNumberCard)
                 GetVanityDetails(RegId);
 
-            ParallelInvokeForChangePlanCardsAsync(RegId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard);
+            ParallelInvokeForChangePlanCardsAsync(RegId, preCardTypeId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard);
 
             return new ChangePlanCardsResponse()
             {
                 Response = (new ValidationMsg())[ResponseCode.Success].Result,
-                Cards = cardsResponse.Cards.Select(card => new DataContract.Card()
+                Cards = cardsResponse.Cards.OrderBy(x => x.Order).Select(card => new DataContract.Card()
                 {
                     Shape = card.Shape,
                     Order = card.Order,
-                    CardList = card.CardList.Select(data => new CardDetails()
+                    CardList = card.CardList.OrderBy(x => x.Order).Select(detail => new CardDetails()
                     {
-                        CTA = string.IsNullOrEmpty(data.CTA) ? null : data.CTA,
-                        Description1 = String.IsNullOrEmpty(data.Description1) ? null : data.Description1,
-                        Description2 = String.IsNullOrEmpty(data.Description2) ? null : data.Description2,
-                        ImageSize = String.IsNullOrEmpty(data.ImageSize) ? null : data.ImageSize,
-                        PlanName = String.IsNullOrEmpty(data.PlanName) ? null : data.PlanName,
-                        ProductCode = data.ProductCode,
-                        Title = String.IsNullOrEmpty(data.Title) ? null : data.Title,
-                        PlanType = String.IsNullOrEmpty(data.PlanType) ? null : data.PlanType,
-                        Number = data.CardTypeId == (int)FriendiCardTypes.NumbersBanner || data.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(data.Vanity) : null,
-                        WebImage = data.WebImage,
-                        Type = data.CardType,
+                        Id = detail.Id,
+                        CTA = detail.CTA,
+                        Description1 = detail.Description1,
+                        Description2 = detail.Description2,
+                        ImageSize = detail.ImageSize,
+                        PlanName = detail.PlanName,
+                        eSIM = detail.eSIM.HasValue ? detail.eSIM.Value : (bool?)null,
+                        ProductCode = detail.ProductCode,
+                        Title = detail.Title,
+                        PlanType = detail.PlanType,
+                        Number = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(detail.Vanity) : null,
+                        Order = detail.Order,
+                        WebImage = detail.WebImage,
+                        Type = detail.CardType,
                         SimType = GetSimType(RegId),
-                        DigitalServices = data.NameListForDigitalServices?.Select(service => new Details() { Name = service }).ToList(),
-                        ExtraDetails = GetExtraDetails(data.CardTypeId, data.PlanName, data.Vanity),
+                        Offers = detail.Offers != null && detail.Offers.Count() > 0 ? detail.Offers.AsParallel().Select(offer => offer).ToList() : null,
+                        DigitalServices = detail.NameListForDigitalServices != null && detail.NameListForDigitalServices.Count() > 0 ? detail.NameListForDigitalServices?.AsParallel().Select(service => new Details() { Name = service }).ToList() : null,
+                        ExtraDetails = GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode),
                     }).ToList()
                 }).ToList()
             };
-            #region Stub
-            ExtraDetails extraForPredefinedPlan = new ExtraDetails()
-            {
-                Minutes = new Mesurment() { Value = 300000000, Unit = "milliseconds" },
-                GBs = new Mesurment() { Value = 85899345920, Unit = "milliseconds" },
-                SubscriptionPeriod = 30,
-                OriginalPrice = 215,
-                DiscountedPrice = 215,
-                DiscountPercentage = 0,
-                DiscountAmount = 0,
-                OfferDetails = new List<Details>
-                 {
-                        new Details(){  Name="Multi3M50Discount"},
-
-                 }
-
-
-            };
-            return new ChangePlanCardsResponse()
-            {
-                Response = (new ValidationMsg())[ResponseCode.Success].Result,
-
-                Cards = new List<DataContract.Card>()
-                                {
-                                     new DataContract.Card()
-                                                  {
-                                                      Order =1,
-                                                      Shape="HorizontalCard",
-                                                      CardList=new List<CardDetails>
-                                                      {
-                                                          new CardDetails()
-                                                          {
-                                                              //general values for store front
-                                                              Type="PredefinedPlanBanner",// store front
-                                                              PlanName="Super215New",//store front
-                                                              ImageSize="Small",
-                                                              WebImage =true,
-                                                                 DigitalServices=new List<Details>//sf
-                                                              {
-                                                                     new Details(){  Name="Anghami"},
-                                                                     new Details(){  Name="OSN"},
-                                                                     new Details(){  Name="StarzPlay"},
-
-                                                                 },
-                                                                Order=1,//sf
-                                                                CTA="PredefinedSpecificPlan",
-                                                                ExtraDetails=JsonConvert.SerializeObject(extraForPredefinedPlan),
-
-                                                          }
-
-                                                      }
-                                },
-                                     new DataContract.Card()
-                                                  {
-                                                      Order=2,
-                                                      Shape="HorizontalCard",
-                                                      CardList=new List<CardDetails>
-                                                      {
-                                                          new CardDetails()
-                                                          {
-                                                              //general values for store front
-                                                              Type="CustomizedPlanBanner",// store front
-                                                              Title="Create your custom plan",
-                                                              Description1="Create your custom plan",
-                                                              Description2="Create your custom plan",
-                                                              Order=1,
-
-                                                          }
-
-                                                      }
-
-                            }
-                }
-            };
-            #endregion
         }
+        public class SizeType
+        {
+            public string Type { set; get; }
+            public double Size { set; get; }
+        }
+
+        #endregion
     }
 }

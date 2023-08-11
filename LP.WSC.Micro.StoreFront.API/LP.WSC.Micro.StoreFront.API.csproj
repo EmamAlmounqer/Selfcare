@@ -251,6 +251,12 @@
     <None Include="Connected Services\PromotionService\PromotionService4.xsd">
       <SubType>Designer</SubType>
     </None>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelConfigurationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\StoreFrontReference\StoreFront.disco" />
     <None Include="Connected Services\StoreFrontReference\configuration91.svcinfo" />
     <None Include="Connected Services\StoreFrontReference\configuration.svcinfo" />

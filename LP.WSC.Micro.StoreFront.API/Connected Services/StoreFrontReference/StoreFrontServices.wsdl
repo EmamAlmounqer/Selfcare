@@ -183,6 +183,12 @@
   <wsdl:message name="IStoreFrontServices_GetWebHomePageCards_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetWebHomePageCardsResponse" />
   </wsdl:message>
+  <wsdl:message name="IStoreFrontServices_GetChannelConfigurations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetChannelConfigurations" />
+  </wsdl:message>
+  <wsdl:message name="IStoreFrontServices_GetChannelConfigurations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetChannelConfigurationsResponse" />
+  </wsdl:message>
   <wsdl:portType name="IStoreFrontServices">
     <wsdl:operation name="GetMainCategories">
       <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/GetMainCategories" message="tns:IStoreFrontServices_GetMainCategories_InputMessage" />
@@ -299,6 +305,10 @@
     <wsdl:operation name="GetWebHomePageCards">
       <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/GetWebHomePageCards" message="tns:IStoreFrontServices_GetWebHomePageCards_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IStoreFrontServices/GetWebHomePageCardsResponse" message="tns:IStoreFrontServices_GetWebHomePageCards_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetChannelConfigurations">
+      <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/GetChannelConfigurations" message="tns:IStoreFrontServices_GetChannelConfigurations_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IStoreFrontServices/GetChannelConfigurationsResponse" message="tns:IStoreFrontServices_GetChannelConfigurations_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IStoreFrontServices" type="tns:IStoreFrontServices">
@@ -557,6 +567,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetWebHomePageCards">
       <soap:operation soapAction="http://tempuri.org/IStoreFrontServices/GetWebHomePageCards" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetChannelConfigurations">
+      <soap:operation soapAction="http://tempuri.org/IStoreFrontServices/GetChannelConfigurations" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

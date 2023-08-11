@@ -14,7 +14,7 @@ namespace LP.StoreFront.Core.DataContract
         [OperationContract]
         GetMainCategoriesResponse GetMainCategories(int brandId);
         [OperationContract]
-        booleanResult AddMainCategory(MainCategoryRequest request);
+        AddResponse AddMainCategory(MainCategoryRequest request);
         [OperationContract]
         DeleteMainCategoriesResponse DeleteMainCategory(int mainCategoryId);
         [OperationContract]
@@ -33,7 +33,7 @@ namespace LP.StoreFront.Core.DataContract
         [OperationContract]
         GetSubCategoriesResponse GetSubCategories(int brandId);
         [OperationContract]
-        booleanResult AddSubCategory(SubCategoryRequest request);
+        AddResponse AddSubCategory(SubCategoryRequest request);
         [OperationContract]
         booleanResult UpdateSubCategory(SubCategoryRequest request);
         [OperationContract]
@@ -52,7 +52,7 @@ namespace LP.StoreFront.Core.DataContract
         [OperationContract]
         GetCardsResponse GetCards(int brandId);
         [OperationContract]
-        booleanResult AddCard(CardRequest request);
+        AddResponse AddCard(CardRequest request);
         [OperationContract]
         booleanResult UpdateCard(CardRequest request);
         [OperationContract]
@@ -71,6 +71,8 @@ namespace LP.StoreFront.Core.DataContract
         GetChangePlanCardsResponse GetChangePlanCards(int brandId);
         [OperationContract]
         GetWebHomePageCardsResponse GetWebHomePageCards(int brandId);
+        [OperationContract]
+        GetChannelConfigurationsResponse GetChannelConfigurations();
 
 
     }

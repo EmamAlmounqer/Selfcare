@@ -26,7 +26,7 @@
   <xs:element name="AddMainCategoryResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="AddMainCategoryResult" nillable="true" type="q3:booleanResult" />
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="AddMainCategoryResult" nillable="true" type="q3:AddResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -154,7 +154,7 @@
   <xs:element name="AddSubCategoryResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="AddSubCategoryResult" nillable="true" type="q17:booleanResult" />
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="AddSubCategoryResult" nillable="true" type="q17:AddResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -283,7 +283,7 @@
   <xs:element name="AddCardResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="AddCardResult" nillable="true" type="q31:booleanResult" />
+        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="AddCardResult" nillable="true" type="q31:AddResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -411,6 +411,18 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetWebHomePageCardsResult" nillable="true" type="q42:GetWebHomePageCardsResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetChannelConfigurations">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetChannelConfigurationsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetChannelConfigurationsResult" nillable="true" type="q43:GetChannelConfigurationsResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

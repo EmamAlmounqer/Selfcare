@@ -2,13 +2,20 @@
 using LP.WSC.Core.General;
 using LP.WSC.Core.Utilites;
 using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
+using RestSharp.Extensions;
 using StoreFront.DataAccess;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
+using System.Data.Entity.Core.Common.CommandTrees;
+using System.Data.SqlClient;
+using System.IO;
 using System.Linq;
+using System.Linq.Expressions;
 using System.ServiceModel;
-using Brands = LP.StoreFront.Core.DataContract.Brands;
+using System.Xml.Linq;
+using System.Xml.Serialization;
 using Channels = LP.StoreFront.Core.DataContract.Channels;
 
 namespace LP.Storefront.Core
@@ -18,7 +25,9 @@ namespace LP.Storefront.Core
     /// </summary>
     public class StoreFrontOperations
     {
-        #region channels and permissions
+        private static readonly string HomePageCardsSub = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Sub.WebHomePage")) ? "WebHomePage" : ConfigurationManager.AppSettings.Get("Sub.WebHomePage");
+        private static readonly string ChangePlanCardsSub = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Sub.ChangePlan")) ? "ChangePlan" : ConfigurationManager.AppSettings.Get("Sub.ChangePlan");
+            #region channels and permissions
         private static string Systems = System.Configuration.ConfigurationManager.AppSettings["Systems"];
         /// <summary>
         /// returns channel, system permission and system name
@@ -38,10 +47,10 @@ namespace LP.Storefront.Core
                 if (!systemPermission)
                     permission = false;
             }
-            else
-            {
-                permission = false;
-            }
+            //else
+            //{
+            //    permission = false;
+            //}
             if (OperationContext.Current.IncomingMessageHeaders.FindHeader("Channel", "http://tempuri.org") != -1)
                 channel = OperationContext.Current.IncomingMessageHeaders.GetHeader<string>("Channel", "http://tempuri.org");
 
@@ -93,9 +102,9 @@ namespace LP.Storefront.Core
         /// called by support tool to add new main category
         /// </summary>
         /// <param name="request">contains main category data</param>
-        public static booleanResult AddMainCategory(MainCategoryRequest request)
+        public static AddResponse AddMainCategory(MainCategoryRequest request)
         {
-            booleanResult response = new booleanResult();
+            AddResponse response = new AddResponse();
             Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
             if (!permissionAndChannel.Item2)
             {
@@ -126,6 +135,8 @@ namespace LP.Storefront.Core
                 };
                 db.MainCategories.Add(main);
                 db.SaveChanges();
+
+                response.Id = main.Id;
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
@@ -482,9 +493,9 @@ namespace LP.Storefront.Core
 
             }
         }
-        public static booleanResult AddSubCategory(SubCategoryRequest request)
+        public static AddResponse AddSubCategory(SubCategoryRequest request)
         {
-            booleanResult response = new booleanResult();
+            AddResponse response = new AddResponse();
             Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
             if (!permissionAndChannel.Item2)
             {
@@ -496,13 +507,17 @@ namespace LP.Storefront.Core
                 response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
                 return response;
             }
-            if (request.NumberOfCardsForApp <= 0 || request.NumberOfCardsForWeb <= 0)
+
+            if (request.Name == HomePageCardsSub || request.Name == ChangePlanCardsSub)
             {
-                response.Response = (new ValidationMsg())[ResponseCode.InvalidNumberOfCards].Result;
+                response.Response = (new ValidationMsg())[ResponseCode.CannotDoThisAction].Result;
                 return response;
             }
             using (SFEntities db = new SFEntities())
             {
+                int NumberOfWebCardsForEachSub= Convert.ToInt16(db.ChannelsConfiguration.Where(x => x.Key == "NumberOfCardsForEachSub" && x.ChannelId == (int)Channels.Web).FirstOrDefault().Value);
+                int NumberOfAppCardsForEachSub= Convert.ToInt16(db.ChannelsConfiguration.Where(x => x.Key == "NumberOfCardsForEachSub" && x.ChannelId == (int)Channels.App).FirstOrDefault().Value);
+                
                 SubCategories category = new SubCategories()
                 {
                     Name = request.Name,
@@ -511,11 +526,13 @@ namespace LP.Storefront.Core
                     IsCTAEnabled = request.IsCTAEnabled,
                     CTA = request.CTA,
                     DisplayInStoreFront = request.DisplayInStoreFront,
-                    NumberOfCardsForApp = request.NumberOfCardsForApp,
-                    NumberOfCardsForWeb = request.NumberOfCardsForWeb,
+                    NumberOfCardsForApp = request.NumberOfCardsForApp == 0 ? NumberOfAppCardsForEachSub : request.NumberOfCardsForApp,
+                    NumberOfCardsForWeb = request.NumberOfCardsForWeb == 0 ? NumberOfWebCardsForEachSub :  request.NumberOfCardsForWeb,
                 };
                 db.SubCategories.Add(category);
                 db.SaveChanges();
+
+                response.Id = category.Id;
             }
 
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -540,11 +557,6 @@ namespace LP.Storefront.Core
                 response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
                 return response;
             }
-            if (request.NumberOfCardsForApp <= 0 || request.NumberOfCardsForWeb <= 0)
-            {
-                response.Response = (new ValidationMsg())[ResponseCode.InvalidNumberOfCards].Result;
-                return response;
-            }
             using (SFEntities db = new SFEntities())
             {
                 SubCategories category = db.SubCategories.Where(x => x.Id == request.Id).FirstOrDefault();
@@ -553,14 +565,28 @@ namespace LP.Storefront.Core
                     response.Response = (new ValidationMsg())[ResponseCode.SubCategoryNotFound].Result;
                     return response;
                 }
+                if (request.Name == HomePageCardsSub || request.Name == ChangePlanCardsSub)
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.CannotDoThisAction].Result;
+                    return response;
+                }
+
+                if (category.Name == HomePageCardsSub || category.Name == ChangePlanCardsSub)
+                {
+                    category.NumberOfCardsForWeb = request.NumberOfCardsForWeb;
+                    db.SaveChanges();
+
+                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return response;
+                }
                 category.Name = request.Name;
                 category.BrandId = request.BrandId;
                 category.Description = request.Description;
                 category.IsCTAEnabled = request.IsCTAEnabled;
                 category.CTA = request.CTA;
                 category.DisplayInStoreFront = request.DisplayInStoreFront;
-                category.NumberOfCardsForApp = request.NumberOfCardsForApp;
-                category.NumberOfCardsForWeb = request.NumberOfCardsForWeb;
+                category.NumberOfCardsForApp = request.NumberOfCardsForApp == 0 ? Convert.ToInt16(db.ChannelsConfiguration.Where(x => x.Key == "NumberOfCardsForEachSub" && x.ChannelId == (int)Channels.App).FirstOrDefault().Value) : request.NumberOfCardsForApp;
+                category.NumberOfCardsForWeb = request.NumberOfCardsForWeb == 0 ? Convert.ToInt16(db.ChannelsConfiguration.Where(x => x.Key == "NumberOfCardsForEachSub" && x.ChannelId == (int)Channels.Web).FirstOrDefault().Value) : request.NumberOfCardsForWeb;
 
                 db.SaveChanges();
             }
@@ -587,6 +613,12 @@ namespace LP.Storefront.Core
                 if (sub == null)
                 {
                     response.Response = (new ValidationMsg())[ResponseCode.SubCategoryNotFound].Result;
+                    return response;
+                }
+
+                if (sub.Name == HomePageCardsSub || sub.Name == ChangePlanCardsSub)
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.CannotDoThisAction].Result;
                     return response;
                 }
                 sub.IsHidden = !sub.IsHidden;
@@ -651,6 +683,11 @@ namespace LP.Storefront.Core
                     response.Response = (new ValidationMsg())[ResponseCode.SubCategoryNotFound].Result;
                     return response;
                 }
+                if (subCategory.Name == HomePageCardsSub || subCategory.Name == ChangePlanCardsSub)
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.CannotDoThisAction].Result;
+                    return response;
+                }
                 subCategory.DeletionDate = DateTime.Now;
                 subCategory.IsDeleted = true;
 
@@ -703,6 +740,12 @@ namespace LP.Storefront.Core
                 if (subCategory == null)
                 {
                     response.Response = (new ValidationMsg())[ResponseCode.SubCategoryNotFound].Result;
+                    return response;
+                }
+
+                if (subCategory.Name == HomePageCardsSub || subCategory.Name == ChangePlanCardsSub)
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.CannotDoThisAction].Result;
                     return response;
                 }
                 subCategory.DeletionDate = null;
@@ -873,10 +916,10 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
-        public static booleanResult AddCard(CardRequest request)
+        public static AddResponse AddCard(CardRequest request)
         {
             // add iswebhomepagecard
-            booleanResult response = new booleanResult();
+            AddResponse response = new AddResponse();
             Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
             if (!permissionAndChannel.Item2)
             {
@@ -912,9 +955,9 @@ namespace LP.Storefront.Core
             using (SFEntities db = new SFEntities())
             {
                 // check on number of change plan cards
-                int maxNumberAllowedInChangePlan = Convert.ToInt32(db.ChannelsConfiguration.Where(x => x.BrandId == request.BrandId && x.ChannelId == request.ChannelId && x.Key == "MaxNumberAllowedInChangePlan").FirstOrDefault().Value);
+                int maxNumberAllowedInChangePlan = Convert.ToInt32(db.ChannelsConfiguration.Where(x => x.BrandId == request.BrandId && x.Key == "MaxNumberAllowedInChangePlan").FirstOrDefault().Value);
                 // not assume only single cards to be displayed
-                if (request.IsChangePlanCards)
+                if ((request.ChannelId == (int)Channels.Both || request.ChannelId == (int)Channels.App) && request.IsChangePlanCards)
                 {
                     int numberOfChangePlanCards = db.Cards.Where(x => x.IsChangePlanCard == true).Count();
                     if (numberOfChangePlanCards == maxNumberAllowedInChangePlan)
@@ -922,6 +965,7 @@ namespace LP.Storefront.Core
                         response.Response = (new ValidationMsg())[ResponseCode.YouExceedsMaxNumberOfChangePlanCards].Result;
                         return response;
                     }
+
                 }
                 Cards card = new Cards()
                 {
@@ -959,7 +1003,7 @@ namespace LP.Storefront.Core
                         DiscountedAmount = a.DiscountedAmount,
                         DiscountedPrice = a.DiscountedPrice,
                         DiscountedPercent = a.DiscountedPercent,
-                        OffersForCards = a.Offers != null ? a.Offers.Select(w => new OffersForCards() { OfferDetail = w }).ToList() : new List<OffersForCards>(),
+                        OffersForCards = a.Offers != null && a.Offers.Count() > 0 ? a.Offers.Select(w => new OffersForCards() { OfferDetail = w }).ToList() : null,
                         DigitalServicesForCards = a.DigitalServices != null && a.DigitalServices.Count() > 0 ? a.DigitalServices.Select(t => new DigitalServicesForCards() { DigitalServiceId = t }).ToList() : null,
                     }).ToList(),
                 };
@@ -973,8 +1017,39 @@ namespace LP.Storefront.Core
                     };
                     card.CardsOrdering.Add(cardsOrdering);
                 }
+                if (card.IsWebHomePageCard)
+                {
+                    SubCategories homeCardSub = db.SubCategories.Where(x => x.Name == HomePageCardsSub).FirstOrDefault();
+                    if (homeCardSub != null)
+                    {
+                        var orderList = db.CardsOrdering.Where(x => x.SubCategoryId == homeCardSub.Id).ToList();
+                        CardsOrdering cardsOrdering = new CardsOrdering()
+                        {
+                            SubCategoryId = homeCardSub.Id,
+                            Order = orderList != null && orderList.Count() > 0 ? orderList.Max(x => x.Order) + 1 : 1
+                        };
+                        card.CardsOrdering.Add(cardsOrdering);
+                    }
+                }
+                if (card.IsChangePlanCard)
+                {
+                    SubCategories changePlansCardSub = db.SubCategories.Where(x => x.Name == ChangePlanCardsSub).FirstOrDefault();
+                    if (changePlansCardSub != null)
+                    {
+                        var orderList = db.CardsOrdering.Where(x => x.SubCategoryId == changePlansCardSub.Id).ToList();
+                        CardsOrdering cardsOrdering = new CardsOrdering()
+                        {
+                            SubCategoryId = changePlansCardSub.Id,
+                            Order = orderList != null && orderList.Count() > 0 ? orderList.Max(x => x.Order) + 1 : 1
+                        };
+                        card.CardsOrdering.Add(cardsOrdering);
+                    }
+                }
                 Cards cardId = db.Cards.Add(card);
                 db.SaveChanges();
+
+
+                response.Id = cardId.Id;
             }
 
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1041,6 +1116,12 @@ namespace LP.Storefront.Core
                 db.DigitalServicesForCards.RemoveRange(digitalServicesForCardsList);
                 db.OffersForCards.RemoveRange(offersForCardsList);
                 db.CardDetails.RemoveRange(card.CardDetails);
+                if (!request.IsWebHomePageCards)
+                   db.CardsOrdering.Remove(card.CardsOrdering.Where(x => x.SubCategories.Name == HomePageCardsSub).FirstOrDefault());
+                
+                if (!request.IsChangePlanCards)
+                   db.CardsOrdering.Remove(card.CardsOrdering.Where(x => x.SubCategories.Name == ChangePlanCardsSub).FirstOrDefault());
+
                 db.SaveChanges();
 
                 card.BrandId = request.BrandId;
@@ -1050,6 +1131,7 @@ namespace LP.Storefront.Core
                 card.IsHidden = request.IsHidden;
                 card.ChannelId = request.ChannelId;
 
+               
                 card.CardDetails = request.CardDetailList.Select(a => new CardDetails()
                 {
                     ServiceIds = a.ServiceIds,
@@ -1091,6 +1173,34 @@ namespace LP.Storefront.Core
                         Order = orderList != null && orderList.Count() > 0 ? orderList.Max(x => x.Order) + 1 : 1
                     };
                     card.CardsOrdering.Add(cardsOrdering);
+                }
+                if (card.IsWebHomePageCard)
+                {
+                    SubCategories homeCardSub = db.SubCategories.Where(x => x.Name == HomePageCardsSub).FirstOrDefault();
+                    if (homeCardSub != null)
+                    {
+                        var orderList = db.CardsOrdering.Where(x => x.SubCategoryId == homeCardSub.Id).ToList();
+                        CardsOrdering cardsOrdering = new CardsOrdering()
+                        {
+                            SubCategoryId = homeCardSub.Id,
+                            Order = orderList != null && orderList.Count() > 0 ? orderList.Max(x => x.Order) + 1 : 1
+                        };
+                        card.CardsOrdering.Add(cardsOrdering);
+                    }
+                }
+                if (card.IsChangePlanCard)
+                {
+                    SubCategories changePlansCardSub = db.SubCategories.Where(x => x.Name == ChangePlanCardsSub).FirstOrDefault();
+                    if (changePlansCardSub != null)
+                    {
+                        var orderList = db.CardsOrdering.Where(x => x.SubCategoryId == changePlansCardSub.Id).ToList();
+                        CardsOrdering cardsOrdering = new CardsOrdering()
+                        {
+                            SubCategoryId = changePlansCardSub.Id,
+                            Order = orderList != null && orderList.Count() > 0 ? orderList.Max(x => x.Order) + 1 : 1
+                        };
+                        card.CardsOrdering.Add(cardsOrdering);
+                    }
                 }
                 db.SaveChanges();
             }
@@ -1259,46 +1369,49 @@ namespace LP.Storefront.Core
             using (SFEntities db = new SFEntities())
             {
                 int channelId = permissionAndChannel.Item1 == LP.StoreFront.Core.DataContract.Channels.Web.ToString() ? (int)LP.StoreFront.Core.DataContract.Channels.Web : (int)LP.StoreFront.Core.DataContract.Channels.App;
-                int maxNumberAllowedInChangePlan = Convert.ToInt32(db.ChannelsConfiguration.Where(x => x.BrandId == brandId && x.ChannelId == channelId && x.Key == "MaxNumberAllowedInChangePlan").FirstOrDefault().Value);
 
-                response.Cards = db.Cards.Where(x => !x.IsDeleted && !x.IsHidden && x.BrandId == brandId).Take(maxNumberAllowedInChangePlan).Select(x => new Card()
-                {
-                    Id = x.Id,
-                    CardShapeId = x.CardShapId,
-                    IsHidden = x.IsHidden,
-                    CardList = x.CardDetails.Select(q => new CardDetail()
+                SubCategories changePlanSub = db.SubCategories.Where(x => x.Name == ChangePlanCardsSub && x.BrandId == brandId).FirstOrDefault();
+                int maxNumberAllowedInChangePlan = channelId ==(int)Channels.Web ? changePlanSub.NumberOfCardsForWeb : changePlanSub.NumberOfCardsForApp;
+
+                response.Cards = changePlanSub
+                    .CardsOrdering.Where(x => !x.IsDeleted && !x.IsHidden && x.Cards.IsChangePlanCard && x.Cards.BrandId == brandId).OrderBy(x => x.Order)
+                    .Take(maxNumberAllowedInChangePlan)
+                    .Select(x => new Card()
                     {
-                        DiscountedAmount = q.DiscountedAmount,
-                        DiscountedPercent = q.DiscountedPercent,
-                        DiscountedPrice = q.DiscountedPrice,
                         Id = x.Id,
-                        IsWebImage = q.IsWebImage.Value,
-                        CTA = q.CTA,
-                        CardTypeId = q.CardTypeId,
-                        eSIM = q.IsEsim.Value,
-                        SubscriptionPerid = q.SubscriptionPeriod,
-                        Vanity = q.Vanity.Value,
-                        Description1 = q.Description1,
-                        Description2 = q.Description2,
-                        GBs = q.GBs,
-                        ImageSizeId = q.ImageSizeId,
-                        ImageSize = q.ImageSize.Size,
-                        CardType = q.CardTypes.Type,
-                        Minutes = q.Minutes,
-                        Number = q.Number,
-                        Order = q.Order.Value,
-                        PackCode = q.PackCode,
-                        PlanName = q.PlanName,
-                        Title = q.Title,
-                        ProductCode = q.ProductCode.Value,
-                        PlanType = q.PlanType,
-                        ServiceIds = q.ServiceIds,
-                        Price = q.Price.Value,
-                        Offers = q.OffersForCards.Select(w => w.OfferDetail).ToList(),
-                        DigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServiceId).ToList(),
-                        NameListForDigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServices.Service).ToList(),
-                    }).ToList()
-                }).ToList();
+                        CardShapeId = x.Cards.CardShapId,
+                        Shape=x.Cards.CardShapes.Shape,
+                        IsHidden = x.IsHidden,
+                        Order=x.Order,
+                        CardList = x.Cards.CardDetails.Select(q => new CardDetail()
+                        {
+                            DiscountedAmount = q.DiscountedAmount.HasValue ? q.DiscountedAmount : null,
+                            DiscountedPercent = q.DiscountedPercent.HasValue ? q.DiscountedPercent : null,
+                            DiscountedPrice = q.DiscountedPrice.HasValue ? q.DiscountedPrice : null,
+                            CardTypeId = q.CardTypeId,
+                            CardType = string.IsNullOrEmpty(q.CardTypes.Type) ? null : q.CardTypes.Type,
+                            CTA = String.IsNullOrEmpty(q.CTA) ? null : q.CTA,
+                            eSIM = q.IsEsim.HasValue ? q.IsEsim.Value : (bool?)null,
+                            SubscriptionPerid = q.SubscriptionPeriod.HasValue ? q.SubscriptionPeriod : null,
+                            Vanity = q.Vanity.HasValue ? q.Vanity.Value : default,
+                            Description1 = !string.IsNullOrEmpty(q.Description1) ? q.Description1 : null,
+                            Description2 = !string.IsNullOrEmpty(q.Description2) ? q.Description1 : null,
+                            GBs = q.GBs.HasValue ? q.GBs : null,
+                            ImageSize = q.ImageSize.Size,
+                            Minutes = q.Minutes.HasValue ? q.Minutes : null,
+                            Number = string.IsNullOrEmpty(q.Number) ? null : q.Number,
+                            Order = q.Order.Value,
+                            WebImage = q.IsWebImage.HasValue ? q.IsWebImage.Value : (bool?)null,//***
+                            PackCode = String.IsNullOrEmpty(q.PackCode) ? null : q.PackCode,
+                            PlanName = String.IsNullOrEmpty(q.PlanName) ? null : q.PlanName,
+                            Title = String.IsNullOrEmpty(q.Title) ? null : q.Title,
+                            ProductCode = q.ProductCode.Value,
+                            PlanType = string.IsNullOrEmpty(q.PlanType) ? null : q.PlanType,
+                            Price = q.Price.HasValue ? q.Price : null,
+                            Offers = q.OffersForCards.Select(m => m.OfferDetail).ToList(),
+                            NameListForDigitalServices = q.DigitalServicesForCards.Select(m => m.DigitalServices.Service).ToList(),
+                        }).ToList()
+                    }).ToList();
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
@@ -1330,46 +1443,48 @@ namespace LP.Storefront.Core
             }
             using (SFEntities db = new SFEntities())
             {
-                int webHomePageCardsNumber = Convert.ToInt32(db.ChannelsConfiguration.Where(x => x.BrandId == brandId && x.Key == "WebHomePageCardsNumber").FirstOrDefault().Value);
-                response.Cards = db.Cards.Where(x => !x.IsDeleted && !x.IsHidden && x.IsWebHomePageCard && x.BrandId == brandId).Take(webHomePageCardsNumber).Select(x => new Card()
-                {
-                    Id = x.Id,
-                    CardShapeId = x.CardShapId,
-                    Shape = x.CardShapes.Shape,
-                    IsHidden = x.IsHidden,
-                    CardList = x.CardDetails.Select(q => new CardDetail()
+                SubCategories home =  db.SubCategories.Where(x => x.Name == HomePageCardsSub && x.BrandId == brandId).FirstOrDefault();
+                int webHomePageCardsNumber = home.NumberOfCardsForWeb;
+
+                response.Cards = home
+                    .CardsOrdering.Where(x => !x.IsDeleted && !x.IsHidden && x.Cards.IsWebHomePageCard && x.Cards.BrandId == brandId).OrderBy(x => x.Order)
+                    .Take(webHomePageCardsNumber)
+                    .Select(x => new Card()
                     {
-                        DiscountedAmount = q.DiscountedAmount,
-                        DiscountedPercent = q.DiscountedPercent,
-                        DiscountedPrice = q.DiscountedPrice,
                         Id = x.Id,
-                        IsWebImage = q.IsWebImage.Value,
-                        CTA = q.CTA,
-                        CardTypeId = q.CardTypeId,
-                        eSIM = q.IsEsim.Value,
-                        SubscriptionPerid = q.SubscriptionPeriod,
-                        Vanity = q.Vanity.Value,
-                        Description1 = q.Description1,
-                        Description2 = q.Description2,
-                        GBs = q.GBs,
-                        ImageSizeId = q.ImageSizeId,
-                        ImageSize = q.ImageSize.Size,
-                        CardType = q.CardTypes.Type,
-                        Minutes = q.Minutes,
-                        Number = q.Number,
-                        Order = q.Order.Value,
-                        PackCode = q.PackCode,
-                        PlanName = q.PlanName,
-                        Title = q.Title,
-                        ProductCode = q.ProductCode.Value,
-                        PlanType = q.PlanType,
-                        ServiceIds = q.ServiceIds,
-                        Price = q.Price.Value,
-                        Offers = q.OffersForCards.Select(w => w.OfferDetail).ToList(),
-                        DigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServiceId).ToList(),
-                        NameListForDigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServices.Service).ToList(),
-                    }).ToList()
-                }).ToList();
+                        Order = x.Order,
+                        CardShapeId = x.Cards.CardShapId,
+                        Shape = x.Cards.CardShapes.Shape,
+                        CardList = x.Cards.CardDetails.Where(b => !b.IsDeleted && !b.IsHidden).OrderBy(v=>v.Order).Select(q => new CardDetail()
+                        {
+                            
+                            DiscountedAmount = q.DiscountedAmount.HasValue ? q.DiscountedAmount : null,
+                            DiscountedPercent = q.DiscountedPercent.HasValue? q.DiscountedPercent:null,
+                            DiscountedPrice = q.DiscountedPrice.HasValue ? q.DiscountedPrice : null,
+                            CardTypeId = q.CardTypeId,
+                            CardType = string.IsNullOrEmpty(q.CardTypes.Type) ? null : q.CardTypes.Type,
+                            CTA = String.IsNullOrEmpty(q.CTA) ? null : q.CTA,
+                            eSIM = q.IsEsim.HasValue ? q.IsEsim.Value : (bool?)null,
+                            SubscriptionPerid = q.SubscriptionPeriod.HasValue ? q.SubscriptionPeriod : null,
+                            Vanity = q.Vanity.HasValue ? q.Vanity.Value : default,
+                            Description1 = !string.IsNullOrEmpty(q.Description1) ? q.Description1 : null,
+                            Description2 = !string.IsNullOrEmpty(q.Description2) ? q.Description1 : null,
+                            GBs = q.GBs.HasValue ? q.GBs : null,
+                            ImageSize = q.ImageSize.Size,
+                            Minutes = q.Minutes.HasValue ? q.Minutes : null,
+                            Number = string.IsNullOrEmpty(q.Number) ? null : q.Number,
+                            Order = q.Order.Value,
+                            IsWebImage = q.IsWebImage.HasValue ? q.IsWebImage.Value : (bool?)null,//***
+                            PackCode = String.IsNullOrEmpty(q.PackCode) ? null : q.PackCode,
+                            PlanName = String.IsNullOrEmpty(q.PlanName) ? null : q.PlanName,
+                            Title = String.IsNullOrEmpty(q.Title) ? null : q.Title,
+                            ProductCode = q.ProductCode.Value,
+                            PlanType = string.IsNullOrEmpty(q.PlanType) ? null : q.PlanType,
+                            Price = q.Price.HasValue ? q.Price : null,
+                            Offers = q.OffersForCards.Select(m => m.OfferDetail).ToList(),
+                            NameListForDigitalServices = q.DigitalServicesForCards.Select(m => m.DigitalServices.Service).ToList(),
+                        }).ToList()
+                    }).ToList();
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
@@ -1459,7 +1574,7 @@ namespace LP.Storefront.Core
             }
 
 
-            bool isSupportTool = permissionAndChannel.Item3 == StoreFront.Core.DataContract.Systems.SelfCare.ToString() ? false : true;
+            bool isSupportTool = permissionAndChannel.Item3 != StoreFront.Core.DataContract.Systems.SelfCare.ToString();
 
 
             // when the call by SelfCare number of cards will depend on channel
@@ -1467,11 +1582,88 @@ namespace LP.Storefront.Core
 
             using (SFEntities db = new SFEntities())
             {
+                var result = db.Database.SqlQuery<StoreFrontTree_Result2>("exec StoreFrontTree @ChannelId,@BrandId,@IsSupportTool WITH RECOMPILE ", new SqlParameter("ChannelId", channelId), new SqlParameter("BrandId", brandId), new SqlParameter("IsSupportTool", isSupportTool)).ToList();
+
+                response.List = result.Where(x => x.IsMain.HasValue && x.IsMain.Value).Select(x => new Tree.MainCategory()
+                {
+                    Id = x.Main_Id.Value,
+                    Name = x.Main_Name,
+                    BrandId = x.Main_BrandId.Value,
+                    DeeplLink = x.Main_DeepLink,
+                    DisplayInStoreFront = x.Main_DisplayInStoreFront.Value,
+                    Order = x.Main_Order.Value,
+                    IsHidden = x.Main_IsHidden.Value,
+                    DeletionDate = x.Main_DeletionDate,
+                    IsDeleted = x.Main_IsDeleted.Value,
+                    SubCategoryList = result.Where(v => v.IsSub.HasValue && v.IsSub.Value && v.Sub_MainCategoryId.HasValue && v.Sub_MainCategoryId.Value == x.Main_Id.Value).Select(y => new Tree.SubCategory()
+                    {
+                        Id = y.Sub_Id.Value,
+                        CTA = y.Sub_CTA,
+                        IsCTAEnabled = y.Sub_IsCTAEnabled.Value,
+                        DisplayInStoreFront = y.Sub_DisplayInStoreFront.Value,
+                        BrandId = y.Sub_BrandId.Value,
+                        DeletionDate = y.Sub_DeletionDate,
+                        Description = y.Sub_Description,
+                        IsDeleted = y.Sub_IsDeleted.Value,
+                        IsHidden = y.Sub_IsHidden.Value,
+                        Name = y.Sub_Name,
+                        NumberOfCardsForApp = y.Sub_NumberOfCardsForApp.Value,
+                        NumberOfCardsForWeb = y.Sub_NumberOfCardsForWeb.Value,
+                        Order = y.Sub_Order.HasValue ? y.Sub_Order.Value : 0,
+                        Cards = result
+                        .Where(r => r.IsCard.HasValue && r.IsCard.Value && r.Card_Id.HasValue
+                        && r.Card_SubCategoryId.HasValue && y.Sub_Id.HasValue && r.Card_SubCategoryId.Value == y.Sub_Id.Value)
+                        .Select(a => new Tree.Cards()
+                        {
+                            Id = a.Card_Id.HasValue ? a.Card_Id.Value : 0,
+                            CardShapeId = a.Card_ShapId.HasValue ? a.Card_ShapId.Value : 0,
+                            CardShape = !String.IsNullOrEmpty(a.Card_Shape) ? a.Card_Shape : null,
+                            Order = a.Card_Order.HasValue ? a.Card_Order.Value : 0,
+                            IsHidden = a.Card_IsHidden.HasValue ? a.Card_IsHidden.Value : false,
+                            IsDeleted = a.Card_IsDeleted.HasValue ? a.Card_IsDeleted.Value : false,
+                            DeletionDate = a.Card_DeletionDate.HasValue ? a.Card_DeletionDate.Value : DateTime.Now,
+
+                            CardList = result.Where(b => b.IsDetail.HasValue && b.IsDetail.Value
+                            && b.Detail_Id.HasValue && b.Detail_CardId.Value == a.Card_Id.Value).Select(q => new Tree.CardDetail()
+                            {
+                                Id = q.Detail_Id.HasValue ? q.Detail_Id.Value : 0,
+                                Type = string.IsNullOrEmpty(q.Detail_CardType) ? null : q.Detail_CardType,
+                                WebImage = q.Detail_IsWebImage.HasValue ? q.Detail_IsWebImage.Value : (bool?)null,
+                                CTA = q.Detail_CTA,
+                                CardTypeId = q.Detail_CardTypeId.HasValue ? q.Detail_CardTypeId.Value : 0,
+                                eSIM = q.Detail_IsEsim.HasValue ? q.Detail_IsEsim.Value : (bool?)null,
+                                SubscriptionPerid = q.Detail_SubscriptionPeriod.HasValue ? q.Detail_SubscriptionPeriod : default,
+                                Vanity = q.Detail_Vanity.HasValue ? q.Detail_Vanity.Value : default,
+                                Description1 = q.Detail_Description1,
+                                Description2 = q.Detail_Description2,
+                                GBs = q.Detail_GBs.HasValue ? q.Detail_GBs : null,
+                                ImageSizeId = q.Detail_ImageSizeId.HasValue ? q.Detail_ImageSizeId.Value : (int?)null,
+                                ImageSize = string.IsNullOrEmpty(q.Detail_ImageSize)? null : q.Detail_ImageSize,
+                                Minutes = q.Detail_Minutes.HasValue ? q.Detail_Minutes : null,
+                                Number = q.Detail_Number,
+                                Order = q.Detail_Order.HasValue ? q.Detail_Order.Value : default,
+                                IsWebImage = q.Detail_IsWebImage.HasValue && q.Detail_IsWebImage.Value,
+                                PackCode = q.Detail_PackCode,
+                                PlanName = q.Detail_PlanName,
+                                Title = q.Detail_Title,
+                                ProductCode = q.Detail_ProductCode.HasValue ? q.Detail_ProductCode.Value : default,
+                                PlanType = q.Detail_PlanType,
+                                ServiceIds = q.Detail_ServiceIds,
+                                Price = q.Detail_Price.HasValue ? q.Detail_Price.Value : (decimal?)null,
+                                Offers = result.Where(n => n.IsOffer.HasValue && n.IsOffer.Value && n.Offer_CardDetailId == q.Detail_Id).Select(m => m.Offer).ToList(),
+                                DigitalServices = result.Where(n => n.IsService.HasValue && n.IsService.Value && n.Service_CardDetailId == q.Detail_Id).Select(m => m.Service_Id.Value).ToList(),
+                                NameListForDigitalServices = result.Where(n => n.IsService.HasValue && n.IsService.Value && n.Service_CardDetailId == q.Detail_Id).Select(m => m.Service).ToList(),
+                            }).ToList()
+
+                        }).ToList()
+                    }).ToList()
+                }).ToList();
+
                 var main = db.MainCategories.Where(x => x.BrandId == brandId);
-                if (!isSupportTool)
-                    main = main.Where(x => !x.IsDeleted && !x.IsHidden && x.DisplayInStoreFront);
+                //if (!isSupportTool)
+                //    main = main.Where(x => !x.IsDeleted && !x.IsHidden && x.DisplayInStoreFront);
                 #region one statement
-                //response.List = main.Where(x => x.BrandId == brandId || x.BrandId == (int)StoreFront.Core.DataContract.Brands.Both).OrderBy(x => x.Order).Select(x => new Tree.MainCategory()
+                //var a= db.MainCategories.Where(x => x.BrandId == brandId).OrderBy(x => x.Order).Select(x => new Tree.MainCategory()
                 //{
                 //    Id = x.Id,
                 //    Name = x.Name,
@@ -1496,152 +1688,160 @@ namespace LP.Storefront.Core
                 //        Name = y.SubCategories.Name,
                 //        NumberOfCardsForApp = y.SubCategories.NumberOfCardsForApp,
                 //        NumberOfCardsForWeb = y.SubCategories.NumberOfCardsForWeb,
-                //        Cards = y.SubCategories.CardsOrdering.Where(r => r.IsDeleted == false).OrderBy(a => y.Order).TakeWhile(n=>n.Id<= y.SubCategories.NumberOfCardsForWeb).Select(a => new Tree.Cards()
+
+                //        Cards = y.SubCategories.CardsOrdering.Where(r => r.IsDeleted == false)
+                //        .Select(ra => new Tree.Cards()
                 //        {
-                //            Id = a.Id,
-                //            CardShapeId = a.Cards.CardShapId,
-                //            Order = a.Order,
-                //            IsHidden = a.Cards.IsHidden,
-                //            IsDeleted = a.IsDeleted,
-                //            DeletionDate = a.DeletionDate.HasValue ? a.DeletionDate.Value : DateTime.MinValue,
-                //            //CardList = a.Cards.CardDetails.Select(q => new CardDetail()
-                //            //{
-                //            //    WebImage = q.IsWebImage.Value,
-                //            //    CTA = q.CTA,
-                //            //    CardTypeId = q.CardTypeId,
-                //            //    eSIM = q.IsEsim.Value,
-                //            //    SubscriptionPerid = q.SubscriptionPeriod,
-                //            //    Vanity = q.Vanity.Value,
-                //            //    Description1 = q.Description1,
-                //            //    Description2 = q.Description2,
-                //            //    GBs = q.GBs,
-                //            //    ImageSizeId = q.ImageSizeId,
-                //            //    Minutes = q.Minutes,
-                //            //    Number = q.Number,
-                //            //    Order = q.Order.Value,
-                //            //    IsWebImage = q.IsWebImage.Value,
-                //            //    PackCode = q.PackCode,
-                //            //    PlanName = q.PlanName,
-                //            //    Title = q.Title,
-                //            //    ProductCode = q.ProductCode.Value,
-                //            //    PlanType = q.PlanType,
-                //            //    ServiceIds = q.ServiceIds,
-                //            //    Price = q.Price.Value,
-                //            //    DigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServiceId).ToList(),
-                //            //}).ToList()
-                //        }).ToList()
-                //    }).ToList()
-                //}).ToList();
+                //            Id = ra.Id,
+                //            CardShapeId = ra.Cards.CardShapId,
+                //            Order = ra.Order,
+                //            IsHidden = ra.Cards.IsHidden,
+                //            IsDeleted = ra.IsDeleted,
+                //            DeletionDate = ra.DeletionDate.HasValue ? ra.DeletionDate.Value : DateTime.MinValue,
+                //            CardList = ra.Cards.CardDetails.Select(q => new Tree.CardDetail()
+                //            {
+                //                WebImage = q.IsWebImage.Value,
+                //                CTA = q.CTA,
+                //                CardTypeId = q.CardTypeId,
+                //                eSIM = q.IsEsim.Value,
+                //                SubscriptionPerid = q.SubscriptionPeriod,
+                //                Vanity = q.Vanity.Value,
+                //                Description1 = q.Description1,
+                //                Description2 = q.Description2,
+                //                GBs = q.GBs,
+                //                ImageSizeId = q.ImageSizeId,
+                //                Minutes = q.Minutes,
+                //                Number = q.Number,
+                //                Order = q.Order.Value,
+                //                IsWebImage = q.IsWebImage.Value,
+                //                PackCode = q.PackCode,
+                //                PlanName = q.PlanName,
+                //                Title = q.Title,
+                //                ProductCode = q.ProductCode.Value,
+                //                PlanType = q.PlanType,
+                //                ServiceIds = q.ServiceIds,
+                //                Price = q.Price.Value,
+                //               // DigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServiceId).AsQueryable(),
+                //            }).AsQueryable().Take(y.SubCategories.NumberOfCardsForApp)
+
+                //        }).AsQueryable()
+                //    }).AsQueryable()
+                //}).AsQueryable();
+
+                //var b = a.ToList();
+                //var sublist= db.SubCategoryOrdering.Where(x=>a.Select(b=>b.SubCategoryList.Select(v=>v.Id).Any(n=>x.SubCategoryId)))
+                //a =a.Select(v=>v.SubCategoryList.Select(n=>n.Cards.ForEach(v=>v.ta)))
                 #endregion
                 #region
 
-                List<Tree.MainCategory> mainCategoryList = new List<Tree.MainCategory>();
+                //List<Tree.MainCategory> mainCategoryList = new List<Tree.MainCategory>();
 
-                foreach (var mainCategoryData in main.OrderBy(x => x.Order))
-                {
-                    Tree.MainCategory mainCategory = new Tree.MainCategory();
-                    mainCategory.Id = mainCategoryData.Id;
-                    mainCategory.Name = mainCategoryData.Name;
-                    mainCategory.BrandId = mainCategoryData.BrandId;
-                    mainCategory.DeeplLink = mainCategoryData.DeepLink;
-                    mainCategory.DisplayInStoreFront = mainCategoryData.DisplayInStoreFront;
-                    mainCategory.Order = mainCategoryData.Order;
-                    mainCategory.IsHidden = mainCategoryData.IsHidden;
-                    mainCategory.DeletionDate = mainCategoryData.DeletionDate;
-                    mainCategory.IsDeleted = mainCategoryData.IsDeleted;
+                //foreach (var mainCategoryData in main.OrderBy(x => x.Order))
+                //{
+                //    Tree.MainCategory mainCategory = new Tree.MainCategory();
+                //    mainCategory.Id = mainCategoryData.Id;
+                //    mainCategory.Name = mainCategoryData.Name;
+                //    mainCategory.BrandId = mainCategoryData.BrandId;
+                //    mainCategory.DeeplLink = mainCategoryData.DeepLink;
+                //    mainCategory.DisplayInStoreFront = mainCategoryData.DisplayInStoreFront;
+                //    mainCategory.Order = mainCategoryData.Order;
+                //    mainCategory.IsHidden = mainCategoryData.IsHidden;
+                //    mainCategory.DeletionDate = mainCategoryData.DeletionDate;
+                //    mainCategory.IsDeleted = mainCategoryData.IsDeleted;
 
-                    List<Tree.SubCategory> subCategoryList = new List<Tree.SubCategory>();
+                //    List<Tree.SubCategory> subCategoryList = new List<Tree.SubCategory>();
 
-                    var subCategoryOrderingData = mainCategoryData.SubCategoryOrdering
-                        .Where(x =>
-                         !isSupportTool ? !x.IsHidden && !x.IsDeleted && (x.SubCategories.BrandId == brandId || x.SubCategories.BrandId == (int)LP.StoreFront.Core.DataContract.Brands.Both) : x.SubCategories.BrandId == brandId || x.SubCategories.BrandId == (int)LP.StoreFront.Core.DataContract.Brands.Both
-                        );
-                    foreach (var subCategoryData in subCategoryOrderingData)
-                    {
-                        Tree.SubCategory subCategory = new Tree.SubCategory();
-                        subCategory.Id = subCategoryData.SubCategoryId;
-                        subCategory.CTA = subCategoryData.SubCategories.CTA;
-                        subCategory.IsCTAEnabled = subCategoryData.SubCategories.IsCTAEnabled;
-                        subCategory.DisplayInStoreFront = subCategoryData.SubCategories.DisplayInStoreFront;
-                        subCategory.BrandId = subCategoryData.SubCategories.BrandId;
-                        subCategory.DeletionDate = subCategoryData.SubCategories.DeletionDate;
-                        subCategory.Description = subCategoryData.SubCategories.Description;
-                        subCategory.IsDeleted = subCategoryData.SubCategories.IsDeleted;
-                        subCategory.IsHidden = subCategoryData.SubCategories.IsHidden;
-                        subCategory.Name = subCategoryData.SubCategories.Name;
-                        subCategory.Order = subCategoryData.Order;
-                        subCategory.NumberOfCardsForApp = subCategoryData.SubCategories.NumberOfCardsForApp;
-                        subCategory.NumberOfCardsForWeb = subCategoryData.SubCategories.NumberOfCardsForWeb;
+                //    var subCategoryOrderingData = mainCategoryData.SubCategoryOrdering
+                //        .Where(x =>
+                //         !isSupportTool ? !x.IsHidden && !x.IsDeleted && (x.SubCategories.BrandId == brandId || x.SubCategories.BrandId == (int)LP.StoreFront.Core.DataContract.Brands.Both) : x.SubCategories.BrandId == brandId || x.SubCategories.BrandId == (int)LP.StoreFront.Core.DataContract.Brands.Both
+                //        );
+                //    foreach (var subCategoryData in subCategoryOrderingData)
+                //    {
+                //        Tree.SubCategory subCategory = new Tree.SubCategory();
+                //        subCategory.Id = subCategoryData.SubCategoryId;
+                //        subCategory.CTA = subCategoryData.SubCategories.CTA;
+                //        subCategory.IsCTAEnabled = subCategoryData.SubCategories.IsCTAEnabled;
+                //        subCategory.DisplayInStoreFront = subCategoryData.SubCategories.DisplayInStoreFront;
+                //        subCategory.BrandId = subCategoryData.SubCategories.BrandId;
+                //        subCategory.DeletionDate = subCategoryData.SubCategories.DeletionDate;
+                //        subCategory.Description = subCategoryData.SubCategories.Description;
+                //        subCategory.IsDeleted = subCategoryData.SubCategories.IsDeleted;
+                //        subCategory.IsHidden = subCategoryData.SubCategories.IsHidden;
+                //        subCategory.Name = subCategoryData.SubCategories.Name;
+                //        subCategory.Order = subCategoryData.Order;
+                //        subCategory.NumberOfCardsForApp = subCategoryData.SubCategories.NumberOfCardsForApp;
+                //        subCategory.NumberOfCardsForWeb = subCategoryData.SubCategories.NumberOfCardsForWeb;
 
-                        int numberOfCards = !isSupportTool && channelId == (int)LP.StoreFront.Core.DataContract.Channels.Web ? subCategory.NumberOfCardsForWeb : subCategory.NumberOfCardsForApp;
+                //        int numberOfCards = !isSupportTool && channelId == (int)LP.StoreFront.Core.DataContract.Channels.Web ? subCategory.NumberOfCardsForWeb : subCategory.NumberOfCardsForApp;
 
-                        List<Tree.Cards> cardList = new List<Tree.Cards>();
+                //        List<Tree.Cards> cardList = new List<Tree.Cards>();
 
-                        var subCategoriesData = subCategoryData.SubCategories.CardsOrdering
-                            .Where(x =>
-                                                    x.Cards.ChannelId == (int)Channels.Both ? x.Cards.ChannelId == (int)Channels.Both || x.Cards.ChannelId == (int)Channels.App || x.Cards.ChannelId == (int)Channels.Web : x.Cards.ChannelId == channelId
-                            &&
-                         !isSupportTool ? !x.Cards.IsHidden && !x.IsDeleted && x.Cards.BrandId == brandId : (!x.Cards.IsHidden || x.Cards.IsHidden) && (!x.IsDeleted || x.IsDeleted) && (x.Cards.ChannelId == (int)Channels.Both ? x.Cards.ChannelId == (int)Channels.Both || x.Cards.ChannelId == (int)Channels.App || x.Cards.ChannelId == (int)Channels.Web : x.Cards.ChannelId == channelId
-                            )
-                            ).OrderBy(m => m.Order).Take(numberOfCards);
+                //        var subCategoriesData = subCategoryData.SubCategories.CardsOrdering
+                //            .Where(x =>
+                //                                    x.Cards.ChannelId == (int)Channels.Both ? x.Cards.ChannelId == (int)Channels.Both || x.Cards.ChannelId == (int)Channels.App || x.Cards.ChannelId == (int)Channels.Web : x.Cards.ChannelId == channelId
+                //            &&
+                //         !isSupportTool ? !x.Cards.IsHidden && !x.IsDeleted && x.Cards.BrandId == brandId : (!x.Cards.IsHidden || x.Cards.IsHidden) && (!x.IsDeleted || x.IsDeleted) && (x.Cards.ChannelId == (int)Channels.Both ? x.Cards.ChannelId == (int)Channels.Both || x.Cards.ChannelId == (int)Channels.App || x.Cards.ChannelId == (int)Channels.Web : x.Cards.ChannelId == channelId
+                //            )
+                //            ).OrderBy(m => m.Order).Take(numberOfCards);
 
-                        foreach (var cardData in subCategoriesData)
-                        {
-                            Tree.Cards card = new Tree.Cards();
+                //        foreach (var cardData in subCategoriesData)
+                //        {
+                //            Tree.Cards card = new Tree.Cards();
 
-                            card.Id = cardData.Id;
-                            card.CardShapeId = cardData.Cards.CardShapId;
-                            card.CardShape = cardData.Cards.CardShapes.Shape;
-                            card.Order = cardData.Order;
-                            card.IsHidden = cardData.Cards.IsHidden;
-                            card.IsDeleted = cardData.IsDeleted;
-                            card.ChannelId = cardData.Cards.ChannelId;
+                //            card.Id = cardData.Id;
+                //            card.CardShapeId = cardData.Cards.CardShapId;
+                //            card.CardShape = cardData.Cards.CardShapes.Shape;
+                //            card.Order = cardData.Order;
+                //            card.IsHidden = cardData.Cards.IsHidden;
+                //            card.IsDeleted = cardData.IsDeleted;
+                //            card.ChannelId = cardData.Cards.ChannelId;
 
-                            card.DeletionDate = cardData.DeletionDate.HasValue ? cardData.DeletionDate.Value : DateTime.MinValue;
-                            card.CardList = cardData.Cards.CardDetails
-                                .Where(v => !isSupportTool ? !v.IsHidden && !v.IsDeleted : (v.IsHidden == false || v.IsHidden == true) && (v.IsDeleted == false || v.IsDeleted == true)
+                //            card.DeletionDate = cardData.DeletionDate.HasValue ? cardData.DeletionDate.Value : DateTime.MinValue;
+                //            card.CardList = cardData.Cards.CardDetails
+                //                .Where(v => !isSupportTool ? !v.IsHidden && !v.IsDeleted : (v.IsHidden == false || v.IsHidden == true) && (v.IsDeleted == false || v.IsDeleted == true)
 
-                                )
-                                .Select(q => new Tree.CardDetail()
-                                {
-                                    WebImage = q.IsWebImage.Value,
-                                    CTA = q.CTA,
-                                    CardTypeId = q.CardTypeId,
-                                    eSIM = q.IsEsim.Value,
-                                    SubscriptionPerid = q.SubscriptionPeriod,
-                                    Vanity = q.Vanity.Value,
-                                    Description1 = String.IsNullOrEmpty(q.Description1) ? null : q.Description1,
-                                    Description2 = String.IsNullOrEmpty(q.Description2) ? null : q.Description2,
-                                    GBs = q.GBs,
-                                    ImageSizeId = q.ImageSizeId,
-                                    ImageSize = q.ImageSize == null ? null : q.ImageSize.Size,
-                                    Minutes = q.Minutes,
-                                    Number = String.IsNullOrEmpty(q.Number) ? null : q.Number,
-                                    Order = q.Order.Value,
-                                    IsWebImage = q.IsWebImage.Value,
-                                    PackCode = q.PackCode,
-                                    PlanName = String.IsNullOrEmpty(q.PlanName) ? null : q.PlanName,
-                                    Title = String.IsNullOrEmpty(q.Title) ? null : q.Title,
-                                    ProductCode = q.ProductCode.Value,
-                                    PlanType = String.IsNullOrEmpty(q.PlanType) ? null : q.PlanType,
-                                    ServiceIds = q.ServiceIds,
-                                    Price = q.Price,
-                                    Type = q.CardTypes.Type,
-                                    DigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServiceId).ToList(),
-                                    Offers = q.OffersForCards.Select(c => c.OfferDetail).ToList(),
-                                    NameListForDigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServices.Service).ToList()
-                                }).ToList();
-                            cardList.Add(card);
-                        }
-                        subCategory.Cards = cardList;
-                        subCategoryList.Add(subCategory);
-                    }
-                    mainCategory.SubCategoryList = subCategoryList;
+                //                )
+                //                .Select(q => new Tree.CardDetail()
+                //                {
+                //                    Id = q.Id,
+                //                    WebImage = q.IsWebImage.Value,
+                //                    CTA = q.CTA,
+                //                    CardTypeId = q.CardTypeId,
+                //                    eSIM = q.IsEsim.Value,
+                //                    SubscriptionPerid = q.SubscriptionPeriod,
+                //                    Vanity = q.Vanity.Value,
+                //                    Description1 = String.IsNullOrEmpty(q.Description1) ? null : q.Description1,
+                //                    Description2 = String.IsNullOrEmpty(q.Description2) ? null : q.Description2,
+                //                    GBs = q.GBs,
+                //                    ImageSizeId = q.ImageSizeId,
+                //                    ImageSize = q.ImageSize == null ? null : q.ImageSize.Size,
+                //                    Minutes = q.Minutes,
+                //                    Number = String.IsNullOrEmpty(q.Number) ? null : q.Number,
+                //                    Order = q.Order.Value,
+                //                    IsWebImage = q.IsWebImage.Value,
+                //                    PackCode = q.PackCode,
+                //                    PlanName = String.IsNullOrEmpty(q.PlanName) ? null : q.PlanName,
+                //                    Title = String.IsNullOrEmpty(q.Title) ? null : q.Title,
+                //                    ProductCode = q.ProductCode.Value,
+                //                    PlanType = String.IsNullOrEmpty(q.PlanType) ? null : q.PlanType,
+                //                    ServiceIds = q.ServiceIds,
+                //                    Price = q.Price,
+                //                    Type = q.CardTypes.Type,
+                //                    DigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServiceId).ToList(),
+                //                    Offers = q.OffersForCards.Select(c => c.OfferDetail).ToList(),
+                //                    NameListForDigitalServices = q.DigitalServicesForCards.Select(f => f.DigitalServices.Service).ToList()
+                //                }).ToList();
+                //            cardList.Add(card);
+                //        }
+                //        subCategory.Cards = cardList;
+                //        subCategoryList.Add(subCategory);
+                //    }
+                //    mainCategory.SubCategoryList = subCategoryList;
 
-                    mainCategoryList.Add(mainCategory);
-                }
+                //    mainCategoryList.Add(mainCategory);
+                //}
 
-                response.List = mainCategoryList;
+                //response.List = mainCategoryList;
                 #endregion
 
 
@@ -1651,6 +1851,30 @@ namespace LP.Storefront.Core
             return response;
         }
         #endregion
+
+
+        public static GetChannelConfigurationsResponse GetChannelConfigurations()
+        {
+            GetChannelConfigurationsResponse response = new GetChannelConfigurationsResponse();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
+            using (SFEntities db = new SFEntities())
+            {
+                response.List = db.ChannelsConfiguration.Select(x => new ChannelConfiguration()
+                {
+                    BrandId = x.BrandId,
+                    ChaneelId = x.BrandId,
+                    Key = x.Key,
+                    Value = x.Value,
+                }).ToList();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
 
 
 

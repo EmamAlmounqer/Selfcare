@@ -11,12 +11,12 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
 {
     [Serializable]
     [DataContract]
-    public class GetPreDefinedBundlesResponse : ReturnResponse
+    public class GetPreDefinedBundlesResponse 
     {
         [DataMember]
         public List<PreDefinedBundle> GetPreDefinedBundle { set; get; }
     }
-
+    
     [Serializable]
     [DataContract]
     public class GetPreDefinedBundlesByProductCodeResponse : ReturnResponse

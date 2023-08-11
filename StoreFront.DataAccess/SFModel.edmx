@@ -250,6 +250,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK__Cards__ChannelId__46E78A0C">
+          <End Role="Channels" Type="Self.Channels" Multiplicity="1" />
+          <End Role="Cards" Type="Self.Cards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Channels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Cards">
+              <PropertyRef Name="ChannelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__CardShape__Brand__22AA2996">
           <End Role="Brands" Type="Self.Brands" Multiplicity="1" />
           <End Role="CardShapes" Type="Self.CardShapes" Multiplicity="*" />
@@ -346,7 +358,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__ImageSize__Brand__531856C7">
+        <Association Name="FK__ImageSize__Brand__3B75D760">
           <End Role="Brands" Type="Self.Brands" Multiplicity="1" />
           <End Role="ImageSize" Type="Self.ImageSize" Multiplicity="*" />
           <ReferentialConstraint>
@@ -358,7 +370,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__ImageSize__Brand__540C7B00">
+        <Association Name="FK__ImageSize__Brand__3C69FB99">
           <End Role="Brands" Type="Self.Brands" Multiplicity="1" />
           <End Role="ImageSize" Type="Self.ImageSize" Multiplicity="*" />
           <ReferentialConstraint>
@@ -430,6 +442,11 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Function Name="StoreFrontTree" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ChannelId" Type="int" Mode="In" />
+          <Parameter Name="BrandId" Type="int" Mode="In" />
+          <Parameter Name="IsSupportTool" Type="bit" Mode="In" />
+        </Function>
         <EntityContainer Name="StoreFrontModelStoreContainer">
           <EntitySet Name="Brands" EntityType="Self.Brands" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CardDetails" EntityType="Self.CardDetails" Schema="dbo" store:Type="Tables" />
@@ -467,6 +484,10 @@
             <End Role="CardShapes" EntitySet="CardShapes" />
             <End Role="Cards" EntitySet="Cards" />
           </AssociationSet>
+          <AssociationSet Name="FK__Cards__ChannelId__46E78A0C" Association="Self.FK__Cards__ChannelId__46E78A0C">
+            <End Role="Channels" EntitySet="Channels" />
+            <End Role="Cards" EntitySet="Cards" />
+          </AssociationSet>
           <AssociationSet Name="FK__CardShape__Brand__22AA2996" Association="Self.FK__CardShape__Brand__22AA2996">
             <End Role="Brands" EntitySet="Brands" />
             <End Role="CardShapes" EntitySet="CardShapes" />
@@ -499,11 +520,11 @@
             <End Role="DigitalServices" EntitySet="DigitalServices" />
             <End Role="DigitalServicesForCards" EntitySet="DigitalServicesForCards" />
           </AssociationSet>
-          <AssociationSet Name="FK__ImageSize__Brand__531856C7" Association="Self.FK__ImageSize__Brand__531856C7">
+          <AssociationSet Name="FK__ImageSize__Brand__3B75D760" Association="Self.FK__ImageSize__Brand__3B75D760">
             <End Role="Brands" EntitySet="Brands" />
             <End Role="ImageSize" EntitySet="ImageSize" />
           </AssociationSet>
-          <AssociationSet Name="FK__ImageSize__Brand__540C7B00" Association="Self.FK__ImageSize__Brand__540C7B00">
+          <AssociationSet Name="FK__ImageSize__Brand__3C69FB99" Association="Self.FK__ImageSize__Brand__3C69FB99">
             <End Role="Brands" EntitySet="Brands" />
             <End Role="ImageSize" EntitySet="ImageSize" />
           </AssociationSet>
@@ -575,6 +596,7 @@
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Channel" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="ChannelsConfiguration" Relationship="Self.FK__ChannelsC__Chann__4D94879B" FromRole="Channels" ToRole="ChannelsConfiguration" />
+          <NavigationProperty Name="Cards" Relationship="StoreFrontModel.FK__Cards__ChannelId__46E78A0C" FromRole="Channels" ToRole="Cards" />
         </EntityType>
         <EntityType Name="ChannelsConfiguration">
           <Key>
@@ -745,6 +767,15 @@
             <End Role="Cards" EntitySet="Cards" />
             <End Role="CardsOrdering" EntitySet="CardsOrdering" />
           </AssociationSet>
+          <AssociationSet Name="FK__Cards__ChannelId__46E78A0C" Association="StoreFrontModel.FK__Cards__ChannelId__46E78A0C">
+            <End Role="Channels" EntitySet="Channels" />
+            <End Role="Cards" EntitySet="Cards" />
+          </AssociationSet>
+          <FunctionImport Name="StoreFrontTree" ReturnType="Collection(StoreFrontModel.StoreFrontTree_Result2)">
+            <Parameter Name="ChannelId" Mode="In" Type="Int32" />
+            <Parameter Name="BrandId" Mode="In" Type="Int32" />
+            <Parameter Name="IsSupportTool" Mode="In" Type="Boolean" />
+          </FunctionImport>
           </EntityContainer>
         <EntityType Name="MainCategories">
           <Key>
@@ -1028,6 +1059,7 @@
           <NavigationProperty Name="CardDetails" Relationship="StoreFrontModel.FK__CardDetai__CardI__4E53A1AA" FromRole="Cards" ToRole="CardDetails" />
           <NavigationProperty Name="CardShapes" Relationship="StoreFrontModel.FK__Cards__CardShapI__276EDEB3" FromRole="Cards" ToRole="CardShapes" />
           <NavigationProperty Name="CardsOrdering" Relationship="StoreFrontModel.FK__CardsOrde__CardI__33D4B598" FromRole="Cards" ToRole="CardsOrdering" />
+          <NavigationProperty Name="Channels" Relationship="StoreFrontModel.FK__Cards__ChannelId__46E78A0C" FromRole="Cards" ToRole="Channels" />
         </EntityType>
         <Association Name="FK__Cards__BrandId__267ABA7A">
           <End Type="StoreFrontModel.Brands" Role="Brands" Multiplicity="1" />
@@ -1077,6 +1109,488 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK__Cards__ChannelId__46E78A0C">
+          <End Type="StoreFrontModel.Channels" Role="Channels" Multiplicity="1" />
+          <End Type="StoreFrontModel.Cards" Role="Cards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Channels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Cards">
+              <PropertyRef Name="ChannelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <ComplexType Name="StoreFrontTree_Result">
+          <Property Type="Int32" Name="Id" Nullable="true" />
+          <Property Type="Int32" Name="mainOrder" Nullable="true" />
+          <Property Type="Int32" Name="BrandId" Nullable="true" />
+          <Property Type="String" Name="Name" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="DeepLink" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="DisplayInChangePlan" Nullable="true" />
+          <Property Type="Boolean" Name="DisplayInStoreFront" Nullable="true" />
+          <Property Type="Boolean" Name="IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="DeletionDate" Nullable="true" Precision="23" />
+        </ComplexType>
+        <ComplexType Name="StoreFrontTree1_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="PlanName" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="ImageSizeId" Nullable="true" />
+          <Property Type="Boolean" Name="IsWebImage" Nullable="true" />
+          <Property Type="Double" Name="Minutes" Nullable="true" />
+          <Property Type="Double" Name="GBs" Nullable="true" />
+          <Property Type="Int32" Name="SubscriptionPeriod" Nullable="true" />
+          <Property Type="Int32" Name="Order" Nullable="true" />
+          <Property Type="Boolean" Name="IsEsim" Nullable="true" />
+          <Property Type="String" Name="CTA" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Title" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Description1" Nullable="true" MaxLength="2000" />
+          <Property Type="String" Name="Description2" Nullable="true" MaxLength="2000" />
+          <Property Type="Int32" Name="Vanity" Nullable="true" />
+          <Property Type="String" Name="Number" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="PlanType" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="IsDeleted" Nullable="false" />
+          <Property Type="DateTime" Name="DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="IsHidden" Nullable="false" />
+          <Property Type="Int32" Name="ProductCode" Nullable="true" />
+          <Property Type="String" Name="PackCode" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="ServiceIds" Nullable="true" MaxLength="1000" />
+          <Property Type="Int32" Name="CardTypeId" Nullable="false" />
+          <Property Type="Int32" Name="CardId" Nullable="false" />
+          <Property Type="Decimal" Name="Price" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="DiscountedPrice" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="DiscountedPercent" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="DiscountedAmount" Nullable="true" Precision="18" Scale="0" />
+        </ComplexType>
+        <ComplexType Name="StoreFrontTree2_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="PlanName" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="ImageSizeId" Nullable="true" />
+          <Property Type="Boolean" Name="IsWebImage" Nullable="true" />
+          <Property Type="Double" Name="Minutes" Nullable="true" />
+          <Property Type="Double" Name="GBs" Nullable="true" />
+          <Property Type="Int32" Name="SubscriptionPeriod" Nullable="true" />
+          <Property Type="Int32" Name="Order" Nullable="true" />
+          <Property Type="Boolean" Name="IsEsim" Nullable="true" />
+          <Property Type="String" Name="CTA" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Title" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Description1" Nullable="true" MaxLength="2000" />
+          <Property Type="String" Name="Description2" Nullable="true" MaxLength="2000" />
+          <Property Type="Int32" Name="Vanity" Nullable="true" />
+          <Property Type="String" Name="Number" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="PlanType" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="IsDeleted" Nullable="false" />
+          <Property Type="DateTime" Name="DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="IsHidden" Nullable="false" />
+          <Property Type="Int32" Name="ProductCode" Nullable="true" />
+          <Property Type="String" Name="PackCode" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="ServiceIds" Nullable="true" MaxLength="1000" />
+          <Property Type="Int32" Name="CardTypeId" Nullable="false" />
+          <Property Type="Int32" Name="CardId" Nullable="false" />
+          <Property Type="Decimal" Name="Price" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="DiscountedPrice" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="DiscountedPercent" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="DiscountedAmount" Nullable="true" Precision="18" Scale="0" />
+        </ComplexType>
+        <ComplexType Name="StoreFrontTree3_Result">
+          <Property Type="Boolean" Name="IsMain" Nullable="true" />
+          <Property Type="Int32" Name="Main_Id" Nullable="true" />
+          <Property Type="Int32" Name="Main_Order" Nullable="true" />
+          <Property Type="Int32" Name="Main_BrandId" Nullable="true" />
+          <Property Type="String" Name="Main_Name" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Main_DeepLink" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Main_DisplayInChangePlan" Nullable="true" />
+          <Property Type="Boolean" Name="Main_DisplayInStoreFront" Nullable="true" />
+          <Property Type="Boolean" Name="Main_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Main_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Main_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="IsSub" Nullable="true" />
+          <Property Type="Int32" Name="Sub_Id" Nullable="true" />
+          <Property Type="Int32" Name="Sub_MainCategoryId" Nullable="true" />
+          <Property Type="Int32" Name="Sub_Order" Nullable="true" />
+          <Property Type="String" Name="Sub_Name" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Sub_Description" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Sub_IsCTAEnabled" Nullable="true" />
+          <Property Type="String" Name="Sub_CTA" Nullable="true" MaxLength="255" />
+          <Property Type="Int32" Name="Sub_BrandId" Nullable="true" />
+          <Property Type="Boolean" Name="Sub_DisplayInStoreFront" Nullable="true" />
+          <Property Type="Int32" Name="Sub_NumberOfCardsForWeb" Nullable="true" />
+          <Property Type="Int32" Name="Sub_NumberOfCardsForApp" Nullable="true" />
+          <Property Type="Boolean" Name="Sub_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Sub_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Sub_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="IsCard" Nullable="true" />
+          <Property Type="Int32" Name="Card_Id" Nullable="true" />
+          <Property Type="Int32" Name="Card_Order" Nullable="true" />
+          <Property Type="Int32" Name="Card_SubCategoryId" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Card_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="Card_ShapId" Nullable="true" />
+          <Property Type="Int32" Name="Card_BrandId" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsWebHomePageCard" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsChangePlanCard" Nullable="true" />
+          <Property Type="Int32" Name="Card_ChannelId" Nullable="true" />
+          <Property Type="Boolean" Name="IsDetail" Nullable="true" />
+          <Property Type="Int32" Name="Detail_Id" Nullable="true" />
+          <Property Type="String" Name="Detail_PlanName" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="Detail_ImageSizeId" Nullable="true" />
+          <Property Type="Boolean" Name="Detail_IsWebImage" Nullable="true" />
+          <Property Type="Double" Name="Detail_Minutes" Nullable="true" />
+          <Property Type="Double" Name="Detail_GBs" Nullable="true" />
+          <Property Type="Int32" Name="Detail_SubscriptionPeriod" Nullable="true" />
+          <Property Type="Int32" Name="Detail_Order" Nullable="true" />
+          <Property Type="Boolean" Name="Detail_IsEsim" Nullable="true" />
+          <Property Type="String" Name="Detail_CTA" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_Title" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_Description1" Nullable="true" MaxLength="2000" />
+          <Property Type="String" Name="Detail_Description2" Nullable="true" MaxLength="2000" />
+          <Property Type="Int32" Name="Detail_Vanity" Nullable="true" />
+          <Property Type="String" Name="Detail_Number" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_PlanType" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Detail_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Detail_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="Detail_IsHidden" Nullable="true" />
+          <Property Type="Int32" Name="Detail_ProductCode" Nullable="true" />
+          <Property Type="String" Name="Detail_PackCode" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_ServiceIds" Nullable="true" MaxLength="1000" />
+          <Property Type="Int32" Name="Detail_CardTypeId" Nullable="true" />
+          <Property Type="Int32" Name="Detail_CardId" Nullable="true" />
+          <Property Type="Decimal" Name="Detail_Price" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedPrice" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedPercent" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedAmount" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Boolean" Name="IsService" Nullable="true" />
+          <Property Type="Int32" Name="Service_CardDetailId" Nullable="true" />
+          <Property Type="String" Name="Service" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="IsOffer" Nullable="true" />
+          <Property Type="Int32" Name="Offer_CardDetailId" Nullable="true" />
+          <Property Type="String" Name="Offer" Nullable="true" MaxLength="500" />
+        </ComplexType>
+        <ComplexType Name="StoreFrontTree4_Result">
+          <Property Type="Boolean" Name="IsMain" Nullable="true" />
+          <Property Type="Int32" Name="Main_Id" Nullable="true" />
+          <Property Type="Int32" Name="Main_Order" Nullable="true" />
+          <Property Type="Int32" Name="Main_BrandId" Nullable="true" />
+          <Property Type="String" Name="Main_Name" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Main_DeepLink" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Main_DisplayInChangePlan" Nullable="true" />
+          <Property Type="Boolean" Name="Main_DisplayInStoreFront" Nullable="true" />
+          <Property Type="Boolean" Name="Main_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Main_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Main_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="IsSub" Nullable="true" />
+          <Property Type="Int32" Name="Sub_Id" Nullable="true" />
+          <Property Type="Int32" Name="Sub_MainCategoryId" Nullable="true" />
+          <Property Type="Int32" Name="Sub_Order" Nullable="true" />
+          <Property Type="String" Name="Sub_Name" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Sub_Description" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Sub_IsCTAEnabled" Nullable="true" />
+          <Property Type="String" Name="Sub_CTA" Nullable="true" MaxLength="255" />
+          <Property Type="Int32" Name="Sub_BrandId" Nullable="true" />
+          <Property Type="Boolean" Name="Sub_DisplayInStoreFront" Nullable="true" />
+          <Property Type="Int32" Name="Sub_NumberOfCardsForWeb" Nullable="true" />
+          <Property Type="Int32" Name="Sub_NumberOfCardsForApp" Nullable="true" />
+          <Property Type="Boolean" Name="Sub_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Sub_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Sub_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="IsCard" Nullable="true" />
+          <Property Type="Int32" Name="Card_Id" Nullable="true" />
+          <Property Type="Int32" Name="Card_Order" Nullable="true" />
+          <Property Type="Int32" Name="Card_SubCategoryId" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Card_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="Card_ShapId" Nullable="true" />
+          <Property Type="Int32" Name="Card_BrandId" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsWebHomePageCard" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsChangePlanCard" Nullable="true" />
+          <Property Type="Int32" Name="Card_ChannelId" Nullable="true" />
+          <Property Type="Boolean" Name="IsDetail" Nullable="true" />
+          <Property Type="Int32" Name="Detail_Id" Nullable="true" />
+          <Property Type="String" Name="Detail_PlanName" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="Detail_ImageSizeId" Nullable="true" />
+          <Property Type="Boolean" Name="Detail_IsWebImage" Nullable="true" />
+          <Property Type="Double" Name="Detail_Minutes" Nullable="true" />
+          <Property Type="Double" Name="Detail_GBs" Nullable="true" />
+          <Property Type="Int32" Name="Detail_SubscriptionPeriod" Nullable="true" />
+          <Property Type="Int32" Name="Detail_Order" Nullable="true" />
+          <Property Type="Boolean" Name="Detail_IsEsim" Nullable="true" />
+          <Property Type="String" Name="Detail_CTA" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_Title" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_Description1" Nullable="true" MaxLength="2000" />
+          <Property Type="String" Name="Detail_Description2" Nullable="true" MaxLength="2000" />
+          <Property Type="Int32" Name="Detail_Vanity" Nullable="true" />
+          <Property Type="String" Name="Detail_Number" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_PlanType" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Detail_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Detail_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="Detail_IsHidden" Nullable="true" />
+          <Property Type="Int32" Name="Detail_ProductCode" Nullable="true" />
+          <Property Type="String" Name="Detail_PackCode" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_ServiceIds" Nullable="true" MaxLength="1000" />
+          <Property Type="Int32" Name="Detail_CardTypeId" Nullable="true" />
+          <Property Type="Int32" Name="Detail_CardId" Nullable="true" />
+          <Property Type="Decimal" Name="Detail_Price" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedPrice" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedPercent" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedAmount" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Boolean" Name="IsService" Nullable="true" />
+          <Property Type="Int32" Name="Service_CardDetailId" Nullable="true" />
+          <Property Type="String" Name="Service" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="IsOffer" Nullable="true" />
+          <Property Type="Int32" Name="Offer_CardDetailId" Nullable="true" />
+          <Property Type="String" Name="Offer" Nullable="true" MaxLength="500" />
+        </ComplexType>
+        <ComplexType Name="StoreFrontTree5_Result">
+          <Property Type="Boolean" Name="IsMain" Nullable="true" />
+          <Property Type="Int32" Name="Main_Id" Nullable="true" />
+          <Property Type="Int32" Name="Main_Order" Nullable="true" />
+          <Property Type="Int32" Name="Main_BrandId" Nullable="true" />
+          <Property Type="String" Name="Main_Brand" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Main_Name" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Main_DeepLink" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Main_DisplayInChangePlan" Nullable="true" />
+          <Property Type="Boolean" Name="Main_DisplayInStoreFront" Nullable="true" />
+          <Property Type="Boolean" Name="Main_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Main_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Main_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="IsSub" Nullable="true" />
+          <Property Type="Int32" Name="Sub_Id" Nullable="true" />
+          <Property Type="Int32" Name="Sub_MainCategoryId" Nullable="true" />
+          <Property Type="Int32" Name="Sub_Order" Nullable="true" />
+          <Property Type="String" Name="Sub_Name" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Sub_Description" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Sub_IsCTAEnabled" Nullable="true" />
+          <Property Type="String" Name="Sub_CTA" Nullable="true" MaxLength="255" />
+          <Property Type="Int32" Name="Sub_BrandId" Nullable="true" />
+          <Property Type="String" Name="Sub_Brand" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Sub_DisplayInStoreFront" Nullable="true" />
+          <Property Type="Int32" Name="Sub_NumberOfCardsForWeb" Nullable="true" />
+          <Property Type="Int32" Name="Sub_NumberOfCardsForApp" Nullable="true" />
+          <Property Type="Boolean" Name="Sub_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Sub_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Sub_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="sub_NumberOfCards" Nullable="true" />
+          <Property Type="Boolean" Name="IsCard" Nullable="true" />
+          <Property Type="Int32" Name="Card_Id" Nullable="true" />
+          <Property Type="Int32" Name="Card_Order" Nullable="true" />
+          <Property Type="Int32" Name="Card_SubCategoryId" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Card_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="Card_ShapId" Nullable="true" />
+          <Property Type="String" Name="Card_Shape" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Card_Brand" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="Card_BrandId" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsWebHomePageCard" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsChangePlanCard" Nullable="true" />
+          <Property Type="Int32" Name="Card_ChannelId" Nullable="true" />
+          <Property Type="Boolean" Name="IsDetail" Nullable="true" />
+          <Property Type="Int32" Name="Detail_Id" Nullable="true" />
+          <Property Type="String" Name="Detail_PlanName" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_ImageSize" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="Detail_ImageSizeId" Nullable="true" />
+          <Property Type="Boolean" Name="Detail_IsWebImage" Nullable="true" />
+          <Property Type="Double" Name="Detail_Minutes" Nullable="true" />
+          <Property Type="Double" Name="Detail_GBs" Nullable="true" />
+          <Property Type="Int32" Name="Detail_SubscriptionPeriod" Nullable="true" />
+          <Property Type="Int32" Name="Detail_Order" Nullable="true" />
+          <Property Type="Boolean" Name="Detail_IsEsim" Nullable="true" />
+          <Property Type="String" Name="Detail_CTA" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_Title" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_Description1" Nullable="true" MaxLength="2000" />
+          <Property Type="String" Name="Detail_Description2" Nullable="true" MaxLength="2000" />
+          <Property Type="Int32" Name="Detail_Vanity" Nullable="true" />
+          <Property Type="String" Name="Detail_Number" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_PlanType" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Detail_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Detail_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="Detail_IsHidden" Nullable="true" />
+          <Property Type="Int32" Name="Detail_ProductCode" Nullable="true" />
+          <Property Type="String" Name="Detail_PackCode" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_ServiceIds" Nullable="true" MaxLength="1000" />
+          <Property Type="Int32" Name="Detail_CardTypeId" Nullable="true" />
+          <Property Type="String" Name="Detail_CardType" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="Detail_CardId" Nullable="true" />
+          <Property Type="Decimal" Name="Detail_Price" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedPrice" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedPercent" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedAmount" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Boolean" Name="IsService" Nullable="true" />
+          <Property Type="Int32" Name="Service_CardDetailId" Nullable="true" />
+          <Property Type="String" Name="Service" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="IsOffer" Nullable="true" />
+          <Property Type="Int32" Name="Offer_CardDetailId" Nullable="true" />
+          <Property Type="String" Name="Offer" Nullable="true" MaxLength="500" />
+        </ComplexType>
+        <ComplexType Name="StoreFrontTree_Result1">
+          <Property Type="Boolean" Name="IsMain" Nullable="true" />
+          <Property Type="Int32" Name="Main_Id" Nullable="true" />
+          <Property Type="Int32" Name="Main_Order" Nullable="true" />
+          <Property Type="Int32" Name="Main_BrandId" Nullable="true" />
+          <Property Type="String" Name="Main_Brand" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Main_Name" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Main_DeepLink" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Main_DisplayInChangePlan" Nullable="true" />
+          <Property Type="Boolean" Name="Main_DisplayInStoreFront" Nullable="true" />
+          <Property Type="Boolean" Name="Main_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Main_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Main_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="IsSub" Nullable="true" />
+          <Property Type="Int32" Name="Sub_Id" Nullable="true" />
+          <Property Type="Int32" Name="Sub_MainCategoryId" Nullable="true" />
+          <Property Type="Int32" Name="Sub_Order" Nullable="true" />
+          <Property Type="String" Name="Sub_Name" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Sub_Description" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Sub_IsCTAEnabled" Nullable="true" />
+          <Property Type="String" Name="Sub_CTA" Nullable="true" MaxLength="255" />
+          <Property Type="Int32" Name="Sub_BrandId" Nullable="true" />
+          <Property Type="String" Name="Sub_Brand" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Sub_DisplayInStoreFront" Nullable="true" />
+          <Property Type="Int32" Name="Sub_NumberOfCardsForWeb" Nullable="true" />
+          <Property Type="Int32" Name="Sub_NumberOfCardsForApp" Nullable="true" />
+          <Property Type="Boolean" Name="Sub_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Sub_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Sub_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="sub_NumberOfCards" Nullable="true" />
+          <Property Type="Boolean" Name="IsCard" Nullable="true" />
+          <Property Type="Int32" Name="Card_Id" Nullable="true" />
+          <Property Type="Int32" Name="Card_Order" Nullable="true" />
+          <Property Type="Int32" Name="Card_SubCategoryId" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Card_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="Card_ShapId" Nullable="true" />
+          <Property Type="String" Name="Card_Shape" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Card_Brand" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="Card_BrandId" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsWebHomePageCard" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsChangePlanCard" Nullable="true" />
+          <Property Type="Int32" Name="Card_ChannelId" Nullable="true" />
+          <Property Type="Boolean" Name="IsDetail" Nullable="true" />
+          <Property Type="Int32" Name="Detail_Id" Nullable="true" />
+          <Property Type="String" Name="Detail_PlanName" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_ImageSize" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="Detail_ImageSizeId" Nullable="true" />
+          <Property Type="Boolean" Name="Detail_IsWebImage" Nullable="true" />
+          <Property Type="Double" Name="Detail_Minutes" Nullable="true" />
+          <Property Type="Double" Name="Detail_GBs" Nullable="true" />
+          <Property Type="Int32" Name="Detail_SubscriptionPeriod" Nullable="true" />
+          <Property Type="Int32" Name="Detail_Order" Nullable="true" />
+          <Property Type="Boolean" Name="Detail_IsEsim" Nullable="true" />
+          <Property Type="String" Name="Detail_CTA" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_Title" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_Description1" Nullable="true" MaxLength="2000" />
+          <Property Type="String" Name="Detail_Description2" Nullable="true" MaxLength="2000" />
+          <Property Type="Int32" Name="Detail_Vanity" Nullable="true" />
+          <Property Type="String" Name="Detail_Number" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_PlanType" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Detail_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Detail_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="Detail_IsHidden" Nullable="true" />
+          <Property Type="Int32" Name="Detail_ProductCode" Nullable="true" />
+          <Property Type="String" Name="Detail_PackCode" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_ServiceIds" Nullable="true" MaxLength="1000" />
+          <Property Type="Int32" Name="Detail_CardTypeId" Nullable="true" />
+          <Property Type="String" Name="Detail_CardType" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="Detail_CardId" Nullable="true" />
+          <Property Type="Decimal" Name="Detail_Price" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedPrice" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedPercent" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedAmount" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Boolean" Name="IsService" Nullable="true" />
+          <Property Type="Int32" Name="Service_Id" Nullable="true" />
+          <Property Type="Int32" Name="Service_CardDetailId" Nullable="true" />
+          <Property Type="String" Name="Service" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="IsOffer" Nullable="true" />
+          <Property Type="Int32" Name="Offer_CardDetailId" Nullable="true" />
+          <Property Type="String" Name="Offer" Nullable="true" MaxLength="500" />
+        </ComplexType>
+        <ComplexType Name="StoreFrontTree_Result2">
+          <Property Type="Boolean" Name="IsMain" Nullable="true" />
+          <Property Type="Int32" Name="Main_Id" Nullable="true" />
+          <Property Type="Int32" Name="Main_Order" Nullable="true" />
+          <Property Type="Int32" Name="Main_BrandId" Nullable="true" />
+          <Property Type="String" Name="Main_Brand" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Main_Name" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Main_DeepLink" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Main_DisplayInChangePlan" Nullable="true" />
+          <Property Type="Boolean" Name="Main_DisplayInStoreFront" Nullable="true" />
+          <Property Type="Boolean" Name="Main_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Main_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Main_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="IsSub" Nullable="true" />
+          <Property Type="Int32" Name="Sub_Id" Nullable="true" />
+          <Property Type="Int32" Name="Sub_MainCategoryId" Nullable="true" />
+          <Property Type="Int32" Name="Sub_Order" Nullable="true" />
+          <Property Type="String" Name="Sub_Name" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Sub_Description" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Sub_IsCTAEnabled" Nullable="true" />
+          <Property Type="String" Name="Sub_CTA" Nullable="true" MaxLength="255" />
+          <Property Type="Int32" Name="Sub_BrandId" Nullable="true" />
+          <Property Type="String" Name="Sub_Brand" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Sub_DisplayInStoreFront" Nullable="true" />
+          <Property Type="Int32" Name="Sub_NumberOfCardsForWeb" Nullable="true" />
+          <Property Type="Int32" Name="Sub_NumberOfCardsForApp" Nullable="true" />
+          <Property Type="Boolean" Name="Sub_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Sub_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Sub_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="sub_NumberOfCards" Nullable="true" />
+          <Property Type="Boolean" Name="IsCard" Nullable="true" />
+          <Property Type="Int32" Name="Card_Id" Nullable="true" />
+          <Property Type="Int32" Name="Card_Order" Nullable="true" />
+          <Property Type="Int32" Name="Card_SubCategoryId" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsHidden" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Card_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="Card_ShapId" Nullable="true" />
+          <Property Type="String" Name="Card_Shape" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Card_Brand" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="Card_BrandId" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsWebHomePageCard" Nullable="true" />
+          <Property Type="Boolean" Name="Card_IsChangePlanCard" Nullable="true" />
+          <Property Type="Int32" Name="Card_ChannelId" Nullable="true" />
+          <Property Type="Boolean" Name="IsDetail" Nullable="true" />
+          <Property Type="Int32" Name="Detail_Id" Nullable="true" />
+          <Property Type="String" Name="Detail_PlanName" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_ImageSize" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="Detail_ImageSizeId" Nullable="true" />
+          <Property Type="Boolean" Name="Detail_IsWebImage" Nullable="true" />
+          <Property Type="Double" Name="Detail_Minutes" Nullable="true" />
+          <Property Type="Double" Name="Detail_GBs" Nullable="true" />
+          <Property Type="Int32" Name="Detail_SubscriptionPeriod" Nullable="true" />
+          <Property Type="Int32" Name="Detail_Order" Nullable="true" />
+          <Property Type="Boolean" Name="Detail_IsEsim" Nullable="true" />
+          <Property Type="String" Name="Detail_CTA" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_Title" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_Description1" Nullable="true" MaxLength="2000" />
+          <Property Type="String" Name="Detail_Description2" Nullable="true" MaxLength="2000" />
+          <Property Type="Int32" Name="Detail_Vanity" Nullable="true" />
+          <Property Type="String" Name="Detail_Number" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_PlanType" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="Detail_IsDeleted" Nullable="true" />
+          <Property Type="DateTime" Name="Detail_DeletionDate" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="Detail_IsHidden" Nullable="true" />
+          <Property Type="Int32" Name="Detail_ProductCode" Nullable="true" />
+          <Property Type="String" Name="Detail_PackCode" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Detail_ServiceIds" Nullable="true" MaxLength="1000" />
+          <Property Type="Int32" Name="Detail_CardTypeId" Nullable="true" />
+          <Property Type="String" Name="Detail_CardType" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="Detail_CardId" Nullable="true" />
+          <Property Type="Decimal" Name="Detail_Price" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedPrice" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedPercent" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="Detail_DiscountedAmount" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Boolean" Name="IsService" Nullable="true" />
+          <Property Type="Int32" Name="Service_Id" Nullable="true" />
+          <Property Type="Int32" Name="Service_CardDetailId" Nullable="true" />
+          <Property Type="String" Name="Service" Nullable="true" MaxLength="500" />
+          <Property Type="Boolean" Name="IsOffer" Nullable="true" />
+          <Property Type="Int32" Name="Offer_CardDetailId" Nullable="true" />
+          <Property Type="String" Name="Offer" Nullable="true" MaxLength="500" />
+        </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1284,6 +1798,93 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="StoreFrontTree" FunctionName="StoreFrontModel.Store.StoreFrontTree">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="StoreFrontModel.StoreFrontTree_Result2">
+                <ScalarProperty Name="IsMain" ColumnName="IsMain" />
+                <ScalarProperty Name="Main_Id" ColumnName="Main_Id" />
+                <ScalarProperty Name="Main_Order" ColumnName="Main_Order" />
+                <ScalarProperty Name="Main_BrandId" ColumnName="Main_BrandId" />
+                <ScalarProperty Name="Main_Brand" ColumnName="Main_Brand" />
+                <ScalarProperty Name="Main_Name" ColumnName="Main_Name" />
+                <ScalarProperty Name="Main_DeepLink" ColumnName="Main_DeepLink" />
+                <ScalarProperty Name="Main_DisplayInChangePlan" ColumnName="Main_DisplayInChangePlan" />
+                <ScalarProperty Name="Main_DisplayInStoreFront" ColumnName="Main_DisplayInStoreFront" />
+                <ScalarProperty Name="Main_IsHidden" ColumnName="Main_IsHidden" />
+                <ScalarProperty Name="Main_IsDeleted" ColumnName="Main_IsDeleted" />
+                <ScalarProperty Name="Main_DeletionDate" ColumnName="Main_DeletionDate" />
+                <ScalarProperty Name="IsSub" ColumnName="IsSub" />
+                <ScalarProperty Name="Sub_Id" ColumnName="Sub_Id" />
+                <ScalarProperty Name="Sub_MainCategoryId" ColumnName="Sub_MainCategoryId" />
+                <ScalarProperty Name="Sub_Order" ColumnName="Sub_Order" />
+                <ScalarProperty Name="Sub_Name" ColumnName="Sub_Name" />
+                <ScalarProperty Name="Sub_Description" ColumnName="Sub_Description" />
+                <ScalarProperty Name="Sub_IsCTAEnabled" ColumnName="Sub_IsCTAEnabled" />
+                <ScalarProperty Name="Sub_CTA" ColumnName="Sub_CTA" />
+                <ScalarProperty Name="Sub_BrandId" ColumnName="Sub_BrandId" />
+                <ScalarProperty Name="Sub_Brand" ColumnName="Sub_Brand" />
+                <ScalarProperty Name="Sub_DisplayInStoreFront" ColumnName="Sub_DisplayInStoreFront" />
+                <ScalarProperty Name="Sub_NumberOfCardsForWeb" ColumnName="Sub_NumberOfCardsForWeb" />
+                <ScalarProperty Name="Sub_NumberOfCardsForApp" ColumnName="Sub_NumberOfCardsForApp" />
+                <ScalarProperty Name="Sub_IsHidden" ColumnName="Sub_IsHidden" />
+                <ScalarProperty Name="Sub_IsDeleted" ColumnName="Sub_IsDeleted" />
+                <ScalarProperty Name="Sub_DeletionDate" ColumnName="Sub_DeletionDate" />
+                <ScalarProperty Name="sub_NumberOfCards" ColumnName="sub_NumberOfCards" />
+                <ScalarProperty Name="IsCard" ColumnName="IsCard" />
+                <ScalarProperty Name="Card_Id" ColumnName="Card_Id" />
+                <ScalarProperty Name="Card_Order" ColumnName="Card_Order" />
+                <ScalarProperty Name="Card_SubCategoryId" ColumnName="Card_SubCategoryId" />
+                <ScalarProperty Name="Card_IsHidden" ColumnName="Card_IsHidden" />
+                <ScalarProperty Name="Card_IsDeleted" ColumnName="Card_IsDeleted" />
+                <ScalarProperty Name="Card_DeletionDate" ColumnName="Card_DeletionDate" />
+                <ScalarProperty Name="Card_ShapId" ColumnName="Card_ShapId" />
+                <ScalarProperty Name="Card_Shape" ColumnName="Card_Shape" />
+                <ScalarProperty Name="Card_Brand" ColumnName="Card_Brand" />
+                <ScalarProperty Name="Card_BrandId" ColumnName="Card_BrandId" />
+                <ScalarProperty Name="Card_IsWebHomePageCard" ColumnName="Card_IsWebHomePageCard" />
+                <ScalarProperty Name="Card_IsChangePlanCard" ColumnName="Card_IsChangePlanCard" />
+                <ScalarProperty Name="Card_ChannelId" ColumnName="Card_ChannelId" />
+                <ScalarProperty Name="IsDetail" ColumnName="IsDetail" />
+                <ScalarProperty Name="Detail_Id" ColumnName="Detail_Id" />
+                <ScalarProperty Name="Detail_PlanName" ColumnName="Detail_PlanName" />
+                <ScalarProperty Name="Detail_ImageSize" ColumnName="Detail_ImageSize" />
+                <ScalarProperty Name="Detail_ImageSizeId" ColumnName="Detail_ImageSizeId" />
+                <ScalarProperty Name="Detail_IsWebImage" ColumnName="Detail_IsWebImage" />
+                <ScalarProperty Name="Detail_Minutes" ColumnName="Detail_Minutes" />
+                <ScalarProperty Name="Detail_GBs" ColumnName="Detail_GBs" />
+                <ScalarProperty Name="Detail_SubscriptionPeriod" ColumnName="Detail_SubscriptionPeriod" />
+                <ScalarProperty Name="Detail_Order" ColumnName="Detail_Order" />
+                <ScalarProperty Name="Detail_IsEsim" ColumnName="Detail_IsEsim" />
+                <ScalarProperty Name="Detail_CTA" ColumnName="Detail_CTA" />
+                <ScalarProperty Name="Detail_Title" ColumnName="Detail_Title" />
+                <ScalarProperty Name="Detail_Description1" ColumnName="Detail_Description1" />
+                <ScalarProperty Name="Detail_Description2" ColumnName="Detail_Description2" />
+                <ScalarProperty Name="Detail_Vanity" ColumnName="Detail_Vanity" />
+                <ScalarProperty Name="Detail_Number" ColumnName="Detail_Number" />
+                <ScalarProperty Name="Detail_PlanType" ColumnName="Detail_PlanType" />
+                <ScalarProperty Name="Detail_IsDeleted" ColumnName="Detail_IsDeleted" />
+                <ScalarProperty Name="Detail_DeletionDate" ColumnName="Detail_DeletionDate" />
+                <ScalarProperty Name="Detail_IsHidden" ColumnName="Detail_IsHidden" />
+                <ScalarProperty Name="Detail_ProductCode" ColumnName="Detail_ProductCode" />
+                <ScalarProperty Name="Detail_PackCode" ColumnName="Detail_PackCode" />
+                <ScalarProperty Name="Detail_ServiceIds" ColumnName="Detail_ServiceIds" />
+                <ScalarProperty Name="Detail_CardTypeId" ColumnName="Detail_CardTypeId" />
+                <ScalarProperty Name="Detail_CardType" ColumnName="Detail_CardType" />
+                <ScalarProperty Name="Detail_CardId" ColumnName="Detail_CardId" />
+                <ScalarProperty Name="Detail_Price" ColumnName="Detail_Price" />
+                <ScalarProperty Name="Detail_DiscountedPrice" ColumnName="Detail_DiscountedPrice" />
+                <ScalarProperty Name="Detail_DiscountedPercent" ColumnName="Detail_DiscountedPercent" />
+                <ScalarProperty Name="Detail_DiscountedAmount" ColumnName="Detail_DiscountedAmount" />
+                <ScalarProperty Name="IsService" ColumnName="IsService" />
+                <ScalarProperty Name="Service_Id" ColumnName="Service_Id" />
+                <ScalarProperty Name="Service_CardDetailId" ColumnName="Service_CardDetailId" />
+                <ScalarProperty Name="Service" ColumnName="Service" />
+                <ScalarProperty Name="IsOffer" ColumnName="IsOffer" />
+                <ScalarProperty Name="Offer_CardDetailId" ColumnName="Offer_CardDetailId" />
+                <ScalarProperty Name="Offer" ColumnName="Offer" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
