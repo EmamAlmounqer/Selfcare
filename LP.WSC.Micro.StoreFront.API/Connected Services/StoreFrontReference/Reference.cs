@@ -1312,7 +1312,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private bool IsHiddenField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsWebImageField;
+        private System.Nullable<bool> IsWebImageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<double> MinutesField;
@@ -1568,7 +1568,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public bool IsWebImage {
+        public System.Nullable<bool> IsWebImage {
             get {
                 return this.IsWebImageField;
             }

@@ -33,8 +33,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                 {
                     using (StoreFrontOperation frontOperation = new StoreFrontOperation())
                     {
-                        Task<CategoryListResponse> asyncTask = frontOperation.CategoryList();
-                        CategoryListResponse result = asyncTask.Result;
+                        CategoryListResponse result = frontOperation.CategoryList();
                         returnParam = result;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CategoryList");
@@ -184,7 +183,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                 {
                     using (StoreFrontOperation frontOperation = new StoreFrontOperation())
                     {
-                        returnParam = frontOperation.ChangePlanCards();
+                        returnParam = frontOperation.ChangePlanCards(); 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ChangePlanCards");
 

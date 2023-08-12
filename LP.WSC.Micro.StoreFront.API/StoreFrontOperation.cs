@@ -777,7 +777,7 @@ namespace LP.WSC.Micro.StoreFront.API
         /// <summary>
         /// 
         /// </summary>
-        public async Task<CategoryListResponse> CategoryList()
+        public CategoryListResponse CategoryList()
         {
             CategoryListResponse response = new CategoryListResponse();
 
@@ -833,7 +833,7 @@ namespace LP.WSC.Micro.StoreFront.API
             if (isTreeHasNumberCard)
                 GetVanityDetails(RegId);
 
-            await ParallelInvokeAsync(RegId, storeFrontTreeResponse, preCardTypeId, numberCardTypeId, isTreeHasPlanCard, isTreeHasNumberCard);
+            Task.Run(async () => await ParallelInvokeAsync(RegId, storeFrontTreeResponse, preCardTypeId, numberCardTypeId, isTreeHasPlanCard, isTreeHasNumberCard));
 
             List<DataContract.MainCategory> mainList = new List<DataContract.MainCategory>();
             Parallel.ForEach(storeFrontTreeResponse.List.OrderBy(x => x.Order), main =>
@@ -935,12 +935,10 @@ namespace LP.WSC.Micro.StoreFront.API
             bool isThereNumberCard = cardsResponse.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == numberCardTypeId));
             bool isTherePredefinedCard = cardsResponse.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == preCardTypeId));
 
-            bool GetNumbers = default;
-
             if (isThereNumberCard)
                 GetVanityDetails(RegId);
 
-            ParallelInvokeForHomePageWebCardsAsync(RegId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, preCardTypeId);
+            Task.Run(async () => await ParallelInvokeForHomePageWebCardsAsync(RegId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, preCardTypeId));
 
             return new HomePageCardsResponse()
             {
@@ -1060,7 +1058,7 @@ namespace LP.WSC.Micro.StoreFront.API
             if (isThereNumberCard)
                 GetVanityDetails(RegId);
 
-            ParallelInvokeForChangePlanCardsAsync(RegId, preCardTypeId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard);
+            Task.Run(async () => await ParallelInvokeForChangePlanCardsAsync(RegId, preCardTypeId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard));
 
             return new ChangePlanCardsResponse()
             {
