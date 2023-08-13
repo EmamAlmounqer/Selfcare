@@ -64,6 +64,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private string APIURl = ConfigurationManager.AppSettings["APIURl"];
         private string APIKey = ConfigurationManager.AppSettings["APIKey"];
+        private string DSTDeviceID = ConfigurationManager.AppSettings["DSTDeviceID"];
         private string[] AcceptedEmailStatus = ConfigurationManager.AppSettings["AcceptedEmailStatus"].Split('|');
         private static bool IsKuwait = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKuwait"]);
 
@@ -3806,7 +3807,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     request.AddParameter("password", "", ParameterType.QueryString);
                     request.AddParameter("lang", "", ParameterType.QueryString);
                     request.AddParameter("ChannelID", "DST", ParameterType.QueryString);
-                    request.AddParameter("DeviceID", "", ParameterType.QueryString);
+                    request.AddParameter("DeviceID", DSTDeviceID, ParameterType.QueryString);
                     request.AddParameter("isSocial", false, ParameterType.QueryString);
                     response = client.Execute(request);
 

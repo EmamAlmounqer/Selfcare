@@ -429,12 +429,24 @@ namespace LP.WSC.Micro.GetPlans.API
                                         Freeservices.PriceVATExc = 0;
                                         Freeservices.VATPercentage = 0;
                                         Freeservices.ValidityInDays = freeService.DurationInDays;
-                                        Freeservices.Value = Freeservices.Type.ToUpper() == "AIRTIME" ? Convert.ToDecimal(freeService.InitialValue) / 100 : freeService.InitialValue;
+                                        Freeservices.Value = Promo.IsFreeVolumePlan ? Convert.ToDecimal(Promo.FreeVolumeValue) : Freeservices.Type.ToUpper() == "AIRTIME" ? Convert.ToDecimal(freeService.InitialValue) / 100 : freeService.InitialValue;
                                         Freeservices.Unit = UnitMaping(freeService.Unit);
                                         Freeservices.CountryCode = null;
                                         Freeservices.ChargingType = eServiceChargingType.Promotion.ToString();//Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), _freePlanService.Type);
                                         Freeservices.TimeSegment = AvailableService.FirstOrDefault(x => x.Id == freeService.Id)?.TimeSegment.ToString() ?? null; //_freePlanService.TimeSegment.ToString();
-
+                                        if (freeService != null && freeService.ServiceType.ToString() == "DATA_SOCIAL" && freeService.SocialChannels != null)
+                                        {
+                                            Freeservices.SocialChannels = new List<SocialChannels>();
+                                            foreach (var Channels in freeService.SocialChannels)
+                                            {
+                                                SocialChannels SChannel = new SocialChannels()
+                                                {
+                                                    Code = Channels.Code,
+                                                    IsLimited = Channels.IsLimited
+                                                };
+                                                Freeservices.SocialChannels.Add(SChannel);
+                                            }
+                                        }
                                         foreach (var item in mappingList)
                                         {
                                             if (Promo.FreePlan.PromotionClass == item[0])
@@ -553,7 +565,6 @@ namespace LP.WSC.Micro.GetPlans.API
                                 if (freePlan != null)
                                 {
                                     List<PlanDTO> freePlanService = freePlan.Promotions.Select(x => x.FreePlan).ToList();
-
                                     if (freePlanService != null)
                                     {
                                         foreach (var _freePlanServices in freePlanService)
@@ -563,12 +574,12 @@ namespace LP.WSC.Micro.GetPlans.API
                                             {
                                                 if (_freePlanServices.PromotionClass == item[0])
                                                 {
-                                                    AddService(_freePlanServices, AvailableService, pack, item[1]);
+                                                    AddService(_freePlanServices, client.GetServices(new ServiceRequest { ServiceIds= new List<int>() { _freePlanServices.ID }, ProductCode = productCodes, MSISDN = MSISDN }, out resultCode), pack, item[1]);
                                                     IsAdded = true;
                                                 }
                                             }
                                             if (!IsAdded)
-                                                AddService(_freePlanServices, AvailableService, pack);
+                                                AddService(_freePlanServices, client.GetServices(new ServiceRequest { ServiceIds = new List<int>() { _freePlanServices.ID }, ProductCode = productCodes, MSISDN = MSISDN }, out resultCode), pack);
                                         }
 
 
@@ -662,8 +673,21 @@ namespace LP.WSC.Micro.GetPlans.API
             Freeservices.CountryCode = null;//_freePlanService.CountryCode;
                                             // add new change 
             Freeservices.ChargingType = !string.IsNullOrEmpty(PromotionClass) ? PromotionClass : eServiceChargingType.Promotion.ToString();//Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), _freePlanService.Type);
-
-            Freeservices.TimeSegment = AvailableService.FirstOrDefault(x => x.Id == _freePlanService.ID)?.TimeSegment.ToString() ?? null; //_freePlanService.TimeSegment.ToString();
+            Freeservices.TimeSegment = AvailableService.FirstOrDefault(x => x.Id == _freePlanService.ID)?.TimeSegment.ToString() ?? null;
+            var Service = AvailableService.FirstOrDefault(x => x.Id == _freePlanService.ID);
+            if (Service != null && Service.ServiceType.ToString() == "DATA_SOCIAL" && Service.SocialChannels != null)
+            {
+                Freeservices.SocialChannels = new List<SocialChannels>();
+                foreach (var Channel in Service.SocialChannels)
+                {
+                    SocialChannels SChannel = new SocialChannels()
+                    {
+                        Code = Channel.Code,
+                        IsLimited = Channel.IsLimited
+                    };
+                    Freeservices.SocialChannels.Add(SChannel);
+                }
+            }
 
             pack.Services.Add(Freeservices);
         }

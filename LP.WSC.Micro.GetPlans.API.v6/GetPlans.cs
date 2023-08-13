@@ -2997,7 +2997,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             {
                                                 foreach (var item in mappingList)
                                                 {
-                                                    if (_freePlanService.PromotionClass == item[0])
+                                                    if (_freePlanService.PromotionClass == RepurchaseBonusPromotionClass)
                                                     {
                                                         RepurchaseBonusDetails oRepurchaseBonusDetails = new RepurchaseBonusDetails();
                                                         int RepurchaseBounsinDay = Convert.ToInt32(freePlan.Promotions.FirstOrDefault(x => x.FreeServiceId == _freePlanService.ID).ExtraPromotionDetails.FirstOrDefault(x => x.Type == "ActivePlanSinceDays")?.Value);
@@ -3347,8 +3347,8 @@ namespace LP.WSC.Micro.GetPlans.API
                         PackDetailsResponseObj.packCode = "Single" + "_" + availableService.Id;
                         PackDetailsResponseObj.Countries = new List<string>();
                         PackDetailsResponseObj.Zones = new List<string>();
-                        if (availableService.PriceDetails == null)
-                            PackDetailsResponseObj.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.CostVATExc } };
+                        if (availableService.PriceDetails == null || availableService.PriceDetails.Count == 0)
+                            PackDetailsResponseObj.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost } };
                         else
                             PackDetailsResponseObj.PriceDetails = availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                         responseCode = "000";

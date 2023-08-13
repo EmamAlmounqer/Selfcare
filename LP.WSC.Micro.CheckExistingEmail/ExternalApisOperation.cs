@@ -2218,7 +2218,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                 //---------------------------CustomerContactInfo
                 CustomerContactInfo ContactInfo = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == numbersDetails.RegId);
-                if(ContactInfo!=null)
+                if (ContactInfo != null)
                 {
                     response.ContactNumber = ContactInfo.ContactNumber;
                     response.Email = numbersDetails.Email;
@@ -2236,7 +2236,14 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
         #endregion
-
+        public booleanResult ReplaceNumberForMNP(string TempMSISDN, string MNPMSISDN, string Email)
+        {
+            booleanResult Response = new booleanResult();
+            ExternalApis CheckExistingEmailObj = new ExternalApis();
+            bool result = CheckExistingEmailObj.ReplaceNumberForMNP(TempMSISDN, MNPMSISDN, Email);
+            Response.Response = result ? (new ValidationMsg())[ResponseCode.Success].Result : (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return Response;
+        }
     }
 }
 
