@@ -697,7 +697,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 {
                     AvaiableNumbersForCards numbersForCards = numbersWithDetails.avaiables.Where(x => x.CardId == cardId && x.Vanity == vanity).FirstOrDefault();
                     number = numbersForCards != null ? numbersForCards.Number : string.Empty;
-                   // numbersData.Where(x => x.Vanity == vanity).FirstOrDefault().avaiables.Remove(numbersForCards);
+                    // numbersData.Where(x => x.Vanity == vanity).FirstOrDefault().avaiables.Remove(numbersForCards);
                 }
             }
             catch (Exception ex)
@@ -844,13 +844,21 @@ namespace LP.WSC.Micro.StoreFront.API
                       Name = main.Name,
                       Order = main.Order,
                       DeepLink = main.DeeplLink,
+                      NameKey = main.NameKey,
+                      NameColor = main.NameColor,
+                      Icon = main.Icon,
                       SubCategoryList = main.SubCategoryList.AsParallel().OrderBy(sub => sub.Order).Select(sub => new DataContract.SubCategory()
                       {
                           Id = sub.Id,
                           Name = sub.Name,
+                          NameKey = sub.NameKey,
+                          NameColor = sub.NameColor,
                           Order = sub.Order,
                           CTA = sub.CTA,
+                          CTA_Title = sub.CTA_Title,
                           Description = sub.Description,
+                          DescriptionKey = sub.DescriptionKey,
+                          DescriptionColor = sub.DescriptionColor,
                           Vanity = sub.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == numberCardTypeId)) ? sub.Cards.Where(p => p.CardList.Any(y => y.CardTypeId == numberCardTypeId)).FirstOrDefault().CardList.FirstOrDefault().Vanity : (int?)null,
                           Cards = sub.Cards.AsParallel().OrderBy(card => card.Order).Select(card => new DataContract.Card()
                           {
@@ -861,8 +869,11 @@ namespace LP.WSC.Micro.StoreFront.API
                               {
                                   Id = detail.Id,
                                   CTA = detail.CTA,
+                                  CTA_Title = detail.CTA_Title,
                                   Description1 = detail.Description1,
                                   Description2 = detail.Description2,
+                                  ImageKey = detail.ImageKey,
+                                  BannerBackgroundColor = detail.BannerBackgroundColor,
                                   ImageSize = detail.ImageSize,
                                   PlanName = detail.PlanName,
                                   eSIM = detail.eSIM.HasValue ? detail.eSIM.Value : (bool?)null,
@@ -882,15 +893,15 @@ namespace LP.WSC.Micro.StoreFront.API
                       }).ToList()
                   });
               });
-            response.MainCategoryList = mainList.OrderBy(x=>x.Order).ToList();
+            response.MainCategoryList = mainList.OrderBy(x => x.Order).ToList();
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
 
 
-      /// <summary>
-      /// /
-      /// </summary>
+        /// <summary>
+        /// /
+        /// </summary>
         public HomePageCardsResponse HomePageCards()
         {
             HomePageCardsResponse response = new HomePageCardsResponse();

@@ -43,7 +43,7 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         //[DataMember]
         //public List<PackagePromotion> Promotions { get; set; }
     }
-   
+
     [Serializable]
     [DataContract]
     public class PreDefinedBundleV3
@@ -354,6 +354,15 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public string Name { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int Order { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string NameKey { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string NameColor { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string Icon { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public List<SubCategory> SubCategoryList { get; set; }
 
@@ -367,7 +376,16 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         [DataMember(EmitDefaultValue = false)]
         public string Name { get; set; }
         [DataMember(EmitDefaultValue = false)]
+        public string NameKey { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string NameColor { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public string Description { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string DescriptionKey { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string DescriptionColor { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int Order { get; set; }
         [DataMember(EmitDefaultValue = false)]
@@ -379,6 +397,9 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public int? Vanity { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int NumberOfCardForApp { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string CTA_Title { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public List<Card> Cards { get; set; }
 
@@ -435,6 +456,15 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public string ImageSize { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public bool? WebImage { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string CTA_Title { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string ImageKey { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string BannerBackgroundColor { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public List<Details> DigitalServices { get; set; }//PackagePromotion
 

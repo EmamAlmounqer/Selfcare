@@ -167,6 +167,8 @@ namespace LP.StoreFront.Core.DataContract
         [DataMember(EmitDefaultValue = false)]
         public int Id { get; set; }
         [DataMember(EmitDefaultValue = false)]
+        public int Order { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public string Name { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string Description { get; set; }
@@ -187,6 +189,8 @@ namespace LP.StoreFront.Core.DataContract
         public bool IsCTAEnabled { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string CTA { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string CTA_Title { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int NumberOfCardsForWeb { get; set; }
         [DataMember(EmitDefaultValue = false)]
@@ -317,6 +321,9 @@ namespace LP.StoreFront.Core.DataContract
 
         [DataMember(EmitDefaultValue = false)]
         public string CTA { get; set; }
+        
+        [DataMember(EmitDefaultValue = false)]
+        public string CTA_Title { get; set; }
 
 
         [DataMember(EmitDefaultValue = false)]
@@ -416,6 +423,8 @@ namespace LP.StoreFront.Core.DataContract
         public bool IsCTAEnabled { get; set; }
         [DataMember]
         public string CTA { get; set; }
+        [DataMember]
+        public string CTA_Title { get; set; }
 
     }
     [Serializable]
@@ -522,6 +531,14 @@ namespace LP.StoreFront.Core.DataContract
 
             [DataMember(EmitDefaultValue = false)]
             public string Name { get; set; }
+            [DataMember(EmitDefaultValue = false)]
+            public string NameKey { get; set; }
+            
+            [DataMember(EmitDefaultValue = false)]
+            public string NameColor { get; set; }
+            
+            [DataMember(EmitDefaultValue = false)]
+            public string Icon { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
             public int BrandId { get; set; }
@@ -565,7 +582,15 @@ namespace LP.StoreFront.Core.DataContract
             [DataMember(EmitDefaultValue = false)]
             public string Name { get; set; }
             [DataMember(EmitDefaultValue = false)]
+            public string NameKey { get; set; }
+            [DataMember(EmitDefaultValue = false)]
+            public string NameColor { get; set; }
+            [DataMember(EmitDefaultValue = false)]
             public string Description { get; set; }
+            [DataMember(EmitDefaultValue = false)]
+            public string DescriptionKey { get; set; }
+            [DataMember(EmitDefaultValue = false)]
+            public string DescriptionColor { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
             public bool IsHidden { get; set; }
@@ -583,6 +608,8 @@ namespace LP.StoreFront.Core.DataContract
             public bool IsCTAEnabled { get; set; }
             [DataMember(EmitDefaultValue = false)]
             public string CTA { get; set; }
+            [DataMember(EmitDefaultValue = false)]
+            public string CTA_Title { get; set; }
             [DataMember(EmitDefaultValue = false)]
             public int NumberOfCardsForWeb { get; set; }
             [DataMember(EmitDefaultValue = false)]
@@ -617,6 +644,9 @@ namespace LP.StoreFront.Core.DataContract
             public string CardShape { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
+            public string BannerBackgroundColor { get; set; }
+
+            [DataMember(EmitDefaultValue = false)]
             public bool IsDeleted { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
@@ -637,6 +667,12 @@ namespace LP.StoreFront.Core.DataContract
 
             [DataMember(EmitDefaultValue = false)]
             public int Id { get; set; }
+
+            [DataMember(EmitDefaultValue = false)]
+            public string ImageKey { get; set; }
+
+            [DataMember(EmitDefaultValue = false)]
+            public string BannerBackgroundColor { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
             public int Order { get; set; }
@@ -709,6 +745,10 @@ namespace LP.StoreFront.Core.DataContract
 
             [DataMember(EmitDefaultValue = false)]
             public string CTA { get; set; }
+            
+
+            [DataMember(EmitDefaultValue = false)]
+            public string CTA_Title { get; set; }
 
 
             [DataMember(EmitDefaultValue = false)]
