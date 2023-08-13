@@ -32,6 +32,7 @@ namespace LP.WSC.Core.NotificationIntegration
             public bool? IsParent { get; set; }
 
             public UserChannelPermission userChannelPermission { get; set; }
+            public string ContactNumber { get; set; }
             
         }
 

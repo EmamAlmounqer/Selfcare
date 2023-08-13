@@ -1,0 +1,77 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.ServiceModel;
+using System.Text;
+using System.Threading.Tasks;
+using LP.WSC.Core.General;
+
+namespace LP.StoreFront.Core.DataContract
+{
+    [ServiceContract]
+    public interface IStoreFrontServices
+    {
+        [OperationContract]
+        GetMainCategoriesResponse GetMainCategories(int brandId);
+        [OperationContract]
+        booleanResult AddMainCategory(MainCategoryRequest request);
+        [OperationContract]
+        DeleteMainCategoriesResponse DeleteMainCategory(int mainCategoryId);
+        [OperationContract]
+        booleanResult UpdateMainCategory(MainCategoryRequest request);
+        [OperationContract]
+        booleanResult SortMainCategories(List<int> mainCategoryList);
+        [OperationContract]
+        booleanResult ChangeMainCategoryVisibility(int mainCategoryId);
+        [OperationContract]
+        booleanResult RestoreMainCategory(int mainCategoryId);
+        [OperationContract]
+        booleanResult AttachToMainCategory(int mainCategoryId, List<int> subCategoryIds);
+        [OperationContract]
+        booleanResult AttachToListOfMainCategory(List<int> mainCategoryIds, int subCategoryId);
+        // subcategories
+        [OperationContract]
+        GetSubCategoriesResponse GetSubCategories(int brandId);
+        [OperationContract]
+        booleanResult AddSubCategory(SubCategoryRequest request);
+        [OperationContract]
+        booleanResult UpdateSubCategory(SubCategoryRequest request);
+        [OperationContract]
+        DeleteSubCategoryResponse DeleteSubCategory(int subCategoryId);
+        [OperationContract]
+        booleanResult RestoreSubCategory(int subCategoryId);
+        [OperationContract]
+        booleanResult ChangeSubCategoryVisibility(int subCategoryId);
+        [OperationContract]
+        booleanResult SortSubCategories(List<int> subCategoryList, int mainCtegoryId);
+        [OperationContract]
+        booleanResult AttachToSubCategory(int subCategoryId, List<int> cardIds);
+        [OperationContract]
+        booleanResult AttachToListOfSubCategory(List<int> subCategoryIds, int cardId);
+        // cards
+        [OperationContract]
+        GetCardsResponse GetCards(int brandId);
+        [OperationContract]
+        booleanResult AddCard(CardRequest request);
+        [OperationContract]
+        booleanResult UpdateCard(CardRequest request);
+        [OperationContract]
+        booleanResult ChangeCardVisibility(int cardId);
+        [OperationContract]
+        booleanResult SortCards(List<int> cardList, int subCategoryId);
+        [OperationContract]
+        booleanResult DeleteCard(int cardId);
+        [OperationContract]
+        booleanResult RestoreCard(int cardId);
+        [OperationContract]
+        LookupsReponse GetLookups(int brandId);
+        [OperationContract]
+        StoreFrontTreeResponse GetStoreFrontTree(int brandId);
+        [OperationContract]
+        GetChangePlanCardsResponse GetChangePlanCards(int brandId);
+        [OperationContract]
+        GetWebHomePageCardsResponse GetWebHomePageCards(int brandId);
+
+
+    }
+}

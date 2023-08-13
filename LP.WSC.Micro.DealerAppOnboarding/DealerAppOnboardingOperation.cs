@@ -1536,7 +1536,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         response.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result; ;
                         return response;
                     }
-                    var promoCodeData = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                    var promoCodeData = db.PromoCode.FirstOrDefault(x => x.Code == promoCode /*&& x.Status == 1*/ && x.ExpiryDate >= DateTime.Now);
                     if (promoCodeData == null)
                     {
                         response.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;

@@ -730,6 +730,19 @@ namespace LP.WSC.Micro.Register.API
                                         db.Registration.Add(reg);
                                         db.SaveChanges();
                                         RegistarionId = reg.ID;
+
+                                        //--------------------check Contact CustomerContactInfo ------// 
+                                        CustomerContactInfo customerContactInfo = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == reg.ID);
+                                        if (customerContactInfo == null && !string.IsNullOrEmpty(CRMResp.ContactNumber))
+                                        {
+                                            new CustomerContactInfo()
+                                            {
+                                                ContactNumber = CRMResp.ContactNumber,
+                                                RegId = reg.ID,
+                                                SubmitTime = DateTime.Now,
+                                            };
+                                            db.SaveChanges();
+                                        }
                                     }
 
                                 }

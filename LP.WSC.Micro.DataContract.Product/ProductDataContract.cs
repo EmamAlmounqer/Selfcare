@@ -10,8 +10,6 @@ using LP.WSC.Core.General;
 namespace LP.WSC.Micro.DataContract.Product
 {
 
-
-
     [DataContract]
     [Serializable]
     public class GetProductListResponse : ReturnResponse
@@ -28,6 +26,7 @@ namespace LP.WSC.Micro.DataContract.Product
         public Product Product { get; set; }
     }
     [DataContract]
+
     [Serializable]
     public class Product
     {
@@ -88,6 +87,7 @@ namespace LP.WSC.Micro.DataContract.Product
         [DataMember]
         public string FullName { get; set; }
     }
+
     [DataContract]
     [Serializable]
     public class ProductPaymentMethod
@@ -99,7 +99,6 @@ namespace LP.WSC.Micro.DataContract.Product
         [DataMember]
         public int Priority { get; set; }
     }
-
 
     [DataContract]
     [Serializable]
@@ -244,7 +243,6 @@ namespace LP.WSC.Micro.DataContract.Product
     //    [DataMember]
     //    public decimal OriginalPriceVATExc { set; get; }
     //}
-
 
 
 }

@@ -2207,7 +2207,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
 
                 //---------------------number details------------
-                Booked_Numbers numbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                Booked_Numbers numbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit ||  x.ReservationStatus == (int)ReservationType.initial));
                 if (numbersDetails == null)
                 {
                     response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;

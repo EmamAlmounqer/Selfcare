@@ -14,8 +14,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
 {
     public class ActivationController : ApiControllerMaster
     {
-
-
+        
         private static bool CanActivat = Convert.ToBoolean(ConfigurationManager.AppSettings["CanActivat"]);
 
         [APIResponse(-27, "Please call login first.")]
@@ -712,8 +711,6 @@ namespace LP.WSC.Micro.Activation.API.Controllers
 
         }
 
-
-      
 
     }
 }

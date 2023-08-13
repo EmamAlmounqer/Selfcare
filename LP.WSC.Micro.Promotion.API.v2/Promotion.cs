@@ -32,6 +32,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
         private string MGMUnit = System.Configuration.ConfigurationManager.AppSettings["MGMUnit"];
         private string Validity = ConfigurationManager.AppSettings.Get("Validity") ?? "30";
         private int MGMExpiryPeriodInMin = Convert.ToInt32(ConfigurationManager.AppSettings.Get("MGMExpiryPeriodInMin"));
+        private static string channles = System.Configuration.ConfigurationManager.AppSettings["Channles"];
         /// <summary>
         /// Validate And Reserve Promo Code
         /// </summary>
@@ -323,12 +324,22 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                 }
 
+
+
                 if (promocode == null)
                 {
                     responseCode = ResponseCode.PromoNotValidAnyMore;
                     return promotion;
                 }
 
+                List<string> permissionList = promocode.Permission.ToStringList();
+                List<string> channelList = channles.ToStringList();
+                bool permission = permissionList.Any(s => channelList.Contains(s));
+                if (!permission)
+                {
+                    responseCode = ResponseCode.YouDonotHavePermissionToReserveThisPromoCode;
+                    return promotion;
+                }
                 if ((promocode.MaxNumberOfUses != 0 && promocode.MaxNumberOfUses != -1) && db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
                 {
                     responseCode = ResponseCode.PromoNotValidAnyMore;
@@ -432,7 +443,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                         var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
                                         UserActivationDateTime = ActivationDetails.ActivationDate;
                                     }
-                                    catch
+                                    catch(Exception ex)
                                     {
                                         LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
                                         responseCode = ResponseCode.UnknownErrorFromNobil;
@@ -542,7 +553,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                             if (planDetails != null )
                             {
-                                if(bookednumber.BookingStatus != 1 && promocode.Deeplink == null)
+                                if((bookednumber == null || bookednumber.BookingStatus != 1  ) && promocode.Deeplink == null)
                                 { 
                                 List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
                                 int[] ArServicesList = servicesList.ToArray();
@@ -555,7 +566,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             }
                             else
                             {
-                                if ( promocode.Deeplink == null)
+                                if (promocode.Deeplink == null)
                                 {
                                     promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, null);
                                 }

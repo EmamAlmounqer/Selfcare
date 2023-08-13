@@ -121,6 +121,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool? isEligible { get; set; }
         [DataMember]
         public string simType { get; set; }
+
+        [DataMember]
+        public int PlanValidity { get; set; }
     }
     [Serializable]
     [DataContract]
@@ -329,7 +332,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public bool AllowChangePlan { get; set; }
-        
+
+        //[DataMember]
+        //public bool AllowRenewNow { get; set; }
+
 
 
     }

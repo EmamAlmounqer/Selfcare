@@ -334,6 +334,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     {
                         if (packagePriceList.Count() > 0)
                             Response.PlanCommitmentPeriod = packagePriceList.FirstOrDefault().CommitmentPeriod;
+
+
                     }
                 }
 
@@ -708,7 +710,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         }
                         else
                         {
-                            var lstServicesList =  Client.GetServices(new ServiceRequest()
+                            var lstServicesList = Client.GetServices(new ServiceRequest()
                             {
                                 ProductCode = Convert.ToInt32(bookednumber.ProductCode),
                                 ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.ConsumptionBasedOnetime, eServiceChargingType.ConsumptionBasedRenewable,

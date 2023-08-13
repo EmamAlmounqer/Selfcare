@@ -100,11 +100,13 @@ namespace LP.WSC.NobillCommunicator
         public static NumberManagementCalls.Response SearchNumbersWithVanity(string searchPattern,int[] lstVanityIds, int pageSize, int pageIndex)
         {
             NumberManagementCalls.Response response = null;
+           
             using (NumberManagementCalls.NumberManagementCallsClient serviceInstance = new NumberManagementCalls.NumberManagementCallsClient())
             {
                 response = serviceInstance.SearchNumbersWithVanity(searchPattern,lstVanityIds, pageSize, pageIndex);
             }
-
+            
+            
             return response;
         }
 

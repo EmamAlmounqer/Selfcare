@@ -390,6 +390,8 @@ namespace LP.WSC.Micro.Product.API
 
         public List<DataContract.Product.Product> GetProductsByCategory(string productAttribute)
         {
+            List<AllowedFeature> allowedFeatures = new List<AllowedFeature>();
+            AllowedFeature allowedFeature = new AllowedFeature();
             List<DataContract.Product.Product> productListResult = new List<DataContract.Product.Product>();
             DataContract.Product.Product ProductResult = new DataContract.Product.Product();
             using (POPlanServices client = new POPlanServices())
@@ -508,6 +510,25 @@ namespace LP.WSC.Micro.Product.API
                             ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
                         }
                         productListResult.Add(ProductResult);
+
+                        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> ProductFeaturesTree = new List<Core.ExternalProductAPIs.Feature>();
+                        ProductFeaturesTree = client.GetProductFeaturesList(product.ProductCode);
+                        if (ProductFeaturesTree.Count > 0 && ProductFeaturesTree != null)
+                        {
+                            foreach (var ProductFeatures in ProductFeaturesTree)
+                            {
+                                allowedFeature = new AllowedFeature();
+                                allowedFeature.Code = ProductFeatures.Code;
+                                allowedFeature.FullName = ProductFeatures.FullName;
+                                allowedFeature.ID = ProductFeatures.ID;
+                                allowedFeature.Name = ProductFeatures.Name;
+                                allowedFeatures.Add(allowedFeature);
+                            }
+
+                        }
+                        ProductResult.AllowedFeatures = allowedFeatures;
+
+
                     }
                 }
             }

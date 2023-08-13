@@ -2497,6 +2497,10 @@ namespace LP.WSC.Core.Utilites
                 var FamilyProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"] ?? null);
                 var RegularProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
                 var IOTProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"] ?? null);
+                var FiveGProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FiveGProductCodes"] ?? null);
+                //var FamilyFiveGProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyFiveGProductCodes"] ?? null);
+                //FamilyProductCodes.AddRange(FamilyFiveGProductCodes);
+                RegularProductCodes.AddRange(FiveGProductCodes);
                 //LP.WSC.Core.Integration.CAS_ServicesIntegration CallCAS = new LP.WSC.Core.Integration.CAS_ServicesIntegration();
                 #region CheckDeliveryInfo
                 //bool enableuploaddocument = false;
@@ -2583,7 +2587,7 @@ namespace LP.WSC.Core.Utilites
 
                                 foreach (ServicePayment payment in payments)
                                 {
-                                    if (payment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
+                                    if (payment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed || (payment.IsServiceDelivered==true && payment.IsConfirmed==true))
                                     {
                                         if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 && p.ServicePaymentId == payment.ID) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus != 1 && p.Booked_Numbers.ServicePaymentId == payment.ID)))
                                         {
@@ -2603,13 +2607,14 @@ namespace LP.WSC.Core.Utilites
                                             flowStatusFlags.Add(item.FlagsName, false);
                                         break;
                                     }
-                                    //else
-                                    //    flowStatusFlags.Add(item.FlagsName, false);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                    break;
 
                                 }
 
-                                flowStatusFlags.Add(item.FlagsName, false);
-                                break;
+                                //flowStatusFlags.Add(item.FlagsName, false);
+                                //break;
                                 if (!flowStatusFlags.ContainsKey(item.FlagsName))
                                 {
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2721,7 +2726,7 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsAgeRangeSelected:
-                                if (AgeRange != null && AgeRange.BookedNumberId == null)
+                                if (AgeRange != null && AgeRange.BookedNumberId == null  )
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else if (AgeRange != null && AgeRange.Booked_Numbers.BookingStatus == 0)
                                     flowStatusFlags.Add(item.FlagsName, true);

@@ -155,6 +155,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
                                         ReservationResponse Reserveresult = JsonConvert.DeserializeObject<ReservationResponse>(response.Content);
 
                                         //----------------Reserve 5G Numbers -----------------------------------------//
+
+                                        booked_number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == 1 || x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && x.BookingStatus != 1);
+                                        if (booked_number != null)
+                                            bookedNumberId = booked_number.ID;
                                     }
                                     else
                                     {
@@ -208,6 +212,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
 
                                 response = client.Execute(request);
                                 ReservationResponse Reserveresult = JsonConvert.DeserializeObject<ReservationResponse>(response.Content);
+
+                                booked_number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == 1 || x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && x.BookingStatus != 1);
+                                if (booked_number != null)
+                                    bookedNumberId = booked_number.ID;
 
                                 //----------------Reserve 5G Numbers -----------------------------------------//
 
