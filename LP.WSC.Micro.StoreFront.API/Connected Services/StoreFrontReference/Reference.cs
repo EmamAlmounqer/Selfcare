@@ -323,10 +323,16 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int ChannelIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> DeletionDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsChangePlanCardField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsDeletedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsHiddenField;
@@ -396,6 +402,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<System.DateTime> DeletionDate {
+            get {
+                return this.DeletionDateField;
+            }
+            set {
+                if ((this.DeletionDateField.Equals(value) != true)) {
+                    this.DeletionDateField = value;
+                    this.RaisePropertyChanged("DeletionDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public int Id {
             get {
                 return this.IdField;
@@ -417,6 +436,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.IsChangePlanCardField.Equals(value) != true)) {
                     this.IsChangePlanCardField = value;
                     this.RaisePropertyChanged("IsChangePlanCard");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public bool IsDeleted {
+            get {
+                return this.IsDeletedField;
+            }
+            set {
+                if ((this.IsDeletedField.Equals(value) != true)) {
+                    this.IsDeletedField = value;
+                    this.RaisePropertyChanged("IsDeleted");
                 }
             }
         }
@@ -1084,6 +1116,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int NumberOfCardsForWebField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int OrderField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -1263,6 +1298,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int Order {
+            get {
+                return this.OrderField;
+            }
+            set {
+                if ((this.OrderField.Equals(value) != true)) {
+                    this.OrderField = value;
+                    this.RaisePropertyChanged("Order");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -1283,6 +1331,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BannerBackgroundColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CTAField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1293,6 +1344,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int CardTypeIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> DeletionDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string Description1Field;
@@ -1317,6 +1371,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ImageKeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ImageSizeField;
@@ -1392,6 +1449,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string BannerBackgroundColor {
+            get {
+                return this.BannerBackgroundColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BannerBackgroundColorField, value) != true)) {
+                    this.BannerBackgroundColorField = value;
+                    this.RaisePropertyChanged("BannerBackgroundColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public string CTA {
             get {
                 return this.CTAField;
@@ -1439,6 +1509,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.CardTypeIdField.Equals(value) != true)) {
                     this.CardTypeIdField = value;
                     this.RaisePropertyChanged("CardTypeId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<System.DateTime> DeletionDate {
+            get {
+                return this.DeletionDateField;
+            }
+            set {
+                if ((this.DeletionDateField.Equals(value) != true)) {
+                    this.DeletionDateField = value;
+                    this.RaisePropertyChanged("DeletionDate");
                 }
             }
         }
@@ -1543,6 +1626,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.IdField.Equals(value) != true)) {
                     this.IdField = value;
                     this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string ImageKey {
+            get {
+                return this.ImageKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ImageKeyField, value) != true)) {
+                    this.ImageKeyField = value;
+                    this.RaisePropertyChanged("ImageKey");
                 }
             }
         }

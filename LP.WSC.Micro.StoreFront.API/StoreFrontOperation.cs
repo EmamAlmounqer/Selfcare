@@ -36,13 +36,13 @@ namespace LP.WSC.Micro.StoreFront.API
         // 6- GetExtraDetails for each card
 
         // contains vanity details for current customer
-        static readonly VanityDetailsResponse VanityDetailsResponse = new VanityDetailsResponse();
+        VanityDetailsResponse VanityDetailsResponse = new VanityDetailsResponse();
 
         // contains list of avaialable numbers, vanity, vanity details, CardDetailIdList and extra details for each vanity
-        static readonly List<AvaiableNumbersWithDetails> numbersData = new List<AvaiableNumbersWithDetails>();
+         List<AvaiableNumbersWithDetails> numbersData = new List<AvaiableNumbersWithDetails>();
 
         // contains list of predefined plans for each product code
-        static readonly List<GetPreDefinedBundlesByProductCodeV3> predefinedPlanList = new List<GetPreDefinedBundlesByProductCodeV3>();
+        List<GetPreDefinedBundlesByProductCodeV3> predefinedPlanList = new List<GetPreDefinedBundlesByProductCodeV3>();
 
         #region Calling Predefined Service
         private async Task<bool> GetPredefinedPlansListByProductCodesForHomePageCards(int regId, GetWebHomePageCardsResponse tree, int predefinedTypeId)
@@ -964,6 +964,9 @@ namespace LP.WSC.Micro.StoreFront.API
                         CTA = detail.CTA,
                         Description1 = detail.Description1,
                         Description2 = detail.Description2,
+                        ImageKey = detail.ImageKey,
+                        CTA_Title = detail.CTA_Title,
+                        BannerBackgroundColor = detail.BannerBackgroundColor,
                         ImageSize = detail.ImageSize,
                         PlanName = detail.PlanName,
                         eSIM = detail.eSIM.HasValue ? detail.eSIM.Value : (bool?)null,
@@ -1084,6 +1087,9 @@ namespace LP.WSC.Micro.StoreFront.API
                         CTA = detail.CTA,
                         Description1 = detail.Description1,
                         Description2 = detail.Description2,
+                        ImageKey = detail.ImageKey,
+                        CTA_Title = detail.CTA_Title,
+                        BannerBackgroundColor=detail.BannerBackgroundColor,
                         ImageSize = detail.ImageSize,
                         PlanName = detail.PlanName,
                         eSIM = detail.eSIM.HasValue ? detail.eSIM.Value : (bool?)null,

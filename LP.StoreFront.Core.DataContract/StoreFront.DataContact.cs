@@ -230,6 +230,10 @@ namespace LP.StoreFront.Core.DataContract
 
         [DataMember(EmitDefaultValue = false)]
         public int ChannelId { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public bool IsDeleted { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public DateTime? DeletionDate { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public List<CardDetail> CardList { get; set; }
@@ -292,15 +296,21 @@ namespace LP.StoreFront.Core.DataContract
         [DataMember(EmitDefaultValue = false)]
         public string ServiceIds { get; set; }
 
+        [DataMember(EmitDefaultValue = false)]
+        public string BannerBackgroundColor { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string ImageKey { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public string PlanType { get; set; }
+
         [DataMember(EmitDefaultValue = false)]
         public List<int> DigitalServices { get; set; }//PackagePromotion
+
         [DataMember(EmitDefaultValue = false)]
         public List<string> Offers { get; set; }//PackagePromotion
      
-
         [DataMember(EmitDefaultValue = false)]
         public bool? WebImage { get; set; }//???
 
@@ -350,6 +360,9 @@ namespace LP.StoreFront.Core.DataContract
         public decimal? DiscountedPercent { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public decimal? DiscountedAmount { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public DateTime? DeletionDate { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public List<string> NameListForDigitalServices { get; set; }//PackagePromotion
