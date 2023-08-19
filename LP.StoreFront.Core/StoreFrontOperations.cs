@@ -31,6 +31,9 @@ namespace LP.Storefront.Core
         private static readonly int _virgin_SingleBannerId = Convert.ToInt16(ConfigurationManager.AppSettings.Get("Virgin.SingleBannerId")) <= 0 ? 1 : Convert.ToInt16(ConfigurationManager.AppSettings.Get("Virgin.SingleBannerId"));
         private static readonly int _friendi_SingleBannerId = Convert.ToInt16(ConfigurationManager.AppSettings.Get("Friendi.SingleBannerId")) <= 0 ? 1 : Convert.ToInt16(ConfigurationManager.AppSettings.Get("Friendi.SingleBannerId"));
 
+        private static readonly int _virgin_DefaultBannerId = Convert.ToInt16(ConfigurationManager.AppSettings.Get("Virgin.SingleBannerId")) <= 0 ? 1 : Convert.ToInt16(ConfigurationManager.AppSettings.Get("Virgin.SingleBannerId"));
+        private static readonly int _friendi_DefaultBannerId = Convert.ToInt16(ConfigurationManager.AppSettings.Get("Friendi.SingleBannerId")) <= 0 ? 1 : Convert.ToInt16(ConfigurationManager.AppSettings.Get("Friendi.SingleBannerId"));
+
         private static readonly string _mainNameKey = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("MainNameKey")) ? "main_category_{0}_name" : ConfigurationManager.AppSettings.Get("MainNameKey");
         private static readonly string _mainNameColor = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("MainNameColor")) ? "main_category_{0}_color" : ConfigurationManager.AppSettings.Get("MainNameColor");
         private static readonly string _mainIconKey = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("MainIconKey")) ? "main_category_{0}_icon" : ConfigurationManager.AppSettings.Get("MainIconKey");
@@ -44,6 +47,12 @@ namespace LP.Storefront.Core
         private static readonly string _cardDetail_ImageKey = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("CardDetail_ImageKey")) ? "card_{0}_image" : ConfigurationManager.AppSettings.Get("CardDetail_ImageKey");
         private static readonly string _cardDetail_CTA_Title = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("CardDetail_CTA_Title")) ? "card_{0}_cta_title" : ConfigurationManager.AppSettings.Get("CardDetail_CTA_Title");
         private static readonly string _cardDetail_BannerBackground = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("CardDetail_BannerBackground")) ? "card_{0}_BannerBackgroundColor" : ConfigurationManager.AppSettings.Get("CardDetail_BannerBackground");
+
+        private static readonly string _card_Title = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Card_Title")) ? "card_{0}_title" : ConfigurationManager.AppSettings.Get("Card_Title");
+        private static readonly string _card_Description1 = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Card_Description1")) ? "card_{0}_Description1" : ConfigurationManager.AppSettings.Get("Card_Description1");
+        private static readonly string _card_Description2 = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Card_Description2")) ? "card_{0}_Description2" : ConfigurationManager.AppSettings.Get("Card_Description2");
+        private static readonly string _card_BackgroundColor = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Card_BackgroundColor")) ? "card_{0}_BackgroundColor" : ConfigurationManager.AppSettings.Get("Card_BackgroundColor");
+
         #endregion
         #region channels and permissions
         private static string Systems = System.Configuration.ConfigurationManager.AppSettings["Systems"];
@@ -316,13 +325,16 @@ namespace LP.Storefront.Core
                 // all cards linked with sub categories that should be deleted
                 // delete the relations
                 var cardsOrderingToBeDeleted = listOfSubToBeDeleted.SelectMany(x => x.CardsOrdering).ToList();
+                cardsOrderingToBeDeleted.ForEach(x => x.DeletionDate = DateTime.Now);
+                cardsOrderingToBeDeleted.ForEach(x => x.IsDeleted = true);
+
                 var lstofsubids = listOfSubToBeDeleted.SelectMany(x => x.CardsOrdering.Select(a => a.SubCategoryId)).ToList();
 
                 var dislstofsubids = lstofsubids.Distinct();
                 var cardIdlst = cardsOrderingToBeDeleted.Select(x => x.CardId).ToList();
                 var cardsToBeExcluded = db.CardsOrdering.Where(x => !x.SubCategories.IsDeleted && cardIdlst.Contains(x.CardId) && !dislstofsubids.Any(z => x.SubCategoryId == z)).ToList();
 
-                var cardstodeleted = cardsOrderingToBeDeleted.Where(x => !x.IsDeleted && !cardsToBeExcluded.Any(y => y.CardId == x.CardId));
+                var cardstodeleted = cardsOrderingToBeDeleted.Where(x => !cardsToBeExcluded.Any(y => y.CardId == x.CardId)).ToList();
 
                 // all cards
                 // var cardsToBeExcluded = db.CardsOrdering.Where(x => cardsOrderingToBeDeleted.Select(y=>y.SubCategoryId).Contains(x.SubCategoryId)).ToList();
@@ -374,41 +386,41 @@ namespace LP.Storefront.Core
                 main.IsDeleted = false;
                 main.DeletionDate = null;
 
-                main.SubCategoryOrdering.Where(x => x.IsDeleted).ForEach(x => x.DeletionDate = null);
-                main.SubCategoryOrdering.Where(x => x.IsDeleted).ForEach(x => x.IsDeleted = false);
+                main.SubCategoryOrdering.Where(x => x.IsDeleted && !x.MainCategories.IsDeleted).ForEach(x => x.DeletionDate = null);
+                main.SubCategoryOrdering.Where(x => x.IsDeleted && !x.MainCategories.IsDeleted).ForEach(x => x.IsDeleted = false);
 
                 var SubCategoryIdlist = main.SubCategoryOrdering.Select(ax => ax.SubCategoryId).ToList();
 
                 // will not be deleted
-                var listOfSubToBeExcluded = db.SubCategoryOrdering.Where(x => SubCategoryIdlist.Any(y => y == x.SubCategoryId) && x.MainCategoryId != main.Id).ToList();
+                //var listOfSubToBeExcluded = db.SubCategoryOrdering.Where(x => SubCategoryIdlist.Any(y => y == x.SubCategoryId) && x.MainCategoryId != main.Id).ToList();
 
                 // var finallist = main.SubCategoryOrdering.Except(listOfSubToBeExcluded);
-                var finallist = main.SubCategoryOrdering.Where(x => !listOfSubToBeExcluded.Any(y => x.SubCategoryId == y.SubCategoryId)).ToList();
-                finallist.Where(x => x.IsDeleted).ForEach(x => x.DeletionDate = null);
-                finallist.Where(x => x.IsDeleted).ForEach(x => x.IsDeleted = false);
+                //var finallist = main.SubCategoryOrdering.Where(x => !listOfSubToBeExcluded.Any(y => x.SubCategoryId == y.SubCategoryId)).ToList();
+                //finallist.Where(x => x.IsDeleted).ForEach(x => x.DeletionDate = null);
+                //finallist.Where(x => x.IsDeleted).ForEach(x => x.IsDeleted = false);
 
-                var listOfSubToBeDeleted = finallist.Select(x => x.SubCategories).ToList();
+                var listOfSubToBeDeleted = main.SubCategoryOrdering.Select(x => x.SubCategories).ToList();
                 listOfSubToBeDeleted.Where(x => x.IsDeleted).ForEach(x => x.DeletionDate = null);
                 listOfSubToBeDeleted.Where(x => x.IsDeleted).ForEach(x => x.IsDeleted = false);
 
                 // all cards linked with sub categories that should be deleted
                 // delete the relations
                 var cardsOrderingToBeDeleted = listOfSubToBeDeleted.SelectMany(x => x.CardsOrdering).ToList();
-                var lstofsubids = listOfSubToBeDeleted.SelectMany(x => x.CardsOrdering.Select(a => a.SubCategoryId)).ToList();
+                //var lstofsubids = listOfSubToBeDeleted.SelectMany(x => x.CardsOrdering.Select(a => a.SubCategoryId)).ToList();
 
-                var dislstofsubids = lstofsubids.Distinct();
-                var cardIdlst = cardsOrderingToBeDeleted.Select(x => x.CardId).ToList();
-                var cardsToBeExcluded = db.CardsOrdering.Where(x => !x.SubCategories.IsDeleted && cardIdlst.Contains(x.CardId) && !dislstofsubids.Any(z => x.SubCategoryId == z)).ToList();
+                //var dislstofsubids = lstofsubids.Distinct();
+                //var cardIdlst = cardsOrderingToBeDeleted.Select(x => x.CardId).ToList();
+                //var cardsToBeExcluded = db.CardsOrdering.Where(x => !x.SubCategories.IsDeleted && cardIdlst.Contains(x.CardId) && !dislstofsubids.Any(z => x.SubCategoryId == z)).ToList();
 
-                var cardstodeleted = cardsOrderingToBeDeleted.Where(x => !cardsToBeExcluded.Any(y => y.CardId == x.CardId));
+                //var cardstodeleted = cardsOrderingToBeDeleted.Where(x => !cardsToBeExcluded.Any(y => y.CardId == x.CardId));
 
                 // all cards
                 // var cardsToBeExcluded = db.CardsOrdering.Where(x => cardsOrderingToBeDeleted.Select(y=>y.SubCategoryId).Contains(x.SubCategoryId)).ToList();
 
-                cardstodeleted.Where(x => x.IsDeleted).ForEach(x => x.DeletionDate = null);
-                cardstodeleted.Where(x => x.IsDeleted).ForEach(x => x.IsDeleted = false);
+                cardsOrderingToBeDeleted.Where(x => x.IsDeleted).ForEach(x => x.DeletionDate = null);
+                cardsOrderingToBeDeleted.Where(x => x.IsDeleted).ForEach(x => x.IsDeleted = false);
 
-                var cardlst = cardstodeleted.Select(x => x.Cards).ToList();
+                var cardlst = cardsOrderingToBeDeleted.Select(x => x.Cards).ToList();
                 cardlst.Where(x => x.IsDeleted).ForEach(y => y.DeletionDate = null);
                 cardlst.Where(x => x.IsDeleted).ForEach(y => y.IsDeleted = false);
 
@@ -742,7 +754,7 @@ namespace LP.Storefront.Core
                 var cardIdlst = cardsOrderingToBeDeleted.Select(x => x.CardId).ToList();
                 var cardsToBeExcluded = db.CardsOrdering.Where(x => !x.SubCategories.IsDeleted && cardIdlst.Contains(x.CardId) && lstofsubids != x.SubCategoryId).ToList();
 
-                response.CardList = cardsToBeExcluded.Select(x=>x.CardId).Distinct().ToList();
+                response.CardList = cardsToBeExcluded.Select(x => x.CardId).Distinct().ToList();
                 var cardstodeleted = cardsOrderingToBeDeleted.Where(x => !cardsToBeExcluded.Any(y => y.CardId == x.CardId));
 
                 cardstodeleted.Where(x => !x.IsDeleted).ForEach(x => x.DeletionDate = DateTime.Now);
@@ -803,14 +815,14 @@ namespace LP.Storefront.Core
                 var lstofsubids = subCategory.Id;
 
                 var cardIdlst = cardsOrderingToBeDeleted.Select(x => x.CardId).ToList();
-                var cardsToBeExcluded = db.CardsOrdering.Where(x => !x.SubCategories.IsDeleted && cardIdlst.Contains(x.CardId) && lstofsubids != x.SubCategoryId).ToList();
+                //var cardsToBeExcluded = db.CardsOrdering.Where(x => !x.SubCategories.IsDeleted && cardIdlst.Contains(x.CardId) && lstofsubids != x.SubCategoryId).ToList();
 
-                var cardstodeleted = cardsOrderingToBeDeleted.Where(x => !cardsToBeExcluded.Any(y => y.CardId == x.CardId));
+                //var cardstodeleted = cardsOrderingToBeDeleted.Where(x => !cardsToBeExcluded.Any(y => y.CardId == x.CardId));
 
-                cardstodeleted.Where(x => x.IsDeleted).ForEach(x => x.DeletionDate = null);
-                cardstodeleted.Where(x => x.IsDeleted).ForEach(x => x.IsDeleted = false);
+                cardsOrderingToBeDeleted.Where(x => x.IsDeleted).ForEach(x => x.DeletionDate = null);
+                cardsOrderingToBeDeleted.Where(x => x.IsDeleted).ForEach(x => x.IsDeleted = false);
 
-                var cardlst = cardstodeleted.Select(x => x.Cards).ToList();
+                var cardlst = cardsOrderingToBeDeleted.Select(x => x.Cards).ToList();
                 cardlst.Where(x => x.IsDeleted).ForEach(y => y.DeletionDate = null);
                 cardlst.Where(x => x.IsDeleted).ForEach(y => y.IsDeleted = false);
 
@@ -841,7 +853,7 @@ namespace LP.Storefront.Core
             using (SFEntities db = new SFEntities())
             {
                 SubCategories sub = db.SubCategories.Where(x => x.Id == subCategoryId).FirstOrDefault();
-                if(sub == null)
+                if (sub == null)
                 {
                     response.Response = (new ValidationMsg())[ResponseCode.SubCategoryNotFound].Result;
                     return response;
@@ -1164,7 +1176,7 @@ namespace LP.Storefront.Core
                 if (!request.IsWebHomePageCards)
                 {
                     var data = db.CardsOrdering.Where(x => x.SubCategories.Name == _homePageCardsSub).FirstOrDefault();
-                    if(data != null)
+                    if (data != null)
                     {
                         db.CardsOrdering.Remove(data);
                     }
@@ -1384,8 +1396,12 @@ namespace LP.Storefront.Core
                 card.DeletionDate = null;
                 card.IsDeleted = false;
 
-                card.CardsOrdering.Where(x => x.IsDeleted).ForEach(x => x.DeletionDate = null);
-                card.CardsOrdering.Where(x => x.IsDeleted).ForEach(x => x.IsDeleted = false);
+                var cardsOrderingList = card.CardsOrdering.Where(x => x.IsDeleted && !x.SubCategories.IsDeleted).ToList();
+                cardsOrderingList.ForEach(x => x.DeletionDate = null);
+                cardsOrderingList.ForEach(x => x.IsDeleted = false);
+
+                var cardDetailsList = cardsOrderingList.SelectMany(x => x.Cards.CardDetails).ToList();
+
                 card.CardDetails.Where(x => x.IsDeleted).ForEach(y => y.DeletionDate = null);
                 card.CardDetails.Where(x => x.IsDeleted).ForEach(y => y.IsDeleted = false);
 
@@ -1455,7 +1471,7 @@ namespace LP.Storefront.Core
                             Description1 = !string.IsNullOrEmpty(q.Description1) ? q.Description1 : null,
                             Description2 = !string.IsNullOrEmpty(q.Description2) ? q.Description1 : null,
                             GBs = q.GBs.HasValue ? q.GBs : null,
-                            ImageSize = q.ImageSize.Size,
+                            ImageSize = q.ImageSize != null ? q.ImageSize.Size : null,
                             Minutes = q.Minutes.HasValue ? q.Minutes : null,
                             Number = string.IsNullOrEmpty(q.Number) ? null : q.Number,
                             Order = q.Order.Value,
@@ -1504,12 +1520,18 @@ namespace LP.Storefront.Core
                 SubCategories home = db.SubCategories.Where(x => x.Name == _homePageCardsSub && x.BrandId == brandId).FirstOrDefault();
                 int webHomePageCardsNumber = home.NumberOfCardsForWeb;
 
+                if (home == null)
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return response;
+                }
+
                 response.Cards = home
                     .CardsOrdering.Where(x => !x.IsDeleted && !x.IsHidden && x.Cards.IsWebHomePageCard && x.Cards.BrandId == brandId).OrderBy(x => x.Order)
                     .Take(webHomePageCardsNumber)
                     .Select(x => new Card()
                     {
-                        Id = x.Id,
+                        Id = x.CardId,
                         Order = x.Order,
                         CardShapeId = x.Cards.CardShapId,
                         Shape = x.Cards.CardShapes.Shape,
@@ -1530,7 +1552,7 @@ namespace LP.Storefront.Core
                             Description1 = !string.IsNullOrEmpty(q.Description1) ? q.Description1 : null,
                             Description2 = !string.IsNullOrEmpty(q.Description2) ? q.Description1 : null,
                             GBs = q.GBs.HasValue ? q.GBs : null,
-                            ImageSize = q.ImageSize.Size,
+                            ImageSize = q.ImageSize != null ? q.ImageSize.Size : null,
                             Minutes = q.Minutes.HasValue ? q.Minutes : null,
                             Number = string.IsNullOrEmpty(q.Number) ? null : q.Number,
                             Order = q.Order.Value,
@@ -1689,8 +1711,13 @@ namespace LP.Storefront.Core
                             IsDeleted = a.Card_IsDeleted.HasValue && a.Card_IsDeleted.Value,
                             DeletionDate = a.Card_DeletionDate.HasValue ? a.Card_DeletionDate.Value : DateTime.Now,
                             CardList = result.Where(b => b.IsDetail.HasValue && b.IsDetail.Value
-                            && b.Detail_Id.HasValue && b.Detail_CardId.Value == a.Card_Id.Value).OrderBy(w => w.Detail_Order.Value).Select(q => new Tree.CardDetail()
+                            && b.Detail_Id.HasValue && b.Detail_CardId.Value == a.Card_Id.Value)
+                            .OrderBy(w => w.Detail_Order.Value).Select(q => new Tree.CardDetail()
                             {
+                                Title_Key = string.Format(_card_Title, q.Detail_Id.Value),
+                                Description1Key = string.Format(_card_Description1, q.Detail_Id.Value),
+                                Description2Key = string.Format(_card_Description2, q.Detail_Id.Value),
+                                BackgroundColor = string.Format(_card_BackgroundColor, q.Detail_Id.Value),
                                 ImageKey = string.Format(_cardDetail_ImageKey, q.Detail_Id.Value),
                                 CTA_Title = string.Format(_cardDetail_CTA_Title, q.Detail_Id.Value),
                                 BannerBackgroundColor = a.Card_ShapId.Value == _virgin_SingleBannerId || a.Card_ShapId.Value == _friendi_SingleBannerId ? string.Format(_cardDetail_BannerBackground, q.Detail_Id.Value) : null,

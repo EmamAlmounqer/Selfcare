@@ -688,6 +688,9 @@ namespace LP.StoreFront.Core.DataContract
             public string BannerBackgroundColor { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
+            public string BackgroundColor { get; set; }// for customized card
+
+            [DataMember(EmitDefaultValue = false)]
             public int Order { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
@@ -695,10 +698,15 @@ namespace LP.StoreFront.Core.DataContract
 
             [DataMember(EmitDefaultValue = false)]
             public string Description1 { get; set; }
-
+            
+            [DataMember(EmitDefaultValue = false)]
+            public string Description1Key { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
             public string Description2 { get; set; }
+            
+            [DataMember(EmitDefaultValue = false)]
+            public string Description2Key { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
             public bool? eSIM { get; set; }
@@ -782,6 +790,8 @@ namespace LP.StoreFront.Core.DataContract
             public string PackCode { get; set; }
             [DataMember(EmitDefaultValue = false)]
             public string Title { get; set; }
+            [DataMember(EmitDefaultValue = false)]
+            public string Title_Key { get; set; }
             [DataMember(EmitDefaultValue = false)]
             public decimal DiscountedPrice { get; set; }
             [DataMember(EmitDefaultValue = false)]
