@@ -36,19 +36,19 @@ namespace LP.WSC.Micro.StoreFront.API
         // 6- GetExtraDetails for each card
 
         // contains vanity details for current customer
-         private static readonly VanityDetailsResponse VanityDetailsResponseForCategory = new VanityDetailsResponse();
-         private static readonly VanityDetailsResponse VanityDetailsResponseForHomeCards = new VanityDetailsResponse();
-        private static readonly VanityDetailsResponse VanityDetailsResponseForChangePlanCards = new VanityDetailsResponse();
+         VanityDetailsResponse VanityDetailsResponseForCategory = new VanityDetailsResponse();
+         VanityDetailsResponse VanityDetailsResponseForHomeCards = new VanityDetailsResponse();
+        VanityDetailsResponse VanityDetailsResponseForChangePlanCards = new VanityDetailsResponse();
 
         // contains list of avaialable numbers, vanity, vanity details, CardDetailIdList and extra details for each vanity
-          private static readonly List<AvaiableNumbersWithDetails> numbersDataForCategory = new List<AvaiableNumbersWithDetails>();
-          private static readonly List<AvaiableNumbersWithDetails> numbersDataForHomeCards = new List<AvaiableNumbersWithDetails>();
-        private static readonly List<AvaiableNumbersWithDetails> numbersDataForChangePlanCards = new List<AvaiableNumbersWithDetails>();
+          List<AvaiableNumbersWithDetails> numbersDataForCategory = new List<AvaiableNumbersWithDetails>();
+          List<AvaiableNumbersWithDetails> numbersDataForHomeCards = new List<AvaiableNumbersWithDetails>();
+          List<AvaiableNumbersWithDetails> numbersDataForChangePlanCards = new List<AvaiableNumbersWithDetails>();
 
         // contains list of predefined plans for each product code
-        private static readonly List<GetPreDefinedBundlesByProductCodeV3> predefinedPlanListForCategory = new List<GetPreDefinedBundlesByProductCodeV3>();
-        private static readonly List<GetPreDefinedBundlesByProductCodeV3> predefinedPlanListForHomeCards = new List<GetPreDefinedBundlesByProductCodeV3>();
-        private static readonly List<GetPreDefinedBundlesByProductCodeV3> predefinedPlanListForChangePlanCards = new List<GetPreDefinedBundlesByProductCodeV3>();
+         List<GetPreDefinedBundlesByProductCodeV3> predefinedPlanListForCategory = new List<GetPreDefinedBundlesByProductCodeV3>();
+         List<GetPreDefinedBundlesByProductCodeV3> predefinedPlanListForHomeCards = new List<GetPreDefinedBundlesByProductCodeV3>();
+         List<GetPreDefinedBundlesByProductCodeV3> predefinedPlanListForChangePlanCards = new List<GetPreDefinedBundlesByProductCodeV3>();
 
         #region Calling Predefined Service
         private async Task<bool> GetPredefinedPlansListByProductCodesForHomePageCards(int regId, GetWebHomePageCardsResponse tree, int predefinedTypeId)
@@ -2084,8 +2084,8 @@ namespace LP.WSC.Micro.StoreFront.API
             if (isThereNumberCard)
                 GetVanityDetailsForHomeCards(RegId);
 
-            Task.Run(async () => await ParallelInvokeForHomePageWebCardsAsync(RegId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, preCardTypeId));
-
+         //   Task.Run(async () => await ParallelInvokeForHomePageWebCardsAsync(RegId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, preCardTypeId));
+            ParallelInvokeForHomePageWebCardsAsync(RegId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, preCardTypeId);
             return new HomePageCardsResponse()
             {
                 Response = (new ValidationMsg())[ResponseCode.Success].Result,
@@ -2207,8 +2207,8 @@ namespace LP.WSC.Micro.StoreFront.API
             if (isThereNumberCard)
                 GetVanityDetailsForChangePlanCards(RegId);
 
-            Task.Run(async () => await ParallelInvokeForChangePlanCardsAsync(RegId, preCardTypeId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard));
-
+            // Task.Run(async () => await ParallelInvokeForChangePlanCardsAsync(RegId, preCardTypeId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard));
+            ParallelInvokeForChangePlanCardsAsync(RegId, preCardTypeId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard);
             return new ChangePlanCardsResponse()
             {
                 Response = (new ValidationMsg())[ResponseCode.Success].Result,

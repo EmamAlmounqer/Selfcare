@@ -143,23 +143,94 @@ namespace LP.WSC.Micro.StoreFront.DataContract
     }
     [Serializable]
     [DataContract]
-    public class GetPreDefinedBundlesByProductCodeV3
+    public class GetPreDefinedBundlesByProductCodeV3 : IDisposable
     {
+        private bool disposed = false;
+
         [DataMember]
         public List<PreDefinedBundleV3> PreDefinedBundle { set; get; }
         [DataMember]
         public int ProductCode { set; get; }
+
+
+        // Implement IDisposable
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        // Destructor (finalizer)
+        ~GetPreDefinedBundlesByProductCodeV3()
+        {
+            Dispose(false);
+        }
+
+        // Custom Dispose method
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposed)
+            {
+                if (disposing)
+                {
+                    // Dispose of managed resources (if any)
+                    // Put your custom cleanup logic here
+                    PreDefinedBundle?.Clear();
+                }
+
+                // Dispose of unmanaged resources (if any)
+                // Put your custom cleanup logic here
+
+                disposed = true;
+            }
+        }
+
     }
-    public class AvaiableNumbersWithDetails
+   
+    public class AvaiableNumbersWithDetails : IDisposable
     {
         public List<AvaiableNumbersForCards> avaiables { get; set; }
         public VanityDetailsResponse Details { get; set; }
         public string ExtraDetails { get; set; }
         public int Vanity { get; set; }
+
+        private bool disposed = false;
+
+        // Implement IDisposable
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        // Destructor (finalizer)
+        ~AvaiableNumbersWithDetails()
+        {
+            Dispose(false);
+        }
+
+        // Custom Dispose method
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposed)
+            {
+                if (disposing)
+                {
+                    // Dispose of managed resources (if any)
+                    // Put your custom cleanup logic here
+                    avaiables?.Clear();
+                }
+
+                // Dispose of unmanaged resources (if any)
+                // Put your custom cleanup logic here
+
+                disposed = true;
+            }
+        }
     }
     [Serializable]
     [DataContract]
-    public class VanityDetailsResponse
+    public class VanityDetailsResponse : IDisposable
     {
         [DataMember]
         public List<VanityDetailsData> VanityDetailsDataContracts { set; get; }
@@ -169,7 +240,39 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         {
             VanityDetailsDataContracts = new List<VanityDetailsData>();
         }
+        private bool disposed = false;
 
+        // Implement IDisposable
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        // Destructor (finalizer)
+        ~VanityDetailsResponse()
+        {
+            Dispose(false);
+        }
+
+        // Custom Dispose method
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposed)
+            {
+                if (disposing)
+                {
+                    // Dispose of managed resources (if any)
+                    // Put your custom cleanup logic here
+                    VanityDetailsDataContracts?.Clear();
+                }
+
+                // Dispose of unmanaged resources (if any)
+                // Put your custom cleanup logic here
+
+                disposed = true;
+            }
+        }
     }
 
     [Serializable]
