@@ -260,7 +260,17 @@ namespace LP.StoreFront.Core.DataContract
         public int Order { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
+        public string BackgroundColor { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
         public string PlanName { get; set; }
+        
+        [DataMember(EmitDefaultValue = false)]
+        public string Description1Key { get; set; }
+        
+        
+        [DataMember(EmitDefaultValue = false)]
+        public string Description2Key { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public string Description1 { get; set; }
@@ -330,10 +340,10 @@ namespace LP.StoreFront.Core.DataContract
 
 
         [DataMember(EmitDefaultValue = false)]
-        public string CTA { get; set; }
+        public int? CTAId { get; set; }
         
         [DataMember(EmitDefaultValue = false)]
-        public string CTA_Title { get; set; }
+        public string CTA { get; set; }
 
 
         [DataMember(EmitDefaultValue = false)]
@@ -349,6 +359,10 @@ namespace LP.StoreFront.Core.DataContract
 
         [DataMember(EmitDefaultValue = false)]
         public string Number { get; set; }
+        
+
+        [DataMember(EmitDefaultValue = false)]
+        public string Title_Key { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public string PackCode { get; set; }
@@ -434,10 +448,10 @@ namespace LP.StoreFront.Core.DataContract
         public int NumberOfCardsForWeb { get; set; }
         [DataMember]
         public bool IsCTAEnabled { get; set; }
+        //[DataMember]
+        //public string CTA { get; set; }
         [DataMember]
-        public string CTA { get; set; }
-        [DataMember]
-        public string CTA_Title { get; set; }
+        public int? CTAId { get; set; }
 
     }
     [Serializable]
@@ -883,6 +897,57 @@ namespace LP.StoreFront.Core.DataContract
         [EnumMember]
         Both = 3,
        
+    }
+    [Serializable]
+    [DataContract]
+    public enum TreeItems
+    {
+        [EnumMember]
+        MainCategory = 1,
+        [EnumMember]
+        SubCategory = 2,
+        [EnumMember]
+        Card = 3,
+       
+    }
+
+    public enum VirginCardShapes
+    {
+        SingleBanner = 1,
+        SliderBanner = 2,
+        SwipeBanner = 3,
+        VerticalCard = 4,
+        HorizontalCard = 5,
+        NumberCard = 6,
+    }
+    public enum FriendiCardShapes
+    {
+        SingleBanner = 7,
+        SliderBanner = 8,
+        SwipeBanner = 9,
+        VerticalCard = 10,
+        HorizontalCard = 11,
+        NumberCard = 12,
+    }
+    public enum VirginCardTypes
+    {
+        PredefinedPlanBanner = 1,
+        CustomisedPlanBanner = 2,
+        NumbersBanner = 3,
+        MNPBanner = 4,
+        DefaultBanner = 5,
+        RechargeCards = 6,
+        CVMCard = 7,
+    }
+    public enum FriendiCardTypes
+    {
+        PredefinedPlanBanner = 8,
+        CustomisedPlanBanner = 9,
+        NumbersBanner = 10,
+        MNPBanner = 11,
+        DefaultBanner = 12,
+        RechargeCards = 13,
+        CVMCard = 14,
     }
     #endregion
 

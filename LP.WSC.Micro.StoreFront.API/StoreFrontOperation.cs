@@ -915,8 +915,6 @@ namespace LP.WSC.Micro.StoreFront.API
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
-
-
         /// <summary>
         /// /
         /// </summary>
@@ -993,7 +991,6 @@ namespace LP.WSC.Micro.StoreFront.API
                         Description1 = detail.Description1,
                         Description2 = detail.Description2,
                         ImageKey = detail.ImageKey,
-                       // CTA_Title = detail.CTA_Title,
                         BannerBackgroundColor = detail.BannerBackgroundColor,
                         ImageSize = detail.ImageSize,
                         PlanName = detail.PlanName,
@@ -1082,7 +1079,6 @@ namespace LP.WSC.Micro.StoreFront.API
                         Description1 = detail.Description1,
                         Description2 = detail.Description2,
                         ImageKey = detail.ImageKey,
-                        CTA_Title = detail.CTA_Title,
                         BannerBackgroundColor = detail.BannerBackgroundColor,
                         ImageSize = detail.ImageSize,
                         PlanName = detail.PlanName,

@@ -32,9 +32,11 @@ namespace StoreFront.DataAccess
         public bool IsHidden { get; set; }
         public bool IsDeleted { get; set; }
         public Nullable<System.DateTime> DeletionDate { get; set; }
+        public Nullable<int> CTAId { get; set; }
     
         public virtual Brands Brands { get; set; }
         public virtual ICollection<SubCategoryOrdering> SubCategoryOrdering { get; set; }
         public virtual ICollection<CardsOrdering> CardsOrdering { get; set; }
+        public virtual CTAValues CTAValues { get; set; }
     }
 }

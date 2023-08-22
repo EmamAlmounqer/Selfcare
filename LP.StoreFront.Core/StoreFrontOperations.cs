@@ -17,6 +17,7 @@ using System.ServiceModel;
 using System.Xml.Linq;
 using System.Xml.Serialization;
 using Channels = LP.StoreFront.Core.DataContract.Channels;
+using TreeItems = LP.StoreFront.Core.DataContract.TreeItems;
 
 namespace LP.Storefront.Core
 {
@@ -28,11 +29,6 @@ namespace LP.Storefront.Core
         #region readonly fields
         private static readonly string _homePageCardsSub = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Sub.WebHomePage")) ? "WebHomePage" : ConfigurationManager.AppSettings.Get("Sub.WebHomePage");
         private static readonly string _changePlanCardsSub = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Sub.ChangePlan")) ? "ChangePlan" : ConfigurationManager.AppSettings.Get("Sub.ChangePlan");
-        private static readonly int _virgin_SingleBannerId = Convert.ToInt16(ConfigurationManager.AppSettings.Get("Virgin.SingleBannerId")) <= 0 ? 1 : Convert.ToInt16(ConfigurationManager.AppSettings.Get("Virgin.SingleBannerId"));
-        private static readonly int _friendi_SingleBannerId = Convert.ToInt16(ConfigurationManager.AppSettings.Get("Friendi.SingleBannerId")) <= 0 ? 1 : Convert.ToInt16(ConfigurationManager.AppSettings.Get("Friendi.SingleBannerId"));
-
-        private static readonly int _virgin_DefaultBannerId = Convert.ToInt16(ConfigurationManager.AppSettings.Get("Virgin.SingleBannerId")) <= 0 ? 1 : Convert.ToInt16(ConfigurationManager.AppSettings.Get("Virgin.SingleBannerId"));
-        private static readonly int _friendi_DefaultBannerId = Convert.ToInt16(ConfigurationManager.AppSettings.Get("Friendi.SingleBannerId")) <= 0 ? 1 : Convert.ToInt16(ConfigurationManager.AppSettings.Get("Friendi.SingleBannerId"));
 
         private static readonly string _mainNameKey = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("MainNameKey")) ? "main_category_{0}_name" : ConfigurationManager.AppSettings.Get("MainNameKey");
         private static readonly string _mainNameColor = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("MainNameColor")) ? "main_category_{0}_color" : ConfigurationManager.AppSettings.Get("MainNameColor");
@@ -42,10 +38,8 @@ namespace LP.Storefront.Core
         private static readonly string _subNameColor = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("SubNameColor")) ? "subcategory_{0}_color" : ConfigurationManager.AppSettings.Get("SubNameColor");
         private static readonly string _subDescriptionKey = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("SubDescriptionKey")) ? "subcategory_{0}_description" : ConfigurationManager.AppSettings.Get("SubDescriptionKey");
         private static readonly string _subDescriptionColorKey = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("SubDescriptionColor")) ? "subcategory_{0}_DescriptionColor" : ConfigurationManager.AppSettings.Get("SubDescriptionColor");
-        private static readonly string _sub_cta_title = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Sub_CTA_Title")) ? "ssubcategory_{0}_cta_title" : ConfigurationManager.AppSettings.Get("Sub_CTA_Title");
 
         private static readonly string _cardDetail_ImageKey = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("CardDetail_ImageKey")) ? "card_{0}_image" : ConfigurationManager.AppSettings.Get("CardDetail_ImageKey");
-        private static readonly string _cardDetail_CTA_Title = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("CardDetail_CTA_Title")) ? "card_{0}_cta_title" : ConfigurationManager.AppSettings.Get("CardDetail_CTA_Title");
         private static readonly string _cardDetail_BannerBackground = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("CardDetail_BannerBackground")) ? "card_{0}_BannerBackgroundColor" : ConfigurationManager.AppSettings.Get("CardDetail_BannerBackground");
 
         private static readonly string _card_Title = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Card_Title")) ? "card_{0}_title" : ConfigurationManager.AppSettings.Get("Card_Title");
@@ -533,7 +527,7 @@ namespace LP.Storefront.Core
                     IsDeleted = x.IsDeleted,
                     IsHidden = x.IsHidden,
                     IsCTAEnabled = x.IsCTAEnabled,
-                    CTA = x.CTA,
+                    CTA = x.CTAValues.CTA,
                     DisplayInStoreFront = x.DisplayInStoreFront,
                     NumberOfCardsForApp = x.NumberOfCardsForApp,
                     NumberOfCardsForWeb = x.NumberOfCardsForWeb,
@@ -575,7 +569,7 @@ namespace LP.Storefront.Core
                     BrandId = request.BrandId,
                     Description = request.Description,
                     IsCTAEnabled = request.IsCTAEnabled,
-                    CTA = request.CTA,
+                    CTAId = request.CTAId.HasValue ? request.CTAId.Value : (int?)null,
                     DisplayInStoreFront = request.DisplayInStoreFront,
                     NumberOfCardsForApp = request.NumberOfCardsForApp == 0 ? NumberOfAppCardsForEachSub : request.NumberOfCardsForApp,
                     NumberOfCardsForWeb = request.NumberOfCardsForWeb == 0 ? NumberOfWebCardsForEachSub : request.NumberOfCardsForWeb,
@@ -634,7 +628,7 @@ namespace LP.Storefront.Core
                 category.BrandId = request.BrandId;
                 category.Description = request.Description;
                 category.IsCTAEnabled = request.IsCTAEnabled;
-                category.CTA = request.CTA;
+                category.CTAId = request.CTAId.HasValue ? request.CTAId.Value : (int?)null;
                 category.DisplayInStoreFront = request.DisplayInStoreFront;
                 category.NumberOfCardsForApp = request.NumberOfCardsForApp == 0 ? Convert.ToInt16(db.ChannelsConfiguration.Where(x => x.Key == "NumberOfCardsForEachSub" && x.ChannelId == (int)Channels.App).FirstOrDefault().Value) : request.NumberOfCardsForApp;
                 category.NumberOfCardsForWeb = request.NumberOfCardsForWeb == 0 ? Convert.ToInt16(db.ChannelsConfiguration.Where(x => x.Key == "NumberOfCardsForEachSub" && x.ChannelId == (int)Channels.Web).FirstOrDefault().Value) : request.NumberOfCardsForWeb;
@@ -938,7 +932,7 @@ namespace LP.Storefront.Core
                     {
                         Id = y.Id,
                         ServiceIds = y.ServiceIds,
-                        CTA = y.CTA,//**
+                        CTA = y.CTAValues.CTA,//**
                         SubscriptionPerid = y.SubscriptionPeriod,
                         CardTypeId = y.CardTypeId,//****
                         IsHidden = y.IsHidden,
@@ -1035,7 +1029,7 @@ namespace LP.Storefront.Core
                     CardDetails = request.CardDetailList.Select(a => new CardDetails()
                     {
                         ServiceIds = a.ServiceIds,
-                        CTA = a.CTA,
+                        CTAId = a.CTAId,
                         SubscriptionPeriod = a.SubscriptionPerid,
                         CardTypeId = a.CardTypeId,
                         IsHidden = a.IsHidden,
@@ -1202,7 +1196,7 @@ namespace LP.Storefront.Core
                 card.CardDetails = request.CardDetailList.Select(a => new CardDetails()
                 {
                     ServiceIds = a.ServiceIds,
-                    CTA = a.CTA,
+                    CTAId = a.CTAId.Value,
                     SubscriptionPeriod = a.SubscriptionPerid,
                     CardTypeId = a.CardTypeId,
                     IsHidden = a.IsHidden,
@@ -1457,14 +1451,13 @@ namespace LP.Storefront.Core
                         CardList = x.Cards.CardDetails.Select(q => new CardDetail()
                         {
                             ImageKey = string.Format(_cardDetail_ImageKey, q.Id),
-                            CTA_Title = string.Format(_cardDetail_CTA_Title, q.Id),
-                            BannerBackgroundColor = x.Cards.CardShapId == _virgin_SingleBannerId || x.Cards.CardShapId == _friendi_SingleBannerId ? string.Format(_cardDetail_BannerBackground, q.Id) : null,
+                            BannerBackgroundColor = x.Cards.CardShapId == (int)VirginCardShapes.SingleBanner || x.Cards.CardShapId == (int)FriendiCardShapes.SingleBanner ? string.Format(_cardDetail_BannerBackground, q.Id) : null,
                             DiscountedAmount = q.DiscountedAmount.HasValue ? q.DiscountedAmount : null,
                             DiscountedPercent = q.DiscountedPercent.HasValue ? q.DiscountedPercent : null,
                             DiscountedPrice = q.DiscountedPrice.HasValue ? q.DiscountedPrice : null,
                             CardTypeId = q.CardTypeId,
                             CardType = string.IsNullOrEmpty(q.CardTypes.Type) ? null : q.CardTypes.Type,
-                            CTA = String.IsNullOrEmpty(q.CTA) ? null : q.CTA,
+                            CTA = q.CTAId.HasValue ? q.CTAValues.CTA : null,
                             eSIM = q.IsEsim.HasValue ? q.IsEsim.Value : (bool?)null,
                             SubscriptionPerid = q.SubscriptionPeriod.HasValue ? q.SubscriptionPeriod : null,
                             Vanity = q.Vanity.HasValue ? q.Vanity.Value : default,
@@ -1537,15 +1530,18 @@ namespace LP.Storefront.Core
                         Shape = x.Cards.CardShapes.Shape,
                         CardList = x.Cards.CardDetails.Where(b => !b.IsDeleted && !b.IsHidden).OrderBy(v => v.Order).Select(q => new CardDetail()
                         {
+                            Title_Key =x.Cards.CardShapId == (int)VirginCardTypes.DefaultBanner || x.Cards.CardShapId == (int)FriendiCardTypes.DefaultBanner || x.Cards.CardShapId == (int)VirginCardTypes.CustomisedPlanBanner || x.Cards.CardShapId == (int)FriendiCardTypes.CustomisedPlanBanner ? string.Format(_card_Title, q.Id) : null,
+                            Description1Key = x.Cards.CardShapId == (int)VirginCardTypes.DefaultBanner || x.Cards.CardShapId == (int)FriendiCardTypes.DefaultBanner || x.Cards.CardShapId == (int)VirginCardTypes.CustomisedPlanBanner || x.Cards.CardShapId == (int)FriendiCardTypes.CustomisedPlanBanner ? string.Format(_card_Description1, q.Id) : null,
+                            Description2Key = x.Cards.CardShapId == (int)VirginCardTypes.CustomisedPlanBanner || x.Cards.CardShapId == (int)FriendiCardTypes.CustomisedPlanBanner ? string.Format(_card_Description2, q.Id) : null,
+                        //    BackgroundColor = string.Format(_card_BackgroundColor, q.Id),
                             ImageKey = string.Format(_cardDetail_ImageKey, q.Id),
-                            CTA_Title = string.Format(_cardDetail_CTA_Title, q.Id),
-                            BannerBackgroundColor = x.Cards.CardShapId == _virgin_SingleBannerId || x.Cards.CardShapId == _friendi_SingleBannerId ? string.Format(_cardDetail_BannerBackground, q.Id) : null,
+                            BannerBackgroundColor =  x.Cards.CardShapId == (int)VirginCardShapes.SingleBanner || x.Cards.CardShapId == (int)FriendiCardShapes.SingleBanner || x.Cards.CardShapId == (int)VirginCardShapes.SwipeBanner || x.Cards.CardShapId == (int)FriendiCardShapes.SwipeBanner || x.Cards.CardShapId == (int)FriendiCardShapes.SliderBanner || x.Cards.CardShapId == (int)VirginCardShapes.SliderBanner ? string.Format(_cardDetail_BannerBackground, q.Id) : null,
                             DiscountedAmount = q.DiscountedAmount.HasValue ? q.DiscountedAmount : null,
                             DiscountedPercent = q.DiscountedPercent.HasValue ? q.DiscountedPercent : null,
                             DiscountedPrice = q.DiscountedPrice.HasValue ? q.DiscountedPrice : null,
                             CardTypeId = q.CardTypeId,
                             CardType = string.IsNullOrEmpty(q.CardTypes.Type) ? null : q.CardTypes.Type,
-                            CTA = String.IsNullOrEmpty(q.CTA) ? null : q.CTA,
+                            CTA = q.CTAId.HasValue ? q.CTAValues.CTA : null,
                             eSIM = q.IsEsim.HasValue ? q.IsEsim.Value : (bool?)null,
                             SubscriptionPerid = q.SubscriptionPeriod.HasValue ? q.SubscriptionPeriod : null,
                             Vanity = q.Vanity.HasValue ? q.Vanity.Value : default,
@@ -1624,6 +1620,16 @@ namespace LP.Storefront.Core
                     Name= "DigitalServices",
                     List= db.DigitalServices.Where(x=>!x.IsDeleted).Select(x=>new Value(){Id=x.Id,Name=x.Service }).ToList()
                 },
+                new Lookup()
+                {
+                    Name= "CTAForSubCategory",
+                    List= db.CTAValues.Where(x=>!x.IsDeleted && x.ItemId == (int)TreeItems.SubCategory).Select(x=>new Value(){Id=x.Id,Name=x.CTA }).ToList()
+                },
+                new Lookup()
+                {
+                    Name= "CTAForCards",
+                    List= db.CTAValues.Where(x=>!x.IsDeleted && x.ItemId == (int)TreeItems.Card).Select(x=>new Value(){Id=x.Id,Name=x.CTA }).ToList()
+                }
                 };
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1679,11 +1685,10 @@ namespace LP.Storefront.Core
                     IsDeleted = x.Main_IsDeleted.Value,
                     SubCategoryList = result.Where(v => v.IsSub.HasValue && v.IsSub.Value && v.Sub_MainCategoryId.HasValue && v.Sub_MainCategoryId.Value == x.Main_Id.Value).OrderBy(w => w.Sub_Order.Value).Select(y => new Tree.SubCategory()
                     {
-                        NameKey = string.Format(_subNameKey, y.Sub_Id.Value),
-                        NameColor = string.Format(_subNameColor, y.Sub_Id.Value),
-                        DescriptionKey = string.Format(_subDescriptionKey, y.Sub_Id.Value),
-                        DescriptionColor = string.Format(_subDescriptionColorKey, y.Sub_Id.Value),
-                        CTA_Title = string.Format(_sub_cta_title, y.Sub_Id.Value),
+                        NameKey = y.Sub_Name != null ? string.Format(_subNameKey, y.Sub_Id.Value) : null,
+                        NameColor = y.Sub_Name != null ? string.Format(_subNameColor, y.Sub_Id.Value) : null,
+                        DescriptionKey = y.Sub_Description!= null? string.Format(_subDescriptionKey, y.Sub_Id.Value) : null,
+                        DescriptionColor = y.Sub_Description != null ? string.Format(_subDescriptionColorKey, y.Sub_Id.Value):null,
                         Id = y.Sub_Id.Value,
                         CTA = y.Sub_CTA,
                         IsCTAEnabled = y.Sub_IsCTAEnabled.Value,
@@ -1714,13 +1719,12 @@ namespace LP.Storefront.Core
                             && b.Detail_Id.HasValue && b.Detail_CardId.Value == a.Card_Id.Value)
                             .OrderBy(w => w.Detail_Order.Value).Select(q => new Tree.CardDetail()
                             {
-                                Title_Key = string.Format(_card_Title, q.Detail_Id.Value),
-                                Description1Key = string.Format(_card_Description1, q.Detail_Id.Value),
-                                Description2Key = string.Format(_card_Description2, q.Detail_Id.Value),
+                                Title_Key = a.Card_ShapId.Value == (int)VirginCardTypes.DefaultBanner || a.Card_ShapId.Value == (int)FriendiCardTypes.DefaultBanner || a.Card_ShapId.Value == (int)VirginCardTypes.CustomisedPlanBanner || a.Card_ShapId.Value == (int)FriendiCardTypes.CustomisedPlanBanner ? string.Format(_card_Title, q.Detail_Id.Value) : null,
+                                Description1Key = a.Card_ShapId.Value == (int)VirginCardTypes.DefaultBanner || a.Card_ShapId.Value == (int)FriendiCardTypes.DefaultBanner || a.Card_ShapId.Value == (int)VirginCardTypes.CustomisedPlanBanner || a.Card_ShapId.Value == (int)FriendiCardTypes.CustomisedPlanBanner ? string.Format(_card_Description1, q.Detail_Id.Value) : null,
+                                Description2Key = a.Card_ShapId.Value == (int)VirginCardTypes.CustomisedPlanBanner || a.Card_ShapId.Value == (int)FriendiCardTypes.CustomisedPlanBanner ? string.Format(_card_Description2, q.Detail_Id.Value) : null,
                                 BackgroundColor = string.Format(_card_BackgroundColor, q.Detail_Id.Value),
                                 ImageKey = string.Format(_cardDetail_ImageKey, q.Detail_Id.Value),
-                                CTA_Title = string.Format(_cardDetail_CTA_Title, q.Detail_Id.Value),
-                                BannerBackgroundColor = a.Card_ShapId.Value == _virgin_SingleBannerId || a.Card_ShapId.Value == _friendi_SingleBannerId ? string.Format(_cardDetail_BannerBackground, q.Detail_Id.Value) : null,
+                                BannerBackgroundColor = a.Card_ShapId.Value == (int)VirginCardShapes.SingleBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SingleBanner || a.Card_ShapId.Value == (int)VirginCardShapes.SwipeBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SwipeBanner || a.Card_ShapId.Value == (int)VirginCardShapes.SliderBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SliderBanner ? string.Format(_cardDetail_BannerBackground, q.Detail_Id.Value) : null,
                                 Id = q.Detail_Id.HasValue ? q.Detail_Id.Value : 0,
                                 Type = string.IsNullOrEmpty(q.Detail_CardType) ? null : q.Detail_CardType,
                                 WebImage = q.Detail_IsWebImage.HasValue ? q.Detail_IsWebImage.Value : (bool?)null,

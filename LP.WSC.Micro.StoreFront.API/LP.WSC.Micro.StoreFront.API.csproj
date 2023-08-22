@@ -260,7 +260,6 @@
     <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelConfigurationsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Connected Services\StoreFrontReference\StoreFront.disco" />
     <None Include="Connected Services\StoreFrontReference\configuration91.svcinfo" />
     <None Include="Connected Services\StoreFrontReference\configuration.svcinfo" />
     <None Include="Connected Services\StoreFrontReference\Reference.svcmap">
@@ -275,22 +274,22 @@
     <Content Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
-    <None Include="Connected Services\StoreFrontReference\StoreFront.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront5.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront1.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront51.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront2.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront52.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront3.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront53.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront4.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront54.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFrontServices.wsdl" />
+    <None Include="Connected Services\StoreFrontReference\StoreFrontServices1.wsdl" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

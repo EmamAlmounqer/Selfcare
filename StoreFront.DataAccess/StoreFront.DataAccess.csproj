@@ -74,6 +74,9 @@
     <Compile Include="ChannelsConfiguration.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CTAValues.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="DigitalServices.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
@@ -157,6 +160,9 @@
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Systems.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TreeItems.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
   </ItemGroup>

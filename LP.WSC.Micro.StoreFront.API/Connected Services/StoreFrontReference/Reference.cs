@@ -1337,7 +1337,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private string CTAField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CTA_TitleField;
+        private System.Nullable<int> CTAIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CardTypeField;
@@ -1475,14 +1475,14 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public string CTA_Title {
+        public System.Nullable<int> CTAId {
             get {
-                return this.CTA_TitleField;
+                return this.CTAIdField;
             }
             set {
-                if ((object.ReferenceEquals(this.CTA_TitleField, value) != true)) {
-                    this.CTA_TitleField = value;
-                    this.RaisePropertyChanged("CTA_Title");
+                if ((this.CTAIdField.Equals(value) != true)) {
+                    this.CTAIdField = value;
+                    this.RaisePropertyChanged("CTAId");
                 }
             }
         }
@@ -2865,6 +2865,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BackgroundColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string BannerBackgroundColorField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2880,7 +2883,13 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private string Description1Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Description1KeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string Description2Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Description2KeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int[] DigitalServicesField;
@@ -2958,6 +2967,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private string TitleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Title_KeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2976,6 +2988,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string BackgroundColor {
+            get {
+                return this.BackgroundColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BackgroundColorField, value) != true)) {
+                    this.BackgroundColorField = value;
+                    this.RaisePropertyChanged("BackgroundColor");
+                }
             }
         }
         
@@ -3045,6 +3070,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Description1Key {
+            get {
+                return this.Description1KeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Description1KeyField, value) != true)) {
+                    this.Description1KeyField = value;
+                    this.RaisePropertyChanged("Description1Key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public string Description2 {
             get {
                 return this.Description2Field;
@@ -3053,6 +3091,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((object.ReferenceEquals(this.Description2Field, value) != true)) {
                     this.Description2Field = value;
                     this.RaisePropertyChanged("Description2");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Description2Key {
+            get {
+                return this.Description2KeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Description2KeyField, value) != true)) {
+                    this.Description2KeyField = value;
+                    this.RaisePropertyChanged("Description2Key");
                 }
             }
         }
@@ -3383,6 +3434,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Title_Key {
+            get {
+                return this.Title_KeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Title_KeyField, value) != true)) {
+                    this.Title_KeyField = value;
+                    this.RaisePropertyChanged("Title_Key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public string Type {
             get {
                 return this.TypeField;
@@ -3614,10 +3678,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int BrandIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CTAField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CTA_TitleField;
+        private System.Nullable<int> CTAIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string DescriptionField;
@@ -3667,27 +3728,14 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CTA {
+        public System.Nullable<int> CTAId {
             get {
-                return this.CTAField;
+                return this.CTAIdField;
             }
             set {
-                if ((object.ReferenceEquals(this.CTAField, value) != true)) {
-                    this.CTAField = value;
-                    this.RaisePropertyChanged("CTA");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CTA_Title {
-            get {
-                return this.CTA_TitleField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.CTA_TitleField, value) != true)) {
-                    this.CTA_TitleField = value;
-                    this.RaisePropertyChanged("CTA_Title");
+                if ((this.CTAIdField.Equals(value) != true)) {
+                    this.CTAIdField = value;
+                    this.RaisePropertyChanged("CTAId");
                 }
             }
         }

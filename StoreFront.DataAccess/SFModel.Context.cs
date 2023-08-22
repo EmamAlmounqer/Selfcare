@@ -14,6 +14,8 @@ namespace StoreFront.DataAccess
     using System.Data.Entity.Core.Objects;
     using System.Data.Entity.Infrastructure;
 
+    using System.Linq;
+    
     public partial class SFEntities : DbContext
     {
         public SFEntities()
@@ -39,9 +41,11 @@ namespace StoreFront.DataAccess
         public DbSet<ImageSize> ImageSize { get; set; }
         public DbSet<DigitalServicesForCards> DigitalServicesForCards { get; set; }
         public DbSet<OffersForCards> OffersForCards { get; set; }
-        public DbSet<CardDetails> CardDetails { get; set; }
         public DbSet<CardsOrdering> CardsOrdering { get; set; }
         public DbSet<Cards> Cards { get; set; }
+        public DbSet<CardDetails> CardDetails { get; set; }
+        public DbSet<CTAValues> CTAValues { get; set; }
+        public DbSet<TreeItems> TreeItems { get; set; }
     
         public virtual ObjectResult<StoreFrontTree_Result2> StoreFrontTree(Nullable<int> channelId, Nullable<int> brandId, Nullable<bool> isSupportTool)
         {
