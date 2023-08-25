@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.4.1.39/StoreFront.Core/StoreFront.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
-  <xs:import schemaLocation="http://10.4.1.39/StoreFront.Core/StoreFront.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.4.1.39/SCAPI/StoreFront/Core.Test/StoreFront.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:import schemaLocation="http://10.4.1.39/SCAPI/StoreFront/Core.Test/StoreFront.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:complexType name="GetMainCategoriesResponse">
     <xs:complexContent mixed="false">
       <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
@@ -197,7 +197,7 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
-      <xs:element minOccurs="0" name="CTA_Title" nillable="true" type="xs:string">
+      <xs:element minOccurs="0" name="CTAId" nillable="true" type="xs:int">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -445,6 +445,13 @@
   <xs:element name="ArrayOfCardDetail" nillable="true" type="tns:ArrayOfCardDetail" />
   <xs:complexType name="CardDetail">
     <xs:sequence>
+      <xs:element minOccurs="0" name="BackgroundColor" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
       <xs:element minOccurs="0" name="BannerBackgroundColor" nillable="true" type="xs:string">
         <xs:annotation>
           <xs:appinfo>
@@ -494,7 +501,21 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
+      <xs:element minOccurs="0" name="Description1Key" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
       <xs:element minOccurs="0" name="Description2" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="Description2Key" nillable="true" type="xs:string">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -676,6 +697,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
+      <xs:element minOccurs="0" name="Title_Key" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
       <xs:element minOccurs="0" name="Vanity" type="xs:int">
         <xs:annotation>
           <xs:appinfo>
@@ -842,7 +870,7 @@
     <xs:complexContent mixed="false">
       <xs:extension xmlns:q16="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q16:ReturnResponse">
         <xs:sequence>
-          <xs:element minOccurs="0" name="List" nillable="true" type="tns:ArrayOfTree.MainCategory">
+          <xs:element minOccurs="0" name="MainCategory" nillable="true" type="tns:ArrayOfTree.MainCategory">
             <xs:annotation>
               <xs:appinfo>
                 <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -869,7 +897,7 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
-      <xs:element minOccurs="0" name="DeeplLink" nillable="true" type="xs:string">
+      <xs:element minOccurs="0" name="DeepLink" nillable="true" type="xs:string">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -979,13 +1007,6 @@
         </xs:annotation>
       </xs:element>
       <xs:element minOccurs="0" name="CTA" nillable="true" type="xs:string">
-        <xs:annotation>
-          <xs:appinfo>
-            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:element>
-      <xs:element minOccurs="0" name="CTA_Title" nillable="true" type="xs:string">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -1104,6 +1125,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
+      <xs:element minOccurs="0" name="Vanity" nillable="true" type="xs:int">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Tree.SubCategory" nillable="true" type="tns:Tree.SubCategory" />
@@ -1130,13 +1158,6 @@
         </xs:annotation>
       </xs:element>
       <xs:element minOccurs="0" name="CardList" nillable="true" type="tns:ArrayOfTree.CardDetail">
-        <xs:annotation>
-          <xs:appinfo>
-            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:element>
-      <xs:element minOccurs="0" name="CardShape" nillable="true" type="xs:string">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -1192,6 +1213,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
+      <xs:element minOccurs="0" name="Shape" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
       <xs:element minOccurs="0" name="SubCategoryId" type="xs:int">
         <xs:annotation>
           <xs:appinfo>
@@ -1225,13 +1253,6 @@
         </xs:annotation>
       </xs:element>
       <xs:element minOccurs="0" name="CTA" nillable="true" type="xs:string">
-        <xs:annotation>
-          <xs:appinfo>
-            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:element>
-      <xs:element minOccurs="0" name="CTA_Title" nillable="true" type="xs:string">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -1273,7 +1294,14 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
-      <xs:element xmlns:q17="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DigitalServices" nillable="true" type="q17:ArrayOfint">
+      <xs:element xmlns:q17="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DigitalServices" nillable="true" type="q17:ArrayOfstring">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+      <xs:element xmlns:q18="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DigitalServicesIdList" nillable="true" type="q18:ArrayOfint">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -1364,13 +1392,6 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
-      <xs:element xmlns:q18="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="NameListForDigitalServices" nillable="true" type="q18:ArrayOfstring">
-        <xs:annotation>
-          <xs:appinfo>
-            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:element>
       <xs:element minOccurs="0" name="Number" nillable="true" type="xs:string">
         <xs:annotation>
           <xs:appinfo>
@@ -1428,6 +1449,13 @@
         </xs:annotation>
       </xs:element>
       <xs:element minOccurs="0" name="ServiceIds" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="SimType" nillable="true" type="xs:string">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />

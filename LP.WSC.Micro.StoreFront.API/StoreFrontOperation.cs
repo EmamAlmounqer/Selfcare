@@ -5,22 +5,21 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.StoreFront.API.StoreFrontReference;
 using LP.WSC.Micro.StoreFront.DataContract;
-using LP.WSC.NobillCommunicator.NumberManagementCalls;
 using Newtonsoft.Json;
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Diagnostics;
 using System.Linq;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
 using System.Threading.Tasks;
+using WebGrease.Css.Extensions;
+using MainCategory = LP.WSC.Micro.StoreFront.DataContract.MainCategory;
 
 namespace LP.WSC.Micro.StoreFront.API
 {/// <summary>
-/// 
-/// </summary>
+ /// 
+ /// </summary>
     public class StoreFrontOperation : OperationBase
     {
         #region Keys
@@ -76,21 +75,28 @@ namespace LP.WSC.Micro.StoreFront.API
         private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForCategory(int regId, StoreFrontTreeResponse tree, int predefinedTypeId)
         {
             List<int> productCodes = new List<int>();
-            productCodes = tree.List.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n => n.ProductCode > 0).Select(v => v.ProductCode)))).Distinct().ToList();
+            productCodes = tree.MainCategory.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n => n.ProductCode > 0).Select(v => v.ProductCode)))).Distinct().ToList();
 
             List<GetPreDefinedBundlesByProductCodeV3> results = new List<GetPreDefinedBundlesByProductCodeV3>();
             var tasks = productCodes.Select(async item =>
-            {
-                var plans = await CallPredefinedService(regId, item);
-                results.Add(plans);
-                return plans;
-            }).ToList();
+           {
+               var plans = await CallPredefinedService(regId, item);
+               results.Add(plans);
+               return plans;
+           }).ToList();
+            //foreach (var item in productCodes)
+            //{
+            //    var plans = await CallPredefinedService(regId, item);
+            //    results.Add(plans);
+
+            //}
+            //Parallel.ForEach(productCodes, item => { results.Add(CallPredefinedService(regId, item).Result); });
 
             var result = await Task.WhenAll(tasks);
 
             return results;
         }
-       
+
         private async Task<GetPreDefinedBundlesByProductCodeV3> CallPredefinedService(int regId, int productCode)
         {
             Booked_Numbers NumberDetails = null;
@@ -612,7 +618,7 @@ namespace LP.WSC.Micro.StoreFront.API
             response.AvailableNumbers = NumberManagerObj.GetAvailableNumbers(count, vanity.ToString()).OrderByDescending(x => x.VanityLevel).Select(m => new AvailableNumbersWithVanityLevel() { MSISDN = m.phoneNumber, VanityLevel = m.VanityLevel }).ToList();
             return response;
         }
-       
+
         // calling vanity details for customer
         private VanityDetailsResponse GetVanityDetails(int regId)
         {
@@ -636,22 +642,31 @@ namespace LP.WSC.Micro.StoreFront.API
         private async Task<List<AvaiableNumbersWithDetails>> GetAvailableNumbersAndVanityDetailsForCategory(int regId, StoreFrontTreeResponse tree, int numberCardTypeId, VanityDetailsResponse vanityDetails)
         {
             List<VanityNumbers> numberOfCardsForEachVanity = new List<VanityNumbers>();
-            var vanityList = tree.List.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == numberCardTypeId).Select(v => v.Vanity)))).Distinct().ToList();
+            var vanityList = tree.MainCategory.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == numberCardTypeId).Select(v => v.Vanity)))).Distinct().ToList();
             numberOfCardsForEachVanity = vanityList.Select(x => new VanityNumbers()
             {
-                Ids = tree.List.SelectMany(p => p.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(v => v.CardTypeId == numberCardTypeId && v.Vanity == x).Select(m => m.Id)))).ToList(),
+                Ids = tree.MainCategory.SelectMany(p => p.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(v => v.CardTypeId == numberCardTypeId && v.Vanity == x).Select(m => m.Id)))).ToList(),
                 Vanity = x,
-                NumberOfCards = tree.List.SelectMany(p => p.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(v => v.CardTypeId == numberCardTypeId && v.Vanity == x)))).Count(),
+                NumberOfCards = tree.MainCategory.SelectMany(p => p.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(v => v.CardTypeId == numberCardTypeId && v.Vanity == x)))).Count(),
             }).ToList();
 
             List<AvaiableNumbersWithDetails> details = new List<AvaiableNumbersWithDetails>();
-            // calling GetAvailableNumbers service for each vanity with number of cards
+            //// calling GetAvailableNumbers service for each vanity with number of cards
             var tasks = numberOfCardsForEachVanity.Select(async item =>
             {
                 var result = await GetNumbers(item, vanityDetails);
                 details.Add(result);
             }).ToList();
 
+            //foreach(var number in numberOfCardsForEachVanity)
+            //{
+            //    var result = await GetNumbers(number, vanityDetails);
+            //    details.Add(result);
+            //}
+            //RepeatDirection:
+            //if(Parallel.ForEach(numberOfCardsForEachVanity, item => { details.Add(GetNumbers(item, vanityDetails).Result); }).IsCompleted == false);
+
+            await Task.WhenAll(tasks);
             return details;
         }
         private async Task<AvaiableNumbersWithDetails> GetNumbers(VanityNumbers item, VanityDetailsResponse vanityDetails)
@@ -749,21 +764,21 @@ namespace LP.WSC.Micro.StoreFront.API
         async Task<(List<GetPreDefinedBundlesByProductCodeV3>, List<AvaiableNumbersWithDetails>)> ParallelInvokeAsync(int RegId, StoreFrontTreeResponse storeFrontTreeResponse, int predefindType, int numberCardTypeId, bool pre, bool num, VanityDetailsResponse vanityDetails)
         {
             var task1 = GetPredefinedPlansListByProductCodesForCategory(RegId, storeFrontTreeResponse, predefindType);
-            var task2 = GetAvailableNumbersAndVanityDetailsForCategory(RegId, storeFrontTreeResponse, numberCardTypeId,vanityDetails);
+            var task2 = GetAvailableNumbersAndVanityDetailsForCategory(RegId, storeFrontTreeResponse, numberCardTypeId, vanityDetails);
 
             await Task.WhenAll(task1, task2);
 
             List<GetPreDefinedBundlesByProductCodeV3> predefinedResult;
-            List<AvaiableNumbersWithDetails> numbersData ;
+            List<AvaiableNumbersWithDetails> numbersData;
 
-            predefinedResult = task1.Result;
-            numbersData = task2.Result;
+            predefinedResult = await task1;
+            numbersData = await task2;
 
             return (predefinedResult, numbersData);
         }
         async Task<List<GetPreDefinedBundlesByProductCodeV3>> ParallelInvokeForHomePageWebCardsAsync(int RegId, GetWebHomePageCardsResponse homePageCardsResponse, int numberCardTypeId, bool pre, bool num, int predefindType, VanityDetailsResponse vanityDetails)
         {
-           
+
             var task1 = GetPredefinedPlansListByProductCodesForHomePageCards(RegId, homePageCardsResponse, predefindType);
 
             await Task.WhenAll(task1);
@@ -777,7 +792,7 @@ namespace LP.WSC.Micro.StoreFront.API
         }
         async Task<List<GetPreDefinedBundlesByProductCodeV3>> ParallelInvokeForChangePlanCardsAsync(int RegId, int predefinedTypeId, GetChangePlanCardsResponse getChangePlan, int numberCardTypeId, bool pre, bool num, VanityDetailsResponse vanityDetails)
         {
-          
+
             var task1 = GetPredefinedPlansListByProductCodesForChangePlansCards(RegId, getChangePlan, predefinedTypeId);
 
             await Task.WhenAll(task1);
@@ -814,21 +829,20 @@ namespace LP.WSC.Micro.StoreFront.API
                 response.Response = (new ValidationMsg())[ResponseCode.InvalidBrand].Result;
                 return response;
             }
+
             // Data not in cache, fetch from API and cache it
 
             int brandId = Brands.Virgin.ToString() == brand ? (int)Brands.Virgin : (int)Brands.Friendi;
             // calling StoreFront to get tree
+            List<DataContract.MainCategory> mainList = new List<DataContract.MainCategory>();
             StoreFrontTreeResponse storeFrontTreeResponse = new StoreFrontTreeResponse();
             using (var client = new StoreFrontServicesClient())
             {
                 using (new OperationContextScope(client.InnerChannel))
                 {
-                    Stopwatch stopwatch = new Stopwatch();
-                    stopwatch.Start();
                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
                     storeFrontTreeResponse = client.GetStoreFrontTree(brandId);
-                    stopwatch.Stop();
                     if (storeFrontTreeResponse.Response.Code == -811)
                     {
                         response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
@@ -844,74 +858,94 @@ namespace LP.WSC.Micro.StoreFront.API
             int preCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.PredefinedPlanBanner : (int)FriendiCardTypes.PredefinedPlanBanner;
             int numberCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.NumbersBanner : (int)FriendiCardTypes.NumbersBanner;
 
-            bool isTreeHasNumberCard = (storeFrontTreeResponse.List.Any(x => x.SubCategoryList.Any(y => y.Cards.Any(d => d.CardList.Any(v => v.CardTypeId == numberCardTypeId)))));
-            bool isTreeHasPlanCard = storeFrontTreeResponse.List.Any(x => x.SubCategoryList.Any(y => y.Cards.Any(d => d.CardList.Any(v => v.CardTypeId == preCardTypeId))));
+            bool isTreeHasNumberCard = (storeFrontTreeResponse.MainCategory.Any(x => x.SubCategoryList.Any(y => y.Cards.Any(d => d.CardList.Any(v => v.CardTypeId == numberCardTypeId)))));
+            bool isTreeHasPlanCard = storeFrontTreeResponse.MainCategory.Any(x => x.SubCategoryList.Any(y => y.Cards.Any(d => d.CardList.Any(v => v.CardTypeId == preCardTypeId))));
 
             VanityDetailsResponse detailsResponse = new VanityDetailsResponse();
             if (isTreeHasNumberCard)
                 detailsResponse = GetVanityDetails(RegId);
 
             var result = ParallelInvokeAsync(RegId, storeFrontTreeResponse, preCardTypeId, numberCardTypeId, isTreeHasPlanCard, isTreeHasNumberCard, detailsResponse);
+            var data = JsonConvert.SerializeObject(storeFrontTreeResponse.MainCategory);
+            response.MainCategoryList = JsonConvert.DeserializeObject<List<MainCategory>>(data);
 
-            List<DataContract.MainCategory> mainList = new List<DataContract.MainCategory>();
-            Parallel.ForEach(storeFrontTreeResponse.List.OrderBy(x => x.Order), main =>
-              {
-                  mainList.Add(new DataContract.MainCategory()
-                  {
-                      Id = main.Id,
-                      Name = main.Name,
-                      Order = main.Order,
-                      DeepLink = main.DeeplLink,
-                      NameKey = main.NameKey,
-                      NameColor = main.NameColor,
-                      Icon = main.Icon,
-                      SubCategoryList = main.SubCategoryList.AsParallel().OrderBy(sub => sub.Order).Select(sub => new DataContract.SubCategory()
-                      {
-                          Id = sub.Id,
-                          Name = sub.Name,
-                          NameKey = sub.NameKey,
-                          NameColor = sub.NameColor,
-                          Order = sub.Order,
-                          CTA = sub.CTA,
-                          CTA_Title = sub.CTA_Title,
-                          Description = sub.Description,
-                          DescriptionKey = sub.DescriptionKey,
-                          DescriptionColor = sub.DescriptionColor,
-                          Vanity = sub.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == numberCardTypeId)) ? sub.Cards.Where(p => p.CardList.Any(y => y.CardTypeId == numberCardTypeId)).FirstOrDefault().CardList.FirstOrDefault().Vanity : (int?)null,
-                          Cards = sub.Cards.AsParallel().OrderBy(card => card.Order).Select(card => new DataContract.Card()
-                          {
-                              Id = card.Id,
-                              Order = card.Order,
-                              Shape = card.CardShape,
-                              CardList = card.CardList.AsParallel().OrderBy(de => de.Order).Select(detail => new CardDetails()
-                              {
-                                  Id = detail.Id,
-                                  CTA = detail.CTA,
-                                  CTA_Title = detail.CTA_Title,
-                                  Description1 = detail.Description1,
-                                  Description2 = detail.Description2,
-                                  ImageKey = detail.ImageKey,
-                                  BannerBackgroundColor = detail.BannerBackgroundColor,
-                                  ImageSize = detail.ImageSize,
-                                  PlanName = detail.PlanName,
-                                  eSIM = detail.eSIM.HasValue ? detail.eSIM.Value : (bool?)null,
-                                  ProductCode = detail.ProductCode,
-                                  Title = detail.Title,
-                                  PlanType = detail.PlanType,
-                                  Number = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(detail.Vanity, detail.Id, result.Result.Item2) : null,
-                                  Order = detail.Order,
-                                  WebImage = detail.WebImage,
-                                  Type = detail.Type,
-                                  SimType = GetSimType(RegId),
-                                  Offers = detail.Offers != null && detail.Offers.Count() > 0 ? detail.Offers.AsParallel().Select(offer => offer).ToList() : null,
-                                  DigitalServices = detail.NameListForDigitalServices != null && detail.NameListForDigitalServices.Count() > 0 ? detail.NameListForDigitalServices?.AsParallel().Select(service => new Details() { Name = service }).ToList() : null,
-                                  ExtraDetails = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.PredefinedPlanBanner || detail.CardTypeId == (int)FriendiCardTypes.PredefinedPlanBanner ? GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode, result.Result.Item1, result.Result.Item2) : null,
-                              }).ToList()
-                          }).ToList()
-                      }).ToList()
-                  });
-              });
-            response.MainCategoryList = mainList.OrderBy(x => x.Order).ToList();
+            var treeCardDetails = storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards).SelectMany(v => v.CardList)).ToList();
+
+            response.MainCategoryList.SelectMany(x => x.SubCategoryList.Where(v => v.Cards.Any(c => c.CardList.Any(q => q.Type == FriendiCardTypes.NumbersBanner.ToString())))).ForEach(y => y.Vanity = treeCardDetails.Where(n => y.Cards.SelectMany(e => e.CardList).Any(l => l.Id == n.Id)).FirstOrDefault().Vanity);
+
+            foreach (var detail in treeCardDetails)
+            {
+                if (detail.CardTypeId == (int)VirginCardTypes.PredefinedPlanBanner || detail.CardTypeId == (int)FriendiCardTypes.PredefinedPlanBanner)
+                {
+                    response.MainCategoryList.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards).SelectMany(b => b.CardList)).Where(p => p.Id == detail.Id).ForEach(q => q.ExtraDetails = GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode, result.Result.Item1, result.Result.Item2));
+                }
+                if (detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner)
+                {
+                    response.MainCategoryList.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards).SelectMany(b => b.CardList)).Where(p => p.Id == detail.Id).FirstOrDefault().ExtraDetails = GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode, result.Result.Item1, result.Result.Item2);
+                    response.MainCategoryList.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards).SelectMany(b => b.CardList)).Where(p => p.Id == detail.Id).FirstOrDefault().Number = GetNumberByVanity(detail.Vanity, detail.Id, result.Result.Item2);
+                }
+            }
+
+            #region parallel
+            //List<DataContract.MainCategory> mainList = new List<DataContract.MainCategory>();
+
+            //Parallel.ForEach(storeFrontTreeResponse.List.OrderBy(x => x.Order), main =>
+            //  {
+            //      mainList.Add(new DataContract.MainCategory()
+            //      {
+            //          Id = main.Id,
+            //          Name = main.Name,
+            //          Order = main.Order,
+            //          DeepLink = main.DeeplLink,
+            //          NameKey = main.NameKey,
+            //          NameColor = main.NameColor,
+            //          Icon = main.Icon,
+            //          SubCategoryList = main.SubCategoryList.AsParallel().OrderBy(sub => sub.Order).Select(sub => new DataContract.SubCategory()
+            //          {
+            //              Id = sub.Id,
+            //              Name = sub.Name,
+            //              NameKey = sub.NameKey,
+            //              NameColor = sub.NameColor,
+            //              Order = sub.Order,
+            //              CTA = sub.CTA,
+            //              Description = sub.Description,
+            //              DescriptionKey = sub.DescriptionKey,
+            //              DescriptionColor = sub.DescriptionColor,
+            //              Vanity = sub.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == numberCardTypeId)) ? sub.Cards.Where(p => p.CardList.Any(y => y.CardTypeId == numberCardTypeId)).FirstOrDefault().CardList.FirstOrDefault().Vanity : (int?)null,
+            //              Cards = sub.Cards.AsParallel().OrderBy(card => card.Order).Select(card => new DataContract.Card()
+            //              {
+            //                  Id = card.Id,
+            //                  Order = card.Order,
+            //                  Shape = card.CardShape,
+            //                  CardList = card.CardList.AsParallel().OrderBy(de => de.Order).Select(detail => new CardDetails()
+            //                  {
+            //                      Id = detail.Id,
+            //                      CTA = detail.CTA,
+            //                      Description1 = detail.Description1,
+            //                      Description2 = detail.Description2,
+            //                      ImageKey = detail.ImageKey,
+            //                      BannerBackgroundColor = detail.BannerBackgroundColor,
+            //                      ImageSize = detail.ImageSize,
+            //                      PlanName = detail.PlanName,
+            //                      eSIM = detail.eSIM.HasValue ? detail.eSIM.Value : (bool?)null,
+            //                      ProductCode = detail.ProductCode,
+            //                      Title = detail.Title,
+            //                      PlanType = detail.PlanType,
+            //                      Number = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(detail.Vanity, detail.Id, result.Result.Item2) : null,
+            //                      Order = detail.Order,
+            //                      WebImage = detail.WebImage,
+            //                      Type = detail.Type,
+            //                      SimType = GetSimType(RegId),
+            //                      Offers = detail.Offers != null && detail.Offers.Count() > 0 ? detail.Offers.AsParallel().Select(offer => offer).ToList() : null,
+            //                      DigitalServices = detail.NameListForDigitalServices != null && detail.NameListForDigitalServices.Count() > 0 ? detail.NameListForDigitalServices?.AsParallel().Select(service => new Details() { Name = service }).ToList() : null,
+            //                      ExtraDetails = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.PredefinedPlanBanner || detail.CardTypeId == (int)FriendiCardTypes.PredefinedPlanBanner ? GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode, result.Result.Item1, result.Result.Item2) : null,
+            //                  }).ToList()
+            //              }).ToList()
+            //          }).ToList()
+            //      });
+            //  });
+            //response.MainCategoryList = mainList.OrderBy(x => x.Order).ToList();
+            #endregion
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
@@ -975,7 +1009,7 @@ namespace LP.WSC.Micro.StoreFront.API
             if (isThereNumberCard)
                 detailsResponse = GetVanityDetails(RegId);
 
-            var result = ParallelInvokeForHomePageWebCardsAsync(RegId, cardsResponse,  numberCardTypeId, isTherePredefinedCard, isThereNumberCard, preCardTypeId, detailsResponse);
+            var result = ParallelInvokeForHomePageWebCardsAsync(RegId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, preCardTypeId, detailsResponse);
 
             return new HomePageCardsResponse()
             {
@@ -998,7 +1032,7 @@ namespace LP.WSC.Micro.StoreFront.API
                         ProductCode = detail.ProductCode,
                         Title = detail.Title,
                         PlanType = detail.PlanType,
-                      //  Number = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(detail.Vanity, detail.Id, result.Result.Item2) : null,
+                        //  Number = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(detail.Vanity, detail.Id, result.Result.Item2) : null,
                         Order = detail.Order,
                         WebImage = detail.WebImage,
                         Type = detail.CardType,
@@ -1064,7 +1098,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 detailsResponse = GetVanityDetails(RegId);
 
             var result = ParallelInvokeForChangePlanCardsAsync(RegId, preCardTypeId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, detailsResponse);
-           
+
             return new ChangePlanCardsResponse()
             {
                 Response = (new ValidationMsg())[ResponseCode.Success].Result,

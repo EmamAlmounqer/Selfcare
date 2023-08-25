@@ -502,8 +502,6 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public int NumberOfCardForApp { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
-        public string CTA_Title { get; set; }
-        [DataMember(EmitDefaultValue = false)]
         public List<Card> Cards { get; set; }
 
     }
@@ -561,9 +559,6 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public bool? WebImage { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
-        public string CTA_Title { get; set; }
-
-        [DataMember(EmitDefaultValue = false)]
         public string ImageKey { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
@@ -580,9 +575,15 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         [DataMember(EmitDefaultValue = false)]
         public string Title { get; set; }
         [DataMember(EmitDefaultValue = false)]
+        public string Title_Key { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public string Description1 { get; set; }
         [DataMember(EmitDefaultValue = false)]
+        public string Description1Key { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public string Description2 { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Description2Key { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public string Number { get; set; }

@@ -190,7 +190,7 @@ namespace LP.StoreFront.Core.DataContract
         [DataMember(EmitDefaultValue = false)]
         public string CTA { get; set; }
         [DataMember(EmitDefaultValue = false)]
-        public string CTA_Title { get; set; }
+        public int? CTAId { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int NumberOfCardsForWeb { get; set; }
         [DataMember(EmitDefaultValue = false)]
@@ -544,7 +544,7 @@ namespace LP.StoreFront.Core.DataContract
     public class StoreFrontTreeResponse : ReturnResponse
     {
         [DataMember(EmitDefaultValue = false)]
-        public List<Tree.MainCategory> List { get; set; }
+        public List<Tree.MainCategory> MainCategory { get; set; }
     }
     public class Tree
     {
@@ -592,7 +592,7 @@ namespace LP.StoreFront.Core.DataContract
             public DateTime? DeletionDate { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
-            public string DeeplLink { get; set; }
+            public string DeepLink { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
             public List<SubCategory> SubCategoryList { get; set; }
@@ -604,6 +604,8 @@ namespace LP.StoreFront.Core.DataContract
         {
             [DataMember(EmitDefaultValue = false)]
             public int Id { get; set; }
+            [DataMember(EmitDefaultValue = false)]
+            public int? Vanity { get; set; }
             [DataMember(EmitDefaultValue = false)]//added
             public int Order { get; set; }
             [DataMember(EmitDefaultValue = false)]
@@ -635,8 +637,7 @@ namespace LP.StoreFront.Core.DataContract
             public bool IsCTAEnabled { get; set; }
             [DataMember(EmitDefaultValue = false)]
             public string CTA { get; set; }
-            [DataMember(EmitDefaultValue = false)]
-            public string CTA_Title { get; set; }
+
             [DataMember(EmitDefaultValue = false)]
             public int NumberOfCardsForWeb { get; set; }
             [DataMember(EmitDefaultValue = false)]
@@ -668,7 +669,7 @@ namespace LP.StoreFront.Core.DataContract
             public int CardShapeId { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
-            public string CardShape { get; set; }
+            public string Shape { get; set; }
 
             [DataMember(EmitDefaultValue = false)]
             public string BannerBackgroundColor { get; set; }
@@ -731,6 +732,9 @@ namespace LP.StoreFront.Core.DataContract
             [DataMember(EmitDefaultValue = false)]
             public string ImageSize { get; set; }
 
+            [DataMember(EmitDefaultValue = false)]
+            public string SimType { get; set; }
+
 
             [DataMember(EmitDefaultValue = false)]
             public bool IsWebImage { get; set; }
@@ -753,12 +757,12 @@ namespace LP.StoreFront.Core.DataContract
             [DataMember(EmitDefaultValue = false)]
             public string PlanType { get; set; }
             [DataMember(EmitDefaultValue = false)]
-            public List<int> DigitalServices { get; set; }//PackagePromotion
+            public List<string> DigitalServices { get; set; }//PackagePromotion
             [DataMember(EmitDefaultValue = false)]
             public List<string> Offers { get; set; }//PackagePromotion
             [DataMember(EmitDefaultValue = false)]
 
-            public List<string> NameListForDigitalServices { get; set; }//PackagePromotion
+            public List<int> DigitalServicesIdList { get; set; }//PackagePromotion
 
             [DataMember(EmitDefaultValue = false)]
             public bool? WebImage { get; set; }//???
@@ -781,10 +785,6 @@ namespace LP.StoreFront.Core.DataContract
             [DataMember(EmitDefaultValue = false)]
             public string CTA { get; set; }
             
-
-            [DataMember(EmitDefaultValue = false)]
-            public string CTA_Title { get; set; }
-
 
             [DataMember(EmitDefaultValue = false)]
             public decimal? Price { get; set; }
