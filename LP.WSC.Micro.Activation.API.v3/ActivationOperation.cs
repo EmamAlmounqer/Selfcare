@@ -772,6 +772,7 @@ namespace LP.WSC.Micro.Activation.API.v3
 
         public submitCustomerContact submitCustomerContact(string Name, string ContactNumber, string OTP)
         {
+            ContactNumber = ContactNumber.Replace(" ", "");
             submitCustomerContact Results = new DataContract.Activations.submitCustomerContact();
             int regId = 0;
             try
@@ -790,6 +791,7 @@ namespace LP.WSC.Micro.Activation.API.v3
                 // ContactNumber= ContactNumber.
                 using (WSCEntities db = new WSCEntities())
                 {
+                    VerificationOTP ExistVerificationOTP = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(x => x.MSISDN == ContactNumber && x.Status == 1 && x.Code == OTP);
                     Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ActivationOTP && p.Code == OTP);
                     if (ExistVerification != null || (TestOTP == OTP && AllowedTestOTP))
                     {
@@ -805,8 +807,43 @@ namespace LP.WSC.Micro.Activation.API.v3
                             };
                             db.CustomerContactInfo.Add(info);
 
+                            ContactNumberValidation CNDetails = db.ContactNumberValidation.OrderByDescending(x => x.SubmitTime).FirstOrDefault(x => x.RegId == regId && x.ContactNumber == ContactNumber && x.IsValid == true);
+                            if (CNDetails != null)
+                                CNDetails.OTPVerificationDone = true;
+
                             if (ExistVerification != null)
                                 ExistVerification.Status = 0;
+                            db.SaveChanges();
+                            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Results;
+                        }
+                        else
+                        {
+                            Results.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                            return Results;
+                        }
+                    }
+                    else if (ExistVerificationOTP != null || (TestOTP == OTP && AllowedTestOTP))
+                    {
+                        if ((TestOTP == OTP && AllowedTestOTP) || ExistVerificationOTP.ExpiryDate > DateTime.Now)
+                        {
+                            CustomerContactInfo info = new CustomerContactInfo
+                            {
+                                RegId = regId,
+                                ContactNumber = ContactNumber,
+                                Name = Name,
+                                SubmitTime = DateTime.Now
+
+                            };
+                            db.CustomerContactInfo.Add(info);
+
+                            ContactNumberValidation CNDetails = db.ContactNumberValidation.OrderByDescending(x => x.SubmitTime).FirstOrDefault(x => x.RegId == regId && x.ContactNumber == ContactNumber && x.IsValid == true);
+                            if (CNDetails != null)
+                                CNDetails.OTPVerificationDone = true;
+
+
+                            if (ExistVerificationOTP != null)
+                                ExistVerificationOTP.Status = 0;
                             db.SaveChanges();
                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Results;
@@ -836,6 +873,7 @@ namespace LP.WSC.Micro.Activation.API.v3
 
         public SendActivationOTP SendActivationOTP(string MSISDN)
         {
+            MSISDN = MSISDN.Replace(" ", "");
             SendActivationOTP Result = new SendActivationOTP();
             int regId = 0;
             try

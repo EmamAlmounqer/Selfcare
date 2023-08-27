@@ -588,6 +588,10 @@ namespace LP.WSC.Micro.Login.API.V2
                             if (_customerContactnumber != null)
                                 Contactnumber = _customerContactnumber.ContactNumber;
                         }
+
+                        // Update Nobill with Language ------------------//
+
+                        NobillCustomerDetails.ModifyCustomerService(numbersdetails.BookedNumber, null, "locale", Language);
                     }
 
                     Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()

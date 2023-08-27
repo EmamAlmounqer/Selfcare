@@ -456,6 +456,13 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="ID" Type="int" Nullable="false" />
           <Property Name="Value" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
+        <EntityType Name="CNCounterOfRetry">
+          <Key>
+            <PropertyRef Name="RegId" />
+          </Key>
+          <Property Name="RegId" Type="int" Nullable="false" />
+          <Property Name="CountOfRetry" Type="int" />
+        </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="connected">
@@ -477,6 +484,17 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="LoginID" Type="nvarchar" MaxLength="2500" />
           <Property Name="DateTime" Type="datetime" />
           <Property Name="ExpiryTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="ContactNumberValidation">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegId" Type="int" Nullable="false" />
+          <Property Name="ContactNumber" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IsValid" Type="bit" />
+          <Property Name="SubmitTime" Type="datetime" />
+          <Property Name="OTPVerificationDone" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="Countries">
           <Key>
@@ -3156,6 +3174,18 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_CNCounterOfRetry_CNCounterOfRetry">
+          <End Role="CNCounterOfRetry" Type="Self.CNCounterOfRetry" Multiplicity="1" />
+          <End Role="CNCounterOfRetry1" Type="Self.CNCounterOfRetry" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="CNCounterOfRetry">
+              <PropertyRef Name="RegId" />
+            </Principal>
+            <Dependent Role="CNCounterOfRetry1">
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_ConnectedUsers_ConnectedUsers">
           <End Role="WSCAPIUsers" Type="Self.WSCAPIUsers" Multiplicity="0..1" />
           <End Role="ConnectedUsers" Type="Self.ConnectedUsers" Multiplicity="*" />
@@ -3165,6 +3195,18 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Principal>
             <Dependent Role="ConnectedUsers">
               <PropertyRef Name="UserName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ContactNumberValidation_CNCounterOfRetry">
+          <End Role="CNCounterOfRetry" Type="Self.CNCounterOfRetry" Multiplicity="1" />
+          <End Role="ContactNumberValidation" Type="Self.ContactNumberValidation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CNCounterOfRetry">
+              <PropertyRef Name="RegId" />
+            </Principal>
+            <Dependent Role="ContactNumberValidation">
+              <PropertyRef Name="RegId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -4608,7 +4650,9 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="ChangeSpendingLimitLog" EntityType="Self.ChangeSpendingLimitLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="City" EntityType="Self.City" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ClosingReasons" EntityType="Self.ClosingReasons" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CNCounterOfRetry" EntityType="Self.CNCounterOfRetry" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ConnectedUsers" EntityType="Self.ConnectedUsers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ContactNumberValidation" EntityType="Self.ContactNumberValidation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Countries" EntityType="Self.Countries" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Country" EntityType="Self.Country" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Courier" EntityType="Self.Courier" Schema="dbo" store:Type="Tables" />
@@ -5043,9 +5087,17 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="ChangeOwnerHistory" EntitySet="ChangeOwnerHistory" />
           </AssociationSet>
+          <AssociationSet Name="FK_CNCounterOfRetry_CNCounterOfRetry" Association="Self.FK_CNCounterOfRetry_CNCounterOfRetry">
+            <End Role="CNCounterOfRetry" EntitySet="CNCounterOfRetry" />
+            <End Role="CNCounterOfRetry1" EntitySet="CNCounterOfRetry" />
+          </AssociationSet>
           <AssociationSet Name="FK_ConnectedUsers_ConnectedUsers" Association="Self.FK_ConnectedUsers_ConnectedUsers">
             <End Role="WSCAPIUsers" EntitySet="WSCAPIUsers" />
             <End Role="ConnectedUsers" EntitySet="ConnectedUsers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ContactNumberValidation_CNCounterOfRetry" Association="Self.FK_ContactNumberValidation_CNCounterOfRetry">
+            <End Role="CNCounterOfRetry" EntitySet="CNCounterOfRetry" />
+            <End Role="ContactNumberValidation" EntitySet="ContactNumberValidation" />
           </AssociationSet>
           <AssociationSet Name="FK_CourierProvince_Courier" Association="Self.FK_CourierProvince_Courier">
             <End Role="Courier" EntitySet="Courier" />
@@ -6308,6 +6360,16 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="ProAdsParams_Preprod" EntitySet="ProAdsParams_Preprod" />
           </AssociationSet>
           <EntitySet Name="DealerAppReservePromo" EntityType="WSCModel.DealerAppReservePromo" />
+          <EntitySet Name="CNCounterOfRetry" EntityType="WSCModel.CNCounterOfRetry" />
+          <AssociationSet Name="FK_CNCounterOfRetry_CNCounterOfRetry" Association="WSCModel.FK_CNCounterOfRetry_CNCounterOfRetry">
+            <End Role="CNCounterOfRetry" EntitySet="CNCounterOfRetry" />
+            <End Role="CNCounterOfRetry1" EntitySet="CNCounterOfRetry" />
+          </AssociationSet>
+          <EntitySet Name="ContactNumberValidation" EntityType="WSCModel.ContactNumberValidation" />
+          <AssociationSet Name="FK_ContactNumberValidation_CNCounterOfRetry" Association="WSCModel.FK_ContactNumberValidation_CNCounterOfRetry">
+            <End Role="CNCounterOfRetry" EntitySet="CNCounterOfRetry" />
+            <End Role="ContactNumberValidation" EntitySet="ContactNumberValidation" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="ActivationModuleDependency">
           <Key>
@@ -11068,6 +11130,52 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="UID" Type="Int32" />
           <Property Name="DummyID" Type="Int32" />
         </EntityType>
+        <EntityType Name="CNCounterOfRetry">
+          <Key>
+            <PropertyRef Name="RegId" />
+          </Key>
+          <Property Name="RegId" Type="Int32" Nullable="false" />
+          <Property Name="CountOfRetry" Type="Int32" />
+          <NavigationProperty Name="CNCounterOfRetry1" Relationship="WSCModel.FK_CNCounterOfRetry_CNCounterOfRetry" FromRole="CNCounterOfRetry" ToRole="CNCounterOfRetry1" />
+          <NavigationProperty Name="CNCounterOfRetry2" Relationship="WSCModel.FK_CNCounterOfRetry_CNCounterOfRetry" FromRole="CNCounterOfRetry1" ToRole="CNCounterOfRetry" />
+          <NavigationProperty Name="ContactNumberValidation" Relationship="WSCModel.FK_ContactNumberValidation_CNCounterOfRetry" FromRole="CNCounterOfRetry" ToRole="ContactNumberValidation" />
+        </EntityType>
+        <Association Name="FK_CNCounterOfRetry_CNCounterOfRetry">
+          <End Type="WSCModel.CNCounterOfRetry" Role="CNCounterOfRetry" Multiplicity="1" />
+          <End Type="WSCModel.CNCounterOfRetry" Role="CNCounterOfRetry1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="CNCounterOfRetry">
+              <PropertyRef Name="RegId" />
+            </Principal>
+            <Dependent Role="CNCounterOfRetry1">
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ContactNumberValidation">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegId" Type="Int32" Nullable="false" />
+          <Property Name="ContactNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsValid" Type="Boolean" />
+          <Property Name="SubmitTime" Type="DateTime" Precision="3" />
+          <Property Name="OTPVerificationDone" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="CNCounterOfRetry" Relationship="WSCModel.FK_ContactNumberValidation_CNCounterOfRetry" FromRole="ContactNumberValidation" ToRole="CNCounterOfRetry" />
+        </EntityType>
+        <Association Name="FK_ContactNumberValidation_CNCounterOfRetry">
+          <End Type="WSCModel.CNCounterOfRetry" Role="CNCounterOfRetry" Multiplicity="1" />
+          <End Type="WSCModel.ContactNumberValidation" Role="ContactNumberValidation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CNCounterOfRetry">
+              <PropertyRef Name="RegId" />
+            </Principal>
+            <Dependent Role="ContactNumberValidation">
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -14142,6 +14250,26 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
                 <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
                 <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
                 <ScalarProperty Name="PromoCode" ColumnName="PromoCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CNCounterOfRetry">
+            <EntityTypeMapping TypeName="WSCModel.CNCounterOfRetry">
+              <MappingFragment StoreEntitySet="CNCounterOfRetry">
+                <ScalarProperty Name="CountOfRetry" ColumnName="CountOfRetry" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ContactNumberValidation">
+            <EntityTypeMapping TypeName="WSCModel.ContactNumberValidation">
+              <MappingFragment StoreEntitySet="ContactNumberValidation">
+                <ScalarProperty Name="OTPVerificationDone" ColumnName="OTPVerificationDone" />
+                <ScalarProperty Name="SubmitTime" ColumnName="SubmitTime" />
+                <ScalarProperty Name="IsValid" ColumnName="IsValid" />
+                <ScalarProperty Name="ContactNumber" ColumnName="ContactNumber" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

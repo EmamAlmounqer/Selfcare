@@ -521,6 +521,7 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
+
         public static booleanResult UpdateSubCategory(SubCategoryRequest request)
         {
             booleanResult response = new booleanResult();
@@ -567,6 +568,7 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
+
         public static booleanResult ChangeSubCategoryVisibility(int subCategoryId)
         {
             booleanResult response = new booleanResult();
@@ -683,6 +685,7 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
+
         public static booleanResult RestoreSubCategory(int subCategoryId)
         {
             booleanResult response = new booleanResult();
@@ -873,6 +876,7 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
+
         public static booleanResult AddCard(CardRequest request)
         {
             // add iswebhomepagecard
@@ -1098,6 +1102,7 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
+
         public static booleanResult ChangeCardVisibility(int cardId)
         {
             booleanResult response = new booleanResult();
