@@ -593,7 +593,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         if (promotion?.PromotionDTO != null)
                                         {
                                             _isDigitalPromo = true;
-                                           
+
                                         }
                                         else
                                         {
@@ -6274,10 +6274,11 @@ namespace LP.WSC.Micro.ExternalApis
                                     };
 
                                 }
-                                else if (propertie.ToLower() == "AccountRegistrationDate ")
-                                {
-                                    Registration oRegistration = context.Registration.FirstOrDefault(x => x.ID == NumberDetails.RegId && x.IsActive == true);
-                                    results.CustomerProperty = new List<CustomerProperty>()
+                            }
+                            if (propertie.ToLower() == "accountregistrationdate")
+                            {
+                                Registration oRegistration = context.Registration.FirstOrDefault(x => x.ID == NumberDetails.RegId && x.IsActive == true);
+                                results.CustomerProperty = new List<CustomerProperty>()
                                     {
                                     new CustomerProperty
                                     {
@@ -6285,12 +6286,17 @@ namespace LP.WSC.Micro.ExternalApis
                                         Value = oRegistration.DateTime.ToString()
                                     }
                                     };
-                                }
-
                             }
-                            else if (propertie.ToLower() == "GetCustomerProperties")
+                            else
                             {
-
+                                results.CustomerProperty = new List<CustomerProperty>()
+                                    {
+                                        new CustomerProperty
+                                        {
+                                            Property=propertie,
+                                            Value=""
+                                        }
+                                    };
                             }
                         }
                     }

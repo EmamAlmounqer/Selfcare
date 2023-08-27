@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="bd3b6c91-e32c-4bf3-8c6f-4eaf5c61578e" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="bd3b6c91-e32c-4bf3-8c6f-4eaf5c61578e" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
@@ -22,11 +22,11 @@
     <MetadataSource Address="http://localhost/LP.Micro.RewardEngine/RewardEngine.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="RewardEngine.disco" MetadataType="Disco" ID="4400cdcd-61a0-4232-ba1b-a9cbb94f3405" SourceId="1" SourceUrl="http://localhost/LP.Micro.RewardEngine/RewardEngine.svc?disco" />
-    <MetadataFile FileName="RewardEngine.wsdl" MetadataType="Wsdl" ID="9d150345-0cc4-4803-9354-2049b9dd0ba2" SourceId="1" SourceUrl="http://localhost/LP.Micro.RewardEngine/RewardEngine.svc?wsdl" />
     <MetadataFile FileName="RewardEngine.xsd" MetadataType="Schema" ID="188e8e24-c286-4fd9-8d8a-547e524004a3" SourceId="1" SourceUrl="http://localhost/LP.Micro.RewardEngine/RewardEngine.svc?xsd=xsd2" />
-    <MetadataFile FileName="RewardEngine1.xsd" MetadataType="Schema" ID="d95d2cd9-e51c-4a82-88ba-df90102454c3" SourceId="1" SourceUrl="http://localhost/LP.Micro.RewardEngine/RewardEngine.svc?xsd=xsd1" />
+    <MetadataFile FileName="RewardEngine.wsdl" MetadataType="Wsdl" ID="9d150345-0cc4-4803-9354-2049b9dd0ba2" SourceId="1" SourceUrl="http://localhost/LP.Micro.RewardEngine/RewardEngine.svc?wsdl" />
     <MetadataFile FileName="RewardEngine2.xsd" MetadataType="Schema" ID="5ed42615-f649-441b-b109-6bb7a5195144" SourceId="1" SourceUrl="http://localhost/LP.Micro.RewardEngine/RewardEngine.svc?xsd=xsd0" />
+    <MetadataFile FileName="RewardEngine.disco" MetadataType="Disco" ID="4400cdcd-61a0-4232-ba1b-a9cbb94f3405" SourceId="1" SourceUrl="http://localhost/LP.Micro.RewardEngine/RewardEngine.svc?disco" />
+    <MetadataFile FileName="RewardEngine1.xsd" MetadataType="Schema" ID="d95d2cd9-e51c-4a82-88ba-df90102454c3" SourceId="1" SourceUrl="http://localhost/LP.Micro.RewardEngine/RewardEngine.svc?xsd=xsd1" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

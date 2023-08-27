@@ -314,9 +314,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
             string brand = HttpClientContext.Get("Virgin-Brand");
             GetUsageHistoryOperation opration = new GetUsageHistoryOperation();
             PDFRespose = opration.DownloadUsageSummary(MSISDN, brand);
-
             var dataStream = new MemoryStream(PDFRespose.dataBytes);
             return new eUsageSummary(dataStream, Request, UsageSummaryName);
+            //var dataStream = new MemoryStream(PDFRespose.dataBytes);
 
         }
 

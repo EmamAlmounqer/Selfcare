@@ -78,16 +78,17 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         renewalHistoryList = client.GetSubscriptionActionHistory(MSISDN, user.DateTime ?? DateTime.Now, DateTime.Now, false, false, out resultCode);
                     }
                     List<string> planRenewalActionsList = _planRenewalActions.Split(',').ToList();
+                    string brand = HttpClientContext.Get("Virgin-Brand");
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                     {
                         renewalHistoryList = renewalHistoryList.Where(p => planRenewalActionsList.Contains(p.Action)).OrderByDescending(p => p.ActionDateTime).ToList();
-                        if (IsOMAN)
+                        if (IsOMAN || brand.ToLower() == "friendi")
                         {
-                            var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
+                            //var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
 
-                            FromDate = firstDayOfMonth;
-
+                            //FromDate = firstDayOfMonth;
                             ToDate = DateTime.Now;
+                            FromDate = ToDate.AddDays(-30);
                         }
                         else
                         {
@@ -125,7 +126,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         }
                     }
                     int response = 0;
-                    Response = GetAccountHistoryByType(FromDate.ToString(DATE_TIME_FORMAT), ToDate.ToString(DATE_TIME_FORMAT), eEventType.all.ToString(), MSISDN, planTypes, out response);
+                    Response = GetAccountHistoryByType(FromDate.ToString(DATE_TIME_FORMAT), ToDate.ToString(DATE_TIME_FORMAT), eEventType.all.ToString(), MSISDN, planTypes, out response, brand);
 
                     if (Response != null && response == 0)
                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1405,7 +1406,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 }
                 //}
                 int response = 0;
-                Response = GetAccountHistoryByType_Details(FromDate.ToString(DATE_TIME_FORMAT), ToDate.ToString(DATE_TIME_FORMAT), eEventType.all.ToString(), MSISDN, planTypes, out response);
+                Response = GetAccountHistoryByType_Details(FromDate.ToString(DATE_TIME_FORMAT), ToDate.ToString(DATE_TIME_FORMAT), eEventType.all.ToString(), MSISDN, planTypes, out response, Brand);
 
                 if (Response != null && response == 0)
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1830,12 +1831,12 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 NobillRequest.MSISDN = request.MSISDN;
                 NobillRequest.fromDate = request.toDate.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
                 NobillRequest.toDate = request.toDate;
-                Parallel.Invoke(() => GetDWHData = getUsageHistory.GetDWHData_Details(request, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))),
-                                () => NobillData = getUsageHistory.GetAccountHistoryDetailsByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))));
+                Parallel.Invoke(() => GetDWHData = IsFM_DWH ? getUsageHistory.GetDWHData_Details_V2(request, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))) : getUsageHistory.GetDWHData_Details(request, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))),
+                                () => NobillData =  getUsageHistory.GetAccountHistoryDetailsByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))));
             }
             else
             {
-                GetDWHData = getUsageHistory.GetDWHData_Details(request, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes)));
+                GetDWHData = IsFM_DWH ? getUsageHistory.GetDWHData_Details_V2(request, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))): getUsageHistory.GetDWHData_Details(request, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes)));
             }
 
             #region ---------Remove Duplicate Records----------
