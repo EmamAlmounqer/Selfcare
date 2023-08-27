@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
     {
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private string DiscountIdfreebalance = ConfigurationManager.AppSettings.Get("DiscountIdfreebalance");
-
+        private List<int> productcategoryfor5G = (System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"]).ToIntegerList() ?? null;
         public PlanUpgradeCostResponse PlanUpgradeCost(string MSISDN, string DistinationPlanIds, int productCode, int regId, out Core.POPlanServices.ResultCode result, out int code)
         {
             if (string.IsNullOrEmpty(DistinationPlanIds) || DistinationPlanIds.StartsWith(",") || !(Regex.Match(DistinationPlanIds.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(DistinationPlanIds.Trim(), @"([0-9]){1}$").Success))
@@ -155,9 +155,15 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
                 using (POPlanServices Client = new POPlanServices())
                 {
 
+
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
 
-                    Client.ChangePlanNowWithRefund(MSISDN, ListIDs, productCode, promotionRequest, out resultCode);
+                   
+                        Client.ChangePlanNowWithRefund(MSISDN, ListIDs, productCode, promotionRequest, out resultCode);
+                    //}
+
+
+                   
 
                 }
                 result = resultCode;
@@ -255,7 +261,7 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
                     customerPlanInfo = Client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
                     var CustomerServices = customerPlanInfo.CustomerServices.Where(x => x.ServiceType == eServiceType.VOICE_LCL || x.ServiceType == eServiceType.DATA);
 
-                    if ((CustomerServices.Count() > 1 && CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.VOICE_LCL).ServiceChargingType == eServiceChargingType.PAYG && CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.DATA).ServiceChargingType == eServiceChargingType.PAYG) || CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.DATA).ServiceChargingType == eServiceChargingType.PAYG)
+                    if ((CustomerServices.Count() > 1 && CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.DATA).ServiceChargingType == eServiceChargingType.PAYG || (CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.VOICE_LCL)?.ServiceChargingType == eServiceChargingType.PAYG && CustomerServices.FirstOrDefault(x => x.ServiceType == eServiceType.DATA)?.ServiceChargingType == eServiceChargingType.PAYG)) )
                     {
                         Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Subscribe, CustomerInfo = new SRECustomerInfo { Email = bookedNumber.Registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Convert.ToInt32(ProductCode) }, ServiceIds = servicesList, Promotions = promotionRequest ?? new List<PromotionRequest>() }, out resultCode);
                     }

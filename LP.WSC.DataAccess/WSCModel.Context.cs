@@ -264,5 +264,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<PromotionalAds_Preprod> PromotionalAds_Preprod { get; set; }
         public virtual DbSet<ProAdsParams_Preprod> ProAdsParams_Preprod { get; set; }
         public virtual DbSet<DealerAppReservePromo> DealerAppReservePromo { get; set; }
+        public virtual DbSet<CNCounterOfRetry> CNCounterOfRetry { get; set; }
+        public virtual DbSet<ContactNumberValidation> ContactNumberValidation { get; set; }
     }
 }
