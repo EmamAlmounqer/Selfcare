@@ -91,6 +91,17 @@ namespace LP.Micro.RewardEngine
 
                 returnParam.Date = MSISDN != null ? date : DateTime.MinValue;
             }
+
+
+            using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
+            {
+                RewardList.ForEach(x => x.RewardValue = client.EvaluatePromotion(1, (int)x.PromoId, x.PluginCode, MSISDN,null,null)?.PromotionDTO?.Value?.Replace("_","-"));
+               
+                // var AddPromoresult = client.RedeemPromotion(1, rewardChance.RewardSlice.PromoID ?? 0, rewardChance.RewardSlice.PluginCode, MSISDN, null, null);
+                //returnParam.PromotionDetails = JsonConvert.DeserializeObject<PromotionDTO>(AddPromoresult.PromotionDTO.Value);
+                //double duration = Convert.ToDouble(returnParam.PromotionDetails.Duration);
+                //returnParam.PromotionDetails.Validity = DateTime.Now.AddDays(duration);
+            }
             returnParam.RewardList = RewardList;
             returnParam.Response.Code = 8;
             returnParam.Response.IsSuccess = true;
@@ -257,7 +268,10 @@ namespace LP.Micro.RewardEngine
                 SliceId = x.Id,
                 RewardID = x.RewardID,
                 Chance = x.RewardAccuracy.Value,
-                Name = x.RewardSlice.Name
+                Name = x.RewardSlice.Name,
+                PluginCode = x.RewardSlice.PluginCode,
+                PromoId=x.RewardSlice.PromoID,
+
             }).ToList();
             //----------------------------------
 
