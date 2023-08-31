@@ -38,6 +38,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
         private List<int> lstVanityIds = System.Configuration.ConfigurationManager.AppSettings["lstVanityIds"].ToIntegerList();
         private int pageSize = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageSize"]);
         private int pageIndex = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageIndex"]);
+        private List<string> productcategoryfor5G =System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"].ToStringList();
+
 
 
 
@@ -232,7 +234,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
                     if (!Is5G && bookedNumberId != 0)
                     {
                         NumberResponse numberDetails = NobillCommunicator.NumberBookingAPIs.GetNumberDetails(booked_number.BookedNumber);
-                        if (numberDetails.Number.Category == FiveGCategory)
+                        if (numberDetails.Number.Category == FiveGCategory && productcategoryfor5G.Contains(booked_number.ProductCode))
                         {
                             responseCode = NobillCommunicator.NumberBookingAPIs.UnReserveNumber(booked_number.BookedNumber);
                             if (responseCode == 0)

@@ -25,7 +25,6 @@ namespace LP.WSC.Micro.Ads.v2.API
         private static bool AllowedPreprodEvent = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedPreprodEvent"]);
         private List<string> productcategoryfor5G = (System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"]).ToStringList() ?? null;
 
-
         public DismissAdSResponse Dismiss(string MSISDN, int UID)
         {
             DismissAdSResponse Results = new DismissAdSResponse();
