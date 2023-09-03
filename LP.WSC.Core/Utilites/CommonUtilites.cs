@@ -3953,6 +3953,9 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         Tahaqoq_Reached_max_number_of_retries = 81,
 
+        [EnumMember]
+        plan_selection_started = 82,
+
     }
     public enum ScannedDocumentPageID
     {
