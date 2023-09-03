@@ -34,6 +34,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
         private string CashBackAdjustmentReason = System.Configuration.ConfigurationManager.AppSettings["CashBackAdjustmentReason"].ToString();
         private string TopupBonusPercent = System.Configuration.ConfigurationManager.AppSettings["TopupBonusPercent"].ToString();
         private string CashBackPercent = System.Configuration.ConfigurationManager.AppSettings["CashBackPercent"].ToString();
+        private string STW_RO1additional_info = System.Configuration.ConfigurationManager.AppSettings["STW_RO1additional_info"].ToString();
+        private int STW_RO1Amount = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings.Get("STW_RO1Amount") ?? "1");
         private bool AllowedPreprodEvent = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["AllowedPreprodEvent"]);
         private int ExpiryInDays = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryInDays"]);
         private int MGMExpiryPeriodInMin = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MGMExpiryPeriodInMin"]);
@@ -1188,13 +1190,13 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                     else if (promo.adjustment_reason == "Counter added" && (promo.accessmethod == AppBonus_Credit || promo.accessmethod == STW_RO1 || promo.additional_info == "Counter of type AC.STW_RO1_24H added"))
                     {
-                        reward.Amount = Convert.ToDouble(promo.amount);
+                        reward.Amount = promo.additional_info == STW_RO1additional_info ? Convert.ToDouble(STW_RO1Amount) : Convert.ToDouble(promo.amount);
                         reward.Datetime = promo.timestamp.ToWSCFormat();
                         reward.Percentage = 0;
-                        reward.Type = promo.accessmethod == STW_RO1 ? "Airtime" : "RepurchaseBonus";
+                        reward.Type = promo.additional_info == STW_RO1additional_info || promo.accessmethod == STW_RO1 ? "Airtime" : "RepurchaseBonus";
                         reward.ExpiryDate = Convert.ToDateTime(promo.timestamp).AddDays(1).ToWSCFormat();
 
-                        totalAmount += Convert.ToDouble(promo.additional_info);
+                        totalAmount += Convert.ToDouble(STW_RO1Amount);
                         Response.Rewards.Add(reward);
                     }
                     else if (promo.adjustment_reason == adjustmenttypeForTopUp)

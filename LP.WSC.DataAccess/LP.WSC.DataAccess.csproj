@@ -159,7 +159,7 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="adjustment_details.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="AdvanceCreditFeeLookups.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -216,7 +216,7 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CallsIndex.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="CallZone.cs">
       <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
@@ -225,10 +225,10 @@
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="call_details.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="call_details_Freindi.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="call_details_Stage_One.cs">
       <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
@@ -240,10 +240,10 @@
       <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="call_details_staging.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="call_details_Staging_Freindi.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="ChangeNumberLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -261,7 +261,7 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CNCounterOfRetry.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="connected.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -270,7 +270,7 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ContactNumberValidation.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="ContentManagementModel.Context.cs">
       <AutoGen>True</AutoGen>
@@ -288,7 +288,7 @@
       <DependentUpon>ContentManagementModel.edmx</DependentUpon>
     </Compile>
     <Compile Include="counter_record.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="Countries.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -384,13 +384,13 @@
       <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="DailyCustomerComsumption.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="DailyRoamOutCallsCustomerConsumtion.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="DataIndex.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="DealerAppReservePromo.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -444,7 +444,7 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="event_details.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="ExchangePricePlan.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -459,13 +459,13 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="GetAdjustmentDetails_Result.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetCallHistory_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetCounterNames_Result.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetCreditTransferTransactions_Result.cs">
       <DependentUpon>CreditTransferModel.tt</DependentUpon>
@@ -477,19 +477,19 @@
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetEventCharges_Result.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetInternationalCalls_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetInternationalCalls_Test_Result.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetInternationalSMS_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetLocalCallsNumberChange_Result.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetLocalCalls_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
@@ -498,7 +498,7 @@
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetNumberChangeHistory_Result.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetRoamInCalls_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
@@ -516,7 +516,7 @@
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetVoucherRefills_Result.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GovernorateAreas.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -678,10 +678,10 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="pads_details.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="pads_details_old.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="payment.Context.cs">
       <AutoGen>True</AutoGen>
@@ -895,19 +895,19 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="simbox.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="SimReplacement.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="SMSIndex.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="SMSLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="sms_details.cs">
-      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="SocialQueueHistory.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -1190,7 +1190,6 @@
     <Content Include="_DWHStagingData.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>_DWHStagingData.edmx</DependentUpon>
-      <LastGenOutput>_DWHStagingData.cs</LastGenOutput>
     </Content>
     <Content Include="_FMDWHStagingData.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>

@@ -4566,11 +4566,11 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         return UploadCustomerImageResponseobj;
                     }
 
-                    if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
-                    {
-                        responseCodeOut = -4;
-                        return UploadCustomerImageResponseobj;
-                    }
+                    //if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
+                    //{
+                    //    responseCodeOut = -4;
+                    //    return UploadCustomerImageResponseobj;
+                    //}
 
                     DataAccess.UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
 
