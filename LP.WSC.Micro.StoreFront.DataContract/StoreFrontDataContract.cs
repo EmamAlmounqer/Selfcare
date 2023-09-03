@@ -371,6 +371,12 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public string Vanity_Name { get; set; }
 
         [DataMember]
+        public decimal DiscountPercentage { get; set; }
+
+        [DataMember]
+        public decimal DiscountAmount { get; set; }
+
+        [DataMember]
         public List<PackagePromotion> Promotions { get; set; }
 
         #endregion Public Properties

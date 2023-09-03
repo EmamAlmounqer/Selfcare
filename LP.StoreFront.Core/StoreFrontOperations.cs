@@ -13,6 +13,7 @@ using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Security.Cryptography;
 using System.ServiceModel;
 using System.Xml.Linq;
 using System.Xml.Serialization;
@@ -45,7 +46,6 @@ namespace LP.Storefront.Core
         private static readonly string _card_Title = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Card_Title")) ? "card_{0}_title" : ConfigurationManager.AppSettings.Get("Card_Title");
         private static readonly string _card_Description1 = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Card_Description1")) ? "card_{0}_Description1" : ConfigurationManager.AppSettings.Get("Card_Description1");
         private static readonly string _card_Description2 = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Card_Description2")) ? "card_{0}_Description2" : ConfigurationManager.AppSettings.Get("Card_Description2");
-        private static readonly string _card_BackgroundColor = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Card_BackgroundColor")) ? "card_{0}_BackgroundColor" : ConfigurationManager.AppSettings.Get("Card_BackgroundColor");
 
         #endregion
         #region channels and permissions
@@ -114,6 +114,10 @@ namespace LP.Storefront.Core
                     DisplayInChangePlan = x.DisplayInChangePlan
                 }).ToList();
 
+                response.List.ForEach(x => x.NameKey = string.Format(_mainNameKey, x.Id));
+                response.List.ForEach(x => x.NameColor = string.Format(_mainNameColor, x.Id));
+                response.List.ForEach(x => x.Icon = string.Format(_mainIconKey, x.Id));
+
                 response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return response;
 
@@ -152,7 +156,7 @@ namespace LP.Storefront.Core
                     DisplayInStoreFront = request.DisplayInStorefront,
                     DisplayInChangePlan = request.DisplayInChangePlan,
                     IsHidden = request.IsHidden,
-                    Order = request.Order,
+                    Order = db.MainCategories.Count() + 1,
                 };
                 db.MainCategories.Add(main);
                 db.SaveChanges();
@@ -443,8 +447,8 @@ namespace LP.Storefront.Core
             }
             using (SFEntities db = new SFEntities())
             {
-                var subOrdering = db.SubCategoryOrdering.Where(x => x.SubCategoryId == subCategoryId).FirstOrDefault();
-
+                var subOrdering = db.SubCategoryOrdering.Where(x => x.SubCategoryId == subCategoryId);
+                db.SubCategoryOrdering.RemoveRange(subOrdering);
                 foreach (var id in mainCategoryIds)
                 {
                     var lst = db.SubCategoryOrdering.Where(x => x.MainCategoryId == id).ToList();
@@ -535,6 +539,10 @@ namespace LP.Storefront.Core
                     NumberOfCardsForApp = x.NumberOfCardsForApp,
                     NumberOfCardsForWeb = x.NumberOfCardsForWeb,
                 }).ToList();
+
+                response.List.ForEach(x => x.NameKey = string.Format(_subNameKey, x.Id));
+                response.List.ForEach(x => x.NameColor = string.Format(_subNameColor, x.Id));
+                response.List.ForEach(x => x.DescriptionKey = string.Format(_subDescriptionKey, x.Id));
 
                 response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return response;
@@ -670,6 +678,7 @@ namespace LP.Storefront.Core
                     return response;
                 }
                 sub.IsHidden = !sub.IsHidden;
+                sub.DisplayInStoreFront = !sub.DisplayInStoreFront;
                 sub.SubCategoryOrdering.ForEach(x => x.IsHidden = !x.IsHidden);
                 db.SaveChanges();
             }
@@ -886,8 +895,8 @@ namespace LP.Storefront.Core
             }
             using (SFEntities db = new SFEntities())
             {
-                var cardOrdering = db.CardsOrdering.Where(x => x.CardId == cardId).FirstOrDefault();
-                db.CardsOrdering.Remove(cardOrdering);
+                var cardOrdering = db.CardsOrdering.Where(x => x.CardId == cardId);
+                db.CardsOrdering.RemoveRange(cardOrdering);
                 foreach (var id in subCategoryIds)
                 {
                     var cards = db.CardsOrdering.Where(x => x.SubCategoryId == id).ToList();
@@ -937,24 +946,24 @@ namespace LP.Storefront.Core
                     {
                         Id = y.Id,
                         ServiceIds = y.ServiceIds,
-                        CTA = y.CTAId.HasValue ? y.CTAValues.CTA : null,//**
+                        CTA = y.CTAId.HasValue ? y.CTAValues.CTA : null,
                         CTAId = y.CTAId,
                         SubscriptionPerid = y.SubscriptionPeriod,
-                        CardTypeId = y.CardTypeId,//****
+                        CardTypeId = y.CardTypeId,
                         IsHidden = y.IsHidden,
-                        ImageSizeId = y.ImageSizeId,//***
-                        Description1 = y.Description1,//***
+                        ImageSizeId = y.ImageSizeId,
+                        Description1 = y.Description1,
                         GBs = y.GBs.Value,
                         Minutes = y.Minutes,
-                        Description2 = y.Description2,//***
+                        Description2 = y.Description2,
                         eSIM = y.IsEsim.Value,
-                        IsWebImage = y.IsWebImage.Value,//*****
-                        Number = y.Number,//****
-                        Order = y.Order.Value,//***
+                        IsWebImage = y.IsWebImage.Value,
+                        Number = y.Number,
+                        Order = y.Order.Value,
                         PackCode = y.PackCode,
-                        ProductCode = y.ProductCode.Value,//****
-                        PlanName = y.PlanName,//***
-                        PlanType = y.PlanType,//***
+                        ProductCode = y.ProductCode.Value,
+                        PlanName = y.PlanName,
+                        PlanType = y.PlanType,
                         Title = y.Title,
                         Vanity = y.Vanity.Value,
                         Price = y.Price.Value,
@@ -968,6 +977,11 @@ namespace LP.Storefront.Core
 
                     }).ToList()
                 }).ToList();
+
+                response.Cards.Where(x => x.CardShapeId == (int)VirginCardShapes.SingleBanner || x.CardShapeId == (int)FriendiCardShapes.SingleBanner || x.CardShapeId == (int)VirginCardShapes.SwipeBanner || x.CardShapeId == (int)FriendiCardShapes.SwipeBanner || x.CardShapeId == (int)VirginCardShapes.SliderBanner || x.CardShapeId == (int)FriendiCardShapes.SliderBanner).SelectMany(y => y.CardList).ForEach(x => x.Description1Key = string.Format(_card_Description1, x.Id));
+                response.Cards.SelectMany(y => y.CardList).ForEach(x => x.ImageKey = string.Format(_cardDetail_ImageKey, x.Id));
+                response.Cards.SelectMany(y => y.CardList).Where(n => !String.IsNullOrEmpty(n.Description2)).ForEach(x => x.Description2Key = string.Format(_card_Description2, x.Id));
+                response.Cards.Where(x => x.CardShapeId == (int)VirginCardShapes.SingleBanner || x.CardShapeId == (int)FriendiCardShapes.SingleBanner || x.CardShapeId == (int)VirginCardShapes.SwipeBanner || x.CardShapeId == (int)FriendiCardShapes.SwipeBanner || x.CardShapeId == (int)VirginCardShapes.SliderBanner || x.CardShapeId == (int)FriendiCardShapes.SliderBanner).SelectMany(y => y.CardList).ForEach(x => x.BannerBackgroundColor = string.Format(_cardDetail_BannerBackground, x.Id));
 
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1538,7 +1552,6 @@ namespace LP.Storefront.Core
                             Title_Key = x.Cards.CardShapId == (int)VirginCardTypes.DefaultBanner || x.Cards.CardShapId == (int)FriendiCardTypes.DefaultBanner || x.Cards.CardShapId == (int)VirginCardTypes.CustomisedPlanBanner || x.Cards.CardShapId == (int)FriendiCardTypes.CustomisedPlanBanner ? string.Format(_card_Title, q.Id) : null,
                             Description1Key = x.Cards.CardShapId == (int)VirginCardTypes.DefaultBanner || x.Cards.CardShapId == (int)FriendiCardTypes.DefaultBanner || x.Cards.CardShapId == (int)VirginCardTypes.CustomisedPlanBanner || x.Cards.CardShapId == (int)FriendiCardTypes.CustomisedPlanBanner ? string.Format(_card_Description1, q.Id) : null,
                             Description2Key = x.Cards.CardShapId == (int)VirginCardTypes.CustomisedPlanBanner || x.Cards.CardShapId == (int)FriendiCardTypes.CustomisedPlanBanner ? string.Format(_card_Description2, q.Id) : null,
-                            //    BackgroundColor = string.Format(_card_BackgroundColor, q.Id),
                             ImageKey = string.Format(_cardDetail_ImageKey, q.Id),
                             BannerBackgroundColor = x.Cards.CardShapId == (int)VirginCardShapes.SingleBanner || x.Cards.CardShapId == (int)FriendiCardShapes.SingleBanner || x.Cards.CardShapId == (int)VirginCardShapes.SwipeBanner || x.Cards.CardShapId == (int)FriendiCardShapes.SwipeBanner || x.Cards.CardShapId == (int)FriendiCardShapes.SliderBanner || x.Cards.CardShapId == (int)VirginCardShapes.SliderBanner ? string.Format(_cardDetail_BannerBackground, q.Id) : null,
                             DiscountedAmount = q.DiscountedAmount.HasValue ? q.DiscountedAmount : null,
@@ -1669,7 +1682,7 @@ namespace LP.Storefront.Core
 
 
             // when the call by SelfCare number of cards will depend on channel
-            int channelId = permissionAndChannel.Item1 == LP.StoreFront.Core.DataContract.Channels.Web.ToString() ? (int)LP.StoreFront.Core.DataContract.Channels.Web : (int)LP.StoreFront.Core.DataContract.Channels.App;
+            int channelId = permissionAndChannel.Item1.ToLower() == LP.StoreFront.Core.DataContract.Channels.Web.ToString().ToLower() ? (int)LP.StoreFront.Core.DataContract.Channels.Web : (int)LP.StoreFront.Core.DataContract.Channels.App;
 
             using (SFEntities db = new SFEntities())
             {
@@ -1692,14 +1705,14 @@ namespace LP.Storefront.Core
                     {
                         Id = y.Sub_Id.Value,
                         Name = y.Sub_Name,
-                        NameKey = y.Sub_Name != null ? string.Format(_subNameKey, y.Sub_Id.Value) : null,
-                        NameColor = y.Sub_Name != null ? string.Format(_subNameColor, y.Sub_Id.Value) : null,
+                        NameKey = string.Format(_subNameKey, y.Sub_Id.Value),
+                        NameColor = string.Format(_subNameColor, y.Sub_Id.Value),
                         Order = y.Sub_Order.HasValue ? y.Sub_Order.Value : 0,
                         CTA = y.Sub_CTA,
                         // CTAId
                         Description = y.Sub_Description,
-                        DescriptionKey = y.Sub_Description != null ? string.Format(_subDescriptionKey, y.Sub_Id.Value) : null,
-                        DescriptionColor = y.Sub_Description != null ? string.Format(_subDescriptionColorKey, y.Sub_Id.Value) : null,
+                        DescriptionKey = string.Format(_subDescriptionKey, y.Sub_Id.Value),
+                        DescriptionColor = string.Format(_subDescriptionColorKey, y.Sub_Id.Value),
                         Vanity = null,
                         IsCTAEnabled = y.Sub_IsCTAEnabled.Value,
                         DisplayInStoreFront = y.Sub_DisplayInStoreFront.Value,
@@ -1729,23 +1742,23 @@ namespace LP.Storefront.Core
                                 Id = q.Detail_Id.HasValue ? q.Detail_Id.Value : 0,
                                 CTA = q.Detail_CTA,
                                 Description1 = q.Detail_Description1,
-                                Description1Key = a.Card_ShapId.Value == (int)VirginCardTypes.DefaultBanner || a.Card_ShapId.Value == (int)FriendiCardTypes.DefaultBanner || a.Card_ShapId.Value == (int)VirginCardTypes.CustomisedPlanBanner || a.Card_ShapId.Value == (int)FriendiCardTypes.CustomisedPlanBanner ? string.Format(_card_Description1, q.Detail_Id.Value) : null,
+                                Description1Key = q.Detail_CardTypeId.Value == (int)VirginCardTypes.CustomisedPlanBanner || q.Detail_CardTypeId.Value == (int)FriendiCardTypes.CustomisedPlanBanner || q.Detail_CardTypeId.Value == (int)VirginCardTypes.DefaultBanner || q.Detail_CardTypeId.Value == (int)FriendiCardTypes.DefaultBanner ? string.Format(_card_Description1, q.Detail_Id.Value) : null,
                                 Description2 = q.Detail_Description2,
-                                Description2Key = a.Card_ShapId.Value == (int)VirginCardTypes.CustomisedPlanBanner || a.Card_ShapId.Value == (int)FriendiCardTypes.CustomisedPlanBanner ? string.Format(_card_Description2, q.Detail_Id.Value) : null,
-                                ImageKey = string.Format(_cardDetail_ImageKey, q.Detail_Id.Value),
+                                Description2Key = !String.IsNullOrEmpty(q.Detail_Description2) ? string.Format(_card_Description2, q.Detail_Id.Value) : null,
+                                ImageKey = a.Card_ShapId.Value == (int)VirginCardShapes.SingleBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SingleBanner || a.Card_ShapId.Value == (int)VirginCardShapes.SwipeBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SwipeBanner || a.Card_ShapId.Value == (int)VirginCardShapes.SliderBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SliderBanner ? string.Format(_cardDetail_ImageKey, q.Detail_Id.Value) : null,
                                 BannerBackgroundColor = a.Card_ShapId.Value == (int)VirginCardShapes.SingleBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SingleBanner || a.Card_ShapId.Value == (int)VirginCardShapes.SwipeBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SwipeBanner || a.Card_ShapId.Value == (int)VirginCardShapes.SliderBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SliderBanner ? string.Format(_cardDetail_BannerBackground, q.Detail_Id.Value) : null,
                                 ImageSize = string.IsNullOrEmpty(q.Detail_ImageSize) ? null : q.Detail_ImageSize,
                                 PlanName = q.Detail_PlanName,
                                 eSIM = q.Detail_IsEsim.HasValue ? q.Detail_IsEsim.Value : (bool?)null,
                                 PackCode = q.Detail_PackCode,
                                 Title = q.Detail_Title,
-                                Title_Key = a.Card_ShapId.Value == (int)VirginCardTypes.DefaultBanner || a.Card_ShapId.Value == (int)FriendiCardTypes.DefaultBanner || a.Card_ShapId.Value == (int)VirginCardTypes.CustomisedPlanBanner || a.Card_ShapId.Value == (int)FriendiCardTypes.CustomisedPlanBanner ? string.Format(_card_Title, q.Detail_Id.Value) : null,
+                                //Title_Key = a.Card_ShapId.Value == (int)VirginCardTypes.DefaultBanner || a.Card_ShapId.Value == (int)FriendiCardTypes.DefaultBanner || a.Card_ShapId.Value == (int)VirginCardTypes.CustomisedPlanBanner || a.Card_ShapId.Value == (int)FriendiCardTypes.CustomisedPlanBanner ? string.Format(_card_Title, q.Detail_Id.Value) : null,
+                                Title_Key = !string.IsNullOrEmpty(q.Detail_Title) ? string.Format(_card_Title, q.Detail_Id.Value) : null,
                                 PlanType = q.Detail_PlanType,
                                 Number = string.IsNullOrEmpty(q.Detail_Number) ? null : q.Detail_Number,
                                 Order = q.Detail_Order.HasValue ? q.Detail_Order.Value : default,
                                 WebImage = q.Detail_IsWebImage.HasValue ? q.Detail_IsWebImage.Value : (bool?)null,
                                 Type = string.IsNullOrEmpty(q.Detail_CardType) ? null : q.Detail_CardType,
-
                                 //BackgroundColor = string.Format(_card_BackgroundColor, q.Detail_Id.Value),
                                 CardTypeId = q.Detail_CardTypeId.HasValue ? q.Detail_CardTypeId.Value : 0,
                                 SubscriptionPerid = q.Detail_SubscriptionPeriod.HasValue ? q.Detail_SubscriptionPeriod : default,
@@ -1788,6 +1801,7 @@ namespace LP.Storefront.Core
             {
                 response.List = db.ChannelsConfiguration.Select(x => new ChannelConfiguration()
                 {
+                    Id = x.Id,
                     BrandId = x.BrandId,
                     ChaneelId = x.BrandId,
                     Key = x.Key,
@@ -1798,8 +1812,43 @@ namespace LP.Storefront.Core
             return response;
         }
 
-
-
-
+        public static booleanResult UpdateConfigurations(ConfigurationRequest request)
+        {
+            booleanResult response = new booleanResult();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
+            using (SFEntities db = new SFEntities())
+            {
+                var configuration = db.ChannelsConfiguration.Where(x => x.Id == request.Id).FirstOrDefault();
+                configuration.Value = request.Value;
+                db.SaveChanges();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+        public static GetVanityDetailsResponse GetVanityDetails()
+        {
+            GetVanityDetailsResponse response = new GetVanityDetailsResponse();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
+            using (SFEntities db = new SFEntities())
+            {
+                response.List = db.VanityDetails.Select(x => new VanityDetail()
+                {
+                    VanityID = x.VanityID,
+                    Name = x.Name
+                }).ToList();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
     }
 }

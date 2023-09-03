@@ -165,6 +165,9 @@
     <Compile Include="TreeItems.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="VanityDetails.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.Config" />

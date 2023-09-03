@@ -73,7 +73,10 @@ namespace LP.StoreFront.Core.DataContract
         GetWebHomePageCardsResponse GetWebHomePageCards(int brandId);
         [OperationContract]
         GetChannelConfigurationsResponse GetChannelConfigurations();
-
+        [OperationContract]
+        booleanResult UpdateConfigurations(ConfigurationRequest request);
+        [OperationContract]
+        GetVanityDetailsResponse GetVanityDetails();
 
     }
 }

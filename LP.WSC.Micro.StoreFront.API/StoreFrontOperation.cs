@@ -633,7 +633,9 @@ namespace LP.WSC.Micro.StoreFront.API
                 Plans = vanityData.Plans,
                 Vanity_Name = vanityData.Vanity_Name,
                 Discountprice = vanityData.Discountprice,
-                Promotions = vanityData.Promotions
+                Promotions = vanityData.Promotions,
+                DiscountPercentage = vanityData.Discountprice > 0 ? (100 * vanityData.Discountprice) / vanityData.Price : 0,
+                DiscountAmount= vanityData.Discountprice > 0 && vanityData.Price > 0 ? (vanityData.Price - (vanityData.Discountprice * ((100 * vanityData.Discountprice) / vanityData.Price))) : 0,
             }).ToList();
             return VanityDetailsResponseForCategory;
         }
@@ -694,7 +696,8 @@ namespace LP.WSC.Micro.StoreFront.API
             withDetails.Details = result.Result.AvailableNumbers.Any(r => r.VanityLevel == item.Vanity) ? vanityDetails : null;
 
             var dataForExtraDetails = vanityDetails.VanityDetailsDataContracts.Where(x => x.VanityID == item.Vanity).FirstOrDefault();
-            withDetails.ExtraDetails = GetExtraDetailsForNumber(dataForExtraDetails.VanityID, dataForExtraDetails.Price, dataForExtraDetails.Discountprice);
+         //   withDetails.ExtraDetails = GetExtraDetailsForNumber(dataForExtraDetails.VanityID, dataForExtraDetails.Price, dataForExtraDetails.Discountprice);
+            withDetails.ExtraDetails = JsonConvert.SerializeObject(vanityDetails.VanityDetailsDataContracts.Where(x => x.VanityID == item.Vanity).FirstOrDefault());
 
             return withDetails;
         }
@@ -869,9 +872,10 @@ namespace LP.WSC.Micro.StoreFront.API
             var data = JsonConvert.SerializeObject(storeFrontTreeResponse.MainCategory);
             response.MainCategoryList = JsonConvert.DeserializeObject<List<MainCategory>>(data);
 
-            var treeCardDetails = storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards).SelectMany(v => v.CardList)).ToList();
+            var treeCardDetails = storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards).SelectMany(v => v.CardList));
 
             response.MainCategoryList.SelectMany(x => x.SubCategoryList.Where(v => v.Cards.Any(c => c.CardList.Any(q => q.Type == FriendiCardTypes.NumbersBanner.ToString())))).ForEach(y => y.Vanity = treeCardDetails.Where(n => y.Cards.SelectMany(e => e.CardList).Any(l => l.Id == n.Id)).FirstOrDefault().Vanity);
+
 
             foreach (var detail in treeCardDetails)
             {
@@ -881,11 +885,12 @@ namespace LP.WSC.Micro.StoreFront.API
                 }
                 if (detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner)
                 {
+                    //response.MainCategoryList.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards).SelectMany(b => b.CardList)).Where(p => p.Id == detail.Id).FirstOrDefault().ExtraDetails = JsonConvert.SerializeObject(detailsResponse.VanityDetailsDataContracts.Where(x => x.VanityID == detail.Vanity).FirstOrDefault());
+
                     response.MainCategoryList.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards).SelectMany(b => b.CardList)).Where(p => p.Id == detail.Id).FirstOrDefault().ExtraDetails = GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode, result.Result.Item1, result.Result.Item2);
                     response.MainCategoryList.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards).SelectMany(b => b.CardList)).Where(p => p.Id == detail.Id).FirstOrDefault().Number = GetNumberByVanity(detail.Vanity, detail.Id, result.Result.Item2);
                 }
             }
-
             #region parallel
             //List<DataContract.MainCategory> mainList = new List<DataContract.MainCategory>();
 

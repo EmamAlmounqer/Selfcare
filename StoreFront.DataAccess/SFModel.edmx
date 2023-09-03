@@ -208,6 +208,19 @@
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Item" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="VanityDetails">
+          <Key>
+            <PropertyRef Name="VanityID" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="Price" />
+          </Key>
+          <Property Name="Id" Type="int" />
+          <Property Name="VanityID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+        </EntityType>
         <Association Name="FK__CardDetai__CardI__4E53A1AA">
           <End Role="Cards" Type="Self.Cards" Multiplicity="1" />
           <End Role="CardDetails" Type="Self.CardDetails" Multiplicity="*" />
@@ -508,6 +521,14 @@
           <EntitySet Name="SubCategoryOrdering" EntityType="Self.SubCategoryOrdering" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Systems" EntityType="Self.Systems" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TreeItems" EntityType="Self.TreeItems" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VanityDetails" EntityType="Self.VanityDetails" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [VanityDetails].[Id] AS [Id], 
+    [VanityDetails].[VanityID] AS [VanityID], 
+    [VanityDetails].[Name] AS [Name], 
+    [VanityDetails].[Price] AS [Price]
+    FROM [dbo].[VanityDetails] AS [VanityDetails]</DefiningQuery>
+          </EntitySet>
           <AssociationSet Name="FK__CardDetai__CardI__4E53A1AA" Association="Self.FK__CardDetai__CardI__4E53A1AA">
             <End Role="Cards" EntitySet="Cards" />
             <End Role="CardDetails" EntitySet="CardDetails" />
@@ -842,6 +863,7 @@
             <End Role="CTAValues" EntitySet="CTAValues" />
             <End Role="SubCategories" EntitySet="SubCategories" />
           </AssociationSet>
+          <EntitySet Name="VanityDetails" EntityType="StoreFrontModel.VanityDetails" />
           </EntityContainer>
         <EntityType Name="MainCategories">
           <Key>
@@ -1717,6 +1739,17 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="VanityDetails">
+          <Key>
+            <PropertyRef Name="VanityID" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="Price" />
+          </Key>
+          <Property Name="Id" Type="Int32" />
+          <Property Name="VanityID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -2027,6 +2060,16 @@
             <EntityTypeMapping TypeName="StoreFrontModel.TreeItems">
               <MappingFragment StoreEntitySet="TreeItems">
                 <ScalarProperty Name="Item" ColumnName="Item" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VanityDetails">
+            <EntityTypeMapping TypeName="StoreFrontModel.VanityDetails">
+              <MappingFragment StoreEntitySet="VanityDetails">
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="VanityID" ColumnName="VanityID" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
