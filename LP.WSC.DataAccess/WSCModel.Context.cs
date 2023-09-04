@@ -266,5 +266,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<DealerAppReservePromo> DealerAppReservePromo { get; set; }
         public virtual DbSet<CNCounterOfRetry> CNCounterOfRetry { get; set; }
         public virtual DbSet<ContactNumberValidation> ContactNumberValidation { get; set; }
+        public virtual DbSet<AvailableEventParams> AvailableEventParams { get; set; }
     }
 }

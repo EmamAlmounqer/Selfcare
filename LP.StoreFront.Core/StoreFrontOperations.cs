@@ -1851,7 +1851,7 @@ namespace LP.Storefront.Core
             return response;
         }
 
-        public static GetSubCategoryByIdResponse GetSubCategoryById(int subCategoryId)
+        public static GetSubCategoryByIdResponse GetSubCategoryById(int id)
         {
             GetSubCategoryByIdResponse response = new GetSubCategoryByIdResponse();
             Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
@@ -1862,7 +1862,7 @@ namespace LP.Storefront.Core
             }
             using (SFEntities db = new SFEntities())
             {
-                var data = db.SubCategories.Where(x => x.Id == subCategoryId && !x.IsDeleted && !x.IsHidden && x.DisplayInStoreFront).FirstOrDefault();
+                var data = db.SubCategories.Where(x => x.Id == id && !x.IsDeleted && !x.IsHidden && x.DisplayInStoreFront).FirstOrDefault();
 
                 response.Id = data.Id;
                 response.Name = data.Name;

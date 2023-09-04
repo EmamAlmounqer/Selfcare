@@ -1232,7 +1232,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 }
             }
         }
-        public DataContract.GetSubCategoryByIdResponse GetSubCategoryById(int subCategoryId)
+        public DataContract.GetSubCategoryByIdResponse GetSubCategoryById(int id)
         {
             DataContract.GetSubCategoryByIdResponse response = new DataContract.GetSubCategoryByIdResponse();
 
@@ -1262,7 +1262,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 {
                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
-                    subResponse = client.GetSubCategoryById(subCategoryId);
+                    subResponse = client.GetSubCategoryById(id);
                     if (subResponse.Response.Code == -811)
                     {
                         response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;

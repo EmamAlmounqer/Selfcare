@@ -430,6 +430,7 @@
         <AssociationConnector Association="WSCModel.FK_CNCounterOfRetry_CNCounterOfRetry" />
         <EntityTypeShape EntityType="WSCModel.ContactNumberValidation" Width="1.5" PointX="9.1503830203555445" PointY="12.306015720733448" />
         <AssociationConnector Association="WSCModel.FK_ContactNumberValidation_CNCounterOfRetry" />
+        <AssociationConnector Association="WSCModel.FK_AvailableEventParams_AvailableEventsLookUps" />
         
         
         

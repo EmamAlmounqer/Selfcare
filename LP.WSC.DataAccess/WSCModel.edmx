@@ -216,6 +216,16 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="SourceFilePath" Type="varchar(max)" />
           <Property Name="SourceLineNumber" Type="int" />
         </EntityType>
+        <EntityType Name="AvailableEventParams">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="AvailableEventID" Type="int" Nullable="false" />
+          <Property Name="ParamKey" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ParamValue" Type="nvarchar" MaxLength="100" />
+          <Property Name="IsPositiveAction" Type="bit" Nullable="false" />
+        </EntityType>
         <EntityType Name="AvailableEventsLookUps">
           <Key>
             <PropertyRef Name="ID" />
@@ -1443,6 +1453,11 @@ warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not ha
           <Property Name="Adjustment Type" Type="nvarchar" MaxLength="250" />
           <Property Name="Process" Type="nvarchar" MaxLength="250" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'VMWSC.dbo.NobillReservationExport' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="NobillReservationExport">
+          <Property Name="MSISDN" Type="varchar" MaxLength="50" />
+        </EntityType>-->
         <EntityType Name="NotificationChannels">
           <Key>
             <PropertyRef Name="ID" />
@@ -1585,6 +1600,12 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="OperationTypeDelivery">
+          <Property Name="id" Type="int" />
+          <Property Name="Operation" Type="varchar" MaxLength="50" />
+        </EntityType>-->
         <EntityType Name="PACIRequests">
           <Key>
             <PropertyRef Name="ID" />
@@ -3051,6 +3072,18 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Principal>
             <Dependent Role="AddOnDetails">
               <PropertyRef Name="AddOnID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AvailableEventParams_AvailableEventsLookUps">
+          <End Role="AvailableEventsLookUps" Type="Self.AvailableEventsLookUps" Multiplicity="1" />
+          <End Role="AvailableEventParams" Type="Self.AvailableEventParams" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AvailableEventsLookUps">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="AvailableEventParams">
+              <PropertyRef Name="AvailableEventID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -4632,6 +4665,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="AgeRangeLookup" EntityType="Self.AgeRangeLookup" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AllowanceRequestTypes" EntityType="Self.AllowanceRequestTypes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AuditLog" EntityType="Self.AuditLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AvailableEventParams" EntityType="Self.AvailableEventParams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AvailableEventsLookUps" EntityType="Self.AvailableEventsLookUps" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AvailableEventsLookUps_Preprod" EntityType="Self.AvailableEventsLookUps_Preprod" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BlockingInfo" EntityType="Self.BlockingInfo" Schema="dbo" store:Type="Tables" />
@@ -5046,6 +5080,10 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <AssociationSet Name="FK_AddOnDetails_AddOn" Association="Self.FK_AddOnDetails_AddOn">
             <End Role="AddOn" EntitySet="AddOn" />
             <End Role="AddOnDetails" EntitySet="AddOnDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AvailableEventParams_AvailableEventsLookUps" Association="Self.FK_AvailableEventParams_AvailableEventsLookUps">
+            <End Role="AvailableEventsLookUps" EntitySet="AvailableEventsLookUps" />
+            <End Role="AvailableEventParams" EntitySet="AvailableEventParams" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers" Association="Self.FK_Booked_Numbers_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
@@ -6369,6 +6407,11 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <AssociationSet Name="FK_ContactNumberValidation_CNCounterOfRetry" Association="WSCModel.FK_ContactNumberValidation_CNCounterOfRetry">
             <End Role="CNCounterOfRetry" EntitySet="CNCounterOfRetry" />
             <End Role="ContactNumberValidation" EntitySet="ContactNumberValidation" />
+          </AssociationSet>
+          <EntitySet Name="AvailableEventParams" EntityType="WSCModel.AvailableEventParams" />
+          <AssociationSet Name="FK_AvailableEventParams_AvailableEventsLookUps" Association="WSCModel.FK_AvailableEventParams_AvailableEventsLookUps">
+            <End Role="AvailableEventsLookUps" EntitySet="AvailableEventsLookUps" />
+            <End Role="AvailableEventParams" EntitySet="AvailableEventParams" />
           </AssociationSet>
           </EntityContainer>
         <EntityType Name="ActivationModuleDependency">
@@ -10972,6 +11015,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="PositiveAction" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="NegativeAction" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="PromoNature" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AvailableEventParams" Relationship="WSCModel.FK_AvailableEventParams_AvailableEventsLookUps" FromRole="AvailableEventsLookUps" ToRole="AvailableEventParams" />
         </EntityType>
         <EntityType Name="ExtraPromoCode">
           <Key>
@@ -11173,6 +11217,29 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Principal>
             <Dependent Role="ContactNumberValidation">
               <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AvailableEventParams">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="AvailableEventID" Type="Int32" Nullable="false" />
+          <Property Name="ParamKey" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ParamValue" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IsPositiveAction" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="AvailableEventsLookUps" Relationship="WSCModel.FK_AvailableEventParams_AvailableEventsLookUps" FromRole="AvailableEventParams" ToRole="AvailableEventsLookUps" />
+        </EntityType>
+        <Association Name="FK_AvailableEventParams_AvailableEventsLookUps">
+          <End Type="WSCModel.AvailableEventsLookUps" Role="AvailableEventsLookUps" Multiplicity="1" />
+          <End Type="WSCModel.AvailableEventParams" Role="AvailableEventParams" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AvailableEventsLookUps">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="AvailableEventParams">
+              <PropertyRef Name="AvailableEventID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -14270,6 +14337,17 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
                 <ScalarProperty Name="ContactNumber" ColumnName="ContactNumber" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AvailableEventParams">
+            <EntityTypeMapping TypeName="WSCModel.AvailableEventParams">
+              <MappingFragment StoreEntitySet="AvailableEventParams">
+                <ScalarProperty Name="IsPositiveAction" ColumnName="IsPositiveAction" />
+                <ScalarProperty Name="ParamValue" ColumnName="ParamValue" />
+                <ScalarProperty Name="ParamKey" ColumnName="ParamKey" />
+                <ScalarProperty Name="AvailableEventID" ColumnName="AvailableEventID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

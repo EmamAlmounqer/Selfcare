@@ -176,6 +176,9 @@
     <Compile Include="AuditLogBackUp.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="AvailableEventParams.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="AvailableEventsLookUps.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -261,7 +264,7 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CNCounterOfRetry.cs">
-      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+      <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="connected.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -270,7 +273,7 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ContactNumberValidation.cs">
-      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+      <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ContentManagementModel.Context.cs">
       <AutoGen>True</AutoGen>

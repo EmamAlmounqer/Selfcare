@@ -246,10 +246,10 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
         [APIResponse(-29, "General error.")]
         [HttpGet]
         [Route("GetSubCategoryById")]
-        public GetSubCategoryByIdResponse GetSubCategoryById(int subCategoryId)
+        public GetSubCategoryByIdResponse GetSubCategoryById(int id)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "subCategoryId", subCategoryId } };
+            var param = new Dictionary<string, object> { { "subCategoryId", id } };
             GetSubCategoryByIdResponse returnParam = new GetSubCategoryByIdResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -258,7 +258,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                 {
                     using (StoreFrontOperation frontOperation = new StoreFrontOperation())
                     {
-                        returnParam = frontOperation.GetSubCategoryById(subCategoryId);
+                        returnParam = frontOperation.GetSubCategoryById(id);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetSubCategoryById");
 

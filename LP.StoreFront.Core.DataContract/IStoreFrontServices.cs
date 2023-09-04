@@ -78,6 +78,6 @@ namespace LP.StoreFront.Core.DataContract
         [OperationContract]
         GetVanityDetailsResponse GetVanityDetails();
         [OperationContract]
-        GetSubCategoryByIdResponse GetSubCategoryById(int subCategoryId);
+        GetSubCategoryByIdResponse GetSubCategoryById(int id);
     }
 }
