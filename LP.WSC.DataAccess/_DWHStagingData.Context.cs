@@ -45,6 +45,8 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CallZones> CallZones { get; set; }
         public virtual DbSet<lastDaysPadsDeatils> lastDaysPadsDeatils { get; set; }
         public virtual DbSet<simbox> simbox { get; set; }
+        public virtual DbSet<CNCounterOfRetry> CNCounterOfRetry { get; set; }
+        public virtual DbSet<ContactNumberValidation> ContactNumberValidation { get; set; }
     
         [DbFunction("DWHStagingDataEntities", "GetNumberChangeHistory")]
         public virtual IQueryable<GetNumberChangeHistory_Result> GetNumberChangeHistory(string msisdn)

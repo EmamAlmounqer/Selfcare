@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.3.32929.385
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32802.440
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.DataAccess", "LP.WSC.DataAccess\LP.WSC.DataAccess.csproj", "{96215213-995D-4B4E-A81D-F3D983A5CAB0}"
 EndProject
@@ -892,7 +892,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.AutoRechargeDe
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContact.DealerAppOnboarding", "LP.WSC.Micro.DataContact.DealerAppOnboarding\LP.WSC.Micro.DataContact.DealerAppOnboarding.csproj", "{A0B7F68E-E2D6-44E2-8838-D9B00BD65A93}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.cc", "LP.WSC.Micro.DealerAppOnboarding\LP.WSC.Micro.cc.csproj", "{39A3AB78-F565-4636-9168-5965C94E3463}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DealerAppOnboarding", "LP.WSC.Micro.DealerAppOnboarding\LP.WSC.Micro.DealerAppOnboarding.csproj", "{39A3AB78-F565-4636-9168-5965C94E3463}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UserIdentity", "UserIdentity", "{2E817F41-22AE-4D6F-9BB4-DCF18E1C514F}"
 EndProject

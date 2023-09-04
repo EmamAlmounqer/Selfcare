@@ -25,7 +25,6 @@ namespace LP.WSC.Micro.Ads.v2.API
         private static bool AllowedPreprodEvent = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedPreprodEvent"]);
         private List<string> productcategoryfor5G = (System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"]).ToStringList() ?? null;
 
-
         public DismissAdSResponse Dismiss(string MSISDN, int UID)
         {
             DismissAdSResponse Results = new DismissAdSResponse();
@@ -364,7 +363,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                                             }
                                         }
                                     }
-                                    else if (ad.PromoNature.Replace(" ", "") == "Warba")
+                                    else if (!string.IsNullOrEmpty(ad.PromoNature) && ad.PromoNature.Replace(" ", "") == "Warba")
                                     {
                                         if (promoForLater != null && promoForLater.Count > 0)
                                         {
@@ -464,7 +463,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                                 _listOfAds.Extras = Params;
                                 if (promotion != null && promotion.PromotionDTO != null)
                                 {
-                                    if (ad.PromoNature.Replace(" ", "") == "Warba" && (promotion.PromotionDTO.Type == "VanityPercentDiscount" || promotion.PromotionDTO.Type == "PercentDiscount"))
+                                    if (!string.IsNullOrEmpty(ad.PromoNature) && ad.PromoNature.Replace(" ", "") == "Warba" && (promotion.PromotionDTO.Type == "VanityPercentDiscount" || promotion.PromotionDTO.Type == "PercentDiscount"))
                                         _listOfAds.DTO = promotion.PromotionDTO.Value + "%";
 
                                     else

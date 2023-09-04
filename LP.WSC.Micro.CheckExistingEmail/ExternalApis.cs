@@ -593,7 +593,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         if (promotion?.PromotionDTO != null)
                                         {
                                             _isDigitalPromo = true;
-                                           
+
                                         }
                                         else
                                         {
@@ -804,7 +804,7 @@ namespace LP.WSC.Micro.ExternalApis
                         TagName = number.TagName,
                         DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
                         IsDealerReg = number.IsDealerReg,
-                        EventId = _eventId,/*vanitydetails.EventID,*/
+                        EventId = number.ReservationStatus == (int)ReservationType.commitToChangeNumber || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber ? 0 : _eventId,/*vanitydetails.EventID,*/
                         PromoId = _promoId,/*vanitydetails.PromotionID,*/
                         PromoDetails = _promoDetails,//new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
                         IsMNP = number.IsMNP,
@@ -6274,9 +6274,22 @@ namespace LP.WSC.Micro.ExternalApis
                                     };
 
                                 }
-                                else
-                                {
-                                    results.CustomerProperty = new List<CustomerProperty>()
+                            }
+                            if (propertie.ToLower() == "accountregistrationdate")
+                            {
+                                Registration oRegistration = context.Registration.FirstOrDefault(x => x.ID == NumberDetails.RegId && x.IsActive == true);
+                                results.CustomerProperty = new List<CustomerProperty>()
+                                    {
+                                    new CustomerProperty
+                                    {
+                                        Property = propertie,
+                                        Value = oRegistration.DateTime.ToString()
+                                    }
+                                    };
+                            }
+                            else
+                            {
+                                results.CustomerProperty = new List<CustomerProperty>()
                                     {
                                         new CustomerProperty
                                         {
@@ -6284,8 +6297,6 @@ namespace LP.WSC.Micro.ExternalApis
                                             Value=""
                                         }
                                     };
-                                }
-
                             }
                         }
                     }
@@ -6919,9 +6930,8 @@ namespace LP.WSC.Micro.ExternalApis
                                 }
                                 else if (promotionBenefit.Name == "VanityAmountDiscount")
                                 {
-                                    DiscountAmount = (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
-                                    return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
-
+                                    DiscountAmount = (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value)) >= vanity.Price ? vanity.Price : Convert.ToDecimal(promotionBenefit.PromotionDTO.Value);
+                                    return (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value)) >= vanity.Price ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
                                 }
                             }
                             foreach (var extra in promoDetails.ExtraPromoCode)
@@ -6937,8 +6947,8 @@ namespace LP.WSC.Micro.ExternalApis
                                     }
                                     else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                     {
-                                        DiscountAmount = (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
-                                        return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                        DiscountAmount = (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value)) >= vanity.Price ? vanity.Price : Convert.ToDecimal(promotionBenefit.PromotionDTO.Value);
+                                        return (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value)) >= vanity.Price ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                     }
                                 }
@@ -6960,8 +6970,8 @@ namespace LP.WSC.Micro.ExternalApis
                                 }
                                 else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                 {
-                                    DiscountAmount = Convert.ToDecimal(promotionBenefit.PromotionDTO.Value);
-                                    return vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
+                                    DiscountAmount = Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) >= vanity.Price ? vanity.Price : Convert.ToDecimal(promotionBenefit.PromotionDTO.Value);
+                                    return (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value)) >= vanity.Price ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                 }
                             }
@@ -6974,7 +6984,32 @@ namespace LP.WSC.Micro.ExternalApis
 
         }
 
-     
+        public bool ReplaceNumberForMNP(string TempMSISDN, string MNPMSISDN, string Email)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration oRegistration = db.Registration.FirstOrDefault(p => p.Email == Email && p.IsActive);
+                if (oRegistration == null)
+                    return false;
+                Booked_Numbers oBookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == oRegistration.ID && p.BookedNumber == TempMSISDN);
+                if (oBookedNumber != null)
+                {
+                    int unReserveNumber = NumberBookingAPIs.UnReserveNumber(oBookedNumber.BookedNumber);
+                    if (unReserveNumber == 0)
+                    {
+                        oBookedNumber.BookedNumber = MNPMSISDN;
+                        oBookedNumber.IsMNP = true;
+                        db.SaveChanges();
+                        CommonSession.ClearSessionsDBExceptSessionID(oRegistration.Email, string.Empty);
+                        return true;
+                    }
+                    else
+                        return false;
+                }
+                else
+                    return false;
+            }
+        }
 
     }
 }

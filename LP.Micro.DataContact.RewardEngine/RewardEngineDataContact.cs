@@ -115,12 +115,16 @@ namespace LP.Micro.DataContact.RewardEngine
 
         [DataMember]
         public int RewardID { get; set; }
-
         [DataMember]
         public string Name { get; set; }
-
         [DataMember]
         public decimal Chance { get; set; }
+        [DataMember]
+        public int? PromoId { get; set; }
+        [DataMember]
+        public string PluginCode { get; set; }
+        [DataMember]
+        public string RewardValue { get; set; }
     }
 
     [DataContract]

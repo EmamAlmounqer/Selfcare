@@ -79,6 +79,9 @@ namespace LP.WSC.Core.Utilites
 
         private static string NotificationBrandKey = ConfigurationManager.AppSettings["NotificationBrandKey"] ?? "Tenant";
         private static string NotificationSystemKey = ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
+        private static int NumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings["NumberOfRetries"]);
+        private static bool IsKSA = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKSA"]);
+        
         #region =============== Members ================
 
         // private string htmlpathEn = ConfigurationManager.AppSettings.Get(@"htmlpathEn");
@@ -2460,6 +2463,15 @@ namespace LP.WSC.Core.Utilites
                                 }
                                 break;
 
+                            case (int)FlowStatusFlags.Tahaqoq_Reached_max_number_of_retries:
+                                if (SimActivated == true && IsKSA==true)
+                                    break;
+                                else if (db.ContactNumberValidation.FirstOrDefault(x=>x.RegId == RegId)!=null && db.ContactNumberValidation.FirstOrDefault(x => x.RegId == RegId).CNCounterOfRetry.CountOfRetry >= NumberOfRetries)
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
 
                             default:
                                 if (CustomerFlowStatusFlagsList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
@@ -3938,10 +3950,11 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         plan_type_selected = 80,
 
+        [EnumMember]
+        Tahaqoq_Reached_max_number_of_retries = 81,
 
-
-
-
+        [EnumMember]
+        plan_selection_started = 82,
 
     }
     public enum ScannedDocumentPageID

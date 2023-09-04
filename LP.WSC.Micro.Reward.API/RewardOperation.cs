@@ -121,7 +121,8 @@ namespace LP.WSC.Micro.Reward.API.V1
                     Id = x.SliceId,
                     RewardId = x.RewardID,
                     Name = x.Name,
-                    Percentage = Decimal.Round(x.Chance, 2)
+                    Percentage = Decimal.Round(x.Chance, 2),
+                    RewardValue=x.RewardValue
                 }).ToList();
                 //};
 

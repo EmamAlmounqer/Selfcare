@@ -3030,6 +3030,18 @@ namespace LP.WSC.Core.General
         [Description("Can not log in with 5G Number.")]
         [WSCEnumAttribute("-7296")]
         Cannotlogingwith5GNumber,
+
+        [Description("Contact Number Not Valid.")]
+        [WSCEnumAttribute("-7297")]
+        ContactNumberNotValid,
+        
+        [Description("You Reached The Maximum Number Of Retry.")]
+        [WSCEnumAttribute("-7298")]
+        YouReachedTheMaximumNumberOfRetry,
+
+        [Description("Tahaqaq Validation Failed.")]
+        [WSCEnumAttribute("-7297")]
+        TahaqaqValidationFailed,
     }
 
 

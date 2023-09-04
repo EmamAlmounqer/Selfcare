@@ -263,7 +263,16 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PluginCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> PromoIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int RewardIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RewardValueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int SliceIdField;
@@ -305,6 +314,32 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PluginCode {
+            get {
+                return this.PluginCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PluginCodeField, value) != true)) {
+                    this.PluginCodeField = value;
+                    this.RaisePropertyChanged("PluginCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> PromoId {
+            get {
+                return this.PromoIdField;
+            }
+            set {
+                if ((this.PromoIdField.Equals(value) != true)) {
+                    this.PromoIdField = value;
+                    this.RaisePropertyChanged("PromoId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int RewardID {
             get {
                 return this.RewardIDField;
@@ -313,6 +348,19 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
                 if ((this.RewardIDField.Equals(value) != true)) {
                     this.RewardIDField = value;
                     this.RaisePropertyChanged("RewardID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RewardValue {
+            get {
+                return this.RewardValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RewardValueField, value) != true)) {
+                    this.RewardValueField = value;
+                    this.RaisePropertyChanged("RewardValue");
                 }
             }
         }
@@ -350,6 +398,9 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DurationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -374,6 +425,19 @@ namespace LP.WSC.Micro.Reward.API.RewardEngine {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Duration {
+            get {
+                return this.DurationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DurationField, value) != true)) {
+                    this.DurationField = value;
+                    this.RaisePropertyChanged("Duration");
+                }
             }
         }
         

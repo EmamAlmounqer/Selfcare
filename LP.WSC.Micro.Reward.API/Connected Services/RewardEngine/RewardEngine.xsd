@@ -37,7 +37,10 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="Chance" type="xs:decimal" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PromoId" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="RewardID" type="xs:int" />
+      <xs:element minOccurs="0" name="RewardValue" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="SliceId" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
@@ -55,6 +58,7 @@
   <xs:element name="RedeeemRewardResponse" nillable="true" type="tns:RedeeemRewardResponse" />
   <xs:complexType name="PromotionDTO">
     <xs:sequence>
+      <xs:element minOccurs="0" name="Duration" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ID" type="xs:int" />
       <xs:element minOccurs="0" name="PromotionDuration" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />

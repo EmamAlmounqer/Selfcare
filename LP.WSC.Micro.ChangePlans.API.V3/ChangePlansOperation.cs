@@ -24,6 +24,7 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
         private string TestPhoneNumber = System.Configuration.ConfigurationManager.AppSettings["TestPhoneNumber"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private List<string> productcategoryfor5G = (System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"]).ToStringList() ?? null;
 
         public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds, string PromotionCodes, string productCode)
         {
@@ -68,7 +69,16 @@ namespace LP.WSC.Micro.ChangePlans.API.V3
 
                 }
                 booleanResult _IsUpgradePlan = new booleanResult();
-                _IsUpgradePlan = changePlans.IsUpgradePlan(MSISDN, DistinationPlanIds, productCode, out PIsUpgradePlanresult, out IsUpgradePlancode);
+
+                if (productcategoryfor5G.Contains(productCode))
+                {
+                    _IsUpgradePlan.IsUpgradePlan = true;
+                }
+                else
+                {
+                    _IsUpgradePlan = changePlans.IsUpgradePlan(MSISDN, DistinationPlanIds, productCode, out PIsUpgradePlanresult, out IsUpgradePlancode);
+                }
+
                 if (_IsUpgradePlan.IsUpgradePlan == false)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.NoUpGradePlan].Result;

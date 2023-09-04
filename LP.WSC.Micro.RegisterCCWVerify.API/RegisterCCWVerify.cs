@@ -1064,7 +1064,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                             //UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == servicePayment.RegId);
                                             //if (userSelectedPlan != null)
                                             //{
-                                                
+
                                             //    if (transaction != null && transaction.PaymentItems != null)
                                             //    {
                                             //        string paymentPlanIds = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION).ExtraDetails;
@@ -2208,6 +2208,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             if (SIMCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
 
+                            if (summaryResponse.NumberDetails.IsMNP && summaryResponse.OutstandingAmount > 0)
+                            {
+                                lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
+                            }
                         }
                     }
                     //if (PlanIDs.Count == 0 || PlanIDs == null)
@@ -4133,7 +4137,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         {
                             LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetAccountData", "MSISDN=" + MSISDN + ",responseCode=" + Code);
                         }
-                      
+
                         var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
                         paymentRequest.Items = lstpayment.ToArray();
                         paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
