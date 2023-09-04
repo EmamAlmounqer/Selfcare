@@ -1850,5 +1850,68 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
+
+        public static GetSubCategoryByIdResponse GetSubCategoryById(int subCategoryId)
+        {
+            GetSubCategoryByIdResponse response = new GetSubCategoryByIdResponse();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
+            using (SFEntities db = new SFEntities())
+            {
+                var data = db.SubCategories.Where(x => x.Id == subCategoryId && !x.IsDeleted && !x.IsHidden && x.DisplayInStoreFront).FirstOrDefault();
+
+                response.Id = data.Id;
+                response.Name = data.Name;
+                response.NameKey = string.Format(_subNameKey, data.Id);
+                response.NameColor = string.Format(_subNameColor, data.Id);
+                response.Description = data.Description;
+                response.DescriptionKey = string.Format(_subDescriptionKey, data.Id);
+                response.DescriptionColor = string.Format(_subDescriptionColorKey, data.Id);
+                response.CTA = data.CTAId != null ? data.CTAValues.CTA : null;
+                response.Cards = data.CardsOrdering.Select(x => new Card()
+                {
+                    Id = x.Id,
+                    Order = x.Order,
+                    Shape = x.Cards.CardShapes.Shape,
+                    CardList = x.Cards.CardDetails.Select(q => new CardDetail()
+                    {
+                        ImageKey = string.Format(_cardDetail_ImageKey, q.Id),
+                        BannerBackgroundColor = x.Cards.CardShapId == (int)VirginCardShapes.SingleBanner || x.Cards.CardShapId == (int)FriendiCardShapes.SingleBanner ? string.Format(_cardDetail_BannerBackground, q.Id) : null,
+                        DiscountedAmount = q.DiscountedAmount.HasValue ? q.DiscountedAmount : null,
+                        DiscountedPercent = q.DiscountedPercent.HasValue ? q.DiscountedPercent : null,
+                        DiscountedPrice = q.DiscountedPrice.HasValue ? q.DiscountedPrice : null,
+                        CardTypeId = q.CardTypeId,
+                        CardType = string.IsNullOrEmpty(q.CardTypes.Type) ? null : q.CardTypes.Type,
+                        CTA = q.CTAId.HasValue ? q.CTAValues.CTA : null,
+                        eSIM = q.IsEsim.HasValue ? q.IsEsim.Value : (bool?)null,
+                        SubscriptionPerid = q.SubscriptionPeriod.HasValue ? q.SubscriptionPeriod : null,
+                        Vanity = q.Vanity.HasValue ? q.Vanity.Value : default,
+                        Description1 = !string.IsNullOrEmpty(q.Description1) ? q.Description1 : null,
+                        Description2 = !string.IsNullOrEmpty(q.Description2) ? q.Description1 : null,
+                        GBs = q.GBs.HasValue ? q.GBs : null,
+                        ImageSize = q.ImageSize != null ? q.ImageSize.Size : null,
+                        Minutes = q.Minutes.HasValue ? q.Minutes : null,
+                        Number = string.IsNullOrEmpty(q.Number) ? null : q.Number,
+                        Order = q.Order.Value,
+                        WebImage = q.IsWebImage.HasValue ? q.IsWebImage.Value : (bool?)null,//***
+                        PackCode = String.IsNullOrEmpty(q.PackCode) ? null : q.PackCode,
+                        PlanName = String.IsNullOrEmpty(q.PlanName) ? null : q.PlanName,
+                        Title = String.IsNullOrEmpty(q.Title) ? null : q.Title,
+                        ProductCode = q.ProductCode.Value,
+                        PlanType = string.IsNullOrEmpty(q.PlanType) ? null : q.PlanType,
+                        Price = q.Price.HasValue ? q.Price : null,
+                        Offers = q.OffersForCards != null && q.OffersForCards.Count() > 0 ? q.OffersForCards.Select(m => m.OfferDetail).ToList() : null,
+                        NameListForDigitalServices = q.DigitalServicesForCards != null && q.DigitalServicesForCards.Count() > 0 ? q.DigitalServicesForCards.Select(m => m.DigitalServices.Service).ToList() : null,
+
+                    }).ToList()
+                }).ToList();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
     }
 }

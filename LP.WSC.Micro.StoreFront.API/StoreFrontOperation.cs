@@ -14,6 +14,7 @@ using System.ServiceModel;
 using System.ServiceModel.Channels;
 using System.Threading.Tasks;
 using WebGrease.Css.Extensions;
+using GetSubCategoryByIdResponse = LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse;
 using MainCategory = LP.WSC.Micro.StoreFront.DataContract.MainCategory;
 
 namespace LP.WSC.Micro.StoreFront.API
@@ -84,14 +85,23 @@ namespace LP.WSC.Micro.StoreFront.API
                results.Add(plans);
                return plans;
            }).ToList();
-            //foreach (var item in productCodes)
-            //{
-            //    var plans = await CallPredefinedService(regId, item);
-            //    results.Add(plans);
+            var result = await Task.WhenAll(tasks);
 
-            //}
-            //Parallel.ForEach(productCodes, item => { results.Add(CallPredefinedService(regId, item).Result); });
+            return results;
+        }
 
+        private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForSubCategory(int regId, GetSubCategoryByIdResponse subData, int predefinedTypeId)
+        {
+            List<int> productCodes = new List<int>();
+            productCodes = subData.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == predefinedTypeId)).Where(b => b.ProductCode > 0).Select(b => b.ProductCode).Distinct().ToList();
+
+            List<GetPreDefinedBundlesByProductCodeV3> results = new List<GetPreDefinedBundlesByProductCodeV3>();
+            var tasks = productCodes.Select(async item =>
+           {
+               var plans = await CallPredefinedService(regId, item);
+               results.Add(plans);
+               return plans;
+           }).ToList();
             var result = await Task.WhenAll(tasks);
 
             return results;
@@ -635,7 +645,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 Discountprice = vanityData.Discountprice,
                 Promotions = vanityData.Promotions,
                 DiscountPercentage = vanityData.Discountprice > 0 ? (100 * vanityData.Discountprice) / vanityData.Price : 0,
-                DiscountAmount= vanityData.Discountprice > 0 && vanityData.Price > 0 ? (vanityData.Price - (vanityData.Discountprice * ((100 * vanityData.Discountprice) / vanityData.Price))) : 0,
+                DiscountAmount = vanityData.Discountprice > 0 && vanityData.Price > 0 ? (vanityData.Price - (vanityData.Discountprice * ((100 * vanityData.Discountprice) / vanityData.Price))) : 0,
             }).ToList();
             return VanityDetailsResponseForCategory;
         }
@@ -671,6 +681,28 @@ namespace LP.WSC.Micro.StoreFront.API
             await Task.WhenAll(tasks);
             return details;
         }
+        private async Task<List<AvaiableNumbersWithDetails>> GetAvailableNumbersAndVanityDetailsForSubCategory(int regId, GetSubCategoryByIdResponse subResponse, int numberCardTypeId, VanityDetailsResponse vanityDetails)
+        {
+            List<VanityNumbers> numberOfCardsForEachVanity = new List<VanityNumbers>();
+            var vanityList = subResponse.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == numberCardTypeId).Select(v => v.Vanity)).Distinct().ToList();
+            numberOfCardsForEachVanity = vanityList.Select(x => new VanityNumbers()
+            {
+                Ids = subResponse.Cards.SelectMany(d => d.CardList.Where(v => v.CardTypeId == numberCardTypeId && v.Vanity == x).Select(m => m.Id)).ToList(),
+                Vanity = x,
+                NumberOfCards = subResponse.Cards.SelectMany(d => d.CardList.Where(v => v.CardTypeId == numberCardTypeId && v.Vanity == x)).Count(),
+            }).ToList();
+
+            List<AvaiableNumbersWithDetails> details = new List<AvaiableNumbersWithDetails>();
+            //// calling GetAvailableNumbers service for each vanity with number of cards
+            var tasks = numberOfCardsForEachVanity.Select(async item =>
+            {
+                var result = await GetNumbers(item, vanityDetails);
+                details.Add(result);
+            }).ToList();
+
+            await Task.WhenAll(tasks);
+            return details;
+        }
         private async Task<AvaiableNumbersWithDetails> GetNumbers(VanityNumbers item, VanityDetailsResponse vanityDetails)
         {
             AvaiableNumbersWithDetails withDetails = new AvaiableNumbersWithDetails();
@@ -696,7 +728,7 @@ namespace LP.WSC.Micro.StoreFront.API
             withDetails.Details = result.Result.AvailableNumbers.Any(r => r.VanityLevel == item.Vanity) ? vanityDetails : null;
 
             var dataForExtraDetails = vanityDetails.VanityDetailsDataContracts.Where(x => x.VanityID == item.Vanity).FirstOrDefault();
-         //   withDetails.ExtraDetails = GetExtraDetailsForNumber(dataForExtraDetails.VanityID, dataForExtraDetails.Price, dataForExtraDetails.Discountprice);
+            //   withDetails.ExtraDetails = GetExtraDetailsForNumber(dataForExtraDetails.VanityID, dataForExtraDetails.Price, dataForExtraDetails.Discountprice);
             withDetails.ExtraDetails = JsonConvert.SerializeObject(vanityDetails.VanityDetailsDataContracts.Where(x => x.VanityID == item.Vanity).FirstOrDefault());
 
             return withDetails;
@@ -770,6 +802,22 @@ namespace LP.WSC.Micro.StoreFront.API
             var task2 = GetAvailableNumbersAndVanityDetailsForCategory(RegId, storeFrontTreeResponse, numberCardTypeId, vanityDetails);
 
             await Task.WhenAll(task1, task2);
+
+            List<GetPreDefinedBundlesByProductCodeV3> predefinedResult;
+            List<AvaiableNumbersWithDetails> numbersData;
+
+            predefinedResult = await task1;
+            numbersData = await task2;
+
+            return (predefinedResult, numbersData);
+        }
+        async Task<(List<GetPreDefinedBundlesByProductCodeV3>, List<AvaiableNumbersWithDetails>)> ParallelInvokeForSubCategoryAsync(int RegId, GetSubCategoryByIdResponse subResponse, int predefindType, int numberCardTypeId, bool pre, bool num, VanityDetailsResponse vanityDetails)
+        {
+            var task1 = GetPredefinedPlansListByProductCodesForSubCategory(RegId, subResponse, predefindType);
+            var task2 = GetAvailableNumbersAndVanityDetailsForSubCategory(RegId, subResponse, numberCardTypeId, vanityDetails);
+
+            
+            await Task.WhenAll(task1 );
 
             List<GetPreDefinedBundlesByProductCodeV3> predefinedResult;
             List<AvaiableNumbersWithDetails> numbersData;
@@ -1138,6 +1186,125 @@ namespace LP.WSC.Micro.StoreFront.API
             };
         }
 
+        public BooleanResult ClearPlanSelection()
+        {
+            BooleanResult response = new BooleanResult();
+
+            int RegId = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var selectedPlan = db.UserSelectedPlan.Where(x => x.RegId == RegId).FirstOrDefault();
+                if (selectedPlan != null && selectedPlan.ServicePaymentId == null)
+                {
+                    db.UserSelectedPlan.Remove(selectedPlan);
+                    db.SaveChanges();
+
+                    response.Response = new ValidationMsg()[ResponseCode.Success].Result;
+                    return response;
+                }
+                else if (selectedPlan != null && selectedPlan.ServicePaymentId != null)
+                {
+                    // check the payment status
+                    var payment = selectedPlan.ServicePayment;
+                    if (!payment.IsServiceDelivered && !payment.IsConfirmed.Value)
+                    {
+                        db.UserSelectedPlan.Remove(selectedPlan);
+                        db.SaveChanges();
+
+                        response.Response = new ValidationMsg()[ResponseCode.Success].Result;
+                        return response;
+                    }
+                    else
+                    {
+                        response.Response = new ValidationMsg()[ResponseCode.CannotDoThisAction].Result;
+                        return response;
+                    }
+                }
+                else
+                {
+                    response.Response = new ValidationMsg()[ResponseCode.CannotDoThisAction].Result;
+                    return response;
+                }
+            }
+        }
+        public DataContract.GetSubCategoryByIdResponse GetSubCategoryById(int subCategoryId)
+        {
+            DataContract.GetSubCategoryByIdResponse response = new DataContract.GetSubCategoryByIdResponse();
+
+            int RegId = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+
+            string brand = HttpClientContext.Get("Virgin-Brand");
+            string channel = HttpClientContext.Get("ChannelID");
+
+            if (brand != null && brand.ToLower() == "friendi") brand = "friendi";
+            else if (brand != null && brand.ToLower() == "virgin") brand = "Virgin";
+            else
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidBrand].Result;
+                return response;
+            }
+            int brandId = Brands.Virgin.ToString() == brand ? (int)Brands.Virgin : (int)Brands.Friendi;
+
+            API.StoreFrontReference.GetSubCategoryByIdResponse subResponse = new API.StoreFrontReference.GetSubCategoryByIdResponse();
+            // calling StoreFront to get tree
+            using (var client = new StoreFrontServicesClient())
+            {
+                using (new OperationContextScope(client.InnerChannel))
+                {
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
+                    subResponse = client.GetSubCategoryById(subCategoryId);
+                    if (subResponse.Response.Code == -811)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                        return response;
+                    }
+                }
+            }
+            int preCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.PredefinedPlanBanner : (int)FriendiCardTypes.PredefinedPlanBanner;
+            int numberCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.NumbersBanner : (int)FriendiCardTypes.NumbersBanner;
+
+            bool isThereNumberCard = subResponse.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == numberCardTypeId));
+            bool isTherePredefinedCard = subResponse.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == preCardTypeId));
+
+            int? vanity = null;
+            VanityDetailsResponse detailsResponse = new VanityDetailsResponse();
+            if (isThereNumberCard)
+                detailsResponse = GetVanityDetails(RegId);
+
+            var result = ParallelInvokeForSubCategoryAsync(RegId, subResponse, preCardTypeId, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, detailsResponse);
+            var data = JsonConvert.SerializeObject(subResponse);
+            response = JsonConvert.DeserializeObject<DataContract.GetSubCategoryByIdResponse>(data);
+
+            var treeCardDetails = subResponse.Cards.SelectMany(x => x.CardList);
+
+            foreach (var detail in treeCardDetails)
+            {
+                if (detail.CardTypeId == (int)VirginCardTypes.PredefinedPlanBanner || detail.CardTypeId == (int)FriendiCardTypes.PredefinedPlanBanner)
+                {
+                    response.Cards.SelectMany(b => b.CardList).Where(p => p.Id == detail.Id).ForEach(q => q.ExtraDetails = GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode, result.Result.Item1, result.Result.Item2));
+                }
+                if (detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner)
+                {
+                    vanity = detail.Vanity;
+                    response.Cards.SelectMany(x => x.CardList).Where(p => p.Id == detail.Id).FirstOrDefault().ExtraDetails = GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode, result.Result.Item1, result.Result.Item2);
+                    response.Cards.SelectMany(x => x.CardList).Where(p => p.Id == detail.Id).FirstOrDefault().Number = GetNumberByVanity(detail.Vanity, detail.Id, result.Result.Item2);
+                }
+            }
+            response.Vanity = vanity;
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            return response;
+        }
 
     }
 }

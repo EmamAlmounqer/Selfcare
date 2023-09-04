@@ -13,6 +13,7 @@ using LP.WSC.DataAccess;
 using LP.WSC.Core.Utilites;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
+using booleanResult = LP.WSC.Micro.DataContract.SaveSelectedPlansV3.booleanResult;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
 {
@@ -97,6 +98,53 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
             else
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
+        }
+
+        public booleanResult ClearPlanSelection()
+        {
+            booleanResult response = new booleanResult();
+
+            int RegId = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var selectedPlan = db.UserSelectedPlan.Where(x => x.RegId == RegId).FirstOrDefault();
+                if (selectedPlan != null && selectedPlan.ServicePaymentId == null)
+                {
+                    db.UserSelectedPlan.Remove(selectedPlan);
+                    db.SaveChanges();
+
+                    response.Response = new ValidationMsg()[ResponseCode.Success].Result;
+                    return response;
+                }
+                else if (selectedPlan != null && selectedPlan.ServicePaymentId != null)
+                {
+                    // check the payment status
+                    var payment = selectedPlan.ServicePayment;
+                    if (!payment.IsServiceDelivered && !payment.IsConfirmed.Value)
+                    {
+                        db.UserSelectedPlan.Remove(selectedPlan);
+                        db.SaveChanges();
+
+                        response.Response = new ValidationMsg()[ResponseCode.Success].Result;
+                        return response;
+                    }
+                    else
+                    {
+                        response.Response = new ValidationMsg()[ResponseCode.CannotDoThisAction].Result;
+                        return response;
+                    }
+                }
+                else
+                {
+                    response.Response = new ValidationMsg()[ResponseCode.CannotDoThisAction].Result;
+                    return response;
+                }
+            }
         }
     }
 }

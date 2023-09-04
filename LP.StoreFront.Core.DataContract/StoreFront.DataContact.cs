@@ -534,6 +534,55 @@ namespace LP.StoreFront.Core.DataContract
         [DataMember(EmitDefaultValue = false)]
         public List<Card> Cards { get; set; }
     }
+    
+
+    [Serializable]
+    [DataContract]
+    public class GetSubCategoryByIdResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public int Id { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int Order { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Name { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string NameKey { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string NameColor { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Description { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string DescriptionKey { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string DescriptionColor { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public bool IsHidden { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public bool IsDeleted { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public bool DisplayInStoreFront { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int BrandId { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public DateTime? DeletionDate { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public bool IsCTAEnabled { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string CTA { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int? CTAId { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int NumberOfCardsForWeb { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int NumberOfCardsForApp { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public List<Card> Cards { get; set; }
+    }
 
     [Serializable]
     [DataContract]

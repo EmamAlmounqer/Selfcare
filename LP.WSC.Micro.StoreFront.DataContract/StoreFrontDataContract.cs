@@ -186,7 +186,7 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         }
 
     }
-   
+
     public class AvaiableNumbersWithDetails : IDisposable
     {
         public List<AvaiableNumbersForCards> avaiables { get; set; }
@@ -444,6 +444,41 @@ namespace LP.WSC.Micro.StoreFront.DataContract
     }
     [DataContract]
     [Serializable]
+    public class GetSubCategoryByIdResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public int Id { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Name { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string NameKey { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string NameColor { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Description { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string DescriptionKey { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string DescriptionColor { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int Order { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string CTA { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int NumberPfCardForWeb { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public int? Vanity { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int NumberOfCardForApp { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public List<Card> Cards { get; set; }
+
+    }
+    [DataContract]
+    [Serializable]
     public class CategoryListResponse : ReturnResponse
     {
         [DataMember(EmitDefaultValue = false)]
@@ -533,6 +568,13 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public string Shape { get; set; }
 
         public List<CardDetails> CardList { get; set; }
+
+    }
+    [DataContract]
+    [Serializable]
+    public class BooleanResult : ReturnResponse
+    {
+       
 
     }
 
