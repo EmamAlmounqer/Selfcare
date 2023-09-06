@@ -1864,6 +1864,12 @@ namespace LP.Storefront.Core
             {
                 var data = db.SubCategories.Where(x => x.Id == id && !x.IsDeleted && !x.IsHidden && x.DisplayInStoreFront).FirstOrDefault();
 
+                if (data == null)
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.SubCategoryNotFound].Result;
+                    return response;
+                }
+
                 response.Id = data.Id;
                 response.Name = data.Name;
                 response.NameKey = string.Format(_subNameKey, data.Id);
@@ -1872,7 +1878,7 @@ namespace LP.Storefront.Core
                 response.DescriptionKey = string.Format(_subDescriptionKey, data.Id);
                 response.DescriptionColor = string.Format(_subDescriptionColorKey, data.Id);
                 response.CTA = data.CTAId != null ? data.CTAValues.CTA : null;
-                response.Cards = data.CardsOrdering.Select(x => new Card()
+                response.Cards = data.CardsOrdering.Where(x => !x.IsHidden && !x.IsDeleted).Select(x => new Card()
                 {
                     Id = x.Id,
                     Order = x.Order,
