@@ -4685,10 +4685,10 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetVanityDetailsResponse> GetVanityDetailsAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetSubCategoryById", ReplyAction="http://tempuri.org/IStoreFrontServices/GetSubCategoryByIdResponse")]
-        LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse GetSubCategoryById(int subCategoryId);
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse GetSubCategoryById(int id);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetSubCategoryById", ReplyAction="http://tempuri.org/IStoreFrontServices/GetSubCategoryByIdResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse> GetSubCategoryByIdAsync(int subCategoryId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse> GetSubCategoryByIdAsync(int id);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -4974,12 +4974,12 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             return base.Channel.GetVanityDetailsAsync();
         }
         
-        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse GetSubCategoryById(int subCategoryId) {
-            return base.Channel.GetSubCategoryById(subCategoryId);
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse GetSubCategoryById(int id) {
+            return base.Channel.GetSubCategoryById(id);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse> GetSubCategoryByIdAsync(int subCategoryId) {
-            return base.Channel.GetSubCategoryByIdAsync(subCategoryId);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse> GetSubCategoryByIdAsync(int id) {
+            return base.Channel.GetSubCategoryByIdAsync(id);
         }
     }
 }

@@ -1619,18 +1619,18 @@ namespace LP.Storefront.Core
             }
         }
 
-        GetSubCategoryByIdResponse IStoreFrontServices.GetSubCategoryById(int subCategoryId)
+        GetSubCategoryByIdResponse IStoreFrontServices.GetSubCategoryById(int id)
         {
             // will get channel and brand in the geader
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { { "subCategoryId", id } };
             GetSubCategoryByIdResponse returnParam = new GetSubCategoryByIdResponse();
 
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
-                    returnParam = StoreFrontOperations.GetSubCategoryById(subCategoryId);
+                    returnParam = StoreFrontOperations.GetSubCategoryById(id);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "SF.subCategoryId");
                     return returnParam;
