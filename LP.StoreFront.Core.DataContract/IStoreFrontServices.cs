@@ -79,5 +79,7 @@ namespace LP.StoreFront.Core.DataContract
         GetVanityDetailsResponse GetVanityDetails();
         [OperationContract]
         GetSubCategoryByIdResponse GetSubCategoryById(int id);
+        [OperationContract]
+        GetCardShapesResponse GetCardShapes(int brandId);
     }
 }

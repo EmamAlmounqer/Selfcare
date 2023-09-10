@@ -593,6 +593,33 @@ namespace LP.StoreFront.Core.DataContract
     }
     [Serializable]
     [DataContract]
+    public class GetCardShapesResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<Shape> Shapes { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class Shape
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public int Id { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Name { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public List<Type> Types { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class Type
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public int Id { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Name { get; set; }
+    }
+    [Serializable]
+    [DataContract]
     public class GetVanityDetailsResponse : ReturnResponse
     {
         [DataMember(EmitDefaultValue = false)]

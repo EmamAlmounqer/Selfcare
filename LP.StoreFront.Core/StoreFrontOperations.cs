@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
+using System.Data.Entity;
 using System.Data.Entity.Core.Common.CommandTrees;
 using System.Data.SqlClient;
 using System.IO;
@@ -19,6 +20,7 @@ using System.Xml.Linq;
 using System.Xml.Serialization;
 using Channels = LP.StoreFront.Core.DataContract.Channels;
 using TreeItems = LP.StoreFront.Core.DataContract.TreeItems;
+using Type = LP.StoreFront.Core.DataContract.Type;
 
 namespace LP.Storefront.Core
 {
@@ -1811,7 +1813,6 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
-
         public static booleanResult UpdateConfigurations(ConfigurationRequest request)
         {
             booleanResult response = new booleanResult();
@@ -1850,7 +1851,6 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
-
         public static GetSubCategoryByIdResponse GetSubCategoryById(int id)
         {
             GetSubCategoryByIdResponse response = new GetSubCategoryByIdResponse();
@@ -1919,5 +1919,33 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
+        public static GetCardShapesResponse GetCardShapes(int brandId)
+        {
+            GetCardShapesResponse response = new GetCardShapesResponse();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
+            using (SFEntities db = new SFEntities())
+            {
+                response.Shapes = (from shape in db.CardShapes.Where(x => x.BrandId == brandId)
+                                   select new Shape
+                                   {
+                                       Id = shape.Id,
+                                       Name = shape.Shape,
+                                       Types = shape.ShapeTypeAssociation.Select(v => new Type()
+                                       {
+                                           Id = v.TypeId,
+                                           Name = v.CardTypes.Type,
+                                       }).ToList()
+                                   }).ToList();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+
+
     }
 }

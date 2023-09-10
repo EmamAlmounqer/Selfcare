@@ -164,6 +164,15 @@
           <Property Name="CardDetailId" Type="int" Nullable="false" />
           <Property Name="OfferDetail" Type="nvarchar" MaxLength="500" Nullable="false" />
         </EntityType>
+        <EntityType Name="ShapeTypeAssociation">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ShapeId" Type="int" Nullable="false" />
+          <Property Name="TypeId" Type="int" Nullable="false" />
+          <Property Name="BrandId" Type="int" Nullable="false" />
+        </EntityType>
         <EntityType Name="SubCategories">
           <Key>
             <PropertyRef Name="Id" />
@@ -437,6 +446,30 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK__ShapeType__Shape__2BC97F7C">
+          <End Role="CardShapes" Type="Self.CardShapes" Multiplicity="1" />
+          <End Role="ShapeTypeAssociation" Type="Self.ShapeTypeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CardShapes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ShapeTypeAssociation">
+              <PropertyRef Name="ShapeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ShapeType__TypeI__2AD55B43">
+          <End Role="CardTypes" Type="Self.CardTypes" Multiplicity="1" />
+          <End Role="ShapeTypeAssociation" Type="Self.ShapeTypeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CardTypes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ShapeTypeAssociation">
+              <PropertyRef Name="TypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__SubCatego__Brand__1920BF5C">
           <End Role="Brands" Type="Self.Brands" Multiplicity="1" />
           <End Role="SubCategories" Type="Self.SubCategories" Multiplicity="*" />
@@ -517,6 +550,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <EntitySet Name="ImageSize" EntityType="Self.ImageSize" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MainCategories" EntityType="Self.MainCategories" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OffersForCards" EntityType="Self.OffersForCards" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ShapeTypeAssociation" EntityType="Self.ShapeTypeAssociation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubCategories" EntityType="Self.SubCategories" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubCategoryOrdering" EntityType="Self.SubCategoryOrdering" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Systems" EntityType="Self.Systems" Schema="dbo" store:Type="Tables" />
@@ -601,6 +635,14 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
             <End Role="Brands" EntitySet="Brands" />
             <End Role="MainCategories" EntitySet="MainCategories" />
           </AssociationSet>
+          <AssociationSet Name="FK__ShapeType__Shape__2BC97F7C" Association="Self.FK__ShapeType__Shape__2BC97F7C">
+            <End Role="CardShapes" EntitySet="CardShapes" />
+            <End Role="ShapeTypeAssociation" EntitySet="ShapeTypeAssociation" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ShapeType__TypeI__2AD55B43" Association="Self.FK__ShapeType__TypeI__2AD55B43">
+            <End Role="CardTypes" EntitySet="CardTypes" />
+            <End Role="ShapeTypeAssociation" EntitySet="ShapeTypeAssociation" />
+          </AssociationSet>
           <AssociationSet Name="FK__SubCatego__Brand__1920BF5C" Association="Self.FK__SubCatego__Brand__1920BF5C">
             <End Role="Brands" EntitySet="Brands" />
             <End Role="SubCategories" EntitySet="SubCategories" />
@@ -650,6 +692,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <Property Name="BrandId" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Brands" Relationship="Self.FK__CardShape__Brand__22AA2996" FromRole="CardShapes" ToRole="Brands" />
           <NavigationProperty Name="Cards" Relationship="StoreFrontModel.FK__Cards__CardShapI__276EDEB3" FromRole="CardShapes" ToRole="Cards" />
+          <NavigationProperty Name="ShapeTypeAssociation" Relationship="StoreFrontModel.FK__ShapeType__Shape__2BC97F7C" FromRole="CardShapes" ToRole="ShapeTypeAssociation" />
         </EntityType>
         <EntityType Name="CardTypes">
           <Key>
@@ -661,6 +704,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <Property Name="BrandId" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Brands" Relationship="Self.FK__CardTypes__Brand__25869641" FromRole="CardTypes" ToRole="Brands" />
           <NavigationProperty Name="CardDetails" Relationship="StoreFrontModel.FK__CardDetai__CardT__489AC854" FromRole="CardTypes" ToRole="CardDetails" />
+          <NavigationProperty Name="ShapeTypeAssociation" Relationship="StoreFrontModel.FK__ShapeType__TypeI__2AD55B43" FromRole="CardTypes" ToRole="ShapeTypeAssociation" />
         </EntityType>
         <EntityType Name="Channels">
           <Key>
@@ -864,6 +908,15 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
             <End Role="SubCategories" EntitySet="SubCategories" />
           </AssociationSet>
           <EntitySet Name="VanityDetails" EntityType="StoreFrontModel.VanityDetails" />
+          <EntitySet Name="ShapeTypeAssociation" EntityType="StoreFrontModel.ShapeTypeAssociation" />
+          <AssociationSet Name="FK__ShapeType__Shape__2BC97F7C" Association="StoreFrontModel.FK__ShapeType__Shape__2BC97F7C">
+            <End Role="CardShapes" EntitySet="CardShapes" />
+            <End Role="ShapeTypeAssociation" EntitySet="ShapeTypeAssociation" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ShapeType__TypeI__2AD55B43" Association="StoreFrontModel.FK__ShapeType__TypeI__2AD55B43">
+            <End Role="CardTypes" EntitySet="CardTypes" />
+            <End Role="ShapeTypeAssociation" EntitySet="ShapeTypeAssociation" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="MainCategories">
           <Key>
@@ -1750,6 +1803,41 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
         </EntityType>
+        <EntityType Name="ShapeTypeAssociation">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ShapeId" Type="Int32" Nullable="false" />
+          <Property Name="TypeId" Type="Int32" Nullable="false" />
+          <Property Name="BrandId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CardShapes" Relationship="StoreFrontModel.FK__ShapeType__Shape__2BC97F7C" FromRole="ShapeTypeAssociation" ToRole="CardShapes" />
+          <NavigationProperty Name="CardTypes" Relationship="StoreFrontModel.FK__ShapeType__TypeI__2AD55B43" FromRole="ShapeTypeAssociation" ToRole="CardTypes" />
+        </EntityType>
+        <Association Name="FK__ShapeType__Shape__2BC97F7C">
+          <End Type="StoreFrontModel.CardShapes" Role="CardShapes" Multiplicity="1" />
+          <End Type="StoreFrontModel.ShapeTypeAssociation" Role="ShapeTypeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CardShapes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ShapeTypeAssociation">
+              <PropertyRef Name="ShapeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ShapeType__TypeI__2AD55B43">
+          <End Type="StoreFrontModel.CardTypes" Role="CardTypes" Multiplicity="1" />
+          <End Type="StoreFrontModel.ShapeTypeAssociation" Role="ShapeTypeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CardTypes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ShapeTypeAssociation">
+              <PropertyRef Name="TypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -2070,6 +2158,16 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
                 <ScalarProperty Name="Price" ColumnName="Price" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="VanityID" ColumnName="VanityID" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ShapeTypeAssociation">
+            <EntityTypeMapping TypeName="StoreFrontModel.ShapeTypeAssociation">
+              <MappingFragment StoreEntitySet="ShapeTypeAssociation">
+                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+                <ScalarProperty Name="TypeId" ColumnName="TypeId" />
+                <ScalarProperty Name="ShapeId" ColumnName="ShapeId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>

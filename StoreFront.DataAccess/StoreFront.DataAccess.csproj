@@ -129,6 +129,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>SFModel.edmx</DependentUpon>
     </Compile>
+    <Compile Include="ShapeTypeAssociation.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="StoreFrontTree1_Result.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>

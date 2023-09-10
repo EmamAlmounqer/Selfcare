@@ -47,6 +47,9 @@
         <AssociationConnector Association="StoreFrontModel.FK__CTAValues__ItemI__2057CCD0" />
         <AssociationConnector Association="StoreFrontModel.FK__SubCatego__CTAId__0E391C95" />
         <EntityTypeShape EntityType="StoreFrontModel.VanityDetails" Width="1.5" PointX="0.75" PointY="3.75" />
+        <EntityTypeShape EntityType="StoreFrontModel.ShapeTypeAssociation" Width="1.5" PointX="8" PointY="9.875" />
+        <AssociationConnector Association="StoreFrontModel.FK__ShapeType__Shape__2BC97F7C" />
+        <AssociationConnector Association="StoreFrontModel.FK__ShapeType__TypeI__2AD55B43" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
