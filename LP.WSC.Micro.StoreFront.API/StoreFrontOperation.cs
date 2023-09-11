@@ -644,8 +644,8 @@ namespace LP.WSC.Micro.StoreFront.API
                 Vanity_Name = vanityData.Vanity_Name,
                 Discountprice = vanityData.Discountprice,
                 Promotions = vanityData.Promotions,
-                DiscountPercentage = vanityData.Discountprice > 0 ? (100 * vanityData.Discountprice) / vanityData.Price : 0,
-                DiscountAmount = vanityData.Discountprice > 0 && vanityData.Price > 0 ? (vanityData.Price - (vanityData.Discountprice * ((100 * vanityData.Discountprice) / vanityData.Price))) : 0,
+                DiscountPercentage = vanityData.Discountprice > 0 ? ( (vanityData.Price - vanityData.Discountprice)*100) / vanityData.Price : 0,
+                DiscountAmount = vanityData.Discountprice > 0 && vanityData.Price > 0 ? (vanityData.Price - vanityData.Discountprice) : 0,
             }).ToList();
             return VanityDetailsResponseForCategory;
         }
