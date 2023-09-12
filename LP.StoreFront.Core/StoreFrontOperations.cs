@@ -1805,7 +1805,7 @@ namespace LP.Storefront.Core
                 {
                     Id = x.Id,
                     BrandId = x.BrandId,
-                    ChaneelId = x.BrandId,
+                    ChaneelId = x.ChannelId,
                     Key = x.Key,
                     Value = x.Value,
                 }).ToList();

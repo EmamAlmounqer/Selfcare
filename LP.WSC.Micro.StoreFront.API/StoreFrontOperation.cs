@@ -633,7 +633,6 @@ namespace LP.WSC.Micro.StoreFront.API
         private VanityDetailsResponse GetVanityDetails(int regId)
         {
             VanityDetailsResponse VanityDetailsResponseForCategory = new VanityDetailsResponse();
-
             VanityDetailsResponseForCategory.VanityDetailsDataContracts = VanityManager.GetVanityDetails(regId).Select(vanityData => new VanityDetailsData()
             {
                 Name = vanityData.Name,
@@ -644,8 +643,8 @@ namespace LP.WSC.Micro.StoreFront.API
                 Vanity_Name = vanityData.Vanity_Name,
                 Discountprice = vanityData.Discountprice,
                 Promotions = vanityData.Promotions,
-                DiscountPercentage = vanityData.Discountprice > 0 ? ( (vanityData.Price - vanityData.Discountprice)*100) / vanityData.Price : 0,
-                DiscountAmount = vanityData.Discountprice > 0 && vanityData.Price > 0 ? (vanityData.Price - vanityData.Discountprice) : 0,
+                DiscountPercentage = vanityData.Discountprice > 0 ? Math.Round((((vanityData.Price - vanityData.Discountprice) * 100) / vanityData.Price), 2) : 0,
+                DiscountAmount = vanityData.Discountprice > 0 && vanityData.Price > 0 ? Math.Round((vanityData.Price - vanityData.Discountprice), 2) : 0,
             }).ToList();
             return VanityDetailsResponseForCategory;
         }
@@ -816,8 +815,8 @@ namespace LP.WSC.Micro.StoreFront.API
             var task1 = GetPredefinedPlansListByProductCodesForSubCategory(RegId, subResponse, predefindType);
             var task2 = GetAvailableNumbersAndVanityDetailsForSubCategory(RegId, subResponse, numberCardTypeId, vanityDetails);
 
-            
-            await Task.WhenAll(task1 );
+
+            await Task.WhenAll(task1);
 
             List<GetPreDefinedBundlesByProductCodeV3> predefinedResult;
             List<AvaiableNumbersWithDetails> numbersData;
