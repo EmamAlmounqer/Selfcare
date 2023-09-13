@@ -17,11 +17,13 @@ namespace StoreFront.DataAccess
         public Channels()
         {
             this.ChannelsConfiguration = new HashSet<ChannelsConfiguration>();
+            this.Cards = new HashSet<Cards>();
         }
     
         public int Id { get; set; }
         public string Channel { get; set; }
     
         public virtual ICollection<ChannelsConfiguration> ChannelsConfiguration { get; set; }
+        public virtual ICollection<Cards> Cards { get; set; }
     }
 }

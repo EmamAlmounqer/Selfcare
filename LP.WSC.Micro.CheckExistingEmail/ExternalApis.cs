@@ -593,7 +593,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         if (promotion?.PromotionDTO != null)
                                         {
                                             _isDigitalPromo = true;
-
+                                            break;
                                         }
                                         else
                                         {

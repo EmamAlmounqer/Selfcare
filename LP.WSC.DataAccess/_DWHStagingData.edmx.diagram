@@ -23,6 +23,10 @@
         <EntityTypeShape EntityType="DWHStagingDataModel.CallZones" Width="1.5" PointX="2.75" PointY="13.75" />
         <EntityTypeShape EntityType="DWHStagingDataModel.lastDaysPadsDeatils" Width="1.5" PointX="4.75" PointY="13.75" />
         <EntityTypeShape EntityType="DWHStagingDataModel.simbox" Width="1.5" PointX="6.75" PointY="13.75" />
+        <EntityTypeShape EntityType="DWHStagingDataModel.CNCounterOfRetry" Width="1.5" PointX="15.375" PointY="1.125" />
+        <EntityTypeShape EntityType="DWHStagingDataModel.ContactNumberValidation" Width="1.5" PointX="17.625" PointY="1" />
+        <AssociationConnector Association="DWHStagingDataModel.FK_CNCounterOfRetry_CNCounterOfRetry" />
+        <AssociationConnector Association="DWHStagingDataModel.FK_ContactNumberValidation_CNCounterOfRetry" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

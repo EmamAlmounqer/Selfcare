@@ -17,8 +17,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.DeleteMainCategoriesResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoriesResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.DeleteSubCategoryResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetCardsResponse))]
@@ -28,6 +29,10 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.StoreFrontTreeResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChangePlanCardsResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetWebHomePageCardsResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelConfigurationsResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.ChannelConfiguration))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetVanityDetailsResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetMainCategoriesResponse))]
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -165,9 +170,25 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AddResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
     [System.SerializableAttribute()]
-    public partial class booleanResult : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
+    public partial class AddResponse : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -207,6 +228,13 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 }
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class booleanResult : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -294,10 +322,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int CardShapeIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ChannelIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> DeletionDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsChangePlanCardField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsDeletedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsHiddenField;
@@ -354,6 +391,32 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int ChannelId {
+            get {
+                return this.ChannelIdField;
+            }
+            set {
+                if ((this.ChannelIdField.Equals(value) != true)) {
+                    this.ChannelIdField = value;
+                    this.RaisePropertyChanged("ChannelId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<System.DateTime> DeletionDate {
+            get {
+                return this.DeletionDateField;
+            }
+            set {
+                if ((this.DeletionDateField.Equals(value) != true)) {
+                    this.DeletionDateField = value;
+                    this.RaisePropertyChanged("DeletionDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public int Id {
             get {
                 return this.IdField;
@@ -375,6 +438,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.IsChangePlanCardField.Equals(value) != true)) {
                     this.IsChangePlanCardField = value;
                     this.RaisePropertyChanged("IsChangePlanCard");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public bool IsDeleted {
+            get {
+                return this.IsDeletedField;
+            }
+            set {
+                if ((this.IsDeletedField.Equals(value) != true)) {
+                    this.IsDeletedField = value;
+                    this.RaisePropertyChanged("IsDeleted");
                 }
             }
         }
@@ -626,17 +702,17 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
     public partial class StoreFrontTreeResponse : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.StoreFront.API.StoreFrontReference.TreeMainCategory[] ListField;
+        private LP.WSC.Micro.StoreFront.API.StoreFrontReference.TreeMainCategory[] MainCategoryField;
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.TreeMainCategory[] List {
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.TreeMainCategory[] MainCategory {
             get {
-                return this.ListField;
+                return this.MainCategoryField;
             }
             set {
-                if ((object.ReferenceEquals(this.ListField, value) != true)) {
-                    this.ListField = value;
-                    this.RaisePropertyChanged("List");
+                if ((object.ReferenceEquals(this.MainCategoryField, value) != true)) {
+                    this.MainCategoryField = value;
+                    this.RaisePropertyChanged("MainCategory");
                 }
             }
         }
@@ -690,15 +766,15 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetMainCategoriesResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetChannelConfigurationsResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
     [System.SerializableAttribute()]
-    public partial class GetMainCategoriesResponse : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
+    public partial class GetChannelConfigurationsResponse : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategory[] ListField;
+        private LP.WSC.Micro.StoreFront.API.StoreFrontReference.ChannelConfiguration[] ListField;
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategory[] List {
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.ChannelConfiguration[] List {
             get {
                 return this.ListField;
             }
@@ -713,52 +789,24 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="MainCategory", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ChannelConfiguration", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
     [System.SerializableAttribute()]
-    public partial class MainCategory : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+    public partial class ChannelConfiguration : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int BrandIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string DeeplLinkField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> DeletionDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool DisplayInChangePlanField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool DisplayInStoreFrontField;
+        private int ChaneelIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsDeletedField;
+        private string KeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsHiddenField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string NameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int OrderField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
+        private string ValueField;
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public int BrandId {
@@ -774,53 +822,14 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public string DeeplLink {
+        public int ChaneelId {
             get {
-                return this.DeeplLinkField;
+                return this.ChaneelIdField;
             }
             set {
-                if ((object.ReferenceEquals(this.DeeplLinkField, value) != true)) {
-                    this.DeeplLinkField = value;
-                    this.RaisePropertyChanged("DeeplLink");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public System.Nullable<System.DateTime> DeletionDate {
-            get {
-                return this.DeletionDateField;
-            }
-            set {
-                if ((this.DeletionDateField.Equals(value) != true)) {
-                    this.DeletionDateField = value;
-                    this.RaisePropertyChanged("DeletionDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public bool DisplayInChangePlan {
-            get {
-                return this.DisplayInChangePlanField;
-            }
-            set {
-                if ((this.DisplayInChangePlanField.Equals(value) != true)) {
-                    this.DisplayInChangePlanField = value;
-                    this.RaisePropertyChanged("DisplayInChangePlan");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public bool DisplayInStoreFront {
-            get {
-                return this.DisplayInStoreFrontField;
-            }
-            set {
-                if ((this.DisplayInStoreFrontField.Equals(value) != true)) {
-                    this.DisplayInStoreFrontField = value;
-                    this.RaisePropertyChanged("DisplayInStoreFront");
+                if ((this.ChaneelIdField.Equals(value) != true)) {
+                    this.ChaneelIdField = value;
+                    this.RaisePropertyChanged("ChaneelId");
                 }
             }
         }
@@ -839,75 +848,60 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public bool IsDeleted {
+        public string Key {
             get {
-                return this.IsDeletedField;
+                return this.KeyField;
             }
             set {
-                if ((this.IsDeletedField.Equals(value) != true)) {
-                    this.IsDeletedField = value;
-                    this.RaisePropertyChanged("IsDeleted");
+                if ((object.ReferenceEquals(this.KeyField, value) != true)) {
+                    this.KeyField = value;
+                    this.RaisePropertyChanged("Key");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public bool IsHidden {
+        public string Value {
             get {
-                return this.IsHiddenField;
+                return this.ValueField;
             }
             set {
-                if ((this.IsHiddenField.Equals(value) != true)) {
-                    this.IsHiddenField = value;
-                    this.RaisePropertyChanged("IsHidden");
+                if ((object.ReferenceEquals(this.ValueField, value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
                 }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public string Name {
-            get {
-                return this.NameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.NameField, value) != true)) {
-                    this.NameField = value;
-                    this.RaisePropertyChanged("Name");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public int Order {
-            get {
-                return this.OrderField;
-            }
-            set {
-                if ((this.OrderField.Equals(value) != true)) {
-                    this.OrderField = value;
-                    this.RaisePropertyChanged("Order");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SubCategory", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetVanityDetailsResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
     [System.SerializableAttribute()]
-    public partial class SubCategory : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetVanityDetailsResponse : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
         
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.StoreFront.API.StoreFrontReference.VanityDetail[] ListField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.VanityDetail[] List {
+            get {
+                return this.ListField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ListField, value) != true)) {
+                    this.ListField = value;
+                    this.RaisePropertyChanged("List");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSubCategoryByIdResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class GetSubCategoryByIdResponse : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int BrandIdField;
@@ -916,10 +910,22 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private string CTAField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> CTAIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.StoreFront.API.StoreFrontReference.Card[] CardsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> DeletionDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string DescriptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DescriptionColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DescriptionKeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool DisplayInStoreFrontField;
@@ -940,20 +946,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameKeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int NumberOfCardsForAppField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int NumberOfCardsForWebField;
         
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int OrderField;
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public int BrandId {
@@ -982,6 +987,32 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<int> CTAId {
+            get {
+                return this.CTAIdField;
+            }
+            set {
+                if ((this.CTAIdField.Equals(value) != true)) {
+                    this.CTAIdField = value;
+                    this.RaisePropertyChanged("CTAId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.Card[] Cards {
+            get {
+                return this.CardsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CardsField, value) != true)) {
+                    this.CardsField = value;
+                    this.RaisePropertyChanged("Cards");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public System.Nullable<System.DateTime> DeletionDate {
             get {
                 return this.DeletionDateField;
@@ -1003,6 +1034,32 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((object.ReferenceEquals(this.DescriptionField, value) != true)) {
                     this.DescriptionField = value;
                     this.RaisePropertyChanged("Description");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string DescriptionColor {
+            get {
+                return this.DescriptionColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DescriptionColorField, value) != true)) {
+                    this.DescriptionColorField = value;
+                    this.RaisePropertyChanged("DescriptionColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string DescriptionKey {
+            get {
+                return this.DescriptionKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DescriptionKeyField, value) != true)) {
+                    this.DescriptionKeyField = value;
+                    this.RaisePropertyChanged("DescriptionKey");
                 }
             }
         }
@@ -1086,6 +1143,32 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string NameColor {
+            get {
+                return this.NameColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameColorField, value) != true)) {
+                    this.NameColorField = value;
+                    this.RaisePropertyChanged("NameColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string NameKey {
+            get {
+                return this.NameKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameKeyField, value) != true)) {
+                    this.NameKeyField = value;
+                    this.RaisePropertyChanged("NameKey");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public int NumberOfCardsForApp {
             get {
                 return this.NumberOfCardsForAppField;
@@ -1111,6 +1194,571 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int Order {
+            get {
+                return this.OrderField;
+            }
+            set {
+                if ((this.OrderField.Equals(value) != true)) {
+                    this.OrderField = value;
+                    this.RaisePropertyChanged("Order");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMainCategoriesResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class GetMainCategoriesResponse : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategory[] ListField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategory[] List {
+            get {
+                return this.ListField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ListField, value) != true)) {
+                    this.ListField = value;
+                    this.RaisePropertyChanged("List");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="MainCategory", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class MainCategory : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int BrandIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DeeplLinkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> DeletionDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool DisplayInChangePlanField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool DisplayInStoreFrontField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IconField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsDeletedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsHiddenField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameKeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int OrderField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int BrandId {
+            get {
+                return this.BrandIdField;
+            }
+            set {
+                if ((this.BrandIdField.Equals(value) != true)) {
+                    this.BrandIdField = value;
+                    this.RaisePropertyChanged("BrandId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string DeeplLink {
+            get {
+                return this.DeeplLinkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DeeplLinkField, value) != true)) {
+                    this.DeeplLinkField = value;
+                    this.RaisePropertyChanged("DeeplLink");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<System.DateTime> DeletionDate {
+            get {
+                return this.DeletionDateField;
+            }
+            set {
+                if ((this.DeletionDateField.Equals(value) != true)) {
+                    this.DeletionDateField = value;
+                    this.RaisePropertyChanged("DeletionDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public bool DisplayInChangePlan {
+            get {
+                return this.DisplayInChangePlanField;
+            }
+            set {
+                if ((this.DisplayInChangePlanField.Equals(value) != true)) {
+                    this.DisplayInChangePlanField = value;
+                    this.RaisePropertyChanged("DisplayInChangePlan");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public bool DisplayInStoreFront {
+            get {
+                return this.DisplayInStoreFrontField;
+            }
+            set {
+                if ((this.DisplayInStoreFrontField.Equals(value) != true)) {
+                    this.DisplayInStoreFrontField = value;
+                    this.RaisePropertyChanged("DisplayInStoreFront");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Icon {
+            get {
+                return this.IconField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IconField, value) != true)) {
+                    this.IconField = value;
+                    this.RaisePropertyChanged("Icon");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public bool IsDeleted {
+            get {
+                return this.IsDeletedField;
+            }
+            set {
+                if ((this.IsDeletedField.Equals(value) != true)) {
+                    this.IsDeletedField = value;
+                    this.RaisePropertyChanged("IsDeleted");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public bool IsHidden {
+            get {
+                return this.IsHiddenField;
+            }
+            set {
+                if ((this.IsHiddenField.Equals(value) != true)) {
+                    this.IsHiddenField = value;
+                    this.RaisePropertyChanged("IsHidden");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string NameColor {
+            get {
+                return this.NameColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameColorField, value) != true)) {
+                    this.NameColorField = value;
+                    this.RaisePropertyChanged("NameColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string NameKey {
+            get {
+                return this.NameKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameKeyField, value) != true)) {
+                    this.NameKeyField = value;
+                    this.RaisePropertyChanged("NameKey");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int Order {
+            get {
+                return this.OrderField;
+            }
+            set {
+                if ((this.OrderField.Equals(value) != true)) {
+                    this.OrderField = value;
+                    this.RaisePropertyChanged("Order");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SubCategory", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class SubCategory : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int BrandIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CTAField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> CTAIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> DeletionDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DescriptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DescriptionKeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool DisplayInStoreFrontField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsCTAEnabledField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsDeletedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsHiddenField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameKeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int NumberOfCardsForAppField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int NumberOfCardsForWebField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int OrderField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int BrandId {
+            get {
+                return this.BrandIdField;
+            }
+            set {
+                if ((this.BrandIdField.Equals(value) != true)) {
+                    this.BrandIdField = value;
+                    this.RaisePropertyChanged("BrandId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string CTA {
+            get {
+                return this.CTAField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CTAField, value) != true)) {
+                    this.CTAField = value;
+                    this.RaisePropertyChanged("CTA");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<int> CTAId {
+            get {
+                return this.CTAIdField;
+            }
+            set {
+                if ((this.CTAIdField.Equals(value) != true)) {
+                    this.CTAIdField = value;
+                    this.RaisePropertyChanged("CTAId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<System.DateTime> DeletionDate {
+            get {
+                return this.DeletionDateField;
+            }
+            set {
+                if ((this.DeletionDateField.Equals(value) != true)) {
+                    this.DeletionDateField = value;
+                    this.RaisePropertyChanged("DeletionDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Description {
+            get {
+                return this.DescriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DescriptionField, value) != true)) {
+                    this.DescriptionField = value;
+                    this.RaisePropertyChanged("Description");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string DescriptionKey {
+            get {
+                return this.DescriptionKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DescriptionKeyField, value) != true)) {
+                    this.DescriptionKeyField = value;
+                    this.RaisePropertyChanged("DescriptionKey");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public bool DisplayInStoreFront {
+            get {
+                return this.DisplayInStoreFrontField;
+            }
+            set {
+                if ((this.DisplayInStoreFrontField.Equals(value) != true)) {
+                    this.DisplayInStoreFrontField = value;
+                    this.RaisePropertyChanged("DisplayInStoreFront");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public bool IsCTAEnabled {
+            get {
+                return this.IsCTAEnabledField;
+            }
+            set {
+                if ((this.IsCTAEnabledField.Equals(value) != true)) {
+                    this.IsCTAEnabledField = value;
+                    this.RaisePropertyChanged("IsCTAEnabled");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public bool IsDeleted {
+            get {
+                return this.IsDeletedField;
+            }
+            set {
+                if ((this.IsDeletedField.Equals(value) != true)) {
+                    this.IsDeletedField = value;
+                    this.RaisePropertyChanged("IsDeleted");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public bool IsHidden {
+            get {
+                return this.IsHiddenField;
+            }
+            set {
+                if ((this.IsHiddenField.Equals(value) != true)) {
+                    this.IsHiddenField = value;
+                    this.RaisePropertyChanged("IsHidden");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string NameColor {
+            get {
+                return this.NameColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameColorField, value) != true)) {
+                    this.NameColorField = value;
+                    this.RaisePropertyChanged("NameColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string NameKey {
+            get {
+                return this.NameKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameKeyField, value) != true)) {
+                    this.NameKeyField = value;
+                    this.RaisePropertyChanged("NameKey");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int NumberOfCardsForApp {
+            get {
+                return this.NumberOfCardsForAppField;
+            }
+            set {
+                if ((this.NumberOfCardsForAppField.Equals(value) != true)) {
+                    this.NumberOfCardsForAppField = value;
+                    this.RaisePropertyChanged("NumberOfCardsForApp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int NumberOfCardsForWeb {
+            get {
+                return this.NumberOfCardsForWebField;
+            }
+            set {
+                if ((this.NumberOfCardsForWebField.Equals(value) != true)) {
+                    this.NumberOfCardsForWebField = value;
+                    this.RaisePropertyChanged("NumberOfCardsForWeb");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int Order {
+            get {
+                return this.OrderField;
+            }
+            set {
+                if ((this.OrderField.Equals(value) != true)) {
+                    this.OrderField = value;
+                    this.RaisePropertyChanged("Order");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -1131,7 +1779,16 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BackgroundColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BannerBackgroundColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CTAField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> CTAIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CardTypeField;
@@ -1140,10 +1797,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int CardTypeIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> DeletionDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string Description1Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Description1KeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string Description2Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Description2KeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int[] DigitalServicesField;
@@ -1164,6 +1830,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ImageKeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ImageSizeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1176,7 +1845,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private bool IsHiddenField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsWebImageField;
+        private System.Nullable<bool> IsWebImageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<double> MinutesField;
@@ -1218,13 +1887,16 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private string TitleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Title_KeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int VanityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool WebImageField;
+        private System.Nullable<bool> WebImageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool eSIMField;
+        private System.Nullable<bool> eSIMField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1237,6 +1909,32 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string BackgroundColor {
+            get {
+                return this.BackgroundColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BackgroundColorField, value) != true)) {
+                    this.BackgroundColorField = value;
+                    this.RaisePropertyChanged("BackgroundColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string BannerBackgroundColor {
+            get {
+                return this.BannerBackgroundColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BannerBackgroundColorField, value) != true)) {
+                    this.BannerBackgroundColorField = value;
+                    this.RaisePropertyChanged("BannerBackgroundColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public string CTA {
             get {
                 return this.CTAField;
@@ -1245,6 +1943,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((object.ReferenceEquals(this.CTAField, value) != true)) {
                     this.CTAField = value;
                     this.RaisePropertyChanged("CTA");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<int> CTAId {
+            get {
+                return this.CTAIdField;
+            }
+            set {
+                if ((this.CTAIdField.Equals(value) != true)) {
+                    this.CTAIdField = value;
+                    this.RaisePropertyChanged("CTAId");
                 }
             }
         }
@@ -1276,6 +1987,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<System.DateTime> DeletionDate {
+            get {
+                return this.DeletionDateField;
+            }
+            set {
+                if ((this.DeletionDateField.Equals(value) != true)) {
+                    this.DeletionDateField = value;
+                    this.RaisePropertyChanged("DeletionDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public string Description1 {
             get {
                 return this.Description1Field;
@@ -1289,6 +2013,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Description1Key {
+            get {
+                return this.Description1KeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Description1KeyField, value) != true)) {
+                    this.Description1KeyField = value;
+                    this.RaisePropertyChanged("Description1Key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public string Description2 {
             get {
                 return this.Description2Field;
@@ -1297,6 +2034,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((object.ReferenceEquals(this.Description2Field, value) != true)) {
                     this.Description2Field = value;
                     this.RaisePropertyChanged("Description2");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Description2Key {
+            get {
+                return this.Description2KeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Description2KeyField, value) != true)) {
+                    this.Description2KeyField = value;
+                    this.RaisePropertyChanged("Description2Key");
                 }
             }
         }
@@ -1380,6 +2130,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string ImageKey {
+            get {
+                return this.ImageKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ImageKeyField, value) != true)) {
+                    this.ImageKeyField = value;
+                    this.RaisePropertyChanged("ImageKey");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public string ImageSize {
             get {
                 return this.ImageSizeField;
@@ -1432,7 +2195,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public bool IsWebImage {
+        public System.Nullable<bool> IsWebImage {
             get {
                 return this.IsWebImageField;
             }
@@ -1614,6 +2377,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Title_Key {
+            get {
+                return this.Title_KeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Title_KeyField, value) != true)) {
+                    this.Title_KeyField = value;
+                    this.RaisePropertyChanged("Title_Key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public int Vanity {
             get {
                 return this.VanityField;
@@ -1627,7 +2403,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public bool WebImage {
+        public System.Nullable<bool> WebImage {
             get {
                 return this.WebImageField;
             }
@@ -1640,7 +2416,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public bool eSIM {
+        public System.Nullable<bool> eSIM {
             get {
                 return this.eSIMField;
             }
@@ -1797,7 +2573,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int BrandIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string DeeplLinkField;
+        private string DeepLinkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> DeletionDateField;
@@ -1807,6 +2583,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool DisplayInStoreFrontField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IconField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
@@ -1819,6 +2598,12 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameKeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int OrderField;
@@ -1850,14 +2635,14 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public string DeeplLink {
+        public string DeepLink {
             get {
-                return this.DeeplLinkField;
+                return this.DeepLinkField;
             }
             set {
-                if ((object.ReferenceEquals(this.DeeplLinkField, value) != true)) {
-                    this.DeeplLinkField = value;
-                    this.RaisePropertyChanged("DeeplLink");
+                if ((object.ReferenceEquals(this.DeepLinkField, value) != true)) {
+                    this.DeepLinkField = value;
+                    this.RaisePropertyChanged("DeepLink");
                 }
             }
         }
@@ -1897,6 +2682,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.DisplayInStoreFrontField.Equals(value) != true)) {
                     this.DisplayInStoreFrontField = value;
                     this.RaisePropertyChanged("DisplayInStoreFront");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Icon {
+            get {
+                return this.IconField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IconField, value) != true)) {
+                    this.IconField = value;
+                    this.RaisePropertyChanged("Icon");
                 }
             }
         }
@@ -1949,6 +2747,32 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((object.ReferenceEquals(this.NameField, value) != true)) {
                     this.NameField = value;
                     this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string NameColor {
+            get {
+                return this.NameColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameColorField, value) != true)) {
+                    this.NameColorField = value;
+                    this.RaisePropertyChanged("NameColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string NameKey {
+            get {
+                return this.NameKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameKeyField, value) != true)) {
+                    this.NameKeyField = value;
+                    this.RaisePropertyChanged("NameKey");
                 }
             }
         }
@@ -2014,6 +2838,12 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private string DescriptionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DescriptionColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DescriptionKeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool DisplayInStoreFrontField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2032,6 +2862,12 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameKeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int NumberOfCardsForAppField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2039,6 +2875,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int OrderField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> VanityField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -2111,6 +2950,32 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((object.ReferenceEquals(this.DescriptionField, value) != true)) {
                     this.DescriptionField = value;
                     this.RaisePropertyChanged("Description");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string DescriptionColor {
+            get {
+                return this.DescriptionColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DescriptionColorField, value) != true)) {
+                    this.DescriptionColorField = value;
+                    this.RaisePropertyChanged("DescriptionColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string DescriptionKey {
+            get {
+                return this.DescriptionKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DescriptionKeyField, value) != true)) {
+                    this.DescriptionKeyField = value;
+                    this.RaisePropertyChanged("DescriptionKey");
                 }
             }
         }
@@ -2194,6 +3059,32 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string NameColor {
+            get {
+                return this.NameColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameColorField, value) != true)) {
+                    this.NameColorField = value;
+                    this.RaisePropertyChanged("NameColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string NameKey {
+            get {
+                return this.NameKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameKeyField, value) != true)) {
+                    this.NameKeyField = value;
+                    this.RaisePropertyChanged("NameKey");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public int NumberOfCardsForApp {
             get {
                 return this.NumberOfCardsForAppField;
@@ -2232,6 +3123,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<int> Vanity {
+            get {
+                return this.VanityField;
+            }
+            set {
+                if ((this.VanityField.Equals(value) != true)) {
+                    this.VanityField = value;
+                    this.RaisePropertyChanged("Vanity");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -2252,16 +3156,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BannerBackgroundColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int BrandIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.StoreFront.API.StoreFrontReference.TreeCardDetail[] CardListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CardShapeField;
+        private int CardShapeIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int CardShapeIdField;
+        private int ChannelIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime DeletionDateField;
@@ -2279,6 +3186,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int OrderField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ShapeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int SubCategoryIdField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -2288,6 +3198,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string BannerBackgroundColor {
+            get {
+                return this.BannerBackgroundColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BannerBackgroundColorField, value) != true)) {
+                    this.BannerBackgroundColorField = value;
+                    this.RaisePropertyChanged("BannerBackgroundColor");
+                }
             }
         }
         
@@ -2318,19 +3241,6 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public string CardShape {
-            get {
-                return this.CardShapeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.CardShapeField, value) != true)) {
-                    this.CardShapeField = value;
-                    this.RaisePropertyChanged("CardShape");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public int CardShapeId {
             get {
                 return this.CardShapeIdField;
@@ -2339,6 +3249,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.CardShapeIdField.Equals(value) != true)) {
                     this.CardShapeIdField = value;
                     this.RaisePropertyChanged("CardShapeId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int ChannelId {
+            get {
+                return this.ChannelIdField;
+            }
+            set {
+                if ((this.ChannelIdField.Equals(value) != true)) {
+                    this.ChannelIdField = value;
+                    this.RaisePropertyChanged("ChannelId");
                 }
             }
         }
@@ -2409,6 +3332,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Shape {
+            get {
+                return this.ShapeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ShapeField, value) != true)) {
+                    this.ShapeField = value;
+                    this.RaisePropertyChanged("Shape");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public int SubCategoryId {
             get {
                 return this.SubCategoryIdField;
@@ -2441,6 +3377,12 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BackgroundColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BannerBackgroundColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CTAField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2450,10 +3392,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private string Description1Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Description1KeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string Description2Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int[] DigitalServicesField;
+        private string Description2KeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string[] DigitalServicesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int[] DigitalServicesIdListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal DiscountedAmountField;
@@ -2469,6 +3420,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ImageKeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ImageSizeField;
@@ -2487,9 +3441,6 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<double> MinutesField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string[] NameListForDigitalServicesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string NumberField;
@@ -2519,10 +3470,16 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private string ServiceIdsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SimTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> SubscriptionPeridField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TitleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Title_KeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TypeField;
@@ -2531,10 +3488,10 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int VanityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool WebImageField;
+        private System.Nullable<bool> WebImageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool eSIMField;
+        private System.Nullable<bool> eSIMField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -2543,6 +3500,32 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string BackgroundColor {
+            get {
+                return this.BackgroundColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BackgroundColorField, value) != true)) {
+                    this.BackgroundColorField = value;
+                    this.RaisePropertyChanged("BackgroundColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string BannerBackgroundColor {
+            get {
+                return this.BannerBackgroundColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BannerBackgroundColorField, value) != true)) {
+                    this.BannerBackgroundColorField = value;
+                    this.RaisePropertyChanged("BannerBackgroundColor");
+                }
             }
         }
         
@@ -2586,6 +3569,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Description1Key {
+            get {
+                return this.Description1KeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Description1KeyField, value) != true)) {
+                    this.Description1KeyField = value;
+                    this.RaisePropertyChanged("Description1Key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public string Description2 {
             get {
                 return this.Description2Field;
@@ -2599,7 +3595,20 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public int[] DigitalServices {
+        public string Description2Key {
+            get {
+                return this.Description2KeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Description2KeyField, value) != true)) {
+                    this.Description2KeyField = value;
+                    this.RaisePropertyChanged("Description2Key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string[] DigitalServices {
             get {
                 return this.DigitalServicesField;
             }
@@ -2607,6 +3616,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((object.ReferenceEquals(this.DigitalServicesField, value) != true)) {
                     this.DigitalServicesField = value;
                     this.RaisePropertyChanged("DigitalServices");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int[] DigitalServicesIdList {
+            get {
+                return this.DigitalServicesIdListField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DigitalServicesIdListField, value) != true)) {
+                    this.DigitalServicesIdListField = value;
+                    this.RaisePropertyChanged("DigitalServicesIdList");
                 }
             }
         }
@@ -2672,6 +3694,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.IdField.Equals(value) != true)) {
                     this.IdField = value;
                     this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string ImageKey {
+            get {
+                return this.ImageKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ImageKeyField, value) != true)) {
+                    this.ImageKeyField = value;
+                    this.RaisePropertyChanged("ImageKey");
                 }
             }
         }
@@ -2750,19 +3785,6 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.MinutesField.Equals(value) != true)) {
                     this.MinutesField = value;
                     this.RaisePropertyChanged("Minutes");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public string[] NameListForDigitalServices {
-            get {
-                return this.NameListForDigitalServicesField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.NameListForDigitalServicesField, value) != true)) {
-                    this.NameListForDigitalServicesField = value;
-                    this.RaisePropertyChanged("NameListForDigitalServices");
                 }
             }
         }
@@ -2885,6 +3907,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string SimType {
+            get {
+                return this.SimTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SimTypeField, value) != true)) {
+                    this.SimTypeField = value;
+                    this.RaisePropertyChanged("SimType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public System.Nullable<int> SubscriptionPerid {
             get {
                 return this.SubscriptionPeridField;
@@ -2906,6 +3941,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((object.ReferenceEquals(this.TitleField, value) != true)) {
                     this.TitleField = value;
                     this.RaisePropertyChanged("Title");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Title_Key {
+            get {
+                return this.Title_KeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Title_KeyField, value) != true)) {
+                    this.Title_KeyField = value;
+                    this.RaisePropertyChanged("Title_Key");
                 }
             }
         }
@@ -2937,7 +3985,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public bool WebImage {
+        public System.Nullable<bool> WebImage {
             get {
                 return this.WebImageField;
             }
@@ -2950,7 +3998,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public bool eSIM {
+        public System.Nullable<bool> eSIM {
             get {
                 return this.eSIMField;
             }
@@ -2958,6 +4006,67 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.eSIMField.Equals(value) != true)) {
                     this.eSIMField = value;
                     this.RaisePropertyChanged("eSIM");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="VanityDetail", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class VanityDetail : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int VanityIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int VanityID {
+            get {
+                return this.VanityIDField;
+            }
+            set {
+                if ((this.VanityIDField.Equals(value) != true)) {
+                    this.VanityIDField = value;
+                    this.RaisePropertyChanged("VanityID");
                 }
             }
         }
@@ -3142,7 +4251,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int BrandIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CTAField;
+        private System.Nullable<int> CTAIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string DescriptionField;
@@ -3192,14 +4301,14 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CTA {
+        public System.Nullable<int> CTAId {
             get {
-                return this.CTAField;
+                return this.CTAIdField;
             }
             set {
-                if ((object.ReferenceEquals(this.CTAField, value) != true)) {
-                    this.CTAField = value;
-                    this.RaisePropertyChanged("CTA");
+                if ((this.CTAIdField.Equals(value) != true)) {
+                    this.CTAIdField = value;
+                    this.RaisePropertyChanged("CTAId");
                 }
             }
         }
@@ -3318,6 +4427,67 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ConfigurationRequest", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class ConfigurationRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValueField, value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="StoreFrontReference.IStoreFrontServices")]
     public interface IStoreFrontServices {
@@ -3329,10 +4499,10 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetMainCategoriesResponse> GetMainCategoriesAsync(int brandId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/AddMainCategory", ReplyAction="http://tempuri.org/IStoreFrontServices/AddMainCategoryResponse")]
-        LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult AddMainCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request);
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse AddMainCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/AddMainCategory", ReplyAction="http://tempuri.org/IStoreFrontServices/AddMainCategoryResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult> AddMainCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse> AddMainCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/DeleteMainCategory", ReplyAction="http://tempuri.org/IStoreFrontServices/DeleteMainCategoryResponse")]
         LP.WSC.Micro.StoreFront.API.StoreFrontReference.DeleteMainCategoriesResponse DeleteMainCategory(int mainCategoryId);
@@ -3383,10 +4553,10 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoriesResponse> GetSubCategoriesAsync(int brandId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/AddSubCategory", ReplyAction="http://tempuri.org/IStoreFrontServices/AddSubCategoryResponse")]
-        LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult AddSubCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request);
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse AddSubCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/AddSubCategory", ReplyAction="http://tempuri.org/IStoreFrontServices/AddSubCategoryResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult> AddSubCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse> AddSubCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/UpdateSubCategory", ReplyAction="http://tempuri.org/IStoreFrontServices/UpdateSubCategoryResponse")]
         LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult UpdateSubCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request);
@@ -3437,10 +4607,10 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetCardsResponse> GetCardsAsync(int brandId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/AddCard", ReplyAction="http://tempuri.org/IStoreFrontServices/AddCardResponse")]
-        LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult AddCard(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request);
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse AddCard(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/AddCard", ReplyAction="http://tempuri.org/IStoreFrontServices/AddCardResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult> AddCardAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse> AddCardAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/UpdateCard", ReplyAction="http://tempuri.org/IStoreFrontServices/UpdateCardResponse")]
         LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult UpdateCard(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request);
@@ -3495,6 +4665,30 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetWebHomePageCards", ReplyAction="http://tempuri.org/IStoreFrontServices/GetWebHomePageCardsResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetWebHomePageCardsResponse> GetWebHomePageCardsAsync(int brandId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetChannelConfigurations", ReplyAction="http://tempuri.org/IStoreFrontServices/GetChannelConfigurationsResponse")]
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelConfigurationsResponse GetChannelConfigurations();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetChannelConfigurations", ReplyAction="http://tempuri.org/IStoreFrontServices/GetChannelConfigurationsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelConfigurationsResponse> GetChannelConfigurationsAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/UpdateConfigurations", ReplyAction="http://tempuri.org/IStoreFrontServices/UpdateConfigurationsResponse")]
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult UpdateConfigurations(LP.WSC.Micro.StoreFront.API.StoreFrontReference.ConfigurationRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/UpdateConfigurations", ReplyAction="http://tempuri.org/IStoreFrontServices/UpdateConfigurationsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult> UpdateConfigurationsAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.ConfigurationRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetVanityDetails", ReplyAction="http://tempuri.org/IStoreFrontServices/GetVanityDetailsResponse")]
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetVanityDetailsResponse GetVanityDetails();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetVanityDetails", ReplyAction="http://tempuri.org/IStoreFrontServices/GetVanityDetailsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetVanityDetailsResponse> GetVanityDetailsAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetSubCategoryById", ReplyAction="http://tempuri.org/IStoreFrontServices/GetSubCategoryByIdResponse")]
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse GetSubCategoryById(int subCategoryId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetSubCategoryById", ReplyAction="http://tempuri.org/IStoreFrontServices/GetSubCategoryByIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse> GetSubCategoryByIdAsync(int subCategoryId);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -3532,11 +4726,11 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             return base.Channel.GetMainCategoriesAsync(brandId);
         }
         
-        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult AddMainCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request) {
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse AddMainCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request) {
             return base.Channel.AddMainCategory(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult> AddMainCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse> AddMainCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.MainCategoryRequest request) {
             return base.Channel.AddMainCategoryAsync(request);
         }
         
@@ -3604,11 +4798,11 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             return base.Channel.GetSubCategoriesAsync(brandId);
         }
         
-        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult AddSubCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request) {
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse AddSubCategory(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request) {
             return base.Channel.AddSubCategory(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult> AddSubCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse> AddSubCategoryAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.SubCategoryRequest request) {
             return base.Channel.AddSubCategoryAsync(request);
         }
         
@@ -3676,11 +4870,11 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             return base.Channel.GetCardsAsync(brandId);
         }
         
-        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult AddCard(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request) {
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse AddCard(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request) {
             return base.Channel.AddCard(request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult> AddCardAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse> AddCardAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.CardRequest request) {
             return base.Channel.AddCardAsync(request);
         }
         
@@ -3754,6 +4948,38 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetWebHomePageCardsResponse> GetWebHomePageCardsAsync(int brandId) {
             return base.Channel.GetWebHomePageCardsAsync(brandId);
+        }
+        
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelConfigurationsResponse GetChannelConfigurations() {
+            return base.Channel.GetChannelConfigurations();
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelConfigurationsResponse> GetChannelConfigurationsAsync() {
+            return base.Channel.GetChannelConfigurationsAsync();
+        }
+        
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult UpdateConfigurations(LP.WSC.Micro.StoreFront.API.StoreFrontReference.ConfigurationRequest request) {
+            return base.Channel.UpdateConfigurations(request);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult> UpdateConfigurationsAsync(LP.WSC.Micro.StoreFront.API.StoreFrontReference.ConfigurationRequest request) {
+            return base.Channel.UpdateConfigurationsAsync(request);
+        }
+        
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetVanityDetailsResponse GetVanityDetails() {
+            return base.Channel.GetVanityDetails();
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetVanityDetailsResponse> GetVanityDetailsAsync() {
+            return base.Channel.GetVanityDetailsAsync();
+        }
+        
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse GetSubCategoryById(int subCategoryId) {
+            return base.Channel.GetSubCategoryById(subCategoryId);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse> GetSubCategoryByIdAsync(int subCategoryId) {
+            return base.Channel.GetSubCategoryByIdAsync(subCategoryId);
         }
     }
 }

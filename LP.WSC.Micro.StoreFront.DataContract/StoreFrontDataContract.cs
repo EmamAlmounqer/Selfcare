@@ -11,6 +11,103 @@ namespace LP.WSC.Micro.StoreFront.DataContract
 {
     [Serializable]
     [DataContract]
+    public class PreDefinedBundle
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public bool IsPopular { get; set; }
+        [DataMember]
+        public decimal OriginalPrice { set; get; }
+        [DataMember]
+        public decimal DiscountPercentage { set; get; }
+        [DataMember]
+        public decimal DiscountedPrice { set; get; }
+        [DataMember]
+        public decimal DiscountValue { set; get; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public decimal DiscountedPriceVATExc { set; get; }
+        [DataMember]
+        public decimal OriginalPriceVATExc { set; get; }
+        [DataMember]
+        public List<PreDefinedPlan> Plan { set; get; }
+
+
+
+        //[DataMember]
+        //public List<PackagePromotion> Promotions { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PreDefinedBundleV3
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public bool IsPopular { get; set; }
+        [DataMember]
+        public decimal OriginalPrice { set; get; }
+        [DataMember]
+        public decimal DiscountPercentage { set; get; }
+        [DataMember]
+        public decimal DiscountedPrice { set; get; }
+        [DataMember]
+        public decimal DiscountValue { set; get; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public decimal DiscountedPriceVATExc { set; get; }
+        [DataMember]
+        public decimal OriginalPriceVATExc { set; get; }
+        [DataMember]
+        public string PaymentFrequency { get; set; }
+        [DataMember]
+        public string PlanCode { get; set; }
+        [DataMember]
+        public List<PreDefinedPlan> Plan { set; get; }
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
+        [DataMember]
+        public decimal MonthlyNetCost { get; set; }
+        [DataMember]
+        public decimal MonthlyDiscountedPrice { get; set; }
+        [DataMember]
+        public string simType { get; set; }
+
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class PreDefinedPlan
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public int PlanID { get; set; }
+        [DataMember]
+        public string ChargingType { get; set; }
+        [DataMember] public int Validity { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
     public class OfferListOb
     {
 
@@ -34,24 +131,106 @@ namespace LP.WSC.Micro.StoreFront.DataContract
 
     public class VanityNumbers
     {
+        public List<int> Ids { get; set; }
         public int Vanity { get; set; }
         public int NumberOfCards { get; set; }
     }
     public class AvaiableNumbersForCards
     {
+        public int CardId { get; set; }
         public int Vanity { get; set; }
         public string Number { get; set; }
     }
-    public class AvaiableNumbersWithDetails
+    [Serializable]
+    [DataContract]
+    public class GetPreDefinedBundlesByProductCodeV3 : IDisposable
+    {
+        private bool disposed = false;
+
+        [DataMember]
+        public List<PreDefinedBundleV3> PreDefinedBundle { set; get; }
+        [DataMember]
+        public int ProductCode { set; get; }
+
+
+        // Implement IDisposable
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        // Destructor (finalizer)
+        ~GetPreDefinedBundlesByProductCodeV3()
+        {
+            Dispose(false);
+        }
+
+        // Custom Dispose method
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposed)
+            {
+                if (disposing)
+                {
+                    // Dispose of managed resources (if any)
+                    // Put your custom cleanup logic here
+                    PreDefinedBundle?.Clear();
+                }
+
+                // Dispose of unmanaged resources (if any)
+                // Put your custom cleanup logic here
+
+                disposed = true;
+            }
+        }
+
+    }
+
+    public class AvaiableNumbersWithDetails : IDisposable
     {
         public List<AvaiableNumbersForCards> avaiables { get; set; }
         public VanityDetailsResponse Details { get; set; }
         public string ExtraDetails { get; set; }
         public int Vanity { get; set; }
+
+        private bool disposed = false;
+
+        // Implement IDisposable
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        // Destructor (finalizer)
+        ~AvaiableNumbersWithDetails()
+        {
+            Dispose(false);
+        }
+
+        // Custom Dispose method
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposed)
+            {
+                if (disposing)
+                {
+                    // Dispose of managed resources (if any)
+                    // Put your custom cleanup logic here
+                    avaiables?.Clear();
+                }
+
+                // Dispose of unmanaged resources (if any)
+                // Put your custom cleanup logic here
+
+                disposed = true;
+            }
+        }
     }
     [Serializable]
     [DataContract]
-    public class VanityDetailsResponse
+    public class VanityDetailsResponse : IDisposable
     {
         [DataMember]
         public List<VanityDetailsData> VanityDetailsDataContracts { set; get; }
@@ -61,7 +240,39 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         {
             VanityDetailsDataContracts = new List<VanityDetailsData>();
         }
+        private bool disposed = false;
 
+        // Implement IDisposable
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        // Destructor (finalizer)
+        ~VanityDetailsResponse()
+        {
+            Dispose(false);
+        }
+
+        // Custom Dispose method
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposed)
+            {
+                if (disposing)
+                {
+                    // Dispose of managed resources (if any)
+                    // Put your custom cleanup logic here
+                    VanityDetailsDataContracts?.Clear();
+                }
+
+                // Dispose of unmanaged resources (if any)
+                // Put your custom cleanup logic here
+
+                disposed = true;
+            }
+        }
     }
 
     [Serializable]
@@ -70,9 +281,10 @@ namespace LP.WSC.Micro.StoreFront.DataContract
     {
         [DataMember] public string Type { get; set; }
         [DataMember] public string Value { get; set; }
-        [DataMember] public string PromoDTO { get; set; }
         [DataMember] public string PromotionCode { get; set; }
+        [DataMember] public bool IsMetrics { get; set; }
         [DataMember] public int ExtendedValidity { get; set; }
+        [DataMember] public int Validity { get; set; }
 
     }
     [Serializable]
@@ -159,6 +371,12 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public string Vanity_Name { get; set; }
 
         [DataMember]
+        public decimal DiscountPercentage { get; set; }
+
+        [DataMember]
+        public decimal DiscountAmount { get; set; }
+
+        [DataMember]
         public List<PackagePromotion> Promotions { get; set; }
 
         #endregion Public Properties
@@ -226,6 +444,41 @@ namespace LP.WSC.Micro.StoreFront.DataContract
     }
     [DataContract]
     [Serializable]
+    public class GetSubCategoryByIdResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public int Id { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Name { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string NameKey { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string NameColor { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Description { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string DescriptionKey { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string DescriptionColor { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int Order { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string CTA { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int NumberPfCardForWeb { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public int? Vanity { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int NumberOfCardForApp { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public List<Card> Cards { get; set; }
+
+    }
+    [DataContract]
+    [Serializable]
     public class CategoryListResponse : ReturnResponse
     {
         [DataMember(EmitDefaultValue = false)]
@@ -238,11 +491,22 @@ namespace LP.WSC.Micro.StoreFront.DataContract
     public class MainCategory
     {
         [DataMember(EmitDefaultValue = false)]
+        public int Id { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public string DeepLink { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string Name { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int Order { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string NameKey { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string NameColor { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string Icon { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public List<SubCategory> SubCategoryList { get; set; }
 
@@ -252,13 +516,32 @@ namespace LP.WSC.Micro.StoreFront.DataContract
     public class SubCategory
     {
         [DataMember(EmitDefaultValue = false)]
+        public int Id { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public string Name { get; set; }
         [DataMember(EmitDefaultValue = false)]
+        public string NameKey { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string NameColor { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public string Description { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string DescriptionKey { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string DescriptionColor { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int Order { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string CTA { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int NumberPfCardForWeb { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public int? Vanity { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int NumberOfCardForApp { get; set; }
+
         [DataMember(EmitDefaultValue = false)]
         public List<Card> Cards { get; set; }
 
@@ -267,6 +550,8 @@ namespace LP.WSC.Micro.StoreFront.DataContract
     [Serializable]
     public class Card
     {
+        [DataMember(EmitDefaultValue = false)]
+        public int Id { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int Order { get; set; }
         [DataMember(EmitDefaultValue = false)]
@@ -285,6 +570,13 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public List<CardDetails> CardList { get; set; }
 
     }
+    [DataContract]
+    [Serializable]
+    public class BooleanResult : ReturnResponse
+    {
+       
+
+    }
 
     //[DataContract]
     //[Serializable]
@@ -300,17 +592,25 @@ namespace LP.WSC.Micro.StoreFront.DataContract
     {
 
         [DataMember(EmitDefaultValue = false)]
+        public int Id { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public string Type { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string PlanName { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int ProductCode { get; set; }
-        [DataMember]
+        [DataMember(EmitDefaultValue = false)]
         public string SimType { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string ImageSize { get; set; }
         [DataMember(EmitDefaultValue = false)]
-        public bool WebImage { get; set; }
+        public bool? WebImage { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string ImageKey { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string BannerBackgroundColor { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public List<Details> DigitalServices { get; set; }//PackagePromotion
 
@@ -318,17 +618,25 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public int Order { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string CTA { get; set; }
-        [DataMember]
+        [DataMember(EmitDefaultValue = false)]
         public string ExtraDetails { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string Title { get; set; }
         [DataMember(EmitDefaultValue = false)]
+        public string Title_Key { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public string Description1 { get; set; }
         [DataMember(EmitDefaultValue = false)]
+        public string Description1Key { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public string Description2 { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Description2Key { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public string Number { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public bool? eSIM { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public string PlanType { get; set; }

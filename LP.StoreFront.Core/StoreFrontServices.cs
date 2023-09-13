@@ -95,11 +95,11 @@ namespace LP.Storefront.Core
 
         }
         // Called by SupportTool
-        booleanResult IStoreFrontServices.AddMainCategory(MainCategoryRequest request)
+        AddResponse IStoreFrontServices.AddMainCategory(MainCategoryRequest request)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "AddMainCategory", request } };
-            booleanResult returnParam = new booleanResult();
+            AddResponse returnParam = new AddResponse();
 
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -487,11 +487,11 @@ namespace LP.Storefront.Core
             }
         }
         // Called by SupportTool
-        booleanResult IStoreFrontServices.AddSubCategory(SubCategoryRequest request)
+        AddResponse IStoreFrontServices.AddSubCategory(SubCategoryRequest request)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "AddSubCategory", request } };
-            booleanResult returnParam = new booleanResult();
+            AddResponse returnParam = new AddResponse();
 
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -876,7 +876,7 @@ namespace LP.Storefront.Core
             }
         }
         // called only by support tool
-        booleanResult IStoreFrontServices.AddCard(CardRequest request)
+        AddResponse IStoreFrontServices.AddCard(CardRequest request)
         {
             // for predefined plans
             // we will get the details by calling pre defined service
@@ -886,7 +886,7 @@ namespace LP.Storefront.Core
             // check the duplication
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "request", request } };
-            booleanResult returnParam = new booleanResult();
+            AddResponse returnParam = new AddResponse();
 
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -1429,8 +1429,148 @@ namespace LP.Storefront.Core
                 }
             }
         }
+        GetChannelConfigurationsResponse IStoreFrontServices.GetChannelConfigurations()
+        {
+            // will get channel and brand in the geader
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
+            GetChannelConfigurationsResponse returnParam = new GetChannelConfigurationsResponse();
 
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = StoreFrontOperations.GetChannelConfigurations();
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "SF.GetChannelConfigurations");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
 
+        GetVanityDetailsResponse IStoreFrontServices.GetVanityDetails()
+        {
+            // will get channel and brand in the geader
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
+            GetVanityDetailsResponse returnParam = new GetVanityDetailsResponse();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = StoreFrontOperations.GetVanityDetails();
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "GetVanityDetails");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+        booleanResult IStoreFrontServices.UpdateConfigurations(ConfigurationRequest request)
+        {
+            // will get channel and brand in the geader
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
+            booleanResult returnParam = new booleanResult();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = StoreFrontOperations.UpdateConfigurations(request);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "UpdateConfigurations");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
         GetWebHomePageCardsResponse IStoreFrontServices.GetWebHomePageCards(int brandId)
         {
             // will get channel and brand in the geader
@@ -1478,5 +1618,55 @@ namespace LP.Storefront.Core
                 }
             }
         }
+
+        GetSubCategoryByIdResponse IStoreFrontServices.GetSubCategoryById(int subCategoryId)
+        {
+            // will get channel and brand in the geader
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
+            GetSubCategoryByIdResponse returnParam = new GetSubCategoryByIdResponse();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = StoreFrontOperations.GetSubCategoryById(subCategoryId);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "SF.subCategoryId");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+
     }
 }
