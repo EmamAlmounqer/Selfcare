@@ -385,14 +385,14 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         Promotion promotion = new Promotion();
                         ResultCode priceResultCode;
 
-                        List<OffersDetail> list = db.OffersDetail.ToList();
+                        List<OffersDetail_preprod> list = db.OffersDetail_preprod.ToList();
                         List<PromoCode> PromoCodes = db.PromoCode.ToList();
                         List<CustomersOffers> ApplayedOffer = null;
                         List<PromoForLater> BTLPromotion = null;
                         List<PromotionRequest> Promotions = new List<PromotionRequest>();
                         if (bookednumber != null)
                         {
-                            ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID && x.BookedNumberId == bookednumber.ID).ToList();
+                            ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID && (x.BookedNumberId == bookednumber.ID|| x.BookedNumberId==null)).ToList();
                             BTLPromotion = db.PromoForLater.Where(x => x.RegID == RegID && x.BookedNumberID == bookednumber.ID && x.IsReserved == true).ToList();
                             productCode = Convert.ToInt16(bookednumber.ProductCode);
 
@@ -407,7 +407,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             {
                                 foreach (var promo in ApplayedOffer)
                                 {
-                                    OffersDetail Offerdetails = list.FirstOrDefault(x => x.PromotionId == promo.PromotionId && x.PluginCode == promo.PluginCode);
+                                    OffersDetail_preprod Offerdetails = list.FirstOrDefault(x => x.PromotionId == promo.PromotionId && x.PluginCode == promo.PluginCode);
 
 
 
@@ -521,8 +521,17 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                     {
                                         if (userSelectedPlan.PromotionIDs != null)
                                         {
-
                                             List<string> promolist = (userSelectedPlan.PromotionIDs.ToStringList());
+                                            if (ApplayedOffer != null && ApplayedOffer.Count == 1)
+                                            {
+                                                foreach (var offer in ApplayedOffer)
+                                                {
+                                                    string offre = (offer.PromotionId.ToString() + '_' + offer.PluginCode);
+                                                    if (!(userSelectedPlan.PromotionIDs.Contains(offre)))
+                                                        promolist.Add(offre);
+                                                }
+                                            }
+                                            //List<string> promolist = (userSelectedPlan.PromotionIDs.ToStringList());
                                             List<string> PluginCodes = new List<string>();
                                             foreach (string promo in promolist)
                                             {
@@ -541,7 +550,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                             if (p.FreePlan != null && p.FreePlan.IsOptional && (PluginCodes.Contains(p.PluginCode) || string.IsNullOrEmpty(PluginCodes.FirstOrDefault()) || p.PluginCode == null))
                                             {
 
-                                                if (userSelectedPlan.PromotionIDs.Contains(p.PromotionId + "_" + p.PluginCode))
+                                                if (promolist.Contains(p.PromotionId + "_" + p.PluginCode))
                                                 {
                                                     result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
                                                 }
@@ -561,6 +570,44 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                                 OffersDetail _offersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == 25);
                                                 if (_offersDetail != null)
                                                     result.PlanPromotions.FirstOrDefault(x => x.PromotionCode == "25_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
+                                            }
+                                        }
+                                        else if (ApplayedOffer != null && ApplayedOffer.Count == 1)
+                                        {
+
+                                            var PromoDetails = list.FirstOrDefault(x => x.PromotionId == ApplayedOffer.FirstOrDefault().PromotionId);
+                                            if (PromoDetails != null)
+                                            {
+                                                if (p.FreePlan != null && p.FreePlan.IsOptional && (string.IsNullOrEmpty(PromoDetails.PluginCode) || (!string.IsNullOrEmpty(p.PluginCode) && PromoDetails.PluginCode.Contains(p.PluginCode)) || p.PluginCode == null) && PromoDetails.PromotionId == p.PromotionId)
+                                                {
+                                                    //if(!userSelectedPlan.PromotionIDs.Contains(p.PromotionId + "_" + p.PluginCode))
+                                                    //{
+                                                    //    IsSelected = "false";
+                                                    //}
+                                                    //else
+                                                    //{
+                                                    //    IsSelected = "true";
+                                                    //}
+                                                    //if (userSelectedPlan.PromotionIDs.Contains(p.PromotionId + "_" + p.PluginCode))
+                                                    //{
+                                                    result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode, ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0 });
+                                                    //}
+                                                    if (userSelectedPlan.PromotionIDs == null)
+                                                        userSelectedPlan.PromotionIDs = PromoDetails.PromotionId + "_" + PromoDetails.PluginCode;
+                                                    db.SaveChanges();
+                                                }
+                                                else if (p.FreePlan != null && !p.FreePlan.IsOptional)
+                                                {
+                                                    result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode, ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0 });
+                                                }
+
+                                                if (result.PlanPromotions.FirstOrDefault(x => x.PromotionCode == "25_") != null)
+                                                {
+                                                    OffersDetail _offersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == 25);
+                                                    if (_offersDetail != null)
+                                                        result.PlanPromotions.FirstOrDefault(x => x.PromotionCode == "25_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
+                                                }
+
                                             }
                                         }
                                         else
