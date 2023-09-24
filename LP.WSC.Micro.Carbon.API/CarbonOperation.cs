@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.Carbon.API
         {
             CarbonDetailsResponse Response = new CarbonDetailsResponse();
             ResponseCode responseCode;
-            Core.POPlanServices.ResultCode StatusresultCode;
+            Core.POPlanServices.ResultCode  StatusresultCode;
             Core.POPlanServices.ResultCode CostresultCode;
             Booked_Numbers NumbersDetails = new Booked_Numbers();
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)

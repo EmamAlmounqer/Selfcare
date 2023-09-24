@@ -2236,11 +2236,11 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
         #endregion
-        public booleanResult ReplaceNumberForMNP(string TempMSISDN, string MNPMSISDN, string Email)
+        public booleanResult ReplaceNumberForMNP(string OldMSISDN, string NewMSISDN, string Email, bool IsPortIn )
         {
             booleanResult Response = new booleanResult();
             ExternalApis CheckExistingEmailObj = new ExternalApis();
-            bool result = CheckExistingEmailObj.ReplaceNumberForMNP(TempMSISDN, MNPMSISDN, Email);
+            bool result = CheckExistingEmailObj.ReplaceNumberForMNP(OldMSISDN, NewMSISDN, Email, IsPortIn);
             Response.Response = result ? (new ValidationMsg())[ResponseCode.Success].Result : (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }

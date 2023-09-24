@@ -2262,7 +2262,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         //AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                         if (ListIDs.Contains((int)eServiceType.ANGHAMI))
                         {
-                            AvailableAngamiService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.ANGHAMI }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            AvailableAngamiService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.ANGHAMI }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { IsKuwait ? eServiceChargingType.NonRenewableBundle : eServiceChargingType.StandaloneRenewable } }, out resultCode);
                             foreach (Service AngamiService in AvailableAngamiService)
                             {
                                 if (contentSubscriptionStatus.IsEligibleForTrialPeriod != false)
@@ -2278,7 +2278,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
                         if (ListIDs.Contains((int)eServiceType.STARZPLAY))
                         {
-                            AvailableSTARZPLAYService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.STARZPLAY }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            AvailableSTARZPLAYService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.STARZPLAY }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { IsKuwait ? eServiceChargingType.NonRenewableBundle : eServiceChargingType.StandaloneRenewable } }, out resultCode);
                             foreach (var STARZPLAY in AvailableSTARZPLAYService)
                             {
                                 AvailableService.Add(STARZPLAY);
@@ -2288,7 +2288,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         if (ListIDs.Contains((int)eServiceType.OSN))
                         {
-                            AvailableOSNService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.OSN }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            AvailableOSNService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.OSN }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { IsKuwait ? eServiceChargingType.NonRenewableBundle : eServiceChargingType.StandaloneRenewable } }, out resultCode);
                             foreach (var OSN in AvailableOSNService)
                             {
                                 AvailableService.Add(OSN);
@@ -2299,7 +2299,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         if (ListIDs.Contains((int)eServiceType.UFC))
                         {
-                            AvailableUFCService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.UFC }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            AvailableUFCService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.UFC }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { IsKuwait ? eServiceChargingType.NonRenewableBundle : eServiceChargingType.StandaloneRenewable } }, out resultCode);
                             foreach (var UFC in AvailableUFCService)
                             {
                                 AvailableService.Add(UFC);
@@ -2309,7 +2309,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         if (ListIDs.Contains((int)eServiceType.Discovery))
                         {
-                            AvailableDiscoveryService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.Discovery }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            AvailableDiscoveryService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.Discovery }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { IsKuwait ? eServiceChargingType.NonRenewableBundle : eServiceChargingType.StandaloneRenewable } }, out resultCode);
                             foreach (var Discovery in AvailableDiscoveryService)
                             {
                                 AvailableService.Add(Discovery);
@@ -2319,7 +2319,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         if (ListIDs.Contains((int)eServiceType.BluTV))
                         {
-                            AvailableBluTVService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.BluTV }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            AvailableBluTVService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.BluTV }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { IsKuwait ? eServiceChargingType.NonRenewableBundle : eServiceChargingType.StandaloneRenewable } }, out resultCode);
                             foreach (var BluTV in AvailableBluTVService)
                             {
                                 AvailableService.Add(BluTV);

@@ -20,6 +20,7 @@ namespace LP.Micro.RewardEngine
     {
         private static int upperBoundOfRandomNumber = Convert.ToInt32(ConfigurationManager.AppSettings.Get("UpperBoundOfRandomNumber"));
         private static int lowerBoundOfRandomNumber = Convert.ToInt32(ConfigurationManager.AppSettings.Get("LowerBoundOfRandomNumber"));
+        private static int ProductCode = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ProductCode"));
 
         private static int PeriodToCheckRedeemPromoInHours = Convert.ToInt32(ConfigurationManager.AppSettings.Get("PeriodToCheckRedeemPromoInHours"));
 
@@ -95,7 +96,7 @@ namespace LP.Micro.RewardEngine
 
             using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
             {
-                RewardList.ForEach(x => x.RewardValue = client.EvaluatePromotion(1, (int)x.PromoId, x.PluginCode, MSISDN,null,null)?.PromotionDTO?.Value?.Replace("_","-"));
+                RewardList.ForEach(x => x.RewardValue = client.EvaluatePromotion(ProductCode, (int)x.PromoId, x.PluginCode, MSISDN,null,null)?.PromotionDTO?.Value?.Replace("_","-"));
                
                 // var AddPromoresult = client.RedeemPromotion(1, rewardChance.RewardSlice.PromoID ?? 0, rewardChance.RewardSlice.PluginCode, MSISDN, null, null);
                 //returnParam.PromotionDetails = JsonConvert.DeserializeObject<PromotionDTO>(AddPromoresult.PromotionDTO.Value);

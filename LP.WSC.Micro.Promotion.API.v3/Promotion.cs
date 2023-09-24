@@ -165,7 +165,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                         if (MSISDN != null && !string.IsNullOrEmpty(MSISDN) && bookednumber.BookingStatus == 1 && promocode.IsMGM != true)
                         {
                             var CustomerSubscripthioninfo = POclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                            if (promocode.ExtraPromoCode != null)
+                            if (promocode.ExtraPromoCode != null && promocode.ExtraPromoCode.Count > 0)
                             {
 
                                 if (resultCode.ErrorCode == "000" && CustomerSubscripthioninfo != null)

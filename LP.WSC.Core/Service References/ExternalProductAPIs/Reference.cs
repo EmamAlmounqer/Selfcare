@@ -5554,6 +5554,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PAYGRate> PAYGRatesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RoamingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5662,6 +5665,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((object.ReferenceEquals(this.NameField, value) != true)) {
                     this.NameField = value;
                     this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PAYGRate> PAYGRates {
+            get {
+                return this.PAYGRatesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PAYGRatesField, value) != true)) {
+                    this.PAYGRatesField = value;
+                    this.RaisePropertyChanged("PAYGRates");
                 }
             }
         }

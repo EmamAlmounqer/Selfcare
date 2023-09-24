@@ -33,6 +33,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
         private static string sematiPassword = ConfigurationManager.AppSettings["sematiPassword"];
         private static List<string> OTPVerificationSkippedTypes = (ConfigurationManager.AppSettings["OTPVerificationSkippedTypes"]).ToStringList();
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
+        private static bool EnableTahaqoq = Convert.ToBoolean(ConfigurationManager.AppSettings["EnableTahaqoq"]);
 
         public NationalitiesResponse GetNationalities(string IdType)
         {
@@ -169,7 +170,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
             bool CheckEligibilityAgain = true;
             string UserSessionId = (string)HttpClientContext.Get("APISessionId");
             CheckEligibilityV2Response Result = new CheckEligibilityV2Response();
-            ContactNumber= ContactNumber.Replace(" ", "");
+            ContactNumber = ContactNumber.Replace(" ", "");
             using (WSCEntities db = new WSCEntities())
             {
                 try
@@ -201,7 +202,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                 UserRegistration.CustomerEligibililty.NationalityID = NationalityID;
                                 UserRegistration.CustomerEligibililty.CityID = CityId;
                             }
-                            else if(IDNumber != UserRegistration.CustomerEligibililty.IDNumber)
+                            else if (IDNumber != UserRegistration.CustomerEligibililty.IDNumber)
                             {
                                 UserRegistration.CustomerEligibililty.IDNumber = IDNumber;
                                 UserRegistration.CustomerEligibililty.IDType = IDType;
@@ -221,7 +222,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
 
                             try
                             {
-                                if (CheckEligibilityAgain)
+                                if (CheckEligibilityAgain || !EnableTahaqoq)
                                 {
                                     if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
                                     {
@@ -252,7 +253,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
 
                                 //-------------------Add Tahaqoq Valedation on the Customer Contact number -----------------------
 
-                                if (checkEligibility.IsEligible || CheckEligibilityAgain == false)
+                                if (EnableTahaqoq && (checkEligibility.IsEligible || CheckEligibilityAgain == false))
                                 {
                                     if (CheckEligibilityAgain == false)
                                     {
@@ -403,7 +404,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                                     RegId = UserRegidInt
                                                 };
                                                 db.CNCounterOfRetry.Add(CNCounterOfRetry);
-                                             
+
                                                 ContactNumberValidation _contactNumberDetails = new ContactNumberValidation();
                                                 _contactNumberDetails.ContactNumber = ContactNumber;
                                                 _contactNumberDetails.RegId = UserRegidInt;
@@ -435,6 +436,11 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
 
                                     }
 
+                                }
+                                else if (!EnableTahaqoq)
+                                {
+                                    Result.IsEligible = checkEligibility.IsEligible;
+                                    Result.OTPNeeded = checkEligibility.IsEligible;
                                 }
 
                                 //-------------------Add Tahaqoq valedation on teh customer Contact number -----------------------

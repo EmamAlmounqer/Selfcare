@@ -72,7 +72,7 @@ namespace DMSIntegration
             model.Base64 = item.Base64;
             model.Description = item.Description;
             model.FileName = item.FileName;
-            model.Tags = null;
+            model.Tags = item.Tags;
             model.Extention = item.Extention;
             return model;
         }
