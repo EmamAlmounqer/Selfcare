@@ -497,6 +497,8 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         [DataMember(EmitDefaultValue = false)]
         public string Name { get; set; }
         [DataMember(EmitDefaultValue = false)]
+        public bool DisplayInChangePlan { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public int Order { get; set; }
 
         [DataMember(EmitDefaultValue = false)]

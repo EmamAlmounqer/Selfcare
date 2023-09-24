@@ -1700,6 +1700,7 @@ namespace LP.Storefront.Core
                     Icon = string.Format(_mainIconKey, x.Main_Id.Value),
                     BrandId = x.Main_BrandId.Value,
                     DisplayInStoreFront = x.Main_DisplayInStoreFront.Value,
+                    DisplayInChangePlan = x.Main_DisplayInChangePlan.Value,
                     IsHidden = x.Main_IsHidden.Value,
                     DeletionDate = x.Main_DeletionDate,
                     IsDeleted = x.Main_IsDeleted.Value,
@@ -1885,6 +1886,7 @@ namespace LP.Storefront.Core
                     Shape = x.Cards.CardShapes.Shape,
                     CardList = x.Cards.CardDetails.Select(q => new CardDetail()
                     {
+                        Id = q.Id,
                         ImageKey = string.Format(_cardDetail_ImageKey, q.Id),
                         BannerBackgroundColor = x.Cards.CardShapId == (int)VirginCardShapes.SingleBanner || x.Cards.CardShapId == (int)FriendiCardShapes.SingleBanner ? string.Format(_cardDetail_BannerBackground, q.Id) : null,
                         DiscountedAmount = q.DiscountedAmount.HasValue ? q.DiscountedAmount : null,
