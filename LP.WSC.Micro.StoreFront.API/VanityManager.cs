@@ -183,9 +183,7 @@ namespace LP.WSC.Micro.StoreFront.API
 
                                         }
 
-
-
-                                        else
+                                        else if (promoDetails!=null)
                                         {
                                             try
                                             {

@@ -267,5 +267,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<PromotionalAds_Preprod> PromotionalAds_Preprod { get; set; }
         public virtual DbSet<UsersAppRate> UsersAppRate { get; set; }
         public virtual DbSet<UsersAppRatingTransactions> UsersAppRatingTransactions { get; set; }
+        public virtual DbSet<AvailableEventParams> AvailableEventParams { get; set; }
     }
 }

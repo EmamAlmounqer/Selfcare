@@ -74,6 +74,9 @@
     <Compile Include="ChannelsConfiguration.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CTAValues.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="DigitalServices.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
@@ -126,6 +129,30 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>SFModel.edmx</DependentUpon>
     </Compile>
+    <Compile Include="StoreFrontTree1_Result.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StoreFrontTree2_Result.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StoreFrontTree3_Result.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StoreFrontTree4_Result.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StoreFrontTree5_Result.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StoreFrontTree_Result.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StoreFrontTree_Result1.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StoreFrontTree_Result2.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="SubCategories.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
@@ -133,6 +160,12 @@
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Systems.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TreeItems.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VanityDetails.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
   </ItemGroup>
