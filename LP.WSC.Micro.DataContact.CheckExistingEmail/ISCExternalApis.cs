@@ -254,6 +254,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         GetCustomerContactNumberResponse GetCustomerContactNumber(string MSISDN);
 
         [OperationContract]
-        booleanResult ReplaceNumberForMNP(string TempMSISDN, string MNPMSISDN,string Email);
+        booleanResult ReplaceNumber(string OldMSISDN, string NewMSISDN,string Email, bool IsPortIn);
     }
 }

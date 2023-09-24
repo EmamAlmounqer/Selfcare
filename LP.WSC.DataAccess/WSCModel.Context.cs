@@ -170,7 +170,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<PromoEligibilityType> PromoEligibilityType { get; set; }
         public virtual DbSet<PromoForLater> PromoForLater { get; set; }
         public virtual DbSet<PromoStatus> PromoStatus { get; set; }
-        public virtual DbSet<PromotionalAds> PromotionalAds { get; set; }
         public virtual DbSet<PromotionDenominations> PromotionDenominations { get; set; }
         public virtual DbSet<PromotionHistory> PromotionHistory { get; set; }
         public virtual DbSet<PromotionType> PromotionType { get; set; }
@@ -242,9 +241,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<WSCAPISession> WSCAPISession { get; set; }
         public virtual DbSet<WSCAPIUsers> WSCAPIUsers { get; set; }
         public virtual DbSet<WSCSession> WSCSession { get; set; }
-        public virtual DbSet<WSCSession_Backup> WSCSession_Backup { get; set; }
         public virtual DbSet<WSCSessionData> WSCSessionData { get; set; }
-        public virtual DbSet<WSCSessionData_Backup> WSCSessionData_Backup { get; set; }
         public virtual DbSet<ActivationNumbers_BK> ActivationNumbers_BK { get; set; }
         public virtual DbSet<AuditLogBackUp> AuditLogBackUp { get; set; }
         public virtual DbSet<connected> connected { get; set; }
@@ -260,11 +257,15 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AvailableEventsLookUps> AvailableEventsLookUps { get; set; }
         public virtual DbSet<ExtraPromoCode> ExtraPromoCode { get; set; }
         public virtual DbSet<PromoCode> PromoCode { get; set; }
-        public virtual DbSet<AvailableEventsLookUps_Preprod> AvailableEventsLookUps_Preprod { get; set; }
-        public virtual DbSet<PromotionalAds_Preprod> PromotionalAds_Preprod { get; set; }
-        public virtual DbSet<ProAdsParams_Preprod> ProAdsParams_Preprod { get; set; }
         public virtual DbSet<DealerAppReservePromo> DealerAppReservePromo { get; set; }
+        public virtual DbSet<PromotionalAds> PromotionalAds { get; set; }
+        public virtual DbSet<AvailableEventParams> AvailableEventParams { get; set; }
+        public virtual DbSet<AvailableEventsLookUps_Preprod> AvailableEventsLookUps_Preprod { get; set; }
         public virtual DbSet<CNCounterOfRetry> CNCounterOfRetry { get; set; }
         public virtual DbSet<ContactNumberValidation> ContactNumberValidation { get; set; }
+        public virtual DbSet<ProAdsParams_Preprod> ProAdsParams_Preprod { get; set; }
+        public virtual DbSet<PromotionalAds_Preprod> PromotionalAds_Preprod { get; set; }
+        public virtual DbSet<UsersAppRate> UsersAppRate { get; set; }
+        public virtual DbSet<UsersAppRatingTransactions> UsersAppRatingTransactions { get; set; }
     }
 }

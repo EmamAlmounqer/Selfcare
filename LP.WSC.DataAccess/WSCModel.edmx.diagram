@@ -17,7 +17,6 @@
         <EntityTypeShape EntityType="WSCModel.Registrations_bkp_5_July" Width="1.5" PointX="30.75" PointY="6.75" />
         <AssociationConnector Association="WSCModel.FK_ActionParamsMap_ActionParamsMap" />
         <EntityTypeShape EntityType="WSCModel.WSCSession_Backup" Width="1.5" PointX="1.375" PointY="1.125" />
-        <EntityTypeShape EntityType="WSCModel.WSCSessionData_Backup" Width="1.5" PointX="3.625" PointY="1.25" />
         <AssociationConnector Association="WSCModel.FK_WSCSession_WSCSession2" />
         <AssociationConnector Association="WSCModel.FK_WSCSessionData_WSCSessionData2" />
         <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoDiscount" />
@@ -168,7 +167,6 @@
         <EntityTypeShape EntityType="WSCModel.PromoEligibilityType" Width="1.5" PointX="8.375" PointY="6.375" />
         <EntityTypeShape EntityType="WSCModel.PromoForLater" Width="1.5" PointX="28.375" PointY="14" />
         <EntityTypeShape EntityType="WSCModel.PromoStatus" Width="1.5" PointX="28.375" PointY="18" />
-        <EntityTypeShape EntityType="WSCModel.PromotionalAds" Width="1.5" PointX="12.625" PointY="60.5" />
         <EntityTypeShape EntityType="WSCModel.PromotionDenominations" Width="1.5" PointX="28.375" PointY="21" />
         <EntityTypeShape EntityType="WSCModel.PromotionHistory" Width="1.5" PointX="28.375" PointY="25" />
         <EntityTypeShape EntityType="WSCModel.PromotionType" Width="1.5" PointX="6.375" PointY="1" />
@@ -285,7 +283,6 @@
         <AssociationConnector Association="WSCModel.FK_SubscribeBilling_CreditCardRegistration" />
         <AssociationConnector Association="WSCModel.FK_PostPaidBillPayments_CRM_LogTransaction" />
         <AssociationConnector Association="WSCModel.FK_SubscribeBillingTransaction_CRM_LogTransaction" />
-        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1" />
         <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_Registration" />
         <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Registration" />
         <AssociationConnector Association="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" />
@@ -336,7 +333,6 @@
         <AssociationConnector Association="WSCModel.FK_SubscribBillingTransaction_PaymentTransactions" />
         <AssociationConnector Association="WSCModel.FK_PlanTransactionHistory_Registration" />
         <AssociationConnector Association="WSCModel.FK_PayPostPaidBillLog_RechargServicestatus" />
-        <AssociationConnector Association="WSCModel.FK_ProAdsParams_PromotionalAds" />
         <AssociationConnector Association="WSCModel.FK_ProductSelling_Product" />
         <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoDiscount" />
         <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoEligibilityType" />
@@ -389,7 +385,6 @@
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; 1a38c5424d91725b6c2fc12dd181fd3140cd20b9
 =======
         <AssociationConnector Association="WSCModel.FK_WSCSession_WSCSession" />
-        <AssociationConnector Association="WSCModel.FK_WSCSessionData_WSCSessionData" />
         <EntityTypeShape EntityType="WSCModel.AvailableEventsLookUps" Width="1.5" PointX="12.75" PointY="3.125" />
         <AssociationConnector Association="WSCModel.FK_Registration_Registration" />
         <AssociationConnector Association="WSCModel.FK_Registration_Registration1" />
@@ -408,16 +403,11 @@
         <AssociationConnector Association="WSCModel.FK_CustomerPromoCodes_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_ExtraPromoCode_PromoCode1" />
         <AssociationConnector Association="WSCModel.FK_PromoCode_PromoCode" />
-        <EntityTypeShape EntityType="WSCModel.AvailableEventsLookUps_Preprod" Width="1.5" PointX="0.65955851630287177" PointY="30.615973918985564" />
-        <EntityTypeShape EntityType="WSCModel.PromotionalAds_Preprod" Width="1.5" PointX="9.2183169262569" PointY="31.921541616284074" />
-        <EntityTypeShape EntityType="WSCModel.ProAdsParams_Preprod" Width="1.5" PointX="2.7457827342421668" PointY="23.179858605926789" />
-        <AssociationConnector Association="WSCModel.FK_ProAdsParamsPreprod_PromotionalAdsPreprod" />
         <EntityTypeShape EntityType="WSCModel.DealerAppReservePromo" Width="1.5" PointX="4.0337240267702024" PointY="9.1735620988409785" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_BookingStatus" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_City" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_IDType" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Nationality" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ReservationStatus" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Salutation" />
         <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoCode" />
@@ -426,10 +416,26 @@
         <AssociationConnector Association="WSCModel.FK_Registration_Registration" />
         <AssociationConnector Association="WSCModel.FK_Registration_Registration1" />
         <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoEligibilityType1" />
-        <EntityTypeShape EntityType="WSCModel.CNCounterOfRetry" Width="1.5" PointX="9.4016590944499043" PointY="17.353193231557121" />
+        <EntityTypeShape EntityType="WSCModel.PromotionalAds" Width="1.5" PointX="8.10918699210006" PointY="29.444330303670991" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1" />
+        <AssociationConnector Association="WSCModel.FK_ProAdsParams_PromotionalAds" />
+        <EntityTypeShape EntityType="WSCModel.AvailableEventsLookUps_Preprod" Width="1.5" PointX="11.612190099252477" PointY="25.852029678342877" />
+        <EntityTypeShape EntityType="WSCModel.CNCounterOfRetry" Width="1.5" PointX="2.5492831797102853" PointY="15.677913419752342" />
+        <EntityTypeShape EntityType="WSCModel.ContactNumberValidation" Width="1.5" PointX="1.9324176525382408" PointY="6.9982382687731821" />
+        <EntityTypeShape EntityType="WSCModel.ProAdsParams_Preprod" Width="1.5" PointX="11.234881415606887" PointY="12.305685063966404" />
+        <EntityTypeShape EntityType="WSCModel.PromotionalAds_Preprod" Width="1.5" PointX="2.3485355481265744" PointY="30.646807833875904" />
         <AssociationConnector Association="WSCModel.FK_CNCounterOfRetry_CNCounterOfRetry" />
-        <EntityTypeShape EntityType="WSCModel.ContactNumberValidation" Width="1.5" PointX="9.1503830203555445" PointY="12.306015720733448" />
         <AssociationConnector Association="WSCModel.FK_ContactNumberValidation_CNCounterOfRetry" />
+        <AssociationConnector Association="WSCModel.FK_ProAdsParamsPreprod_PromotionalAdsPreprod" />
+        <EntityTypeShape EntityType="WSCModel.UsersAppRate" Width="1.5" PointX="4.9572162688510568" PointY="10.477599148860946" />
+        <EntityTypeShape EntityType="WSCModel.UsersAppRatingTransactions" Width="1.5" PointX="3.2912310153670754" PointY="23.129204909843022" />
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -443,6 +449,102 @@
         
         
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
         &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
         &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
         &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677

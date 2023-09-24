@@ -98,13 +98,29 @@
     <Content Include="Connected Services\PromotionService\LP.Micro.RewardEngine.PromotionService.PromotionDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Connected Services\PromotionService\PromotionService.disco" />
     <None Include="Connected Services\PromotionService\configuration91.svcinfo" />
     <None Include="Connected Services\PromotionService\configuration.svcinfo" />
+    <None Include="Connected Services\PromotionService\PromotionService1.wsdl" />
+    <None Include="Connected Services\PromotionService\PromotionService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService51.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService52.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService53.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PromotionService\PromotionService54.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\PromotionService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\PromotionService\PromotionService1.disco" />
     <Content Include="Properties\DataSources\VMSA.Common.ErrorHandling.ResultCode.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.BookingsResponse.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.ProductsResponse.datasource" />
@@ -114,22 +130,6 @@
     <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.TripInformationResponse.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.activateOrderResult.datasource" />
     <Content Include="packages.config" />
-    <None Include="Connected Services\PromotionService\PromotionService.wsdl" />
-    <None Include="Connected Services\PromotionService\PromotionService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PromotionService\PromotionService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PromotionService\PromotionService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PromotionService\PromotionService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PromotionService\PromotionService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <Content Include="Properties\DataSources\LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource" />
     <None Include="Properties\PublishProfiles\ExternalApis.pubxml" />

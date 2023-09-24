@@ -2463,14 +2463,14 @@ namespace LP.WSC.Core.Utilites
                                 }
                                 break;
 
-                            case (int)FlowStatusFlags.Tahaqoq_Reached_max_number_of_retries:
-                                if (SimActivated == true && IsKSA==true)
-                                    break;
-                                else if (db.ContactNumberValidation.FirstOrDefault(x=>x.RegId == RegId)!=null && db.ContactNumberValidation.FirstOrDefault(x => x.RegId == RegId).CNCounterOfRetry.CountOfRetry >= NumberOfRetries)
-                                    flowStatusFlags.Add(item.FlagsName, true);
-                                else
-                                    flowStatusFlags.Add(item.FlagsName, false);
-                                break;
+                            //case (int)FlowStatusFlags.Tahaqoq_Reached_max_number_of_retries:
+                            //    if (SimActivated == true && IsKSA==true)
+                            //        break;
+                            //    else if (db.ContactNumberValidation.FirstOrDefault(x=>x.RegId == RegId)!=null && db.ContactNumberValidation.FirstOrDefault(x => x.RegId == RegId).CNCounterOfRetry.CountOfRetry >= NumberOfRetries)
+                            //        flowStatusFlags.Add(item.FlagsName, true);
+                            //    else
+                            //        flowStatusFlags.Add(item.FlagsName, false);
+                            //    break;
 
 
                             default:

@@ -19,16 +19,16 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="PromotionService.disco" MetadataType="Disco" ID="3eeb320a-e127-4cdb-8fd2-25b7a0f0e348" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?disco" />
-    <MetadataFile FileName="PromotionService.wsdl" MetadataType="Wsdl" ID="e395f33d-113a-48e3-8625-e8170457dc3e" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?wsdl" />
-    <MetadataFile FileName="PromotionService.xsd" MetadataType="Schema" ID="20ec9cd0-de43-4a98-b029-d60726e869ce" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?xsd=xsd3" />
-    <MetadataFile FileName="PromotionService1.xsd" MetadataType="Schema" ID="b8504270-7fb8-4101-9799-6faefb7c316f" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?xsd=xsd1" />
-    <MetadataFile FileName="PromotionService2.xsd" MetadataType="Schema" ID="ba2bfee4-12a7-439d-a8a4-b8a96fe5996b" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?xsd=xsd4" />
-    <MetadataFile FileName="PromotionService3.xsd" MetadataType="Schema" ID="8f93751c-dd72-4bd7-be4d-dfef4cf2210f" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?xsd=xsd2" />
-    <MetadataFile FileName="PromotionService4.xsd" MetadataType="Schema" ID="f1cc4bab-8209-479e-bb78-9b783aff1033" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?xsd=xsd0" />
+    <MetadataFile FileName="PromotionService5.xsd" MetadataType="Schema" ID="11a0309c-f7f3-43b7-bdcb-5213f8556b26" SourceId="1" SourceUrl="http://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc?xsd=xsd2" />
+    <MetadataFile FileName="PromotionService1.disco" MetadataType="Disco" ID="2f712311-e59c-4fe5-ad5a-c1b90c5f28b9" SourceId="1" SourceUrl="http://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc?disco" />
+    <MetadataFile FileName="PromotionService51.xsd" MetadataType="Schema" ID="2acf6962-e051-4dfd-ad08-f6bbd21afa95" SourceId="1" SourceUrl="http://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc?xsd=xsd4" />
+    <MetadataFile FileName="PromotionService1.wsdl" MetadataType="Wsdl" ID="7c233b8d-05cb-487e-9dc1-8a24233042e7" SourceId="1" SourceUrl="http://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc?wsdl" />
+    <MetadataFile FileName="PromotionService52.xsd" MetadataType="Schema" ID="21ab4992-064f-4e86-ba18-d5eb8952d179" SourceId="1" SourceUrl="http://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc?xsd=xsd0" />
+    <MetadataFile FileName="PromotionService53.xsd" MetadataType="Schema" ID="45534c5e-38ad-4a21-8a45-d06bc05324c8" SourceId="1" SourceUrl="http://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc?xsd=xsd1" />
+    <MetadataFile FileName="PromotionService54.xsd" MetadataType="Schema" ID="f31b36a0-c2ab-45bf-9080-b717f4942cf7" SourceId="1" SourceUrl="http://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc?xsd=xsd3" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

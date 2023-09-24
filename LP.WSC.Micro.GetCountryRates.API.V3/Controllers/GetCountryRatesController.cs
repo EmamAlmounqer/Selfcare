@@ -114,12 +114,6 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3.Controllers
                     return returnParam;
                 }
             }
-        }
-
-
-
-       
-
-
+        }    
     }
 }

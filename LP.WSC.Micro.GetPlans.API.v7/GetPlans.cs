@@ -429,7 +429,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         Freeservices.PriceVATExc = 0;
                                         Freeservices.VATPercentage = 0;
                                         Freeservices.ValidityInDays = freeService.DurationInDays;
-                                        Freeservices.Value = Promo.IsFreeVolumePlan ? Convert.ToDecimal(Promo.FreeVolumeValue) : Freeservices.Type.ToUpper() == "AIRTIME" ? Convert.ToDecimal(freeService.InitialValue) / 100 : freeService.InitialValue;
+                                        Freeservices.Value = Promo.IsFreeVolumePlan ? Convert.ToDecimal(Promo.FreePlan.Value) : Freeservices.Type.ToUpper() == "AIRTIME" ? Convert.ToDecimal(freeService.InitialValue) / 100 : freeService.InitialValue;
                                         Freeservices.Unit = UnitMaping(freeService.Unit);
                                         Freeservices.CountryCode = null;
                                         Freeservices.ChargingType = eServiceChargingType.Promotion.ToString();//Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), _freePlanService.Type);
@@ -1099,7 +1099,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
                 else
                     responseCode = "-1";
-                return result;
+            return result;
             }
 
         }

@@ -108,7 +108,7 @@ namespace LP.WSC.Micro.Family.V3
                                                     response = client.Execute(request);
                                                     ReservationResponse Reserveresult = JsonConvert.DeserializeObject<ReservationResponse>(response.Content);
 
-                                                    oCustomerAgeRange= db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == MainRegId);
+                                                    oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == MainRegId);
 
                                                     //----------------Reserve 5G Numbers -----------------------------------------//
                                                 }
@@ -341,7 +341,7 @@ namespace LP.WSC.Micro.Family.V3
                                         BookedNumberId = ChildNumber?.ID
                                     };
                                     db.UserSelectedPlan.Add(UserSelectedPlanobj);
-                                    ChildNumber.ProductCode = productCode;
+                                    if (ChildNumber != null) ChildNumber.ProductCode = productCode;
                                     db.SaveChanges();
                                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
@@ -587,18 +587,18 @@ namespace LP.WSC.Micro.Family.V3
                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
                         //-----add new check for number product code -------------------
-                       
+
                         if (oCustomerAgeRange.Booked_Numbers != null)
                         {
                             if (oCustomerAgeRange.Booked_Numbers.ReservationStatus == 1 || oCustomerAgeRange.Booked_Numbers.ReservationStatus == 3)
                             {
                                 oCustomerAgeRange.Booked_Numbers.ProductCode = productCode;
 
-                                UserSelectedPlan oUserSelectedPlan = db.UserSelectedPlan.OrderByDescending(x=>x.CreationDate).FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId);
+                                UserSelectedPlan oUserSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId);
                                 if (oUserSelectedPlan.BookedNumberId == null || oUserSelectedPlan.BookedNumberId == 0)
                                     oUserSelectedPlan.BookedNumberId = oCustomerAgeRange.Booked_Numbers.ID;
                             }
-                           
+
 
                             db.SaveChanges();
                         }

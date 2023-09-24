@@ -945,6 +945,7 @@ namespace DocumentsGenerator
                     Base64 = Convert.ToBase64String(returnDataBytes),
                     Description = "AccountStatement-email=" + accountStatementData.Email + ", PhoneNumber=" + accountStatementData.MSISDN + "," + accountStatementData.StartDate.ToString("yyyyMMdd"),
                     FileName = _filename + "_" + accountStatementData.MSISDN + "_" + accountStatementData.StartDate.ToString("yyyyMMdd"),
+                    Tags = new string[] { "AccountStatement" },
                     Extention = "PDF"
                 };
                 DocumentDetails documentdetails = DMSWrapper.PostDocument(DMSContractobj);

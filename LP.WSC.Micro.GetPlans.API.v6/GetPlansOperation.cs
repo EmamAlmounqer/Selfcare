@@ -429,7 +429,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         if (contentSubscriptionStatus.SubscriptionDate == null || contentSubscriptionStatus.ExpiryDate == null)
                         {
-                            if (contentSubscriptionStatus.IsEligibleForTrialPeriod)
+                            if (contentSubscriptionStatus.IsEligibleForTrialPeriod && contentSubscriptionStatus.IsAvaiableAsPackPromotion)
                             {
                                 var availablePlans = client.GetServices(new ServiceRequest { ServiceTypes = serviceType, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.StandaloneRenewable }, MSISDN = MSISDN }, out resultCode);
                                 if (availablePlans.Count > 0)

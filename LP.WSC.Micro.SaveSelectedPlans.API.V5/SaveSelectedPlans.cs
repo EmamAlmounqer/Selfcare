@@ -234,7 +234,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
                     if (!Is5G && bookedNumberId != 0)
                     {
                         NumberResponse numberDetails = NobillCommunicator.NumberBookingAPIs.GetNumberDetails(booked_number.BookedNumber);
-                        if (numberDetails.Number.Category == FiveGCategory && productcategoryfor5G.Contains(booked_number.ProductCode))
+                        if (numberDetails != null && numberDetails.Number  != null && numberDetails.Number.Category == FiveGCategory && productcategoryfor5G.Contains(booked_number.ProductCode))
                         {
                             responseCode = NobillCommunicator.NumberBookingAPIs.UnReserveNumber(booked_number.BookedNumber);
                             if (responseCode == 0)

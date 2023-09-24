@@ -17,6 +17,8 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
     public class GetCountryRatesResponse : ReturnResponse
     {
         [DataMember]
+        public string Operator { get; set; }
+        [DataMember]
         public string CountryCode { get; set; }
         [DataMember]
         public string CountryCodeISO2 { get; set; }
@@ -100,6 +102,8 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
     [DataContract]
     public class Outgoingcallrates
     {
+        //[DataMember]
+        //public string Operator { set; get; }
         [DataMember]
         public Price CallsPrice { set; get; }
 
@@ -435,5 +439,75 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
     {
         public GetCountryRatesResponse GetCountryRatesResponse { get; set; }
         public Int32 CacheTimestamp { get; set; }
+    }
+
+    public class GetCountriesRatesv4Response : ReturnResponse
+    {
+        [DataMember]
+        public List<GetCountryRatesV4Response> CountriesRates { get; set; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class Roamingcallsratesv4
+    {
+        [DataMember]
+        public string OperatorName { set; get; }
+        [DataMember]
+        public List<string> PreferedCarriers { get; set; }
+
+        [DataMember]
+        public CarrierRating PreferedCarriersRating { get; set; }
+
+        [DataMember]
+        public CarrierRating OtherCarriersRating { get; set; }
+
+        [DataMember]
+        public List<string> OtherCarriers { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetCountryRatesV4Response : ReturnResponse
+    {
+
+        public string CountryCode { get; set; }
+        [DataMember]
+        public string CountryCodeISO2 { get; set; }
+        [DataMember]
+        public string DialCode { get; set; }
+        [DataMember]
+        public string CountryName { get; set; }
+
+        [DataMember]
+        public bool IsIncludedInInterPacks { get; set; }
+
+        [DataMember]
+        public Outgoingcallrates OutgoingCallRates { get; set; }
+
+        [DataMember]
+        public List<Roamingcallsratesv4> RoamingCallsRates { get; set; }
+
+        [DataMember]
+        public object[] Translations { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CacheModelV4
+    {
+        public GetCountryRatesV4Response GetCountryRatesResponse { get; set; }
+        public Int32 CacheTimestamp { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class OperatorsDetails 
+    {
+        [DataMember]
+        public string OperatorName { set; get; }
+        [DataMember]
+        public Outgoingcallrates OutgoingCallRates { get; set; }
     }
 }

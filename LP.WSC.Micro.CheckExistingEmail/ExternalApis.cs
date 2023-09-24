@@ -6984,7 +6984,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         }
 
-        public bool ReplaceNumberForMNP(string TempMSISDN, string MNPMSISDN, string Email)
+        public bool ReplaceNumberForMNP(string TempMSISDN, string MNPMSISDN, string Email, bool IsPortIn)
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -6998,7 +6998,7 @@ namespace LP.WSC.Micro.ExternalApis
                     if (unReserveNumber == 0)
                     {
                         oBookedNumber.BookedNumber = MNPMSISDN;
-                        oBookedNumber.IsMNP = true;
+                        oBookedNumber.IsMNP = IsPortIn;
                         db.SaveChanges();
                         CommonSession.ClearSessionsDBExceptSessionID(oRegistration.Email, string.Empty);
                         return true;

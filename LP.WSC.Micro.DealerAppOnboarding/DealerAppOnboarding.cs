@@ -4187,11 +4187,11 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
                     if (db.UserIdentity.Any(x => x.RegId == regId))
                     {
-                        if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
-                        {
-                            responseCodeOut = -3;
-                            return PaymentResponseobj;
-                        }
+                        //if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
+                        //{
+                        //    responseCodeOut = -3;
+                        //    return PaymentResponseobj;
+                        //}
 
                         DataAccess.UserIdentity identity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
                         identity.IDNumber = IDNumber;

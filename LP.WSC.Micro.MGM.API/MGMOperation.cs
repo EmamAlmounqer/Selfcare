@@ -142,6 +142,7 @@ namespace LP.WSC.Micro.MGM.API
                                             PromoID = Convert.ToInt32(ConfigurationManager.AppSettings.Get("PromoID")),
                                             PromoTypeID = 1,
                                             PluginCode = "",
+                                            Permission="SC"
                                         });
                                         db.SaveChanges();
                                         Response.Code = refererCode;

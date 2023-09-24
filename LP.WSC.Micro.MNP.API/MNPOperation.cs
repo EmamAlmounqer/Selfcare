@@ -30,6 +30,7 @@ namespace LP.WSC.Micro.MNP.API
         private static string InitialReserveAfterAccountCreation = ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"].ToString();
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+        private static bool IsKSA = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKSA"]);
         private static bool IgnoreOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["IgnoreOTP"]);
 
         private static int MNP_Length_With_COUNTRY_CODE = Convert.ToInt16(ConfigurationManager.AppSettings["MNP_Length_With_COUNTRY_CODE"]);
@@ -130,6 +131,13 @@ namespace LP.WSC.Micro.MNP.API
                 OperatorsInfoResponse Result = new OperatorsInfoResponse();
                 List<ListOfOperators> ListOfOperators = new List<ListOfOperators>();
                 string lang = HttpClientContext.Get("Lang").ToLower();
+                if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+                {
+                    string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                    string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                    client.ClientCredentials.UserName.UserName = _activationUsername;
+                    client.ClientCredentials.UserName.Password = _activationPassword;
+                }
                 var Results = client.GetServiceProviders();
                 if (lang == "ar")
                 {
@@ -143,8 +151,11 @@ namespace LP.WSC.Micro.MNP.API
 
                         ListOfOperators.Add(Operator);
                     }
-                    ListOfOperators STCNameingModify = ListOfOperators.FirstOrDefault(x => x.Operator == "اس تي سي");
-                    STCNameingModify.Operator = "اس تي سي/ جوي";
+                    if (IsKSA)
+                    {
+                        ListOfOperators STCNameingModify = ListOfOperators.FirstOrDefault(x => x.Operator == "اس تي سي");
+                        STCNameingModify.Operator = "اس تي سي/ جوي";
+                    }
                 }
                 else
                 {
@@ -159,9 +170,11 @@ namespace LP.WSC.Micro.MNP.API
                         ListOfOperators.Add(Operator);
 
                     }
-                    ListOfOperators STCNameingModify = ListOfOperators.FirstOrDefault(x => x.Operator == "STC");
-                    STCNameingModify.Operator = "STC/Jawwy";
-
+                    if (IsKSA)
+                    {
+                        ListOfOperators STCNameingModify = ListOfOperators.FirstOrDefault(x => x.Operator == "STC");
+                        STCNameingModify.Operator = "STC/Jawwy";
+                    }
                 }
                 Result.Operators = ListOfOperators;
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -256,7 +269,7 @@ namespace LP.WSC.Micro.MNP.API
                     Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
                     dicSelectorConfig["Brand"] = process;
                     // ------------------------------------
-                    product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData= dicSelectorConfig });
+                    product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
 
                     using (WSCEntities db = new WSCEntities())
                     {

@@ -4809,11 +4809,11 @@ namespace LP.WSC.Micro.ExternalApis
         /// </summary>
         /// <param name="email">email address</param>
         /// <returns></returns>
-        public booleanResult ReplaceNumberForMNP(string TempMSISDN, string MNPMSISDN, string Email)
+        public booleanResult ReplaceNumber(string OldMSISDN, string NewMSISDN, string Email, bool IsPortIn)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
-           { "TempMSISDN", TempMSISDN }, { "MNPMSISDN", MNPMSISDN },{ "Email", Email }};
+           { "OldMSISDN", OldMSISDN }, { "NewMSISDN", NewMSISDN },{ "Email", Email },{ "IsPortIn", IsPortIn }};
             booleanResult returnParam = new booleanResult();
 
             using (Audit audit = new Audit(param, () => returnParam))
@@ -4821,7 +4821,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.ReplaceNumberForMNP(TempMSISDN, MNPMSISDN, Email);
+                    returnParam = opration.ReplaceNumberForMNP(OldMSISDN, NewMSISDN, Email, IsPortIn);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "ReplaceNumberForMNP");
                     return returnParam;

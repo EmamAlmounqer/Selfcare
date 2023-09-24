@@ -110,8 +110,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         PaymentMethodCreditCard _paymentmethode = new PaymentMethodCreditCard();
                         string _method = null;
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
-                        if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
-                        else _method = ePaymentTypes.ApplePay.ToString();
+                        _method = creditCard.PaymentChannel == ePaymentChannelID.ApplePayPayFort || creditCard.PaymentChannel == ePaymentChannelID.ApplePayTap ? ePaymentTypes.ApplePay.ToString() : "CreditCard";
+                        //if (creditCard.PaymentChannel == ePaymentChannelID.ApplePayPayFort || creditCard.PaymentChannel == ePaymentChannelID.ApplePayTap) _method = "CreditCard";
+                        //else _method = ePaymentTypes.ApplePay.ToString();
                         if (!string.IsNullOrEmpty(creditCard.ExpiryDate))
                         {
                             DateTime dateTime = DateTime.Parse((creditCard != null) ? creditCard.ExpiryDate : null);
