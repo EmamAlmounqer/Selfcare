@@ -254,7 +254,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             IsPrimary = false;
                                         }
 
-                                        if (product.ProductCode.ToString() == "2")
+                                        if (product.ProductCode.ToString() == "2" && process != "family_new_email_onboarding")
                                         {
                                             product.ProductCode = 1;
                                         }

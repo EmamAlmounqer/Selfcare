@@ -1086,7 +1086,7 @@ namespace LP.WSC.Micro.Family.Controllers
         #region API Validation MSG
         #endregion
         [Route("Onboarding")]
-        [HttpDelete]
+        [HttpPost]
         public booleanResult Onboarding()
         {
             var outParam = new Dictionary<string, object>();
