@@ -311,6 +311,10 @@ namespace LP.StoreFront.Core.DataContract
         [DataMember(EmitDefaultValue = false)]
         public string CardType { get; set; }
 
+        
+        [DataMember(EmitDefaultValue = false)]//used for only getsubbyid
+        public string Type { get; set; }
+
 
         [DataMember(EmitDefaultValue = false)]
         public int ProductCode { get; set; }

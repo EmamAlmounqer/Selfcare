@@ -1893,7 +1893,7 @@ namespace LP.Storefront.Core
                         DiscountedPercent = q.DiscountedPercent.HasValue ? q.DiscountedPercent : null,
                         DiscountedPrice = q.DiscountedPrice.HasValue ? q.DiscountedPrice : null,
                         CardTypeId = q.CardTypeId,
-                        CardType = string.IsNullOrEmpty(q.CardTypes.Type) ? null : q.CardTypes.Type,
+                        Type = string.IsNullOrEmpty(q.CardTypes.Type) ? null : q.CardTypes.Type,
                         CTA = q.CTAId.HasValue ? q.CTAValues.CTA : null,
                         eSIM = q.IsEsim.HasValue ? q.IsEsim.Value : (bool?)null,
                         SubscriptionPerid = q.SubscriptionPeriod.HasValue ? q.SubscriptionPeriod : null,

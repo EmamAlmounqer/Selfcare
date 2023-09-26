@@ -183,7 +183,7 @@ namespace LP.WSC.Micro.Family.V3
                                 }
                                 else
                                 {
-                                    Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == MainRegId && ((x.ReservationStatus == 3 && x.BookingStatus != 1) || x.ReservationStatus == 1));
+                                    Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == MainRegId && ((x.ReservationStatus == 3 && x.BookingStatus != 1) || x.ReservationStatus == 1) && !x.IsMNP);
                                     if (oBooked_Numbers != null)
                                     {
 
