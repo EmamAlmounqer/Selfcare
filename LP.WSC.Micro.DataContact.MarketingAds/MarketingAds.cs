@@ -13,9 +13,9 @@ namespace LP.WSC.Micro.DataContact.MarketingAds
     public class GetStatusResponse : ReturnResponse
     {
         [DataMember]
-        public bool ExternalCalls { set; get; }
+        public bool external_call { set; get; }
         [DataMember]
-        public bool InternalCalls { set; get; }
+        public bool internal_call { set; get; }
 
     }
 
