@@ -91,6 +91,14 @@ namespace LP.WSC.Core.General
                 type = "string",
                 required = false
             });
+            
+            operation.parameters.Add(new Parameter
+            {
+                name = "Process",
+                @in = "header",
+                type = "string",
+                required = false
+            });
 
             if (operation.operationId== "GetUsageHistory_DownloadUsageSummary")
             {

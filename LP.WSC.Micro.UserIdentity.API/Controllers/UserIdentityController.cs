@@ -23,7 +23,7 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
         #endregion
         [Route("OCRData")]
         [HttpPost]
-        public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, [FromBody] string Signature, string PACINumber = "", string ContactNumber = "")
+        public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, string DateOfBirth, string ExpiryDate, int? Gender, [FromBody] string Signature, string PACINumber = "", string ContactNumber = "")
         {
             var param = new Dictionary<string, object>();
             param.Add("IDNumber", IDNumber);

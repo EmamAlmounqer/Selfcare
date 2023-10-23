@@ -81,5 +81,11 @@ namespace LP.StoreFront.Core.DataContract
         GetSubCategoryByIdResponse GetSubCategoryById(int id);
         [OperationContract]
         GetCardShapesResponse GetCardShapes(int brandId);
+        [OperationContract]
+        GetLastMainIdResponse GetLastMainId();
+        [OperationContract]
+        GetAttachedListByIdResponse GetAttachedSubByCardId(int id);
+        [OperationContract]
+        GetAttachedListByIdResponse GetAttachedMainBySubId(int id);
     }
 }
