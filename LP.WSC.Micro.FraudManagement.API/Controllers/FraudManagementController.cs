@@ -176,9 +176,7 @@ namespace LP.WSC.Micro.FraudManagement.API.Controllers
                 }
             }
         }
-
-
-
+        
         [Route("InsertFraud")]
         [APIResponse(-1001, "Data validation error.")]
         [APIResponse(-97, "The session has been logged off or has expired.")]
@@ -211,7 +209,7 @@ namespace LP.WSC.Micro.FraudManagement.API.Controllers
                 {
                     using (FraudManagmaentoperation opration = new FraudManagmaentoperation())
                     {
-                        returnParam = opration.InsertFraud(ReportingMSISDN, ReportedMSISDN, UserName, FraudRequestTypeID,  Notes, OTP);
+                        returnParam = opration.InsertFraud   (ReportingMSISDN, ReportedMSISDN, UserName, FraudRequestTypeID,  Notes, OTP);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "InsertFraud");
                         //returnParam.Response.Code = 8;
