@@ -75,10 +75,10 @@ namespace LP.Storefront.Core
                 if (!systemPermission)
                     permission = false;
             }
-            //else
-            //{
-            //    permission = false;
-            //}
+            else
+            {
+                permission = false;
+            }
             if (OperationContext.Current.IncomingMessageHeaders.FindHeader("Channel", "http://tempuri.org") != -1)
                 channel = OperationContext.Current.IncomingMessageHeaders.GetHeader<string>("Channel", "http://tempuri.org");
 
