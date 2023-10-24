@@ -543,7 +543,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         },
                         () =>
                         {
-                            nextRenewalPrice = client.GetNextRenewablePlansPrice(MSISDN, out resultCode);
+                            nextRenewalPrice = client.GetNextRenewablePlansPriceWithOptions(MSISDN, IncludeExpiredPromo, isIncludePromotion, out resultCode);
                             if (nextRenewalPrice != null) scheduledPromotions = nextRenewalPrice.Promotions;
                         },
                         () =>
@@ -1233,7 +1233,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     //List<Service> freePlansServices = new List<Core.POPlanServices.Service>();
                     LP.WSC.Core.POPlanServices.PlanPrice freePlansServicesWithExpiredPromo = new LP.WSC.Core.POPlanServices.PlanPrice();
                     /* if (IncludeExpiredPromo)*/
-                    freePlansServicesWithExpiredPromo = client1.GetNextRenewablePlansPriceWithOptions(MSISDN, IncludeExpiredPromo, isIncludePromotion, out ResultCode);
+                    freePlansServicesWithExpiredPromo = nextRenewalPrice;//client1.GetNextRenewablePlansPriceWithOptions(MSISDN, IncludeExpiredPromo, isIncludePromotion, out ResultCode);
                     //else freePlansServices = client1.GetServices(new ServiceRequest() { ServiceIds = objFreePlanPromos.Select(p => p.FreeServiceId).ToList(), MSISDN = MSISDN }, out ResultCode);
 
 
@@ -1347,8 +1347,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                     /*else*/
                                     if (AvailableService.ServiceType.ToString() == SubscriptionContentService.CurrentPlans.Select(x => x.Type).FirstOrDefault())
                                     {
-                                        if (SkipCheckContentInNextPlan || nextRenewalPrice.ServiceIds.Contains(AvailableService.Id))
-                                        {
+                                        //if (SkipCheckContentInNextPlan || nextRenewalPrice.ServiceIds.Contains(AvailableService.Id))
+                                        //{
                                             PurchasablePlan purchasablePlan = new PurchasablePlan();
                                             //SubscriptionContentService.NextRenew = new List<PurchasablePlan>();
 
@@ -1372,7 +1372,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             SubscriptionContentService.NextRenew.Add(purchasablePlan);
                                             SubscriptionContentService.ServiceType = purchasablePlan.Type;//(int)AvailableService.ServiceType == planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).ID ? planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).Name.ToString() : AvailableService.ServiceType.ToString();
                                                                                                           // ListOfAvailableServiceThatLeft.Remove(AvailableService);
-                                        }
+                                        //}
                                     }
                                 }
                                 if (SubscriptionContentService.ServiceType == null)
@@ -1490,7 +1490,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                 SubscriptionContentService.IsNextRenewalPlanSameToCurrent = true;
                                             }
                                         }
-                                        else if (ContentService.CurrentPlans.Select(x => x.Type).FirstOrDefault() == freePlansService.FreePlan.Type.ToString())
+                                        else if (ContentService.CurrentPlans.Select(x => x.Type).FirstOrDefault() != freePlansService.FreePlan.Type.ToString())
                                         {
                                             ContentService.ServiceType = freePlansService.FreePlan.Type.ToString();
                                             if (ContentService?.CurrentPlans == null || ContentService?.CurrentPlans.Count == 0) ContentService.CurrentPlans = new List<SubscribedPlan>();

@@ -16,6 +16,8 @@ namespace LP.WSC.Micro.FamilyOffers
     public class FamilyOffersOperation : OperationBase
     {
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
+        private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
+
         public FamilyOffersListResponse OffersList(string MSISDN, bool Is5g)
         {
             FamilyOffersListResponse Response = new FamilyOffersListResponse();
@@ -38,11 +40,104 @@ namespace LP.WSC.Micro.FamilyOffers
                 CustomerAgeRange pendingNumber = null;
                 using (WSCEntities db = new WSCEntities())
                 {
-                    List<OffersDetail> OffersList = new List<OffersDetail>();
-                    if (Is5g)
-                        OffersList = db.OffersDetail.Where(x => x.PreRequisite == "5G").ToList();
+                    //List<OffersDetail_preprod> OffersList = new List<OffersDetail_preprod>();
+
+
+
+                    List<OfferListOb> OffersList = new List<OfferListOb>();
+                    if (EnablePreProdOffers)
+                    {
+                        if (Is5g == false)
+                        {
+
+                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.Where(x => x.PreRequisite != "5G").ToList();
+
+
+
+                            foreach (var Offer in DBOffer_preprod)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
+                        }
+                        else
+                        {
+                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.Where(x => x.PreRequisite == "5G").ToList();
+
+
+
+                            foreach (var Offer in DBOffer_preprod)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
+                        }
+
+                    }
                     else
-                        OffersList = db.OffersDetail.Where(x => x.PreRequisite != "5G").ToList();
+                    {
+                        if (Is5g == false)
+                        {
+
+
+                            List<OffersDetail> DBOffer = db.OffersDetail.Where(x => x.PreRequisite != "5G").ToList();
+                            foreach (var Offer in DBOffer)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
+                        }
+                        else
+                        {
+                            List<OffersDetail> DBOffer = db.OffersDetail.Where(x => x.PreRequisite == "5G").ToList();
+                            foreach (var Offer in DBOffer)
+                            {
+                                OfferListOb ObOffer = new OfferListOb()
+                                {
+                                    Id = Offer.Id,
+                                    PromotionId = Offer.PromotionId,
+                                    PluginCode = Offer.PluginCode,
+                                    OfferType = Offer.OfferType,
+                                    NavigationKey = Offer.NavigationKey,
+                                    PreRequisite = Offer.PreRequisite,
+                                    GroupName = Offer.GroupName,
+                                    IsAdvertising = Offer.IsAdvertising
+                                };
+                                OffersList.Add(ObOffer);
+                            }
+                        }
+                    }
+
                     if (MSISDN != null)
                     {
                         if (!MSISDN.StartsWith(COUNTRY_CODE))
@@ -159,166 +254,175 @@ namespace LP.WSC.Micro.FamilyOffers
                     {
                         if (!PromoUsed)
                         {
-
-                            bool _IsApplied = false;
-                            if (ApplayedOffer != null && ApplayedOffer.Count() > 0)
+                            if (Response.Offers == null)
+                                Response.Offers = new List<FamilyOffer>();
+                            OffersList = OffersList.Where(y => y.PreRequisite == "Esim").ToList();
+                            foreach (var Offer in OffersList)
                             {
-                                int? Promo = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PromotionId;
+                                bool _IsApplied = false;
+                                if (ApplayedOffer != null && ApplayedOffer.Count() > 0)
+                                {
+                                    int? Promo = Offer.PromotionId;
 
-                                if (ApplayedOffer.Where(x => x.PromotionId == Promo) != null && ApplayedOffer.Where(x => x.PromotionId == Promo).Count() > 0)
-                                {
-                                    _IsApplied = true;
-                                }
-                            }
-                            else
-                            {
-                                _IsApplied = false;
-                            }
-                            if (!(SimType != null && SimType.IMSI != null))
-                            {
-                                using (new OperationContextScope(client.InnerChannel))
-                                {
-                                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PromotionId, OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PluginCode, MSISDN, serviceIds, promotionDetails);
-                                }
-                                if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
-                                {
-
-                                    Response.Offers = new List<FamilyOffer>()
-                            {
-                                new FamilyOffer()
-                                {
-                                    PromotionId=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PluginCode,
-                                    NavigationKey="",
-                                    OfferType=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").OfferType,
-                                    Name=promotionBenefit.Name,
-                                    Unit="",//promotionBenefit.FreePlan.Unit,
-                                    Value=0,//promotionBenefit.FreePlan.Value,
-                                    IsApplied=_IsApplied,//promotionBenefit.IsApplicable,
-                                    IsEligible=promotionBenefit.IsAllowed,
-                                    IsOfferRemovable = true,
-                                    GroupName=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").GroupName,
-                                    PromoCode = null,
-                                    IsAdvertising = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").IsAdvertising??false,
-                                    PromotionDuration = promotionBenefit?.FreePlan?.Duration ?? 30,
-
-                                }
-                            };
-                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    if (ApplayedOffer.Where(x => x.PromotionId == Promo) != null && ApplayedOffer.Where(x => x.PromotionId == Promo).Count() > 0)
+                                    {
+                                        _IsApplied = true;
+                                    }
                                 }
                                 else
                                 {
-                                    Response.Offers = new List<FamilyOffer>()
-                            {
-                                new FamilyOffer()
-                                {
-                                    PromotionId=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PluginCode,
-                                    NavigationKey="",
-                                    OfferType=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").OfferType,
-                                    Name = "eSim Double Plan",
-                                    Unit = "BYTES",
-                                    Value=0,
-                                    IsApplied=_IsApplied,//SimType?.IsESIM??false,
-                                    IsEligible=true,
-                                    IsOfferRemovable = true,
-                                    GroupName=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").GroupName,
-                                    PromoCode = null,
-                                    IsAdvertising = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").IsAdvertising??false,
-                                    PromotionDuration = promotionBenefit?.FreePlan?.Duration ?? 30,
-
+                                    _IsApplied = false;
                                 }
-                            };
-                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                }
-                            }
-                            else
-                            {
-                                if (NumbersDetails != null && NumbersDetails.BookingStatus == 1)
+                                if (!(SimType != null && SimType.IMSI != null))
                                 {
                                     using (new OperationContextScope(client.InnerChannel))
                                     {
                                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                        promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PromotionId, OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PluginCode, MSISDN, serviceIds, promotionDetails);
+                                        promotionBenefit = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, serviceIds, promotionDetails);
                                     }
-                                    if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
+                                    if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
                                     {
 
-                                        Response.Offers = new List<FamilyOffer>()
-                            {
+                                        Response.Offers.Add(
+
                                 new FamilyOffer()
                                 {
-                                    PromotionId=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PluginCode,
-                                    NavigationKey="",
-                                    OfferType=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").OfferType,
-                                    Name=promotionBenefit.Name,
-                                    Unit="",//promotionBenefit.FreePlan?.Unit,
-                                    Value=0,//promotionBenefit.FreePlan?.Value,
-                                    IsApplied=_IsApplied,
-                                    IsEligible=promotionBenefit.IsAllowed,
+                                    PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode,
+                                    NavigationKey = "",
+                                    OfferType = Offer.OfferType,
+                                    Name = promotionBenefit.Name,
+                                    Unit = "",//promotionBenefit.FreePlan.Unit,
+                                    Value = 0,//promotionBenefit.FreePlan.Value,
+                                    IsApplied = _IsApplied,//promotionBenefit.IsApplicable,
+                                    IsEligible = promotionBenefit.IsAllowed,
+                                    IsOfferRemovable = true,
+                                    GroupName = Offer.GroupName,
+                                    PromoCode = null,
+                                    IsAdvertising = Offer.IsAdvertising ?? false,
+                                    PromotionDuration = promotionBenefit?.FreePlan?.Duration ?? 30,
+
+                                }
+
+                            );
+                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    }
+                                    else
+                                    {
+                                        Response.Offers.Add(
+
+                                new FamilyOffer()
+                                {
+                                    PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode,
+                                    NavigationKey = "",
+                                    OfferType = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").OfferType,
+                                    Name = "eSim Double Plan",
+                                    Unit = "BYTES",
+                                    Value = 0,
+                                    IsApplied = _IsApplied,//SimType?.IsESIM??false,
+                                    IsEligible = true,
                                     IsOfferRemovable = true,
                                     GroupName = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").GroupName,
                                     PromoCode = null,
-                                    IsAdvertising = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").IsAdvertising??false,
+                                    IsAdvertising = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").IsAdvertising ?? false,
                                     PromotionDuration = promotionBenefit?.FreePlan?.Duration ?? 30,
 
                                 }
-                            };
-                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    }
-                                    else
-                                    {
-                                        Response.Offers = new List<FamilyOffer>();
-
+                            );
                                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                     }
                                 }
                                 else
                                 {
-                                    promotionDetails = new Dictionary<string, string> { { "SimType", "eSim" } };
-                                    using (new OperationContextScope(client.InnerChannel))
+                                    if (NumbersDetails != null && NumbersDetails.BookingStatus == 1)
                                     {
-                                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                        promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PromotionId, OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PluginCode, MSISDN, serviceIds, promotionDetails);
-                                    }
+                                        using (new OperationContextScope(client.InnerChannel))
+                                        {
+                                            OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                            promotionBenefit = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, serviceIds, promotionDetails);
+                                        }
+                                        if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
+                                        {
+
+                                            Response.Offers.Add(
 
 
-
-                                    if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
-                                    {
-
-                                        Response.Offers = new List<FamilyOffer>()
-                            {
                                 new FamilyOffer()
                                 {
-                                    PromotionId=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PromotionId.ToString() +'_' +OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").PluginCode,
-                                    NavigationKey=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").NavigationKey,
-                                    OfferType=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").OfferType,
-                                    Name=promotionBenefit.Name,
-                                    Unit="",//promotionBenefit.FreePlan.Unit,
-                                    Value=0,//promotionBenefit.FreePlan.Value,
-                                    IsApplied=_IsApplied,//SimType?.IsESIM ?? false,
-                                    IsEligible=promotionBenefit.IsAllowed,
+                                    PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode,
+                                    NavigationKey = "",
+                                    OfferType = Offer.OfferType,
+                                    Name = promotionBenefit.Name,
+                                    Unit = "",//promotionBenefit.FreePlan?.Unit,
+                                    Value = 0,//promotionBenefit.FreePlan?.Value,
+                                    IsApplied = _IsApplied,
+                                    IsEligible = promotionBenefit.IsAllowed,
                                     IsOfferRemovable = true,
-                                    GroupName=OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").GroupName,
+                                    GroupName = Offer.GroupName,
                                     PromoCode = null,
-                                    IsAdvertising = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").IsAdvertising??false,
+                                    IsAdvertising = OffersList.FirstOrDefault(y => y.PreRequisite == "Esim").IsAdvertising ?? false,
+
                                     PromotionDuration = promotionBenefit?.FreePlan?.Duration ?? 30,
 
                                 }
-                            };
+                            );
+                                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        }
+                                        else
+                                        {
+                                            Response.Offers = new List<FamilyOffer>();
 
-                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-
+                                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        }
                                     }
                                     else
                                     {
-                                        Response.Offers = new List<FamilyOffer>();
+                                        promotionDetails = new Dictionary<string, string> { { "SimType", "eSim" } };
+                                        using (new OperationContextScope(client.InnerChannel))
+                                        {
+                                            OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                            promotionBenefit = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, serviceIds, promotionDetails);
+                                        }
 
-                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
+
+                                        if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
+                                        {
+
+                                            Response.Offers.Add(
+
+                                new FamilyOffer()
+                                {
+                                    PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode,
+                                    NavigationKey = Offer.NavigationKey,
+                                    OfferType = Offer.OfferType,
+                                    Name = promotionBenefit.Name,
+                                    Unit = "",//promotionBenefit.FreePlan.Unit,
+                                    Value = 0,//promotionBenefit.FreePlan.Value,
+                                    IsApplied = _IsApplied,//SimType?.IsESIM ?? false,
+                                    IsEligible = promotionBenefit.IsAllowed,
+                                    IsOfferRemovable = true,
+                                    GroupName = Offer.GroupName,
+                                    PromoCode = null,
+                                    IsAdvertising = Offer.IsAdvertising ?? false,
+
+                                    PromotionDuration = promotionBenefit?.FreePlan?.Duration ?? 30,
+
+                                });
+
+
+                                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                                        }
+                                        else
+                                        {
+                                            Response.Offers = new List<FamilyOffer>();
+
+                                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                                        }
                                     }
-                                }
 
+                                }
                             }
                         }
                         else
@@ -360,7 +464,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 {
 
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, null, null);
+                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, serviceIds, promotionDetails);
                                 }
                             }
                             else
@@ -370,7 +474,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 {
 
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, null, null, promotionDetails);
+                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, null, serviceIds, promotionDetails);
                                 }
                             }
 
@@ -402,7 +506,10 @@ namespace LP.WSC.Micro.FamilyOffers
                                 oNewFamilyOffer.GroupName = Offer.GroupName;
                                 oNewFamilyOffer.PromoCode = null;
                                 oNewFamilyOffer.IsAdvertising = Offer.IsAdvertising ?? false;
-                                oNewFamilyOffer.PromotionDuration = oPromotionDetails?.FreePlan?.Duration ?? 30;
+                                if (Offer.OfferType == "DOUBLE_DATA" || Offer.OfferType == "Multi3M50Discount215" || Offer.OfferType == "Multi3M50Discount150"|| Offer.OfferType == "ESIMDoubleBenefits")
+                                    oNewFamilyOffer.PromotionDuration = oPromotionDetails?.FreePlan?.Duration ?? 90;
+                                else
+                                    oNewFamilyOffer.PromotionDuration = oPromotionDetails?.FreePlan?.Duration ?? 30;
                                 if ((ApplayedOffer == null || ApplayedOffer.Count() == 0) && Offer.OfferType == "DOUBLE_DATA")
                                     oNewFamilyOffer.IsApplied = true;
                                 Response.Offers.Add(oNewFamilyOffer);
@@ -559,9 +666,66 @@ namespace LP.WSC.Micro.FamilyOffers
                 }
                 using (WSCEntities db = new WSCEntities())
                 {
-                    List<OffersDetail> offerDetails = db.OffersDetail.ToList();
+                    List<OfferListOb> OffersList = new List<OfferListOb>();
+                    if (EnablePreProdOffers)
+                    {
+                        List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                        List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+
+                        foreach (var Offer in DBOffer)
+                        {
+                            OfferListOb ObOffer = new OfferListOb()
+                            {
+                                Id = Offer.Id,
+                                PromotionId = Offer.PromotionId,
+                                PluginCode = Offer.PluginCode,
+                                OfferType = Offer.OfferType,
+                                NavigationKey = Offer.NavigationKey,
+                                PreRequisite = Offer.PreRequisite,
+                                GroupName = Offer.GroupName,
+                                IsAdvertising = Offer.IsAdvertising
+                            };
+                            OffersList.Add(ObOffer);
+                        }
+
+                        foreach (var Offer in DBOffer_preprod)
+                        {
+                            OfferListOb ObOffer = new OfferListOb()
+                            {
+                                Id = Offer.Id,
+                                PromotionId = Offer.PromotionId,
+                                PluginCode = Offer.PluginCode,
+                                OfferType = Offer.OfferType,
+                                NavigationKey = Offer.NavigationKey,
+                                PreRequisite = Offer.PreRequisite,
+                                GroupName = Offer.GroupName,
+                                IsAdvertising = Offer.IsAdvertising
+                            };
+                            OffersList.Add(ObOffer);
+                        }
+
+                    }
+                    else
+                    {
+                        List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                        foreach (var Offer in DBOffer)
+                        {
+                            OfferListOb ObOffer = new OfferListOb()
+                            {
+                                Id = Offer.Id,
+                                PromotionId = Offer.PromotionId,
+                                PluginCode = Offer.PluginCode,
+                                OfferType = Offer.OfferType,
+                                NavigationKey = Offer.NavigationKey,
+                                PreRequisite = Offer.PreRequisite,
+                                GroupName = Offer.GroupName,
+                                IsAdvertising = Offer.IsAdvertising
+                            };
+                            OffersList.Add(ObOffer);
+                        }
+                    }
                     List<PromoCode> BTLPromotiones = db.PromoCode.ToList();
-                    OffersDetail SelectedOffer = new OffersDetail();
+                    OfferListOb SelectedOffer = new OfferListOb();
                     if (!string.IsNullOrEmpty(MSISDN))
                     {
                         foreach (string Promo in PromosList)
@@ -581,10 +745,10 @@ namespace LP.WSC.Micro.FamilyOffers
                             if (oBooked_Numbers != null)
                             {
                                 int PromoId = Convert.ToInt16(PromoDetailsList[0]);
-                                CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oBooked_Numbers.RegId && (x.BookedNumberId == oBooked_Numbers.ID || x.BookedNumberId==null) && x.PromotionId == PromoId);
+                                CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oBooked_Numbers.RegId && (x.BookedNumberId == oBooked_Numbers.ID || x.BookedNumberId == null) && x.PromotionId == PromoId);
                                 ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oBooked_Numbers.RegId && x.IsValid == true && x.BookedNumberID == oBooked_Numbers.ID);
                                 if (OffersDetails != null)
-                                    SelectedOffer = offerDetails.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
+                                    SelectedOffer = OffersList.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
                                 if (oESimDetails != null && OffersDetails != null && SelectedOffer != null && SelectedOffer.PreRequisite == "Esim")
                                 {
                                     oESimDetails.IsValid = false;
@@ -636,10 +800,11 @@ namespace LP.WSC.Micro.FamilyOffers
                                     {
                                         PromoDetailsList.Add(strPromo[i].Trim());
                                     }
-                                    CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && (x.BookedNumberId == oCustomerAgeRange.Booked_Numbers.ID || x.BookedNumberId == null) && x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
+                                    int promoID = Convert.ToInt16(PromoDetailsList[0]);
+                                    CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && (x.BookedNumberId == oCustomerAgeRange.Booked_Numbers.ID || x.BookedNumberId == null) && x.PromotionId == promoID);
                                     ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.BookedNumberID == oCustomerAgeRange.Booked_Numbers.ID);
                                     if (OffersDetails != null)
-                                        SelectedOffer = offerDetails.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
+                                        SelectedOffer = OffersList.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
                                     if (oESimDetails != null && OffersDetails != null && SelectedOffer.PreRequisite == "Esim")
                                     {
                                         oESimDetails.IsValid = false;
@@ -688,7 +853,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && x.BookedNumberId == null && x.PromotionId == nPromotionId);
                                     ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == null && x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.IsESIM == true);
                                     if (OffersDetails != null)
-                                        SelectedOffer = offerDetails.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
+                                        SelectedOffer = OffersList.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
                                     if (oESimDetails != null && OffersDetails != null && SelectedOffer?.PreRequisite?.ToLower() == "esim")
                                     {
                                         oESimDetails.IsValid = false;
@@ -760,9 +925,67 @@ namespace LP.WSC.Micro.FamilyOffers
                             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                         }
                         Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN/* && x.RegId == MainRegId*/ && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus != 0) || x.ReservationStatus == (int)ReservationType.initial));
+                      
                         if (oBooked_Numbers != null)
                         {
-                            List<OffersDetail> offersList = db.OffersDetail.ToList();
+                            List<OfferListOb> OffersList = new List<OfferListOb>();
+                            if (EnablePreProdOffers)
+                            {
+                                List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                                List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+
+                                foreach (var Offer in DBOffer)
+                                {
+                                    OfferListOb ObOffer = new OfferListOb()
+                                    {
+                                        Id = Offer.Id,
+                                        PromotionId = Offer.PromotionId,
+                                        PluginCode = Offer.PluginCode,
+                                        OfferType = Offer.OfferType,
+                                        NavigationKey = Offer.NavigationKey,
+                                        PreRequisite = Offer.PreRequisite,
+                                        GroupName = Offer.GroupName,
+                                        IsAdvertising = Offer.IsAdvertising
+                                    };
+                                    OffersList.Add(ObOffer);
+                                }
+
+                                foreach (var Offer in DBOffer_preprod)
+                                {
+                                    OfferListOb ObOffer = new OfferListOb()
+                                    {
+                                        Id = Offer.Id,
+                                        PromotionId = Offer.PromotionId,
+                                        PluginCode = Offer.PluginCode,
+                                        OfferType = Offer.OfferType,
+                                        NavigationKey = Offer.NavigationKey,
+                                        PreRequisite = Offer.PreRequisite,
+                                        GroupName = Offer.GroupName,
+                                        IsAdvertising = Offer.IsAdvertising
+                                    };
+                                    OffersList.Add(ObOffer);
+                                }
+
+                            }
+                            else
+                            {
+                                List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                                foreach (var Offer in DBOffer)
+                                {
+                                    OfferListOb ObOffer = new OfferListOb()
+                                    {
+                                        Id = Offer.Id,
+                                        PromotionId = Offer.PromotionId,
+                                        PluginCode = Offer.PluginCode,
+                                        OfferType = Offer.OfferType,
+                                        NavigationKey = Offer.NavigationKey,
+                                        PreRequisite = Offer.PreRequisite,
+                                        GroupName = Offer.GroupName,
+                                        IsAdvertising = Offer.IsAdvertising
+                                    };
+                                    OffersList.Add(ObOffer);
+                                }
+                            }
                             SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == MainRegId && (x.BookedNumberId == oBooked_Numbers.ID || x.BookedNumberId == null));
                             foreach (string promo in PromosList)
                             {
@@ -774,7 +997,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     PromoDetailsList.Add(strPromo[i].Trim());
                                 }
 
-                                OffersDetail offer = offersList.FirstOrDefault(x => x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
+                                OfferListOb offer = OffersList.FirstOrDefault(x => x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
                                 if (SelectedOffers != null && offer != null)
                                 {
 
@@ -790,6 +1013,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                         AddCustomerOffer.RegId = MainRegId;
                                         AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
                                         AddCustomerOffer.GroupName = offer.GroupName;
+                                        AddCustomerOffer.PluginCode = offer.PluginCode;
                                         db.CustomersOffers.Add(AddCustomerOffer);
                                         db.SaveChanges();
                                     }
@@ -803,6 +1027,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     AddCustomerOffer.RegId = MainRegId;
                                     AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
                                     AddCustomerOffer.GroupName = offer.GroupName;
+                                    AddCustomerOffer.PluginCode= offer.PluginCode;
                                     db.CustomersOffers.Add(AddCustomerOffer);
                                     db.SaveChanges();
                                 }
@@ -875,7 +1100,64 @@ namespace LP.WSC.Micro.FamilyOffers
                         CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == MainRegId);
                         if (oCustomerAgeRange != null)
                         {
-                            List<OffersDetail> offersList = db.OffersDetail.ToList();
+                            List<OfferListOb> OffersList = new List<OfferListOb>();
+                            if (EnablePreProdOffers)
+                            {
+                                List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                                List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+
+                                foreach (var Offer in DBOffer)
+                                {
+                                    OfferListOb ObOffer = new OfferListOb()
+                                    {
+                                        Id = Offer.Id,
+                                        PromotionId = Offer.PromotionId,
+                                        PluginCode = Offer.PluginCode,
+                                        OfferType = Offer.OfferType,
+                                        NavigationKey = Offer.NavigationKey,
+                                        PreRequisite = Offer.PreRequisite,
+                                        GroupName = Offer.GroupName,
+                                        IsAdvertising = Offer.IsAdvertising
+                                    };
+                                    OffersList.Add(ObOffer);
+                                }
+
+                                foreach (var Offer in DBOffer_preprod)
+                                {
+                                    OfferListOb ObOffer = new OfferListOb()
+                                    {
+                                        Id = Offer.Id,
+                                        PromotionId = Offer.PromotionId,
+                                        PluginCode = Offer.PluginCode,
+                                        OfferType = Offer.OfferType,
+                                        NavigationKey = Offer.NavigationKey,
+                                        PreRequisite = Offer.PreRequisite,
+                                        GroupName = Offer.GroupName,
+                                        IsAdvertising = Offer.IsAdvertising
+                                    };
+                                    OffersList.Add(ObOffer);
+                                }
+
+                            }
+                            else
+                            {
+                                List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                                foreach (var Offer in DBOffer)
+                                {
+                                    OfferListOb ObOffer = new OfferListOb()
+                                    {
+                                        Id = Offer.Id,
+                                        PromotionId = Offer.PromotionId,
+                                        PluginCode = Offer.PluginCode,
+                                        OfferType = Offer.OfferType,
+                                        NavigationKey = Offer.NavigationKey,
+                                        PreRequisite = Offer.PreRequisite,
+                                        GroupName = Offer.GroupName,
+                                        IsAdvertising = Offer.IsAdvertising
+                                    };
+                                    OffersList.Add(ObOffer);
+                                }
+                            }
                             List<CustomersOffers> lstSelectedOffers = db.CustomersOffers.Where(x => x.RegId == oCustomerAgeRange.SubRegId).ToList();
                             foreach (var item in lstSelectedOffers)
                             {
@@ -898,7 +1180,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 {
                                     PromoDetailsList.Add(strPromo[i].Trim());
                                 }
-                                OffersDetail offer = offersList.FirstOrDefault(x => x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
+                                OfferListOb offer = OffersList.FirstOrDefault(x => x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
                                 if (SelectedOffers.PromotionId != null && offer != null)
                                 {
 
@@ -914,6 +1196,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                         AddCustomerOffer.RegId = oCustomerAgeRange.SubRegId ?? 0;
                                         AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
                                         AddCustomerOffer.GroupName = offer.GroupName;
+                                        AddCustomerOffer.PluginCode = offer.PluginCode;
                                         if (oCustomerAgeRange.Booked_Numbers != null)
                                             AddCustomerOffer.BookedNumberId = oCustomerAgeRange.BookedNumberId;
                                         db.CustomersOffers.Add(AddCustomerOffer);
@@ -929,6 +1212,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     AddCustomerOffer.RegId = oCustomerAgeRange.SubRegId ?? 0;
                                     AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
                                     AddCustomerOffer.GroupName = offer.GroupName;
+                                    AddCustomerOffer.PluginCode = offer.PluginCode;
                                     if (oCustomerAgeRange.Booked_Numbers != null)
                                         AddCustomerOffer.BookedNumberId = oCustomerAgeRange.BookedNumberId;
                                     db.CustomersOffers.Add(AddCustomerOffer);
@@ -972,6 +1256,8 @@ namespace LP.WSC.Micro.FamilyOffers
                                                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                                 return Response;
                                             }
+                                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            return Response;
                                         }
                                         else
                                         {
