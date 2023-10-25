@@ -774,7 +774,7 @@ namespace LP.WSC.Micro.GetPlans.API
             PackDetailsResponse Results = new PackDetailsResponse();
 
             int regId = 0;
-
+            Booked_Numbers number = new Booked_Numbers();
             using (WSCEntities db = new WSCEntities())
             {
                 try
@@ -795,7 +795,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     return Results;
                 }
 
-                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
+                 number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
                                                                                 && x.BookedNumber == MSISDN
                                                                                 && x.ReservationStatus == (int)ReservationType.commit);
                 if (number == null)
@@ -808,7 +808,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Results = getPlansObj.GetPackDetails(MSISDN, SeviceIds, regId, out responseCode);
+            Results = getPlansObj.GetPackDetails(MSISDN, SeviceIds, regId,number.ProductCode, out responseCode);
             if (Results != null && responseCode == "000")
                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             if (responseCode == "-1")

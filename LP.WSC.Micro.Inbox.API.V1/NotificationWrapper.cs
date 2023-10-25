@@ -102,11 +102,19 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
+                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableNotificationCredentials")))
+                        {
+                            string NAUsername = ConfigurationManager.AppSettings.Get("NAUsername");
+                            string NAPassword = ConfigurationManager.AppSettings.Get("NAPassword");
+                            var authValue = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes($"{NAUsername}:{NAPassword}")));
+                            client.DefaultRequestHeaders.Authorization = authValue;
+                        }
+
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-                        var response = client.GetAsync($"GetMessagesList?msisdn={msisdn}&email={email}&pageSize={pageSize}&pageNumber={pageNumber}");
+                        var response = client.GetAsync($"api/v1/NotificationMGM/GetMessagesList?msisdn={msisdn}&email={email}&pageSize={pageSize}&pageNumber={pageNumber}");
                         //var response = client.GetAsync($"GetMessagesList?msisdn={msisdn}&email={email}&Categories={Categories}&Status={status}&IsPopUp=false&pageSize={pageSize}&pageNumber={pageNumber}");
 
                         var response2 = response.GetAwaiter().GetResult();
@@ -153,7 +161,7 @@ namespace LP.WSC.Core.NotificationIntegration
             }
         }
 
-        public List<InboxMessagesList> GetLatestMessages(string msisdn, string email, int count, string status,bool? isPopUp, string Categories)
+        public List<InboxMessagesList> GetLatestMessages(string msisdn, string email, int count, string status, bool? isPopUp, string Categories)
         {
 
             using (WSCEntities db = new WSCEntities())
@@ -166,10 +174,17 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
+
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
+                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableNotificationCredentials")))
+                        {
+                            string NAUsername = ConfigurationManager.AppSettings.Get("NAUsername");
+                            string NAPassword = ConfigurationManager.AppSettings.Get("NAPassword");
+                            var authValue = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes($"{NAUsername}:{NAPassword}")));
+                            client.DefaultRequestHeaders.Authorization = authValue;
+                        }
                         var response = client.GetAsync($"api/v1/NotificationMGM/GetLatestMessages?msisdn={msisdn}&email={email}&count={count}&status={status}&IsPopUp={isPopUp}&Categories={Categories}");
 
                         var response2 = response.GetAwaiter().GetResult();
@@ -232,9 +247,15 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-                      
+                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableNotificationCredentials")))
+                        {
+                            string NAUsername = ConfigurationManager.AppSettings.Get("NAUsername");
+                            string NAPassword = ConfigurationManager.AppSettings.Get("NAPassword");
+                            var authValue = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes($"{NAUsername}:{NAPassword}")));
+                            client.DefaultRequestHeaders.Authorization = authValue;
+                        }
 
-                        var response = client.GetAsync($"/api/v1/NotificationMGM/GetTotalMessagesByStatus?msisdn={msisdn}&email={email}&status={status}&Categories={Categories}");
+                        var response = client.GetAsync($"api/v1/NotificationMGM/GetTotalMessagesByStatus?msisdn={msisdn}&email={email}&status={status}&Categories={Categories}");
 
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
@@ -295,8 +316,14 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
-                        var response = client.GetAsync($"/api/v1/NotificationMGM/GetMessageDetails?id={id}&GetDeleted={GetDeleted}");
+                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableNotificationCredentials")))
+                        {
+                            string NAUsername = ConfigurationManager.AppSettings.Get("NAUsername");
+                            string NAPassword = ConfigurationManager.AppSettings.Get("NAPassword");
+                            var authValue = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes($"{NAUsername}:{NAPassword}")));
+                            client.DefaultRequestHeaders.Authorization = authValue;
+                        }
+                        var response = client.GetAsync($"api/v1/NotificationMGM/GetMessageDetails?id={id}&GetDeleted={GetDeleted}");
 
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
@@ -306,7 +333,7 @@ namespace LP.WSC.Core.NotificationIntegration
                             InboxMessage Result = JsonConvert.DeserializeObject<InboxMessage>(result.Result);
                             log.Response = new JavaScriptSerializer().Serialize(Result);
                             return Result;
-                           
+
                         }
                         else
                         {
@@ -376,33 +403,33 @@ namespace LP.WSC.Core.NotificationIntegration
                     //request.AddHeader("Content-Type", "application/json");
                     //IRestResponse response = client.Execute(request);
                     if (response1.IsSuccessful)
-                        {
-                            //var result = response.Content.ReadAsStringAsync();
-                            //result.Wait();
-                            return true;
-                            //    InboxSharedResponse Result = JsonConvert.DeserializeObject<InboxSharedResponse>(result.Result);
-                            //    log.Response = new JavaScriptSerializer().Serialize(Result);
-                            //    if (Result.Code == "0")
-                            //    {
-                            //        db.CustomerPreferencesLogs.Add(log);
-                            //        db.SaveChanges();
-                            //        return true;
-                            //    }
-                            //    else
-                            //    {
-                            //        db.CustomerPreferencesLogs.Add(log);
-                            //        db.SaveChanges();
-                            //        LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateMessage", "ErrorCode: " + Result.Code + " message: " + Result.Message, result);
-                            //        return false;
-                            //    }
-                        }
-                        else
-                        {
-                            db.CustomerPreferencesLogs.Add(log);
-                            db.SaveChanges();
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateMessage", "ErrorCode: " + response1.IsSuccessful + " message: " + response1.StatusCode);
-                            return false;
-                        }
+                    {
+                        //var result = response.Content.ReadAsStringAsync();
+                        //result.Wait();
+                        return true;
+                        //    InboxSharedResponse Result = JsonConvert.DeserializeObject<InboxSharedResponse>(result.Result);
+                        //    log.Response = new JavaScriptSerializer().Serialize(Result);
+                        //    if (Result.Code == "0")
+                        //    {
+                        //        db.CustomerPreferencesLogs.Add(log);
+                        //        db.SaveChanges();
+                        //        return true;
+                        //    }
+                        //    else
+                        //    {
+                        //        db.CustomerPreferencesLogs.Add(log);
+                        //        db.SaveChanges();
+                        //        LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateMessage", "ErrorCode: " + Result.Code + " message: " + Result.Message, result);
+                        //        return false;
+                        //    }
+                    }
+                    else
+                    {
+                        db.CustomerPreferencesLogs.Add(log);
+                        db.SaveChanges();
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateMessage", "ErrorCode: " + response1.IsSuccessful + " message: " + response1.StatusCode);
+                        return false;
+                    }
                     //}
                 }
                 catch (HttpRequestException e)
@@ -433,7 +460,13 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
+                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableNotificationCredentials")))
+                        {
+                            string NAUsername = ConfigurationManager.AppSettings.Get("NAUsername");
+                            string NAPassword = ConfigurationManager.AppSettings.Get("NAPassword");
+                            var authValue = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes($"{NAUsername}:{NAPassword}")));
+                            client.DefaultRequestHeaders.Authorization = authValue;
+                        }
                         var response = client.GetAsync($"api/v1/NotificationMGM/ChangeEmail?oldEmail={oldEmail}&newEmail={newEmail}&WaitResponse=true");
 
                         var response2 = response.GetAwaiter().GetResult();
@@ -480,7 +513,13 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
+                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableNotificationCredentials")))
+                        {
+                            string NAUsername = ConfigurationManager.AppSettings.Get("NAUsername");
+                            string NAPassword = ConfigurationManager.AppSettings.Get("NAPassword");
+                            var authValue = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes($"{NAUsername}:{NAPassword}")));
+                            client.DefaultRequestHeaders.Authorization = authValue;
+                        }
                         var response = client.GetAsync($"api/v1/NotificationMGM/ChangeNumber?Oldmsisdn={oldmsisdn}&newmsisdn={newmsisdn}&WaitResponse=true");
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
@@ -526,7 +565,13 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
+                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableNotificationCredentials")))
+                        {
+                            string NAUsername = ConfigurationManager.AppSettings.Get("NAUsername");
+                            string NAPassword = ConfigurationManager.AppSettings.Get("NAPassword");
+                            var authValue = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes($"{NAUsername}:{NAPassword}")));
+                            client.DefaultRequestHeaders.Authorization = authValue;
+                        }
                         var response = client.GetAsync($"api/v1/NotificationMGM/GetUserTags?eventSource={msisdn}");
 
                         var response2 = response.GetAwaiter().GetResult();
@@ -534,7 +579,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         {
                             var result = response2.Content.ReadAsStringAsync();
                             result.Wait();
-                           List<UserTagResponse> Result = JsonConvert.DeserializeObject<List<UserTagResponse>>(result.Result);
+                            List<UserTagResponse> Result = JsonConvert.DeserializeObject<List<UserTagResponse>>(result.Result);
                             log.Response = new JavaScriptSerializer().Serialize(Result);
                             return Result;
                         }
@@ -560,7 +605,7 @@ namespace LP.WSC.Core.NotificationIntegration
             }
         }
 
-        public BaseNEResponse ManageUserTags(string msisdn,bool enable, eUserTagsAttribute attribute)
+        public BaseNEResponse ManageUserTags(string msisdn, bool enable, eUserTagsAttribute attribute)
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -575,15 +620,21 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
+                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableNotificationCredentials")))
+                        {
+                            string NAUsername = ConfigurationManager.AppSettings.Get("NAUsername");
+                            string NAPassword = ConfigurationManager.AppSettings.Get("NAPassword");
+                            var authValue = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes($"{NAUsername}:{NAPassword}")));
+                            client.DefaultRequestHeaders.Authorization = authValue;
+                        }
                         var response = client.PostAsJsonAsync($"api/NotificationMGMT/ManageUserTags",
                             new ManageUserTagsResponse()
                             {
-                                EventSource=msisdn,
-                                 Attribute= attribute.ToString(),
-                                 TagID=(int)attribute,
-                                 Enable=enable,
-                                 WaitResponse=false
+                                EventSource = msisdn,
+                                Attribute = attribute.ToString(),
+                                TagID = (int)attribute,
+                                Enable = enable,
+                                WaitResponse = false
                             });
 
                         var response2 = response.GetAwaiter().GetResult();
@@ -639,7 +690,13 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
+                        if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableNotificationCredentials")))
+                        {
+                            string NAUsername = ConfigurationManager.AppSettings.Get("NAUsername");
+                            string NAPassword = ConfigurationManager.AppSettings.Get("NAPassword");
+                            var authValue = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes($"{NAUsername}:{NAPassword}")));
+                            client.DefaultRequestHeaders.Authorization = authValue;
+                        }
                         HttpResponseMessage response = await client.PostAsJsonAsync<Core.NotificationContract.PostEventData>(string.Format("api/NotificationMGMT/SendNotificationByApiName?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId), postEventData);
                         response.EnsureSuccessStatusCode();
 

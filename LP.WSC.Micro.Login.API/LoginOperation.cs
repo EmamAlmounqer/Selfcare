@@ -418,19 +418,19 @@ namespace LP.WSC.Micro.Login.API
 
                         //-------------------ADD New Changes for to check if it is a app login -----------------------------
 
-                        //if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
-                        //{
-                        //    string _channelID = (string)HttpClientContext.Get("ChannelID").ToLower();
-                        //    List<string> AllowedChannellist = AllowedChannel.ToStringList();
-                        //    foreach (string channel in AllowedChannellist)
-                        //    {
-                        //        if (channel.ToLower() == _channelID)
-                        //        {
-                        //            user.IsLoggedin = true;
-                        //            db.SaveChanges();
-                        //        }
-                        //    }
-                        //}
+                        if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
+                        {
+                            string _channelID = (string)HttpClientContext.Get("ChannelID").ToLower();
+                            List<string> AllowedChannellist = AllowedChannel.ToStringList();
+                            foreach (string channel in AllowedChannellist)
+                            {
+                                if (channel.ToLower() == _channelID)
+                                {
+                                    user.IsLoggedin = true;
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
                         //--------------------------------------------------------------------------------------------------
                         //------------------------------ Object reference Error ------------------------------------------------------------
                         //try
@@ -741,11 +741,11 @@ namespace LP.WSC.Micro.Login.API
                             List<string> AllowedChannellist = AllowedChannel.ToStringList();
                             foreach (string channel in AllowedChannellist)
                             {
-                                //if (channel.ToLower() == _channelID)
-                                //{
-                                //    user.IsLoggedin = true;
-                                //    db.SaveChanges();
-                                //}
+                                if (channel.ToLower() == _channelID)
+                                {
+                                    user.IsLoggedin = true;
+                                    db.SaveChanges();
+                                }
                             }
                         }
                         //--------------------------------------------------------------------------------------------------

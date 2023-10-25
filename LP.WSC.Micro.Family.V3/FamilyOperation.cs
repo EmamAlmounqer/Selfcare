@@ -184,7 +184,7 @@ namespace LP.WSC.Micro.Family.V3
                                 else
                                 {
                                     Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == MainRegId && ((x.ReservationStatus == 3 && x.BookingStatus != 1) || x.ReservationStatus == 1));
-                                    if (oBooked_Numbers != null)
+                                    if (oBooked_Numbers != null && !oBooked_Numbers.IsMNP)
                                     {
 
 
@@ -467,7 +467,7 @@ namespace LP.WSC.Micro.Family.V3
                                 {
 
                                     Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && ((x.ReservationStatus == 3 && x.BookingStatus != 1) || x.ReservationStatus == 1));
-                                    if (oBooked_Numbers != null)
+                                    if (oBooked_Numbers != null && !oBooked_Numbers.IsMNP)
                                     {
                                         NumberResponse numberDetails = NobillCommunicator.NumberBookingAPIs.GetNumberDetails(oBooked_Numbers.BookedNumber);
                                         if (numberDetails.Number.Category == FiveGCategory)

@@ -63,8 +63,8 @@ namespace LP.Micro.RewardEngine
                 }
                 chances.Add(chance);
             }
-            LP.Micro.DataContact.RewardEngine.RewardChance lastChance = chances.LastOrDefault();
-            if (lastChance.To > upperBoundOfRandomNumber) lastChance.To = upperBoundOfRandomNumber;
+            //LP.Micro.DataContact.RewardEngine.RewardChance lastChance = chances.LastOrDefault();
+            //if (lastChance.To > upperBoundOfRandomNumber) lastChance.To = upperBoundOfRandomNumber;
             return chances;
         }
         public GetRewardListWithChancesResponse GetRewardListWithChances(string MSISDN)
@@ -72,32 +72,33 @@ namespace LP.Micro.RewardEngine
             GetRewardListWithChancesResponse returnParam = new GetRewardListWithChancesResponse();
             List<RewardItem> RewardList = new List<RewardItem>();
 
-            int randomNO = GetRandomNumber();
 
             using (RewardEngineEntities db = new RewardEngineEntities())
             {
-                List<RewardChance> rewardChancesList = db.RewardChances.Include(x => x.RewardSlice).ToList();
-                //----------------------------------------------------
-                RewardList = ModifyRewardChances(rewardChancesList);
-                //----------------------------------------------------
+                    List<RewardChance> rewardChancesList = db.RewardChances.Include(x => x.RewardSlice).ToList();
+                    //----------------------------------------------------
+                    RewardList = ModifyRewardChances(rewardChancesList);
+                    //----------------------------------------------------
 
-                var RewardListWithChancesGreaterThanZero = RewardList.Where(x => x.Chance > 0).ToList();
-                var RewardChances = GetRewardChanceRange(RewardListWithChancesGreaterThanZero);
-                LP.Micro.DataContact.RewardEngine.RewardChance reward = GetReward(RewardChances, randomNO);
+                    var RewardListWithChancesGreaterThanZero = RewardList.Where(x => x.Chance > 0).ToList();
+                    var RewardChances = GetRewardChanceRange(RewardListWithChancesGreaterThanZero);
+                    upperBoundOfRandomNumber = RewardChances.LastOrDefault().To;
+                    int randomNO = GetRandomNumber();
+                    LP.Micro.DataContact.RewardEngine.RewardChance reward = GetReward(RewardChances, randomNO);
 
-                returnParam.SuggestedSliceId = reward.SliceId;
+                    returnParam.SuggestedSliceId = reward.SliceId;
 
-                var lastRewardHistory = db.RewardHistories.OrderByDescending(x => x.RedeemDate).FirstOrDefault(x => x.MSISDN == MSISDN);
-                DateTime date = lastRewardHistory != null ? lastRewardHistory.RedeemDate : DateTime.MinValue;
+                    var lastRewardHistory = db.RewardHistories.OrderByDescending(x => x.RedeemDate).FirstOrDefault(x => x.MSISDN == MSISDN);
+                    DateTime date = lastRewardHistory != null ? lastRewardHistory.RedeemDate : DateTime.MinValue;
 
-                returnParam.Date = MSISDN != null ? date : DateTime.MinValue;
+                    returnParam.Date = MSISDN != null ? date : DateTime.MinValue;      
             }
 
 
             using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
             {
-                RewardList.ForEach(x => x.RewardValue = client.EvaluatePromotion(ProductCode, (int)x.PromoId, x.PluginCode, MSISDN,null,null)?.PromotionDTO?.Value?.Replace("_","-"));
-               
+                RewardList.ForEach(x => x.RewardValue = client.EvaluatePromotion(ProductCode, (int)x.PromoId, x.PluginCode, MSISDN, null, null)?.PromotionDTO?.Value?.Replace("_", "-"));
+
                 // var AddPromoresult = client.RedeemPromotion(1, rewardChance.RewardSlice.PromoID ?? 0, rewardChance.RewardSlice.PluginCode, MSISDN, null, null);
                 //returnParam.PromotionDetails = JsonConvert.DeserializeObject<PromotionDTO>(AddPromoresult.PromotionDTO.Value);
                 //double duration = Convert.ToDouble(returnParam.PromotionDetails.Duration);
@@ -271,7 +272,7 @@ namespace LP.Micro.RewardEngine
                 Chance = x.RewardAccuracy.Value,
                 Name = x.RewardSlice.Name,
                 PluginCode = x.RewardSlice.PluginCode,
-                PromoId=x.RewardSlice.PromoID,
+                PromoId = x.RewardSlice.PromoID,
 
             }).ToList();
             //----------------------------------
@@ -322,7 +323,7 @@ namespace LP.Micro.RewardEngine
                     }
                 }
 
-                Total = DataCounter10 + DataCounter20 + DataCounter50 + DataCounter100 + DataCounter1024+ OnNetVoiceCounter + CallsCounter+ CreditCounter+ RewardCounter+JackpotCounter;
+                Total = DataCounter10 + DataCounter20 + DataCounter50 + DataCounter100 + DataCounter1024 + OnNetVoiceCounter + CallsCounter + CreditCounter + RewardCounter + JackpotCounter;
                 decimal DataPercentage10 = 0, DataPercentage20 = 0, DataPercentage50 = 0, DataPercentage100 = 0, DataPercentage1024 = 0, OnNetVoicePercentage = 0, CallsPercentage = 0, CreditPercentage = 0, RewardPercentage = 0, JackpotPercentage = 0;
 
                 if (Total > 0)
