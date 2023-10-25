@@ -13,7 +13,7 @@ namespace StoreFront.DataAccess
     using System.Data.Entity;
     using System.Data.Entity.Core.Objects;
     using System.Data.Entity.Infrastructure;
-
+   
     using System.Linq;
     
     public partial class SFEntities : DbContext
@@ -47,6 +47,7 @@ namespace StoreFront.DataAccess
         public DbSet<CTAValues> CTAValues { get; set; }
         public DbSet<TreeItems> TreeItems { get; set; }
         public DbSet<VanityDetails> VanityDetails { get; set; }
+        public DbSet<ShapeTypeAssociation> ShapeTypeAssociation { get; set; }
     
         public virtual ObjectResult<StoreFrontTree_Result2> StoreFrontTree(Nullable<int> channelId, Nullable<int> brandId, Nullable<bool> isSupportTool)
         {

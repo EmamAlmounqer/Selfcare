@@ -307,6 +307,9 @@ namespace LP.WSC.Micro.DataContract.Cart
 
         [DataMember] public string PromotionCode { get; set; }
 
+        [DataMember]
+        public int ExtendedValidity { set; get; }
+        
 
     }
 

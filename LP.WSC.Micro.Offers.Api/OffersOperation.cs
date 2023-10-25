@@ -526,7 +526,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.GroupName = Offer.GroupName;
                                 oNewOffer.PromoCode = null;
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
-                                if (Offer.OfferType == "DOUBLE_DATA")
+                                if (Offer.OfferType == "DOUBLE_DATA" || Offer.OfferType == "Multi3M50Discount215" || Offer.OfferType == "Multi3M50Discount150" || Offer.OfferType == "ESIMDoubleBenefits")
                                     oNewOffer.PromotionDuration = oPromotionDetails?.FreePlan?.PromotionDuration ?? 90;
                                 else
 
@@ -616,7 +616,10 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.GroupName = Offer.GroupName;
                                 oNewOffer.PromoCode = promoDetails.Code;
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
-                                oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;
+                                if (Offer!=null&&( Offer.OfferType == "DOUBLE_DATA" || Offer.OfferType == "Multi3M50Discount215" || Offer.OfferType == "Multi3M50Discount150"))
+                                    oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 90;
+                                else
+                                    oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;
 
                                 if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == DefaultPromo)
                                     oNewOffer.IsApplied = true;
@@ -664,8 +667,8 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.IsAdvertising = false;
                                 if (oPromotionDetails != null)
                                     oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;
+                                else if (Offer!=null &&( Offer.OfferType == "DOUBLE_DATA" || Offer.OfferType == "Multi3M50Discount215" || Offer.OfferType == "Multi3M50Discount150")) oNewOffer.PromotionDuration = 90;
                                 else oNewOffer.PromotionDuration = 30;
-
                                 if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == DefaultPromo)
                                     oNewOffer.IsApplied = true;
 

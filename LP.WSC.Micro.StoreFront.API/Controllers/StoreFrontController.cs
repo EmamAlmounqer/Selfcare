@@ -2,6 +2,7 @@
 using LP.WSC.Micro.StoreFront.DataContract;
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -9,6 +10,7 @@ using System.ServiceModel;
 using System.ServiceModel.Channels;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 using System.Web.Http;
 using VMSA.Common.AuditLog;
 
@@ -22,7 +24,6 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
         [Route("Categories")]
         public CategoryListResponse CategoryList()
         {
-
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
             CategoryListResponse returnParam = new CategoryListResponse();

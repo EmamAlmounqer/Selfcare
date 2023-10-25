@@ -5,15 +5,20 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.StoreFront.API.StoreFrontReference;
 using LP.WSC.Micro.StoreFront.DataContract;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using Newtonsoft.Json;
+using ServiceStack;
+using ServiceStack.Text;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Diagnostics;
 using System.Linq;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
 using System.Threading.Tasks;
 using WebGrease.Css.Extensions;
+using Card = LP.WSC.Micro.StoreFront.DataContract.Card;
 using GetSubCategoryByIdResponse = LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse;
 using MainCategory = LP.WSC.Micro.StoreFront.DataContract.MainCategory;
 
@@ -27,6 +32,8 @@ namespace LP.WSC.Micro.StoreFront.API
         private static readonly string systemName = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("System.Name")) ? "SelfCare" : ConfigurationManager.AppSettings.Get("System.Name");
         private static readonly bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
         private readonly string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");
+        private readonly bool _allowToChangeProductCode = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("AllowToChangeProductCode"));
+        private readonly string _familyProcess = ConfigurationManager.AppSettings.Get("FamilyProcess");
         #endregion
 
         // 1- Getting vanity details for current customer by RegID if StoreFrontTree contains any number card
@@ -36,7 +43,7 @@ namespace LP.WSC.Micro.StoreFront.API
         // 5- Calling GetAvailableNumbers for each vanity
         // 6- GetExtraDetails for each card
 
-
+        private bool isFamily = false;
         #region Calling Predefined Service
         // getting all productcodes in store front tree and calling predefined service for each of them
         private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForHomePageCards(int regId, GetWebHomePageCardsResponse tree, int predefinedTypeId)
@@ -94,7 +101,6 @@ namespace LP.WSC.Micro.StoreFront.API
         {
             List<int> productCodes = new List<int>();
             productCodes = subData.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == predefinedTypeId)).Where(b => b.ProductCode > 0).Select(b => b.ProductCode).Distinct().ToList();
-
             List<GetPreDefinedBundlesByProductCodeV3> results = new List<GetPreDefinedBundlesByProductCodeV3>();
             var tasks = productCodes.Select(async item =>
            {
@@ -106,6 +112,7 @@ namespace LP.WSC.Micro.StoreFront.API
 
             return results;
         }
+
 
         private async Task<GetPreDefinedBundlesByProductCodeV3> CallPredefinedService(int regId, int productCode)
         {
@@ -208,7 +215,8 @@ namespace LP.WSC.Micro.StoreFront.API
                         //if (list != null)
                         //{
                         CustomerAgeRange PendingNumberDetails = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == regId);
-                        if (PendingNumberDetails == null || NumberDetails != null)
+                        //if (PendingNumberDetails == null && NumberDetails != null)
+                        if (!isFamily)
                         {
                             int PromotionId = 0;
                             string PluginCode = null;
@@ -372,17 +380,20 @@ namespace LP.WSC.Micro.StoreFront.API
                                     _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
                                 }
                             }
-                            else
+                            else// ??
                             {
-                                ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == PendingNumberDetails.BookedNumberId).ToList();
-                                ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == PendingNumberDetails.BookedNumberId);
-                                if (simDetails != null && simDetails.IsESIM == true)
+                                if (PendingNumberDetails != null)
                                 {
-                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
-                                }
-                                else
-                                {
-                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                                    ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == PendingNumberDetails.BookedNumberId).ToList();
+                                    ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == PendingNumberDetails.BookedNumberId);
+                                    if (simDetails != null && simDetails.IsESIM == true)
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                    }
+                                    else
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                                    }
                                 }
                             }
                             if (ApplayedOffer != null && ApplayedOffer.Count > 0 /*|| (BTLPromotion != null && BTLPromotion.Count > 0)*/)
@@ -567,6 +578,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 return getPreDefinedBundlesResponse;
             }
         }
+
         private long ConvertMillisecondsToMinutes(double milliseconds)
         {
             return Convert.ToInt64(milliseconds);
@@ -633,7 +645,6 @@ namespace LP.WSC.Micro.StoreFront.API
         private VanityDetailsResponse GetVanityDetails(int regId)
         {
             VanityDetailsResponse VanityDetailsResponseForCategory = new VanityDetailsResponse();
-
             VanityDetailsResponseForCategory.VanityDetailsDataContracts = VanityManager.GetVanityDetails(regId).Select(vanityData => new VanityDetailsData()
             {
                 Name = vanityData.Name,
@@ -644,8 +655,8 @@ namespace LP.WSC.Micro.StoreFront.API
                 Vanity_Name = vanityData.Vanity_Name,
                 Discountprice = vanityData.Discountprice,
                 Promotions = vanityData.Promotions,
-                DiscountPercentage = vanityData.Discountprice > 0 ? (100 * vanityData.Discountprice) / vanityData.Price : 0,
-                DiscountAmount = vanityData.Discountprice > 0 && vanityData.Price > 0 ? (vanityData.Price - (vanityData.Discountprice * ((100 * vanityData.Discountprice) / vanityData.Price))) : 0,
+                DiscountPercentage = vanityData.Discountprice > 0 ? Math.Round((((vanityData.Price - vanityData.Discountprice) * 100) / vanityData.Price), 2) : 0,
+                DiscountAmount = vanityData.Discountprice > 0 && vanityData.Price > 0 ? Math.Round((vanityData.Price - vanityData.Discountprice), 2) : 0,
             }).ToList();
             return VanityDetailsResponseForCategory;
         }
@@ -816,8 +827,8 @@ namespace LP.WSC.Micro.StoreFront.API
             var task1 = GetPredefinedPlansListByProductCodesForSubCategory(RegId, subResponse, predefindType);
             var task2 = GetAvailableNumbersAndVanityDetailsForSubCategory(RegId, subResponse, numberCardTypeId, vanityDetails);
 
-            
-            await Task.WhenAll(task1 );
+
+            await Task.WhenAll(task1);
 
             List<GetPreDefinedBundlesByProductCodeV3> predefinedResult;
             List<AvaiableNumbersWithDetails> numbersData;
@@ -872,7 +883,7 @@ namespace LP.WSC.Micro.StoreFront.API
             // check brand
             string brand = HttpClientContext.Get("Virgin-Brand");
             string channel = HttpClientContext.Get("ChannelID");
-
+            string process = HttpClientContext.Get("Process");
             if (brand != null && brand.ToLower() == "friendi") brand = "friendi";
             else if (brand != null && brand.ToLower() == "virgin") brand = "Virgin";
             else
@@ -881,8 +892,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 return response;
             }
 
-            // Data not in cache, fetch from API and cache it
-
+            isFamily = !string.IsNullOrEmpty(process) && process.ToLower() == _familyProcess.ToLower() ? true : false;
             int brandId = Brands.Virgin.ToString() == brand ? (int)Brands.Virgin : (int)Brands.Friendi;
             // calling StoreFront to get tree
             List<DataContract.MainCategory> mainList = new List<DataContract.MainCategory>();
@@ -905,6 +915,35 @@ namespace LP.WSC.Micro.StoreFront.API
             {
                 response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                 return response;
+            }
+            if (!isFamily)
+            {
+                int userProductCode = 0;
+                using (WSCEntities db = new WSCEntities())
+                {
+                    List<Booked_Numbers> booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
+                    if (booked != null && booked.Count() > 0)
+                        userProductCode = Convert.ToInt16(booked.FirstNonDefault().ProductCode);
+                    if (userProductCode > 0)
+                    {
+                        var idToBeDeleted = storeFrontTreeResponse.MainCategory.Where(x => x.DisplayInChangePlan).SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards).SelectMany(v => v.CardList).Where(u => u.ProductCode > 0 && u.ProductCode != userProductCode).Select(q => q.Id).ToList();
+                        if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
+                        {
+                            foreach (var cards in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards))
+                            {
+                                cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
+                            }
+                            foreach (var sub in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList))
+                            {
+                                sub.Cards = sub.Cards.Where(card => card.CardList.Count() != 0).ToArray();
+                            }
+                            foreach (var main in storeFrontTreeResponse.MainCategory)
+                            {
+                                main.SubCategoryList = main.SubCategoryList.Where(x => x.Cards.Count() != 0).ToArray();
+                            }
+                        }
+                    }
+                }
             }
             int preCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.PredefinedPlanBanner : (int)FriendiCardTypes.PredefinedPlanBanner;
             int numberCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.NumbersBanner : (int)FriendiCardTypes.NumbersBanner;
@@ -939,66 +978,6 @@ namespace LP.WSC.Micro.StoreFront.API
                     response.MainCategoryList.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards).SelectMany(b => b.CardList)).Where(p => p.Id == detail.Id).FirstOrDefault().Number = GetNumberByVanity(detail.Vanity, detail.Id, result.Result.Item2);
                 }
             }
-            #region parallel
-            //List<DataContract.MainCategory> mainList = new List<DataContract.MainCategory>();
-
-            //Parallel.ForEach(storeFrontTreeResponse.List.OrderBy(x => x.Order), main =>
-            //  {
-            //      mainList.Add(new DataContract.MainCategory()
-            //      {
-            //          Id = main.Id,
-            //          Name = main.Name,
-            //          Order = main.Order,
-            //          DeepLink = main.DeeplLink,
-            //          NameKey = main.NameKey,
-            //          NameColor = main.NameColor,
-            //          Icon = main.Icon,
-            //          SubCategoryList = main.SubCategoryList.AsParallel().OrderBy(sub => sub.Order).Select(sub => new DataContract.SubCategory()
-            //          {
-            //              Id = sub.Id,
-            //              Name = sub.Name,
-            //              NameKey = sub.NameKey,
-            //              NameColor = sub.NameColor,
-            //              Order = sub.Order,
-            //              CTA = sub.CTA,
-            //              Description = sub.Description,
-            //              DescriptionKey = sub.DescriptionKey,
-            //              DescriptionColor = sub.DescriptionColor,
-            //              Vanity = sub.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == numberCardTypeId)) ? sub.Cards.Where(p => p.CardList.Any(y => y.CardTypeId == numberCardTypeId)).FirstOrDefault().CardList.FirstOrDefault().Vanity : (int?)null,
-            //              Cards = sub.Cards.AsParallel().OrderBy(card => card.Order).Select(card => new DataContract.Card()
-            //              {
-            //                  Id = card.Id,
-            //                  Order = card.Order,
-            //                  Shape = card.CardShape,
-            //                  CardList = card.CardList.AsParallel().OrderBy(de => de.Order).Select(detail => new CardDetails()
-            //                  {
-            //                      Id = detail.Id,
-            //                      CTA = detail.CTA,
-            //                      Description1 = detail.Description1,
-            //                      Description2 = detail.Description2,
-            //                      ImageKey = detail.ImageKey,
-            //                      BannerBackgroundColor = detail.BannerBackgroundColor,
-            //                      ImageSize = detail.ImageSize,
-            //                      PlanName = detail.PlanName,
-            //                      eSIM = detail.eSIM.HasValue ? detail.eSIM.Value : (bool?)null,
-            //                      ProductCode = detail.ProductCode,
-            //                      Title = detail.Title,
-            //                      PlanType = detail.PlanType,
-            //                      Number = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner ? GetNumberByVanity(detail.Vanity, detail.Id, result.Result.Item2) : null,
-            //                      Order = detail.Order,
-            //                      WebImage = detail.WebImage,
-            //                      Type = detail.Type,
-            //                      SimType = GetSimType(RegId),
-            //                      Offers = detail.Offers != null && detail.Offers.Count() > 0 ? detail.Offers.AsParallel().Select(offer => offer).ToList() : null,
-            //                      DigitalServices = detail.NameListForDigitalServices != null && detail.NameListForDigitalServices.Count() > 0 ? detail.NameListForDigitalServices?.AsParallel().Select(service => new Details() { Name = service }).ToList() : null,
-            //                      ExtraDetails = detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.PredefinedPlanBanner || detail.CardTypeId == (int)FriendiCardTypes.PredefinedPlanBanner ? GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode, result.Result.Item1, result.Result.Item2) : null,
-            //                  }).ToList()
-            //              }).ToList()
-            //          }).ToList()
-            //      });
-            //  });
-            //response.MainCategoryList = mainList.OrderBy(x => x.Order).ToList();
-            #endregion
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
@@ -1140,6 +1119,34 @@ namespace LP.WSC.Micro.StoreFront.API
                     }
                 }
             }
+            if (_allowToChangeProductCode)
+            {
+                int userProductCode = 0;
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Booked_Numbers booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
+                    if (booked != null)
+                        userProductCode = Convert.ToInt16(booked.ProductCode);
+                    if (userProductCode > 0)
+                    {
+                        var idToBeDeleted = cardsResponse.Cards.SelectMany(v => v.CardList).Where(a => a.ProductCode > 0 && a.ProductCode != userProductCode).Select(q => q.Id).ToList();
+                        if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
+                        {
+                            foreach (var cards in cardsResponse.Cards)
+                            {
+                                cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
+                            }
+                            cardsResponse.Cards = cardsResponse.Cards.Where(x => x.CardList.Count() > 0).ToArray();
+                        }
+                    }
+                }
+            }
+            if (cardsResponse.Cards == null || (cardsResponse.Cards != null && cardsResponse.Cards.Count() == 0))
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return response;
+            }
+
             int preCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.PredefinedPlanBanner : (int)FriendiCardTypes.PredefinedPlanBanner;
             int numberCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.NumbersBanner : (int)FriendiCardTypes.NumbersBanner;
 
@@ -1186,52 +1193,6 @@ namespace LP.WSC.Micro.StoreFront.API
             };
         }
 
-        public BooleanResult ClearPlanSelection()
-        {
-            BooleanResult response = new BooleanResult();
-
-            int RegId = -1;
-            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
-            {
-                RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            }
-
-            using (WSCEntities db = new WSCEntities())
-            {
-                var selectedPlan = db.UserSelectedPlan.Where(x => x.RegId == RegId).FirstOrDefault();
-                if (selectedPlan != null && selectedPlan.ServicePaymentId == null)
-                {
-                    db.UserSelectedPlan.Remove(selectedPlan);
-                    db.SaveChanges();
-
-                    response.Response = new ValidationMsg()[ResponseCode.Success].Result;
-                    return response;
-                }
-                else if (selectedPlan != null && selectedPlan.ServicePaymentId != null)
-                {
-                    // check the payment status
-                    var payment = selectedPlan.ServicePayment;
-                    if (!payment.IsServiceDelivered && !payment.IsConfirmed.Value)
-                    {
-                        db.UserSelectedPlan.Remove(selectedPlan);
-                        db.SaveChanges();
-
-                        response.Response = new ValidationMsg()[ResponseCode.Success].Result;
-                        return response;
-                    }
-                    else
-                    {
-                        response.Response = new ValidationMsg()[ResponseCode.CannotDoThisAction].Result;
-                        return response;
-                    }
-                }
-                else
-                {
-                    response.Response = new ValidationMsg()[ResponseCode.CannotDoThisAction].Result;
-                    return response;
-                }
-            }
-        }
         public DataContract.GetSubCategoryByIdResponse GetSubCategoryById(int id)
         {
             DataContract.GetSubCategoryByIdResponse response = new DataContract.GetSubCategoryByIdResponse();
@@ -1244,6 +1205,7 @@ namespace LP.WSC.Micro.StoreFront.API
 
             string brand = HttpClientContext.Get("Virgin-Brand");
             string channel = HttpClientContext.Get("ChannelID");
+            string process = HttpClientContext.Get("Process");
 
             if (brand != null && brand.ToLower() == "friendi") brand = "friendi";
             else if (brand != null && brand.ToLower() == "virgin") brand = "Virgin";
@@ -1253,6 +1215,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 return response;
             }
             int brandId = Brands.Virgin.ToString() == brand ? (int)Brands.Virgin : (int)Brands.Friendi;
+            bool isFamily = process != null && process.ToLower() == _familyProcess ? true : false;
 
             API.StoreFrontReference.GetSubCategoryByIdResponse subResponse = new API.StoreFrontReference.GetSubCategoryByIdResponse();
             // calling StoreFront to get tree
@@ -1267,6 +1230,28 @@ namespace LP.WSC.Micro.StoreFront.API
                     {
                         response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
                         return response;
+                    }
+                }
+            }
+            if (!isFamily && _allowToChangeProductCode)
+            {
+                int userProductCode = 0;
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Booked_Numbers booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
+                    if (booked != null)
+                        userProductCode = Convert.ToInt16(booked.ProductCode);
+                    if (userProductCode > 0)
+                    {
+                        var idToBeDeleted = subResponse.Cards.SelectMany(v => v.CardList).Where(a => a.ProductCode > 0 && a.ProductCode != userProductCode).Select(q => q.Id).ToList();
+                        if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
+                        {
+                            foreach (var cards in subResponse.Cards)
+                            {
+                                cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
+                            }
+                            subResponse.Cards = subResponse.Cards.Where(x => x.CardList.Count() > 0).ToArray();
+                        }
                     }
                 }
             }

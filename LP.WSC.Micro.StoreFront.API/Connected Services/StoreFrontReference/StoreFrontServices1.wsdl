@@ -27,11 +27,11 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="https://10.4.1.39/SCAPI/SF.Core.Test/StoreFront.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="https://10.4.1.39/SCAPI/SF.Core.Test/StoreFront.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="https://10.4.1.39/SCAPI/SF.Core.Test/StoreFront.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" />
-      <xsd:import schemaLocation="https://10.4.1.39/SCAPI/SF.Core.Test/StoreFront.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
-      <xsd:import schemaLocation="https://10.4.1.39/SCAPI/SF.Core.Test/StoreFront.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="https://10.4.1.39/StoreFront.Core/StoreFront.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="https://10.4.1.39/StoreFront.Core/StoreFront.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="https://10.4.1.39/StoreFront.Core/StoreFront.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" />
+      <xsd:import schemaLocation="https://10.4.1.39/StoreFront.Core/StoreFront.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+      <xsd:import schemaLocation="https://10.4.1.39/StoreFront.Core/StoreFront.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IStoreFrontServices_GetMainCategories_InputMessage">
@@ -232,6 +232,12 @@
   <wsdl:message name="IStoreFrontServices_GetSubCategoryById_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetSubCategoryByIdResponse" />
   </wsdl:message>
+  <wsdl:message name="IStoreFrontServices_GetCardShapes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCardShapes" />
+  </wsdl:message>
+  <wsdl:message name="IStoreFrontServices_GetCardShapes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCardShapesResponse" />
+  </wsdl:message>
   <wsdl:portType name="IStoreFrontServices">
     <wsdl:operation name="GetMainCategories">
       <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/GetMainCategories" message="tns:IStoreFrontServices_GetMainCategories_InputMessage" />
@@ -364,6 +370,10 @@
     <wsdl:operation name="GetSubCategoryById">
       <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/GetSubCategoryById" message="tns:IStoreFrontServices_GetSubCategoryById_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IStoreFrontServices/GetSubCategoryByIdResponse" message="tns:IStoreFrontServices_GetSubCategoryById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCardShapes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/GetCardShapes" message="tns:IStoreFrontServices_GetCardShapes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IStoreFrontServices/GetCardShapesResponse" message="tns:IStoreFrontServices_GetCardShapes_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IStoreFrontServices" type="tns:IStoreFrontServices">
@@ -658,6 +668,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetSubCategoryById">
       <soap:operation soapAction="http://tempuri.org/IStoreFrontServices/GetSubCategoryById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCardShapes">
+      <soap:operation soapAction="http://tempuri.org/IStoreFrontServices/GetCardShapes" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -966,13 +985,22 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetCardShapes">
+      <soap:operation soapAction="http://tempuri.org/IStoreFrontServices/GetCardShapes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="StoreFrontServices">
     <wsdl:port name="BasicHttpBinding_IStoreFrontServices" binding="tns:BasicHttpBinding_IStoreFrontServices">
-      <soap:address location="http://uat-scapi.friendisaudi.internal/SCAPI/SF.Core.Test/StoreFront.svc" />
+      <soap:address location="http://uat-scapi.friendisaudi.internal/StoreFront.Core/StoreFront.svc" />
     </wsdl:port>
     <wsdl:port name="BasicHttpsBinding_IStoreFrontServices" binding="tns:BasicHttpsBinding_IStoreFrontServices">
-      <soap:address location="https://10.4.1.39/SCAPI/SF.Core.Test/StoreFront.svc" />
+      <soap:address location="https://10.4.1.39/StoreFront.Core/StoreFront.svc" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

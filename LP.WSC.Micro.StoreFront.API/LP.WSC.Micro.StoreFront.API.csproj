@@ -370,6 +370,9 @@
     <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetVanityDetailsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetCardShapesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\StoreFrontReference\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -458,6 +461,8 @@
           <DevelopmentServerPort>65243</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost/LP.WSC.Micro.StoreFront.API</IISUrl>
+          <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
+          <IISAppRootUrl>http://localhost/LP.WSC.Micro.StoreFront.API</IISAppRootUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

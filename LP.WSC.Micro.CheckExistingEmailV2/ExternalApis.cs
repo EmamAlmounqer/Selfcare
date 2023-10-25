@@ -1404,11 +1404,11 @@ namespace LP.WSC.Micro.ExternalApisV2
             GetEmailByMsisdinResponse oEmailByMsisdinResponse = new GetEmailByMsisdinResponse();
             using (WSCEntities db = new WSCEntities())
             {
-                var usernumber = db.Booked_Numbers.Where(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.Termination || x.ReservationStatus == (int)ReservationType.commit));
-                if (usernumber != null && usernumber.FirstOrDefault(x => x.ReservationStatus == 3) != null)
+                List<Booked_Numbers> usernumber = db.Booked_Numbers.Where(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.Termination || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).OrderByDescending(x=>x.ReservationTime).ToList();
+                if (usernumber != null && ((usernumber.FirstOrDefault(x => x.ReservationStatus == 3) != null)||( usernumber.FirstOrDefault(x => x.ReservationStatus == 1 && !string.IsNullOrEmpty(x.Email) )!=null)))
                 {
-                    oEmailByMsisdinResponse.email = usernumber.FirstOrDefault(x => x.ReservationStatus == 3).Email;
-                    oEmailByMsisdinResponse.UID = usernumber.FirstOrDefault(x => x.ReservationStatus == 3).Registration.AccountNumber;
+                    oEmailByMsisdinResponse.email = usernumber.FirstOrDefault(x => x.ReservationStatus != (int)ReservationType.Termination).Email;
+                    oEmailByMsisdinResponse.UID = usernumber.FirstOrDefault(x => x.ReservationStatus != (int)ReservationType.Termination).Registration.AccountNumber;
                 }
                 else if (usernumber != null && usernumber.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.Termination) != null)
                 {
@@ -2042,15 +2042,20 @@ namespace LP.WSC.Micro.ExternalApisV2
                 var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit));
                 if (number != null)
                 {
-                    int unReserveNumber = NumberBookingAPIs.UnReserveNumber(number.BookedNumber);
+                    int unReserveNumber = 0;
+                    if (!number.IsMNP)
+                        unReserveNumber = NumberBookingAPIs.UnReserveNumber(number.BookedNumber);
+                    else
+                        unReserveNumber = 0;
                     if (unReserveNumber == 0)
                     {
                         try
                         {
-                            var MNPnumber = db.Booked_Numbers.FirstOrDefault(x => x.MNPReferenceId == number.ID);
-                            if (MNPnumber != null)
+                            //var MNPnumber = db.Booked_Numbers.FirstOrDefault(x => x.MNPReferenceId == number.ID);
+                            if (number.IsMNP )
                             {
-                                MNPnumber.ReservationStatus = (int)ReservationType.cancel;
+                                //number.ReservationStatus = (int)ReservationType.cancel;
+                                number.MNPStatusID = (int)eMNPStatus.Cancel;
                             }
                             number.ReservationStatus = (int)ReservationType.cancel;
                             number.CancelReservationTime = DateTime.Now;
@@ -5013,10 +5018,14 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
                 foreach (var number in bookedNumber)
                 {
-                    Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
+                    //Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
                     if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
                     {
-                        responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
+                        if (!number.IsMNP)
+                            responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
+                        else
+                            responseCode = 0;
+
                         if (responseCode == 0)
                         {
                             try
@@ -5025,10 +5034,9 @@ namespace LP.WSC.Micro.ExternalApisV2
                                 number.ReservationStatus = (int)ReservationType.cancel;
                                 number.CancelReservationTime = DateTime.Now;
                                 ValidateVanityNumberWithPlans.CancelUserSelectedPlan(user.ID);
-                                if (MNPNumber != null)
+                                if (number.IsMNP )
                                 {
-                                    MNPNumber.ReservationStatus = (int)ReservationType.cancel;
-                                    MNPNumber.CancelReservationTime = DateTime.Now;
+                                    number.MNPStatusID = (int)eMNPStatus.Cancel;
                                 }
                                 UpdatePromoCode(number.PromotionID ?? 0);
                                 db.SaveChanges();

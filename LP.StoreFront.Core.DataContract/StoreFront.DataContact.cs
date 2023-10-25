@@ -210,6 +210,51 @@ namespace LP.StoreFront.Core.DataContract
         public int NumberOfCardsForApp { get; set; }
 
     }
+    public class CardsBySub
+    {
+        [DataContract]
+        [Serializable]
+        public class Card
+        {
+            [DataMember(EmitDefaultValue = false)]
+            public int SubCategoryId { get; set; }
+
+            [DataMember(EmitDefaultValue = false)]
+            public int Id { get; set; }
+
+            [DataMember(EmitDefaultValue = false)]
+            public bool IsHidden { get; set; }
+
+            [DataMember(EmitDefaultValue = false)]
+            public int BrandId { get; set; }
+
+            [DataMember(EmitDefaultValue = false)]
+            public int Order { get; set; }
+
+            [DataMember(EmitDefaultValue = false)]
+            public int CardShapeId { get; set; }
+
+            [DataMember(EmitDefaultValue = false)]
+            public string Shape { get; set; }
+
+            [DataMember(EmitDefaultValue = false)]
+            public bool IsWebHomePageCard { get; set; }
+
+            [DataMember(EmitDefaultValue = false)]
+            public bool IsChangePlanCard { get; set; }
+
+            [DataMember(EmitDefaultValue = false)]
+            public int ChannelId { get; set; }
+            [DataMember(EmitDefaultValue = false)]
+            public bool IsDeleted { get; set; }
+            [DataMember(EmitDefaultValue = false)]
+            public DateTime? DeletionDate { get; set; }
+
+            [DataMember(EmitDefaultValue = false)]
+            public List<CardDetail> CardList { get; set; }
+
+        }
+    }
     [DataContract]
     [Serializable]
     public class Card : ReturnResponse
@@ -310,6 +355,10 @@ namespace LP.StoreFront.Core.DataContract
 
         [DataMember(EmitDefaultValue = false)]
         public string CardType { get; set; }
+
+        
+        [DataMember(EmitDefaultValue = false)]//used for only getsubbyid
+        public string Type { get; set; }
 
 
         [DataMember(EmitDefaultValue = false)]
@@ -543,6 +592,10 @@ namespace LP.StoreFront.Core.DataContract
         [DataMember(EmitDefaultValue = false)]
         public int Id { get; set; }
         [DataMember(EmitDefaultValue = false)]
+        public int ChannelId { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int ShapeId { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public int Order { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string Name { get; set; }
@@ -590,6 +643,54 @@ namespace LP.StoreFront.Core.DataContract
     {
         [DataMember(EmitDefaultValue = false)]
         public List<ChannelConfiguration> List { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class GetCardShapesResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<Shape> Shapes { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class GetLastMainIdResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public int MainId { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class GetAttachedListByIdResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<int> List { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class GetCardsBySubCategoryIdResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<CardsBySub.Card> Cards { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class Shape
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public int Id { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Name { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public List<Type> Types { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class Type
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public int Id { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Name { get; set; }
     }
     [Serializable]
     [DataContract]

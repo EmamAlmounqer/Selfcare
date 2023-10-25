@@ -12,6 +12,7 @@ using LP.WSC.Core.ITgmaDMSIntegration;
 using LP.WSC.Core.CRMIntegration;
 using System.Text.RegularExpressions;
 using System.Globalization;
+using Microsoft.SqlServer.Server;
 
 namespace LP.WSC.Micro.UserIdentity.API
 {
@@ -23,7 +24,7 @@ namespace LP.WSC.Micro.UserIdentity.API
 
     public class UserIdentityOperation : OperationBase
     {
-        public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, string Signature, string PACINumber, string ContactNumber)
+        public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, string DateOfBirth, string ExpiryDate, int? Gender, string Signature, string PACINumber, string ContactNumber)
         {
             OCRDataResponse Result = new OCRDataResponse();
 
@@ -51,7 +52,10 @@ namespace LP.WSC.Micro.UserIdentity.API
                     Result.Response = (new ValidationMsg())[ResponseCode.InvalidNationalityID].Result;
                     return Result;
                 }
+                string inputFormat = "dd.MM.yyyy";
 
+                DateTime dateOfBirth = DateTime.ParseExact(DateOfBirth, inputFormat, null);
+                DateTime expiryDate = DateTime.ParseExact(ExpiryDate, inputFormat, null);
 
                 //if (string.IsNullOrEmpty(Signature))
                 //{
@@ -76,8 +80,8 @@ namespace LP.WSC.Micro.UserIdentity.API
                     identity.LastName = LastName;
                     identity.NationalityID = NationalityID;
                     identity.NationalityName = NationalityName;
-                    identity.DateOfBirth = DateOfBirth;
-                    identity.ExpiryDate = ExpiryDate;
+                    identity.DateOfBirth = dateOfBirth;
+                    identity.ExpiryDate = expiryDate;
                     identity.Gender = Gender;
                     identity.PACINumber = (string.IsNullOrEmpty(PACINumber) ? identity.PACINumber : PACINumber);
                     identity.ContactNumber = (string.IsNullOrEmpty(ContactNumber) ? identity.ContactNumber : ContactNumber);
@@ -133,8 +137,8 @@ namespace LP.WSC.Micro.UserIdentity.API
                         LastName = LastName,
                         NationalityID = NationalityID,
                         NationalityName = NationalityName,
-                        DateOfBirth = DateOfBirth,
-                        ExpiryDate = ExpiryDate,
+                        DateOfBirth = dateOfBirth,
+                        ExpiryDate = expiryDate,
                         Gender = Gender,
                         RegId = regId,
                         PACINumber = PACINumber,
@@ -189,8 +193,8 @@ namespace LP.WSC.Micro.UserIdentity.API
                         idtype = IDType.ToString(),
                         nationality = NationalityName,
                         GenderCode = Gender.GetValueOrDefault().ToString(),
-                        birthdate = DateOfBirth,
-                        expirydate = ExpiryDate,
+                        birthdate = dateOfBirth,
+                        expirydate = expiryDate,
                         issueddate = Convert.ToDateTime(DateOfBirth)
                     });
                 }

@@ -9,9 +9,11 @@ using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 using VMSA.Common.AuditLog;
+using LP.WSC.DataAccess;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.V3.API.Controllers
 {
+
     [RoutePrefix("")]
     public class RegisterCCWVerifyController : ApiControllerMaster
     {
