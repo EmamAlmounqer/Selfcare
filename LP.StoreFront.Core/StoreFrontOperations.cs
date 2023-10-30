@@ -1,25 +1,16 @@
 ﻿using LP.StoreFront.Core.DataContract;
-using LP.WSC.Core.ActvationService;
 using LP.WSC.Core.General;
 using LP.WSC.Core.Utilites;
 using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
-using Microsoft.Practices.EnterpriseLibrary.Logging;
-using RestSharp.Extensions;
 using StoreFront.DataAccess;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.Entity;
-using System.Data.Entity.Core.Common.CommandTrees;
 using System.Data.SqlClient;
-using System.IO;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Security.Cryptography;
 using System.ServiceModel;
-using System.Xml.Linq;
-using System.Xml.Serialization;
 using Channels = LP.StoreFront.Core.DataContract.Channels;
 using TreeItems = LP.StoreFront.Core.DataContract.TreeItems;
 using Type = LP.StoreFront.Core.DataContract.Type;
@@ -54,6 +45,8 @@ namespace LP.Storefront.Core
         private static readonly string _maxNumberAllowedInChangePlan = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Key.MaxNumberAllowedInChangePlan")) ? "MaxNumberAllowedInChangePlan" : ConfigurationManager.AppSettings.Get("Key.MaxNumberAllowedInChangePlan");
         private static readonly string _webHomePageCardsNumber = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Key.WebHomePageCardsNumber")) ? "WebHomePageCardsNumber" : ConfigurationManager.AppSettings.Get("Key.WebHomePageCardsNumber");
 
+        private static readonly bool _permitAccessFromExternalSystems = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("PermitAccessFromExternalSystems"));
+
         #endregion
         #region channels and permissions
         private static string Systems = System.Configuration.ConfigurationManager.AppSettings["Systems"];
@@ -77,7 +70,8 @@ namespace LP.Storefront.Core
             }
             else
             {
-                permission = false;
+                if (!_permitAccessFromExternalSystems)
+                    permission = false;
             }
             if (OperationContext.Current.IncomingMessageHeaders.FindHeader("Channel", "http://tempuri.org") != -1)
                 channel = OperationContext.Current.IncomingMessageHeaders.GetHeader<string>("Channel", "http://tempuri.org");
@@ -1180,23 +1174,26 @@ namespace LP.Storefront.Core
             }
             using (SFEntities db = new SFEntities())
             {
+                var card = db.Cards.Where(x => x.Id == request.Id).FirstOrDefault();
+                if (card == null)
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.CardNotFound].Result;
+                    return response;
+                }
+                bool changePlanCard = default;
+
+                if ((request.IsChangePlanCards && !card.IsChangePlanCard) || (!request.IsChangePlanCards && card.IsChangePlanCard)) changePlanCard = true;
+
                 // check on number of change plan cards
                 int maxNumberAllowedInChangePlan = Convert.ToInt32(db.ChannelsConfiguration.Where(x => x.BrandId == request.BrandId && x.Key == "MaxNumberAllowedInChangePlan").FirstOrDefault().Value);
-                if (request.IsChangePlanCards)
+                if (changePlanCard && request.IsChangePlanCards)
                 {
-                    int numberOfChangePlanCards = db.Cards.Where(x => x.IsChangePlanCard == true).Count();
+                    int numberOfChangePlanCards = db.Cards.Where(x => x.IsChangePlanCard == true && x.Id != request.Id).Count();
                     if (numberOfChangePlanCards == maxNumberAllowedInChangePlan)
                     {
                         response.Response = (new ValidationMsg())[ResponseCode.YouExceedsMaxNumberOfChangePlanCards].Result;
                         return response;
                     }
-                }
-                var card = db.Cards.Where(x => x.Id == request.Id).FirstOrDefault();
-
-                if (card == null)
-                {
-                    response.Response = (new ValidationMsg())[ResponseCode.CardNotFound].Result;
-                    return response;
                 }
 
                 var digitalServicesForCardsList = card.CardDetails.SelectMany(x => x.DigitalServicesForCards);
@@ -1213,7 +1210,7 @@ namespace LP.Storefront.Core
                         card.IsWebHomePageCard = false;
                     }
                 }
-                if (!request.IsChangePlanCards)
+                if (changePlanCard && !request.IsChangePlanCards)
                 {
                     var data = db.CardsOrdering.Where(x => x.SubCategories.Name == _changePlanCardsSub && x.CardId == card.Id).FirstOrDefault();
                     if (data != null)
@@ -1238,7 +1235,7 @@ namespace LP.Storefront.Core
                     }
                 }
 
-                if (request.IsChangePlanCards && !card.IsChangePlanCard)
+                if (changePlanCard && (request.IsChangePlanCards && !card.IsChangePlanCard))
                 {
                     SubCategories changePlansCardSub = db.SubCategories.Where(x => x.Name == _changePlanCardsSub && x.BrandId == request.BrandId).FirstOrDefault();
                     if (changePlansCardSub != null)
@@ -2022,6 +2019,32 @@ namespace LP.Storefront.Core
             using (SFEntities db = new SFEntities())
             {
                 response.List = db.SubCategoryOrdering.Where(x => x.SubCategoryId == id).Select(x => x.MainCategoryId).ToList();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+        public static GetChannelsResponse GetChannels()
+        {
+            GetChannelsResponse response = new GetChannelsResponse();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
+            using (SFEntities db = new SFEntities())
+            {
+                response.Channels = (from channel in db.Channels
+                                   select new Shape
+                                   {
+                                       Id = shape.Id,
+                                       Name = shape.Shape,
+                                       Types = shape.ShapeTypeAssociation.Select(v => new Type()
+                                       {
+                                           Id = v.TypeId,
+                                           Name = v.CardTypes.Type,
+                                       }).ToList()
+                                   }).ToList();
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
