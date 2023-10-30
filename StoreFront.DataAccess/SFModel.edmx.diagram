@@ -50,6 +50,10 @@
         <EntityTypeShape EntityType="StoreFrontModel.ShapeTypeAssociation" Width="1.5" PointX="8" PointY="9.875" />
         <AssociationConnector Association="StoreFrontModel.FK__ShapeType__Shape__2BC97F7C" />
         <AssociationConnector Association="StoreFrontModel.FK__ShapeType__TypeI__2AD55B43" />
+        <EntityTypeShape EntityType="StoreFrontModel.ChannelShapeAssociation" Width="1.5" PointX="11" PointY="9.375" />
+        <AssociationConnector Association="StoreFrontModel.FK__ChannelSh__Brand__5A846E65" />
+        <AssociationConnector Association="StoreFrontModel.FK__ChannelSh__Shape__5C6CB6D7" />
+        <AssociationConnector Association="StoreFrontModel.FK__ChannelSh__Chann__5B78929E" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
