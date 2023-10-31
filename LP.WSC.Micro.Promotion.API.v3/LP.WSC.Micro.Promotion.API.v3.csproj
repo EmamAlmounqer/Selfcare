@@ -68,18 +68,21 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Caching, Version=5.0.414.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\Desktop\New folder (3)\Microsoft.Practices.EnterpriseLibrary.Caching.dll</HintPath>
+      <HintPath>..\..\..\..\..\pam_lp_5\Downloads\Dlls\Microsoft.Practices.EnterpriseLibrary.Caching.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\Desktop\New folder (3)\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+      <HintPath>..\..\..\..\..\pam_lp_5\Downloads\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Configuration.Design">
+      <HintPath>..\..\..\..\..\pam_lp_5\Downloads\Dlls\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\Desktop\New folder (3)\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+      <HintPath>..\..\..\..\..\pam_lp_5\Downloads\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity">
-      <HintPath>..\LP.WSC.Micro.ConfirmDelivery.API\bin\Microsoft.Practices.Unity.dll</HintPath>
+      <HintPath>..\..\..\..\..\pam_lp_5\Downloads\Dlls\Microsoft.Practices.Unity.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity.Interception">
       <HintPath>..\External\Dlls\Microsoft.Practices.Unity.Interception.dll</HintPath>
@@ -146,6 +149,22 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="bin\LP.Core.Utilities.dll.config" />
+    <Content Include="bin\LP.WSC.Core.dll.config" />
+    <Content Include="bin\LP.WSC.DataAccess.dll.config" />
+    <Content Include="bin\LP.WSC.DataContracts.dll.config" />
+    <Content Include="bin\LP.WSC.Micro.DataContract.Promotion.dll.config" />
+    <Content Include="bin\LP.WSC.Micro.Promotion.API.v3.dll.config" />
+    <Content Include="bin\LP.WSC.NobillCommunicator.dll.config" />
+    <Content Include="bin\roslyn\csc.exe.config" />
+    <Content Include="bin\roslyn\csc.rsp" />
+    <Content Include="bin\roslyn\csi.rsp" />
+    <Content Include="bin\roslyn\Microsoft.CSharp.Core.targets" />
+    <Content Include="bin\roslyn\Microsoft.VisualBasic.Core.targets" />
+    <Content Include="bin\roslyn\vbc.exe.config" />
+    <Content Include="bin\roslyn\vbc.rsp" />
+    <Content Include="bin\roslyn\VBCSCompiler.exe.config" />
+    <Content Include="bin\VMSA.Common.dll.config" />
     <None Include="Connected Services\ActivationService\ActivationService.disco" />
     <None Include="Connected Services\ActivationService\configuration91.svcinfo" />
     <None Include="Connected Services\ActivationService\configuration.svcinfo" />
@@ -160,6 +179,94 @@
     <None Include="Connected Services\ActivationService\Get2.xsd">
       <SubType>Designer</SubType>
     </None>
+    <Content Include="bin\Antlr3.Runtime.dll" />
+    <Content Include="bin\Antlr3.Runtime.pdb" />
+    <Content Include="bin\ASPSnippets.GoogleAPI.dll" />
+    <Content Include="bin\BasicAuthenticationUsingWCF.dll" />
+    <Content Include="bin\Documentation.xml" />
+    <Content Include="bin\EntityFramework.dll" />
+    <Content Include="bin\EntityFramework.SqlServer.dll" />
+    <Content Include="bin\EntityFramework.SqlServer.xml" />
+    <Content Include="bin\EntityFramework.xml" />
+    <Content Include="bin\Facebook.dll" />
+    <Content Include="bin\Gma.QrCodeNet.Encoding.dll" />
+    <Content Include="bin\Gma.QrCodeNet.Encoding.pdb" />
+    <Content Include="bin\Gma.QrCodeNet.Encoding.xml" />
+    <Content Include="bin\LP.Core.Utilities.dll" />
+    <Content Include="bin\LP.Core.Utilities.pdb" />
+    <Content Include="bin\LP.WSC.Core.dll" />
+    <Content Include="bin\LP.WSC.Core.pdb" />
+    <Content Include="bin\LP.WSC.DataAccess.dll" />
+    <Content Include="bin\LP.WSC.DataAccess.pdb" />
+    <Content Include="bin\LP.WSC.DataContracts.dll" />
+    <Content Include="bin\LP.WSC.DataContracts.pdb" />
+    <Content Include="bin\LP.WSC.Micro.DataContract.Promotion.dll" />
+    <Content Include="bin\LP.WSC.Micro.DataContract.Promotion.pdb" />
+    <Content Include="bin\LP.WSC.Micro.Promotion.API.v3.dll" />
+    <Content Include="bin\LP.WSC.Micro.Promotion.API.v3.pdb" />
+    <Content Include="bin\LP.WSC.NobillCommunicator.dll" />
+    <Content Include="bin\LP.WSC.NobillCommunicator.pdb" />
+    <Content Include="bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll" />
+    <Content Include="bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml" />
+    <Content Include="bin\Microsoft.Practices.EnterpriseLibrary.Caching.dll" />
+    <Content Include="bin\Microsoft.Practices.EnterpriseLibrary.Common.dll" />
+    <Content Include="bin\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll" />
+    <Content Include="bin\Microsoft.Practices.EnterpriseLibrary.Logging.Database.Configuration.Design.dll" />
+    <Content Include="bin\Microsoft.Practices.EnterpriseLibrary.Logging.Database.dll" />
+    <Content Include="bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll" />
+    <Content Include="bin\Microsoft.Practices.ServiceLocation.dll" />
+    <Content Include="bin\Microsoft.Practices.Unity.dll" />
+    <Content Include="bin\Microsoft.Practices.Unity.Interception.dll" />
+    <Content Include="bin\Microsoft.ServiceModel.Web.dll" />
+    <Content Include="bin\Microsoft.Web.Infrastructure.dll" />
+    <Content Include="bin\Newtonsoft.Json.dll" />
+    <Content Include="bin\Newtonsoft.Json.xml" />
+    <Content Include="bin\RestSharp.dll" />
+    <Content Include="bin\RestSharp.xml" />
+    <Content Include="bin\roslyn\csc.exe" />
+    <Content Include="bin\roslyn\csi.exe" />
+    <Content Include="bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll" />
+    <Content Include="bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll" />
+    <Content Include="bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll" />
+    <Content Include="bin\roslyn\System.AppContext.dll" />
+    <Content Include="bin\roslyn\System.Collections.Immutable.dll" />
+    <Content Include="bin\roslyn\System.Diagnostics.StackTrace.dll" />
+    <Content Include="bin\roslyn\System.IO.FileSystem.dll" />
+    <Content Include="bin\roslyn\System.IO.FileSystem.Primitives.dll" />
+    <Content Include="bin\roslyn\System.Reflection.Metadata.dll" />
+    <Content Include="bin\roslyn\vbc.exe" />
+    <Content Include="bin\roslyn\VBCSCompiler.exe" />
+    <Content Include="bin\SocialMediaProxy.dll" />
+    <Content Include="bin\Swashbuckle.Core.dll" />
+    <Content Include="bin\System.IdentityModel.Tokens.Jwt.dll" />
+    <Content Include="bin\System.Net.Http.Formatting.dll" />
+    <Content Include="bin\System.Web.Helpers.dll" />
+    <Content Include="bin\System.Web.Helpers.xml" />
+    <Content Include="bin\System.Web.Http.dll" />
+    <Content Include="bin\System.Web.Http.WebHost.dll" />
+    <Content Include="bin\System.Web.Optimization.dll" />
+    <Content Include="bin\System.Web.Optimization.xml" />
+    <Content Include="bin\System.Web.Razor.dll" />
+    <Content Include="bin\System.Web.Razor.xml" />
+    <Content Include="bin\System.Web.WebPages.Deployment.dll" />
+    <Content Include="bin\System.Web.WebPages.Deployment.xml" />
+    <Content Include="bin\System.Web.WebPages.dll" />
+    <Content Include="bin\System.Web.WebPages.Razor.dll" />
+    <Content Include="bin\System.Web.WebPages.Razor.xml" />
+    <Content Include="bin\System.Web.WebPages.xml" />
+    <Content Include="bin\VMSA.Common.dll" />
+    <Content Include="bin\VMSA.Common.pdb" />
+    <Content Include="bin\WCF.Validation.Engine.dll" />
+    <Content Include="bin\WCF.Validation.Engine.pdb" />
+    <Content Include="bin\WebActivatorEx.dll" />
+    <Content Include="bin\WebGrease.dll" />
+    <Content Include="bin\WinSCP.exe" />
+    <Content Include="bin\WinSCPnet.dll" />
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Promotion.API.v3.ActivationService.Activation.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
