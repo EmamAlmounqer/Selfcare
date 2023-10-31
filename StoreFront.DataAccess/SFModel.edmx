@@ -107,6 +107,15 @@
           <Property Name="Key" Type="nvarchar" MaxLength="500" />
           <Property Name="Value" Type="nvarchar" MaxLength="500" />
         </EntityType>
+        <EntityType Name="ChannelShapeAssociation">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ChannelId" Type="int" Nullable="false" />
+          <Property Name="ShapeId" Type="int" Nullable="false" />
+          <Property Name="BrandId" Type="int" Nullable="false" />
+        </EntityType>
         <EntityType Name="CTAValues">
           <Key>
             <PropertyRef Name="Id" />
@@ -374,6 +383,42 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK__ChannelSh__Brand__5A846E65">
+          <End Role="Brands" Type="Self.Brands" Multiplicity="1" />
+          <End Role="ChannelShapeAssociation" Type="Self.ChannelShapeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brands">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChannelShapeAssociation">
+              <PropertyRef Name="BrandId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ChannelSh__Chann__5B78929E">
+          <End Role="Channels" Type="Self.Channels" Multiplicity="1" />
+          <End Role="ChannelShapeAssociation" Type="Self.ChannelShapeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Channels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChannelShapeAssociation">
+              <PropertyRef Name="ChannelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ChannelSh__Shape__5C6CB6D7">
+          <End Role="CardShapes" Type="Self.CardShapes" Multiplicity="1" />
+          <End Role="ChannelShapeAssociation" Type="Self.ChannelShapeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CardShapes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChannelShapeAssociation">
+              <PropertyRef Name="ShapeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__CTAValues__ItemI__2057CCD0">
           <End Role="TreeItems" Type="Self.TreeItems" Multiplicity="1" />
           <End Role="CTAValues" Type="Self.CTAValues" Multiplicity="*" />
@@ -544,6 +589,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <EntitySet Name="CardTypes" EntityType="Self.CardTypes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Channels" EntityType="Self.Channels" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ChannelsConfiguration" EntityType="Self.ChannelsConfiguration" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ChannelShapeAssociation" EntityType="Self.ChannelShapeAssociation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CTAValues" EntityType="Self.CTAValues" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DigitalServices" EntityType="Self.DigitalServices" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DigitalServicesForCards" EntityType="Self.DigitalServicesForCards" Schema="dbo" store:Type="Tables" />
@@ -610,6 +656,18 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <AssociationSet Name="FK__ChannelsC__Chann__4D94879B" Association="Self.FK__ChannelsC__Chann__4D94879B">
             <End Role="Channels" EntitySet="Channels" />
             <End Role="ChannelsConfiguration" EntitySet="ChannelsConfiguration" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ChannelSh__Brand__5A846E65" Association="Self.FK__ChannelSh__Brand__5A846E65">
+            <End Role="Brands" EntitySet="Brands" />
+            <End Role="ChannelShapeAssociation" EntitySet="ChannelShapeAssociation" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ChannelSh__Chann__5B78929E" Association="Self.FK__ChannelSh__Chann__5B78929E">
+            <End Role="Channels" EntitySet="Channels" />
+            <End Role="ChannelShapeAssociation" EntitySet="ChannelShapeAssociation" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ChannelSh__Shape__5C6CB6D7" Association="Self.FK__ChannelSh__Shape__5C6CB6D7">
+            <End Role="CardShapes" EntitySet="CardShapes" />
+            <End Role="ChannelShapeAssociation" EntitySet="ChannelShapeAssociation" />
           </AssociationSet>
           <AssociationSet Name="FK__CTAValues__ItemI__2057CCD0" Association="Self.FK__CTAValues__ItemI__2057CCD0">
             <End Role="TreeItems" EntitySet="TreeItems" />
@@ -681,6 +739,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <NavigationProperty Name="SubCategories" Relationship="StoreFrontModel.FK__SubCatego__Brand__1920BF5C" FromRole="Brands" ToRole="SubCategories" />
           <NavigationProperty Name="ImageSize" Relationship="StoreFrontModel.FK__ImageSize__Brand__531856C7" FromRole="Brands" ToRole="ImageSize" />
           <NavigationProperty Name="Cards" Relationship="StoreFrontModel.FK__Cards__BrandId__267ABA7A" FromRole="Brands" ToRole="Cards" />
+          <NavigationProperty Name="ChannelShapeAssociation" Relationship="StoreFrontModel.FK__ChannelSh__Brand__5A846E65" FromRole="Brands" ToRole="ChannelShapeAssociation" />
         </EntityType>
         <EntityType Name="CardShapes">
           <Key>
@@ -693,6 +752,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <NavigationProperty Name="Brands" Relationship="Self.FK__CardShape__Brand__22AA2996" FromRole="CardShapes" ToRole="Brands" />
           <NavigationProperty Name="Cards" Relationship="StoreFrontModel.FK__Cards__CardShapI__276EDEB3" FromRole="CardShapes" ToRole="Cards" />
           <NavigationProperty Name="ShapeTypeAssociation" Relationship="StoreFrontModel.FK__ShapeType__Shape__2BC97F7C" FromRole="CardShapes" ToRole="ShapeTypeAssociation" />
+          <NavigationProperty Name="ChannelShapeAssociation" Relationship="StoreFrontModel.FK__ChannelSh__Shape__5C6CB6D7" FromRole="CardShapes" ToRole="ChannelShapeAssociation" />
         </EntityType>
         <EntityType Name="CardTypes">
           <Key>
@@ -714,6 +774,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <Property Name="Channel" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="ChannelsConfiguration" Relationship="Self.FK__ChannelsC__Chann__4D94879B" FromRole="Channels" ToRole="ChannelsConfiguration" />
           <NavigationProperty Name="Cards" Relationship="StoreFrontModel.FK__Cards__ChannelId__46E78A0C" FromRole="Channels" ToRole="Cards" />
+          <NavigationProperty Name="ChannelShapeAssociation" Relationship="StoreFrontModel.FK__ChannelSh__Chann__5B78929E" FromRole="Channels" ToRole="ChannelShapeAssociation" />
         </EntityType>
         <EntityType Name="ChannelsConfiguration">
           <Key>
@@ -916,6 +977,19 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <AssociationSet Name="FK__ShapeType__TypeI__2AD55B43" Association="StoreFrontModel.FK__ShapeType__TypeI__2AD55B43">
             <End Role="CardTypes" EntitySet="CardTypes" />
             <End Role="ShapeTypeAssociation" EntitySet="ShapeTypeAssociation" />
+          </AssociationSet>
+          <EntitySet Name="ChannelShapeAssociation" EntityType="StoreFrontModel.ChannelShapeAssociation" />
+          <AssociationSet Name="FK__ChannelSh__Brand__5A846E65" Association="StoreFrontModel.FK__ChannelSh__Brand__5A846E65">
+            <End Role="Brands" EntitySet="Brands" />
+            <End Role="ChannelShapeAssociation" EntitySet="ChannelShapeAssociation" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ChannelSh__Shape__5C6CB6D7" Association="StoreFrontModel.FK__ChannelSh__Shape__5C6CB6D7">
+            <End Role="CardShapes" EntitySet="CardShapes" />
+            <End Role="ChannelShapeAssociation" EntitySet="ChannelShapeAssociation" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ChannelSh__Chann__5B78929E" Association="StoreFrontModel.FK__ChannelSh__Chann__5B78929E">
+            <End Role="Channels" EntitySet="Channels" />
+            <End Role="ChannelShapeAssociation" EntitySet="ChannelShapeAssociation" />
           </AssociationSet>
           </EntityContainer>
         <EntityType Name="MainCategories">
@@ -1838,6 +1912,54 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="ChannelShapeAssociation">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ChannelId" Type="Int32" Nullable="false" />
+          <Property Name="ShapeId" Type="Int32" Nullable="false" />
+          <Property Name="BrandId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Brands" Relationship="StoreFrontModel.FK__ChannelSh__Brand__5A846E65" FromRole="ChannelShapeAssociation" ToRole="Brands" />
+          <NavigationProperty Name="CardShapes" Relationship="StoreFrontModel.FK__ChannelSh__Shape__5C6CB6D7" FromRole="ChannelShapeAssociation" ToRole="CardShapes" />
+          <NavigationProperty Name="Channels" Relationship="StoreFrontModel.FK__ChannelSh__Chann__5B78929E" FromRole="ChannelShapeAssociation" ToRole="Channels" />
+        </EntityType>
+        <Association Name="FK__ChannelSh__Brand__5A846E65">
+          <End Type="StoreFrontModel.Brands" Role="Brands" Multiplicity="1" />
+          <End Type="StoreFrontModel.ChannelShapeAssociation" Role="ChannelShapeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brands">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChannelShapeAssociation">
+              <PropertyRef Name="BrandId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ChannelSh__Shape__5C6CB6D7">
+          <End Type="StoreFrontModel.CardShapes" Role="CardShapes" Multiplicity="1" />
+          <End Type="StoreFrontModel.ChannelShapeAssociation" Role="ChannelShapeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CardShapes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChannelShapeAssociation">
+              <PropertyRef Name="ShapeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ChannelSh__Chann__5B78929E">
+          <End Type="StoreFrontModel.Channels" Role="Channels" Multiplicity="1" />
+          <End Type="StoreFrontModel.ChannelShapeAssociation" Role="ChannelShapeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Channels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChannelShapeAssociation">
+              <PropertyRef Name="ChannelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -2168,6 +2290,16 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
                 <ScalarProperty Name="BrandId" ColumnName="BrandId" />
                 <ScalarProperty Name="TypeId" ColumnName="TypeId" />
                 <ScalarProperty Name="ShapeId" ColumnName="ShapeId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ChannelShapeAssociation">
+            <EntityTypeMapping TypeName="StoreFrontModel.ChannelShapeAssociation">
+              <MappingFragment StoreEntitySet="ChannelShapeAssociation">
+                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+                <ScalarProperty Name="ShapeId" ColumnName="ShapeId" />
+                <ScalarProperty Name="ChannelId" ColumnName="ChannelId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>

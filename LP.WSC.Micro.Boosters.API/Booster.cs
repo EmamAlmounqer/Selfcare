@@ -18,6 +18,7 @@ namespace LP.WSC.Micro.Boosters.API
 {
     public class Booster
     {
+        private bool PassServiceCategories = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("PassServiceCategories"));
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private List<int> UpSellingBoosterIds = ConfigurationManager.AppSettings.Get("UpSellingBoosterIds").ToIntegerList();
         /// <summary>
@@ -49,7 +50,13 @@ namespace LP.WSC.Micro.Boosters.API
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    Service = Client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = serviceType.ToIntegerList(), ServiceChargingType = eServiceChargingType, ProductCode = Client.GetProductCodeByMSISDN(regId,MSISDN),Filters = ServiceCategories }, out resultCode);
+                    if (PassServiceCategories)
+                        Service = Client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = serviceType.ToIntegerList(), ServiceChargingType = eServiceChargingType, ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN), Filters = ServiceCategories }, out resultCode);
+                    else
+                    {
+                        eServiceChargingType = new List<Core.POPlanServices.eServiceChargingType> { Core.POPlanServices.eServiceChargingType.Booster };
+                        Service = Client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = serviceType.ToIntegerList(), ServiceChargingType = eServiceChargingType, ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN) }, out resultCode);
+                    }
                 }
                 if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                 {
@@ -68,9 +75,9 @@ namespace LP.WSC.Micro.Boosters.API
                             Value = sizetype.Size,
                             VATPercentage = item.VATPercentage,
                             PriceVATExc = item.CostVATExc,
-                            PriceDetails = item.PriceDetails == null ? null: item.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
+                            PriceDetails = item.PriceDetails == null ? null : item.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
 
-                    };
+                        };
                         listpurchasableplan.Add(purchasablePlanObj);
 
                     }
@@ -117,7 +124,7 @@ namespace LP.WSC.Micro.Boosters.API
                             PriceDetails = item.PriceDetails == null ? null : item.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
 
 
-                    };
+                        };
                         listpurchasableplan.Add(purchasablePlanObj);
 
                     }
@@ -364,7 +371,7 @@ namespace LP.WSC.Micro.Boosters.API
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    service = Client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Booster }, ProductCode = Client.GetProductCodeByMSISDN(regId,MSISDN) }, out resultCode);
+                    service = Client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Booster }, ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN) }, out resultCode);
                 }
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
@@ -385,7 +392,7 @@ namespace LP.WSC.Micro.Boosters.API
                             PriceVATExc = item.CostVATExc,
                             PriceDetails = item.PriceDetails == null ? null : item.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
 
-                    };
+                        };
                         break;
                     }
 

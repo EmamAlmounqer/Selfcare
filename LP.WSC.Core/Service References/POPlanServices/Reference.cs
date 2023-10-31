@@ -5769,6 +5769,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOICE_CAPPED = 32,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Cricket = 33,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

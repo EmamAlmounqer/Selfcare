@@ -25,6 +25,7 @@ namespace LP.WSC.Micro.AppRating.API
         public SubmitUserRateResponse SubmitUserAction(string Action)
         {
             SubmitUserRateResponse Results = new SubmitUserRateResponse();
+            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             Results.ShowRatingPopup = false;
             int regId = 0;
             try
@@ -45,8 +46,8 @@ namespace LP.WSC.Micro.AppRating.API
                     {
 
                         bool AddRateTransaction = false;
-                        var oUsersAppRate = db.UsersAppRate.FirstOrDefault(x => x.RegID == regId);
-                        AddRateTransaction = oUsersAppRate == null ? true : oUsersAppRate.DateTime.Date.AddDays(AppRatingPeriodinDays) < DateTime.Now.Date;
+                        var oUsersAppRate = db.UsersAppRate.FirstOrDefault(x => x.RegID == regId).DateTime; 
+                        AddRateTransaction = oUsersAppRate == null ? true : oUsersAppRate.Date.AddDays(AppRatingPeriodinDays) < DateTime.Now.Date;
                         if (AddRateTransaction)
                         {
                             string TransactionsTypes = ConfigurationManager.AppSettings["TransactionsTypes"].ToString();
@@ -56,22 +57,20 @@ namespace LP.WSC.Micro.AppRating.API
                             {
                                 TransactionsDictionary.Add(item[0], item[1]);
                             }
-                            string TransactionCount = TransactionsDictionary.FirstOrDefault(x => x.Key == Action.ToLower()).Value;
-                            if (!string.IsNullOrEmpty(TransactionCount))
+                            var Transaction = TransactionsDictionary.FirstOrDefault(x => x.Key.ToLower() == Action.ToLower());
+                            if (!string.IsNullOrEmpty(Transaction.Value))
                             {
-                                if (Convert.ToInt32(TransactionCount) == 1)
+                                if (Convert.ToInt32(Transaction.Value) == 1)
                                 {
                                     Results.ShowRatingPopup = true;
-                                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                     return Results;
                                 }
                                 var oUsersAppRatingTransactions = db.UsersAppRatingTransactions.FirstOrDefault(x => x.RegID == regId && x.Transaction == Action);
                                 if (oUsersAppRatingTransactions != null)
                                 {
-                                    if (oUsersAppRatingTransactions.Counter == Convert.ToInt32(TransactionCount))
+                                    if ((oUsersAppRatingTransactions.Counter + 1) == Convert.ToInt32(Transaction.Value))
                                     {
                                         Results.ShowRatingPopup = true;
-                                        Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         return Results;
                                     }
                                     else
@@ -79,7 +78,6 @@ namespace LP.WSC.Micro.AppRating.API
                                         Results.ShowRatingPopup = false;
                                         oUsersAppRatingTransactions.Counter++;
                                         db.SaveChanges();
-                                        Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         return Results;
                                     }
                                 }
@@ -87,10 +85,12 @@ namespace LP.WSC.Micro.AppRating.API
                                 {
                                     oUsersAppRatingTransactions = new UsersAppRatingTransactions();
                                     oUsersAppRatingTransactions.DateTime = DateTime.Now;
-                                    oUsersAppRatingTransactions.Transaction = Action;
+                                    oUsersAppRatingTransactions.Transaction = Transaction.Key;
                                     oUsersAppRatingTransactions.RegID = regId;
                                     oUsersAppRatingTransactions.Counter = 1;
-                                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    db.UsersAppRatingTransactions.Add(oUsersAppRatingTransactions);
+                                    db.SaveChanges();
+
                                     return Results;
                                 }
                             }
@@ -128,23 +128,23 @@ namespace LP.WSC.Micro.AppRating.API
                     Registration oRegistration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                     if (oRegistration != null)
                     {
-                        if (Action == DismissesAction || Action == RateAction)
+                        if (Action.ToLower() == DismissesAction.ToLower() || Action.ToLower() == RateAction.ToLower())
                         {
-                            var UserAppRate = db.UsersAppRate.FirstOrDefault(x => x.RegID == regId && x.Type == Action);
-                            if (UserAppRate != null)
+                            var oUserAppRate = db.UsersAppRate.FirstOrDefault(x => x.RegID == regId && x.Type == Action);
+                            if (oUserAppRate != null)
                             {
-                                UserAppRate.DateTime = DateTime.Now;
-                                UserAppRate.UserRate = UserRate;
+                                oUserAppRate.DateTime = DateTime.Now;
+                                oUserAppRate.UserRate = UserRate;
                             }
                             else
                             {
-                                UserAppRate = new UsersAppRate();
-                                UserAppRate.RegID = regId;
-                                UserAppRate.Type = Action;
-                                UserAppRate.UserRate = UserRate;
-                                UserAppRate.DateTime = DateTime.Now;
+                                oUserAppRate = new UsersAppRate();
+                                oUserAppRate.RegID = regId;
+                                oUserAppRate.Type = Action;
+                                oUserAppRate.UserRate = UserRate;
+                                oUserAppRate.DateTime = DateTime.Now;
+                                db.UsersAppRate.Add(oUserAppRate);
                             }
-
                             db.UsersAppRatingTransactions.Where(x => x.RegID == regId).ToList().ForEach(x => x.Counter = 0);
                             db.SaveChanges();
 
@@ -165,6 +165,4 @@ namespace LP.WSC.Micro.AppRating.API
         }
 
     }
-
-
 }

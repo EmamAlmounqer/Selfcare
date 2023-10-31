@@ -403,6 +403,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool showBuyAndEarn { set; get; }
         [DataMember]
         public List<Pack> Packs { set; get; }
+        [DataMember]
+        public List<SubscriptionPlanV2> ContentServices { set; get; }
     }
 
 
@@ -448,7 +450,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<PriceDetailsObj> PriceDetails { get; set; }
         //[DataMember]
         //public SocialChannels SocialChannels { get; set; }
-
     }
 
     [Serializable]
@@ -571,9 +572,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
 
-
-
-
+        [DataMember]
+        public List<SubscriptionPlanV2> ContentServices { set; get; }
 
     }
 
@@ -658,14 +658,42 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public QuotaInfo QuotaInfo { get; set; }
-         [DataMember]
+        [DataMember]
         public RepurchaseBonus RepurchaseBonus { get; set; }
 
 
 
     }
 
-
+    [Serializable]
+    [DataContract]
+    public class ContentServices
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public string Unit { set; get; }
+        [DataMember]
+        public decimal Value { set; get; }
+        [DataMember]
+        public decimal Duration { set; get; }
+        [DataMember]
+        public int PromotionDuration { set; get; }
+        [DataMember]
+        public string GroupName { set; get; }
+        [DataMember]
+        public string ChargingType { set; get; }
+        [DataMember]
+        public string Status { set; get; }
+        [DataMember]
+        public string PromotionCode { set; get; }
+        [DataMember]
+        public decimal Price { set; get; }  
+        [DataMember]
+        public DateTime ExpiryDate { set; get; }
+    }
 
 
     [Serializable]
@@ -704,7 +732,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string ChargingType { set; get; }
         [DataMember]
-        public string TimeSegment { set; get; }  
+        public string TimeSegment { set; get; }
         [DataMember]
         public int ID { set; get; }
     }

@@ -49,6 +49,7 @@ namespace LP.WSC.Micro.GetPlans.API
         private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
         private bool EnableNewPoService = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableNewPoService"]);
         private bool IsKuwait = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsKuwait"]);
+        private string StreamingServiceAddOn = ConfigurationManager.AppSettings["StreamingServiceAddOn"];
         /// <summary>
         /// Get Package Price
         /// </summary>
@@ -346,11 +347,12 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         foreach (var PredefinedPlan in PredefinedPlanService)
                         {
-
-
                             List<string> PacksCountries = new List<string>();
                             availablePacks pack = new availablePacks();
                             pack.Services = new List<DataContract.GetPlans.Services>();
+                            pack.ContentServices = new List<SubscriptionPlanV2>();
+                            SubscriptionPlanV2 SubscriptionContentService = new SubscriptionPlanV2();
+                            SubscriptionContentService.CurrentPlans = new List<SubscribedPlan>();
                             foreach (var Service in PredefinedPlan.ServiceList)
                             {
                                 LP.WSC.Micro.DataContract.GetPlans.Services services = new LP.WSC.Micro.DataContract.GetPlans.Services();
@@ -419,7 +421,31 @@ namespace LP.WSC.Micro.GetPlans.API
                                 foreach (PromotionBenefit Promo in PredefinedPlan.PlanPrice.Promotions)
                                 {
                                     Service freeService = AvailableService.FirstOrDefault(x => x.Promotions != null && x.Id == Promo.FreePlan.ID);
-                                    if (freeService != null)
+                                    if (freeService != null && Promo.FreePlan.PromotionClass == StreamingServiceAddOn)
+                                    {
+                                        SubscribedPlan subscribedPlan = new SubscribedPlan();
+                                        subscribedPlan.Price = (float)freeService.Cost;
+                                        subscribedPlan.Name = freeService.Name;
+                                        subscribedPlan.ChargingType = Promo.FreePlan.PromotionClass;
+                                        subscribedPlan.CountryCode = freeService.CountryCode;
+                                        subscribedPlan.ID = freeService.Id;
+                                        subscribedPlan.isBooster = false;
+                                        subscribedPlan.ExpiryDate = DateTime.Now.AddDays(freeService.DurationInDays).ToWSCFormat();
+                                        subscribedPlan.PausedRenewal = false;
+                                        subscribedPlan.PriceVATExc = freeService.CostVATExc;
+                                        subscribedPlan.ZoneID = freeService.ZoneId ?? 0;
+                                        subscribedPlan.Type = freeService.ServiceType.ToString().Replace('_', '-');
+                                        subscribedPlan.Unit = UnitMaping(freeService.Unit);
+                                        subscribedPlan.Validity = freeService.DurationInDays.ToString();
+                                        subscribedPlan.VATPercentage = freeService.VATPercentage;
+                                        subscribedPlan.Value = Promo.FreePlan.Value;
+                                        subscribedPlan.IsChangeBase = false;
+                                        subscribedPlan.Commitment = 1;
+                                        SubscriptionContentService.ServiceType = freeService.ServiceType.ToString().Replace('_', '-');
+                                        SubscriptionContentService.CurrentPlans.Add(subscribedPlan);
+                                        pack.ContentServices.Add(SubscriptionContentService);;
+                                    }
+                                    else if (freeService != null)
                                     {
                                         LP.WSC.Micro.DataContract.GetPlans.Services Freeservices = new LP.WSC.Micro.DataContract.GetPlans.Services();
                                         Freeservices.ID = freeService.Id;
@@ -458,7 +484,6 @@ namespace LP.WSC.Micro.GetPlans.API
                                     }
                                 }
                             }
-
                             pack.ID = PredefinedPlan.Id.ToString();
                             pack.Countries = PacksCountries.Distinct().ToList();
                             pack.PackageType = PredefinedPlan.PackageType;
@@ -494,6 +519,9 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                 availablePacks pack = new availablePacks();
                                 pack.Services = new List<DataContract.GetPlans.Services>();
+                                pack.ContentServices = new List<SubscriptionPlanV2>();
+                                SubscriptionPlanV2 SubscriptionContentService = new SubscriptionPlanV2();
+                                SubscriptionContentService.CurrentPlans = new List<SubscribedPlan>();
                                 LP.WSC.Micro.DataContract.GetPlans.Services services = new LP.WSC.Micro.DataContract.GetPlans.Services();
                                 services.ID = availableService.Id;
                                 services.Name = availableService.Name;
@@ -574,8 +602,17 @@ namespace LP.WSC.Micro.GetPlans.API
                                             {
                                                 if (_freePlanServices.PromotionClass == item[0])
                                                 {
-                                                    AddService(_freePlanServices, client.GetServices(new ServiceRequest { ServiceIds= new List<int>() { _freePlanServices.ID }, ProductCode = productCodes, MSISDN = MSISDN }, out resultCode), pack, item[1]);
-                                                    IsAdded = true;
+                                                    if (_freePlanServices.PromotionClass == StreamingServiceAddOn)
+                                                    {
+                                                        AddContentService(_freePlanServices, client.GetServices(new ServiceRequest { ServiceIds = new List<int>() { _freePlanServices.ID }, ProductCode = productCodes, MSISDN = MSISDN }, out resultCode), SubscriptionContentService, item[1]);
+                                                        pack.ContentServices.Add(SubscriptionContentService);
+                                                        IsAdded = true;
+                                                    }
+                                                    else
+                                                    {
+                                                        AddService(_freePlanServices, client.GetServices(new ServiceRequest { ServiceIds = new List<int>() { _freePlanServices.ID }, ProductCode = productCodes, MSISDN = MSISDN }, out resultCode), pack, item[1]);
+                                                        IsAdded = true;
+                                                    }
                                                 }
                                             }
                                             if (!IsAdded)
@@ -664,7 +701,7 @@ namespace LP.WSC.Micro.GetPlans.API
             Freeservices.ID = _freePlanService.ID;
             Freeservices.Name = _freePlanService.GroupName;
             Freeservices.Price = 0;
-            Freeservices.Type = _freePlanService.Type.ToString().Replace('_', '-'); ;
+            Freeservices.Type = _freePlanService.Type.ToString().Replace('_', '-');
             Freeservices.PriceVATExc = 0;
             Freeservices.VATPercentage = 0;
             Freeservices.ValidityInDays = _freePlanService.Duration;
@@ -690,6 +727,28 @@ namespace LP.WSC.Micro.GetPlans.API
             }
 
             pack.Services.Add(Freeservices);
+        }
+
+        public void AddContentService(PlanDTO _freePlanService, List<Service> AvailableService, SubscriptionPlanV2 ContentServices, string PromotionClass = "")
+        {
+            SubscribedPlan subscribedPlan = new SubscribedPlan();
+            subscribedPlan.Price = (float)AvailableService.FirstOrDefault(x => x.Id == _freePlanService.ID).Cost;
+            subscribedPlan.Name = AvailableService.FirstOrDefault(x => x.Id == _freePlanService.ID).Name;
+            subscribedPlan.ChargingType = _freePlanService.PromotionClass;
+            subscribedPlan.ID = _freePlanService.ID;
+            subscribedPlan.isBooster = false;
+            subscribedPlan.ExpiryDate = DateTime.Now.AddDays(_freePlanService.Duration).ToWSCFormat();
+            subscribedPlan.PausedRenewal = false;
+            subscribedPlan.PriceVATExc = AvailableService.FirstOrDefault(x => x.Id == _freePlanService.ID).CostVATExc;
+            subscribedPlan.Type = AvailableService.FirstOrDefault(x => x.Id == _freePlanService.ID).ServiceType.ToString().Replace('_', '-');
+            subscribedPlan.Unit = _freePlanService.Unit;
+            subscribedPlan.Validity = _freePlanService.Duration.ToString();
+            subscribedPlan.VATPercentage = AvailableService.FirstOrDefault(x => x.Id == _freePlanService.ID).VATPercentage;
+            subscribedPlan.Value = _freePlanService.Value;
+            subscribedPlan.IsChangeBase = false;
+            subscribedPlan.Commitment = 1;
+            ContentServices.ServiceType = AvailableService.FirstOrDefault(x => x.Id == _freePlanService.ID).ServiceType.ToString().Replace('_', '-');
+            ContentServices.CurrentPlans.Add(subscribedPlan);
         }
 
 
@@ -927,7 +986,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         if (EnablePreProdOffers)
                         {
                             List<OffersDetail> dboffer = db.OffersDetail.ToList();
-                            List<OffersDetail_preprod> dboffer_preprod = db.OffersDetail_preprod.ToList();
+                            //List<OffersDetail_preprod> dboffer_preprod = db.OffersDetail_preprod.ToList();
 
                             foreach (var offer in dboffer)
                             {
@@ -945,21 +1004,21 @@ namespace LP.WSC.Micro.GetPlans.API
                                 OffersList.Add(oboffer);
                             }
 
-                            foreach (var offer in dboffer_preprod)
-                            {
-                                OfferListOb oboffer = new OfferListOb()
-                                {
-                                    Id = offer.Id,
-                                    PromotionId = offer.PromotionId,
-                                    PluginCode = offer.PluginCode,
-                                    OfferType = offer.OfferType,
-                                    NavigationKey = offer.NavigationKey,
-                                    PreRequisite = offer.PreRequisite,
-                                    GroupName = offer.GroupName,
-                                    IsAdvertising = offer.IsAdvertising
-                                };
-                                OffersList.Add(oboffer);
-                            }
+                            //foreach (var offer in dboffer_preprod)
+                            //{
+                            //    OfferListOb oboffer = new OfferListOb()
+                            //    {
+                            //        Id = offer.Id,
+                            //        PromotionId = offer.PromotionId,
+                            //        PluginCode = offer.PluginCode,
+                            //        OfferType = offer.OfferType,
+                            //        NavigationKey = offer.NavigationKey,
+                            //        PreRequisite = offer.PreRequisite,
+                            //        GroupName = offer.GroupName,
+                            //        IsAdvertising = offer.IsAdvertising
+                            //    };
+                            //    OffersList.Add(oboffer);
+                            //}
 
                         }
                         else
@@ -1099,7 +1158,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
                 else
                     responseCode = "-1";
-            return result;
+                return result;
             }
 
         }

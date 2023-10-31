@@ -2023,7 +2023,7 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
-        public static GetChannelsResponse GetChannels()
+        public static GetChannelsResponse GetChannels(int brandId)
         {
             GetChannelsResponse response = new GetChannelsResponse();
             Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
@@ -2035,20 +2035,18 @@ namespace LP.Storefront.Core
             using (SFEntities db = new SFEntities())
             {
                 response.Channels = (from channel in db.Channels
-                                   select new Shape
-                                   {
-                                       Id = shape.Id,
-                                       Name = shape.Shape,
-                                       Types = shape.ShapeTypeAssociation.Select(v => new Type()
-                                       {
-                                           Id = v.TypeId,
-                                           Name = v.CardTypes.Type,
-                                       }).ToList()
-                                   }).ToList();
+                                     select new Channel
+                                     {
+                                         Name = channel.Channel,
+                                         Shapes = channel.ChannelShapeAssociation.Where(x => x.BrandId == brandId).Select(v => new Shape()
+                                         {
+                                             Id = v.CardShapes.Id,
+                                             Name = v.CardShapes.Shape,
+                                         }).ToList()
+                                     }).ToList();
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
-
     }
 }

@@ -588,11 +588,11 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public decimal VanityPrice { set; get; }
 
-        //[DataMember]
-        //public decimal DiscountedAmount { set; get; }
+        [DataMember]
+        public decimal DiscountedAmount { set; get; }
 
-        //[DataMember]
-        //public decimal VanityDiscountedPrice { set; get; }
+        [DataMember]
+        public decimal VanityDiscountedPrice { set; get; }
 
         [DataMember]
         public string VanityDesc { set; get; }

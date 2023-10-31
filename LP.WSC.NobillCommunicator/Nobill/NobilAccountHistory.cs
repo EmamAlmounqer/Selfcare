@@ -521,6 +521,8 @@ namespace LP.WSC.NobillCommunicator
         public eEventType eventType { get; set; }
         [DataMember]
         public int quantity { get; set; }
+        [DataMember]
+        public string PlanType { get; set; }
     }
     [Serializable]
     [DataContract]
