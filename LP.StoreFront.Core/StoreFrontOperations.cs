@@ -2026,6 +2026,30 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
-
+        public static GetChannelsResponse GetChannels(int brandId)
+        {
+            GetChannelsResponse response = new GetChannelsResponse();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
+            using (SFEntities db = new SFEntities())
+            {
+                response.Channels = (from channel in db.Channels
+                                     select new Channel
+                                     {
+                                         Name = channel.Channel,
+                                         Shapes = channel.ChannelShapeAssociation.Where(x => x.BrandId == brandId).Select(v => new Shape()
+                                         {
+                                             Id = v.CardShapes.Id,
+                                             Name = v.CardShapes.Shape,
+                                         }).ToList()
+                                     }).ToList();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
     }
 }

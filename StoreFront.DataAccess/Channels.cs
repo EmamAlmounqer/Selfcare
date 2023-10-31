@@ -18,6 +18,7 @@ namespace StoreFront.DataAccess
         {
             this.ChannelsConfiguration = new HashSet<ChannelsConfiguration>();
             this.Cards = new HashSet<Cards>();
+            this.ChannelShapeAssociation = new HashSet<ChannelShapeAssociation>();
         }
     
         public int Id { get; set; }
@@ -25,5 +26,6 @@ namespace StoreFront.DataAccess
     
         public virtual ICollection<ChannelsConfiguration> ChannelsConfiguration { get; set; }
         public virtual ICollection<Cards> Cards { get; set; }
+        public virtual ICollection<ChannelShapeAssociation> ChannelShapeAssociation { get; set; }
     }
 }

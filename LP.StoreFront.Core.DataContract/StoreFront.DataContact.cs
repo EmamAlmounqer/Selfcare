@@ -43,6 +43,20 @@ namespace LP.StoreFront.Core.DataContract
     }
     [Serializable]
     [DataContract]
+    public class GetChannelsResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<Channel> Channels { get; set; }
+    }
+    public class Channel
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public string Name { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public List<Shape> Shapes { get; set; }
+    }
+    [Serializable]
+    [DataContract]
     public class GetMainCategoriesResponse : ReturnResponse
     {
         [DataMember(EmitDefaultValue = false)]
