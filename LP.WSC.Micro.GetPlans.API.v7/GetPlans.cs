@@ -519,6 +519,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                 availablePacks pack = new availablePacks();
                                 pack.Services = new List<DataContract.GetPlans.Services>();
+                                pack.ContentServices = new List<SubscriptionPlanV2>();
                                 SubscriptionPlanV2 SubscriptionContentService = new SubscriptionPlanV2();
                                 SubscriptionContentService.CurrentPlans = new List<SubscribedPlan>();
                                 LP.WSC.Micro.DataContract.GetPlans.Services services = new LP.WSC.Micro.DataContract.GetPlans.Services();

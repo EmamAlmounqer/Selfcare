@@ -10,6 +10,7 @@ using RestSharp;
 using LP.WSC.Micro.DataContract.Extras;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.DataAccess;
+using LP.WSC.Core.Utilites;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API
 {
@@ -173,7 +174,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             var plan = Response.SavedPlans.FirstOrDefault();
             List<Promotions> promotions = plan.PlanPromotions;
 
-            if (promotions!=null  && promotions.Any(o=>o.Type== "FreeSim") && Response.NumberDetails!=null && Response.NumberDetails.IsEsim)
+            if (promotions != null && promotions.Any(o => o.Type == "FreeSim") && Response.NumberDetails != null && Response.NumberDetails.IsEsim)
             {
                 Response.NumberDetails.SimPrice = 0;
             }
@@ -204,7 +205,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     }
                 }
 
-                
+
 
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
@@ -333,27 +334,35 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"].Trim());
                 using (WSCEntities db = new WSCEntities())
                 {
-                    var registration = db.Registration.FirstOrDefault(x => x.ID == RegID && x.IsActive);
-                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.BookingStatus == 1);
+
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+
+
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.BookingStatus == 1);
                     if (bookednumber == null)
+                    {
+                        return new PlanSubscriptionResponse { Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result };
+                    }
+                    var registration = db.Registration.FirstOrDefault(x => x.ID == bookednumber.RegId && x.IsActive);
+                    if (registration == null)
                     {
                         return new PlanSubscriptionResponse { Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result };
                     }
                     using (POPlanServices Client = new POPlanServices())
                     {
-                        payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { PlanID } }, out result);
+                        payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Convert.ToInt32(bookednumber.ProductCode) }, ServiceIds = new List<int> { PlanID } }, out result);
                     }
 
                     if (result.ErrorCode == "000")
                     {
                         //if (payments != null && payments.Count > 0)
                         //{
-                            foreach (PaymentHistory payment in payments)
-                            {
-                                response.Payments.Add(new PaymemtMethod { Amount = payment.PaidAmount, PaymentMethod = payment.PaymentMethod.ToString() });
-                            }
+                        foreach (PaymentHistory payment in payments)
+                        {
+                            response.Payments.Add(new PaymemtMethod { Amount = payment.PaidAmount, PaymentMethod = payment.PaymentMethod.ToString() });
+                        }
 
-                            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         //}
                         //else
                         //{

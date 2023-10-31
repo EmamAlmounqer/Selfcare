@@ -97,11 +97,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V4.Controllers
 
         [Route("PackSubscribe")]
         [HttpPost]
-        public PackSubscribeResponse PackSubscribe(string MSISDN, string packCode, bool? AutoRenew = true)
+        public PackSubscribeResponse PackSubscribe(string MSISDN, string packCode, string ContentServiceID,bool IsAddon, bool? AutoRenew = true)
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "packCode", packCode }, { "AutoRenew", AutoRenew } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "packCode", packCode },{ "ContentService", ContentServiceID },{ "IsAddon", IsAddon }, { "AutoRenew", AutoRenew } };
 
             PackSubscribeResponse returnParam = new PackSubscribeResponse();
             WebAPIResponse faildresponse;
@@ -111,7 +111,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V4.Controllers
                 {
                     using (SaveSelectedPlansOperation opration = new SaveSelectedPlansOperation())
                     {
-                        returnParam = opration.PackSubscribe(MSISDN, packCode, AutoRenew ?? true);
+                        returnParam = opration.PackSubscribe(MSISDN, packCode, ContentServiceID, IsAddon, AutoRenew ?? true);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PackSubscribe_v4");
                         // returnParam.Response.Code = 8;
