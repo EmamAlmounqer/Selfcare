@@ -13,6 +13,7 @@ using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.POPlanServices;
 using System.Transactions;
 using LP.WSC.Core.CRMIntegration;
+using CallDeliveryAPIs.CarryDataContracts;
 
 namespace LP.WSC.Micro.ExternalApisV2
 {
@@ -1044,6 +1045,23 @@ namespace LP.WSC.Micro.ExternalApisV2
 
         }
 
+        public VanityDetailListResponse GetVanityDetails()
+        {
+            VanityDetailListResponse response = new VanityDetailListResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                response.List = db.VanityLevels.Select(x => new VanityDetail()
+                {
+                    ID = x.Id,
+                    Name = x.Description,
+                    Price = x.Price,
+                    Discount = x.Discount
+                }).ToList();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
 
         public GetMSISDNsByCreditCardIDsResponse GetActiveMSISDNsByCreditCardIDs(List<int> CreditCardIDs)
         {
