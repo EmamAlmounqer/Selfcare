@@ -459,7 +459,8 @@ namespace LP.Storefront.Core
                         SubCategoryOrdering subCategory = new SubCategoryOrdering();
                         subCategory.SubCategoryId = subCategoryId;
                         subCategory.MainCategoryId = id;
-                        subCategory.Order = lst != null && lst.Count() > 0 ? lst.Select(x => x.Order).Max() + 1 : 1;
+                        //subCategory.Order = lst != null && lst.Count() > 0 ? lst.Select(x => x.Order).Max() + 1 : 1;
+                        subCategory.Order = subOrdering == null ? (lst != null && lst.Count() > 0 ? lst.Select(x => x.Order).Max() + 1 : 1) : subOrdering.Where(x => x.SubCategoryId == subCategoryId).FirstOrDefault().Order;
 
                         db.SubCategoryOrdering.Add(subCategory);
                     }
@@ -469,7 +470,7 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
-
+      
         public static booleanResult AttachToMainCategory(int mainCategoryId, List<int> subCategoryIds)
         {
             booleanResult response = new booleanResult();
@@ -914,7 +915,8 @@ namespace LP.Storefront.Core
                         CardsOrdering cardsOrdering = new CardsOrdering();
                         cardsOrdering.SubCategoryId = id;
                         cardsOrdering.CardId = cardId;
-                        cardsOrdering.Order = cards != null && cards.Count() > 0 ? cards.Max(x => x.Order) + 1 : 1;
+                        // cardsOrdering.Order = cards != null && cards.Count() > 0 ? cards.Max(x => x.Order) + 1 : 1;
+                        cardsOrdering.Order = cardOrdering == null ? (cards != null && cards.Count() > 0 ? cards.Max(x => x.Order) + 1 : 1) : cards.Where(x => x.CardId == cardId).FirstOrDefault().Order;
                         db.CardsOrdering.Add(cardsOrdering);
                     }
                 }
