@@ -386,6 +386,9 @@
     <Compile Include="ExchangePricePlan.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ExtraPromoCode.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="FlowStatusFlags.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -534,6 +537,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="OffersDetail.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OffersDetail_preprod.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="OneTimeRechargeByCardLog.cs">

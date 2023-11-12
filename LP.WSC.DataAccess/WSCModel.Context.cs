@@ -259,5 +259,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AvailableEventParams> AvailableEventParams { get; set; }
         public virtual DbSet<PromotionalAds> PromotionalAds { get; set; }
         public virtual DbSet<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
+        public virtual DbSet<ExtraPromoCode> ExtraPromoCode { get; set; }
+        public virtual DbSet<OffersDetail_preprod> OffersDetail_preprod { get; set; }
     }
 }
