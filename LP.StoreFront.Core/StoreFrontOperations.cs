@@ -2,6 +2,7 @@
 using LP.WSC.Core.General;
 using LP.WSC.Core.Utilites;
 using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
+using Microsoft.Practices.ObjectBuilder2;
 using StoreFront.DataAccess;
 using System;
 using System.Collections.Generic;
@@ -1255,6 +1256,12 @@ namespace LP.Storefront.Core
                 card.IsChangePlanCard = request.IsChangePlanCards;
                 card.IsHidden = request.IsHidden;
                 card.ChannelId = request.ChannelId;
+
+                //check ids list and check the list from the databse
+                // do comparing
+                // if db list has additional ids will delete additional ids
+                //// id list has additional ids will add them 
+                ///update the rest
 
                 card.CardDetails = request.CardDetailList.Select(a => new CardDetails()
                 {
