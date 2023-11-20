@@ -385,7 +385,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         Promotion promotion = new Promotion();
                         ResultCode priceResultCode;
 
-                        List<OffersDetail> list = db.OffersDetail.ToList();
+                        List<OffersDetail_preprod> list = db.OffersDetail_preprod.ToList();
                         List<PromoCode> PromoCodes = db.PromoCode.ToList();
                         List<CustomersOffers> ApplayedOffer = null;
                         List<PromoForLater> BTLPromotion = null;
@@ -407,7 +407,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             {
                                 foreach (var promo in ApplayedOffer)
                                 {
-                                    OffersDetail Offerdetails = list.FirstOrDefault(x => x.PromotionId == promo.PromotionId && x.PluginCode == promo.PluginCode);
+                                    OffersDetail_preprod Offerdetails = list.FirstOrDefault(x => x.PromotionId == promo.PromotionId && x.PluginCode == promo.PluginCode);
 
 
 

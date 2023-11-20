@@ -642,6 +642,8 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public string SessionID { get; set; }
         [DataMember]
         public string ReleaseBlockedTime { get; set; }
+        [DataMember]
+        public string IdNumber { get; set; }
         public LoginDatav2()
         {
             ValidationResponse = new RegistrationValidationResponse();
@@ -676,6 +678,8 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public string ReleaseBlockedTime { get; set; }
         [DataMember]
         public string SessionID { get; set; }
+        [DataMember]
+        public string IdNumber { get; set; }
     }
     [Serializable]
     [DataContract]

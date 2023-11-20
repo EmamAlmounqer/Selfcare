@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                 using (WSCEntities db = new WSCEntities())
                 {
-                    if (MSISDN != null)
+                    if (!string.IsNullOrEmpty(MSISDN))
                     {
                         if (!MSISDN.StartsWith(COUNTRY_CODE))
                         {
@@ -202,7 +202,7 @@ namespace LP.WSC.Micro.Offers.Api
 
 
 
-                        if (UserPlan != null)
+                        if (UserPlan != null && !string.IsNullOrEmpty(MSISDN))
                         {
                             serviceIds = Array.ConvertAll<string, int>(UserPlan.SubscriptionTypeIDs.Split(',').ToArray(), int.Parse);
 
@@ -251,7 +251,7 @@ namespace LP.WSC.Micro.Offers.Api
                             {
                                 _IsApplied = false;
                             }
-                            if (AccountDetails != null && AccountDetails.Email != null && !string.IsNullOrEmpty(AccountDetails.Email))
+                            if (AccountDetails != null && AccountDetails.Email != null && !string.IsNullOrEmpty(AccountDetails.Email) && !string.IsNullOrEmpty(MSISDN))
                             {
                                 if (NumbersDetails != null && NumbersDetails.BookingStatus == 0)
                                     MSISDN = null;
@@ -469,7 +469,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 using (new OperationContextScope(client.InnerChannel))
                                 {
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, new int[0], promotionDetails);
+                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, null, promotionDetails);
                                 }
                             }
                             else
@@ -487,7 +487,10 @@ namespace LP.WSC.Micro.Offers.Api
                                         MSISDN = null;
 
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, new int[0], promotionDetails);
+                                    bool PassIDs = false;
+                                    if (serviceIds.Length > 0)
+                                        PassIDs = true;
+                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, PassIDs ? serviceIds : null, promotionDetails);
                                 }
                             }
 
@@ -495,7 +498,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                             //oPromotionDetails.PromotionBenefit.FreePlan.Unit
 
-                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || (MSISDN == null && Offer.OfferType != "Amount_Discount")))
+                            if (oPromotionDetails != null && ((oPromotionDetails.IsApplicable == true && oPromotionDetails.IsAllowed == true) || (serviceIds.Length == 0 && Offer.OfferType != "Amount_Discount")))
                             {
                                 if (Response.Offers == null)
                                 {
@@ -1409,7 +1412,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 //            //db.PromoForLater.Remove(BTLPromo);
                                 //    }
                                 //}
-                                db.CustomersOffers.Remove(OffersDetails);
+                                //db.CustomersOffers.Remove(OffersDetails);
                                 db.SaveChanges();
                             }
 

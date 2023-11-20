@@ -112,6 +112,5 @@ namespace LP.WSC.DataAccess
         public virtual PromoCode PromoCode { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PromoCode> PromoCode1 { get; set; }
-        public virtual Province Province1 { get; set; }
     }
 }

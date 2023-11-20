@@ -410,6 +410,12 @@ namespace LP.WSC.Micro.Login.API
                         {
                             UserProfileData.RefererCode = null;//user?.PromoCode?.Code;
                         }
+
+                        if (user.CustomerEligibililtyID != null && user.CustomerEligibililtyID != 0 && user.CustomerEligibililty != null)
+                            Response.IdNumber = user.CustomerEligibililty.IDNumber;
+                        else
+                            Response.IdNumber = null;
+
                         Response.SessionID = NewSessionId;
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
@@ -923,6 +929,9 @@ namespace LP.WSC.Micro.Login.API
             logindata.Profile = userdata;
             logindata.Profile.UID = GetRegId(Email);
             logindata.SessionID = logindata.ValidationResponse.SessionID;
+            logindata.IdNumber= logindata.ValidationResponse.IdNumber;
+
+
             string channelId = (string)HttpClientContext.Get("ChannelID") ?? "Web";
             if (logindata.ValidationResponse.loginStatus == LoginStatus.EmailAddressNotVerfied)
             {
