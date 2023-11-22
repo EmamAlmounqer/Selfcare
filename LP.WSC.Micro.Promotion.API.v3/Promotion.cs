@@ -456,6 +456,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                     _Promo.Type = promotionBenefit?.PromotionDTO.Type;
                                     _Promo.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
                                     _Promo.Code = promotionBenefit.PromotionId + "_" + promotionBenefit.PluginCode;
+                                    _Promo.ExpiryDate = promocode.ExpiryDate.ToWSCFormat();
 
                                     promotion.Add(_Promo);
                                 }

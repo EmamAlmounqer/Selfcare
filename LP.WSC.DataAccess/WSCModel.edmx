@@ -5605,6 +5605,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
 					<EntitySet Name="SaveCustomerSelection" EntityType="WSCModel.SaveCustomerSelection" />
 					<EntitySet Name="SCChannels" EntityType="WSCModel.SCChannels" />
 					<EntitySet Name="ScheduleHistory" EntityType="WSCModel.ScheduleHistory" />
+					<EntitySet Name="SCMethods" EntityType="WSCModel.SCMethods" />
 					<EntitySet Name="SCModules" EntityType="WSCModel.SCModules" />
 					<EntitySet Name="ScUsersAccessInfo" EntityType="WSCModel.ScUsersAccessInfo" />
 					<EntitySet Name="ServiceDeliveredLog" EntityType="WSCModel.ServiceDeliveredLog" />
@@ -6211,7 +6212,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="PromoCode" EntitySet="PromoCode" />
             <End Role="ExtraPromoCode" EntitySet="ExtraPromoCode" />
           </AssociationSet>
-          <EntitySet Name="SCMethods" EntityType="WSCModel.SCMethods" />
 				</EntityContainer>
 				<EntityType Name="ActivationModuleDependency">
 					<Key>
@@ -8368,6 +8368,15 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
 					<Property Name="RegId" Type="Int32" />
 					<Property Name="Action" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
 					<Property Name="DateTime" Type="DateTime" Precision="3" />
+				</EntityType>
+				<EntityType Name="SCMethods">
+					<Key>
+						<PropertyRef Name="Id" />
+					</Key>
+					<Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+					<Property Name="MethodName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+					<Property Name="POFunctionKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="POFeatureKey" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
 				</EntityType>
 				<EntityType Name="SCModules">
 					<Key>
@@ -10912,14 +10921,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="SCMethods">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="MethodName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="POFunctionKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-        </EntityType>
 			</Schema>
 		</edmx:ConceptualModels>
 		<!-- C-S mapping content -->
@@ -13039,6 +13040,15 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
 							</MappingFragment>
 						</EntityTypeMapping>
 					</EntitySetMapping>
+					<EntitySetMapping Name="SCMethods">
+						<EntityTypeMapping TypeName="WSCModel.SCMethods">
+							<MappingFragment StoreEntitySet="SCMethods">
+                <ScalarProperty Name="POFunctionKey" ColumnName="POFunctionKey" />
+								<ScalarProperty Name="MethodName" ColumnName="MethodName" />
+								<ScalarProperty Name="Id" ColumnName="Id" />
+							</MappingFragment>
+						</EntityTypeMapping>
+					</EntitySetMapping>
 					<EntitySetMapping Name="SCModules">
 						<EntityTypeMapping TypeName="WSCModel.SCModules">
 							<MappingFragment StoreEntitySet="SCModules">
@@ -13943,15 +13953,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
                 <ScalarProperty Name="OfferType" ColumnName="OfferType" />
                 <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
                 <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="SCMethods">
-            <EntityTypeMapping TypeName="WSCModel.SCMethods">
-              <MappingFragment StoreEntitySet="SCMethods">
-                <ScalarProperty Name="POFunctionKey" ColumnName="POFunctionKey" />
-                <ScalarProperty Name="MethodName" ColumnName="MethodName" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>

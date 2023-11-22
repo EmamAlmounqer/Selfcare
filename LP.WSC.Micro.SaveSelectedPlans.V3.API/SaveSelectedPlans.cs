@@ -397,9 +397,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             {
                                 foreach (var promo in ApplayedOffer)
                                 {
-                                    OfferListOb Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == promo.PromotionId /*&& x.PluginCode == promo.PluginCode*/);
+                                    OfferListOb Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == promo.PromotionId && (x.PluginCode != null && x.PluginCode == promo.PluginCode));
 
-                                    PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now /*&& x.PluginCode == promo.PluginCode*/);
+                                    PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now && (x.PluginCode != null && x.PluginCode == promo.PluginCode));
                                     var PoPromo = new PromotionRequest();
                                     if (Offerdetails != null)
                                     {

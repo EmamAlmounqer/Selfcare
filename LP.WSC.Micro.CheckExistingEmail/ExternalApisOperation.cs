@@ -2207,7 +2207,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
 
                 //---------------------number details------------
-                Booked_Numbers numbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit ||  x.ReservationStatus == (int)ReservationType.initial));
+                Booked_Numbers numbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                 if (numbersDetails == null)
                 {
                     response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
@@ -2236,13 +2236,31 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
         #endregion
-        public booleanResult ReplaceNumberForMNP(string OldMSISDN, string NewMSISDN, string Email, bool IsPortIn )
+        public booleanResult ReplaceNumberForMNP(string OldMSISDN, string NewMSISDN, string Email, bool IsPortIn)
         {
             booleanResult Response = new booleanResult();
             ExternalApis CheckExistingEmailObj = new ExternalApis();
             bool result = CheckExistingEmailObj.ReplaceNumberForMNP(OldMSISDN, NewMSISDN, Email, IsPortIn);
             Response.Response = result ? (new ValidationMsg())[ResponseCode.Success].Result : (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
+        }
+        public VanityDetailListResponse GetVanityDetails()
+        {
+            VanityDetailListResponse response = new VanityDetailListResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                response.List = db.VanityLevels.Select(x => new VanityDetail()
+                {
+                    ID = x.Id,
+                    Name = x.Description,
+                    Price = x.Price,
+                    Discount = x.Discount
+
+                }).ToList();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
         }
     }
 }

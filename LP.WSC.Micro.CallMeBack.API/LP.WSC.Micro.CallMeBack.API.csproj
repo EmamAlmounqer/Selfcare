@@ -185,10 +185,6 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
-      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
-      <Name>LP.WSC.DataAccess</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.CallMeBack\LP.WSC.Micro.DataContract.CallMeBack.csproj">
       <Project>{70655ce0-4dba-4f6a-a548-7d89c673b977}</Project>
       <Name>LP.WSC.Micro.DataContract.CallMeBack</Name>

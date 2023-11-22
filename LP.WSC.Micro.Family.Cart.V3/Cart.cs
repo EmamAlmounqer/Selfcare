@@ -944,12 +944,12 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             promotionBenefit = client.EvaluatePromotion(Convert.ToInt16(number.ProductCode), Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
                             if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
                             {
-                                if (promotionBenefit.Name == "VanityPercentDiscount")
+                                if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
                                 {
                                     return vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                 }
-                                else if (promotionBenefit.Name == "VanityAmountDiscount")
+                                else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                 {
                                     return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 

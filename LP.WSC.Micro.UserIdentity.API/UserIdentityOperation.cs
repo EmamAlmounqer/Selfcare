@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.UserIdentity.API
 
     public class UserIdentityOperation : OperationBase
     {
-        public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, string DateOfBirth, string ExpiryDate, int? Gender, string Signature, string PACINumber, string ContactNumber)
+        public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, string Signature, string PACINumber, string ContactNumber)
         {
             OCRDataResponse Result = new OCRDataResponse();
 
@@ -52,10 +52,6 @@ namespace LP.WSC.Micro.UserIdentity.API
                     Result.Response = (new ValidationMsg())[ResponseCode.InvalidNationalityID].Result;
                     return Result;
                 }
-                string inputFormat = "dd.MM.yyyy";
-
-                DateTime dateOfBirth = DateTime.ParseExact(DateOfBirth, inputFormat, null);
-                DateTime expiryDate = DateTime.ParseExact(ExpiryDate, inputFormat, null);
 
                 //if (string.IsNullOrEmpty(Signature))
                 //{
@@ -80,8 +76,8 @@ namespace LP.WSC.Micro.UserIdentity.API
                     identity.LastName = LastName;
                     identity.NationalityID = NationalityID;
                     identity.NationalityName = NationalityName;
-                    identity.DateOfBirth = dateOfBirth;
-                    identity.ExpiryDate = expiryDate;
+                    identity.DateOfBirth = DateOfBirth;
+                    identity.ExpiryDate = ExpiryDate;
                     identity.Gender = Gender;
                     identity.PACINumber = (string.IsNullOrEmpty(PACINumber) ? identity.PACINumber : PACINumber);
                     identity.ContactNumber = (string.IsNullOrEmpty(ContactNumber) ? identity.ContactNumber : ContactNumber);
@@ -137,8 +133,8 @@ namespace LP.WSC.Micro.UserIdentity.API
                         LastName = LastName,
                         NationalityID = NationalityID,
                         NationalityName = NationalityName,
-                        DateOfBirth = dateOfBirth,
-                        ExpiryDate = expiryDate,
+                        DateOfBirth = DateOfBirth,
+                        ExpiryDate = ExpiryDate,
                         Gender = Gender,
                         RegId = regId,
                         PACINumber = PACINumber,
@@ -193,8 +189,8 @@ namespace LP.WSC.Micro.UserIdentity.API
                         idtype = IDType.ToString(),
                         nationality = NationalityName,
                         GenderCode = Gender.GetValueOrDefault().ToString(),
-                        birthdate = dateOfBirth,
-                        expirydate = expiryDate,
+                        birthdate = DateOfBirth,
+                        expirydate = ExpiryDate,
                         issueddate = Convert.ToDateTime(DateOfBirth)
                     });
                 }
