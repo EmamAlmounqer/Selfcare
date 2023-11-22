@@ -15,7 +15,7 @@
     <RootNamespace>LP.WSC.Micro.RechargeByVoucher.API</RootNamespace>
     <AssemblyName>LP.WSC.Micro.RechargeByVoucher.API</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort>44397</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>

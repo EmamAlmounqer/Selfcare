@@ -58,7 +58,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 {
                                     Simplan.PlanPrice = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
                                     planCost = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
-                                    planCostwithDisc= (decimal)Simplan.SavedPlans.Select(x => x.OriginalPrice).FirstOrDefault();
+                                    planCostwithDisc = (decimal)Simplan.SavedPlans.Select(x => x.OriginalPrice).FirstOrDefault();
 
                                 }
                             }
@@ -96,7 +96,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     }
                     decimal TotalExtrasPrice = 0;
                     decimal TotalnumberPrice = 0;
-                     decimal TotalnumberPriceWithoutDiscount = 0;
+                    decimal TotalnumberPriceWithoutDiscount = 0;
                     decimal TotalnumberPriceWithoutDisc = 0;
                     CartTotal payment = new CartTotal();
                     if (details.Any(x => x.Extras != null) && details.Any(x => x.Extras.Count > 0))
@@ -105,10 +105,11 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         if (LExtra.Count > 0)
                             TotalExtrasPrice = LExtra.Sum(x => x.Price);
                     }
-
+                    decimal numberDiscountedAmount = 0;
                     foreach (FamilySimCard numberPrice in details)
                     {
                         TotalnumberPrice = numberPrice.total + TotalnumberPrice;
+                        numberDiscountedAmount =  numberPrice.NumberPrice - numberPrice.NumberDiscountedPrice;
                     }
 
                     foreach (FamilySimCard numberPrice in details)
@@ -127,8 +128,11 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         PaymnetAmount = _paymnetAmount,
                         VatAmount = _vatAmount,
                         TotalVatIncluded = _totalVatIncluded,
-                        TotalOriginalAmountVatIncluded= _totalVatIncluded,
-                        TotalDiscountAmount= _totalVatIncluded
+                        // TotalOriginalAmountVatIncluded= _totalVatIncluded,
+                        TotalOriginalAmountVatIncluded = _totalOriginalAmountVatIncluded,
+                        // TotalDiscountAmount= _totalVatIncluded
+                        //TotalDiscountAmount= _totalVatIncluded
+                        TotalDiscountAmount = (planCostwithDisc - planCost) + numberDiscountedAmount
 
                     };
                     Response.SimCards = details;
@@ -246,11 +250,11 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
                                 var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
                                 var PO5GProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["5GAttribute"]);
-                               
+
                                 productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());
                                 productcodes.AddRange(POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
                                 productcodes.AddRange(PO5GProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
-                               
+
 
                             }
                             else
