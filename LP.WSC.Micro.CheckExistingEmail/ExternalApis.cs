@@ -790,8 +790,8 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityID = number.VanityLevels.VanityID,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = vanitydetails.Price,
-                        //VanityDiscountedPrice = VanityDiscountedPriceCalculation(UserReg.ID, vanitydetails, Convert.ToInt16(number.ProductCode), out DiscountedAmount),
-                        //DiscountedAmount = DiscountedAmount,
+                        VanityDiscountedPrice = VanityDiscountedPriceCalculation(UserReg.ID, vanitydetails, Convert.ToInt16(number.ProductCode), out DiscountedAmount),
+                        DiscountedAmount = DiscountedAmount,
                         SimPrice = _simPrice,
                         VanityNobillCS = _vanityNobillCS,/*vanitydetails.NOBILL_CS_Name*/
                         VanityCommitmentPeriod = vanitydetails.CommitmentPeriod,
@@ -1261,7 +1261,7 @@ namespace LP.WSC.Micro.ExternalApis
                     CustomerDetailsResponseobj.CustomerHasSIM = IsCustomerHasSIM(UserReg);
                     CustomerDetailsResponseobj.Relatives = new List<Relative>();
                     int result = 0;
-                    List<BookedNumber> numbersResponse = GetUserBookedNumbers(Email, out result);
+                    List<BookedNumber> numbersResponse = GetUserBookedNumbers(Email,false, out result);
 
                     foreach (BookedNumber number in numbersResponse)
                     {

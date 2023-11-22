@@ -288,11 +288,11 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                     var lstCustomerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == regId).ToList();
                     bool isChildRedeemedPromotion = false;
-                    foreach (CustomerAgeRange oCustomerAgeRange in lstCustomerAgeRange)
-                    {
-                        isChildRedeemedPromotion = db.RedeemedPromotion.Any(x => x.PromoCodeID == PromoDetails.ID && x.RegID == oCustomerAgeRange.SubRegId);
-                    }
-                    //#1
+                    //foreach (CustomerAgeRange oCustomerAgeRange in lstCustomerAgeRange)
+                    //{
+                    //    isChildRedeemedPromotion = db.RedeemedPromotion.Any(x => x.PromoCodeID == PromoDetails.ID && x.RegID == oCustomerAgeRange.SubRegId);
+                    //}
+                    //#1 add PromoForLater in case have CustomerAgeRange , put BookedNumberID from CustomerAgeRange
                     PromoForLater IfHadpromo = db.PromoForLater.FirstOrDefault(x => x.RegID == regId);
                     foreach (var code in db.PromoForLater.Where(x => x.RegID == regId && x.PromoCodeID != PromoDetails.ID).ToList())
                     {                      

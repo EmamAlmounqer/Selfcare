@@ -2943,7 +2943,7 @@ namespace LP.WSC.Core.General
         [Description("You don't have permission to reserve this promo code.")]
         [WSCEnumAttribute("-522")]
         YouDonotHavePermissionToReserveThisPromoCode,
-    
+
 
         [Description("The reservation not exist.")]
         [WSCEnumAttribute("-523")]
@@ -2968,16 +2968,16 @@ namespace LP.WSC.Core.General
         [Description("Dummy ID should be unique.")]
         [WSCEnumAttribute("-528")]
         DummyIDShouldBeUnique,
-        
+
         //*************************Storefront
         [Description("Main Category Not Found.")]
         [WSCEnumAttribute("-800")]
         MainCategoryNotFound,
-        
+
         [Description("Id should be greater than ZERO.")]
         [WSCEnumAttribute("-801")]
         IdShouldBeGreaterThanZERO,
-        
+
         [Description("BrandId should be greater than ZERO.")]
         [WSCEnumAttribute("-802")]
         BrandIdShouldBeGreaterThanZERO,
@@ -3034,7 +3034,7 @@ namespace LP.WSC.Core.General
         [Description("Contact Number Not Valid.")]
         [WSCEnumAttribute("-7297")]
         ContactNumberNotValid,
-        
+
         [Description("You Reached The Maximum Number Of Retry.")]
         [WSCEnumAttribute("-7298")]
         YouReachedTheMaximumNumberOfRetry,
@@ -3042,6 +3042,11 @@ namespace LP.WSC.Core.General
         [Description("Tahaqaq Validation Failed.")]
         [WSCEnumAttribute("-7297")]
         TahaqaqValidationFailed,
+
+
+        [Description("Balance Not Enough.")]
+        [WSCEnumAttribute("-7299")]
+        BalanceNotEnough,
     }
 
 

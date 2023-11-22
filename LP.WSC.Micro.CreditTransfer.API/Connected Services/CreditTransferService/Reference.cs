@@ -69,6 +69,20 @@ namespace LP.WSC.Micro.CreditTransfer.API.CreditTransferService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/CreditTransferForSpecialPurpose", ReplyAction="http://tempuri.org/ICreditTransferService/CreditTransferForSpecialPurposeResponse" +
             "")]
         System.Threading.Tasks.Task<LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeResponse> CreditTransferForSpecialPurposeAsync(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/TransferCreditDuringActivation", ReplyAction="http://tempuri.org/ICreditTransferService/TransferCreditDuringActivationResponse")]
+        LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditDuringActivationResponse TransferCreditDuringActivation(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditDuringActivationRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/TransferCreditDuringActivation", ReplyAction="http://tempuri.org/ICreditTransferService/TransferCreditDuringActivationResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditDuringActivationResponse> TransferCreditDuringActivationAsync(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditDuringActivationRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/TransferCreditWithReason", ReplyAction="http://tempuri.org/ICreditTransferService/TransferCreditWithReasonResponse")]
+        LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditWithReasonResponse TransferCreditWithReason(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditWithReasonRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/TransferCreditWithReason", ReplyAction="http://tempuri.org/ICreditTransferService/TransferCreditWithReasonResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditWithReasonResponse> TransferCreditWithReasonAsync(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditWithReasonRequest request);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -187,12 +201,12 @@ namespace LP.WSC.Micro.CreditTransfer.API.CreditTransferService {
         public string destinationMsisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public int amountRiyal;
+        public decimal amountRiyal;
         
         public TransferCreditWithoutPinforSCRequest() {
         }
         
-        public TransferCreditWithoutPinforSCRequest(string sourceMsisdn, string destinationMsisdn, int amountRiyal) {
+        public TransferCreditWithoutPinforSCRequest(string sourceMsisdn, string destinationMsisdn, decimal amountRiyal) {
             this.sourceMsisdn = sourceMsisdn;
             this.destinationMsisdn = destinationMsisdn;
             this.amountRiyal = amountRiyal;
@@ -231,12 +245,12 @@ namespace LP.WSC.Micro.CreditTransfer.API.CreditTransferService {
         public string destinationMsisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public int amountRiyal;
+        public decimal amountRiyal;
         
         public ValidateTransferInputsRequest() {
         }
         
-        public ValidateTransferInputsRequest(string sourceMsisdn, string destinationMsisdn, int amountRiyal) {
+        public ValidateTransferInputsRequest(string sourceMsisdn, string destinationMsisdn, decimal amountRiyal) {
             this.sourceMsisdn = sourceMsisdn;
             this.destinationMsisdn = destinationMsisdn;
             this.amountRiyal = amountRiyal;
@@ -306,6 +320,130 @@ namespace LP.WSC.Micro.CreditTransfer.API.CreditTransferService {
         }
         
         public CreditTransferForSpecialPurposeResponse(int statusCode, string statusMessage) {
+            this.statusCode = statusCode;
+            this.statusMessage = statusMessage;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="TransferCreditDuringActivation", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class TransferCreditDuringActivationRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string sourceMsisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string destinationMsisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public int amountRiyal;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
+        public int amountHalala;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
+        public string pin;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=5)]
+        public bool isSIMPriceIncludedInOverallPrice;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=6)]
+        public bool isNormalRecharge;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=7)]
+        public bool isEsim;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=8)]
+        public bool isLoaded;
+        
+        public TransferCreditDuringActivationRequest() {
+        }
+        
+        public TransferCreditDuringActivationRequest(string sourceMsisdn, string destinationMsisdn, int amountRiyal, int amountHalala, string pin, bool isSIMPriceIncludedInOverallPrice, bool isNormalRecharge, bool isEsim, bool isLoaded) {
+            this.sourceMsisdn = sourceMsisdn;
+            this.destinationMsisdn = destinationMsisdn;
+            this.amountRiyal = amountRiyal;
+            this.amountHalala = amountHalala;
+            this.pin = pin;
+            this.isSIMPriceIncludedInOverallPrice = isSIMPriceIncludedInOverallPrice;
+            this.isNormalRecharge = isNormalRecharge;
+            this.isEsim = isEsim;
+            this.isLoaded = isLoaded;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="TransferCreditDuringActivationResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class TransferCreditDuringActivationResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public int statusCode;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string statusMessage;
+        
+        public TransferCreditDuringActivationResponse() {
+        }
+        
+        public TransferCreditDuringActivationResponse(int statusCode, string statusMessage) {
+            this.statusCode = statusCode;
+            this.statusMessage = statusMessage;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="TransferCreditWithReason", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class TransferCreditWithReasonRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string sourceMsisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string destinationMsisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public int amountRiyal;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
+        public int amountHalala;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
+        public string pin;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=5)]
+        public string reason;
+        
+        public TransferCreditWithReasonRequest() {
+        }
+        
+        public TransferCreditWithReasonRequest(string sourceMsisdn, string destinationMsisdn, int amountRiyal, int amountHalala, string pin, string reason) {
+            this.sourceMsisdn = sourceMsisdn;
+            this.destinationMsisdn = destinationMsisdn;
+            this.amountRiyal = amountRiyal;
+            this.amountHalala = amountHalala;
+            this.pin = pin;
+            this.reason = reason;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="TransferCreditWithReasonResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class TransferCreditWithReasonResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public int statusCode;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string statusMessage;
+        
+        public TransferCreditWithReasonResponse() {
+        }
+        
+        public TransferCreditWithReasonResponse(int statusCode, string statusMessage) {
             this.statusCode = statusCode;
             this.statusMessage = statusMessage;
         }
@@ -409,7 +547,7 @@ namespace LP.WSC.Micro.CreditTransfer.API.CreditTransferService {
             return base.Channel.TransferCreditWithoutPinforSC(request);
         }
         
-        public int TransferCreditWithoutPinforSC(string sourceMsisdn, string destinationMsisdn, int amountRiyal, out string statusMessage) {
+        public int TransferCreditWithoutPinforSC(string sourceMsisdn, string destinationMsisdn, decimal amountRiyal, out string statusMessage) {
             LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditWithoutPinforSCRequest inValue = new LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditWithoutPinforSCRequest();
             inValue.sourceMsisdn = sourceMsisdn;
             inValue.destinationMsisdn = destinationMsisdn;
@@ -428,7 +566,7 @@ namespace LP.WSC.Micro.CreditTransfer.API.CreditTransferService {
             return base.Channel.ValidateTransferInputs(request);
         }
         
-        public int ValidateTransferInputs(string sourceMsisdn, string destinationMsisdn, int amountRiyal, out string statusMessage) {
+        public int ValidateTransferInputs(string sourceMsisdn, string destinationMsisdn, decimal amountRiyal, out string statusMessage) {
             LP.WSC.Micro.CreditTransfer.API.CreditTransferService.ValidateTransferInputsRequest inValue = new LP.WSC.Micro.CreditTransfer.API.CreditTransferService.ValidateTransferInputsRequest();
             inValue.sourceMsisdn = sourceMsisdn;
             inValue.destinationMsisdn = destinationMsisdn;
@@ -460,6 +598,53 @@ namespace LP.WSC.Micro.CreditTransfer.API.CreditTransferService {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeResponse> CreditTransferForSpecialPurposeAsync(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeRequest request) {
             return base.Channel.CreditTransferForSpecialPurposeAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditDuringActivationResponse LP.WSC.Micro.CreditTransfer.API.CreditTransferService.ICreditTransferService.TransferCreditDuringActivation(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditDuringActivationRequest request) {
+            return base.Channel.TransferCreditDuringActivation(request);
+        }
+        
+        public int TransferCreditDuringActivation(string sourceMsisdn, string destinationMsisdn, int amountRiyal, int amountHalala, string pin, bool isSIMPriceIncludedInOverallPrice, bool isNormalRecharge, bool isEsim, bool isLoaded, out string statusMessage) {
+            LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditDuringActivationRequest inValue = new LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditDuringActivationRequest();
+            inValue.sourceMsisdn = sourceMsisdn;
+            inValue.destinationMsisdn = destinationMsisdn;
+            inValue.amountRiyal = amountRiyal;
+            inValue.amountHalala = amountHalala;
+            inValue.pin = pin;
+            inValue.isSIMPriceIncludedInOverallPrice = isSIMPriceIncludedInOverallPrice;
+            inValue.isNormalRecharge = isNormalRecharge;
+            inValue.isEsim = isEsim;
+            inValue.isLoaded = isLoaded;
+            LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditDuringActivationResponse retVal = ((LP.WSC.Micro.CreditTransfer.API.CreditTransferService.ICreditTransferService)(this)).TransferCreditDuringActivation(inValue);
+            statusMessage = retVal.statusMessage;
+            return retVal.statusCode;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditDuringActivationResponse> TransferCreditDuringActivationAsync(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditDuringActivationRequest request) {
+            return base.Channel.TransferCreditDuringActivationAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditWithReasonResponse LP.WSC.Micro.CreditTransfer.API.CreditTransferService.ICreditTransferService.TransferCreditWithReason(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditWithReasonRequest request) {
+            return base.Channel.TransferCreditWithReason(request);
+        }
+        
+        public int TransferCreditWithReason(string sourceMsisdn, string destinationMsisdn, int amountRiyal, int amountHalala, string pin, string reason, out string statusMessage) {
+            LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditWithReasonRequest inValue = new LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditWithReasonRequest();
+            inValue.sourceMsisdn = sourceMsisdn;
+            inValue.destinationMsisdn = destinationMsisdn;
+            inValue.amountRiyal = amountRiyal;
+            inValue.amountHalala = amountHalala;
+            inValue.pin = pin;
+            inValue.reason = reason;
+            LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditWithReasonResponse retVal = ((LP.WSC.Micro.CreditTransfer.API.CreditTransferService.ICreditTransferService)(this)).TransferCreditWithReason(inValue);
+            statusMessage = retVal.statusMessage;
+            return retVal.statusCode;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditWithReasonResponse> TransferCreditWithReasonAsync(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditWithReasonRequest request) {
+            return base.Channel.TransferCreditWithReasonAsync(request);
         }
     }
 }

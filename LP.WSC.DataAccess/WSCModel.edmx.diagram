@@ -191,7 +191,6 @@
         <EntityTypeShape EntityType="WSCModel.SaveCustomerSelection" Width="1.5" PointX="30.375" PointY="13" />
         <EntityTypeShape EntityType="WSCModel.SCChannels" Width="1.5" PointX="1.375" PointY="87.375" />
         <EntityTypeShape EntityType="WSCModel.ScheduleHistory" Width="1.5" PointX="15.375" PointY="30" />
-        <EntityTypeShape EntityType="WSCModel.SCMethods" Width="1.5" PointX="30.375" PointY="16" />
         <EntityTypeShape EntityType="WSCModel.SCModules" Width="1.5" PointX="6.625" PointY="24.25" />
         <EntityTypeShape EntityType="WSCModel.ScUsersAccessInfo" Width="1.5" PointX="3.625" PointY="154" />
         <EntityTypeShape EntityType="WSCModel.ServiceDeliveredLog" Width="1.5" PointX="8.125" PointY="143.875" />
@@ -417,6 +416,10 @@
         <EntityTypeShape EntityType="WSCModel.RegistrationHomeScreenNotification" Width="1.5" PointX="9.3084648928178773" PointY="0.628302574450291" />
         <AssociationConnector Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" />
         <AssociationConnector Association="WSCModel.FK_RegistrationHomeScreenNotification_Registration" />
+        <EntityTypeShape EntityType="WSCModel.ExtraPromoCode" Width="1.5" PointX="7.6182998435657012" PointY="9.1360885990485965" />
+        <EntityTypeShape EntityType="WSCModel.OffersDetail_preprod" Width="1.5" PointX="7.9145957175244561" PointY="25.24620237632012" />
+        <AssociationConnector Association="WSCModel.FK_ExtraPromoCode_PromoCode1" />
+        <EntityTypeShape EntityType="WSCModel.SCMethods" Width="1.5" PointX="3.8831392302564991" PointY="26.8758670812826" />
         
         
         

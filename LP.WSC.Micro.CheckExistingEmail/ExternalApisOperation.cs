@@ -182,7 +182,7 @@ namespace LP.WSC.Micro.ExternalApis
                 CustomerDetailsResponse Response = new CustomerDetailsResponse();
                 ExternalApis ExternalApisObj = new ExternalApis();
                 int responseCode = -1;
-                Response = ExternalApisObj.GetCustomerDetails(Email, out responseCode);
+                Response = ExternalApisObj.GetCustomerDetails(Email, out responseCode); ;
 
                 if (responseCode == 0)
                 {
