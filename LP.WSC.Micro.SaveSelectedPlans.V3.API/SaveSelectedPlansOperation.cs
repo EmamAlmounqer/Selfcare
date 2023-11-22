@@ -841,6 +841,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                                         Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
                                                         promotionDetails.Add("ReferrerMSISDN", generatorCustomer.BookedNumber);
                                                         promotionDetails.Add("PlanID", planId.ToString());
+                                                        promotionDetails.Add("PackCode", planId.ToString());
                                                         PromotionService.PromotionBenefit EvaluatePromotion = new PromotionService.PromotionBenefit();
                                                         try
                                                         {

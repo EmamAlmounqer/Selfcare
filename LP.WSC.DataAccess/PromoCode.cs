@@ -19,6 +19,7 @@ namespace LP.WSC.DataAccess
         {
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
             this.CustomerPromoCodes = new HashSet<CustomerPromoCodes>();
+            this.ExtraPromoCode = new HashSet<ExtraPromoCode>();
         }
     
         public int ID { get; set; }
@@ -41,5 +42,7 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerPromoCodes> CustomerPromoCodes { get; set; }
         public virtual PromoType PromoType { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ExtraPromoCode> ExtraPromoCode { get; set; }
     }
 }

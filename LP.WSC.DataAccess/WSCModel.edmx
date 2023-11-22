@@ -955,6 +955,15 @@ warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a pri
           <Property Name="CRMPaymentLogId" Type="int" />
           <Property Name="CRMExchangePPLogId" Type="int" />
         </EntityType>
+        <EntityType Name="ExtraPromoCode">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PromoCodeId" Type="int" Nullable="false" />
+          <Property Name="PromoID" Type="int" />
+          <Property Name="PluginCode" Type="varchar" MaxLength="50" />
+        </EntityType>
         <EntityType Name="FlowStatusFlags">
           <Key>
             <PropertyRef Name="ID" />
@@ -3387,6 +3396,18 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_ExtraPromoCode_PromoCode1">
+          <End Role="PromoCode" Type="Self.PromoCode" Multiplicity="1" />
+          <End Role="ExtraPromoCode" Type="Self.ExtraPromoCode" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromoCode">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ExtraPromoCode">
+              <PropertyRef Name="PromoCodeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_GovernorateAreas_Governorates">
           <End Role="Governorates" Type="Self.Governorates" Multiplicity="1" />
           <End Role="GovernorateAreas" Type="Self.GovernorateAreas" Multiplicity="*" />
@@ -4543,6 +4564,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="DWHJobMoniter" EntityType="Self.DWHJobMoniter" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ESimDetails" EntityType="Self.ESimDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ExchangePricePlan" EntityType="Self.ExchangePricePlan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ExtraPromoCode" EntityType="Self.ExtraPromoCode" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="FlowStatusFlags" EntityType="Self.FlowStatusFlags" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="FulfillmentPreRequisites" EntityType="Self.FulfillmentPreRequisites" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="GovernorateAreas" EntityType="Self.GovernorateAreas" Schema="dbo" store:Type="Tables" />
@@ -5036,6 +5058,10 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <AssociationSet Name="FK_Details_RegistrationLoginProvider" Association="Self.FK_Details_RegistrationLoginProvider">
             <End Role="RegistrationLoginProvider" EntitySet="RegistrationLoginProvider" />
             <End Role="RegistrationLoginProviderDetails" EntitySet="RegistrationLoginProviderDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ExtraPromoCode_PromoCode1" Association="Self.FK_ExtraPromoCode_PromoCode1">
+            <End Role="PromoCode" EntitySet="PromoCode" />
+            <End Role="ExtraPromoCode" EntitySet="ExtraPromoCode" />
           </AssociationSet>
           <AssociationSet Name="FK_GovernorateAreas_Governorates" Association="Self.FK_GovernorateAreas_Governorates">
             <End Role="Governorates" EntitySet="Governorates" />
@@ -6176,6 +6202,11 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <AssociationSet Name="FK_RegistrationHomeScreenNotification_Registration" Association="WSCModel.FK_RegistrationHomeScreenNotification_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="RegistrationHomeScreenNotification" EntitySet="RegistrationHomeScreenNotification" />
+          </AssociationSet>
+          <EntitySet Name="ExtraPromoCode" EntityType="WSCModel.ExtraPromoCode" />
+          <AssociationSet Name="FK_ExtraPromoCode_PromoCode1" Association="WSCModel.FK_ExtraPromoCode_PromoCode1">
+            <End Role="PromoCode" EntitySet="PromoCode" />
+            <End Role="ExtraPromoCode" EntitySet="ExtraPromoCode" />
           </AssociationSet>
 				</EntityContainer>
 				<EntityType Name="ActivationModuleDependency">
@@ -10659,6 +10690,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
 					<NavigationProperty Name="CustomerPromoCodes" Relationship="WSCModel.FK_CustomerPromoCodes_PromoCode" FromRole="PromoCode" ToRole="CustomerPromoCodes" />
 					<NavigationProperty Name="PromoType" Relationship="WSCModel.FK_PromoCode_PromoCode" FromRole="PromoCode" ToRole="PromoType" />
 					<Property Name="Permission" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ExtraPromoCode" Relationship="WSCModel.FK_ExtraPromoCode_PromoCode1" FromRole="PromoCode" ToRole="ExtraPromoCode" />
 				</EntityType>
 				<Association Name="FK_Booked_Numbers_PromoCode">
 					<End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="0..1" />
@@ -10846,6 +10878,28 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Principal>
             <Dependent Role="RegistrationHomeScreenNotification">
               <PropertyRef Name="RegID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ExtraPromoCode">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PromoCodeId" Type="Int32" Nullable="false" />
+          <Property Name="PromoID" Type="Int32" />
+          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_ExtraPromoCode_PromoCode1" FromRole="ExtraPromoCode" ToRole="PromoCode" />
+        </EntityType>
+        <Association Name="FK_ExtraPromoCode_PromoCode1">
+          <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="1" />
+          <End Type="WSCModel.ExtraPromoCode" Role="ExtraPromoCode" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromoCode">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ExtraPromoCode">
+              <PropertyRef Name="PromoCodeId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -13858,6 +13912,16 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
                 <ScalarProperty Name="HSNID" ColumnName="HSNID" />
                 <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ExtraPromoCode">
+            <EntityTypeMapping TypeName="WSCModel.ExtraPromoCode">
+              <MappingFragment StoreEntitySet="ExtraPromoCode">
+                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
+                <ScalarProperty Name="PromoID" ColumnName="PromoID" />
+                <ScalarProperty Name="PromoCodeId" ColumnName="PromoCodeId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

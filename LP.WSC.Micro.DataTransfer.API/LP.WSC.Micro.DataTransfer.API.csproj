@@ -194,10 +194,6 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
-      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
-      <Name>LP.WSC.DataAccess</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.DataTransfer\LP.WSC.Micro.DataContact.DataTransfer.csproj">
       <Project>{0e634e4a-e3ae-4161-bd8b-80e7bcd4d137}</Project>
       <Name>LP.WSC.Micro.DataContact.DataTransfer</Name>
