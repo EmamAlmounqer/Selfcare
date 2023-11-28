@@ -417,8 +417,7 @@
         <EntityTypeShape EntityType="WSCModel.RegistrationHomeScreenNotification" Width="1.5" PointX="9.3084648928178773" PointY="0.628302574450291" />
         <AssociationConnector Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" />
         <AssociationConnector Association="WSCModel.FK_RegistrationHomeScreenNotification_Registration" />
-        <EntityTypeShape EntityType="WSCModel.ExtraPromoCode" Width="1.5" PointX="1.4066220398091813" PointY="27.301215914683983" />
-        <EntityTypeShape EntityType="WSCModel.OffersDetail_preprod" Width="1.5" PointX="1.4773132118756478" PointY="17.238805778901469" />
+        <EntityTypeShape EntityType="WSCModel.ExtraPromoCode" Width="1.5" PointX="0.96761477038618859" PointY="17.793452777803619" />
         <AssociationConnector Association="WSCModel.FK_ExtraPromoCode_PromoCode1" />
         
         

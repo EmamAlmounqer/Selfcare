@@ -304,10 +304,6 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
-      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
-      <Name>LP.WSC.DataAccess</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.RechargeAccountBalance\LP.WSC.Micro.DataContract.RechargeAccountBalance.csproj">
       <Project>{c2a86888-c539-4ff1-a188-6312975096db}</Project>
       <Name>LP.WSC.Micro.DataContract.RechargeAccountBalance</Name>

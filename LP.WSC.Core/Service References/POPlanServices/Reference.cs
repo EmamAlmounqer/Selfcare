@@ -5772,6 +5772,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Cricket = 33,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        STARZPLAY_FR = 34,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

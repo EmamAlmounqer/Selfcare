@@ -23,6 +23,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
         private string _creditTransferPassword = ConfigurationManager.AppSettings.Get("CreditTransferPassword");
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+        private static bool TakeDecimal = Convert.ToBoolean(ConfigurationManager.AppSettings["TakeDecimal"]);
 
         public VerificationResult Verification(CreditTransferOTPRequest request)
         {
@@ -89,7 +90,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     client.ClientCredentials.Windows.ClientCredential.Password = _creditTransferPassword;
 
                     /* CreditTransferService.ValidateTransferInputsRequest */
-                    int result = client.ValidateTransferInputs(currentCustomerMSISDN, request.TransferTo, AmountRiyal, out statusMessage);
+                    int result = client.ValidateTransferInputs(currentCustomerMSISDN, request.TransferTo, TakeDecimal ? request.Amount : AmountRiyal, out statusMessage);
 
                     // int code = Convert.ToInt32(statusMessage);
 
@@ -111,7 +112,18 @@ namespace LP.WSC.Micro.CreditTransfer.API
                             case 40:
                                 verificationResult.Response = (new ValidationMsg())[ResponseCode.HalfOfBalanceExceeded].Result;
                                 return verificationResult;
-
+                            case 43:
+                                verificationResult.Response = (new ValidationMsg())[ResponseCode.TransferAmountExceedsMaxValue].Result;
+                                return verificationResult;
+                            case 7:
+                                verificationResult.Response = (new ValidationMsg())[ResponseCode.TransferAmountAboveMax].Result;
+                                return verificationResult;
+                            case 5:
+                                verificationResult.Response = (new ValidationMsg())[ResponseCode.TransferAmountBelowMin].Result;
+                                return verificationResult;
+                            case 35:
+                                verificationResult.Response = (new ValidationMsg())[ResponseCode.BalanceNotEnough].Result;
+                                return verificationResult;
 
                         }
 
@@ -330,7 +342,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
 
 
                 /* CreditTransferService.ValidateTransferInputsRequest */
-                int result = client.TransferCreditWithoutPinforSC(currentCustomerMSISDN, request.TransferTo, AmountRiyal, out statusMessage);
+                int result = client.TransferCreditWithoutPinforSC(currentCustomerMSISDN, request.TransferTo, TakeDecimal ? request.Amount : AmountRiyal, out statusMessage);
                 //int code = Convert.ToInt32(statusMessage);
 
                 if (result != 0)
@@ -349,6 +361,18 @@ namespace LP.WSC.Micro.CreditTransfer.API
                             return transferResult;
                         case 40:
                             transferResult.Response = (new ValidationMsg())[ResponseCode.HalfOfBalanceExceeded].Result;
+                            return transferResult;
+                        case 43:
+                            transferResult.Response = (new ValidationMsg())[ResponseCode.TransferAmountExceedsMaxValue].Result;
+                            return transferResult;
+                        case 7:
+                            transferResult.Response = (new ValidationMsg())[ResponseCode.TransferAmountAboveMax].Result;
+                            return transferResult;
+                        case 5:
+                            transferResult.Response = (new ValidationMsg())[ResponseCode.TransferAmountBelowMin].Result;
+                            return transferResult;
+                        case 35:
+                            transferResult.Response = (new ValidationMsg())[ResponseCode.BalanceNotEnough].Result;
                             return transferResult;
 
                     }

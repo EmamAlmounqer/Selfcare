@@ -141,7 +141,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <None Include="Connected Services\CreditTransferService\CreditTransferService1.disco" />
     <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.CreditTransferForSpecialPurposeResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -163,16 +162,16 @@
     <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.TransferCreditWithReasonResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Connected Services\CreditTransferService\CreditTransferService1.wsdl" />
-    <None Include="Connected Services\CreditTransferService\CreditTransferService3.xsd">
+    <None Include="Connected Services\CreditTransferService\CR.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\CreditTransferService\CreditTransferService31.xsd">
+    <None Include="Connected Services\CreditTransferService\CR2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\CreditTransferService\CreditTransferService32.xsd">
+    <None Include="Connected Services\CreditTransferService\CR3.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Connected Services\CreditTransferService\CreditTransferService.wsdl" />
     <None Include="Connected Services\CreditTransferService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -283,10 +282,6 @@
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
-      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
-      <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.CreditTransfer.V2\LP.WSC.Micro.DataContract.CreditTransfer.V2.csproj">
       <Project>{80f95d0f-ddd9-4f38-91ca-f8dda137d076}</Project>

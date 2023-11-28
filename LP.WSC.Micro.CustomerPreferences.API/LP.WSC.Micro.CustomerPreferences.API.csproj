@@ -139,10 +139,6 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
-      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
-      <Name>LP.WSC.DataAccess</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.NotificationPermission\LP.WSC.Micro.DataContract.CustomerPreferences.csproj">
       <Project>{9679d430-b1b3-4816-a474-01f2f5227957}</Project>
       <Name>LP.WSC.Micro.DataContract.CustomerPreferences</Name>
