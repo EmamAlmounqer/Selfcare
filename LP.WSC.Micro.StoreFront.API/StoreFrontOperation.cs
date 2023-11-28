@@ -1119,7 +1119,7 @@ namespace LP.WSC.Micro.StoreFront.API
                     }
                 }
             }
-            if (_allowToChangeProductCode)
+            if (!_allowToChangeProductCode)
             {
                 int userProductCode = 0;
                 using (WSCEntities db = new WSCEntities())
@@ -1233,7 +1233,7 @@ namespace LP.WSC.Micro.StoreFront.API
                     }
                 }
             }
-            if (!isFamily && _allowToChangeProductCode)
+            if (!isFamily && !_allowToChangeProductCode)
             {
                 int userProductCode = 0;
                 using (WSCEntities db = new WSCEntities())

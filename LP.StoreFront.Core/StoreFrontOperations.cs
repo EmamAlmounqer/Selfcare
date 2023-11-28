@@ -459,8 +459,7 @@ namespace LP.Storefront.Core
                         SubCategoryOrdering subCategory = new SubCategoryOrdering();
                         subCategory.SubCategoryId = subCategoryId;
                         subCategory.MainCategoryId = id;
-                        //subCategory.Order = lst != null && lst.Count() > 0 ? lst.Select(x => x.Order).Max() + 1 : 1;
-                        subCategory.Order = subOrdering == null ? (lst != null && lst.Count() > 0 ? lst.Select(x => x.Order).Max() + 1 : 1) : subOrdering.Where(x => x.SubCategoryId == subCategoryId).FirstOrDefault().Order;
+                        subCategory.Order = lst != null && lst.Count() > 0 ? lst.Where(x => x.SubCategoryId == subCategoryId).FirstOrDefault() != null ? lst.Where(x => x.SubCategoryId == subCategoryId).FirstOrDefault().Order : lst.Select(x => x.Order).Max() + 1 : 1;
 
                         db.SubCategoryOrdering.Add(subCategory);
                     }
@@ -915,8 +914,7 @@ namespace LP.Storefront.Core
                         CardsOrdering cardsOrdering = new CardsOrdering();
                         cardsOrdering.SubCategoryId = id;
                         cardsOrdering.CardId = cardId;
-                        // cardsOrdering.Order = cards != null && cards.Count() > 0 ? cards.Max(x => x.Order) + 1 : 1;
-                        cardsOrdering.Order = cardOrdering == null ? (cards != null && cards.Count() > 0 ? cards.Max(x => x.Order) + 1 : 1) : cards.Where(x => x.CardId == cardId).FirstOrDefault().Order;
+                        cardsOrdering.Order = cards != null && cards.Count() > 0 ? cards.Where(x => x.CardId == cardId).FirstOrDefault() != null ? cards.Where(x => x.CardId == cardId).FirstOrDefault().Order : cards.Max(x => x.Order) + 1 : 1;
                         db.CardsOrdering.Add(cardsOrdering);
                     }
                 }
@@ -1266,7 +1264,7 @@ namespace LP.Storefront.Core
                 ///update the rest
 
                 var detailsToBeDeleted = card.CardDetails.Where(x => !request.CardDetailList.Any(y => y.Id == x.Id)).ToList();
-               
+
                 var digitalServicesForCardsList = detailsToBeDeleted.SelectMany(x => x.DigitalServicesForCards);
                 var offersForCardsList = detailsToBeDeleted.SelectMany(x => x.OffersForCards);
                 db.DigitalServicesForCards.RemoveRange(digitalServicesForCardsList);
@@ -1277,14 +1275,14 @@ namespace LP.Storefront.Core
                 {
                     if (detail.Id > 0)
                     {
-                        var digitalServicesToBeDeleted = card.CardDetails.Where(x=>x.Id == detail.Id).SelectMany(x => x.DigitalServicesForCards);
+                        var digitalServicesToBeDeleted = card.CardDetails.Where(x => x.Id == detail.Id).SelectMany(x => x.DigitalServicesForCards);
                         var offerToBeDeleted = card.CardDetails.Where(x => x.Id == detail.Id).SelectMany(x => x.OffersForCards);
                         db.DigitalServicesForCards.RemoveRange(digitalServicesForCardsList);
                         db.OffersForCards.RemoveRange(offersForCardsList);
 
                         var oldDetails = card.CardDetails.Where(x => x.Id == detail.Id).FirstOrDefault();
                         oldDetails.ServiceIds = detail.ServiceIds;
-                        oldDetails.CTAId = detail.CTAId.HasValue ? detail.CTAId.Value : (int?)null;  
+                        oldDetails.CTAId = detail.CTAId.HasValue ? detail.CTAId.Value : (int?)null;
                         oldDetails.SubscriptionPeriod = detail.SubscriptionPerid;
                         oldDetails.CardTypeId = detail.CardTypeId;
                         oldDetails.IsHidden = detail.IsHidden;
@@ -1311,7 +1309,6 @@ namespace LP.Storefront.Core
                         oldDetails.DiscountedPercent = detail.DiscountedPercent;
                         oldDetails.OffersForCards = detail.Offers != null && detail.Offers.Count() > 0 ? detail.Offers.Select(w => new OffersForCards() { OfferDetail = w }).ToList() : null;
                         oldDetails.DigitalServicesForCards = detail.DigitalServices != null && detail.DigitalServices.Count() > 0 ? detail.DigitalServices.Select(t => new DigitalServicesForCards() { DigitalServiceId = t }).ToList() : null;
-
 
                     }
                     else if (detail.Id == 0)
@@ -1346,9 +1343,7 @@ namespace LP.Storefront.Core
                             DiscountedPercent = detail.DiscountedPercent,
                             OffersForCards = detail.Offers != null && detail.Offers.Count() > 0 ? detail.Offers.Select(w => new OffersForCards() { OfferDetail = w }).ToList() : null,
                             DigitalServicesForCards = detail.DigitalServices != null && detail.DigitalServices.Count() > 0 ? detail.DigitalServices.Select(t => new DigitalServicesForCards() { DigitalServiceId = t }).ToList() : null,
-
                         };
-
                         card.CardDetails.Add(data);
                     }
                 }
@@ -1793,7 +1788,6 @@ namespace LP.Storefront.Core
                         NameColor = string.Format(_subNameColor, y.Sub_Id.Value),
                         Order = y.Sub_Order.HasValue ? y.Sub_Order.Value : 0,
                         CTA = y.Sub_CTA,
-                        // CTAId
                         Description = y.Sub_Description,
                         DescriptionKey = string.Format(_subDescriptionKey, y.Sub_Id.Value),
                         DescriptionColor = string.Format(_subDescriptionColorKey, y.Sub_Id.Value),
@@ -1836,14 +1830,12 @@ namespace LP.Storefront.Core
                                 eSIM = q.Detail_IsEsim.HasValue ? q.Detail_IsEsim.Value : (bool?)null,
                                 PackCode = q.Detail_PackCode,
                                 Title = q.Detail_Title,
-                                //Title_Key = a.Card_ShapId.Value == (int)VirginCardTypes.DefaultBanner || a.Card_ShapId.Value == (int)FriendiCardTypes.DefaultBanner || a.Card_ShapId.Value == (int)VirginCardTypes.CustomisedPlanBanner || a.Card_ShapId.Value == (int)FriendiCardTypes.CustomisedPlanBanner ? string.Format(_card_Title, q.Detail_Id.Value) : null,
                                 Title_Key = !string.IsNullOrEmpty(q.Detail_Title) ? string.Format(_card_Title, q.Detail_Id.Value) : null,
                                 PlanType = q.Detail_PlanType,
                                 Number = string.IsNullOrEmpty(q.Detail_Number) ? null : q.Detail_Number,
                                 Order = q.Detail_Order.HasValue ? q.Detail_Order.Value : default,
                                 WebImage = q.Detail_IsWebImage.HasValue ? q.Detail_IsWebImage.Value : (bool?)null,
                                 Type = string.IsNullOrEmpty(q.Detail_CardType) ? null : q.Detail_CardType,
-                                //BackgroundColor = string.Format(_card_BackgroundColor, q.Detail_Id.Value),
                                 CardTypeId = q.Detail_CardTypeId.HasValue ? q.Detail_CardTypeId.Value : 0,
                                 SubscriptionPerid = q.Detail_SubscriptionPeriod.HasValue ? q.Detail_SubscriptionPeriod : default,
                                 Vanity = q.Detail_Vanity.HasValue ? q.Detail_Vanity.Value : default,
