@@ -444,9 +444,6 @@
     <Compile Include="GetCounterNames_Result.cs">
       <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
     </Compile>
-    <Compile Include="OffersDetail_preprod.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="WSCModel1.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

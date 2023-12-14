@@ -663,234 +663,234 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
             if (ClientContext.Instance != null)
             {
-                List<AvailableEventsLookUps_Preprod> availableEventsLookUps_Preprod = null;
+                //List<AvailableEventsLookUps_Preprod> availableEventsLookUps_Preprod = null;
                 List<AvailableEventsLookUps> availableEventsLookUps = null;
                 WSCEntities db = new WSCEntities();
-                if (AllowedPreprodEvent)
-                    availableEventsLookUps_Preprod = db.AvailableEventsLookUps_Preprod.Where(x => x.EventName.ToLower() == EventName.ToLower()).ToList();
-                else
+                //if (AllowedPreprodEvent)
+                //    availableEventsLookUps_Preprod = db.AvailableEventsLookUps_Preprod.Where(x => x.EventName.ToLower() == EventName.ToLower()).ToList();
+                //else
                     availableEventsLookUps = db.AvailableEventsLookUps.Where(x => x.EventName.ToLower() == EventName.ToLower()).ToList();
 
-                if (AllowedPreprodEvent)
-                {
-                    if (availableEventsLookUps_Preprod != null && availableEventsLookUps_Preprod.Count > 0)
-                    {
+                //if (AllowedPreprodEvent)
+                //{
+                //    if (availableEventsLookUps_Preprod != null && availableEventsLookUps_Preprod.Count > 0)
+                //    {
 
 
-                        int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                        //--------------------------------------Number Detail -------------------------------------------
+                //        int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                //        //--------------------------------------Number Detail -------------------------------------------
 
-                        MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-                        Booked_Numbers numberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == RegID);
-                        if (numberDetails == null)
-                        {
-                            ListResult = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                            return Response;
-                        }
-                        CustomerSubscriptionInfo currents = null;
-                        Core.POPlanServices.ResultCode SREresultCode = new Core.POPlanServices.ResultCode();
-                        List<int> serviceId = new List<int>();
-                        //-----------------------------------------------------------------------------------------------
-                        using (POPlanServices client = new POPlanServices())
-                        {
-                            currents = client.GetCustomerSubscriptionInfoSREOnly(MSISDN, out SREresultCode); // use the ser one 
-                            if (currents.CustomerServices != null)
-                                serviceId = currents.CustomerServices.Where(y => y.ServiceChargingType == eServiceChargingType.RenewableBundle).Select(x => x.CurrentServiceID).ToList();
-                            else
-                            {
-                                AvailableEventsResponse AvEvents = new AvailableEventsResponse()
-                                {
-                                    Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
-                                    DTO = new Dictionary<string, dynamic> { { "ContantType", null }, { "Status", SubscribtionStatus.NotEligible.ToString() }, { "PromoExpiryDate", null }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", 0 } },
-                                    Code = null,
-                                    MediaType = null
-                                };
-                                Response.Add(AvEvents);
-                                ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
-                                return Response;
-                            }
-
-
-                            if (EventName == "cvmpromotion_content2xvalidity")
-                            {
-                                LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = new PromotionService.svc.PromotionBenefit();
-                                List<LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit> ListOfEvaluatePromo = new List<PromotionService.svc.PromotionBenefit>();
-                                foreach (AvailableEventsLookUps_Preprod Event in availableEventsLookUps_Preprod)
-                                {
-                                    using (PromotionService.svc.PromotionServiceClient PromotionClient = new PromotionService.svc.PromotionServiceClient())
-                                    {
-                                        promo = PromotionClient.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, serviceId.ToArray(), null);
-                                        if (promo != null)
-                                            ListOfEvaluatePromo.Add(promo);
-                                    }
-                                }
+                //        MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                //        Booked_Numbers numberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == RegID);
+                //        if (numberDetails == null)
+                //        {
+                //            ListResult = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                //            return Response;
+                //        }
+                //        CustomerSubscriptionInfo currents = null;
+                //        Core.POPlanServices.ResultCode SREresultCode = new Core.POPlanServices.ResultCode();
+                //        List<int> serviceId = new List<int>();
+                //        //-----------------------------------------------------------------------------------------------
+                //        using (POPlanServices client = new POPlanServices())
+                //        {
+                //            currents = client.GetCustomerSubscriptionInfoSREOnly(MSISDN, out SREresultCode); // use the ser one 
+                //            if (currents.CustomerServices != null)
+                //                serviceId = currents.CustomerServices.Where(y => y.ServiceChargingType == eServiceChargingType.RenewableBundle).Select(x => x.CurrentServiceID).ToList();
+                //            else
+                //            {
+                //                AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                //                {
+                //                    Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
+                //                    DTO = new Dictionary<string, dynamic> { { "ContantType", null }, { "Status", SubscribtionStatus.NotEligible.ToString() }, { "PromoExpiryDate", null }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", 0 } },
+                //                    Code = null,
+                //                    MediaType = null
+                //                };
+                //                Response.Add(AvEvents);
+                //                ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
+                //                return Response;
+                //            }
 
 
-                                if (ListOfEvaluatePromo != null && ListOfEvaluatePromo.Count > 0)
-                                {
-                                    LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit Eligablipromo = ListOfEvaluatePromo.FirstOrDefault(x => x.IsAllowed);
-                                    if (Eligablipromo != null)
-                                    {
-                                        //Activa Case 
-
-                                        var CurrentSubscription = currents.CustomerServices.FirstOrDefault(x => x.ServiceChargingType == eServiceChargingType.Promotion && x.ServiceCategory == eServiceCategory.Content);
-                                        if (CurrentSubscription != null)
-                                        {
-                                            AvailableEventsResponse AvEvents = new AvailableEventsResponse()
-                                            {
-                                                Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
-                                                DTO = new Dictionary<string, dynamic> { { "ContantType", CurrentSubscription.ServiceType }, { "Status", SubscribtionStatus.Active.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat() }, { "CurrentValidityInDays", CurrentSubscription.DurationInDays }, { "ExtensionValidityInDays", Eligablipromo.ExtensionPeriodInDays } },
-                                                Code = Eligablipromo.PromotionId + "_" + Eligablipromo.PluginCode,
-                                                MediaType = null
-                                            };
-                                            Response.Add(AvEvents);
-                                        }
-                                        else
-                                        {
-                                            Core.POPlanServices.ResultCode ExpiredResultCode = new Core.POPlanServices.ResultCode();
-                                            var freePlansServicesWithExpiredPromo = client.GetNextRenewablePlansPriceWithOptions(MSISDN, true, true, out ExpiredResultCode);
-                                            foreach (var freePlansService in freePlansServicesWithExpiredPromo.Promotions)
-                                            {
-
-                                                if (freePlansService.FreePlan != null && (freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.OSN.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.UFC.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.Discovery.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.BluTV.ToString()))
-                                                {
-                                                    if (freePlansService.SchedulingType == ScheduledCustomerPromotionType.InActive && freePlansService.IsAllowed)
-                                                    { //InActive  Case 
-                                                        AvailableEventsResponse AvEvents = new AvailableEventsResponse()
-                                                        {
-                                                            Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
-                                                            DTO = new Dictionary<string, dynamic> { { "ContantType", freePlansService.FreePlan.Type }, { "Status", SubscribtionStatus.Inactive.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat() }, { "CurrentValidityInDays", freePlansService.FreePlan.PromotionDuration - freePlansService.ExtensionPeriodInDays }, { "ExtensionValidityInDays", freePlansService.ExtensionPeriodInDays } },
-                                                            Code = freePlansService.PromotionId + "_" + freePlansService.PluginCode,
-                                                            MediaType = null
-                                                        };
-                                                        Response.Add(AvEvents);
-                                                    }
-                                                    else if (freePlansService.SchedulingType == ScheduledCustomerPromotionType.Expired && freePlansService.IsAllowed)
-                                                    {// Expired Case
-                                                        int ExtensionValidityInDays = 0;
-                                                        if (freePlansService.PluginCode == "3MonthsValidity")
-                                                            ExtensionValidityInDays = 90;
-                                                        else
-                                                            ExtensionValidityInDays = 180;
-                                                        AvailableEventsResponse AvEvents = new AvailableEventsResponse()
-                                                        {
-                                                            Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
-                                                            DTO = new Dictionary<string, dynamic> { { "ContantType", "" }, { "Status", SubscribtionStatus.Expired.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat() }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", ExtensionValidityInDays } },
-                                                            Code = freePlansService.PromotionId + "_" + freePlansService.PluginCode,
-                                                            MediaType = null
-                                                        };
-                                                        Response.Add(AvEvents);
-                                                    }
-                                                }
-                                                else
-                                                {
-                                                    // Expired Case
-                                                    int ExtensionValidityInDays = 0;
-                                                    if (Eligablipromo.PluginCode == "3MonthsValidity")
-                                                        ExtensionValidityInDays = 90;
-                                                    else
-                                                        ExtensionValidityInDays = 180;
-                                                    AvailableEventsResponse AvEvents = new AvailableEventsResponse()
-                                                    {
-                                                        Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
-                                                        DTO = new Dictionary<string, dynamic> { { "ContantType", "" }, { "Status", SubscribtionStatus.Expired.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat() }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", ExtensionValidityInDays } },
-                                                        Code = Eligablipromo.PromotionId + "_" + Eligablipromo.PluginCode,
-                                                        MediaType = null
-                                                    };
-                                                    Response.Add(AvEvents);
-                                                    break;
-                                                }
-                                            }
-                                        }
-                                    }
-                                    else
-                                    {
-                                        AvailableEventsResponse AvEvents = new AvailableEventsResponse()
-                                        {
-                                            Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
-                                            DTO = new Dictionary<string, dynamic> { { "ContantType", null }, { "Status", SubscribtionStatus.NotEligible.ToString() }, { "PromoExpiryDate", null }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", 0 } },
-                                            Code = null,
-                                            MediaType = null
-                                        };
-                                        Response.Add(AvEvents);
-                                    }
+                //            if (EventName == "cvmpromotion_content2xvalidity")
+                //            {
+                //                LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = new PromotionService.svc.PromotionBenefit();
+                //                List<LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit> ListOfEvaluatePromo = new List<PromotionService.svc.PromotionBenefit>();
+                //                //foreach (AvailableEventsLookUps_Preprod Event in availableEventsLookUps_Preprod)
+                //                //{
+                //                //    using (PromotionService.svc.PromotionServiceClient PromotionClient = new PromotionService.svc.PromotionServiceClient())
+                //                //    {
+                //                //        promo = PromotionClient.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, serviceId.ToArray(), null);
+                //                //        if (promo != null)
+                //                //            ListOfEvaluatePromo.Add(promo);
+                //                //    }
+                //                //}
 
 
-                                }
-                                else
-                                {
-                                    AvailableEventsResponse AvEvents = new AvailableEventsResponse()
-                                    {
-                                        Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
-                                        DTO = new Dictionary<string, dynamic> { { "ContantType", null }, { "Status", SubscribtionStatus.NotEligible.ToString() }, { "PromoExpiryDate", null }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", 0 } },
-                                        Code = null,
-                                        MediaType = null
-                                    };
-                                    Response.Add(AvEvents);
-                                }
+                //                if (ListOfEvaluatePromo != null && ListOfEvaluatePromo.Count > 0)
+                //                {
+                //                    LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit Eligablipromo = ListOfEvaluatePromo.FirstOrDefault(x => x.IsAllowed);
+                //                    if (Eligablipromo != null)
+                //                    {
+                //                        //Activa Case 
 
-                            }
-                            else if (EventName == "cvmpromotion_50off380plan")
-                            {
-                                foreach (AvailableEventsLookUps_Preprod Event in availableEventsLookUps_Preprod)
-                                {
-                                    using (PromotionService.svc.PromotionServiceClient client2 = new PromotionService.svc.PromotionServiceClient())
-                                    {
-                                        var promo = client2.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, serviceId.ToArray(), null);
+                //                        var CurrentSubscription = currents.CustomerServices.FirstOrDefault(x => x.ServiceChargingType == eServiceChargingType.Promotion && x.ServiceCategory == eServiceCategory.Content);
+                //                        if (CurrentSubscription != null)
+                //                        {
+                //                            AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                //                            {
+                //                                Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
+                //                                DTO = new Dictionary<string, dynamic> { { "ContantType", CurrentSubscription.ServiceType }, { "Status", SubscribtionStatus.Active.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat() }, { "CurrentValidityInDays", CurrentSubscription.DurationInDays }, { "ExtensionValidityInDays", Eligablipromo.ExtensionPeriodInDays } },
+                //                                Code = Eligablipromo.PromotionId + "_" + Eligablipromo.PluginCode,
+                //                                MediaType = null
+                //                            };
+                //                            Response.Add(AvEvents);
+                //                        }
+                //                        else
+                //                        {
+                //                            Core.POPlanServices.ResultCode ExpiredResultCode = new Core.POPlanServices.ResultCode();
+                //                            var freePlansServicesWithExpiredPromo = client.GetNextRenewablePlansPriceWithOptions(MSISDN, true, true, out ExpiredResultCode);
+                //                            foreach (var freePlansService in freePlansServicesWithExpiredPromo.Promotions)
+                //                            {
 
-                                        if (promo != null && promo.IsAllowed & promo.IsApplicable)
-                                        {
-                                            AvailableEventsResponse AvEvents = new AvailableEventsResponse()
-                                            {
-                                                Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
-                                                DTO = new Dictionary<string, dynamic> { { "PlanPrice", promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PlanPrice")?.Value }, { "DiscountPercentage", promo.PromotionDTO?.Value }, { "Status", SubscribtionStatus.Active.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "EndDate")?.Value).ToWSCFormat() }, { "PlanPriceWithDiscount", promo.DiscountAmount } },
-                                                Code = promo.PromotionId + "_" + promo.PluginCode,
-                                                MediaType = null
-                                            };
-                                            Response.Add(AvEvents);
+                //                                if (freePlansService.FreePlan != null && (freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.OSN.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.UFC.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.Discovery.ToString() || freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.BluTV.ToString()))
+                //                                {
+                //                                    if (freePlansService.SchedulingType == ScheduledCustomerPromotionType.InActive && freePlansService.IsAllowed)
+                //                                    { //InActive  Case 
+                //                                        AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                //                                        {
+                //                                            Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
+                //                                            DTO = new Dictionary<string, dynamic> { { "ContantType", freePlansService.FreePlan.Type }, { "Status", SubscribtionStatus.Inactive.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat() }, { "CurrentValidityInDays", freePlansService.FreePlan.PromotionDuration - freePlansService.ExtensionPeriodInDays }, { "ExtensionValidityInDays", freePlansService.ExtensionPeriodInDays } },
+                //                                            Code = freePlansService.PromotionId + "_" + freePlansService.PluginCode,
+                //                                            MediaType = null
+                //                                        };
+                //                                        Response.Add(AvEvents);
+                //                                    }
+                //                                    else if (freePlansService.SchedulingType == ScheduledCustomerPromotionType.Expired && freePlansService.IsAllowed)
+                //                                    {// Expired Case
+                //                                        int ExtensionValidityInDays = 0;
+                //                                        if (freePlansService.PluginCode == "3MonthsValidity")
+                //                                            ExtensionValidityInDays = 90;
+                //                                        else
+                //                                            ExtensionValidityInDays = 180;
+                //                                        AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                //                                        {
+                //                                            Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
+                //                                            DTO = new Dictionary<string, dynamic> { { "ContantType", "" }, { "Status", SubscribtionStatus.Expired.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat() }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", ExtensionValidityInDays } },
+                //                                            Code = freePlansService.PromotionId + "_" + freePlansService.PluginCode,
+                //                                            MediaType = null
+                //                                        };
+                //                                        Response.Add(AvEvents);
+                //                                    }
+                //                                }
+                //                                else
+                //                                {
+                //                                    // Expired Case
+                //                                    int ExtensionValidityInDays = 0;
+                //                                    if (Eligablipromo.PluginCode == "3MonthsValidity")
+                //                                        ExtensionValidityInDays = 90;
+                //                                    else
+                //                                        ExtensionValidityInDays = 180;
+                //                                    AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                //                                    {
+                //                                        Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
+                //                                        DTO = new Dictionary<string, dynamic> { { "ContantType", "" }, { "Status", SubscribtionStatus.Expired.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PromotionEndDate")?.Value).ToWSCFormat() }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", ExtensionValidityInDays } },
+                //                                        Code = Eligablipromo.PromotionId + "_" + Eligablipromo.PluginCode,
+                //                                        MediaType = null
+                //                                    };
+                //                                    Response.Add(AvEvents);
+                //                                    break;
+                //                                }
+                //                            }
+                //                        }
+                //                    }
+                //                    else
+                //                    {
+                //                        AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                //                        {
+                //                            Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
+                //                            DTO = new Dictionary<string, dynamic> { { "ContantType", null }, { "Status", SubscribtionStatus.NotEligible.ToString() }, { "PromoExpiryDate", null }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", 0 } },
+                //                            Code = null,
+                //                            MediaType = null
+                //                        };
+                //                        Response.Add(AvEvents);
+                //                    }
 
-                                        }
-                                    }
-                                }
-                            }
-                            else
-                            {
-                                foreach (AvailableEventsLookUps_Preprod Event in availableEventsLookUps_Preprod)
-                                {
-                                    using (PromotionService.svc.PromotionServiceClient Serviceclient = new PromotionService.svc.PromotionServiceClient())
-                                    {
-                                        LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = Serviceclient.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, serviceId.ToArray(), null);
 
-                                        if (promo != null && promo.IsAllowed & promo.IsApplicable)
-                                        {
-                                            AvailableEventsResponse AvEvents = new AvailableEventsResponse()
-                                            {
-                                                Type = Event.Type,
-                                                DTO = new Dictionary<string, dynamic> { { "Key", "freeplan" }, { "value", promo.PromotionDTO?.Value } },
-                                                Code = promo.PromotionId.ToString() + '_' + promo.PluginCode,
-                                            };
-                                            Response.Add(AvEvents);
+                //                }
+                //                else
+                //                {
+                //                    AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                //                    {
+                //                        Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
+                //                        DTO = new Dictionary<string, dynamic> { { "ContantType", null }, { "Status", SubscribtionStatus.NotEligible.ToString() }, { "PromoExpiryDate", null }, { "CurrentValidityInDays", 0 }, { "ExtensionValidityInDays", 0 } },
+                //                        Code = null,
+                //                        MediaType = null
+                //                    };
+                //                    Response.Add(AvEvents);
+                //                }
 
-                                        }
-                                    }
-                                }
-                            }
+                //            }
+                //            else if (EventName == "cvmpromotion_50off380plan")
+                //            {
+                //                foreach (AvailableEventsLookUps_Preprod Event in availableEventsLookUps_Preprod)
+                //                {
+                //                    using (PromotionService.svc.PromotionServiceClient client2 = new PromotionService.svc.PromotionServiceClient())
+                //                    {
+                //                        var promo = client2.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, serviceId.ToArray(), null);
+
+                //                        if (promo != null && promo.IsAllowed & promo.IsApplicable)
+                //                        {
+                //                            AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                //                            {
+                //                                Type = availableEventsLookUps_Preprod.FirstOrDefault().Type,
+                //                                DTO = new Dictionary<string, dynamic> { { "PlanPrice", promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "PlanPrice")?.Value }, { "DiscountPercentage", promo.PromotionDTO?.Value }, { "Status", SubscribtionStatus.Active.ToString() }, { "PromoExpiryDate", Convert.ToDateTime(promo.ExtraPromotionDetails.FirstOrDefault(x => x.Type == "EndDate")?.Value).ToWSCFormat() }, { "PlanPriceWithDiscount", promo.DiscountAmount } },
+                //                                Code = promo.PromotionId + "_" + promo.PluginCode,
+                //                                MediaType = null
+                //                            };
+                //                            Response.Add(AvEvents);
+
+                //                        }
+                //                    }
+                //                }
+                //            }
+                //            else
+                //            {
+                //                foreach (AvailableEventsLookUps_Preprod Event in availableEventsLookUps_Preprod)
+                //                {
+                //                    using (PromotionService.svc.PromotionServiceClient Serviceclient = new PromotionService.svc.PromotionServiceClient())
+                //                    {
+                //                        LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = Serviceclient.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, serviceId.ToArray(), null);
+
+                //                        if (promo != null && promo.IsAllowed & promo.IsApplicable)
+                //                        {
+                //                            AvailableEventsResponse AvEvents = new AvailableEventsResponse()
+                //                            {
+                //                                Type = Event.Type,
+                //                                DTO = new Dictionary<string, dynamic> { { "Key", "freeplan" }, { "value", promo.PromotionDTO?.Value } },
+                //                                Code = promo.PromotionId.ToString() + '_' + promo.PluginCode,
+                //                            };
+                //                            Response.Add(AvEvents);
+
+                //                        }
+                //                    }
+                //                }
+                //            }
 
 
-                        }
+                //        }
 
 
-                        ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
-                        return Response;
-                    }
-                    else
-                    {
-                        ListResult = (new ValidationMsg())[ResponseCode.NoPromoCode].Result;
-                        return Response;
-                    }
-                }
-                else
-                {
+                //        ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
+                //        return Response;
+                //    }
+                //    else
+                //    {
+                //        ListResult = (new ValidationMsg())[ResponseCode.NoPromoCode].Result;
+                //        return Response;
+                //    }
+                //}
+                //else
+                //{
                     if (availableEventsLookUps != null && availableEventsLookUps.Count > 0)
                     {
 
@@ -1106,7 +1106,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         ListResult = (new ValidationMsg())[ResponseCode.NoPromoCode].Result;
                         return Response;
                     }
-                }
+                //}
             }
             else
             {
