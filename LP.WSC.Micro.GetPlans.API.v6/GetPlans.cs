@@ -724,7 +724,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                     CanSwitch = subscription.CanSwitch,
                                     IsScheduled = subscription.IsScheduled,
                                     simType = _simType,
-                                    PlanValidity = subscription.DurationInDays
+                                    PlanValidity = subscription.DurationInDays,
+                                    SubscriptionID=subscription.SubscriptionId
                                 }
 
                                 );
@@ -1391,6 +1392,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         if (CurrentPlansResponseobj.ContentServices.Count > 0)
                         {
+                            try{ 
                             foreach (var ContentService in CurrentPlansResponseobj.ContentServices)
                             {
                                 foreach (var freePlansService in freePlansServicesWithExpiredPromo.Promotions)
@@ -1402,7 +1404,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         List<Service> freePlansServices = new List<Core.POPlanServices.Service>();
                                         freePlansServices = client1.GetServices(new ServiceRequest() { ServiceIds = new List<int> { freePlansService.FreePlan.ID }, MSISDN = MSISDN }, out ResultCode);
                                         var PlansService = freePlansServices.FirstOrDefault();
-                                        if (ContentService.CurrentPlans.Count == 0 || !(CurrentPlansResponseobj.ContentServices.Any(x => x.CurrentPlans.Select(y => y.Type == freePlansService.FreePlan.Type.ToString()) != null)))
+                                        if (ContentService.CurrentPlans.Count == 0 || (CurrentPlansResponseobj.ContentServices.Any(x => x.CurrentPlans.Select(y => y.Type == freePlansService.FreePlan.Type.ToString()) != null)))
                                         {
                                             SubscriptionContentService = new SubscriptionPlanV2();
                                         }
@@ -1482,7 +1484,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
                                             }
-                                            if (SubscriptionContentService.CurrentPlans.Count == 0)
+                                            //if (SubscriptionContentService.CurrentPlans.Count == 0)
                                                 CurrentPlansResponseobj.ContentServices.Add(SubscriptionContentService);
 
                                             if (SubscriptionContentService.CurrentPlans.FirstOrDefault(x => x.ID == freePlansService.FreeServiceId) != null)
@@ -1490,7 +1492,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                 SubscriptionContentService.IsNextRenewalPlanSameToCurrent = true;
                                             }
                                         }
-                                        else if (ContentService.CurrentPlans.Select(x => x.Type).FirstOrDefault() != freePlansService.FreePlan.Type.ToString())
+                                        else if (ContentService.CurrentPlans.Select(x => x.Type).FirstOrDefault() == freePlansService.FreePlan.Type.ToString())
                                         {
                                             ContentService.ServiceType = freePlansService.FreePlan.Type.ToString();
                                             if (ContentService?.CurrentPlans == null || ContentService?.CurrentPlans.Count == 0) ContentService.CurrentPlans = new List<SubscribedPlan>();
@@ -1579,7 +1581,9 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                 }
                             }
-                        }
+                            }
+                            catch (Exception exp) { }
+                            }
                         else
                         {
                             foreach (var freePlansService in freePlansServicesWithExpiredPromo.Promotions)
@@ -3228,7 +3232,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         ResultCode resultCode;
                         List<int> ServicesIDs = SeviceIds.ToIntegerList();
-                        List<PredefinedPlan> PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { MSISDN = MSISDN, ProductCode = client.GetProductCode(regId), ServiceIds = ServicesIDs }, out resultCode);
+                        List<PredefinedPlan> PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { MSISDN = MSISDN, ProductCode = client.GetProductCode(regId), ServiceIds = ServicesIDs,PackageTypeID=7 }, out resultCode);
 
                         PredefinedPlan PredefinedPlan = PredefinedPlanService.FirstOrDefault();
                         List<string> PacksCountries = new List<string>();

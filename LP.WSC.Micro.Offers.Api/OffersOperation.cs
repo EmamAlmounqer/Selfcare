@@ -498,7 +498,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                             //oPromotionDetails.PromotionBenefit.FreePlan.Unit
 
-                            if (oPromotionDetails != null && ((oPromotionDetails.IsApplicable == true && oPromotionDetails.IsAllowed == true) || (serviceIds.Length == 0 && Offer.OfferType != "Amount_Discount")))
+                            if (oPromotionDetails != null && ((oPromotionDetails.IsApplicable == true && oPromotionDetails.IsAllowed == true) ||  ((NumbersDetails==null || NumbersDetails.BookingStatus!=1) && serviceIds.Length == 0 && Offer.OfferType != "Amount_Discount")))
                             {
                                 if (Response.Offers == null)
                                 {
@@ -915,6 +915,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     if (SelectedOffers.GroupName == offer.GroupName)
                                     {
                                         SelectedOffers.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        SelectedOffers.PluginCode =PromoDetailsList[1];
                                         db.SaveChanges();
                                     }
                                     else
@@ -1083,6 +1084,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     if (SelectedOffer != null)
                                     {
                                         SelectedOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        SelectedOffer.PluginCode = PromoDetailsList[1];
                                         db.SaveChanges();
                                     }
 

@@ -2244,6 +2244,24 @@ namespace LP.WSC.Micro.ExternalApis
             Response.Response = result ? (new ValidationMsg())[ResponseCode.Success].Result : (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
+        public VanityDetailListResponse GetVanityDetails()
+        {
+            VanityDetailListResponse response = new VanityDetailListResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                response.List = db.VanityLevels.Select(x => new VanityDetail()
+                {
+                    ID = x.VanityID,
+                    Name = x.Description,
+                    Price = x.Price,
+                    Discount = x.Discount
+
+                }).ToList();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
     }
 }
 

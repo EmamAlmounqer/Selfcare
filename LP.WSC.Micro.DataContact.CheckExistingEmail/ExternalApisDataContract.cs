@@ -9,6 +9,30 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 {
     [Serializable]
     [DataContract]
+    public class VanityDetail
+    {
+        [DataMember]
+        public int ID { get; set; }
+
+        [DataMember]
+        public string Name { get; set; }
+
+        [DataMember]
+        public decimal Price { get; set; }
+
+        [DataMember]
+        public decimal Discount { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class VanityDetailListResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<VanityDetail> List { set; get; }
+
+    }
+    [Serializable]
+    [DataContract]
     public enum PromoStausEnum
     {
         [EnumMember]

@@ -129,7 +129,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 return Response;
             }
         }
-        public ValidatePromoCodeV5 ValidatePromoCode(string MSISDN = null, string promoCode = null)
+        public ValidatePromoCodeV5 ValidatePromoCode(bool Is5G, string MSISDN = null, string promoCode = null)
         {
             ValidatePromoCodeV5 Response = new ValidatePromoCodeV5();
             Promotion promotion = new Promotion();
@@ -1115,139 +1115,139 @@ namespace LP.WSC.Micro.Promotion.API.v2
             }
         }
 
-        public RewardsHistoryRespons GetRewardsHistory(string MSISDN)
-        {
-            int RegID = 0;
-            try
-            {
-                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            }
-            catch
-            {
-                RegID = 0;
-            }
-            List<GetAdjustmentDetails_Result> PromoHistory = new List<GetAdjustmentDetails_Result>();
-            RewardsHistoryRespons Response = new RewardsHistoryRespons();
-            if (ClientContext.Instance != null && RegID != 0)
-            {
+        //public RewardsHistoryRespons GetRewardsHistory(string MSISDN)
+        //{
+        //    int RegID = 0;
+        //    try
+        //    {
+        //        RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+        //    }
+        //    catch
+        //    {
+        //        RegID = 0;
+        //    }
+        //    List<GetAdjustmentDetails_Result> PromoHistory = new List<GetAdjustmentDetails_Result>();
+        //    RewardsHistoryRespons Response = new RewardsHistoryRespons();
+        //    if (ClientContext.Instance != null && RegID != 0)
+        //    {
 
-                //----------------------------------------------Number details----------------------------------------------------------
-                WSCEntities db = new WSCEntities();
-                MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-                Booked_Numbers numberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == RegID);
-                if (numberDetails == null)
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                    return Response;
-                }
-                //----------------------------------------------------------------------------------------------------------------------
-                //MSISDN = "966570001122";
-                //------------------------DWH Call---------------------------------------------------------------------------------------
+        //        //----------------------------------------------Number details----------------------------------------------------------
+        //        WSCEntities db = new WSCEntities();
+        //        MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+        //        Booked_Numbers numberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == RegID);
+        //        if (numberDetails == null)
+        //        {
+        //            Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+        //            return Response;
+        //        }
+        //        //----------------------------------------------------------------------------------------------------------------------
+        //        //MSISDN = "966570001122";
+        //        //------------------------DWH Call---------------------------------------------------------------------------------------
 
-                DateTime fromDateWH = DateTime.Now.AddMonths(-3);
-                //DateTime fromDateWH = DateTime.Now;
-                DateTime ToDateWH = DateTime.Now;
+        //        DateTime fromDateWH = DateTime.Now.AddMonths(-3);
+        //        //DateTime fromDateWH = DateTime.Now;
+        //        DateTime ToDateWH = DateTime.Now;
 
-                /*System.Threading.Tasks.Task.Factory.StartNew(() => {*/
-                using (DWHStagingDataEntities Ddb = new DWHStagingDataEntities()) { PromoHistory = Ddb.Database.SqlQuery<GetAdjustmentDetails_Result>("exec GetAdjustmentDetails @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", MSISDN), new SqlParameter("fromDate", fromDateWH), new SqlParameter("toDate", ToDateWH)).ToList(); } /*}*//*);*/
-                // ------------------------DWH Call-------------------------------------------------------------------------------------- -
+        //        /*System.Threading.Tasks.Task.Factory.StartNew(() => {*/
+        //        using (DWHStagingDataEntities Ddb = new DWHStagingDataEntities()) { PromoHistory = Ddb.Database.SqlQuery<GetAdjustmentDetails_Result>("exec GetAdjustmentDetails @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", MSISDN), new SqlParameter("fromDate", fromDateWH), new SqlParameter("toDate", ToDateWH)).ToList(); } /*}*//*);*/
+        //        // ------------------------DWH Call-------------------------------------------------------------------------------------- -
 
-                // -------------------------------------------Nobill call------------------------------------------------------------ -
-                DateTime toDateNobill = DateTime.Now;
-                NobillCommunicator.UserAccountHistoryRequest request = new UserAccountHistoryRequest();
-                request.MSISDN = MSISDN;
-                request.fromDate = toDateNobill.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
-                request.toDate = toDateNobill.AddHours(1);
-                List<LP.WSC.NobillCommunicator.NobilAccountHistory.UserAccountHistory> finalData = NobilAccountHistory.GetTransactionsDataWithStaticCounterRecordIndexs(request).ToList();
-                foreach (NobilAccountHistory.UserAccountHistory item in finalData)
-                {
-                    if (item.eventTypeField == NobillCommunicator.eEventType.adjustments.ToString())
-                    {
-                        PromoHistory.Add(new GetAdjustmentDetails_Result() { additional_info = item.amountField, amount = !string.IsNullOrEmpty(item.amountField) ? Convert.ToDecimal(item.amountField) : 0, /*duration = Convert.ToInt32(item.durationField),*/ timestamp = Convert.ToDateTime(item.dateTimeOrdering), msisdn = item.phoneNumberField, internalreferenceid = item.InternalReferenceId/*, countertypename = item.CounterTypeName*/, adjustmenttype = item.adjustmentTypeField, adjustment_reason = item.adjustmentReasonField, accessmethod = item.TransactionGroupingKey });
-                    }
-                }
-                // --------------------------------------------------------------------------------------------------------------------------------------------------------
-                // ------------------------------Reomve Dublicated------------------------------------------------------------------------
-                PromoHistory = PromoHistory.DistinctBy(p => p.internalreferenceid).ToList();
-                // ------------------------DWH Call-------------------------------------------------------------------------------------- -
+        //        // -------------------------------------------Nobill call------------------------------------------------------------ -
+        //        DateTime toDateNobill = DateTime.Now;
+        //        NobillCommunicator.UserAccountHistoryRequest request = new UserAccountHistoryRequest();
+        //        request.MSISDN = MSISDN;
+        //        request.fromDate = toDateNobill.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
+        //        request.toDate = toDateNobill.AddHours(1);
+        //        List<LP.WSC.NobillCommunicator.NobilAccountHistory.UserAccountHistory> finalData = NobilAccountHistory.GetTransactionsDataWithStaticCounterRecordIndexs(request).ToList();
+        //        foreach (NobilAccountHistory.UserAccountHistory item in finalData)
+        //        {
+        //            if (item.eventTypeField == NobillCommunicator.eEventType.adjustments.ToString())
+        //            {
+        //                PromoHistory.Add(new GetAdjustmentDetails_Result() { additional_info = item.amountField, amount = !string.IsNullOrEmpty(item.amountField) ? Convert.ToDecimal(item.amountField) : 0, /*duration = Convert.ToInt32(item.durationField),*/ timestamp = Convert.ToDateTime(item.dateTimeOrdering), msisdn = item.phoneNumberField, internalreferenceid = item.InternalReferenceId/*, countertypename = item.CounterTypeName*/, adjustmenttype = item.adjustmentTypeField, adjustment_reason = item.adjustmentReasonField, accessmethod = item.TransactionGroupingKey });
+        //            }
+        //        }
+        //        // --------------------------------------------------------------------------------------------------------------------------------------------------------
+        //        // ------------------------------Reomve Dublicated------------------------------------------------------------------------
+        //        PromoHistory = PromoHistory.DistinctBy(p => p.internalreferenceid).ToList();
+        //        // ------------------------DWH Call-------------------------------------------------------------------------------------- -
 
-                double totalAmount = 0;
-                Response.Rewards = new List<Reward>();
-                foreach (var promo in PromoHistory)
-                {
+        //        double totalAmount = 0;
+        //        Response.Rewards = new List<Reward>();
+        //        foreach (var promo in PromoHistory)
+        //        {
 
-                    Reward reward = new Reward();
+        //            Reward reward = new Reward();
 
-                    if (promo.adjustment_reason == adjustmenttypeForAutoTopUp)
-                    {
-                        reward.Amount = Convert.ToDouble(promo.amount);
-                        reward.Datetime = promo.timestamp.ToWSCFormat();
-                        reward.Percentage = 15;
-                        reward.Type = "AutoTopUp";
+        //            if (promo.adjustment_reason == adjustmenttypeForAutoTopUp)
+        //            {
+        //                reward.Amount = Convert.ToDouble(promo.amount);
+        //                reward.Datetime = promo.timestamp.ToWSCFormat();
+        //                reward.Percentage = 15;
+        //                reward.Type = "AutoTopUp";
 
-                        totalAmount += Convert.ToDouble(promo.amount);
-                        Response.Rewards.Add(reward);
-                    }
-                    else if (promo.adjustment_reason == "Counter added" && (promo.accessmethod == AppBonus_Credit || promo.accessmethod == STW_RO1 || promo.additional_info == "Counter of type AC.STW_RO1_24H added"))
-                    {
-                        reward.Amount = promo.additional_info == STW_RO1additional_info ? Convert.ToDouble(STW_RO1Amount) : Convert.ToDouble(promo.amount);
-                        reward.Datetime = promo.timestamp.ToWSCFormat();
-                        reward.Percentage = 0;
-                        reward.Type = promo.additional_info == STW_RO1additional_info || promo.accessmethod == STW_RO1 ? "Airtime" : "RepurchaseBonus";
-                        reward.ExpiryDate = Convert.ToDateTime(promo.timestamp).AddDays(1).ToWSCFormat();
+        //                totalAmount += Convert.ToDouble(promo.amount);
+        //                Response.Rewards.Add(reward);
+        //            }
+        //            else if (promo.adjustment_reason == "Counter added" && (promo.accessmethod == AppBonus_Credit || promo.accessmethod == STW_RO1 || promo.additional_info == "Counter of type AC.STW_RO1_24H added"))
+        //            {
+        //                reward.Amount = promo.additional_info == STW_RO1additional_info ? Convert.ToDouble(STW_RO1Amount) : Convert.ToDouble(promo.amount);
+        //                reward.Datetime = promo.timestamp.ToWSCFormat();
+        //                reward.Percentage = 0;
+        //                reward.Type = promo.additional_info == STW_RO1additional_info || promo.accessmethod == STW_RO1 ? "Airtime" : "RepurchaseBonus";
+        //                reward.ExpiryDate = Convert.ToDateTime(promo.timestamp).AddDays(1).ToWSCFormat();
 
-                        totalAmount += Convert.ToDouble(STW_RO1Amount);
-                        Response.Rewards.Add(reward);
-                    }
-                    else if (promo.adjustment_reason == adjustmenttypeForTopUp)
-                    {
-                        double IntAmount = 0;
-                        string Amount = promo.additional_info;
-                        String StrAmount = Regex.Match(Amount, @"\d+").Value;
-                        if (StrAmount == "0")
-                        {
-                            Match Amountest = Regex.Match(Amount, "^.*([0-9]+\\.[0-9]+).*$");//Regex.Match(Amount, @"\d+").Value;
-                            IntAmount = Convert.ToDouble(Amountest.Groups[1].Value, CultureInfo.InvariantCulture);
-                        }
-                        else
-                        {
-                            IntAmount = Convert.ToDouble(StrAmount);
-                        }
+        //                totalAmount += Convert.ToDouble(STW_RO1Amount);
+        //                Response.Rewards.Add(reward);
+        //            }
+        //            else if (promo.adjustment_reason == adjustmenttypeForTopUp)
+        //            {
+        //                double IntAmount = 0;
+        //                string Amount = promo.additional_info;
+        //                String StrAmount = Regex.Match(Amount, @"\d+").Value;
+        //                if (StrAmount == "0")
+        //                {
+        //                    Match Amountest = Regex.Match(Amount, "^.*([0-9]+\\.[0-9]+).*$");//Regex.Match(Amount, @"\d+").Value;
+        //                    IntAmount = Convert.ToDouble(Amountest.Groups[1].Value, CultureInfo.InvariantCulture);
+        //                }
+        //                else
+        //                {
+        //                    IntAmount = Convert.ToDouble(StrAmount);
+        //                }
 
-                        reward.Amount = Convert.ToDouble(IntAmount * 0.05);
-                        reward.Amount = Math.Round(reward.Amount, 2);
-                        reward.Datetime = promo.timestamp.ToWSCFormat();
-                        reward.Percentage = 5;
-                        reward.Type = "Topup";
-                        totalAmount += reward.Amount;
-                        Response.Rewards.Add(reward);
-                    }
-                    else if (promo.adjustment_reason == CashBackAdjustmentReason || promo.adjustment_reason == TopupBonusAdjustmentReason)
-                    {
-                        reward.Amount = Convert.ToDouble(promo.amount);
-                        reward.Datetime = promo.timestamp.ToWSCFormat();
-                        reward.Percentage = promo.adjustment_reason == CashBackAdjustmentReason ? Convert.ToDouble(CashBackPercent) : promo.adjustment_reason == TopupBonusAdjustmentReason ? Convert.ToDouble(TopupBonusPercent) : 0;
-                        reward.Type = promo.adjustment_reason;
-                        reward.ExpiryDate = Convert.ToDateTime(promo.timestamp).AddDays(ExpiryInDays).ToWSCFormat();
+        //                reward.Amount = Convert.ToDouble(IntAmount * 0.05);
+        //                reward.Amount = Math.Round(reward.Amount, 2);
+        //                reward.Datetime = promo.timestamp.ToWSCFormat();
+        //                reward.Percentage = 5;
+        //                reward.Type = "Topup";
+        //                totalAmount += reward.Amount;
+        //                Response.Rewards.Add(reward);
+        //            }
+        //            else if (promo.adjustment_reason == CashBackAdjustmentReason || promo.adjustment_reason == TopupBonusAdjustmentReason)
+        //            {
+        //                reward.Amount = Convert.ToDouble(promo.amount);
+        //                reward.Datetime = promo.timestamp.ToWSCFormat();
+        //                reward.Percentage = promo.adjustment_reason == CashBackAdjustmentReason ? Convert.ToDouble(CashBackPercent) : promo.adjustment_reason == TopupBonusAdjustmentReason ? Convert.ToDouble(TopupBonusPercent) : 0;
+        //                reward.Type = promo.adjustment_reason;
+        //                reward.ExpiryDate = Convert.ToDateTime(promo.timestamp).AddDays(ExpiryInDays).ToWSCFormat();
 
-                        totalAmount += Convert.ToDouble(promo.amount);
-                        Response.Rewards.Add(reward);
-                    }
-                }
-                totalAmount = Math.Round(totalAmount, 2);
-                Response.TotalRewards = totalAmount;
-                Response.Currency = Currency;
-                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                return Response;
-            }
-            else
-            {
+        //                totalAmount += Convert.ToDouble(promo.amount);
+        //                Response.Rewards.Add(reward);
+        //            }
+        //        }
+        //        totalAmount = Math.Round(totalAmount, 2);
+        //        Response.TotalRewards = totalAmount;
+        //        Response.Currency = Currency;
+        //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //        return Response;
+        //    }
+        //    else
+        //    {
 
-                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return Response;
-            }
+        //        Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+        //        return Response;
+        //    }
 
-        }
+        //}
 
 
         public booleanResult RedeemAdsPromoCode(string MSISDN, string AdsId)

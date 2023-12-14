@@ -2624,6 +2624,26 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="ChannelID" Type="int" Nullable="false" />
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
+        <EntityType Name="UsersAppRate">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegID" Type="int" Nullable="false" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="UserRate" Type="nvarchar" MaxLength="50" />
+          <Property Name="DateTime" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="UsersAppRatingTransactions">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegID" Type="int" Nullable="false" />
+          <Property Name="Transaction" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Counter" Type="int" Nullable="false" />
+          <Property Name="DateTime" Type="date" Nullable="false" />
+        </EntityType>
         <EntityType Name="UserSelectedAddOns">
           <Key>
             <PropertyRef Name="ID" />
@@ -4846,6 +4866,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="UserDevices" EntityType="Self.UserDevices" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserIdentity" EntityType="Self.UserIdentity" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserNotificationPermissions" EntityType="Self.UserNotificationPermissions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UsersAppRate" EntityType="Self.UsersAppRate" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UsersAppRatingTransactions" EntityType="Self.UsersAppRatingTransactions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserSelectedAddOns" EntityType="Self.UserSelectedAddOns" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserSelectedAddOnsDetails" EntityType="Self.UserSelectedAddOnsDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserSelectedBundle" EntityType="Self.UserSelectedBundle" Schema="dbo" store:Type="Tables" />
@@ -6402,6 +6424,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="AvailableEventsLookUps" EntitySet="AvailableEventsLookUps" />
             <End Role="AvailableEventParams" EntitySet="AvailableEventParams" />
           </AssociationSet>
+          <EntitySet Name="UsersAppRate" EntityType="WSCModel.UsersAppRate" />
+          <EntitySet Name="UsersAppRatingTransactions" EntityType="WSCModel.UsersAppRatingTransactions" />
           </EntityContainer>
         <EntityType Name="ActivationModuleDependency">
           <Key>
@@ -11232,6 +11256,26 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="UsersAppRate">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="Type" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UserRate" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DateTime" Type="DateTime" Nullable="false" Precision="0" />
+        </EntityType>
+        <EntityType Name="UsersAppRatingTransactions">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="Transaction" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Counter" Type="Int32" Nullable="false" />
+          <Property Name="DateTime" Type="DateTime" Nullable="false" Precision="0" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -14336,6 +14380,28 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
                 <ScalarProperty Name="ParamValue" ColumnName="ParamValue" />
                 <ScalarProperty Name="ParamKey" ColumnName="ParamKey" />
                 <ScalarProperty Name="AvailableEventID" ColumnName="AvailableEventID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UsersAppRate">
+            <EntityTypeMapping TypeName="WSCModel.UsersAppRate">
+              <MappingFragment StoreEntitySet="UsersAppRate">
+                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+                <ScalarProperty Name="UserRate" ColumnName="UserRate" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UsersAppRatingTransactions">
+            <EntityTypeMapping TypeName="WSCModel.UsersAppRatingTransactions">
+              <MappingFragment StoreEntitySet="UsersAppRatingTransactions">
+                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+                <ScalarProperty Name="Counter" ColumnName="Counter" />
+                <ScalarProperty Name="Transaction" ColumnName="Transaction" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

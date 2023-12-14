@@ -90,6 +90,8 @@ namespace LP.WSC.Micro.AppRating.API
                                     oUsersAppRatingTransactions.Transaction = Action;
                                     oUsersAppRatingTransactions.RegID = regId;
                                     oUsersAppRatingTransactions.Counter = 1;
+                                    db.UsersAppRatingTransactions.Add(oUsersAppRatingTransactions);
+                                    db.SaveChanges();
                                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                     return Results;
                                 }

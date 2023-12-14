@@ -876,6 +876,12 @@
     <Compile Include="UserNotificationPermissions.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="UsersAppRate.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UsersAppRatingTransactions.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="UserSelectedAddOns.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

@@ -761,7 +761,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                         oRetryRenwalResponse.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                         return oRetryRenwalResponse;
                     }
-                    List<int> lstSubscriptionIDs = SubscriptionIds.ToIntegerList();
+                    List<int> lstSubscriptionIDs = SubscriptionIds.ToIntegerList().Distinct().ToList();
                     POPlanServices client = new POPlanServices();
                     var SubscriptionServices = client.RetryRenew(MSISDN, lstSubscriptionIDs, out resultCode);
                    
