@@ -2252,7 +2252,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                 response.List = db.VanityLevels.Select(x => new VanityDetail()
                 {
-                    ID = x.Id,
+                    ID = x.VanityID,
                     Name = x.Description,
                     Price = x.Price,
                     Discount = x.Discount

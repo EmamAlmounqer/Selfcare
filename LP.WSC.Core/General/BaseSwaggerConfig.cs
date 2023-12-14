@@ -94,7 +94,7 @@ namespace LP.WSC.Core.General
             
             operation.parameters.Add(new Parameter
             {
-                name = "Process",
+                name = "Virgin-Process",
                 @in = "header",
                 type = "string",
                 required = false
