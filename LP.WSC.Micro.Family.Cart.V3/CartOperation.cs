@@ -165,20 +165,36 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             {
                                 if (Response.SimCards.FirstOrDefault().MSISDN != null)
                                 {
+                                    string MSISDN = (Response.SimCards.FirstOrDefault().MSISDN);
+                                    string MSISDN_To_Send = MSISDN.Remove(0, 3);
+                                    string donorID = string.Empty;
                                     string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
                                     var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
-
                                     Dictionary<string, string> dict = new Dictionary<string, string>();
                                     foreach (var item in prefixesList)
                                     {
                                         dict.Add(item[0], item[1]);
                                     }
 
-                                    string MSISDNWithoutCountry = Response.SimCards.FirstOrDefault().MSISDN;
-
-                                    if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                    List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                    eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MSISDN[3].ToString()]);
+                                    MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDN_To_Send });
+                                    if (broadcast.recipientId != null)
                                     {
-                                        MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                        donorID = broadcast.recipientId;
+                                        string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
+                                        var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                                        Dictionary<string, string> mapDict = new Dictionary<string, string>();
+                                        foreach (var item in mappingList)
+                                        {
+                                            mapDict.Add(item[0], item[1]);
+                                        }
+                                        donorID = mapDict[donorID];
+                                        donor = donorsList.FirstOrDefault(x => x.DonorId == Convert.ToInt16(donorID));
+                                    }
+                                    else
+                                    {
+                                        donorID = donor.DonorId.ToString();
                                     }
 
 
