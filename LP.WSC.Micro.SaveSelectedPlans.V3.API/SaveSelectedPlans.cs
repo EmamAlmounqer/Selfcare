@@ -319,11 +319,47 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         //planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, isIncludePromotion, out priceResultCode);
 
                         List<OfferListOb> OffersList = new List<OfferListOb>();
-                        if (EnablePreProdOffers)
-                        {
-                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+                        //if (EnablePreProdOffers)
+                        //{
+                        //    List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                        //    List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
 
+                        //    foreach (var Offer in DBOffer)
+                        //    {
+                        //        OfferListOb ObOffer = new OfferListOb()
+                        //        {
+                        //            Id = Offer.Id,
+                        //            PromotionId = Offer.PromotionId,
+                        //            PluginCode = Offer.PluginCode,
+                        //            OfferType = Offer.OfferType,
+                        //            NavigationKey = Offer.NavigationKey,
+                        //            PreRequisite = Offer.PreRequisite,
+                        //            GroupName = Offer.GroupName,
+                        //            IsAdvertising = Offer.IsAdvertising
+                        //        };
+                        //        OffersList.Add(ObOffer);
+                        //    }
+
+                        //    foreach (var Offer in DBOffer_preprod)
+                        //    {
+                        //        OfferListOb ObOffer = new OfferListOb()
+                        //        {
+                        //            Id = Offer.Id,
+                        //            PromotionId = Offer.PromotionId,
+                        //            PluginCode = Offer.PluginCode,
+                        //            OfferType = Offer.OfferType,
+                        //            NavigationKey = Offer.NavigationKey,
+                        //            PreRequisite = Offer.PreRequisite,
+                        //            GroupName = Offer.GroupName,
+                        //            IsAdvertising = Offer.IsAdvertising
+                        //        };
+                        //        OffersList.Add(ObOffer);
+                        //    }
+
+                        //}
+                        //else
+                        //{
+                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
                             foreach (var Offer in DBOffer)
                             {
                                 OfferListOb ObOffer = new OfferListOb()
@@ -339,43 +375,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 };
                                 OffersList.Add(ObOffer);
                             }
-
-                            foreach (var Offer in DBOffer_preprod)
-                            {
-                                OfferListOb ObOffer = new OfferListOb()
-                                {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
-                                };
-                                OffersList.Add(ObOffer);
-                            }
-
-                        }
-                        else
-                        {
-                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                            foreach (var Offer in DBOffer)
-                            {
-                                OfferListOb ObOffer = new OfferListOb()
-                                {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
-                                };
-                                OffersList.Add(ObOffer);
-                            }
-                        }
+                        //}
 
 
 

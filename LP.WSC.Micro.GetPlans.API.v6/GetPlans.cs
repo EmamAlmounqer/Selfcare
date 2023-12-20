@@ -13,7 +13,6 @@ using LP.WSC.Core.CRMIntegration;
 using System.Threading.Tasks;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.wsPaymentGateWay;
-
 namespace LP.WSC.Micro.GetPlans.API
 {
     public class GetPlans
@@ -2955,7 +2954,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ServiceChargingType);
                             Services.TimeSegment = Service.TimeSegment.ToString();
 
-                            var lstPredefinedPlanService = FullPredefinedPlanService.Where(x => x.ServiceList.Any(e => e.Id == Services.ID) && x.PlanPrice.Promotions.Any(e => e.FreePlan.PromotionClass == "Repurchase_Bonus"));
+                            var lstPredefinedPlanService = FullPredefinedPlanService.Where(x => x.ServiceList.Any(e => e.Id == Services.ID) && x.PlanPrice.Promotions.Any(e => e.FreePlan?.PromotionClass == "Repurchase_Bonus"));
                             ////var lstServiceList = FullPredefinedPlanService.SelectMany(x => x.ServiceList.Where(x => x.Id == Service.Id));
                             ////lstServiceList = lstServiceList.Where(x => x.Id == Service.Id);
                             var mappingList = SRE_PromotionClass.Split(new[] { ',' }).Select(s => s.Split(new[] { '|' }));
@@ -3027,6 +3026,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     }
                                 }
                             }
+
                             if (Service.FreePlan != null)
                             {
                                 Services.WalletTopupTriggerValue = Service.FreePlan.WalletTopupTriggerValue ?? null;
@@ -3231,59 +3231,88 @@ namespace LP.WSC.Micro.GetPlans.API
                     packs.Validity = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault() == new DateTime() ? null : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
                     packs.ExpiryDate = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault() == new DateTime() ? null : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
                     packs.Code = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PackCode).FirstOrDefault();
+
                     if (packs.Code == null) packs.Code = packs.packCode;
 
                     packs.ChargingType = promotionClass == Reward_PromotionClass ? Reward_ChargingType : Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ServiceChargingType).FirstOrDefault());
+                    packs.EligibleToAutoRenew = packs.ChargingType == eServiceChargingType.StandaloneRenewable.ToString() || packs.ChargingType == eServiceChargingType.RenewableBundle.ToString();
+                    var planPrice = FullPredefinedPlanService.Where(x => x.ServiceList.Any(e => e.Id == group.FirstOrDefault().CurrentServiceID)).ToList().Select(x => x.PlanPrice).FirstOrDefault();
+                    if (packs.EligibleToAutoRenew)
+                    {
+                        if (planPrice!=null)
+                        {
+                            packs.AutoRenewDiscountPercentage = Convert.ToDecimal(PredefinedPlanService.Select(x => x.PlanPrice)?.FirstOrDefault()?.Promotions.FirstOrDefault(x => x.PluginCode == "SmartBundleDiscount")?.PromotionDTO.Value);
+                            packs.Price = planPrice.NetCost;
+                            if (planPrice?.PriceDetails == null)
+                            {
+                                packs.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = planPrice.NetCostVATExc } };
+                            }
+                            else
+                            {
+                                packs.PriceDetails = planPrice.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                            }
+                            packs.OriginalPrice = planPrice.MonthlyNetCost;
+                        }
+                    }
+
+
                     packs.SubscriptionId = group.Select(x => x.SubscriptionId).FirstOrDefault();
-
-                    if (group.Any(x => x.ServiceChargingType != eServiceChargingType.Promotion) && group.Any(x => x.PackCode != null))
+                    if (planPrice != null && planPrice.IsSmartBundle == true)
                     {
-                        List<Service> lstService = PredefinedPlanService.SelectMany(x => x.ServiceList).ToList();
-                        foreach (var Services in group)
-                        {
-                            bool BuyAgain = false;
-                            if (group.Any(x => x.PackCode != null))
-                                BuyAgain = lstService.Any(x => x.Id == Services.CurrentServiceID && x.ChargingType != eServiceChargingType.Promotion);
-                            else
-                                BuyAgain = AvailableService.Any(x => x.Id == Services.CurrentServiceID && x.ChargingType != eServiceChargingType.Promotion);
-                            if (BuyAgain)
-                            {
-                                packs.CanBuyAgain = true;
-                                break;
-                            }
-                            else
-                                packs.CanBuyAgain = false;
-                        }
-
-                        //foreach (var Services in group)
-                        //{
-                        //    bool BuyAgain = false;
-                        //    BuyAgain = AvailableService.Any(x => x.Id == Services.Id);
-                        //    if (BuyAgain)
-                        //    {
-                        //        packs.CanBuyAgain = true;
-                        //        break;
-                        //    }
-                        //    else
-                        //        packs.CanBuyAgain = false;
-                        //}
+                        packs.CanBuyAgain = false;
+                        packs.Price = client1.GetSubscriptionPackagePriceById(MSISDN, packs.SubscriptionId, true, out resultCode).NetCost;
                     }
-                    else if (group.Any(x => x.ServiceChargingType != eServiceChargingType.Promotion))
+                    else
                     {
-                        foreach (var Services in group)
+                        if (group.Any(x => x.ServiceChargingType != eServiceChargingType.Promotion) && group.Any(x => x.PackCode != null))
                         {
-                            bool BuyAgain = false;
-                            BuyAgain = AvailableService.Any(x => x.Id == Services.CurrentServiceID);
-                            if (BuyAgain)
+                            List<Service> lstService = PredefinedPlanService.SelectMany(x => x.ServiceList).ToList();
+                            foreach (var Services in group)
                             {
-                                packs.CanBuyAgain = true;
-                                break;
+                                bool BuyAgain = false;
+                                if (group.Any(x => x.PackCode != null))
+                                    BuyAgain = lstService.Any(x => x.Id == Services.CurrentServiceID && x.ChargingType != eServiceChargingType.Promotion);
+                                else
+                                    BuyAgain = AvailableService.Any(x => x.Id == Services.CurrentServiceID && x.ChargingType != eServiceChargingType.Promotion);
+                                if (BuyAgain)
+                                {
+                                    packs.CanBuyAgain = true;
+                                    break;
+                                }
+                                else
+                                    packs.CanBuyAgain = false;
                             }
-                            else
-                                packs.CanBuyAgain = false;
+
+                            //foreach (var Services in group)
+                            //{
+                            //    bool BuyAgain = false;
+                            //    BuyAgain = AvailableService.Any(x => x.Id == Services.Id);
+                            //    if (BuyAgain)
+                            //    {
+                            //        packs.CanBuyAgain = true;
+                            //        break;
+                            //    }
+                            //    else
+                            //        packs.CanBuyAgain = false;
+                            //}
                         }
+                        else if (group.Any(x => x.ServiceChargingType != eServiceChargingType.Promotion))
+                        {
+                            foreach (var Services in group)
+                            {
+                                bool BuyAgain = false;
+                                BuyAgain = AvailableService.Any(x => x.Id == Services.CurrentServiceID);
+                                if (BuyAgain)
+                                {
+                                    packs.CanBuyAgain = true;
+                                    break;
+                                }
+                                else
+                                    packs.CanBuyAgain = false;
+                            }
+                        }
+                        else packs.CanBuyAgain = false;
                     }
-                    else packs.CanBuyAgain = false;
                     packs.Countries = new List<string>();
                     if (PackCountries.Count > 0 && IncludeZonesInPack)
                     {
@@ -3329,9 +3358,9 @@ namespace LP.WSC.Micro.GetPlans.API
                         PredefinedPlan PredefinedPlan = PredefinedPlanService.FirstOrDefault();
                         List<string> PacksCountries = new List<string>();
                         PackDetailsResponseObj.ID = PredefinedPlan.Id.ToString();
-                        PackDetailsResponseObj.Countries = PacksCountries.Distinct().ToList();
+                        
                         PackDetailsResponseObj.PackageType = PredefinedPlan.PackageType;
-                        PackDetailsResponseObj.Price = PredefinedPlan.PlanPrice.NetCostVATExc;
+                        PackDetailsResponseObj.Price = PredefinedPlan.PlanPrice.NetCost;
                         PackDetailsResponseObj.ValidityInDays = PredefinedPlan.ServiceList.Select(x => x.DurationInDays).FirstOrDefault();
                         PackDetailsResponseObj.ExpiryDate = PredefinedPlan.Validity.ToWSCFormat();
                         PackDetailsResponseObj.ChargingType = PredefinedPlan.ServiceList.Select(x => x.ChargingType).FirstOrDefault().ToString();
@@ -3341,6 +3370,13 @@ namespace LP.WSC.Micro.GetPlans.API
                             PackDetailsResponseObj.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = PredefinedPlan.PlanPrice.NetCost } };
                         else
                             PackDetailsResponseObj.PriceDetails = PredefinedPlan.PlanPrice.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+
+                        PackDetailsResponseObj.EligibleToAutoRenew = PackDetailsResponseObj.ChargingType == eServiceChargingType.StandaloneRenewable.ToString() || PackDetailsResponseObj.ChargingType == eServiceChargingType.RenewableBundle.ToString();
+                        PackDetailsResponseObj.OriginalPrice = PredefinedPlan.PlanPrice.MonthlyNetCost;
+                        if (PackDetailsResponseObj.EligibleToAutoRenew)
+                        {
+                            PackDetailsResponseObj.AutoRenewDiscountPercentage = Convert.ToDecimal(PredefinedPlan.PlanPrice.Promotions.FirstOrDefault(x => x.PluginCode == "SmartBundleDiscount")?.PromotionDTO.Value);
+                        }
                         PackDetailsResponseObj.Services = new List<DataContract.GetPlans.Services>();
                         foreach (var Service in PredefinedPlan.ServiceList)
                         {
@@ -3360,13 +3396,16 @@ namespace LP.WSC.Micro.GetPlans.API
                             services.Zones = new List<string>();
                             if (Service.ZoneIds != null)
                             {
-                                services.Countries = CountriesWithOperators.Where(x => Service.ZoneIds.Contains(x.ZoneId)).Select(x => x.CountryCodeISO3).ToList();
+                                foreach (int Zones in Service.ZoneIds)
+                                {
+
+                                    var _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                    services.Countries.Add(_CountryCodeISO3);
+                                }
                                 foreach (string Countrie in services.Countries)
                                 {
                                     PacksCountries.Add(Countrie);
                                 }
-
-
                             }
                             services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
                             services.TimeSegment = Service.TimeSegment.ToString();
@@ -3418,8 +3457,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             PackDetailsResponseObj.Services.Add(services);
                         }
 
-
-
+                        PackDetailsResponseObj.Countries = PacksCountries.Distinct().ToList();
                         responseCode = "000";
                         return PackDetailsResponseObj;
                     }

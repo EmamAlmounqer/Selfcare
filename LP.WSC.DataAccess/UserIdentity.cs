@@ -17,13 +17,12 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public UserIdentity()
         {
-            this.IdentityAddresses = new HashSet<IdentityAddresses>();
             this.IdentityImages = new HashSet<IdentityImages>();
+            this.IdentityAddresses = new HashSet<IdentityAddresses>();
         }
     
         public int ID { get; set; }
         public Nullable<int> RegId { get; set; }
-        public Nullable<System.DateTime> CreationDate { get; set; }
         public string IDNumber { get; set; }
         public Nullable<int> IDType { get; set; }
         public string FirstName { get; set; }
@@ -38,12 +37,13 @@ namespace LP.WSC.DataAccess
         public string PACINumber { get; set; }
         public string ContactNumber { get; set; }
         public Nullable<int> Provider { get; set; }
+        public Nullable<System.DateTime> CreationDate { get; set; }
         public string Channel { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<IdentityAddresses> IdentityAddresses { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<IdentityImages> IdentityImages { get; set; }
         public virtual Registration Registration { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<IdentityAddresses> IdentityAddresses { get; set; }
     }
 }

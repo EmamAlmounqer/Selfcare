@@ -22,8 +22,8 @@ namespace LP.WSC.DataAccess
         public System.DateTime CreationDate { get; set; }
         public Nullable<int> BookedNumberId { get; set; }
     
+        public virtual Registration Registration { get; set; }
         public virtual AgeRangeLookup AgeRangeLookup { get; set; }
         public virtual Booked_Numbers Booked_Numbers { get; set; }
-        public virtual Registration Registration { get; set; }
     }
 }

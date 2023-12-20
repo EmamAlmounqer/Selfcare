@@ -4,7 +4,16 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="11">
+      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="121">
+        <EntityTypeShape EntityType="WSCModel.InstantCommissionRequest" Width="1.5" PointX="7.75" PointY="26.75" />
+        <EntityTypeShape EntityType="WSCModel.Product" Width="1.5" PointX="14.75" PointY="4.5" />
+        <EntityTypeShape EntityType="WSCModel.ProductSelling" Width="1.5" PointX="17" PointY="4" />
+        <EntityTypeShape EntityType="WSCModel.ProductSellingException" Width="1.5" PointX="27.75" PointY="27.75" />
+        <EntityTypeShape EntityType="WSCModel.sysdiagrams" Width="1.5" PointX="29.75" PointY="30.75" />
+        <EntityTypeShape EntityType="WSCModel.reg_bkp_today" Width="1.5" PointX="33.75" PointY="27.75" />
+        <EntityTypeShape EntityType="WSCModel.VanityLevelPromotions_bkp_11_7" Width="1.5" PointX="34.75" PointY="12.75" />
+        <AssociationConnector Association="WSCModel.FK_ProductSelling_Product" />
+        <AssociationConnector Association="WSCModel.FK_PromoCode_PromoCode" />
         <EntityTypeShape EntityType="WSCModel.CVMFeedsJobMoniter" Width="1.5" PointX="16.75" PointY="6.75" />
         <EntityTypeShape EntityType="WSCModel.dbo_MethodTrace" Width="1.5" PointX="16.75" PointY="9.75" />
         <EntityTypeShape EntityType="WSCModel.DeliveryRequest_202004300536Bak" Width="1.5" PointX="14.75" PointY="17.75" />
@@ -16,261 +25,200 @@
         <EntityTypeShape EntityType="WSCModel.PromoCode_Backup_25jan" Width="1.5" PointX="30.75" PointY="0.75" />
         <EntityTypeShape EntityType="WSCModel.Registrations_bkp_5_July" Width="1.5" PointX="30.75" PointY="6.75" />
         <AssociationConnector Association="WSCModel.FK_ActionParamsMap_ActionParamsMap" />
-        <EntityTypeShape EntityType="WSCModel.WSCSession_Backup" Width="1.5" PointX="1.375" PointY="1.125" />
-        <AssociationConnector Association="WSCModel.FK_WSCSession_WSCSession2" />
-        <AssociationConnector Association="WSCModel.FK_WSCSessionData_WSCSessionData2" />
+        <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoCode" />
+        <AssociationConnector Association="WSCModel.FK_Registration_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoDiscount" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_BookingStatus" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_City" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_IDType" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Nationality" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PaymentTransactions" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ReservationStatus" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Salutation" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PaymentTransactions" />
-        <EntityTypeShape EntityType="WSCModel.AbsherDetails" Width="1.5" PointX="3.375" PointY="10" />
-        <EntityTypeShape EntityType="WSCModel.Access" Width="1.5" PointX="3.625" PointY="71.5" />
-        <EntityTypeShape EntityType="WSCModel.AccessOption" Width="1.5" PointX="2.125" PointY="84.25" />
-        <EntityTypeShape EntityType="WSCModel.AccessType" Width="1.5" PointX="1.375" PointY="62.125" />
-        <EntityTypeShape EntityType="WSCModel.AccountStatementHistory" Width="1.5" PointX="3.625" PointY="135.625" />
-        <EntityTypeShape EntityType="WSCModel.AccountStatementPDFValue" Width="1.5" PointX="6.375" PointY="15" />
-        <EntityTypeShape EntityType="WSCModel.ActionParamsMap" Width="1.5" PointX="8.125" PointY="106.25" />
-        <EntityTypeShape EntityType="WSCModel.ActivationModuleFulfuilments" Width="1.5" PointX="8.375" PointY="15" />
-        <EntityTypeShape EntityType="WSCModel.ActivationModules" Width="1.5" PointX="16.375" PointY="9" />
-        <EntityTypeShape EntityType="WSCModel.AddOn" Width="1.5" PointX="3.625" PointY="138.875" />
-        <EntityTypeShape EntityType="WSCModel.AddOnDetails" Width="1.5" PointX="5.875" PointY="139.25" />
-        <EntityTypeShape EntityType="WSCModel.AddOnType" Width="1.5" PointX="1.375" PointY="139.625" />
-        <EntityTypeShape EntityType="WSCModel.AdvanceCreditFeeLookups" Width="1.5" PointX="16.375" PointY="12" />
-        <EntityTypeShape EntityType="WSCModel.AgeRangeLookup" Width="1.5" PointX="9.625" PointY="61.75" />
-        <EntityTypeShape EntityType="WSCModel.AllowanceRequestTypes" Width="1.5" PointX="15.375" PointY="5.625" />
-        <EntityTypeShape EntityType="WSCModel.AuditLog" Width="1.5" PointX="16.375" PointY="15" />
-        <EntityTypeShape EntityType="WSCModel.BlockingInfo" Width="1.5" PointX="12.375" PointY="17" />
-        <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="9.625" PointY="65.375" />
-        <EntityTypeShape EntityType="WSCModel.BookingStatus" Width="1.5" PointX="18.375" PointY="1" />
-        <EntityTypeShape EntityType="WSCModel.BoostersHistory" Width="1.5" PointX="3.625" PointY="88.75" />
-        <EntityTypeShape EntityType="WSCModel.BQDetails" Width="1.5" PointX="1.375" PointY="18" />
-        <EntityTypeShape EntityType="WSCModel.BQErrorLog" Width="1.5" PointX="3.375" PointY="18" />
-        <EntityTypeShape EntityType="WSCModel.BQMovingAudit" Width="1.5" PointX="5.375" PointY="18" />
-        <EntityTypeShape EntityType="WSCModel.BQUser" Width="1.5" PointX="7.375" PointY="18" />
-        <EntityTypeShape EntityType="WSCModel.BusinessProcess" Width="1.5" PointX="1.375" PointY="5.875" />
-        <EntityTypeShape EntityType="WSCModel.BusinessSettings" Width="1.5" PointX="18.375" PointY="9" />
-        <EntityTypeShape EntityType="WSCModel.CallMeBackHistory" Width="1.5" PointX="18.375" PointY="12" />
-        <EntityTypeShape EntityType="WSCModel.ChangeNumberLog" Width="1.5" PointX="3.625" PointY="110.375" />
-        <EntityTypeShape EntityType="WSCModel.ChangeOwnerHistory" Width="1.5" PointX="11.875" PointY="66.375" />
-        <EntityTypeShape EntityType="WSCModel.ChangeSpendingLimitLog" Width="1.5" PointX="18.375" PointY="15" />
-        <EntityTypeShape EntityType="WSCModel.City" Width="1.5" PointX="18.375" PointY="18" />
-        <EntityTypeShape EntityType="WSCModel.ClosingReasons" Width="1.5" PointX="20.375" PointY="1" />
-        <EntityTypeShape EntityType="WSCModel.ConnectedUsers" Width="1.5" PointX="5.875" PointY="26.625" />
-        <EntityTypeShape EntityType="WSCModel.Countries" Width="1.5" PointX="20.375" PointY="4" />
-        <EntityTypeShape EntityType="WSCModel.Country" Width="1.5" PointX="20.375" PointY="7" />
-        <EntityTypeShape EntityType="WSCModel.Courier" Width="1.5" PointX="6.375" PointY="10.125" />
-        <EntityTypeShape EntityType="WSCModel.CourierWorkingTime" Width="1.5" PointX="8.625" PointY="9.25" />
-        <EntityTypeShape EntityType="WSCModel.CreditCardRegistration" Width="1.5" PointX="3.625" PointY="122.625" />
-        <EntityTypeShape EntityType="WSCModel.CreditTransferLog" Width="1.5" PointX="9.375" PointY="20" />
-        <EntityTypeShape EntityType="WSCModel.CRM_LogTransaction" Width="1.5" PointX="5.875" PointY="88.75" />
-        <EntityTypeShape EntityType="WSCModel.CustomerAdsConsumption" Width="1.5" PointX="14.875" PointY="67.625" />
-        <EntityTypeShape EntityType="WSCModel.CustomerAgeRange" Width="1.5" PointX="11.875" PointY="71.375" />
-        <EntityTypeShape EntityType="WSCModel.CustomerDelivaryErrors" Width="1.5" PointX="20.375" PointY="10" />
-        <EntityTypeShape EntityType="WSCModel.CustomerEligibililty" Width="1.5" PointX="2.125" PointY="80.375" />
-        <EntityTypeShape EntityType="WSCModel.CustomerFlowStatusFlags" Width="1.5" PointX="3.625" PointY="102" />
-        <EntityTypeShape EntityType="WSCModel.CustomerIdUpdate" Width="1.5" PointX="3.625" PointY="46.75" />
-        <EntityTypeShape EntityType="WSCModel.CustomerPreferencesLogs" Width="1.5" PointX="20.375" PointY="14" />
-        <EntityTypeShape EntityType="WSCModel.CustomerPromoCodes" Width="1.5" PointX="17.125" PointY="78.75" />
-        <EntityTypeShape EntityType="WSCModel.CustomersAllowanceRequests" Width="1.5" PointX="17.625" PointY="5.25" />
-        <EntityTypeShape EntityType="WSCModel.CustomerSearchedCountries" Width="1.5" PointX="14.375" PointY="20" />
-        <EntityTypeShape EntityType="WSCModel.CustomersOffers" Width="1.5" PointX="20.375" PointY="17" />
-        <EntityTypeShape EntityType="WSCModel.CustomerSurvey" Width="1.5" PointX="20.375" PointY="20" />
-        <EntityTypeShape EntityType="WSCModel.CustomerVATDetails" Width="1.5" PointX="3.375" PointY="21" />
-        <EntityTypeShape EntityType="WSCModel.DeepLinkingParams" Width="1.5" PointX="5.375" PointY="21" />
-        <EntityTypeShape EntityType="WSCModel.DeliveryCancellationReason" Width="1.5" PointX="11.375" PointY="21" />
-        <EntityTypeShape EntityType="WSCModel.DeliveryLookUPs" Width="1.5" PointX="16.375" PointY="21" />
-        <EntityTypeShape EntityType="WSCModel.DeliveryRequest" Width="1.5" PointX="17.875" PointY="67.625" />
-        <EntityTypeShape EntityType="WSCModel.DeliveryRequestStatus" Width="1.5" PointX="22.375" PointY="1" />
-        <EntityTypeShape EntityType="WSCModel.DeliveryRequestTracking" Width="1.5" PointX="20.125" PointY="69.5" />
-        <EntityTypeShape EntityType="WSCModel.DeliveryServiceTransactionLog" Width="1.5" PointX="22.375" PointY="4" />
-        <EntityTypeShape EntityType="WSCModel.DeliveryTrackingStatus" Width="1.5" PointX="20.125" PointY="72.75" />
-        <EntityTypeShape EntityType="WSCModel.Denomination" Width="1.5" PointX="1.375" PointY="14.375" />
-        <EntityTypeShape EntityType="WSCModel.DenominationLog" Width="1.5" PointX="3.625" PointY="14.25" />
-        <EntityTypeShape EntityType="WSCModel.DeviceProperty" Width="1.5" PointX="22.375" PointY="7" />
-        <EntityTypeShape EntityType="WSCModel.DeviceRegistration" Width="1.5" PointX="22.375" PointY="10" />
-        <EntityTypeShape EntityType="WSCModel.DocumentationPage" Width="1.5" PointX="22.375" PointY="13" />
-        <EntityTypeShape EntityType="WSCModel.DWH_Events" Width="1.5" PointX="22.375" PointY="17" />
-        <EntityTypeShape EntityType="WSCModel.DWHJobMoniter" Width="1.5" PointX="22.375" PointY="22" />
-        <EntityTypeShape EntityType="WSCModel.ESimDetails" Width="1.5" PointX="13.375" PointY="23" />
-        <EntityTypeShape EntityType="WSCModel.ExchangePricePlan" Width="1.5" PointX="18.375" PointY="23" />
-        <EntityTypeShape EntityType="WSCModel.FlowStatusFlags" Width="1.5" PointX="24.375" PointY="1" />
-        <EntityTypeShape EntityType="WSCModel.FulfillmentPreRequisites" Width="1.5" PointX="24.375" PointY="4" />
-        <EntityTypeShape EntityType="WSCModel.GovernorateAreas" Width="1.5" PointX="3.625" PointY="150.875" />
-        <EntityTypeShape EntityType="WSCModel.Governorates" Width="1.5" PointX="1.375" PointY="151" />
-        <EntityTypeShape EntityType="WSCModel.HDPActivationArea" Width="1.5" PointX="24.375" PointY="7" />
-        <EntityTypeShape EntityType="WSCModel.HDPAllowedPhoneNo" Width="1.5" PointX="11.375" PointY="13.375" />
-        <EntityTypeShape EntityType="WSCModel.HDPAuditLog" Width="1.5" PointX="9.375" PointY="24" />
-        <EntityTypeShape EntityType="WSCModel.HDPConfiguration" Width="1.5" PointX="1.375" PointY="24" />
-        <EntityTypeShape EntityType="WSCModel.HDPGeneratedPin" Width="1.5" PointX="13.625" PointY="13.25" />
-        <EntityTypeShape EntityType="WSCModel.HippoVerifiedEmails" Width="1.5" PointX="3.375" PointY="24" />
-        <EntityTypeShape EntityType="WSCModel.HomeDeliveryStatus" Width="1.5" PointX="24.375" PointY="10" />
-        <EntityTypeShape EntityType="WSCModel.HomeScreenNotification" Width="1.5" PointX="24.375" PointY="13" />
-        <EntityTypeShape EntityType="WSCModel.HomeScreenNotificationButton" Width="1.5" PointX="5.875" PointY="105.875" />
-        <EntityTypeShape EntityType="WSCModel.IdentityAddresses" Width="1.5" PointX="5.875" PointY="127.25" />
-        <EntityTypeShape EntityType="WSCModel.IdentityImages" Width="1.5" PointX="5.875" PointY="132.25" />
-        <EntityTypeShape EntityType="WSCModel.IDType" Width="1.5" PointX="15.375" PointY="24" />
-        <EntityTypeShape EntityType="WSCModel.ImagesLookup" Width="1.5" PointX="24.375" PointY="18" />
-        <EntityTypeShape EntityType="WSCModel.IncreaseCreditLimitByCardLog" Width="1.5" PointX="17.125" PointY="114.125" />
-        <EntityTypeShape EntityType="WSCModel.InstantCommissionRequest" Width="1.5" PointX="24.375" PointY="21" />
-        <EntityTypeShape EntityType="WSCModel.Latency" Width="1.5" PointX="24.375" PointY="25" />
-        <EntityTypeShape EntityType="WSCModel.Log" Width="1.5" PointX="26.375" PointY="1" />
-        <EntityTypeShape EntityType="WSCModel.LoginProvider" Width="1.5" PointX="4.375" PointY="82.625" />
-        <EntityTypeShape EntityType="WSCModel.LookUps" Width="1.5" PointX="15.625" PointY="1.125" />
-        <EntityTypeShape EntityType="WSCModel.LookUpsTypes" Width="1.5" PointX="13.375" PointY="1.5" />
-        <EntityTypeShape EntityType="WSCModel.LostSIMsLogs" Width="1.5" PointX="11.875" PointY="100.875" />
-        <EntityTypeShape EntityType="WSCModel.MessagesTemplates" Width="1.5" PointX="26.375" PointY="5" />
-        <EntityTypeShape EntityType="WSCModel.MethodTrace" Width="1.5" PointX="26.375" PointY="8" />
-        <EntityTypeShape EntityType="WSCModel.MNP_Details" Width="1.5" PointX="7.375" PointY="76.875" />
-        <EntityTypeShape EntityType="WSCModel.MNPChangeNumberLog" Width="1.5" PointX="3.625" PointY="57.875" />
-        <EntityTypeShape EntityType="WSCModel.MNPStaging" Width="1.5" PointX="11.875" PointY="103.625" />
-        <EntityTypeShape EntityType="WSCModel.MNPStatuses" Width="1.5" PointX="26.375" PointY="13" />
-        <EntityTypeShape EntityType="WSCModel.MonitoredProcess" Width="1.5" PointX="3.625" PointY="5.25" />
-        <EntityTypeShape EntityType="WSCModel.MonitoredProcessBlocking" Width="1.5" PointX="5.125" PointY="4.125" />
-        <EntityTypeShape EntityType="WSCModel.MonitoringType" Width="1.5" PointX="1.375" PointY="9" />
-        <EntityTypeShape EntityType="WSCModel.MSISDNValidation" Width="1.5" PointX="26.375" PointY="16" />
-        <EntityTypeShape EntityType="WSCModel.Najd_SMS_List" Width="1.5" PointX="26.375" PointY="19" />
-        <EntityTypeShape EntityType="WSCModel.Nationality" Width="1.5" PointX="20.375" PointY="26" />
-        <EntityTypeShape EntityType="WSCModel.NETrigger" Width="1.5" PointX="26.375" PointY="23" />
-        <EntityTypeShape EntityType="WSCModel.NotificationChannels" Width="1.5" PointX="4.375" PointY="79.75" />
-        <EntityTypeShape EntityType="WSCModel.NotificationClassifications" Width="1.5" PointX="1.375" PointY="95.125" />
-        <EntityTypeShape EntityType="WSCModel.Notifications" Width="1.5" PointX="5.875" PointY="99" />
-        <EntityTypeShape EntityType="WSCModel.NotificationTypes" Width="1.5" PointX="3.625" PointY="94.5" />
-        <EntityTypeShape EntityType="WSCModel.NotificationTypesChannels" Width="1.5" PointX="6.625" PointY="85.625" />
-        <EntityTypeShape EntityType="WSCModel.NPSLogs" Width="1.5" PointX="3.625" PointY="74.875" />
-        <EntityTypeShape EntityType="WSCModel.OffersDetail" Width="1.5" PointX="11.375" PointY="27" />
-        <EntityTypeShape EntityType="WSCModel.OneTimeRechargeByCardLog" Width="1.5" PointX="14.125" PointY="55.375" />
-        <EntityTypeShape EntityType="WSCModel.OperationType" Width="1.5" PointX="15.375" PointY="27" />
-        <EntityTypeShape EntityType="WSCModel.PACIRequests" Width="1.5" PointX="3.625" PointY="64.375" />
-        <EntityTypeShape EntityType="WSCModel.PaymentBatchTransactions" Width="1.5" PointX="3.625" PointY="143.625" />
-        <EntityTypeShape EntityType="WSCModel.PaymentStatus" Width="1.5" PointX="5.125" PointY="30.875" />
-        <EntityTypeShape EntityType="WSCModel.PaymentTransactions" Width="1.5" PointX="5.875" PointY="143.25" />
-        <EntityTypeShape EntityType="WSCModel.PaymentTransactionsHistory" Width="1.5" PointX="8.125" PointY="147" />
-        <EntityTypeShape EntityType="WSCModel.PaymentTypes" Width="1.5" PointX="3.625" PointY="148.5" />
-        <EntityTypeShape EntityType="WSCModel.PlanTransactionHistory" Width="1.5" PointX="3.625" PointY="50.625" />
-        <EntityTypeShape EntityType="WSCModel.PlanType" Width="1.5" PointX="17.375" PointY="27" />
-        <EntityTypeShape EntityType="WSCModel.PostPaidBillPayments" Width="1.5" PointX="14.125" PointY="113.875" />
-        <EntityTypeShape EntityType="WSCModel.PostpaidPricePlans" Width="1.5" PointX="28.375" PointY="1" />
-        <EntityTypeShape EntityType="WSCModel.Preference" Width="1.5" PointX="28.375" PointY="4" />
-        <EntityTypeShape EntityType="WSCModel.Prepaid20150409" Width="1.5" PointX="28.375" PointY="7" />
-        <EntityTypeShape EntityType="WSCModel.ProAdsParams" Width="1.5" PointX="14.875" PointY="60.75" />
-        <EntityTypeShape EntityType="WSCModel.Product" Width="1.5" PointX="11.375" PointY="9.75" />
-        <EntityTypeShape EntityType="WSCModel.ProductSelling" Width="1.5" PointX="13.625" PointY="9.25" />
-        <EntityTypeShape EntityType="WSCModel.ProductSellingException" Width="1.5" PointX="28.375" PointY="10" />
-        <EntityTypeShape EntityType="WSCModel.PromoDiscount" Width="1.5" PointX="10.625" PointY="1.25" />
-        <EntityTypeShape EntityType="WSCModel.PromoDiscountType" Width="1.5" PointX="8.375" PointY="2.375" />
-        <EntityTypeShape EntityType="WSCModel.PromoEligibilityType" Width="1.5" PointX="8.375" PointY="6.375" />
-        <EntityTypeShape EntityType="WSCModel.PromoForLater" Width="1.5" PointX="28.375" PointY="14" />
-        <EntityTypeShape EntityType="WSCModel.PromoStatus" Width="1.5" PointX="28.375" PointY="18" />
-        <EntityTypeShape EntityType="WSCModel.PromotionDenominations" Width="1.5" PointX="28.375" PointY="21" />
-        <EntityTypeShape EntityType="WSCModel.PromotionHistory" Width="1.5" PointX="28.375" PointY="25" />
-        <EntityTypeShape EntityType="WSCModel.PromotionType" Width="1.5" PointX="6.375" PointY="1" />
-        <EntityTypeShape EntityType="WSCModel.PromoType" Width="1.5" PointX="12.625" PointY="64" />
-        <EntityTypeShape EntityType="WSCModel.Province" Width="1.5" PointX="8.625" PointY="12" />
-        <EntityTypeShape EntityType="WSCModel.RechargServicestatus" Width="1.5" PointX="26.375" PointY="28" />
-        <EntityTypeShape EntityType="WSCModel.Recurrent" Width="1.5" PointX="8.875" PointY="96.5" />
-        <EntityTypeShape EntityType="WSCModel.RecurrentTransaction" Width="1.5" PointX="14.125" PointY="96.75" />
-        <EntityTypeShape EntityType="WSCModel.RedeemedPromotion" Width="1.5" PointX="28.375" PointY="28" />
-        <EntityTypeShape EntityType="WSCModel.RedemptionChannel" Width="1.5" PointX="19.375" PointY="29" />
-        <EntityTypeShape EntityType="WSCModel.RedemptionLog" Width="1.5" PointX="21.375" PointY="29" />
-        <EntityTypeShape EntityType="WSCModel.Registration" Width="1.5" PointX="1.375" PointY="66.375" />
-        <EntityTypeShape EntityType="WSCModel.RegistrationLoginProvider" Width="1.5" PointX="6.625" PointY="71.5" />
-        <EntityTypeShape EntityType="WSCModel.RegistrationLoginProviderDetails" Width="1.5" PointX="8.875" PointY="81.375" />
-        <EntityTypeShape EntityType="WSCModel.RegistrationStatus" Width="1.5" PointX="3.625" PointY="37.625" />
-        <EntityTypeShape EntityType="WSCModel.RegistrationUserProfile" Width="1.5" PointX="3.625" PointY="132.25" />
-        <EntityTypeShape EntityType="WSCModel.ReportCoverage" Width="1.5" PointX="23.375" PointY="29" />
-        <EntityTypeShape EntityType="WSCModel.ResendEmailAndSmsHistory" Width="1.5" PointX="30.375" PointY="1" />
-        <EntityTypeShape EntityType="WSCModel.ResendLoginCode" Width="1.5" PointX="1.375" PointY="30" />
-        <EntityTypeShape EntityType="WSCModel.ReservationStatus" Width="1.5" PointX="30.375" PointY="4" />
-        <EntityTypeShape EntityType="WSCModel.Return_Reasons" Width="1.5" PointX="30.375" PointY="7" />
-        <EntityTypeShape EntityType="WSCModel.Salutation" Width="1.5" PointX="30.375" PointY="10" />
-        <EntityTypeShape EntityType="WSCModel.SaveCustomerSelection" Width="1.5" PointX="30.375" PointY="13" />
-        <EntityTypeShape EntityType="WSCModel.SCChannels" Width="1.5" PointX="1.375" PointY="87.375" />
-        <EntityTypeShape EntityType="WSCModel.ScheduleHistory" Width="1.5" PointX="15.375" PointY="30" />
-        <EntityTypeShape EntityType="WSCModel.SCMethods" Width="1.5" PointX="30.375" PointY="16" />
-        <EntityTypeShape EntityType="WSCModel.SCModules" Width="1.5" PointX="6.625" PointY="24.25" />
-        <EntityTypeShape EntityType="WSCModel.ScUsersAccessInfo" Width="1.5" PointX="3.625" PointY="154" />
-        <EntityTypeShape EntityType="WSCModel.ServiceDeliveredLog" Width="1.5" PointX="8.125" PointY="143.875" />
-        <EntityTypeShape EntityType="WSCModel.ServicePayment" Width="1.5" PointX="7.375" PointY="30.375" />
-        <EntityTypeShape EntityType="WSCModel.Services" Width="1.5" PointX="5.125" PointY="33.5" />
-        <EntityTypeShape EntityType="WSCModel.Settings" Width="1.5" PointX="12.625" PointY="6.125" />
-        <EntityTypeShape EntityType="WSCModel.SettingsCategory" Width="1.5" PointX="10.375" PointY="6.375" />
-        <EntityTypeShape EntityType="WSCModel.SevereErrorNotification" Width="1.5" PointX="30.375" PointY="19" />
-        <EntityTypeShape EntityType="WSCModel.ShipmentDetails" Width="1.5" PointX="11.875" PointY="96.75" />
-        <EntityTypeShape EntityType="WSCModel.SMSLog" Width="1.5" PointX="30.375" PointY="23" />
-        <EntityTypeShape EntityType="WSCModel.SocialQueueHistory" Width="1.5" PointX="3.625" PointY="113.25" />
-        <EntityTypeShape EntityType="WSCModel.StarterPlan" Width="1.5" PointX="30.375" PointY="26" />
-        <EntityTypeShape EntityType="WSCModel.SubscribeBilling" Width="1.5" PointX="5.875" PointY="94.375" />
-        <EntityTypeShape EntityType="WSCModel.SubscribeBillingTransaction" Width="1.5" PointX="8.125" PointY="92.5" />
-        <EntityTypeShape EntityType="WSCModel.SubscripthionPlan" Width="1.5" PointX="30.375" PointY="30" />
-        <EntityTypeShape EntityType="WSCModel.sysdiagrams" Width="1.5" PointX="12.375" PointY="31" />
-        <EntityTypeShape EntityType="WSCModel.Threshold" Width="1.5" PointX="11.875" PointY="75.875" />
-        <EntityTypeShape EntityType="WSCModel.ThresholdTransaction" Width="1.5" PointX="14.125" PointY="76.5" />
-        <EntityTypeShape EntityType="WSCModel.ThresholdType" Width="1.5" PointX="9.625" PointY="86" />
-        <EntityTypeShape EntityType="WSCModel.TransactionStatus" Width="1.5" PointX="11.875" PointY="80.5" />
-        <EntityTypeShape EntityType="WSCModel.UniqueNumber" Width="1.5" PointX="25.375" PointY="31" />
-        <EntityTypeShape EntityType="WSCModel.UpdateEmailRequest" Width="1.5" PointX="3.625" PointY="54.375" />
-        <EntityTypeShape EntityType="WSCModel.UserCreditCard" Width="1.5" PointX="27.375" PointY="31" />
-        <EntityTypeShape EntityType="WSCModel.UserDevices" Width="1.5" PointX="3.625" PointY="98.75" />
-        <EntityTypeShape EntityType="WSCModel.UserIdentity" Width="1.5" PointX="3.625" PointY="126.5" />
-        <EntityTypeShape EntityType="WSCModel.UserNotificationPermissions" Width="1.5" PointX="6.625" PointY="68.75" />
-        <EntityTypeShape EntityType="WSCModel.UserSelectedAddOns" Width="1.5" PointX="3.625" PointY="116" />
-        <EntityTypeShape EntityType="WSCModel.UserSelectedAddOnsDetails" Width="1.5" PointX="5.875" PointY="116.125" />
-        <EntityTypeShape EntityType="WSCModel.UserSelectedBundle" Width="1.5" PointX="32.375" PointY="1" />
-        <EntityTypeShape EntityType="WSCModel.UserSelectedPlan" Width="1.5" PointX="9.625" PointY="31.25" />
-        <EntityTypeShape EntityType="WSCModel.UserSignature" Width="1.5" PointX="3.625" PointY="119.5" />
-        <EntityTypeShape EntityType="WSCModel.VanityLevelPromotions" Width="1.5" PointX="9.625" PointY="57.25" />
-        <EntityTypeShape EntityType="WSCModel.VanityLevels" Width="1.5" PointX="7.375" PointY="60.75" />
-        <EntityTypeShape EntityType="WSCModel.Verification" Width="1.5" PointX="3.625" PointY="43.25" />
-        <EntityTypeShape EntityType="WSCModel.VerificationDetails" Width="1.5" PointX="32.375" PointY="4" />
-        <EntityTypeShape EntityType="WSCModel.VerificationOTP" Width="1.5" PointX="32.375" PointY="9" />
-        <EntityTypeShape EntityType="WSCModel.VerifyEmail" Width="1.5" PointX="3.625" PointY="40.375" />
-        <EntityTypeShape EntityType="WSCModel.WebToolLog" Width="1.5" PointX="32.375" PointY="13" />
-        <EntityTypeShape EntityType="WSCModel.WhiteListEmails" Width="1.5" PointX="32.375" PointY="17" />
-        <EntityTypeShape EntityType="WSCModel.WorkFlow_Transactions" Width="1.5" PointX="17.375" PointY="32" />
-        <EntityTypeShape EntityType="WSCModel.WSCAPIRoles" Width="1.5" PointX="8.875" PointY="27" />
-        <EntityTypeShape EntityType="WSCModel.WSCAPISession" Width="1.5" PointX="32.375" PointY="20" />
-        <EntityTypeShape EntityType="WSCModel.WSCAPIUsers" Width="1.5" PointX="3.625" PointY="26.875" />
-        <EntityTypeShape EntityType="WSCModel.WSCSession" Width="1.5" PointX="1.375" PointY="1.125" />
-        <EntityTypeShape EntityType="WSCModel.WSCSessionData" Width="1.5" PointX="3.625" PointY="1.25" />
-        <EntityTypeShape EntityType="WSCModel.ActivationNumbers_BK" Width="1.5" PointX="32.375" PointY="23" />
-        <EntityTypeShape EntityType="WSCModel.AuditLogBackUp" Width="1.5" PointX="32.375" PointY="26" />
-        <EntityTypeShape EntityType="WSCModel.connected" Width="1.5" PointX="32.375" PointY="31" />
-        <EntityTypeShape EntityType="WSCModel.IdentityProviders" Width="1.5" PointX="14.375" PointY="33" />
-        <EntityTypeShape EntityType="WSCModel.NobillRechargeConfiguration" Width="1.5" PointX="19.375" PointY="33" />
-        <EntityTypeShape EntityType="WSCModel.NumberSwap" Width="1.5" PointX="21.375" PointY="33" />
-        <EntityTypeShape EntityType="WSCModel.ProcessFulfuilments" Width="1.5" PointX="34.375" PointY="1" />
-        <EntityTypeShape EntityType="WSCModel.Province_BackUp" Width="1.5" PointX="1.375" PointY="34" />
-        <EntityTypeShape EntityType="WSCModel.reg_bkp_today" Width="1.5" PointX="34.375" PointY="4" />
-        <EntityTypeShape EntityType="WSCModel.RegLogDetails" Width="1.5" PointX="34.375" PointY="11" />
-        <EntityTypeShape EntityType="WSCModel.Temp_ActiveSIMCAS_BL" Width="1.5" PointX="34.375" PointY="15" />
+        <EntityTypeShape EntityType="WSCModel.Access" Width="1.5" PointX="7.5" PointY="65.25" />
+        <EntityTypeShape EntityType="WSCModel.AccessOption" Width="1.5" PointX="3" PointY="29.75" />
+        <EntityTypeShape EntityType="WSCModel.AccessType" Width="1.5" PointX="5.25" PointY="29.625" />
+        <EntityTypeShape EntityType="WSCModel.AccountStatementHistory" Width="1.5" PointX="5.25" PointY="91.25" />
+        <EntityTypeShape EntityType="WSCModel.AccountStatementPDFValue" Width="1.5" PointX="10.75" PointY="4.75" />
+        <EntityTypeShape EntityType="WSCModel.ActionParamsMap" Width="1.5" PointX="9.75" PointY="95.5" />
+        <EntityTypeShape EntityType="WSCModel.ActivationModuleFulfuilments" Width="1.5" PointX="2.75" PointY="11.75" />
+        <EntityTypeShape EntityType="WSCModel.ActivationModules" Width="1.5" PointX="4.75" PointY="11.75" />
+        <EntityTypeShape EntityType="WSCModel.AddOnDetails" Width="1.5" PointX="7.5" PointY="117.875" />
+        <EntityTypeShape EntityType="WSCModel.AddOnType" Width="1.5" PointX="3" PointY="114.25" />
+        <EntityTypeShape EntityType="WSCModel.AuditLog" Width="1.5" PointX="6.75" PointY="11.75" />
+        <EntityTypeShape EntityType="WSCModel.BlockingInfo" Width="1.5" PointX="8.75" PointY="11.75" />
+        <EntityTypeShape EntityType="WSCModel.BookingStatus" Width="1.5" PointX="3" PointY="53" />
+        <EntityTypeShape EntityType="WSCModel.BoostersHistory" Width="1.5" PointX="5.25" PointY="35.625" />
+        <EntityTypeShape EntityType="WSCModel.BQDetails" Width="1.5" PointX="10.75" PointY="11.75" />
+        <EntityTypeShape EntityType="WSCModel.BQErrorLog" Width="1.5" PointX="12.75" PointY="0.75" />
+        <EntityTypeShape EntityType="WSCModel.BQMovingAudit" Width="1.5" PointX="12.75" PointY="3.75" />
+        <EntityTypeShape EntityType="WSCModel.BQUser" Width="1.5" PointX="12.75" PointY="11.75" />
+        <EntityTypeShape EntityType="WSCModel.BusinessProcess" Width="1.5" PointX="0.75" PointY="1.625" />
+        <EntityTypeShape EntityType="WSCModel.BusinessSettings" Width="1.5" PointX="14.75" PointY="0.75" />
+        <EntityTypeShape EntityType="WSCModel.ChangeNumberLog" Width="1.5" PointX="5.25" PointY="32.75" />
+        <EntityTypeShape EntityType="WSCModel.ChangeSpendingLimitLog" Width="1.5" PointX="0.75" PointY="14.75" />
+        <EntityTypeShape EntityType="WSCModel.City" Width="1.5" PointX="3" PointY="49.875" />
+        <EntityTypeShape EntityType="WSCModel.ClosingReasons" Width="1.5" PointX="2.75" PointY="14.75" />
+        <EntityTypeShape EntityType="WSCModel.ConnectedUsers" Width="1.5" PointX="10.5" PointY="113.375" />
+        <EntityTypeShape EntityType="WSCModel.Countries" Width="1.5" PointX="14.75" PointY="3.75" />
+        <EntityTypeShape EntityType="WSCModel.Country" Width="1.5" PointX="14.75" PointY="6.75" />
+        <EntityTypeShape EntityType="WSCModel.Courier" Width="1.5" PointX="0.75" PointY="82.625" />
+        <EntityTypeShape EntityType="WSCModel.CourierWorkingTime" Width="1.5" PointX="3" PointY="86" />
+        <EntityTypeShape EntityType="WSCModel.CreditCardRegistration" Width="1.5" PointX="5.25" PointY="84.5" />
+        <EntityTypeShape EntityType="WSCModel.CreditTransferLog" Width="1.5" PointX="14.75" PointY="9.75" />
+        <EntityTypeShape EntityType="WSCModel.CRM_LogTransaction" Width="1.5" PointX="7.5" PointY="77.5" />
+        <EntityTypeShape EntityType="WSCModel.CustomerAdsConsumption" Width="1.5" PointX="10.5" PointY="61.375" />
+        <EntityTypeShape EntityType="WSCModel.CustomerDelivaryErrors" Width="1.5" PointX="12.75" PointY="14.75" />
+        <EntityTypeShape EntityType="WSCModel.CustomerEligibililty" Width="1.5" PointX="0.75" PointY="57" />
+        <EntityTypeShape EntityType="WSCModel.CustomerFlowStatusFlags" Width="1.5" PointX="5.25" PointY="88.375" />
+        <EntityTypeShape EntityType="WSCModel.CustomerIdUpdate" Width="1.5" PointX="5.25" PointY="38.375" />
+        <EntityTypeShape EntityType="WSCModel.CustomerPreferencesLogs" Width="1.5" PointX="14.75" PointY="13.75" />
+        <EntityTypeShape EntityType="WSCModel.CustomerPromoCodes" Width="1.5" PointX="3" PointY="140" />
+        <EntityTypeShape EntityType="WSCModel.CustomerSearchedCountries" Width="1.5" PointX="8.75" PointY="15.75" />
+        <EntityTypeShape EntityType="WSCModel.CustomerSurvey" Width="1.5" PointX="16.75" PointY="0.75" />
+        <EntityTypeShape EntityType="WSCModel.CustomerVATDetails" Width="1.5" PointX="16.75" PointY="3.75" />
+        <EntityTypeShape EntityType="WSCModel.DeepLinkingParams" Width="1.5" PointX="16.75" PointY="6.75" />
+        <EntityTypeShape EntityType="WSCModel.DeliveryCancellationReason" Width="1.5" PointX="16.75" PointY="9.75" />
+        <EntityTypeShape EntityType="WSCModel.DeliveryRequest" Width="1.5" PointX="13.5" PointY="57.375" />
+        <EntityTypeShape EntityType="WSCModel.DeliveryRequestStatus" Width="1.5" PointX="16.75" PointY="12.75" />
+        <EntityTypeShape EntityType="WSCModel.DeliveryRequestTracking" Width="1.5" PointX="15.75" PointY="63.25" />
+        <EntityTypeShape EntityType="WSCModel.DeliveryServiceTransactionLog" Width="1.5" PointX="14.75" PointY="16.75" />
+        <EntityTypeShape EntityType="WSCModel.DeliveryTrackingStatus" Width="1.5" PointX="15.75" PointY="59.25" />
+        <EntityTypeShape EntityType="WSCModel.Denomination" Width="1.5" PointX="9.75" PointY="8.125" />
+        <EntityTypeShape EntityType="WSCModel.DenominationLog" Width="1.5" PointX="12" PointY="8" />
+        <EntityTypeShape EntityType="WSCModel.DeviceProperty" Width="1.5" PointX="16.75" PointY="15.75" />
+        <EntityTypeShape EntityType="WSCModel.DeviceRegistration" Width="1.5" PointX="0.75" PointY="17.75" />
+        <EntityTypeShape EntityType="WSCModel.DocumentationPage" Width="1.5" PointX="18.75" PointY="0.75" />
+        <EntityTypeShape EntityType="WSCModel.DWH_Events" Width="1.5" PointX="18.75" PointY="4.75" />
+        <EntityTypeShape EntityType="WSCModel.DWHJobMoniter" Width="1.5" PointX="7.75" PointY="18.75" />
+        <EntityTypeShape EntityType="WSCModel.ESimDetails" Width="1.5" PointX="18.75" PointY="9.75" />
+        <EntityTypeShape EntityType="WSCModel.ExchangePricePlan" Width="1.5" PointX="9.75" PointY="18.75" />
+        <EntityTypeShape EntityType="WSCModel.FlowStatusFlags" Width="1.5" PointX="11.75" PointY="18.75" />
+        <EntityTypeShape EntityType="WSCModel.FulfillmentPreRequisites" Width="1.5" PointX="18.75" PointY="12.75" />
+        <EntityTypeShape EntityType="WSCModel.HDPActivationArea" Width="1.5" PointX="18.75" PointY="15.75" />
+        <EntityTypeShape EntityType="WSCModel.HDPAllowedPhoneNo" Width="1.5" PointX="4.75" PointY="8.125" />
+        <EntityTypeShape EntityType="WSCModel.HDPAuditLog" Width="1.5" PointX="16.75" PointY="18.75" />
+        <EntityTypeShape EntityType="WSCModel.HDPConfiguration" Width="1.5" PointX="18.75" PointY="18.75" />
+        <EntityTypeShape EntityType="WSCModel.HDPGeneratedPin" Width="1.5" PointX="7" PointY="8" />
+        <EntityTypeShape EntityType="WSCModel.HippoVerifiedEmails" Width="1.5" PointX="13.75" PointY="19.75" />
+        <EntityTypeShape EntityType="WSCModel.HomeDeliveryStatus" Width="1.5" PointX="20.75" PointY="0.75" />
+        <EntityTypeShape EntityType="WSCModel.HomeScreenNotification" Width="1.5" PointX="0.75" PointY="20.75" />
+        <EntityTypeShape EntityType="WSCModel.HomeScreenNotificationButton" Width="1.5" PointX="7.5" PointY="95.125" />
+        <EntityTypeShape EntityType="WSCModel.IDType" Width="1.5" PointX="3" PointY="47.375" />
+        <EntityTypeShape EntityType="WSCModel.IncreaseCreditLimitByCardLog" Width="1.5" PointX="15.75" PointY="44.625" />
+        <EntityTypeShape EntityType="WSCModel.Latency" Width="1.5" PointX="20.75" PointY="3.75" />
+        <EntityTypeShape EntityType="WSCModel.Log" Width="1.5" PointX="20.75" PointY="7.75" />
+        <EntityTypeShape EntityType="WSCModel.LoginProvider" Width="1.5" PointX="8" PointY="44.375" />
+        <EntityTypeShape EntityType="WSCModel.LookUps" Width="1.5" PointX="10" PointY="0.875" />
+        <EntityTypeShape EntityType="WSCModel.LookUpsTypes" Width="1.5" PointX="7.75" PointY="1.25" />
+        <EntityTypeShape EntityType="WSCModel.LostSIMsLogs" Width="1.5" PointX="7.5" PointY="58" />
+        <EntityTypeShape EntityType="WSCModel.MessagesTemplates" Width="1.5" PointX="20.75" PointY="11.75" />
+        <EntityTypeShape EntityType="WSCModel.MethodTrace" Width="1.5" PointX="20.75" PointY="14.75" />
+        <EntityTypeShape EntityType="WSCModel.MNPChangeNumberLog" Width="1.5" PointX="5.25" PointY="45.625" />
+        <EntityTypeShape EntityType="WSCModel.MNPStaging" Width="1.5" PointX="7.5" PointY="86.375" />
+        <EntityTypeShape EntityType="WSCModel.MNPStatuses" Width="1.5" PointX="20.75" PointY="19.75" />
+        <EntityTypeShape EntityType="WSCModel.MonitoredProcess" Width="1.5" PointX="3" PointY="1" />
+        <EntityTypeShape EntityType="WSCModel.MonitoredProcessBlocking" Width="1.5" PointX="5.25" PointY="1.5" />
+        <EntityTypeShape EntityType="WSCModel.MonitoringType" Width="1.5" PointX="0.75" PointY="5.75" />
+        <EntityTypeShape EntityType="WSCModel.MSISDNValidation" Width="1.5" PointX="15.75" PointY="21.75" />
+        <EntityTypeShape EntityType="WSCModel.Najd_SMS_List" Width="1.5" PointX="17.75" PointY="21.75" />
+        <EntityTypeShape EntityType="WSCModel.Nationality" Width="1.5" PointX="3" PointY="79.875" />
+        <EntityTypeShape EntityType="WSCModel.NETrigger" Width="1.5" PointX="22.75" PointY="0.75" />
+        <EntityTypeShape EntityType="WSCModel.NotificationChannels" Width="1.5" PointX="6" PointY="22.5" />
+        <EntityTypeShape EntityType="WSCModel.NotificationClassifications" Width="1.5" PointX="3" PointY="118.125" />
+        <EntityTypeShape EntityType="WSCModel.Notifications" Width="1.5" PointX="7.5" PointY="106.875" />
+        <EntityTypeShape EntityType="WSCModel.NotificationTypes" Width="1.5" PointX="5.25" PointY="117.375" />
+        <EntityTypeShape EntityType="WSCModel.NotificationTypesChannels" Width="1.5" PointX="11.25" PointY="69.5" />
+        <EntityTypeShape EntityType="WSCModel.NPSLogs" Width="1.5" PointX="8.25" PointY="68.625" />
+        <EntityTypeShape EntityType="WSCModel.OneTimeRechargeByCardLog" Width="1.5" PointX="15.75" PointY="48.375" />
+        <EntityTypeShape EntityType="WSCModel.OperationType" Width="1.5" PointX="2.75" PointY="22.75" />
+        <EntityTypeShape EntityType="WSCModel.PaymentBatchTransactions" Width="1.5" PointX="8.25" PointY="39" />
+        <EntityTypeShape EntityType="WSCModel.PaymentStatus" Width="1.5" PointX="0.75" PointY="38.125" />
+        <EntityTypeShape EntityType="WSCModel.PaymentTransactions" Width="1.5" PointX="10.5" PointY="36.25" />
+        <EntityTypeShape EntityType="WSCModel.PaymentTransactionsHistory" Width="1.5" PointX="12.75" PointY="36.875" />
+        <EntityTypeShape EntityType="WSCModel.PaymentTypes" Width="1.5" PointX="8.25" PointY="36.625" />
+        <EntityTypeShape EntityType="WSCModel.PlanTransactionHistory" Width="1.5" PointX="5.25" PointY="71" />
+        <EntityTypeShape EntityType="WSCModel.PlanType" Width="1.5" PointX="22.75" PointY="5.75" />
+        <EntityTypeShape EntityType="WSCModel.PostPaidBillPayments" Width="1.5" PointX="18.75" PointY="56.625" />
+        <EntityTypeShape EntityType="WSCModel.PostpaidPricePlans" Width="1.5" PointX="22.75" PointY="8.75" />
+        <EntityTypeShape EntityType="WSCModel.Preference" Width="1.5" PointX="8.75" PointY="22.75" />
+        <EntityTypeShape EntityType="WSCModel.Prepaid20150409" Width="1.5" PointX="10.75" PointY="22.75" />
+        <EntityTypeShape EntityType="WSCModel.ProAdsParams" Width="1.5" PointX="10.5" PointY="48.5" />
+        <EntityTypeShape EntityType="WSCModel.PromoDiscount" Width="1.5" PointX="8.625" PointY="29" />
+        <EntityTypeShape EntityType="WSCModel.PromoDiscountType" Width="1.5" PointX="3.5" PointY="26.625" />
+        <EntityTypeShape EntityType="WSCModel.PromoEligibilityType" Width="1.5" PointX="22.75" PointY="11.75" />
+        <EntityTypeShape EntityType="WSCModel.PromoStatus" Width="1.5" PointX="22.75" PointY="14.75" />
+        <EntityTypeShape EntityType="WSCModel.PromotionalAds" Width="1.5" PointX="8.25" PointY="48.375" />
+        <EntityTypeShape EntityType="WSCModel.PromotionHistory" Width="1.5" PointX="8" PointY="61.375" />
+        <EntityTypeShape EntityType="WSCModel.PromotionType" Width="1.5" PointX="2.75" PointY="5.75" />
+        <EntityTypeShape EntityType="WSCModel.PromoType" Width="1.5" PointX="22.75" PointY="17.75" />
+        <EntityTypeShape EntityType="WSCModel.Province" Width="1.5" PointX="3" PointY="83" />
+        <EntityTypeShape EntityType="WSCModel.RechargServicestatus" Width="1.5" PointX="19.75" PointY="22.75" />
+        <EntityTypeShape EntityType="WSCModel.Recurrent" Width="1.5" PointX="10.5" PointY="72.25" />
+        <EntityTypeShape EntityType="WSCModel.RecurrentTransaction" Width="1.5" PointX="12.75" PointY="72.5" />
+        <EntityTypeShape EntityType="WSCModel.RedeemedPromotion" Width="1.5" PointX="22.75" PointY="20.75" />
+        <EntityTypeShape EntityType="WSCModel.RedemptionChannel" Width="1.5" PointX="21.75" PointY="23.75" />
+        <EntityTypeShape EntityType="WSCModel.RedemptionLog" Width="1.5" PointX="23.75" PointY="23.75" />
+        <EntityTypeShape EntityType="WSCModel.Registration" Width="1.5" PointX="3" PointY="56" />
+        <EntityTypeShape EntityType="WSCModel.RegistrationHomeScreenNotification" Width="1.5" PointX="5.25" PointY="94.25" />
+        <EntityTypeShape EntityType="WSCModel.RegistrationLoginProvider" Width="1.5" PointX="10.25" PointY="65.25" />
+        <EntityTypeShape EntityType="WSCModel.RegistrationLoginProviderDetails" Width="1.5" PointX="12.5" PointY="77" />
+        <EntityTypeShape EntityType="WSCModel.RegistrationStatus" Width="1.5" PointX="5.25" PointY="48.875" />
+        <EntityTypeShape EntityType="WSCModel.RegistrationUserProfile" Width="1.5" PointX="5.25" PointY="42.25" />
+        <EntityTypeShape EntityType="WSCModel.ReportCoverage" Width="1.5" PointX="24.75" PointY="0.75" />
+        <EntityTypeShape EntityType="WSCModel.ResendEmailAndSmsHistory" Width="1.5" PointX="24.75" PointY="4.75" />
+        <EntityTypeShape EntityType="WSCModel.ResendLoginCode" Width="1.5" PointX="24.75" PointY="7.75" />
+        <EntityTypeShape EntityType="WSCModel.ReservationStatus" Width="1.5" PointX="3" PointY="70.5" />
+        <EntityTypeShape EntityType="WSCModel.Return_Reasons" Width="1.5" PointX="24.75" PointY="11.75" />
+        <EntityTypeShape EntityType="WSCModel.Salutation" Width="1.5" PointX="3" PointY="44.75" />
+        <EntityTypeShape EntityType="WSCModel.SaveCustomerSelection" Width="1.5" PointX="24.75" PointY="14.75" />
+        <EntityTypeShape EntityType="WSCModel.SCChannels" Width="1.5" PointX="6" PointY="110.125" />
+        <EntityTypeShape EntityType="WSCModel.ScheduleHistory" Width="1.5" PointX="14.75" PointY="24.75" />
+        <EntityTypeShape EntityType="WSCModel.SCMethods" Width="1.5" PointX="24.75" PointY="17.75" />
+        <EntityTypeShape EntityType="WSCModel.SCModules" Width="1.5" PointX="8.25" PointY="104" />
+        <EntityTypeShape EntityType="WSCModel.ScUsersAccessInfo" Width="1.5" PointX="8.25" PointY="113.75" />
+        <EntityTypeShape EntityType="WSCModel.ServiceDeliveredLog" Width="1.5" PointX="12.75" PointY="40.375" />
+        <EntityTypeShape EntityType="WSCModel.ServicePayment" Width="1.5" PointX="3" PointY="37.625" />
+        <EntityTypeShape EntityType="WSCModel.Services" Width="1.5" PointX="0.75" PointY="40.75" />
+        <EntityTypeShape EntityType="WSCModel.Settings" Width="1.5" PointX="8" PointY="4.875" />
+        <EntityTypeShape EntityType="WSCModel.SettingsCategory" Width="1.5" PointX="5.75" PointY="5.125" />
+        <EntityTypeShape EntityType="WSCModel.SevereErrorNotification" Width="1.5" PointX="0.75" PointY="25.75" />
+        <EntityTypeShape EntityType="WSCModel.ShipmentDetails" Width="1.5" PointX="7.5" PointY="82.375" />
+        <EntityTypeShape EntityType="WSCModel.SMSLog" Width="1.5" PointX="24.75" PointY="20.75" />
+        <EntityTypeShape EntityType="WSCModel.SocialQueueHistory" Width="1.5" PointX="5.25" PointY="51.75" />
+        <EntityTypeShape EntityType="WSCModel.StarterPlan" Width="1.5" PointX="7.75" PointY="25.75" />
+        <EntityTypeShape EntityType="WSCModel.SubscribeBilling" Width="1.5" PointX="7.5" PointY="73.125" />
+        <EntityTypeShape EntityType="WSCModel.SubscribeBillingTransaction" Width="1.5" PointX="9.75" PointY="76.25" />
+        <EntityTypeShape EntityType="WSCModel.SubscripthionPlan" Width="1.5" PointX="9.75" PointY="25.75" />
+        <EntityTypeShape EntityType="WSCModel.Threshold" Width="1.5" PointX="10.5" PointY="56.625" />
+        <EntityTypeShape EntityType="WSCModel.ThresholdTransaction" Width="1.5" PointX="15.75" PointY="55.25" />
+        <EntityTypeShape EntityType="WSCModel.ThresholdType" Width="1.5" PointX="8.25" PointY="51.75" />
+        <EntityTypeShape EntityType="WSCModel.TransactionStatus" Width="1.5" PointX="13.5" PointY="53.25" />
+        <EntityTypeShape EntityType="WSCModel.UniqueNumber" Width="1.5" PointX="11.75" PointY="25.75" />
+        <EntityTypeShape EntityType="WSCModel.UpdateEmailRequest" Width="1.5" PointX="5.25" PointY="103.125" />
+        <EntityTypeShape EntityType="WSCModel.UserDevices" Width="1.5" PointX="5.25" PointY="106.625" />
+        <EntityTypeShape EntityType="WSCModel.UserNotificationPermissions" Width="1.5" PointX="8.25" PointY="54.5" />
+        <EntityTypeShape EntityType="WSCModel.UserSelectedAddOns" Width="1.5" PointX="5.25" PointY="99.625" />
+        <EntityTypeShape EntityType="WSCModel.UserSelectedAddOnsDetails" Width="1.5" PointX="7.5" PointY="99.75" />
+        <EntityTypeShape EntityType="WSCModel.UserSelectedBundle" Width="1.5" PointX="18.75" PointY="25.75" />
+        <EntityTypeShape EntityType="WSCModel.UserSignature" Width="1.5" PointX="5.25" PointY="78.375" />
+        <EntityTypeShape EntityType="WSCModel.VanityLevelPromotions" Width="1.5" PointX="5.25" PointY="121.375" />
+        <EntityTypeShape EntityType="WSCModel.VanityLevels" Width="1.5" PointX="3" PointY="73.125" />
+        <EntityTypeShape EntityType="WSCModel.Verification" Width="1.5" PointX="5.25" PointY="74.875" />
+        <EntityTypeShape EntityType="WSCModel.VerificationDetails" Width="1.5" PointX="25.75" PointY="23.75" />
+        <EntityTypeShape EntityType="WSCModel.VerificationOTP" Width="1.5" PointX="26.75" PointY="0.75" />
+        <EntityTypeShape EntityType="WSCModel.VerifyEmail" Width="1.5" PointX="5.25" PointY="81.5" />
+        <EntityTypeShape EntityType="WSCModel.WebToolLog" Width="1.5" PointX="26.75" PointY="4.75" />
+        <EntityTypeShape EntityType="WSCModel.WhiteListEmails" Width="1.5" PointX="26.75" PointY="8.75" />
+        <EntityTypeShape EntityType="WSCModel.WorkFlow_Transactions" Width="1.5" PointX="26.75" PointY="11.75" />
+        <EntityTypeShape EntityType="WSCModel.WSCAPIRoles" Width="1.5" PointX="10.5" PointY="109.75" />
+        <EntityTypeShape EntityType="WSCModel.WSCAPISession" Width="1.5" PointX="26.75" PointY="14.75" />
+        <EntityTypeShape EntityType="WSCModel.WSCAPIUsers" Width="1.5" PointX="8.25" PointY="110.625" />
+        <EntityTypeShape EntityType="WSCModel.ActivationNumbers_BK" Width="1.5" PointX="26.75" PointY="17.75" />
+        <EntityTypeShape EntityType="WSCModel.AuditLogBackUp" Width="1.5" PointX="20.75" PointY="26.75" />
+        <EntityTypeShape EntityType="WSCModel.connected" Width="1.5" PointX="26.75" PointY="20.75" />
+        <EntityTypeShape EntityType="WSCModel.NobillRechargeConfiguration" Width="1.5" PointX="13.75" PointY="27.75" />
+        <EntityTypeShape EntityType="WSCModel.NumberSwap" Width="1.5" PointX="22.75" PointY="27.75" />
+        <EntityTypeShape EntityType="WSCModel.ProcessFulfuilments" Width="1.5" PointX="27.75" PointY="23.75" />
+        <EntityTypeShape EntityType="WSCModel.Province_BackUp" Width="1.5" PointX="27.75" PointY="26.75" />
+        <EntityTypeShape EntityType="WSCModel.RegLogDetails" Width="1.5" PointX="28.75" PointY="0.75" />
+        <EntityTypeShape EntityType="WSCModel.Temp_ActiveSIMCAS_BL" Width="1.5" PointX="28.75" PointY="4.75" />
         <AssociationConnector Association="WSCModel.FK_Access_AccessType" />
-        <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Access_Registration" />
         <AssociationConnector Association="WSCModel.FK_AccountStatementHistory_Registration" />
-        <AssociationConnector Association="WSCModel.FK_ActionParamsMap_HomeScreenNotificationButton" />
-        <AssociationConnector Association="WSCModel.FK_AddOn_AddOn" />
-        <AssociationConnector Association="WSCModel.FK_AddOnDetails_AddOn" />
-        <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" />
-        <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_AgeRangeLookup" />
-        <AssociationConnector Association="WSCModel.FK_CustomersAllowanceRequests_AllowanceRequestTypes" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_MNP_Details" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Registration" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ServicePayment" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_VanityLevels" />
-        <AssociationConnector Association="WSCModel.FK_ChangeOwnerHistory_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" />
-        <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
-        <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_BoostersHistory_Registration" />
         <AssociationConnector Association="WSCModel.FK_MonitoredProcess_BusinessProcess" />
         <AssociationConnector Association="WSCModel.FK_ChangeNumberLog_Registration" />
@@ -281,8 +229,8 @@
         <AssociationConnector Association="WSCModel.FK_SubscribeBilling_CreditCardRegistration" />
         <AssociationConnector Association="WSCModel.FK_PostPaidBillPayments_CRM_LogTransaction" />
         <AssociationConnector Association="WSCModel.FK_SubscribeBillingTransaction_CRM_LogTransaction" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1" />
         <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_Registration" />
-        <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Registration" />
         <AssociationConnector Association="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" />
         <AssociationConnector Association="WSCModel.FK_Registration_CustomerEligibililty" />
         <AssociationConnector Association="WSCModel.FK_CustomerFlowStatusFlags_Registration" />
@@ -293,17 +241,12 @@
         <AssociationConnector Association="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest" />
         <AssociationConnector Association="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" />
         <AssociationConnector Association="WSCModel.FK_DenominationLog_DenominationLog" />
-        <AssociationConnector Association="WSCModel.FK_GovernorateAreas_Governorates" />
-        <AssociationConnector Association="WSCModel.FK_IdentityAddresses_GovernorateAreas" />
-        <AssociationConnector Association="WSCModel.FK_IdentityAddresses_Governorates" />
         <AssociationConnector Association="WSCModel.FK_HDPGeneratedPin_HDPAllowedPhoneNo" />
-        <AssociationConnector Association="WSCModel.FK_IdentityAddresses_UserIdentity" />
-        <AssociationConnector Association="WSCModel.FK_IdentityImages_UserIdentity" />
+        <AssociationConnector Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" />
         <AssociationConnector Association="WSCModel.FK_IncreaseCreditLimitByCardLog_PaymentTransactions" />
         <AssociationConnector Association="WSCModel.FK_IncreaseCreditLimitByCardLog_TransactionStatus" />
         <AssociationConnector Association="WSCModel.FK_RegistrationLoginProvider_LoginProvider" />
         <AssociationConnector Association="WSCModel.FK_tblLookUps_tblLookUps" />
-        <AssociationConnector Association="WSCModel.FK_MNP_Details_MNP_Details" />
         <AssociationConnector Association="WSCModel.FK_MNPChangeNumberLog_Registration" />
         <AssociationConnector Association="WSCModel.FK_MonitoredProcess_MonitoringType" />
         <AssociationConnector Association="WSCModel.FK_MonitoredProcessBlocking_MonitoredProcess" />
@@ -317,7 +260,6 @@
         <AssociationConnector Association="WSCModel.FK_NPSLogs_SCChannels" />
         <AssociationConnector Association="WSCModel.FK_OneTimeRechargeByCardLog_RechargServicestatus" />
         <AssociationConnector Association="WSCModel.FK_OneTimeRechargeByCardLog_ServicePayment" />
-        <AssociationConnector Association="WSCModel.FK_PACIRequests_Registration" />
         <AssociationConnector Association="WSCModel.FK_PaymentBatchTransactions_PaymentBatchTransactions" />
         <AssociationConnector Association="WSCModel.FK_PaymentTransactions_PaymentBatchTransactions" />
         <AssociationConnector Association="WSCModel.FK_ServicePayment_PaymentStatus" />
@@ -330,21 +272,22 @@
         <AssociationConnector Association="WSCModel.FK_SubscribBillingTransaction_PaymentTransactions" />
         <AssociationConnector Association="WSCModel.FK_PlanTransactionHistory_Registration" />
         <AssociationConnector Association="WSCModel.FK_PayPostPaidBillLog_RechargServicestatus" />
-        <AssociationConnector Association="WSCModel.FK_ProductSelling_Product" />
+        <AssociationConnector Association="WSCModel.FK_ProAdsParams_PromotionalAds" />
         <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoDiscount" />
-        <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoEligibilityType" />
         <AssociationConnector Association="WSCModel.FK_RedemptionType_RedemptionType" />
         <AssociationConnector Association="WSCModel.FK_Recurrent_Registration" />
         <AssociationConnector Association="WSCModel.FK_RecurrentTransaction_Recurrent" />
         <AssociationConnector Association="WSCModel.FK_RecurrentTransaction_TransactionStatus" />
         <AssociationConnector Association="WSCModel.FK_Not_DevicesRegId_Registration_ID" />
+        <AssociationConnector Association="WSCModel.FK_Registration_Registration" />
+        <AssociationConnector Association="WSCModel.FK_Registration_Registration1" />
+        <AssociationConnector Association="WSCModel.FK_RegistrationHomeScreenNotification_Registration" />
         <AssociationConnector Association="WSCModel.FK_RegistrationLoginProvider_Registration" />
         <AssociationConnector Association="WSCModel.FK_RegistrationStatus_Registration" />
         <AssociationConnector Association="WSCModel.FK_RegistrationUserProfile_Registration" />
         <AssociationConnector Association="WSCModel.FK_SocialQueueHistory_Registration" />
         <AssociationConnector Association="WSCModel.FK_SubscribeBilling_Registration" />
         <AssociationConnector Association="WSCModel.FK_UpdateEmailRequest_Registration" />
-        <AssociationConnector Association="WSCModel.FK_UserIdentity_Registration" />
         <AssociationConnector Association="WSCModel.FK_UserNotificationPermissions_Registration1" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOns_Registration" />
         <AssociationConnector Association="WSCModel.FK_UserSignature_Registration" />
@@ -355,7 +298,6 @@
         <AssociationConnector Association="WSCModel.FK_WSCAPIUsers_SCChannels" />
         <AssociationConnector Association="WSCModel.FK_WSCAPIRoles_SCModules" />
         <AssociationConnector Association="WSCModel.FK_ServicePayment_Services" />
-        <AssociationConnector Association="WSCModel.FK_UserSelectedPlan_ServicePayment" />
         <AssociationConnector Association="WSCModel.FK_Settings_CategoryId" />
         <AssociationConnector Association="WSCModel.FK_SubscribBillingTransaction_SubscribBilling" />
         <AssociationConnector Association="WSCModel.FK_SubscribBillingTransaction_TransactionStatus" />
@@ -364,208 +306,80 @@
         <AssociationConnector Association="WSCModel.FK_ThresholdTransaction_TransactionStatus" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" />
         <AssociationConnector Association="WSCModel.FK_VanityLevelPromotions_VanityLevels" />
-        <AssociationConnector Association="WSCModel.FK_VanityLevels_VanityLevels" />
         <AssociationConnector Association="WSCModel.FK_WSCAPIRoles_WSCAPIUsers" />
-<<<<<<< HEAD
         <AssociationConnector Association="WSCModel.CourierProvince" />
         <AssociationConnector Association="WSCModel.AccessTypeOptions" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
-<<<<<<< HEAD
-        
-=======
-        
-        
-        
-        
-        
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; 1a38c5424d91725b6c2fc12dd181fd3140cd20b9
-=======
+        <EntityTypeShape EntityType="WSCModel.UserCreditCard" Width="1.5" PointX="16.375" PointY="28.75" />
+        <EntityTypeShape EntityType="WSCModel.UserSelectedPlan" Width="1.5" PointX="5.25" PointY="17.5" />
+        <AssociationConnector Association="WSCModel.FK_UserSelectedPlan_ServicePayment" />
+        <EntityTypeShape EntityType="WSCModel.AbsherDetails" Width="1.5" PointX="29.375" PointY="10.75" />
+        <EntityTypeShape EntityType="WSCModel.WSCSession" Width="1.5" PointX="29.375" PointY="13.875" />
+        <EntityTypeShape EntityType="WSCModel.WSCSessionData" Width="1.5" PointX="31.625" PointY="14" />
         <AssociationConnector Association="WSCModel.FK_WSCSession_WSCSession" />
-        <EntityTypeShape EntityType="WSCModel.AvailableEventsLookUps" Width="1.5" PointX="12.75" PointY="3.125" />
-        <AssociationConnector Association="WSCModel.FK_Registration_Registration" />
-        <AssociationConnector Association="WSCModel.FK_Registration_Registration1" />
-        <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoEligibilityType1" />
-        <EntityTypeShape EntityType="WSCModel.AdvanceCreditFeeLookups1" Width="1.5" PointX="4.6080118383318247" PointY="18.88035362347977" />
-        <EntityTypeShape EntityType="WSCModel.CallMeBackHistory1" Width="1.5" PointX="11.735566137235409" PointY="17.5176352642093" />
-        <EntityTypeShape EntityType="WSCModel.VanityLevelsWithNoPromo1" Width="1.5" PointX="0.74350632761768365" PointY="20.474710041878144" />
-        <EntityTypeShape EntityType="WSCModel.IdentityProviders1" Width="1.5" PointX="0.54200023437943323" PointY="30.980346157672045" />
-        <EntityTypeShape EntityType="WSCModel.VanityLevelPromotions_bkp_11_7" Width="1.5" PointX="4.625" PointY="15.625" />
-        <EntityTypeShape EntityType="WSCModel.PromoCode" Width="1.5" PointX="7.75" PointY="3.75" />
+        <AssociationConnector Association="WSCModel.FK_WSCSessionData_WSCSessionData" />
+        <EntityTypeShape EntityType="WSCModel.DeliveryLookUPs" Width="1.5" PointX="29.375" PointY="17.75" />
+        <EntityTypeShape EntityType="WSCModel.AddOn" Width="1.5" PointX="5.25" PointY="125.625" />
+        <AssociationConnector Association="WSCModel.FK_AddOn_AddOn" />
+        <AssociationConnector Association="WSCModel.FK_AddOnDetails_AddOn" />
+        <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" />
+        <EntityTypeShape EntityType="WSCModel.AllowanceRequestTypes" Width="1.5" PointX="25.375" PointY="30.25" />
+        <EntityTypeShape EntityType="WSCModel.CustomersAllowanceRequests" Width="1.5" PointX="27.625" PointY="29.875" />
+        <AssociationConnector Association="WSCModel.FK_CustomersAllowanceRequests_AllowanceRequestTypes" />
+        <EntityTypeShape EntityType="WSCModel.CustomerAgeRange" Width="1.5" PointX="29.375" PointY="50.125" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Registration" />
+        <EntityTypeShape EntityType="WSCModel.CustomersOffers" Width="1.5" PointX="29.375" PointY="7.75" />
+        <EntityTypeShape EntityType="WSCModel.PromoForLater" Width="1.5" PointX="29.375" PointY="20.75" />
+        <EntityTypeShape EntityType="WSCModel.OffersDetail" Width="1.5" PointX="11.375" PointY="30.75" />
+        <EntityTypeShape EntityType="WSCModel.IdentityImages" Width="1.5" PointX="7.5" PointY="134.625" />
+        <EntityTypeShape EntityType="WSCModel.ImagesLookup" Width="1.5" PointX="13.375" PointY="30.75" />
+        <EntityTypeShape EntityType="WSCModel.ChangeOwnerHistory" Width="1.5" PointX="7.5" PointY="90.5" />
+        <EntityTypeShape EntityType="WSCModel.AgeRangeLookup" Width="1.5" PointX="30.375" PointY="23.875" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_AgeRangeLookup" />
+        <EntityTypeShape EntityType="WSCModel.UserIdentity" Width="1.5" PointX="5.25" PointY="138.375" />
+        <AssociationConnector Association="WSCModel.FK_IdentityImages_UserIdentity" />
+        <AssociationConnector Association="WSCModel.FK_UserIdentity_Registration" />
+        <EntityTypeShape EntityType="WSCModel.IdentityAddresses" Width="1.5" PointX="7.5" PointY="137.875" />
+        <AssociationConnector Association="WSCModel.FK_IdentityAddresses_UserIdentity" />
+        <EntityTypeShape EntityType="WSCModel.Governorates" Width="1.5" PointX="3" PointY="136.875" />
+        <AssociationConnector Association="WSCModel.FK_IdentityAddresses_Governorates" />
+        <EntityTypeShape EntityType="WSCModel.GovernorateAreas" Width="1.5" PointX="5.25" PointY="134.75" />
+        <AssociationConnector Association="WSCModel.FK_GovernorateAreas_Governorates" />
+        <AssociationConnector Association="WSCModel.FK_IdentityAddresses_GovernorateAreas" />
+        <EntityTypeShape EntityType="WSCModel.PACIRequests" Width="1.5" PointX="5.25" PointY="129.75" />
+        <AssociationConnector Association="WSCModel.FK_PACIRequests_Registration" />
+        <EntityTypeShape EntityType="WSCModel.PromotionDenominations" Width="1.5" PointX="30.375" PointY="26.75" />
+        <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="5.25" PointY="54.875" />
+        <EntityTypeShape EntityType="WSCModel.MNP_Details" Width="1.5" PointX="3" PointY="34.125" />
+        <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_MNP_Details" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Registration" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ServicePayment" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_VanityLevels" />
+        <AssociationConnector Association="WSCModel.FK_ChangeOwnerHistory_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
+        <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
+        <EntityTypeShape EntityType="WSCModel.AdvanceCreditFeeLookups" Width="1.5" PointX="31.375" PointY="0.75" />
+        <EntityTypeShape EntityType="WSCModel.AvailableEventParams" Width="1.5" PointX="32.625" PointY="31.5" />
+        <EntityTypeShape EntityType="WSCModel.AvailableEventsLookUps" Width="1.5" PointX="30.375" PointY="31" />
+        <EntityTypeShape EntityType="WSCModel.ExtraPromoCode" Width="1.5" PointX="27.25" PointY="42.875" />
+        <EntityTypeShape EntityType="WSCModel.PromoCode" Width="1.5" PointX="25" PointY="41.625" />
+        <EntityTypeShape EntityType="WSCModel.UsersAppRate" Width="1.5" PointX="31.375" PointY="3.75" />
+        <EntityTypeShape EntityType="WSCModel.UsersAppRatingTransactions" Width="1.5" PointX="31.375" PointY="6.75" />
+        <EntityTypeShape EntityType="WSCModel.IdentityProviders" Width="1.5" PointX="31.375" PointY="9.75" />
+        <AssociationConnector Association="WSCModel.FK_AvailableEventParams_AvailableEventsLookUps" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_PromoCode_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_CustomerPromoCodes_PromoCode" />
-        <AssociationConnector Association="WSCModel.FK_PromoCode_PromoCode" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_BookingStatus" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_City" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_IDType" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Nationality" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ReservationStatus" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Salutation" />
-        <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoCode" />
-        <AssociationConnector Association="WSCModel.FK_Registration_PromoCode" />
-        <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoDiscount" />
-        <AssociationConnector Association="WSCModel.FK_Registration_Registration" />
-        <AssociationConnector Association="WSCModel.FK_Registration_Registration1" />
-        <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoEligibilityType1" />
-        <EntityTypeShape EntityType="WSCModel.UsersAppRate" Width="1.5" PointX="4.9572162688510568" PointY="10.477599148860946" />
-        <EntityTypeShape EntityType="WSCModel.UsersAppRatingTransactions" Width="1.5" PointX="3.2912310153670754" PointY="23.129204909843022" />
-        <EntityTypeShape EntityType="WSCModel.AvailableEventParams" Width="1.5" PointX="6.3750852580997561" PointY="28.050845144340229" />
-        <AssociationConnector Association="WSCModel.FK_AvailableEventParams_AvailableEventsLookUps" />
-        <EntityTypeShape EntityType="WSCModel.PromotionalAds" Width="1.5" PointX="3.3517033398857818" PointY="12.114353379287921" />
-        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1" />
-        <AssociationConnector Association="WSCModel.FK_ProAdsParams_PromotionalAds" />
-        <EntityTypeShape EntityType="WSCModel.RegistrationHomeScreenNotification" Width="1.5" PointX="9.3084648928178773" PointY="0.628302574450291" />
-        <AssociationConnector Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" />
-        <AssociationConnector Association="WSCModel.FK_RegistrationHomeScreenNotification_Registration" />
-        <EntityTypeShape EntityType="WSCModel.ExtraPromoCode" Width="1.5" PointX="0.96761477038618859" PointY="17.793452777803619" />
         <AssociationConnector Association="WSCModel.FK_ExtraPromoCode_PromoCode1" />
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
-        &gt;&gt;&gt;&gt;&gt;&gt;&gt; 4c2c7eda273883829a6d2e7324f848ce71397677
+        <AssociationConnector Association="WSCModel.FK_MNP_Details_MNP_Details" />
+        <EntityTypeShape EntityType="WSCModel.DealerAppReservePromo" Width="1.5" PointX="31.375" PointY="16.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

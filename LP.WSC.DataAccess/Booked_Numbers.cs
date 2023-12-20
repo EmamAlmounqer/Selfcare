@@ -89,6 +89,7 @@ namespace LP.WSC.DataAccess
         public virtual Booked_Numbers Booked_Numbers1 { get; set; }
         public virtual Booked_Numbers Booked_Numbers2 { get; set; }
         public virtual MNP_Details MNP_Details { get; set; }
+        public virtual Province Province1 { get; set; }
         public virtual Registration Registration { get; set; }
         public virtual ServicePayment ServicePayment { get; set; }
         public virtual SimReplacement SimReplacement { get; set; }
@@ -112,6 +113,5 @@ namespace LP.WSC.DataAccess
         public virtual PromoCode PromoCode { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PromoCode> PromoCode1 { get; set; }
-        public virtual Province Province1 { get; set; }
     }
 }

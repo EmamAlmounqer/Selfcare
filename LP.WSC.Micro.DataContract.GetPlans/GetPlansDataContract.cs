@@ -424,6 +424,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public decimal Price { set; get; }
         [DataMember]
+        public decimal OriginalPrice { set; get; }
+        [DataMember]
         public string ExpiryDate { set; get; }
         [DataMember]
         public string packagestatus { set; get; }
@@ -448,8 +450,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
-        //[DataMember]
-        //public SocialChannels SocialChannels { get; set; }
+        [DataMember]
+        public bool EligibleToAutoRenew { get; set; }
+        [DataMember]
+        public decimal AutoRenewDiscountPercentage { get; set; }
     }
 
     [Serializable]
@@ -575,6 +579,13 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public List<SubscriptionPlanV2> ContentServices { set; get; }
 
+        [DataMember]
+        public bool EligibleToAutoRenew { set; get; }
+        [DataMember]
+        public decimal AutoRenewDiscountPercentage { set; get; }
+        [DataMember]
+        public decimal OriginalPrice { set; get; }
+
     }
 
 
@@ -652,6 +663,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public bool IsVocherPlan { get; set; }
+        public bool EligibeToAutoRenew { get; set; }
 
         [DataMember]
         public List<SocialChannels> SocialChannels { get; set; }
@@ -1224,7 +1236,12 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public int? Weight { set; get; }
-
+        [DataMember]
+        public bool EligibleToAutoRenew { set; get; }
+        [DataMember]
+        public decimal AutoRenewDiscountPercentage { set; get; }
+        [DataMember]
+        public decimal OriginalPrice { set; get; }
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
     }
