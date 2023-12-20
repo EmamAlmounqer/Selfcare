@@ -211,6 +211,7 @@ namespace LP.WSC.Micro.StoreFront.API
                                 OffersList.Add(ObOffer);
                             }
                         }
+
                         List<PromoCode> BTLList = db.PromoCode.ToList();
                         //if (list != null)
                         //{
@@ -871,7 +872,7 @@ namespace LP.WSC.Micro.StoreFront.API
         /// <summary>
         /// 
         /// </summary>
-        public CategoryListResponse CategoryList()
+        public CategoryListResponse CategoryList(string msisdn)
         {
             CategoryListResponse response = new CategoryListResponse();
 
@@ -883,7 +884,7 @@ namespace LP.WSC.Micro.StoreFront.API
             // check brand
             string brand = HttpClientContext.Get("Virgin-Brand");
             string channel = HttpClientContext.Get("ChannelID");
-            string process = HttpClientContext.Get("Process");
+            string process = HttpClientContext.Get("Virgin-Process");
             if (brand != null && brand.ToLower() == "friendi") brand = "friendi";
             else if (brand != null && brand.ToLower() == "virgin") brand = "Virgin";
             else
@@ -916,15 +917,28 @@ namespace LP.WSC.Micro.StoreFront.API
                 response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                 return response;
             }
-            if (!isFamily)
-            {
+      //      if (!isFamily)
+      //      {
                 int userProductCode = 0;
                 using (WSCEntities db = new WSCEntities())
                 {
-                    List<Booked_Numbers> booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
+                if (isFamily || _allowToChangeProductCode) goto StartMapping;
+                List<Booked_Numbers> booked = null;
+                if (string.IsNullOrEmpty(msisdn)) // normal onboarding
+                    booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
+                else if (!string.IsNullOrEmpty(msisdn)) // change plan for child
+                    booked = db.Booked_Numbers.Where(x => x.BookedNumber == msisdn && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
+                else if (string.IsNullOrEmpty(msisdn)) // change plan for parent
+                {
+                    booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
                     if (booked != null && booked.Count() > 0)
                         userProductCode = Convert.ToInt16(booked.FirstNonDefault().ProductCode);
-                    if (userProductCode > 0)
+                }
+
+                if (booked != null && booked.Count() > 0)
+                    userProductCode = Convert.ToInt16(booked.FirstNonDefault().ProductCode);
+
+                if (userProductCode > 0)
                     {
                         var idToBeDeleted = storeFrontTreeResponse.MainCategory.Where(x => x.DisplayInChangePlan).SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards).SelectMany(v => v.CardList).Where(u => u.ProductCode > 0 && u.ProductCode != userProductCode).Select(q => q.Id).ToList();
                         if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
@@ -944,7 +958,8 @@ namespace LP.WSC.Micro.StoreFront.API
                         }
                     }
                 }
-            }
+        //      }
+        StartMapping:
             int preCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.PredefinedPlanBanner : (int)FriendiCardTypes.PredefinedPlanBanner;
             int numberCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.NumbersBanner : (int)FriendiCardTypes.NumbersBanner;
 
@@ -1081,7 +1096,7 @@ namespace LP.WSC.Micro.StoreFront.API
         /// will call only by app for now, but will swprnd on channel and brand
         /// </summary>
         /// <returns></returns>
-        public ChangePlanCardsResponse ChangePlanCards()
+        public ChangePlanCardsResponse ChangePlanCards(string msisdn)
         {
             ChangePlanCardsResponse response = new ChangePlanCardsResponse();
 
@@ -1119,12 +1134,12 @@ namespace LP.WSC.Micro.StoreFront.API
                     }
                 }
             }
-            if (_allowToChangeProductCode)
+            if (!_allowToChangeProductCode)
             {
                 int userProductCode = 0;
                 using (WSCEntities db = new WSCEntities())
                 {
-                    Booked_Numbers booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
+                    Booked_Numbers booked = db.Booked_Numbers.Where(x => x.BookedNumber == msisdn && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
                     if (booked != null)
                         userProductCode = Convert.ToInt16(booked.ProductCode);
                     if (userProductCode > 0)
@@ -1193,7 +1208,7 @@ namespace LP.WSC.Micro.StoreFront.API
             };
         }
 
-        public DataContract.GetSubCategoryByIdResponse GetSubCategoryById(int id)
+        public DataContract.GetSubCategoryByIdResponse GetSubCategoryById(int id, string msisdn)
         {
             DataContract.GetSubCategoryByIdResponse response = new DataContract.GetSubCategoryByIdResponse();
 
@@ -1205,7 +1220,7 @@ namespace LP.WSC.Micro.StoreFront.API
 
             string brand = HttpClientContext.Get("Virgin-Brand");
             string channel = HttpClientContext.Get("ChannelID");
-            string process = HttpClientContext.Get("Process");
+            string process = HttpClientContext.Get("Virgin-Process");
 
             if (brand != null && brand.ToLower() == "friendi") brand = "friendi";
             else if (brand != null && brand.ToLower() == "virgin") brand = "Virgin";
@@ -1215,7 +1230,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 return response;
             }
             int brandId = Brands.Virgin.ToString() == brand ? (int)Brands.Virgin : (int)Brands.Friendi;
-            bool isFamily = process != null && process.ToLower() == _familyProcess ? true : false;
+            isFamily = process != null && process.ToLower() == _familyProcess ? true : false;
 
             API.StoreFrontReference.GetSubCategoryByIdResponse subResponse = new API.StoreFrontReference.GetSubCategoryByIdResponse();
             // calling StoreFront to get tree
@@ -1233,12 +1248,19 @@ namespace LP.WSC.Micro.StoreFront.API
                     }
                 }
             }
-            if (!isFamily && _allowToChangeProductCode)
+            if (!isFamily && !_allowToChangeProductCode)
             {
                 int userProductCode = 0;
                 using (WSCEntities db = new WSCEntities())
                 {
-                    Booked_Numbers booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
+                    if (isFamily) goto StartMapping;
+                    Booked_Numbers booked = null;
+                    if (string.IsNullOrEmpty(msisdn)) // normal onboarding
+                        booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
+                    else if (!string.IsNullOrEmpty(msisdn)) // change plan for child
+                        booked = db.Booked_Numbers.Where(x => x.BookedNumber == msisdn && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
+                    else if (string.IsNullOrEmpty(msisdn)) // change plan for parent
+                        booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
                     if (booked != null)
                         userProductCode = Convert.ToInt16(booked.ProductCode);
                     if (userProductCode > 0)
@@ -1255,6 +1277,8 @@ namespace LP.WSC.Micro.StoreFront.API
                     }
                 }
             }
+        StartMapping:
+
             int preCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.PredefinedPlanBanner : (int)FriendiCardTypes.PredefinedPlanBanner;
             int numberCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.NumbersBanner : (int)FriendiCardTypes.NumbersBanner;
 

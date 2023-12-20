@@ -384,7 +384,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                         List<PromoCode> PromoCodes = db.PromoCode.ToList();
                         List<CustomersOffers> ApplayedOffer = null;
-                        if (bookednumber != null)
+                        //if (bookednumber != null)
                             ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID /*&& x.BookedNumberId == bookednumber.ID*/).ToList();
 
                         List<PromoForLater> BTLPromotion = db.PromoForLater.Where(x => x.RegID == RegID /*&& x.BookedNumberID == bookednumber.ID*/ && x.IsReserved == true).ToList();

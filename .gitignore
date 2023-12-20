@@ -210,3 +210,4 @@ FakesAssemblies/
 /LP.WSC.Micro.CheckExistingEmail/Service References/SREServices
 /LP.WSC.DataAccess
 /LP.WSC.Micro.GetPlans.API.v6/GetPlans.cs
+/LP.WSC.Core/SessionsManagement/ParameterInspection.cs
