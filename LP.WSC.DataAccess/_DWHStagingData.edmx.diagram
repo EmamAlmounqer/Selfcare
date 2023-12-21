@@ -4,30 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="261f84edce6c45228febda112ff5efdf" Name="Diagram1" >
-        <EntityTypeShape EntityType="DWHStagingDataModel.adjustment_details" Width="1.875" PointX="4.75" PointY="0.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.call_details" Width="1.5" PointX="0.75" PointY="5.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.call_details_Freindi" Width="1.5" PointX="2.75" PointY="5.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.call_details_staging" Width="1.5" PointX="4.75" PointY="5.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.call_details_Staging_Freindi" Width="1.5" PointX="6.75" PointY="0.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.CallsIndex" Width="1.5" PointX="8.75" PointY="0.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.counter_record" Width="1.5" PointX="8.75" PointY="3.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.DailyCustomerComsumption" Width="1.5" PointX="6.75" PointY="8.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.DailyRoamOutCallsCustomerConsumtion" Width="1.5" PointX="8.75" PointY="8.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.DataIndex" Width="1.5" PointX="10.75" PointY="0.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.event_details" Width="1.5" PointX="10.75" PointY="3.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.pads_details" Width="1.5" PointX="10.75" PointY="9.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.pads_details_old" Width="1.5" PointX="12.75" PointY="0.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.sms_details" Width="1.5" PointX="12.75" PointY="8.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.SMSIndex" Width="1.5" PointX="0.75" PointY="13.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.CallZones" Width="1.5" PointX="2.75" PointY="13.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.lastDaysPadsDeatils" Width="1.5" PointX="4.75" PointY="13.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.simbox" Width="1.5" PointX="6.75" PointY="13.75" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.CNCounterOfRetry" Width="1.5" PointX="15.375" PointY="1.125" />
-        <EntityTypeShape EntityType="DWHStagingDataModel.ContactNumberValidation" Width="1.5" PointX="17.625" PointY="1" />
-        <AssociationConnector Association="DWHStagingDataModel.FK_CNCounterOfRetry_CNCounterOfRetry" />
-        <AssociationConnector Association="DWHStagingDataModel.FK_ContactNumberValidation_CNCounterOfRetry" />
-      </Diagram>
+      <Diagram DiagramId="261f84edce6c45228febda112ff5efdf" Name="Diagram1" />
     </edmx:Diagrams>
   </edmx:Designer>
 </edmx:Edmx>

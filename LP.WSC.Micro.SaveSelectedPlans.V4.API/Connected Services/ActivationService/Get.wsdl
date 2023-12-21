@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:i0="http://schemas.microsoft.com/ws/2005/02/mex/bindings" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="Get" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import namespace="http://schemas.microsoft.com/ws/2005/02/mex/bindings" location="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?wsdl=wsdl0" />
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Virgin.Activation.DataContract" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IGet_AccountBalance_InputMessage">
+    <wsdl:part name="parameters" element="tns:AccountBalance" />
+  </wsdl:message>
+  <wsdl:message name="IGet_AccountBalance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AccountBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IGet_IDTypeList_InputMessage">
+    <wsdl:part name="parameters" element="tns:IDTypeList" />
+  </wsdl:message>
+  <wsdl:message name="IGet_IDTypeList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IDTypeListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IGet_GenderList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GenderList" />
+  </wsdl:message>
+  <wsdl:message name="IGet_GenderList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GenderListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IGet_ActivationDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivationDetails" />
+  </wsdl:message>
+  <wsdl:message name="IGet_ActivationDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivationDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IGet_SubscriptionTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:SubscriptionTypes" />
+  </wsdl:message>
+  <wsdl:message name="IGet_SubscriptionTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SubscriptionTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IGet_ActivationDetailsByMSISDN_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivationDetailsByMSISDN" />
+  </wsdl:message>
+  <wsdl:message name="IGet_ActivationDetailsByMSISDN_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivationDetailsByMSISDNResponse" />
+  </wsdl:message>
+  <wsdl:message name="IGet_ActivationDetailsByNobillAccountNo_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivationDetailsByNobillAccountNo" />
+  </wsdl:message>
+  <wsdl:message name="IGet_ActivationDetailsByNobillAccountNo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivationDetailsByNobillAccountNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IGet_ActivationDetailsByNobillCustomerId_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivationDetailsByNobillCustomerId" />
+  </wsdl:message>
+  <wsdl:message name="IGet_ActivationDetailsByNobillCustomerId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivationDetailsByNobillCustomerIdResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IGet">
+    <wsdl:operation name="AccountBalance">
+      <wsdl:input wsaw:Action="http://tempuri.org/IGet/AccountBalance" message="tns:IGet_AccountBalance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IGet/AccountBalanceResponse" message="tns:IGet_AccountBalance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IDTypeList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IGet/IDTypeList" message="tns:IGet_IDTypeList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IGet/IDTypeListResponse" message="tns:IGet_IDTypeList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GenderList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IGet/GenderList" message="tns:IGet_GenderList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IGet/GenderListResponse" message="tns:IGet_GenderList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivationDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IGet/ActivationDetails" message="tns:IGet_ActivationDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IGet/ActivationDetailsResponse" message="tns:IGet_ActivationDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SubscriptionTypes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IGet/SubscriptionTypes" message="tns:IGet_SubscriptionTypes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IGet/SubscriptionTypesResponse" message="tns:IGet_SubscriptionTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivationDetailsByMSISDN">
+      <wsdl:input wsaw:Action="http://tempuri.org/IGet/ActivationDetailsByMSISDN" message="tns:IGet_ActivationDetailsByMSISDN_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IGet/ActivationDetailsByMSISDNResponse" message="tns:IGet_ActivationDetailsByMSISDN_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivationDetailsByNobillAccountNo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IGet/ActivationDetailsByNobillAccountNo" message="tns:IGet_ActivationDetailsByNobillAccountNo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IGet/ActivationDetailsByNobillAccountNoResponse" message="tns:IGet_ActivationDetailsByNobillAccountNo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivationDetailsByNobillCustomerId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IGet/ActivationDetailsByNobillCustomerId" message="tns:IGet_ActivationDetailsByNobillCustomerId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IGet/ActivationDetailsByNobillCustomerIdResponse" message="tns:IGet_ActivationDetailsByNobillCustomerId_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IGet" type="tns:IGet">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="AccountBalance">
+      <soap:operation soapAction="http://tempuri.org/IGet/AccountBalance" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IDTypeList">
+      <soap:operation soapAction="http://tempuri.org/IGet/IDTypeList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenderList">
+      <soap:operation soapAction="http://tempuri.org/IGet/GenderList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivationDetails">
+      <soap:operation soapAction="http://tempuri.org/IGet/ActivationDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubscriptionTypes">
+      <soap:operation soapAction="http://tempuri.org/IGet/SubscriptionTypes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivationDetailsByMSISDN">
+      <soap:operation soapAction="http://tempuri.org/IGet/ActivationDetailsByMSISDN" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivationDetailsByNobillAccountNo">
+      <soap:operation soapAction="http://tempuri.org/IGet/ActivationDetailsByNobillAccountNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivationDetailsByNobillCustomerId">
+      <soap:operation soapAction="http://tempuri.org/IGet/ActivationDetailsByNobillCustomerId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Get">
+    <wsdl:port name="BasicHttpBinding_IGet" binding="tns:BasicHttpBinding_IGet">
+      <soap:address location="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc" />
+    </wsdl:port>
+    <wsdl:port name="MetadataExchangeHttpBinding_IGet" binding="i0:MetadataExchangeHttpBinding_IGet">
+      <soap12:address location="http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc/mex" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>http://10.1.132.50/UAT.OneCode.Activation.Core/Get.svc/mex</wsa10:Address>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

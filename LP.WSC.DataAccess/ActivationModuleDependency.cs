@@ -22,7 +22,7 @@ namespace LP.WSC.DataAccess
         public int ModuleFulfuilmentsID { get; set; }
         public int DialogueId { get; set; }
     
-        public virtual ModuleDialogues ModuleDialogues { get; set; }
         public virtual ActivationModuleFulfuilments ActivationModuleFulfuilments { get; set; }
+        public virtual ModuleDialogues ModuleDialogues { get; set; }
     }
 }

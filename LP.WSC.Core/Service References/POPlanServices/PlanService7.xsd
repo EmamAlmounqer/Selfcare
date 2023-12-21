@@ -188,6 +188,7 @@
       <xs:enumeration value="SwitchBuyThroughContent" />
       <xs:enumeration value="MoveToPAYG" />
       <xs:enumeration value="RenewRenewablePromotion" />
+      <xs:enumeration value="Rollover" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
@@ -256,6 +257,7 @@
       <xs:element minOccurs="0" name="DiscountPercent" type="xs:decimal" />
       <xs:element minOccurs="0" name="Discounts" nillable="true" type="tns:ArrayOfPlanPriceDiscount" />
       <xs:element minOccurs="0" name="IsEnabled" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsSmartBundle" type="xs:boolean" />
       <xs:element minOccurs="0" name="MonthlyNetCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="NetCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="NetCostVATExc" type="xs:decimal" />
@@ -958,6 +960,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="Rollover">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">16</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceChargingType" nillable="true" type="tns:eServiceChargingType" />
@@ -1184,6 +1193,20 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">32</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Cricket">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">33</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="STARZPLAY_FR">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">34</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>

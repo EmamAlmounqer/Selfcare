@@ -12,6 +12,7 @@ using LP.WSC.Core.ITgmaDMSIntegration;
 using LP.WSC.Core.CRMIntegration;
 using System.Text.RegularExpressions;
 using System.Globalization;
+using Microsoft.SqlServer.Server;
 
 namespace LP.WSC.Micro.UserIdentity.API
 {
@@ -51,7 +52,6 @@ namespace LP.WSC.Micro.UserIdentity.API
                     Result.Response = (new ValidationMsg())[ResponseCode.InvalidNationalityID].Result;
                     return Result;
                 }
-
 
                 //if (string.IsNullOrEmpty(Signature))
                 //{

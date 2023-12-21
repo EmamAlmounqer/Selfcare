@@ -64,7 +64,7 @@
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core">
-      <HintPath>..\..\..\..\Documents\Dlls\Swashbuckle.Core.dll</HintPath>
+      <HintPath>..\External\Dlls\Swashbuckle.Core.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Net.Http" />
@@ -183,10 +183,6 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
-      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
-      <Name>LP.WSC.DataAccess</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.GetPreDefinedBundle\LP.WSC.Micro.DataContract.GetPreDefinedBundle.csproj">
       <Project>{83caa408-c101-4ebd-9683-a39a8657ffba}</Project>
       <Name>LP.WSC.Micro.DataContract.GetPreDefinedBundle</Name>
@@ -288,7 +284,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>58474</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.GetPreDefinedBundle.V2.API</IISUrl>
+          <IISUrl>http://localhost:60059</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

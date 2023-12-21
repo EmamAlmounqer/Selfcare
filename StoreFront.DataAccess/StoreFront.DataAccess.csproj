@@ -74,6 +74,9 @@
     <Compile Include="ChannelsConfiguration.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ChannelShapeAssociation.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="CTAValues.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>

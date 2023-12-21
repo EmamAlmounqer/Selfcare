@@ -4,61 +4,163 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="DWHStagingDataModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
-        <EntityType Name="CNCounterOfRetry">
-          <Key>
-            <PropertyRef Name="RegId" />
-          </Key>
-          <Property Name="RegId" Type="int" Nullable="false" />
-          <Property Name="CountOfRetry" Type="int" />
-        </EntityType>
-        <EntityType Name="ContactNumberValidation">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="RegId" Type="int" Nullable="false" />
-          <Property Name="ContactNumber" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="IsValid" Type="bit" />
-          <Property Name="SubmitTime" Type="datetime" />
-          <Property Name="OTPVerificationDone" Type="bit" Nullable="false" />
-        </EntityType>
-        <Association Name="FK_CNCounterOfRetry_CNCounterOfRetry">
-          <End Role="CNCounterOfRetry" Type="Self.CNCounterOfRetry" Multiplicity="1" />
-          <End Role="CNCounterOfRetry1" Type="Self.CNCounterOfRetry" Multiplicity="0..1" />
-          <ReferentialConstraint>
-            <Principal Role="CNCounterOfRetry">
-              <PropertyRef Name="RegId" />
-            </Principal>
-            <Dependent Role="CNCounterOfRetry1">
-              <PropertyRef Name="RegId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_ContactNumberValidation_CNCounterOfRetry">
-          <End Role="CNCounterOfRetry" Type="Self.CNCounterOfRetry" Multiplicity="1" />
-          <End Role="ContactNumberValidation" Type="Self.ContactNumberValidation" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CNCounterOfRetry">
-              <PropertyRef Name="RegId" />
-            </Principal>
-            <Dependent Role="ContactNumberValidation">
-              <PropertyRef Name="RegId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityContainer Name="DWHStagingDataModelStoreContainer">
-          <EntitySet Name="CNCounterOfRetry" EntityType="Self.CNCounterOfRetry" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="ContactNumberValidation" EntityType="Self.ContactNumberValidation" Schema="dbo" store:Type="Tables" />
-          <AssociationSet Name="FK_CNCounterOfRetry_CNCounterOfRetry" Association="Self.FK_CNCounterOfRetry_CNCounterOfRetry">
-            <End Role="CNCounterOfRetry" EntitySet="CNCounterOfRetry" />
-            <End Role="CNCounterOfRetry1" EntitySet="CNCounterOfRetry" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ContactNumberValidation_CNCounterOfRetry" Association="Self.FK_ContactNumberValidation_CNCounterOfRetry">
-            <End Role="CNCounterOfRetry" EntitySet="CNCounterOfRetry" />
-            <End Role="ContactNumberValidation" EntitySet="ContactNumberValidation" />
-          </AssociationSet>
-        </EntityContainer>
+    <Schema Namespace="DWHStagingDataModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="BlockSubscriber" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="GetAdjustmentDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetCallHistory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+          <Parameter Name="ServiceType" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="GetCounterNames" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetDataUsage" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetDataUsage_Bkp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetDataUsage_Cursor" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetDataUsage_Test" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetEventCharges" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetInternationalCalls" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetInternationalCalls_Bkp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetInternationalCalls_Test" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetInternationalSMS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetInternationalSMS_Bkp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetLocalCalls" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetLocalCalls_Bkp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetLocalCallsNumberChange" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="date" Mode="In" />
+          <Parameter Name="toDate" Type="date" Mode="In" />
+        </Function>
+        <Function Name="GetNationalSMS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetNationalSMS_Bkp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetNumberChangeHistory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="msisdn" Type="varchar" MaxLength="15" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="GetRoamInCalls" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetRoamInCalls_Bkp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetRoamingDataUsage" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetRoamingDataUsage_Bkp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetRoamingSMS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetRoamingSMS_bkp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetRoamOutCalls" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetRoamOutCalls_Bkp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetSMSHistory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+          <Parameter Name="ServiceType" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="GetVoucherRefills" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <EntityContainer Name="DWHStagingDataModelStoreContainer" />
       </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
@@ -79,6 +181,11 @@
             <Parameter Name="toDate" Mode="In" Type="DateTime" />
           </FunctionImport>
           <FunctionImport Name="GetInternationalCalls" ReturnType="Collection(DWHStagingDataModel.GetInternationalCalls_Result)">
+            <Parameter Name="msisdn" Mode="In" Type="String" />
+            <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+            <Parameter Name="toDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="GetInternationalSMS" ReturnType="Collection(DWHStagingDataModel.GetInternationalSMS_Result)">
             <Parameter Name="msisdn" Mode="In" Type="String" />
             <Parameter Name="fromDate" Mode="In" Type="DateTime" />
             <Parameter Name="toDate" Mode="In" Type="DateTime" />
@@ -145,34 +252,6 @@
             <Parameter Name="fromDate" Mode="In" Type="DateTime" />
             <Parameter Name="toDate" Mode="In" Type="DateTime" />
           </FunctionImport>
-          <FunctionImport Name="GetNationalSMS_Backup">
-            <Parameter Name="msisdn" Mode="In" Type="String" />
-            <Parameter Name="fromDate" Mode="In" Type="DateTime" />
-            <Parameter Name="toDate" Mode="In" Type="DateTime" />
-          </FunctionImport>
-          <FunctionImport Name="GetNationalSMS_Backup_1">
-            <Parameter Name="msisdn" Mode="In" Type="String" />
-            <Parameter Name="fromDate" Mode="In" Type="DateTime" />
-            <Parameter Name="toDate" Mode="In" Type="DateTime" />
-          </FunctionImport>
-          <EntitySet Name="adjustment_details" EntityType="DWHStagingDataModel.adjustment_details" />
-          <EntitySet Name="call_details" EntityType="DWHStagingDataModel.call_details" />
-          <EntitySet Name="call_details_Freindi" EntityType="DWHStagingDataModel.call_details_Freindi" />
-          <EntitySet Name="call_details_staging" EntityType="DWHStagingDataModel.call_details_staging" />
-          <EntitySet Name="call_details_Staging_Freindi" EntityType="DWHStagingDataModel.call_details_Staging_Freindi" />
-          <EntitySet Name="CallsIndex" EntityType="DWHStagingDataModel.CallsIndex" />
-          <EntitySet Name="counter_record" EntityType="DWHStagingDataModel.counter_record" />
-          <EntitySet Name="DailyCustomerComsumption" EntityType="DWHStagingDataModel.DailyCustomerComsumption" />
-          <EntitySet Name="DailyRoamOutCallsCustomerConsumtion" EntityType="DWHStagingDataModel.DailyRoamOutCallsCustomerConsumtion" />
-          <EntitySet Name="DataIndex" EntityType="DWHStagingDataModel.DataIndex" />
-          <EntitySet Name="event_details" EntityType="DWHStagingDataModel.event_details" />
-          <EntitySet Name="pads_details" EntityType="DWHStagingDataModel.pads_details" />
-          <EntitySet Name="pads_details_old" EntityType="DWHStagingDataModel.pads_details_old" />
-          <EntitySet Name="sms_details" EntityType="DWHStagingDataModel.sms_details" />
-          <EntitySet Name="SMSIndex" EntityType="DWHStagingDataModel.SMSIndex" />
-          <EntitySet Name="CallZones" EntityType="DWHStagingDataModel.CallZones" />
-          <EntitySet Name="lastDaysPadsDeatils" EntityType="DWHStagingDataModel.lastDaysPadsDeatils" />
-          <EntitySet Name="simbox" EntityType="DWHStagingDataModel.simbox" />
           <FunctionImport Name="GetCounterNames" ReturnType="Collection(DWHStagingDataModel.GetCounterNames_Result)">
             <Parameter Name="msisdn" Mode="In" Type="String" />
             <Parameter Name="fromDate" Mode="In" Type="DateTime" />
@@ -238,21 +317,6 @@
             <Parameter Name="fromDate" Mode="In" Type="DateTime" />
             <Parameter Name="toDate" Mode="In" Type="DateTime" />
           </FunctionImport>
-          <FunctionImport Name="GetInternationalSMS">
-            <Parameter Name="msisdn" Mode="In" Type="String" />
-            <Parameter Name="fromDate" Mode="In" Type="DateTime" />
-            <Parameter Name="toDate" Mode="In" Type="DateTime" />
-          </FunctionImport>
-          <EntitySet Name="CNCounterOfRetry" EntityType="DWHStagingDataModel.CNCounterOfRetry" />
-          <EntitySet Name="ContactNumberValidation" EntityType="DWHStagingDataModel.ContactNumberValidation" />
-          <AssociationSet Name="FK_CNCounterOfRetry_CNCounterOfRetry" Association="DWHStagingDataModel.FK_CNCounterOfRetry_CNCounterOfRetry">
-            <End Role="CNCounterOfRetry" EntitySet="CNCounterOfRetry" />
-            <End Role="CNCounterOfRetry1" EntitySet="CNCounterOfRetry" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ContactNumberValidation_CNCounterOfRetry" Association="DWHStagingDataModel.FK_ContactNumberValidation_CNCounterOfRetry">
-            <End Role="CNCounterOfRetry" EntitySet="CNCounterOfRetry" />
-            <End Role="ContactNumberValidation" EntitySet="ContactNumberValidation" />
-          </AssociationSet>
         </EntityContainer>
         <ComplexType Name="GetDataUsage_Result">
           <Property Type="Int32" Name="ID" Nullable="false" />
@@ -335,7 +399,6 @@
           <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
           <Property Type="Int32" Name="CallZone" Nullable="true" />
           <Property Type="String" Name="countertypename" Nullable="false" />
-          <Property Type="Int32" Name="SMS" Nullable="false" />
         </ComplexType>
         <ComplexType Name="GetLocalCalls_Result">
           <Property Type="Int32" Name="ID" Nullable="false" />
@@ -418,7 +481,6 @@
           <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
           <Property Type="Int32" Name="CallZone" Nullable="true" />
           <Property Type="String" Name="countertypename" Nullable="false" />
-          <Property Type="Int32" Name="SMS" Nullable="false" />
         </ComplexType>
         <ComplexType Name="GetRoamInCalls_Result">
           <Property Type="Int32" Name="ID" Nullable="false" />
@@ -624,412 +686,6 @@
           <Property Type="String" Name="serialno" Nullable="true" MaxLength="100" />
           <Property Type="String" Name="msisdn" Nullable="true" MaxLength="50" />
         </ComplexType>
-        <EntityType Name="adjustment_details">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="adjustmenttype" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="adjustment_reason" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="reasonproductname" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="additional_info" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="admin_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="accessmethod" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="vouchertype" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="serialno" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="msisdn" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="call_details">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="calltype" Type="Int32" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="localtimestamp" Type="DateTime" Precision="3" />
-          <Property Name="timezoneid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ano" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="bno" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="cno" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="imsi" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="duration" Type="Int32" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="orig_zone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="term_zone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="tariff" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="disconnectreason" Type="Int32" />
-          <Property Name="location" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="mobilecountrycode" Type="Int32" />
-          <Property Name="mobilenetworkcode" Type="Int32" />
-          <Property Name="locationareacode" Type="Int32" />
-          <Property Name="cellidentity" Type="Int32" />
-          <Property Name="other_party_service_provider_id" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="deviation_keys" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ff_flag" Type="Boolean" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="usedcountervaluesamount" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="CallZone" Type="Int32" />
-          <Property Name="taxamount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="accountnum" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
-          <Property Name="countertypename" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="call_details_Freindi">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="calltype" Type="Int32" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="localtimestamp" Type="DateTime" Precision="3" />
-          <Property Name="timezoneid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ano" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="bno" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="cno" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="imsi" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="duration" Type="Int32" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="orig_zone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="term_zone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="tariff" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="disconnectreason" Type="Int32" />
-          <Property Name="location" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="mobilecountrycode" Type="Int32" />
-          <Property Name="mobilenetworkcode" Type="Int32" />
-          <Property Name="locationareacode" Type="Int32" />
-          <Property Name="cellidentity" Type="Int32" />
-          <Property Name="other_party_service_provider_id" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="deviation_keys" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ff_flag" Type="Boolean" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="usedcountervaluesamount" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="CallZone" Type="Int32" />
-          <Property Name="taxamount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="accountnum" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
-          <Property Name="countertypename" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="call_details_staging">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="calltype" Type="Int32" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="localtimestamp" Type="DateTime" Precision="3" />
-          <Property Name="timezoneid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ano" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="bno" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="cno" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="imsi" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="duration" Type="Int32" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="orig_zone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="term_zone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="tariff" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="disconnectreason" Type="Int32" />
-          <Property Name="location" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="mobilecountrycode" Type="Int32" />
-          <Property Name="mobilenetworkcode" Type="Int32" />
-          <Property Name="locationareacode" Type="Int32" />
-          <Property Name="cellidentity" Type="Int32" />
-          <Property Name="other_party_service_provider_id" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="deviation_keys" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ff_flag" Type="Boolean" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="usedcountervaluesamount" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="CallZone" Type="Int32" />
-          <Property Name="taxamount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="accountnum" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
-          <Property Name="countertypename" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="call_details_Staging_Freindi">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="calltype" Type="Int32" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="localtimestamp" Type="DateTime" Precision="3" />
-          <Property Name="timezoneid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ano" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="bno" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="cno" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="imsi" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="duration" Type="Int32" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="orig_zone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="term_zone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="tariff" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="disconnectreason" Type="Int32" />
-          <Property Name="location" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="mobilecountrycode" Type="Int32" />
-          <Property Name="mobilenetworkcode" Type="Int32" />
-          <Property Name="locationareacode" Type="Int32" />
-          <Property Name="cellidentity" Type="Int32" />
-          <Property Name="other_party_service_provider_id" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="deviation_keys" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ff_flag" Type="Boolean" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="usedcountervaluesamount" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="CallZone" Type="Int32" />
-          <Property Name="taxamount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="accountnum" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
-          <Property Name="countertypename" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="CallsIndex">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" />
-          <Property Name="Date" Type="DateTime" Nullable="false" Precision="0" />
-        </EntityType>
-        <EntityType Name="counter_record">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="countertype" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="productname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="adjustmentvalue" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="valuetype" Type="Int32" />
-          <Property Name="servicenum" Type="Int32" />
-          <Property Name="servicename" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="serviceproductname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="counterservicekey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="msisdn" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="imsi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="counter_callingcardnumberseries" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="counter_callingcardserialno" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="postvalue" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="parentinternalreferenceid" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="SeqNo" Type="Int64" />
-        </EntityType>
-        <EntityType Name="DailyCustomerComsumption">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="AccountNo" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
-          <Property Name="MSISDN" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
-          <Property Name="DataKB" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
-          <Property Name="LocalCallsSeconds" Type="Decimal" Nullable="false" Precision="10" Scale="0" />
-          <Property Name="InternationalCallsSeconds" Type="Decimal" Nullable="false" Precision="10" Scale="0" />
-          <Property Name="LocalSMSCount" Type="Decimal" Nullable="false" Precision="10" Scale="0" />
-          <Property Name="InternationalSMSCount" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="RoamingDataKB" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
-          <Property Name="OutboundRoamingCallsSeconds" Type="Decimal" Nullable="false" Precision="10" Scale="0" />
-          <Property Name="InboundRoamingCallsSeconds" Type="Decimal" Nullable="false" Precision="10" Scale="0" />
-          <Property Name="RoamingSMSCount" Type="Decimal" Nullable="false" Precision="10" Scale="0" />
-          <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="0" />
-        </EntityType>
-        <EntityType Name="DailyRoamOutCallsCustomerConsumtion">
-          <Key>
-            <PropertyRef Name="id" />
-          </Key>
-          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="localtimestamp" Type="DateTime" Precision="0" />
-          <Property Name="ano" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="duration" Type="Int32" />
-          <Property Name="amount" Type="Decimal" Precision="38" Scale="3" />
-          <Property Name="taxamount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="countertypename" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="DataIndex">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" />
-          <Property Name="Date" Type="DateTime" Nullable="false" Precision="0" />
-        </EntityType>
-        <EntityType Name="event_details">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="eventid" Type="Int32" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="localtimestamp" Type="DateTime" Precision="3" />
-          <Property Name="timezoneid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ano" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="imsi" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="orig_zone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="tariff" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="additional_info" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="location" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="deviation_keys" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="additionalinfo2" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="additionalinfo3" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="pads_details">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="calltype" Type="Int32" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="localtimestamp" Type="DateTime" Precision="3" />
-          <Property Name="timezoneid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ano" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="imsi" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="serviceid" Type="Int32" />
-          <Property Name="duration" Type="Int32" />
-          <Property Name="usedquota" Type="Int64" />
-          <Property Name="quotaunit" Type="Int32" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="orig_zone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="tariff" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="sgsnaddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="mobilecountrycode" Type="Int32" />
-          <Property Name="mobilenetworkcode" Type="Int32" />
-          <Property Name="locationareacode" Type="Int32" />
-          <Property Name="cellidentity" Type="Int32" />
-          <Property Name="deviation_keys" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="additional_info" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="additionalinfo2" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="additionalinfo3" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="CallZone" Type="Int32" />
-          <Property Name="usedcounterdetails" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="taxamount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="accountnum" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
-          <Property Name="countertypename" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="pads_details_old">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="calltype" Type="Int32" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="localtimestamp" Type="DateTime" Precision="3" />
-          <Property Name="timezoneid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ano" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="imsi" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="serviceid" Type="Int32" />
-          <Property Name="duration" Type="Int32" />
-          <Property Name="usedquota" Type="Int64" />
-          <Property Name="quotaunit" Type="Int32" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="orig_zone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="tariff" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="sgsnaddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="mobilecountrycode" Type="Int32" />
-          <Property Name="mobilenetworkcode" Type="Int32" />
-          <Property Name="locationareacode" Type="Int32" />
-          <Property Name="cellidentity" Type="Int32" />
-          <Property Name="deviation_keys" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="additional_info" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="additionalinfo2" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="additionalinfo3" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="CallZone" Type="Int32" />
-          <Property Name="usedcounterdetails" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="taxamount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="accountnum" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
-          <Property Name="countertypename" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="sms_details">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="calltype" Type="Int32" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="localtimestamp" Type="DateTime" Precision="3" />
-          <Property Name="timezoneid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ano" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="bno" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="imsi" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="orig_zone" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="term_zone" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="tariff" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="location" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="other_party_service_provider_id" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="deviation_keys" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ff_flag" Type="Boolean" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="usedcountervaluesamount" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="CallZone" Type="Int32" />
-          <Property Name="taxamount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="accountnum" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
-          <Property Name="countertypename" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="SMSIndex">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" />
-          <Property Name="Date" Type="DateTime" Nullable="false" Precision="0" />
-        </EntityType>
-        <EntityType Name="CallZones">
-          <Key>
-            <PropertyRef Name="Id" />
-            <PropertyRef Name="Zone" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" />
-          <Property Name="Zone" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="lastDaysPadsDeatils">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="internalreferenceid" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="calltype" Type="Int32" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="localtimestamp" Type="DateTime" Precision="3" />
-          <Property Name="timezoneid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ano" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="imsi" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="serviceid" Type="Int32" />
-          <Property Name="duration" Type="Int32" />
-          <Property Name="usedquota" Type="Int64" />
-          <Property Name="quotaunit" Type="Int32" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="orig_zone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="tariff" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="sgsnaddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="mobilecountrycode" Type="Int32" />
-          <Property Name="mobilenetworkcode" Type="Int32" />
-          <Property Name="locationareacode" Type="Int32" />
-          <Property Name="cellidentity" Type="Int32" />
-          <Property Name="deviation_keys" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="additional_info" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="additionalinfo2" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="additionalinfo3" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="CallZone" Type="Int32" />
-          <Property Name="usedcounterdetails" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="taxamount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="accountnum" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
-          <Property Name="countertypename" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="simbox">
-          <Key>
-            <PropertyRef Name="msisdn" />
-            <PropertyRef Name="insert_date" />
-            <PropertyRef Name="week" />
-          </Key>
-          <Property Name="msisdn" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="insert_date" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="week" Type="Boolean" Nullable="false" />
-          <Property Name="delete_date" Type="DateTime" Precision="3" />
-        </EntityType>
         <ComplexType Name="GetCounterNames_Result">
           <Property Type="String" Name="countertypename" Nullable="true" MaxLength="1000" />
           <Property Type="Int32" Name="ServiceType" Nullable="false" />
@@ -1066,78 +722,447 @@
           <Property Type="String" Name="accountnum" Nullable="true" MaxLength="30" />
           <Property Type="String" Name="countertypename" Nullable="true" MaxLength="100" />
         </ComplexType>
-        <EntityType Name="CNCounterOfRetry">
-          <Key>
-            <PropertyRef Name="RegId" />
-          </Key>
-          <Property Name="RegId" Type="Int32" Nullable="false" />
-          <Property Name="CountOfRetry" Type="Int32" />
-          <NavigationProperty Name="CNCounterOfRetry1" Relationship="DWHStagingDataModel.FK_CNCounterOfRetry_CNCounterOfRetry" FromRole="CNCounterOfRetry" ToRole="CNCounterOfRetry1" />
-          <NavigationProperty Name="CNCounterOfRetry2" Relationship="DWHStagingDataModel.FK_CNCounterOfRetry_CNCounterOfRetry" FromRole="CNCounterOfRetry1" ToRole="CNCounterOfRetry" />
-          <NavigationProperty Name="ContactNumberValidation" Relationship="DWHStagingDataModel.FK_ContactNumberValidation_CNCounterOfRetry" FromRole="CNCounterOfRetry" ToRole="ContactNumberValidation" />
-        </EntityType>
-        <EntityType Name="ContactNumberValidation">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="RegId" Type="Int32" Nullable="false" />
-          <Property Name="ContactNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IsValid" Type="Boolean" />
-          <Property Name="SubmitTime" Type="DateTime" Precision="3" />
-          <Property Name="OTPVerificationDone" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="CNCounterOfRetry" Relationship="DWHStagingDataModel.FK_ContactNumberValidation_CNCounterOfRetry" FromRole="ContactNumberValidation" ToRole="CNCounterOfRetry" />
-        </EntityType>
-        <Association Name="FK_CNCounterOfRetry_CNCounterOfRetry">
-          <End Type="DWHStagingDataModel.CNCounterOfRetry" Role="CNCounterOfRetry" Multiplicity="1" />
-          <End Type="DWHStagingDataModel.CNCounterOfRetry" Role="CNCounterOfRetry1" Multiplicity="0..1" />
-          <ReferentialConstraint>
-            <Principal Role="CNCounterOfRetry">
-              <PropertyRef Name="RegId" />
-            </Principal>
-            <Dependent Role="CNCounterOfRetry1">
-              <PropertyRef Name="RegId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_ContactNumberValidation_CNCounterOfRetry">
-          <End Type="DWHStagingDataModel.CNCounterOfRetry" Role="CNCounterOfRetry" Multiplicity="1" />
-          <End Type="DWHStagingDataModel.ContactNumberValidation" Role="ContactNumberValidation" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CNCounterOfRetry">
-              <PropertyRef Name="RegId" />
-            </Principal>
-            <Dependent Role="ContactNumberValidation">
-              <PropertyRef Name="RegId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
         <EntityContainerMapping StorageEntityContainer="DWHStagingDataModelStoreContainer" CdmEntityContainer="DWHStagingDataEntities">
-          <EntitySetMapping Name="CNCounterOfRetry">
-            <EntityTypeMapping TypeName="DWHStagingDataModel.CNCounterOfRetry">
-              <MappingFragment StoreEntitySet="CNCounterOfRetry">
-                <ScalarProperty Name="CountOfRetry" ColumnName="CountOfRetry" />
-                <ScalarProperty Name="RegId" ColumnName="RegId" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="ContactNumberValidation">
-            <EntityTypeMapping TypeName="DWHStagingDataModel.ContactNumberValidation">
-              <MappingFragment StoreEntitySet="ContactNumberValidation">
-                <ScalarProperty Name="OTPVerificationDone" ColumnName="OTPVerificationDone" />
-                <ScalarProperty Name="SubmitTime" ColumnName="SubmitTime" />
-                <ScalarProperty Name="IsValid" ColumnName="IsValid" />
-                <ScalarProperty Name="ContactNumber" ColumnName="ContactNumber" />
-                <ScalarProperty Name="RegId" ColumnName="RegId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
+          <FunctionImportMapping FunctionName="DWHStagingDataModel.Store.GetNumberChangeHistory" FunctionImportName="GetNumberChangeHistory">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetNumberChangeHistory_Result">
+                <ScalarProperty Name="msisdn" ColumnName="msisdn" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="BlockSubscriber" FunctionName="DWHStagingDataModel.Store.BlockSubscriber" />
+          <FunctionImportMapping FunctionImportName="GetDataUsage" FunctionName="DWHStagingDataModel.Store.GetDataUsage">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetDataUsage_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="calltype" ColumnName="calltype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+                <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+                <ScalarProperty Name="ano" ColumnName="ano" />
+                <ScalarProperty Name="imsi" ColumnName="imsi" />
+                <ScalarProperty Name="serviceid" ColumnName="serviceid" />
+                <ScalarProperty Name="duration" ColumnName="duration" />
+                <ScalarProperty Name="usedquota" ColumnName="usedquota" />
+                <ScalarProperty Name="quotaunit" ColumnName="quotaunit" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+                <ScalarProperty Name="tariff" ColumnName="tariff" />
+                <ScalarProperty Name="sgsnaddress" ColumnName="sgsnaddress" />
+                <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
+                <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
+                <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
+                <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
+                <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+                <ScalarProperty Name="additional_info" ColumnName="additional_info" />
+                <ScalarProperty Name="additionalinfo2" ColumnName="additionalinfo2" />
+                <ScalarProperty Name="additionalinfo3" ColumnName="additionalinfo3" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetInternationalCalls" FunctionName="DWHStagingDataModel.Store.GetInternationalCalls">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetInternationalCalls_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="calltype" ColumnName="calltype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+                <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+                <ScalarProperty Name="ano" ColumnName="ano" />
+                <ScalarProperty Name="bno" ColumnName="bno" />
+                <ScalarProperty Name="cno" ColumnName="cno" />
+                <ScalarProperty Name="imsi" ColumnName="imsi" />
+                <ScalarProperty Name="duration" ColumnName="duration" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+                <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+                <ScalarProperty Name="tariff" ColumnName="tariff" />
+                <ScalarProperty Name="disconnectreason" ColumnName="disconnectreason" />
+                <ScalarProperty Name="location" ColumnName="location" />
+                <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
+                <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
+                <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
+                <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
+                <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+                <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+                <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+                <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetInternationalSMS" FunctionName="DWHStagingDataModel.Store.GetInternationalSMS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetInternationalSMS_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="calltype" ColumnName="calltype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+                <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+                <ScalarProperty Name="ano" ColumnName="ano" />
+                <ScalarProperty Name="bno" ColumnName="bno" />
+                <ScalarProperty Name="imsi" ColumnName="imsi" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+                <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+                <ScalarProperty Name="tariff" ColumnName="tariff" />
+                <ScalarProperty Name="location" ColumnName="location" />
+                <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+                <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+                <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+                <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetLocalCalls" FunctionName="DWHStagingDataModel.Store.GetLocalCalls">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetLocalCalls_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="calltype" ColumnName="calltype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+                <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+                <ScalarProperty Name="ano" ColumnName="ano" />
+                <ScalarProperty Name="bno" ColumnName="bno" />
+                <ScalarProperty Name="cno" ColumnName="cno" />
+                <ScalarProperty Name="imsi" ColumnName="imsi" />
+                <ScalarProperty Name="duration" ColumnName="duration" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+                <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+                <ScalarProperty Name="tariff" ColumnName="tariff" />
+                <ScalarProperty Name="disconnectreason" ColumnName="disconnectreason" />
+                <ScalarProperty Name="location" ColumnName="location" />
+                <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
+                <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
+                <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
+                <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
+                <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+                <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+                <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+                <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetLocalCallsNumberChange" FunctionName="DWHStagingDataModel.Store.GetLocalCallsNumberChange">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetLocalCallsNumberChange_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="calltype" ColumnName="calltype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+                <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+                <ScalarProperty Name="ano" ColumnName="ano" />
+                <ScalarProperty Name="bno" ColumnName="bno" />
+                <ScalarProperty Name="cno" ColumnName="cno" />
+                <ScalarProperty Name="imsi" ColumnName="imsi" />
+                <ScalarProperty Name="duration" ColumnName="duration" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+                <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+                <ScalarProperty Name="tariff" ColumnName="tariff" />
+                <ScalarProperty Name="disconnectreason" ColumnName="disconnectreason" />
+                <ScalarProperty Name="location" ColumnName="location" />
+                <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
+                <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
+                <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
+                <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
+                <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+                <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+                <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+                <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetNationalSMS" FunctionName="DWHStagingDataModel.Store.GetNationalSMS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetNationalSMS_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="calltype" ColumnName="calltype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+                <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+                <ScalarProperty Name="ano" ColumnName="ano" />
+                <ScalarProperty Name="bno" ColumnName="bno" />
+                <ScalarProperty Name="imsi" ColumnName="imsi" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+                <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+                <ScalarProperty Name="tariff" ColumnName="tariff" />
+                <ScalarProperty Name="location" ColumnName="location" />
+                <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+                <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+                <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+                <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetRoamInCalls" FunctionName="DWHStagingDataModel.Store.GetRoamInCalls">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetRoamInCalls_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="calltype" ColumnName="calltype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+                <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+                <ScalarProperty Name="ano" ColumnName="ano" />
+                <ScalarProperty Name="bno" ColumnName="bno" />
+                <ScalarProperty Name="cno" ColumnName="cno" />
+                <ScalarProperty Name="imsi" ColumnName="imsi" />
+                <ScalarProperty Name="duration" ColumnName="duration" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+                <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+                <ScalarProperty Name="tariff" ColumnName="tariff" />
+                <ScalarProperty Name="disconnectreason" ColumnName="disconnectreason" />
+                <ScalarProperty Name="location" ColumnName="location" />
+                <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
+                <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
+                <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
+                <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
+                <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+                <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+                <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+                <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetRoamingDataUsage" FunctionName="DWHStagingDataModel.Store.GetRoamingDataUsage">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetRoamingDataUsage_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="calltype" ColumnName="calltype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+                <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+                <ScalarProperty Name="ano" ColumnName="ano" />
+                <ScalarProperty Name="imsi" ColumnName="imsi" />
+                <ScalarProperty Name="serviceid" ColumnName="serviceid" />
+                <ScalarProperty Name="duration" ColumnName="duration" />
+                <ScalarProperty Name="usedquota" ColumnName="usedquota" />
+                <ScalarProperty Name="quotaunit" ColumnName="quotaunit" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+                <ScalarProperty Name="tariff" ColumnName="tariff" />
+                <ScalarProperty Name="sgsnaddress" ColumnName="sgsnaddress" />
+                <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
+                <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
+                <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
+                <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
+                <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+                <ScalarProperty Name="additional_info" ColumnName="additional_info" />
+                <ScalarProperty Name="additionalinfo2" ColumnName="additionalinfo2" />
+                <ScalarProperty Name="additionalinfo3" ColumnName="additionalinfo3" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetRoamingSMS" FunctionName="DWHStagingDataModel.Store.GetRoamingSMS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetRoamingSMS_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="calltype" ColumnName="calltype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+                <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+                <ScalarProperty Name="ano" ColumnName="ano" />
+                <ScalarProperty Name="bno" ColumnName="bno" />
+                <ScalarProperty Name="imsi" ColumnName="imsi" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+                <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+                <ScalarProperty Name="tariff" ColumnName="tariff" />
+                <ScalarProperty Name="location" ColumnName="location" />
+                <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+                <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+                <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+                <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetRoamOutCalls" FunctionName="DWHStagingDataModel.Store.GetRoamOutCalls">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetRoamOutCalls_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="calltype" ColumnName="calltype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+                <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+                <ScalarProperty Name="ano" ColumnName="ano" />
+                <ScalarProperty Name="bno" ColumnName="bno" />
+                <ScalarProperty Name="cno" ColumnName="cno" />
+                <ScalarProperty Name="imsi" ColumnName="imsi" />
+                <ScalarProperty Name="duration" ColumnName="duration" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+                <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+                <ScalarProperty Name="tariff" ColumnName="tariff" />
+                <ScalarProperty Name="disconnectreason" ColumnName="disconnectreason" />
+                <ScalarProperty Name="location" ColumnName="location" />
+                <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
+                <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
+                <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
+                <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
+                <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+                <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+                <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+                <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetCallHistory" FunctionName="DWHStagingDataModel.Store.GetCallHistory" />
+          <FunctionImportMapping FunctionImportName="GetSMSHistory" FunctionName="DWHStagingDataModel.Store.GetSMSHistory" />
+          <FunctionImportMapping FunctionImportName="GetEventCharges" FunctionName="DWHStagingDataModel.Store.GetEventCharges">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetEventCharges_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="eventid" ColumnName="eventid" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+                <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+                <ScalarProperty Name="ano" ColumnName="ano" />
+                <ScalarProperty Name="imsi" ColumnName="imsi" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+                <ScalarProperty Name="tariff" ColumnName="tariff" />
+                <ScalarProperty Name="additional_info" ColumnName="additional_info" />
+                <ScalarProperty Name="location" ColumnName="location" />
+                <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+                <ScalarProperty Name="additionalinfo2" ColumnName="additionalinfo2" />
+                <ScalarProperty Name="additionalinfo3" ColumnName="additionalinfo3" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetVoucherRefills" FunctionName="DWHStagingDataModel.Store.GetVoucherRefills">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetVoucherRefills_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="adjustmenttype" ColumnName="adjustmenttype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="adjustment_reason" ColumnName="adjustment_reason" />
+                <ScalarProperty Name="reasonproductname" ColumnName="reasonproductname" />
+                <ScalarProperty Name="additional_info" ColumnName="additional_info" />
+                <ScalarProperty Name="admin_name" ColumnName="admin_name" />
+                <ScalarProperty Name="accessmethod" ColumnName="accessmethod" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="vouchertype" ColumnName="vouchertype" />
+                <ScalarProperty Name="serialno" ColumnName="serialno" />
+                <ScalarProperty Name="msisdn" ColumnName="msisdn" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetAdjustmentDetails" FunctionName="DWHStagingDataModel.Store.GetAdjustmentDetails">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetAdjustmentDetails_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="adjustmenttype" ColumnName="adjustmenttype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="adjustment_reason" ColumnName="adjustment_reason" />
+                <ScalarProperty Name="reasonproductname" ColumnName="reasonproductname" />
+                <ScalarProperty Name="additional_info" ColumnName="additional_info" />
+                <ScalarProperty Name="admin_name" ColumnName="admin_name" />
+                <ScalarProperty Name="accessmethod" ColumnName="accessmethod" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="vouchertype" ColumnName="vouchertype" />
+                <ScalarProperty Name="serialno" ColumnName="serialno" />
+                <ScalarProperty Name="msisdn" ColumnName="msisdn" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetCounterNames" FunctionName="DWHStagingDataModel.Store.GetCounterNames">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetCounterNames_Result">
+                <ScalarProperty Name="countertypename" ColumnName="countertypename" />
+                <ScalarProperty Name="ServiceType" ColumnName="ServiceType" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetDataUsage_Bkp" FunctionName="DWHStagingDataModel.Store.GetDataUsage_Bkp" />
+          <FunctionImportMapping FunctionImportName="GetDataUsage_Cursor" FunctionName="DWHStagingDataModel.Store.GetDataUsage_Cursor" />
+          <FunctionImportMapping FunctionImportName="GetDataUsage_Test" FunctionName="DWHStagingDataModel.Store.GetDataUsage_Test" />
+          <FunctionImportMapping FunctionImportName="GetInternationalCalls_Bkp" FunctionName="DWHStagingDataModel.Store.GetInternationalCalls_Bkp" />
+          <FunctionImportMapping FunctionImportName="GetInternationalCalls_Test" FunctionName="DWHStagingDataModel.Store.GetInternationalCalls_Test">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetInternationalCalls_Test_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="calltype" ColumnName="calltype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+                <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+                <ScalarProperty Name="ano" ColumnName="ano" />
+                <ScalarProperty Name="bno" ColumnName="bno" />
+                <ScalarProperty Name="cno" ColumnName="cno" />
+                <ScalarProperty Name="imsi" ColumnName="imsi" />
+                <ScalarProperty Name="duration" ColumnName="duration" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+                <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+                <ScalarProperty Name="tariff" ColumnName="tariff" />
+                <ScalarProperty Name="disconnectreason" ColumnName="disconnectreason" />
+                <ScalarProperty Name="location" ColumnName="location" />
+                <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
+                <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
+                <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
+                <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
+                <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+                <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+                <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+                <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+                <ScalarProperty Name="taxamount" ColumnName="taxamount" />
+                <ScalarProperty Name="accountnum" ColumnName="accountnum" />
+                <ScalarProperty Name="countertypename" ColumnName="countertypename" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetInternationalSMS_Bkp" FunctionName="DWHStagingDataModel.Store.GetInternationalSMS_Bkp" />
+          <FunctionImportMapping FunctionImportName="GetLocalCalls_Bkp" FunctionName="DWHStagingDataModel.Store.GetLocalCalls_Bkp" />
+          <FunctionImportMapping FunctionImportName="GetNationalSMS_Bkp" FunctionName="DWHStagingDataModel.Store.GetNationalSMS_Bkp" />
+          <FunctionImportMapping FunctionImportName="GetRoamInCalls_Bkp" FunctionName="DWHStagingDataModel.Store.GetRoamInCalls_Bkp" />
+          <FunctionImportMapping FunctionImportName="GetRoamingDataUsage_Bkp" FunctionName="DWHStagingDataModel.Store.GetRoamingDataUsage_Bkp" />
+          <FunctionImportMapping FunctionImportName="GetRoamingSMS_bkp" FunctionName="DWHStagingDataModel.Store.GetRoamingSMS_bkp" />
+          <FunctionImportMapping FunctionImportName="GetRoamOutCalls_Bkp" FunctionName="DWHStagingDataModel.Store.GetRoamOutCalls_Bkp" />
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

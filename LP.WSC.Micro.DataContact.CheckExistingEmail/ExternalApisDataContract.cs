@@ -279,6 +279,14 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string AccountNo { set; get; }
     }
+    [Serializable]
+    [DataContract]
+    public class VanityDetailListResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<VanityDetail> List { set; get; }
+
+    }
 
     [Serializable]
     [DataContract]
@@ -604,11 +612,11 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public decimal VanityPrice { set; get; }
 
-        //[DataMember]
-        //public decimal DiscountedAmount { set; get; }
+        [DataMember]
+        public decimal DiscountedAmount { set; get; }
 
-        //[DataMember]
-        //public decimal VanityDiscountedPrice { set; get; }
+        [DataMember]
+        public decimal VanityDiscountedPrice { set; get; }
 
         [DataMember]
         public string VanityDesc { set; get; }
@@ -1436,7 +1444,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public int Age { get; set; }
     }
-
+    
     [Serializable]
     [DataContract]
     public class CustomerPromoCodes
@@ -1728,7 +1736,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     [Serializable]
     [DataContract]
-    public class VanityDetails
+    public class VanityDetail
     {
         [DataMember]
         public int ID { get; set; }
@@ -1738,6 +1746,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public decimal Price { get; set; }
+
+        [DataMember]
+        public decimal Discount { get; set; }
     }
 
     [Serializable]

@@ -63,7 +63,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="RestSharp">
-      <HintPath>..\..\..\..\..\Desktop\Dlls\Dlls\RestSharp.dll</HintPath>
+      <HintPath>..\..\External\Dlls\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />

@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.AppRating.API.Controllers
 
         [Route("SubmitUserAction")]
         [HttpPost]
-        public SubmitUserRateResponse SubmitUserRate(string Action)
+        public SubmitUserRateResponse SubmitAction(string Action)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "Action", Action } };
@@ -94,7 +94,7 @@ namespace LP.WSC.Micro.AppRating.API.Controllers
 
         [Route("SubmitUserRate")]
         [HttpPost]
-        public booleanResult SubmitUserRate(string Action, string UserRate = "")
+        public booleanResult SubmitRate(string Action, string UserRate = "")
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "Action", Action }, { "UserRate", UserRate } };

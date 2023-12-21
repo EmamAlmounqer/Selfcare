@@ -173,6 +173,9 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
 
         [DataMember]
         public Price SMSReceivingPrice { get; set; }
+
+        [DataMember]
+        public Price RoamingData { get; set; }
     }
 
     [Serializable]
@@ -471,7 +474,7 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
     [DataContract]
     public class GetCountryRatesV4Response : ReturnResponse
     {
-
+        [DataMember]
         public string CountryCode { get; set; }
         [DataMember]
         public string CountryCodeISO2 { get; set; }
@@ -487,7 +490,7 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
         public Outgoingcallrates OutgoingCallRates { get; set; }
 
         [DataMember]
-        public List<Roamingcallsratesv4> RoamingCallsRates { get; set; }
+        public List<Roamingcallsratesv4> RoamingCallsRatesList { get; set; }
 
         [DataMember]
         public object[] Translations { set; get; }

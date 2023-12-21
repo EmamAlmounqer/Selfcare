@@ -123,7 +123,7 @@
       <HintPath>..\External\Dlls\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="RestSharp">
-      <HintPath>..\LP.WSC.Micro.MarketingAds.API.V1\bin\RestSharp.dll</HintPath>
+      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -226,7 +226,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
-      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
       <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
   </ItemGroup>

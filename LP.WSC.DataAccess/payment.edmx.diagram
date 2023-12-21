@@ -4,10 +4,8 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="aa7e549ad613441aa0fa95f51520862e" Name="Diagram1" ZoomLevel="82">
-        <EntityTypeShape EntityType="PaymentModel.PaymentTransaction" Width="2.625" PointX="0.75" PointY="1.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="PaymentModel.PaymentTransactionsHistory" Width="3.125" PointX="5.25" PointY="3.25" IsExpanded="true" />
-        <AssociationConnector Association="PaymentModel.FK_PaymentTransactionsHistory_PaymentTransactions" ManuallyRouted="false" />
+      <Diagram DiagramId="ec616908a04a45799510e02996f7021f" Name="Diagram1" ZoomLevel="99">
+        <EntityTypeShape EntityType="PaymentModel.PaymentTransaction" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

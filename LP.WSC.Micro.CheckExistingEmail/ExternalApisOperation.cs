@@ -182,7 +182,7 @@ namespace LP.WSC.Micro.ExternalApis
                 CustomerDetailsResponse Response = new CustomerDetailsResponse();
                 ExternalApis ExternalApisObj = new ExternalApis();
                 int responseCode = -1;
-                Response = ExternalApisObj.GetCustomerDetails(Email, out responseCode);
+                Response = ExternalApisObj.GetCustomerDetails(Email, out responseCode); ;
 
                 if (responseCode == 0)
                 {
@@ -2207,7 +2207,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
 
                 //---------------------number details------------
-                Booked_Numbers numbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit ||  x.ReservationStatus == (int)ReservationType.initial));
+                Booked_Numbers numbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                 if (numbersDetails == null)
                 {
                     response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
@@ -2236,11 +2236,12 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
         #endregion
-        public booleanResult ReplaceNumberForMNP(string OldMSISDN, string NewMSISDN, string Email, bool IsPortIn )
+        public booleanResult ReplaceNumberForMNP(string OldMSISDN, string NewMSISDN, string Email, bool IsPortIn)
         {
             booleanResult Response = new booleanResult();
             ExternalApis CheckExistingEmailObj = new ExternalApis();
-            bool result = CheckExistingEmailObj.ReplaceNumberForMNP(OldMSISDN, NewMSISDN, Email, IsPortIn);
+            bool result = false;
+            result = CheckExistingEmailObj.ReplaceNumberForMNP(OldMSISDN, NewMSISDN, Email, IsPortIn);
             Response.Response = result ? (new ValidationMsg())[ResponseCode.Success].Result : (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }

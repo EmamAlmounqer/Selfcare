@@ -162,10 +162,6 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
-      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
-      <Name>LP.WSC.DataAccess</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.Loyalty\LP.WSC.Micro.DataContract.Loyalty.csproj">
       <Project>{1e92ab8e-df25-40fd-b72f-c25f01469878}</Project>
       <Name>LP.WSC.Micro.DataContract.Loyalty</Name>

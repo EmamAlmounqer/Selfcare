@@ -369,9 +369,9 @@ namespace LP.WSC.WindowsHost
         {
             using (WSCEntities db = new WSCEntities())
             {
-                UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == registration.ID);
+                UserSelectedPlan userOldPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == registration.ID);
                 UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(p => p.RegID == registration.ID && p.IsActive);
-                if (userOldPlan != null && usercreditcard == null)
+                if (userOldPlan != null && usercreditcard == null && userOldPlan.IsPlanPaid == false && userOldPlan.ServicePaymentId == null)
                 {
                     db.UserSelectedPlan.Remove(userOldPlan);
                     db.SaveChanges();

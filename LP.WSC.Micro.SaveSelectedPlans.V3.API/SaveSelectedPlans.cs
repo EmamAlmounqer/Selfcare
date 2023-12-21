@@ -319,11 +319,47 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         //planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, isIncludePromotion, out priceResultCode);
 
                         List<OfferListOb> OffersList = new List<OfferListOb>();
-                        if (EnablePreProdOffers)
-                        {
-                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+                        //if (EnablePreProdOffers)
+                        //{
+                        //    List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                        //    List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
 
+                        //    foreach (var Offer in DBOffer)
+                        //    {
+                        //        OfferListOb ObOffer = new OfferListOb()
+                        //        {
+                        //            Id = Offer.Id,
+                        //            PromotionId = Offer.PromotionId,
+                        //            PluginCode = Offer.PluginCode,
+                        //            OfferType = Offer.OfferType,
+                        //            NavigationKey = Offer.NavigationKey,
+                        //            PreRequisite = Offer.PreRequisite,
+                        //            GroupName = Offer.GroupName,
+                        //            IsAdvertising = Offer.IsAdvertising
+                        //        };
+                        //        OffersList.Add(ObOffer);
+                        //    }
+
+                        //    foreach (var Offer in DBOffer_preprod)
+                        //    {
+                        //        OfferListOb ObOffer = new OfferListOb()
+                        //        {
+                        //            Id = Offer.Id,
+                        //            PromotionId = Offer.PromotionId,
+                        //            PluginCode = Offer.PluginCode,
+                        //            OfferType = Offer.OfferType,
+                        //            NavigationKey = Offer.NavigationKey,
+                        //            PreRequisite = Offer.PreRequisite,
+                        //            GroupName = Offer.GroupName,
+                        //            IsAdvertising = Offer.IsAdvertising
+                        //        };
+                        //        OffersList.Add(ObOffer);
+                        //    }
+
+                        //}
+                        //else
+                        //{
+                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
                             foreach (var Offer in DBOffer)
                             {
                                 OfferListOb ObOffer = new OfferListOb()
@@ -339,43 +375,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 };
                                 OffersList.Add(ObOffer);
                             }
-
-                            foreach (var Offer in DBOffer_preprod)
-                            {
-                                OfferListOb ObOffer = new OfferListOb()
-                                {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
-                                };
-                                OffersList.Add(ObOffer);
-                            }
-
-                        }
-                        else
-                        {
-                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                            foreach (var Offer in DBOffer)
-                            {
-                                OfferListOb ObOffer = new OfferListOb()
-                                {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
-                                };
-                                OffersList.Add(ObOffer);
-                            }
-                        }
+                        //}
 
 
 
@@ -384,7 +384,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                         List<PromoCode> PromoCodes = db.PromoCode.ToList();
                         List<CustomersOffers> ApplayedOffer = null;
-                        if (bookednumber != null)
+                        //if (bookednumber != null)
                             ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID /*&& x.BookedNumberId == bookednumber.ID*/).ToList();
 
                         List<PromoForLater> BTLPromotion = db.PromoForLater.Where(x => x.RegID == RegID /*&& x.BookedNumberID == bookednumber.ID*/ && x.IsReserved == true).ToList();
@@ -397,9 +397,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             {
                                 foreach (var promo in ApplayedOffer)
                                 {
-                                    OfferListOb Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == promo.PromotionId /*&& x.PluginCode == promo.PluginCode*/);
+                                    OfferListOb Offerdetails = OffersList.FirstOrDefault(x => x.PromotionId == promo.PromotionId && (x.PluginCode != null && x.PluginCode == promo.PluginCode));
 
-                                    PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now /*&& x.PluginCode == promo.PluginCode*/);
+                                    PromoCode Promodetails = PromoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now && (x.PluginCode != null && x.PluginCode == promo.PluginCode));
                                     var PoPromo = new PromotionRequest();
                                     if (Offerdetails != null)
                                     {
@@ -1525,12 +1525,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             promotionBenefit = client.EvaluatePromotion(ProductCode, Convert.ToInt16(promoDetails.PromoID), promoDetails.PluginCode, null, null, _promotionDetails);
                             if (promotionBenefit != null && promotionBenefit.IsAllowed == true)
                             {
-                                if (promotionBenefit.Name == "VanityPercentDiscount")
+                                if (promotionBenefit.PromotionDTO.Type == "VanityPercentDiscount")
                                 {
                                     return vanity.Price - ((vanity.Price / 100) * Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 
                                 }
-                                else if (promotionBenefit.Name == "VanityAmountDiscount")
+                                else if (promotionBenefit.PromotionDTO.Type == "VanityAmountDiscount")
                                 {
                                     return vanity.Price < Convert.ToDecimal(promotionBenefit.PromotionDTO.Value) ? 0 : vanity.Price - (Convert.ToDecimal(promotionBenefit.PromotionDTO.Value));
 

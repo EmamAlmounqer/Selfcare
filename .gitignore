@@ -209,3 +209,5 @@ FakesAssemblies/
 /LP.WSC.MiddleWare/LP.WSC.Core/Service References/POPlanServices
 /LP.WSC.Micro.CheckExistingEmail/Service References/SREServices
 /LP.WSC.DataAccess
+/LP.WSC.Micro.GetPlans.API.v6/GetPlans.cs
+/LP.WSC.Core/SessionsManagement/ParameterInspection.cs

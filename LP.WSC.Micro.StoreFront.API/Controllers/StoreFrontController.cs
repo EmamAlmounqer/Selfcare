@@ -2,6 +2,7 @@
 using LP.WSC.Micro.StoreFront.DataContract;
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -9,6 +10,7 @@ using System.ServiceModel;
 using System.ServiceModel.Channels;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 using System.Web.Http;
 using VMSA.Common.AuditLog;
 
@@ -20,9 +22,8 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
         [APIResponse(-29, "General error.")]
         [HttpGet]
         [Route("Categories")]
-        public CategoryListResponse CategoryList()
+        public CategoryListResponse CategoryList(string msisdn)
         {
-
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
             CategoryListResponse returnParam = new CategoryListResponse();
@@ -33,7 +34,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                 {
                     using (StoreFrontOperation frontOperation = new StoreFrontOperation())
                     {
-                        CategoryListResponse result = frontOperation.CategoryList();
+                        CategoryListResponse result = frontOperation.CategoryList(msisdn);
                         returnParam = result;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CategoryList");
@@ -171,7 +172,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
         [APIResponse(-29, "General error.")]
         [HttpGet]
         [Route("ChangePlanCards")]
-        public ChangePlanCardsResponse ChangePlanCards()
+        public ChangePlanCardsResponse ChangePlanCards(string msisdn)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -183,7 +184,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                 {
                     using (StoreFrontOperation frontOperation = new StoreFrontOperation())
                     {
-                        returnParam = frontOperation.ChangePlanCards(); 
+                        returnParam = frontOperation.ChangePlanCards(msisdn); 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ChangePlanCards");
 
@@ -246,7 +247,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
         [APIResponse(-29, "General error.")]
         [HttpGet]
         [Route("GetSubCategoryById")]
-        public GetSubCategoryByIdResponse GetSubCategoryById(int id)
+        public GetSubCategoryByIdResponse GetSubCategoryById(int id, string msisdn)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "subCategoryId", id } };
@@ -258,7 +259,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                 {
                     using (StoreFrontOperation frontOperation = new StoreFrontOperation())
                     {
-                        returnParam = frontOperation.GetSubCategoryById(id);
+                        returnParam = frontOperation.GetSubCategoryById(id, msisdn);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetSubCategoryById");
 
