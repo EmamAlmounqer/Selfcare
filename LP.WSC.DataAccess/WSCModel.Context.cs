@@ -194,7 +194,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<SaveCustomerSelection> SaveCustomerSelection { get; set; }
         public virtual DbSet<SCChannels> SCChannels { get; set; }
         public virtual DbSet<ScheduleHistory> ScheduleHistory { get; set; }
-        public virtual DbSet<SCMethods> SCMethods { get; set; }
         public virtual DbSet<SCModules> SCModules { get; set; }
         public virtual DbSet<ScUsersAccessInfo> ScUsersAccessInfo { get; set; }
         public virtual DbSet<ServiceDeliveredLog> ServiceDeliveredLog { get; set; }
@@ -259,5 +258,9 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AvailableEventParams> AvailableEventParams { get; set; }
         public virtual DbSet<PromotionalAds> PromotionalAds { get; set; }
         public virtual DbSet<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
+        public virtual DbSet<ExtraPromoCode> ExtraPromoCode { get; set; }
+        public virtual DbSet<OffersDetail_preprod> OffersDetail_preprod { get; set; }
+        public virtual DbSet<SCMethods> SCMethods { get; set; }
+        public virtual DbSet<DealerAppReservePromo> DealerAppReservePromo { get; set; }
     }
 }

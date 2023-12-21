@@ -1,5 +1,6 @@
 ﻿using LP.WSC.Core.eNETIntegration;
 using LP.WSC.Core.General;
+using LP.WSC.Core.MNPIntegration;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
@@ -176,9 +177,30 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                         MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
                                     }
 
+
+                                    string donorID;
                                     List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                    var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.SimCards.FirstOrDefault().MSISDN[3].ToString()]);
-                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+                                    eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.SimCards.FirstOrDefault().MSISDN[3].ToString()]);
+                                    MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDNWithoutCountry });
+                                    if (broadcast.recipientId != null)
+                                    {
+                                        donorID = broadcast.recipientId;
+                                        string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
+                                        var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                                        Dictionary<string, string> mapDict = new Dictionary<string, string>();
+                                        foreach (var item in mappingList)
+                                        {
+                                            mapDict.Add(item[0], item[1]);
+                                        }
+                                        donorID = mapDict[donorID];
+                                        donor = donorsList.FirstOrDefault(x => x.DonorId == Convert.ToInt16(donorID));
+                                    }
+                                    else
+                                    {
+                                        donorID = donor.DonorId.ToString();
+                                    }
+
+                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donorID.ToString() });
 
                                     if (accountVerification.MobileType == "PostPaid")
                                     {
