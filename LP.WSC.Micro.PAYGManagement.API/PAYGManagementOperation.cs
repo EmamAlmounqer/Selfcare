@@ -15,6 +15,7 @@ using System.Net.Http.Headers;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Reflection.Emit;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.PAYGManagement.API
 {
@@ -270,5 +271,62 @@ namespace LP.WSC.Micro.PAYGManagement.API
             return boolResult;
         }
 
+
+        public PAYGRatesResult PAYGRatesData(string MSISDN)
+        {
+            int regId = 0;
+            Core.POPlanServices.ResultCode resultCode;
+            PAYGRatesResult Result = new PAYGRatesResult();
+            try
+            {
+
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                return Result;
+            }
+            if (regId != 0)
+            {
+                try
+                {
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
+                        if (BookedNumber != null)
+                        {
+                            POPlanServices client = new POPlanServices();
+                            client.GetServices(new ServiceRequest() { MSISDN=MSISDN}, out resultCode);
+                                Result.Data = new PAYGRates()
+                                {
+                                    Rates = Convert.ToDecimal(0.7),
+                                };
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                            return Result;
+                        }
+                    }
+
+                }
+                catch (Exception ex)
+                {
+
+                    throw;
+                }
+            }
+            else
+            {
+
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+
+
+            }
+        }
     }
 }

@@ -338,7 +338,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
 
 
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.BookingStatus == 1);
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                     if (bookednumber == null)
                     {
                         return new PlanSubscriptionResponse { Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result };

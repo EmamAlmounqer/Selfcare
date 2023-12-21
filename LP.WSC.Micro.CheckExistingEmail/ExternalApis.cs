@@ -77,6 +77,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         private string ListOfDigitalPromotionId = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalPromotionId"];
         private string ListOfDigitalProduct = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalProduct"];
+        private bool ReplaceNumberForUnReserveNumber = !string.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"])? Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"]):false;
 
 
         APIResponse APIResultResponse = null;
@@ -790,8 +791,8 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityID = number.VanityLevels.VanityID,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = vanitydetails.Price,
-                        //VanityDiscountedPrice = VanityDiscountedPriceCalculation(UserReg.ID, vanitydetails, Convert.ToInt16(number.ProductCode), out DiscountedAmount),
-                        //DiscountedAmount = DiscountedAmount,
+                        VanityDiscountedPrice = VanityDiscountedPriceCalculation(UserReg.ID, vanitydetails, Convert.ToInt16(number.ProductCode), out DiscountedAmount),
+                        DiscountedAmount = DiscountedAmount,
                         SimPrice = _simPrice,
                         VanityNobillCS = _vanityNobillCS,/*vanitydetails.NOBILL_CS_Name*/
                         VanityCommitmentPeriod = vanitydetails.CommitmentPeriod,
@@ -1105,7 +1106,79 @@ namespace LP.WSC.Micro.ExternalApis
             }
 
         }
+        public List<BookedNumber> GetMainUserBookedNumbers(string Email, out int result)
+        {
+            List<Booked_Numbers> numbers = new List<Booked_Numbers>();
+            List<Access> accesses = new List<Access>();
+            result = 0;
+            using (WSCEntities context = new WSCEntities())
+            {
+                var UserReg = context.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
+                if (UserReg == null)
+                {
+                    return new List<BookedNumber>();
+                }
 
+                numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
+                accesses = context.Access.Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now) && x.AccessTypeID == 1).ToList();
+                List<BookedNumber> response = new List<BookedNumber>();
+                foreach (var number in numbers)
+                {
+                    string reservationDate = string.Empty;
+                    reservationDate = number.ReservationTime.ToWSCFormat();
+                    LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
+                    BookedNumber bookedNumber = new BookedNumber()
+                    {
+                        MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
+                        BookingCode = number.NumberBookingCode,
+                        ExpiryDate = number.BookingExpiryDate.ToWSCFormat(),
+                        ReservationDate = reservationDate,
+                        StatusDesc = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
+                        StatusID = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
+                        PromoCode = number?.PromoCode?.Code,
+                        Email = UserReg.Email,
+                        CRMAccountNo = number.CRMAccountID,
+                        ProductCode = number.ProductCode,
+                        IsPrimary = number.IsPrimary,
+                        PaymentTransactionID = number.ServicePayment?.PAYID,
+                        TagName = number.TagName,
+                        IsDealerReg = number.IsDealerReg,
+                        PromotedESIM = true
+                    };
+                    response.Add(bookedNumber);
+                }
+                foreach (var access in accesses)
+                {
+                    LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), access.Booked_Numbers.ReservationStatus.ToString());
+                    string reservationDate = string.Empty;
+                    reservationDate = access.Booked_Numbers.ReservationTime.ToWSCFormat();
+                   
+                    BookedNumber bookedNumber = new BookedNumber()
+                    {
+                        MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
+                        BookingCode = access.Booked_Numbers.NumberBookingCode,
+                        ExpiryDate = access.Booked_Numbers.BookingExpiryDate.ToWSCFormat(),
+                        ReservationDate = reservationDate,
+                        StatusDesc = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
+                        StatusID = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
+                        PromoCode = access.Booked_Numbers?.PromoCode?.Code,
+                        Email = access.Booked_Numbers.Registration.Email,
+                        CRMAccountNo = access.Booked_Numbers.CRMAccountID?.ToString(),
+                        ProductCode = access.Booked_Numbers.ProductCode,
+                        PaymentTransactionID = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.ServicePayment?.PAYID : "",
+                        TopupAmount = 0,
+                        IsPrimary = false,
+                        TagName = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.TagName : "",
+                        PromotedESIM = true
+                    };
+                    response.Add(bookedNumber);
+                }
+
+                result = 0;
+                return response;
+            }
+
+        }
         public List<int> GetSubscriptionId(string Id)
         {
             List<PlanServices.Service> AvailableService = null;
@@ -1261,7 +1334,7 @@ namespace LP.WSC.Micro.ExternalApis
                     CustomerDetailsResponseobj.CustomerHasSIM = IsCustomerHasSIM(UserReg);
                     CustomerDetailsResponseobj.Relatives = new List<Relative>();
                     int result = 0;
-                    List<BookedNumber> numbersResponse = GetUserBookedNumbers(Email, out result);
+                    List<BookedNumber> numbersResponse = GetMainUserBookedNumbers(Email, out result);
 
                     foreach (BookedNumber number in numbersResponse)
                     {
@@ -6986,6 +7059,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         public bool ReplaceNumberForMNP(string TempMSISDN, string MNPMSISDN, string Email, bool IsPortIn)
         {
+
             using (WSCEntities db = new WSCEntities())
             {
                 Registration oRegistration = db.Registration.FirstOrDefault(p => p.Email == Email && p.IsActive);
@@ -6994,7 +7068,12 @@ namespace LP.WSC.Micro.ExternalApis
                 Booked_Numbers oBookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == oRegistration.ID && p.BookedNumber == TempMSISDN);
                 if (oBookedNumber != null)
                 {
-                    int unReserveNumber = NumberBookingAPIs.UnReserveNumber(oBookedNumber.BookedNumber);
+                    int unReserveNumber = 0;
+                    if (ReplaceNumberForUnReserveNumber)
+                    {
+                        unReserveNumber = NumberBookingAPIs.UnReserveNumber(oBookedNumber.BookedNumber);
+                    }
+
                     if (unReserveNumber == 0)
                     {
                         oBookedNumber.BookedNumber = MNPMSISDN;
@@ -7009,6 +7088,7 @@ namespace LP.WSC.Micro.ExternalApis
                 else
                     return false;
             }
+
         }
 
     }

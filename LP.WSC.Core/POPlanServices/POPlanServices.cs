@@ -2963,7 +2963,6 @@ namespace LP.WSC.Core.POPlanServices
             }
             return planPrice;
         }
-
         public bool OptInCustomer(string MSISDN, out ResultCode resultCode)
         {
             resultCode = _resultCode;
@@ -2993,7 +2992,92 @@ namespace LP.WSC.Core.POPlanServices
             }
             return IsSuccess;
         }
+        public bool CheckAutoRenewAndIsEligibleUpfrontDiscount(string msisdn, List<int> serviceids, bool isEligibleUpfrontDiscount, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            bool IsSuccess = false;
 
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        IsSuccess = client.CheckAutoRenewAndIsEligibleUpfrontDiscount(msisdn, serviceids, isEligibleUpfrontDiscount);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "OptInCustomer-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+            }
+            return IsSuccess;
+        }
+        public bool CheckAutoRenewForLastSubscribtion(string msisdn, List<int> serviceids, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            bool IsSuccess = false;
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        IsSuccess = client.CheckAutoRenewForLastSubscribtion(msisdn, serviceids);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "OptInCustomer-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+            }
+            return IsSuccess;
+        }
+        public PlanPrice GetSubscriptionPackagePriceById(string msisdn, int subscriptionId, bool includeOptionalPromotions,out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+           PlanPrice planPrice = new PlanPrice();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        planPrice = client.GetSubscriptionPackagePriceById(msisdn, subscriptionId, includeOptionalPromotions);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetAllPackagePriceListByCustomer", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetAllPackagePriceListByCustomer", "", ex);
+            }
+            return planPrice;
+        }
     }
 }
 

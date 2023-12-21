@@ -653,7 +653,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.IsEligible = true;
                                 if (oPromotionDetails?.PromotionBenefit != null)
                                     oNewOffer.OfferType = oPromotionDetails.PromotionBenefit.PromotionDTO.Type;//promoDetails.PromoType.TypeDescription;
-                                oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
+                              //  oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
                                 oNewOffer.GroupName = null;
                                 if (promoDetails.PromoID == 29)
                                 {
@@ -760,7 +760,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     oNewOffer.IsEligible = true;
                                     if (oPromotionDetails != null)
                                         oNewOffer.OfferType = oPromotionDetails.PromotionBenefit.PromotionDTO.Type;//promoDetails.PromoType.TypeDescription;
-                                    oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
+                                 //   oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
                                     oNewOffer.GroupName = null;
                                     if (extraprom.PromoID == 29)
                                     {
@@ -915,6 +915,8 @@ namespace LP.WSC.Micro.Offers.Api
                                     if (SelectedOffers.GroupName == offer.GroupName)
                                     {
                                         SelectedOffers.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        SelectedOffers.PluginCode = PromoDetailsList[1];
+
                                         db.SaveChanges();
                                     }
                                     else
@@ -1083,6 +1085,8 @@ namespace LP.WSC.Micro.Offers.Api
                                     if (SelectedOffer != null)
                                     {
                                         SelectedOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        SelectedOffer.PluginCode = PromoDetailsList[1];
+
                                         db.SaveChanges();
                                     }
 

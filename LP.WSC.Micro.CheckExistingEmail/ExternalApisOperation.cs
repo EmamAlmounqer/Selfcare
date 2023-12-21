@@ -182,7 +182,7 @@ namespace LP.WSC.Micro.ExternalApis
                 CustomerDetailsResponse Response = new CustomerDetailsResponse();
                 ExternalApis ExternalApisObj = new ExternalApis();
                 int responseCode = -1;
-                Response = ExternalApisObj.GetCustomerDetails(Email, out responseCode);
+                Response = ExternalApisObj.GetCustomerDetails(Email, out responseCode); ;
 
                 if (responseCode == 0)
                 {
@@ -2240,7 +2240,8 @@ namespace LP.WSC.Micro.ExternalApis
         {
             booleanResult Response = new booleanResult();
             ExternalApis CheckExistingEmailObj = new ExternalApis();
-            bool result = CheckExistingEmailObj.ReplaceNumberForMNP(OldMSISDN, NewMSISDN, Email, IsPortIn);
+            bool result = false;
+            result = CheckExistingEmailObj.ReplaceNumberForMNP(OldMSISDN, NewMSISDN, Email, IsPortIn);
             Response.Response = result ? (new ValidationMsg())[ResponseCode.Success].Result : (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
@@ -2252,7 +2253,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                 response.List = db.VanityLevels.Select(x => new VanityDetail()
                 {
-                    ID = x.Id,
+                    ID = x.VanityID,
                     Name = x.Description,
                     Price = x.Price,
                     Discount = x.Discount

@@ -59,7 +59,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 {
                                     Simplan.PlanPrice = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
                                     planCost = (decimal)Simplan.SavedPlans.Select(x => x.DiscountedPrice).FirstOrDefault();
-                                    planCostwithDisc= (decimal)Simplan.SavedPlans.Select(x => x.OriginalPrice).FirstOrDefault();
+                                    planCostwithDisc = (decimal)Simplan.SavedPlans.Select(x => x.OriginalPrice).FirstOrDefault();
 
                                 }
                             }
@@ -97,7 +97,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     }
                     decimal TotalExtrasPrice = 0;
                     decimal TotalnumberPrice = 0;
-                     decimal TotalnumberPriceWithoutDiscount = 0;
+                    decimal TotalnumberPriceWithoutDiscount = 0;
                     decimal TotalnumberPriceWithoutDisc = 0;
                     CartTotal payment = new CartTotal();
                     if (details.Any(x => x.Extras != null) && details.Any(x => x.Extras.Count > 0))
@@ -106,10 +106,11 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         if (LExtra.Count > 0)
                             TotalExtrasPrice = LExtra.Sum(x => x.Price);
                     }
-
+                    decimal numberDiscountedAmount = 0;
                     foreach (FamilySimCard numberPrice in details)
                     {
                         TotalnumberPrice = numberPrice.total + TotalnumberPrice;
+                        numberDiscountedAmount =  numberPrice.NumberPrice - numberPrice.NumberDiscountedPrice;
                     }
 
                     foreach (FamilySimCard numberPrice in details)
@@ -128,8 +129,11 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         PaymnetAmount = _paymnetAmount,
                         VatAmount = _vatAmount,
                         TotalVatIncluded = _totalVatIncluded,
-                        TotalOriginalAmountVatIncluded= _totalVatIncluded,
-                        TotalDiscountAmount= _totalVatIncluded
+                        // TotalOriginalAmountVatIncluded= _totalVatIncluded,
+                        TotalOriginalAmountVatIncluded = _totalOriginalAmountVatIncluded,
+                        // TotalDiscountAmount= _totalVatIncluded
+                        //TotalDiscountAmount= _totalVatIncluded
+                        TotalDiscountAmount = (planCostwithDisc - planCost) + numberDiscountedAmount
 
                     };
                     Response.SimCards = details;
@@ -161,20 +165,36 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             {
                                 if (Response.SimCards.FirstOrDefault().MSISDN != null)
                                 {
+                                    string MSISDN = (Response.SimCards.FirstOrDefault().MSISDN);
+                                    string MSISDN_To_Send = MSISDN.Remove(0, 3);
+                                    string donorID = string.Empty;
                                     string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
                                     var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
-
                                     Dictionary<string, string> dict = new Dictionary<string, string>();
                                     foreach (var item in prefixesList)
                                     {
                                         dict.Add(item[0], item[1]);
                                     }
 
-                                    string MSISDNWithoutCountry = Response.SimCards.FirstOrDefault().MSISDN;
-
-                                    if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                    List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                    eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MSISDN[3].ToString()]);
+                                    MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDN_To_Send });
+                                    if (broadcast.recipientId != null)
                                     {
-                                        MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                        donorID = broadcast.recipientId;
+                                        string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
+                                        var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                                        Dictionary<string, string> mapDict = new Dictionary<string, string>();
+                                        foreach (var item in mappingList)
+                                        {
+                                            mapDict.Add(item[0], item[1]);
+                                        }
+                                        donorID = mapDict[donorID];
+                                        donor = donorsList.FirstOrDefault(x => x.DonorId == Convert.ToInt16(donorID));
+                                    }
+                                    else
+                                    {
+                                        donorID = donor.DonorId.ToString();
                                     }
 
 
@@ -268,11 +288,11 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
                                 var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
                                 var PO5GProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["5GAttribute"]);
-                               
+
                                 productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());
                                 productcodes.AddRange(POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
                                 productcodes.AddRange(PO5GProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
-                               
+
 
                             }
                             else

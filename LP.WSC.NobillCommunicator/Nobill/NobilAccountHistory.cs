@@ -203,7 +203,7 @@ namespace LP.WSC.NobillCommunicator
                                 UserAccountHistoryObj.eventDateTimeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX];
                                 UserAccountHistoryObj.dateTimeOrdering = arr[NobillParams.TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX];
 
-                                UserAccountHistoryObj.amountField = arr[5];
+                                UserAccountHistoryObj.amountField = arr[2];
                                 UserAccountHistoryObj.currencyField = arr[NobillParams.TX_RECORD_ADJUSTMENT_CURRENCY_INDEX];
 
                                 UserAccountHistoryObj.adjustmentTypeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_DETAILS_INDEX];

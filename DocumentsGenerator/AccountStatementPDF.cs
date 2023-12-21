@@ -34,6 +34,8 @@ namespace DocumentsGenerator
 
 
         private static string _extraBoldFontPath = ConfigurationManager.AppSettings["ExtraBoldFontPath"];
+        private static string CurrencyDescription = ConfigurationManager.AppSettings["CurrencyDescription"];
+        private static string ARCurrencyDescription = ConfigurationManager.AppSettings["ARCurrencyDescription"];
         private static string _lightFontPath = ConfigurationManager.AppSettings["LightFontPath"];
         private static string _mediumFontPath = ConfigurationManager.AppSettings["MediumFontPath"];
         private static string _boldFontPath = ConfigurationManager.AppSettings["BoldFontPath"];
@@ -377,7 +379,7 @@ namespace DocumentsGenerator
                 infoTBL.AddCell(Header);
 
 
-                PdfPCell GreyHeader = new PdfPCell(new Phrase("SAR", Head));
+                PdfPCell GreyHeader = new PdfPCell(new Phrase(CurrencyDescription, Head));
                 GreyHeader.Colspan = 2;
                 GreyHeader.PaddingRight = 5f;
                 GreyHeader.VerticalAlignment = Element.ALIGN_TOP;
@@ -1235,7 +1237,7 @@ namespace DocumentsGenerator
                 infoTBL.AddCell(Header);
 
 
-                PdfPCell GreyHeader = new PdfPCell(new Phrase("س.ر", Head));
+                PdfPCell GreyHeader = new PdfPCell(new Phrase(ARCurrencyDescription, Head));
                 GreyHeader.Colspan = 2;
                 GreyHeader.PaddingLeft = 5f;
                 GreyHeader.VerticalAlignment = Element.ALIGN_TOP;
@@ -1812,6 +1814,7 @@ namespace DocumentsGenerator
                     Base64 = Convert.ToBase64String(returnDataBytes),
                     Description = "AccountStatement-email=" + accountStatementData.Email + ", PhoneNumber=" + accountStatementData.MSISDN + "," + accountStatementData.StartDate.ToString("yyyyMMdd"),
                     FileName = _filename + "_" + accountStatementData.MSISDN + "_" + accountStatementData.StartDate.ToString("yyyyMMdd"),
+                    Tags = new string[] { "AccountStatement" },
                     Extention = "PDF"
                 };
                 DocumentDetails documentdetails = DMSWrapper.PostDocument(DMSContractobj);
