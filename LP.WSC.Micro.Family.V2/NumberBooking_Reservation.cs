@@ -89,7 +89,10 @@ namespace LP.WSC.Micro.Family.V2
                 {
                     regId = RegidByEmail.ID;
                 }
-                bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.ProductCode == ((int)DataContract.FamilydProcesses.FamilyNewEmail).ToString());
+                POPlanServices POClient = new POPlanServices();
+                var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                var codelst = POFamilyProdact.Select(x => Convert.ToString( x.ProductCode)).ToList();
+                bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && codelst.Contains(x.ProductCode)).ToList().Count()>0?true:false;
                 if (CheckForActiveNumberIfTheEmailForChild == false)
                 {
 

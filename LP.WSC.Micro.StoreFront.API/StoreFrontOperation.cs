@@ -34,6 +34,7 @@ namespace LP.WSC.Micro.StoreFront.API
         private readonly string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");
         private readonly bool _allowToChangeProductCode = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("AllowToChangeProductCode"));
         private readonly string _familyProcess = ConfigurationManager.AppSettings.Get("FamilyProcess");
+        private readonly bool _allowAONFeature = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("AllowAONFeature"));
         #endregion
 
         // 1- Getting vanity details for current customer by RegID if StoreFrontTree contains any number card
@@ -917,12 +918,12 @@ namespace LP.WSC.Micro.StoreFront.API
                 response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                 return response;
             }
-      //      if (!isFamily)
-      //      {
-                int userProductCode = 0;
-                using (WSCEntities db = new WSCEntities())
-                {
-                if (isFamily || _allowToChangeProductCode) goto StartMapping;
+            //      if (!isFamily)
+            //      {
+            int userProductCode = 0;
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (isFamily || _allowToChangeProductCode || _allowAONFeature) goto StartMapping;
                 List<Booked_Numbers> booked = null;
                 if (string.IsNullOrEmpty(msisdn)) // normal onboarding
                     booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
@@ -939,25 +940,25 @@ namespace LP.WSC.Micro.StoreFront.API
                     userProductCode = Convert.ToInt16(booked.FirstNonDefault().ProductCode);
 
                 if (userProductCode > 0)
+                {
+                    var idToBeDeleted = storeFrontTreeResponse.MainCategory.Where(x => x.DisplayInChangePlan).SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards).SelectMany(v => v.CardList).Where(u => u.ProductCode > 0 && u.ProductCode != userProductCode).Select(q => q.Id).ToList();
+                    if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
                     {
-                        var idToBeDeleted = storeFrontTreeResponse.MainCategory.Where(x => x.DisplayInChangePlan).SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards).SelectMany(v => v.CardList).Where(u => u.ProductCode > 0 && u.ProductCode != userProductCode).Select(q => q.Id).ToList();
-                        if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
+                        foreach (var cards in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards))
                         {
-                            foreach (var cards in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards))
-                            {
-                                cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
-                            }
-                            foreach (var sub in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList))
-                            {
-                                sub.Cards = sub.Cards.Where(card => card.CardList.Count() != 0).ToArray();
-                            }
-                            foreach (var main in storeFrontTreeResponse.MainCategory)
-                            {
-                                main.SubCategoryList = main.SubCategoryList.Where(x => x.Cards.Count() != 0).ToArray();
-                            }
+                            cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
+                        }
+                        foreach (var sub in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList))
+                        {
+                            sub.Cards = sub.Cards.Where(card => card.CardList.Count() != 0).ToArray();
+                        }
+                        foreach (var main in storeFrontTreeResponse.MainCategory)
+                        {
+                            main.SubCategoryList = main.SubCategoryList.Where(x => x.Cards.Count() != 0).ToArray();
                         }
                     }
                 }
+            }
         //      }
         StartMapping:
             int preCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.PredefinedPlanBanner : (int)FriendiCardTypes.PredefinedPlanBanner;
@@ -987,12 +988,26 @@ namespace LP.WSC.Micro.StoreFront.API
                 }
                 if (detail.CardTypeId == (int)FriendiCardTypes.NumbersBanner || detail.CardTypeId == (int)VirginCardTypes.NumbersBanner)
                 {
-                    //response.MainCategoryList.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards).SelectMany(b => b.CardList)).Where(p => p.Id == detail.Id).FirstOrDefault().ExtraDetails = JsonConvert.SerializeObject(detailsResponse.VanityDetailsDataContracts.Where(x => x.VanityID == detail.Vanity).FirstOrDefault());
-
                     response.MainCategoryList.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards).SelectMany(b => b.CardList)).Where(p => p.Id == detail.Id).FirstOrDefault().ExtraDetails = GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode, result.Result.Item1, result.Result.Item2);
                     response.MainCategoryList.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards).SelectMany(b => b.CardList)).Where(p => p.Id == detail.Id).FirstOrDefault().Number = GetNumberByVanity(detail.Vanity, detail.Id, result.Result.Item2);
                 }
             }
+            if (_allowAONFeature)
+            {
+                foreach (var cards in response.MainCategoryList.SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards))
+                {
+                    cards.CardList = cards.CardList.Where(card => !string.IsNullOrEmpty(card.ExtraDetails)).ToList();
+                }
+                foreach (var sub in response.MainCategoryList.SelectMany(x => x.SubCategoryList))
+                {
+                    sub.Cards = sub.Cards.Where(card => card.CardList.Count() != 0).ToList();
+                }
+                foreach (var main in response.MainCategoryList)
+                {
+                    main.SubCategoryList = main.SubCategoryList.Where(x => x.Cards.Count() != 0).ToList();
+                }
+            }
+
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
@@ -1203,7 +1218,7 @@ namespace LP.WSC.Micro.StoreFront.API
                         Offers = detail.Offers != null && detail.Offers.Count() > 0 ? detail.Offers.AsParallel().Select(offer => offer).ToList() : null,
                         DigitalServices = detail.NameListForDigitalServices != null && detail.NameListForDigitalServices.Count() > 0 ? detail.NameListForDigitalServices?.AsParallel().Select(service => new Details() { Name = service }).ToList() : null,
                         ExtraDetails = GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode, result.Result, null),
-                    }).ToList()
+                    }).Where(w => !string.IsNullOrEmpty(w.ExtraDetails)).ToList()
                 }).ToList()
             };
         }
@@ -1248,7 +1263,7 @@ namespace LP.WSC.Micro.StoreFront.API
                     }
                 }
             }
-            if (!isFamily && !_allowToChangeProductCode)
+            if (!isFamily && !_allowToChangeProductCode || !_allowAONFeature)
             {
                 int userProductCode = 0;
                 using (WSCEntities db = new WSCEntities())
@@ -1307,6 +1322,13 @@ namespace LP.WSC.Micro.StoreFront.API
                     vanity = detail.Vanity;
                     response.Cards.SelectMany(x => x.CardList).Where(p => p.Id == detail.Id).FirstOrDefault().ExtraDetails = GetExtraDetails(detail.CardTypeId, detail.PlanName, detail.Vanity, detail.ProductCode, result.Result.Item1, result.Result.Item2);
                     response.Cards.SelectMany(x => x.CardList).Where(p => p.Id == detail.Id).FirstOrDefault().Number = GetNumberByVanity(detail.Vanity, detail.Id, result.Result.Item2);
+                }
+            }
+            if (_allowAONFeature)
+            {
+                foreach (var cards in response.Cards)
+                {
+                    cards.CardList = cards.CardList.Where(card => !string.IsNullOrEmpty(card.ExtraDetails)).ToList();
                 }
             }
             response.Vanity = vanity;
