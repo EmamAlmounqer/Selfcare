@@ -4703,7 +4703,7 @@ namespace LP.WSC.Micro.ExternalApisV2
         public VanityDetailListResponse GetVanityDetails()
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {  };
+            var param = new Dictionary<string, object> { };
             VanityDetailListResponse returnParam = new VanityDetailListResponse();
 
             using (Audit audit = new Audit(param, () => returnParam))
@@ -4748,6 +4748,5 @@ namespace LP.WSC.Micro.ExternalApisV2
 
             }
         }
-
     }
 }

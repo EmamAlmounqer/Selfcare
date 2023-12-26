@@ -29,4 +29,21 @@ namespace LP.WSC.Micro.DataContract.PAYGManagement
     }
 
 
+    [Serializable]
+    [DataContract]
+    public class PAYGRatesResult : ReturnResponse
+    {
+        [DataMember]
+        public PAYGRates Data { get; set; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class PAYGRates
+    {
+        [DataMember]
+        public decimal Rates { get; set; }
+
+    }
 }

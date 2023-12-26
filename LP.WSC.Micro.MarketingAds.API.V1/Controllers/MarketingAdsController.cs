@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.MarketingAds.API.V1.Controllers
         #endregion
         [HttpGet]
         [Route("Status")]
-        public GetStatusResponse Status (string MSISDN)
+        public GetStatusResponse Status(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
@@ -38,7 +38,7 @@ namespace LP.WSC.Micro.MarketingAds.API.V1.Controllers
                         returnParam = opration.getStatus(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "getMarketingAdsStatus");
-                       
+
                     }
                 }
                 catch (FaultException ex)
@@ -102,7 +102,7 @@ namespace LP.WSC.Micro.MarketingAds.API.V1.Controllers
         public PostStatusResponse Status(StatusRequest StatusRequest)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "StatusRequest", StatusRequest }};
+            var param = new Dictionary<string, object> { { "StatusRequest", StatusRequest } };
             PostStatusResponse returnParam = new PostStatusResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))

@@ -958,6 +958,33 @@
   <wsdl:message name="IPlanService_OptInCustomer_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q104="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q104:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAutoRenewAndIsEligibleUpfrontDiscount_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAutoRenewAndIsEligibleUpfrontDiscount" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAutoRenewAndIsEligibleUpfrontDiscount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAutoRenewAndIsEligibleUpfrontDiscountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAutoRenewAndIsEligibleUpfrontDiscount_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q105="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q105:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAutoRenewForLastSubscribtion_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAutoRenewForLastSubscribtion" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAutoRenewForLastSubscribtion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAutoRenewForLastSubscribtionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAutoRenewForLastSubscribtion_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q106="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q106:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetSubscriptionPackagePriceById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscriptionPackagePriceById" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetSubscriptionPackagePriceById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscriptionPackagePriceByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetSubscriptionPackagePriceById_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q107="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q107:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -1484,6 +1511,21 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/OptInCustomer" message="tns:IPlanService_OptInCustomer_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/OptInCustomerResponse" message="tns:IPlanService_OptInCustomer_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/OptInCustomerResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_OptInCustomer_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAutoRenewAndIsEligibleUpfrontDiscount">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscount" message="tns:IPlanService_CheckAutoRenewAndIsEligibleUpfrontDiscount_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscountResponse" message="tns:IPlanService_CheckAutoRenewAndIsEligibleUpfrontDiscount_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscountResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CheckAutoRenewAndIsEligibleUpfrontDiscount_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAutoRenewForLastSubscribtion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtion" message="tns:IPlanService_CheckAutoRenewForLastSubscribtion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtionResponse" message="tns:IPlanService_CheckAutoRenewForLastSubscribtion_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtionResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CheckAutoRenewForLastSubscribtion_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionPackagePriceById">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceById" message="tns:IPlanService_GetSubscriptionPackagePriceById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResponse" message="tns:IPlanService_GetSubscriptionPackagePriceById_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetSubscriptionPackagePriceById_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -2739,6 +2781,42 @@
     </wsdl:operation>
     <wsdl:operation name="OptInCustomer">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/OptInCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAutoRenewAndIsEligibleUpfrontDiscount">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAutoRenewForLastSubscribtion">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionPackagePriceById">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceById" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

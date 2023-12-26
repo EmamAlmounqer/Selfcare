@@ -256,6 +256,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         booleanResult ReplaceNumber(string OldMSISDN, string NewMSISDN,string Email, bool IsPortIn);
         [OperationContract]
-         VanityDetailListResponse GetVanityDetails();
+        VanityDetailListResponse GetVanityDetails();
     }
 }

@@ -2240,7 +2240,8 @@ namespace LP.WSC.Micro.ExternalApis
         {
             booleanResult Response = new booleanResult();
             ExternalApis CheckExistingEmailObj = new ExternalApis();
-            bool result = CheckExistingEmailObj.ReplaceNumberForMNP(OldMSISDN, NewMSISDN, Email, IsPortIn);
+            bool result = false;
+            result = CheckExistingEmailObj.ReplaceNumberForMNP(OldMSISDN, NewMSISDN, Email, IsPortIn);
             Response.Response = result ? (new ValidationMsg())[ResponseCode.Success].Result : (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }

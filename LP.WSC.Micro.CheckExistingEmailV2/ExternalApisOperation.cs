@@ -2268,6 +2268,24 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
             return DeepLinkingGeneratorByIdResponseobj;
         }
+
+        public VanityDetailListResponse GetVanityDetails()
+        {
+            VanityDetailListResponse response = new VanityDetailListResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                response.List = db.VanityLevels.Select(x => new VanityDetail()
+                {
+                    ID = x.VanityID,
+                    Name = x.Description,
+                    Price = x.Price,
+                    Discount = x.Discount
+                }).ToList();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
     }
 }
 

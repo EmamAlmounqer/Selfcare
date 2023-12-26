@@ -79,7 +79,6 @@ namespace LP.WSC.Micro.FamilyOffers.DataContract
     {
 
     }
-
     [Serializable]
     [DataContract]
     public class OfferListOb

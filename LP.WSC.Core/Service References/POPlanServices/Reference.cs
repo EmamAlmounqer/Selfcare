@@ -818,6 +818,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         RenewRenewablePromotion = 55,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Rollover = 56,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1093,6 +1096,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Nullable<bool> IsEnabledField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSmartBundleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal MonthlyNetCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1231,6 +1237,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsEnabledField.Equals(value) != true)) {
                     this.IsEnabledField = value;
                     this.RaisePropertyChanged("IsEnabled");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSmartBundle {
+            get {
+                return this.IsSmartBundleField;
+            }
+            set {
+                if ((this.IsSmartBundleField.Equals(value) != true)) {
+                    this.IsSmartBundleField = value;
+                    this.RaisePropertyChanged("IsSmartBundle");
                 }
             }
         }
@@ -5668,6 +5687,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         PausePlan = 15,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Rollover = 16,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -11823,6 +11845,30 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/OptInCustomer", ReplyAction="http://tempuri.org/IPlanService/OptInCustomerResponse")]
         System.Threading.Tasks.Task<bool> OptInCustomerAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscount", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscountRespons" +
+            "e")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscountResultC" +
+            "odeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CheckAutoRenewAndIsEligibleUpfrontDiscount(string msisdn, System.Collections.Generic.List<int> serviceids, bool isEligibleUpfrontDiscount);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscount", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscountRespons" +
+            "e")]
+        System.Threading.Tasks.Task<bool> CheckAutoRenewAndIsEligibleUpfrontDiscountAsync(string msisdn, System.Collections.Generic.List<int> serviceids, bool isEligibleUpfrontDiscount);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtion", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CheckAutoRenewForLastSubscribtion(string msisdn, System.Collections.Generic.List<int> serviceids);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtion", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtionResponse")]
+        System.Threading.Tasks.Task<bool> CheckAutoRenewForLastSubscribtionAsync(string msisdn, System.Collections.Generic.List<int> serviceids);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceById", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PlanPrice GetSubscriptionPackagePriceById(string msisdn, int subscriptionId, bool includeOptionalPromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceById", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetSubscriptionPackagePriceByIdAsync(string msisdn, int subscriptionId, bool includeOptionalPromotions);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -12698,6 +12744,30 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<bool> OptInCustomerAsync(string MSISDN) {
             return base.Channel.OptInCustomerAsync(MSISDN);
+        }
+        
+        public bool CheckAutoRenewAndIsEligibleUpfrontDiscount(string msisdn, System.Collections.Generic.List<int> serviceids, bool isEligibleUpfrontDiscount) {
+            return base.Channel.CheckAutoRenewAndIsEligibleUpfrontDiscount(msisdn, serviceids, isEligibleUpfrontDiscount);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CheckAutoRenewAndIsEligibleUpfrontDiscountAsync(string msisdn, System.Collections.Generic.List<int> serviceids, bool isEligibleUpfrontDiscount) {
+            return base.Channel.CheckAutoRenewAndIsEligibleUpfrontDiscountAsync(msisdn, serviceids, isEligibleUpfrontDiscount);
+        }
+        
+        public bool CheckAutoRenewForLastSubscribtion(string msisdn, System.Collections.Generic.List<int> serviceids) {
+            return base.Channel.CheckAutoRenewForLastSubscribtion(msisdn, serviceids);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CheckAutoRenewForLastSubscribtionAsync(string msisdn, System.Collections.Generic.List<int> serviceids) {
+            return base.Channel.CheckAutoRenewForLastSubscribtionAsync(msisdn, serviceids);
+        }
+        
+        public LP.WSC.Core.POPlanServices.PlanPrice GetSubscriptionPackagePriceById(string msisdn, int subscriptionId, bool includeOptionalPromotions) {
+            return base.Channel.GetSubscriptionPackagePriceById(msisdn, subscriptionId, includeOptionalPromotions);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetSubscriptionPackagePriceByIdAsync(string msisdn, int subscriptionId, bool includeOptionalPromotions) {
+            return base.Channel.GetSubscriptionPackagePriceByIdAsync(msisdn, subscriptionId, includeOptionalPromotions);
         }
     }
 }
