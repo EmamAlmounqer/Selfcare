@@ -414,7 +414,8 @@ namespace LP.WSC.Micro.GetPlans.API
                 if (bookedNumber != null)
                 {
                     POPlanServices client = new POPlanServices();
-                    contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, eserviceType, out resultCode);
+                    
+                        contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, eserviceType, out resultCode);
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                     {
                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

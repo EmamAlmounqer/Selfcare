@@ -5747,7 +5747,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="NotificationTypesChannels" EntityType="WSCModel.NotificationTypesChannels" />
           <EntitySet Name="NPSLogs" EntityType="WSCModel.NPSLogs" />
           <EntitySet Name="OffersDetail" EntityType="WSCModel.OffersDetail" />
-          <EntitySet Name="OffersDetail_preprod" EntityType="WSCModel.OffersDetail_preprod" />
           <EntitySet Name="OneTimeRechargeByCardLog" EntityType="WSCModel.OneTimeRechargeByCardLog" />
           <EntitySet Name="OperationType" EntityType="WSCModel.OperationType" />
           <EntitySet Name="PACIRequests" EntityType="WSCModel.PACIRequests" />
@@ -6426,6 +6425,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           </AssociationSet>
           <EntitySet Name="UsersAppRate" EntityType="WSCModel.UsersAppRate" />
           <EntitySet Name="UsersAppRatingTransactions" EntityType="WSCModel.UsersAppRatingTransactions" />
+          <EntitySet Name="OffersDetail_preprod" EntityType="WSCModel.OffersDetail_preprod" />
           </EntityContainer>
         <EntityType Name="ActivationModuleDependency">
           <Key>
@@ -7938,19 +7938,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <NavigationProperty Name="SCChannels" Relationship="WSCModel.FK_NPSLogs_SCChannels" FromRole="NPSLogs" ToRole="SCChannels" />
         </EntityType>
         <EntityType Name="OffersDetail">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="PromotionId" Type="Int32" Nullable="false" />
-          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="OfferType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="NavigationKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PreRequisite" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="IsAdvertising" Type="Boolean" />
-        </EntityType>
-        <EntityType Name="OffersDetail_preprod">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
@@ -11276,6 +11263,19 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="Counter" Type="Int32" Nullable="false" />
           <Property Name="DateTime" Type="DateTime" Nullable="false" Precision="0" />
         </EntityType>
+        <EntityType Name="OffersDetail_preprod">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PromotionId" Type="Int32" Nullable="false" />
+          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OfferType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NavigationKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PreRequisite" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsAdvertising" Type="Boolean" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -12783,20 +12783,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySetMapping Name="OffersDetail">
             <EntityTypeMapping TypeName="WSCModel.OffersDetail">
               <MappingFragment StoreEntitySet="OffersDetail">
-                <ScalarProperty Name="IsAdvertising" ColumnName="IsAdvertising" />
-                <ScalarProperty Name="GroupName" ColumnName="GroupName" />
-                <ScalarProperty Name="PreRequisite" ColumnName="PreRequisite" />
-                <ScalarProperty Name="NavigationKey" ColumnName="NavigationKey" />
-                <ScalarProperty Name="OfferType" ColumnName="OfferType" />
-                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
-                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OffersDetail_preprod">
-            <EntityTypeMapping TypeName="WSCModel.OffersDetail_preprod">
-              <MappingFragment StoreEntitySet="OffersDetail_preprod">
                 <ScalarProperty Name="IsAdvertising" ColumnName="IsAdvertising" />
                 <ScalarProperty Name="GroupName" ColumnName="GroupName" />
                 <ScalarProperty Name="PreRequisite" ColumnName="PreRequisite" />
@@ -14403,6 +14389,20 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
                 <ScalarProperty Name="Transaction" ColumnName="Transaction" />
                 <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OffersDetail_preprod">
+            <EntityTypeMapping TypeName="WSCModel.OffersDetail_preprod">
+              <MappingFragment StoreEntitySet="OffersDetail_preprod">
+                <ScalarProperty Name="IsAdvertising" ColumnName="IsAdvertising" />
+                <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+                <ScalarProperty Name="PreRequisite" ColumnName="PreRequisite" />
+                <ScalarProperty Name="NavigationKey" ColumnName="NavigationKey" />
+                <ScalarProperty Name="OfferType" ColumnName="OfferType" />
+                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
+                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

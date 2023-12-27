@@ -22,7 +22,7 @@
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>TRACE;DEBUG;BuiltForWCF</DefineConstants>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>0</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
@@ -1223,7 +1223,6 @@
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
     <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs1.disco" />
-    <None Include="Service References\POPlanServices\PlanService2.disco" />
     <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.disco" />
     <None Include="Service References\PlanServices\PlanService.disco" />
     <None Include="Service References\POPlanServices\PlanService1.disco" />

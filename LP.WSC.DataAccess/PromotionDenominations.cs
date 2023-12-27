@@ -22,5 +22,6 @@ namespace LP.WSC.DataAccess
         public Nullable<decimal> OneOffTopUpOutPeriodPromotion { get; set; }
         public Nullable<int> MinimumThresholdBalance { get; set; }
         public Nullable<bool> EnableMinimumThresholdBalance { get; set; }
+        public string Brand { get; set; }
     }
 }

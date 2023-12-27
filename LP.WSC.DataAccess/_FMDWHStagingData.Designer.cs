@@ -1,4 +1,4 @@
-﻿// T4 code generation is enabled for model 'C:\Users\LAP-MAS\source\repos\selfcare\selfcare\LP.WSC.DataAccess\_FMDWHStagingData.edmx'. 
+﻿// T4 code generation is enabled for model 'C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.DataAccess\_FMDWHStagingData.edmx'. 
 // To enable legacy code generation, change the value of the 'Code Generation Strategy' designer
 // property to 'Legacy ObjectContext'. This property is available in the Properties Window when the model
 // is open in the designer.

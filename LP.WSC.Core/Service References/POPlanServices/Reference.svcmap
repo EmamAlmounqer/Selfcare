@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="3b10a34e-eeb9-43ea-b214-7ce9242de985" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="3b10a34e-eeb9-43ea-b214-7ce9242de985" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
@@ -21,16 +21,15 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?wsdl" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="PlanService10.xsd" MetadataType="Schema" ID="2ab547fd-9f10-4ac4-bcbe-60cec0f92006" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc?xsd=xsd4" />
-    <MetadataFile FileName="PlanService8.xsd" MetadataType="Schema" ID="af36bf6c-8913-4240-84d2-d53ba4cf8b5a" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc?xsd=xsd1" />
-    <MetadataFile FileName="PlanService5.xsd" MetadataType="Schema" ID="cc112299-2b2a-4360-bdfe-f9c18a93d0d5" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc?xsd=xsd3" />
-    <MetadataFile FileName="PlanService7.xsd" MetadataType="Schema" ID="03b0fc0a-9d15-4ebc-bcbb-8f47de6d5203" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc?xsd=xsd2" />
-    <MetadataFile FileName="PlanService2.wsdl" MetadataType="Wsdl" ID="7ddc56a6-655f-4984-9775-2b1500bf3955" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc?wsdl" />
-    <MetadataFile FileName="PlanService9.xsd" MetadataType="Schema" ID="f31002ee-e75c-40f8-a905-9c8c8392d408" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc?xsd=xsd0" />
-    <MetadataFile FileName="PlanService2.disco" MetadataType="Disco" ID="fd5da090-7819-441c-ae35-3f9cdab37a36" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PlanService.svc?disco" />
+    <MetadataFile FileName="PlanService5.xsd" MetadataType="Schema" ID="9be62578-fa9c-4baa-9355-170d856d6f7d" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd4" />
+    <MetadataFile FileName="PlanService7.xsd" MetadataType="Schema" ID="6f940a7d-1412-45ab-ad60-bf63879fb22b" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd3" />
+    <MetadataFile FileName="PlanService2.wsdl" MetadataType="Wsdl" ID="1880cf4e-db8d-4563-88fa-b55c07f467b3" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?wsdl" />
+    <MetadataFile FileName="PlanService8.xsd" MetadataType="Schema" ID="3f9f12c0-6495-46fa-90e0-40a84499d5c7" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd2" />
+    <MetadataFile FileName="PlanService9.xsd" MetadataType="Schema" ID="cef035e0-4a56-4536-8314-e1b977ea31f1" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd0" />
+    <MetadataFile FileName="PlanService10.xsd" MetadataType="Schema" ID="b217329d-f603-42ed-b64d-7811b72ec93b" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd1" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

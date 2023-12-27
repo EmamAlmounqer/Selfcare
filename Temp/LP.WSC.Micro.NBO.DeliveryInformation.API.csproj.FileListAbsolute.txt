@@ -1031,6 +1031,7 @@ C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformat
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll
 C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csprojAssemblyReference.cache
 C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CoreCompileInputs.cache
+C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WinSCP.exe
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\roslyn\csc.exe
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\roslyn\csc.exe.config
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\roslyn\csc.rsp
@@ -1057,7 +1058,6 @@ C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryIn
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\roslyn\vbc.rsp
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\roslyn\VBCSCompiler.exe
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\roslyn\VBCSCompiler.exe.config
-C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WinSCP.exe
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.NBO.DeliveryInformation.dll.config
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Documentation.xml
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.NBO.DeliveryInformation.dll
@@ -1115,11 +1115,8 @@ C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryIn
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\EntityFramework.xml
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\EntityFramework.SqlServer.xml
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
-C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.xml
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Newtonsoft.Json.xml
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\RestSharp.xml
-C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Net.Http.Formatting.xml
-C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.xml
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.WebHost.xml
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.NobillCommunicator.pdb
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.NobillCommunicator.dll.config
