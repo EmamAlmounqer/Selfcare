@@ -313,11 +313,12 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         }
                         code.IsReserved = false;
                     }
+                    bool IsChild = db.CustomerAgeRange.Any(x => x.MainRegId == regId && x.BookedNumberId == null);
                     if (IfHadpromo == null && !isChildRedeemedPromotion)
                     {
                         PromoForLater UserPromoDetails = new PromoForLater()
                         {
-                            BookedNumberID = BookedNumberDetails?.ID ?? 0,
+                            BookedNumberID = IsChild ? 0 : BookedNumberDetails?.ID ?? 0,
                             PromoCodeID = PromoDetails.ID,
                             IsReserved = true,
                             RegID = regId

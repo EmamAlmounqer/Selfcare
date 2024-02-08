@@ -146,7 +146,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<NotificationTypesChannels> NotificationTypesChannels { get; set; }
         public virtual DbSet<NPSLogs> NPSLogs { get; set; }
         public virtual DbSet<OffersDetail> OffersDetail { get; set; }
-        public virtual DbSet<OffersDetail_preprod> OffersDetail_preprod { get; set; }
         public virtual DbSet<OneTimeRechargeByCardLog> OneTimeRechargeByCardLog { get; set; }
         public virtual DbSet<OperationType> OperationType { get; set; }
         public virtual DbSet<PACIRequests> PACIRequests { get; set; }
@@ -269,5 +268,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AvailableEventParams> AvailableEventParams { get; set; }
         public virtual DbSet<UsersAppRate> UsersAppRate { get; set; }
         public virtual DbSet<UsersAppRatingTransactions> UsersAppRatingTransactions { get; set; }
+        public virtual DbSet<OffersDetail_preprod> OffersDetail_preprod { get; set; }
     }
 }

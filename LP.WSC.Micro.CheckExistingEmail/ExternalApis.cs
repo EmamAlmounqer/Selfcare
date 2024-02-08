@@ -77,7 +77,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         private string ListOfDigitalPromotionId = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalPromotionId"];
         private string ListOfDigitalProduct = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalProduct"];
-        private bool ReplaceNumberForUnReserveNumber = !string.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"])? Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"]):false;
+        private bool ReplaceNumberForUnReserveNumber = !string.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"]) ? Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"]) : false;
 
 
         APIResponse APIResultResponse = null;
@@ -1152,7 +1152,7 @@ namespace LP.WSC.Micro.ExternalApis
                     LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), access.Booked_Numbers.ReservationStatus.ToString());
                     string reservationDate = string.Empty;
                     reservationDate = access.Booked_Numbers.ReservationTime.ToWSCFormat();
-                   
+
                     BookedNumber bookedNumber = new BookedNumber()
                     {
                         MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
@@ -1602,6 +1602,9 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     number.ReservationStatus = (int)ReservationType.Termination;
                     number.TerminationTime = DateTime.Now;
+                    NotificationEngine notification = new NotificationEngine();
+                    notification.CallNotification("Cancel/Scheduled", number.BookedNumber, new PostEventData() { EventParam = new List<EventParam>() }, "8", NotificationBrandVirgin).GetAwaiter().GetResult();
+                    notification.CallNotification("Cancel/Scheduled", number.BookedNumber, new PostEventData() { EventParam = new List<EventParam>() }, "8", NotificationBrandFriendi).GetAwaiter().GetResult();
                     //----------------Check for change oner Number -----------
 
                     Booked_Numbers ChangeOwnerNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commitToChangeNumber);
@@ -1630,6 +1633,8 @@ namespace LP.WSC.Micro.ExternalApis
                         //Booked_Numbers UserIOTBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1));
                         if (UserBookedNumber != null && POProdact.Any(y => y.ProductCode == Convert.ToInt16(UserBookedNumber.ProductCode)))
                         {
+                            Registration oRegistration = db.Registration.FirstOrDefault(x => x.ID == number.RegId);
+                            oRegistration.AccountNumber = UserBookedNumber.CRMAccountID;
                             UserBookedNumber.IsPrimary = true;
                             db.SaveChanges();
                         }
@@ -1788,14 +1793,15 @@ namespace LP.WSC.Micro.ExternalApis
                     try
                     {
                         POPlanServices Clinet = new POPlanServices();
-                        var POFamilyProdact = Clinet.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                        var POFamilyProdact = Clinet.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                        //var POForFamilyProdact = Clinet.GetProductsByCategory( System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
 
                         NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                         bool callNotification;
 
                         if (POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(number.ProductCode)))
                         {
-                            Access AccesDetails = db.Access.First(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1);
+                            Access AccesDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1);
                             if (AccesDetails != null)
                             {
                                 var FatherDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == AccesDetails.RegID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary);
@@ -1817,7 +1823,25 @@ namespace LP.WSC.Micro.ExternalApis
                             callNotification = UpdateCustomerPreferences.ToParent(number.Email, number.BookedNumber, false, subscriptionType);
                         }
 
-
+                        if (number.IsPrimary && !POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(number.ProductCode)))
+                        {
+                            var UserIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == number.RegId);
+                            var SendInDayes = ConfigurationManager.AppSettings["SendInDayes"]?.Split(',').ToList();
+                            NotificationEngine notification = new NotificationEngine();
+                            foreach (string Days in SendInDayes)
+                            {
+                                int NoOfDays = Convert.ToInt16(Days);
+                                string date = Convert.ToDateTime(UserIdentity.ExpiryDate).AddDays(-NoOfDays).AddHours(DateTime.Now.Hour).AddMinutes(DateTime.Now.Minute).ToWSCFormat();
+                                date = date.Remove(date.Length - 1);
+                                List<EventParam> parameterList = new List<EventParam>
+                                  {
+                                  new EventParam() { Name = "scheduledDate", Value =date },
+                                               new EventParam() { Name = "ExpiryDate", Value =Convert.ToDateTime(UserIdentity.ExpiryDate).ToString("dd-MM-yyyy") },                                  
+                                    new EventParam() { Name = "MSISDN", Value = number.BookedNumber}
+                                  };
+                                notification.CallNotification("Identity/Update", number.BookedNumber, new PostEventData() { EventParam = parameterList }, Days, subscriptionType).GetAwaiter().GetResult();
+                            }
+                        }
                     }
                     catch (Exception ex)
                     {
@@ -2005,7 +2029,6 @@ namespace LP.WSC.Micro.ExternalApis
 
             }
         }
-
         private List<AvailableNumbers> convertToList(string[] numberList)
         {
 

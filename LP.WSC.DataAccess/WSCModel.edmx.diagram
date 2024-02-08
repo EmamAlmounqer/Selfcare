@@ -144,7 +144,6 @@
         <EntityTypeShape EntityType="WSCModel.NotificationTypesChannels" Width="1.5" PointX="6.625" PointY="85.625" />
         <EntityTypeShape EntityType="WSCModel.NPSLogs" Width="1.5" PointX="3.625" PointY="74.875" />
         <EntityTypeShape EntityType="WSCModel.OffersDetail" Width="1.5" PointX="11.375" PointY="27" />
-        <EntityTypeShape EntityType="WSCModel.OffersDetail_preprod" Width="1.5" PointX="13.375" PointY="27" />
         <EntityTypeShape EntityType="WSCModel.OneTimeRechargeByCardLog" Width="1.5" PointX="14.125" PointY="55.375" />
         <EntityTypeShape EntityType="WSCModel.OperationType" Width="1.5" PointX="15.375" PointY="27" />
         <EntityTypeShape EntityType="WSCModel.PACIRequests" Width="1.5" PointX="3.625" PointY="64.375" />
@@ -432,6 +431,7 @@
         <AssociationConnector Association="WSCModel.FK_ContactNumberValidation_CNCounterOfRetry" />
         <EntityTypeShape EntityType="WSCModel.UsersAppRate" Width="1.5" PointX="8.24508508492498" PointY="28.412395967362635" />
         <EntityTypeShape EntityType="WSCModel.UsersAppRatingTransactions" Width="1.5" PointX="5.910382124553613" PointY="17.248553686425346" />
+        <EntityTypeShape EntityType="WSCModel.OffersDetail_preprod" Width="1.5" PointX="8.473976353404101" PointY="11.688027357537312" />
         
         
         

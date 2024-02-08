@@ -14,11 +14,14 @@ using LP.WSC.Core.POPlanServices;
 using System.Transactions;
 using LP.WSC.Core.CRMIntegration;
 using CallDeliveryAPIs.CarryDataContracts;
+using System.Configuration;
 
 namespace LP.WSC.Micro.ExternalApisV2
 {
     public class ExternalApisOperation
     {
+        private static readonly bool _isRemovable = Convert.ToBoolean(ConfigurationManager.AppSettings["MakeOfferRemovabale"]);
+
         ExternalApis ExternalApisObj = new ExternalApis();
         public static GetPromoCodeResponse GetPromoCodeByID(int id)
         {
@@ -129,7 +132,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                                     PluginCode = p.PluginCode,
                                     PromoID = p.PluginID,
                                     Deeplink = p.Deeplink,
-                                    IsRemovable = false,
+                                    IsRemovable = _isRemovable,
                                     Permission = p.Permission,
 
                                 });
@@ -1043,24 +1046,6 @@ namespace LP.WSC.Micro.ExternalApisV2
             customerageobj.Response = (new ValidationMsg())[responseCode].Result;
             return customerageobj;
 
-        }
-
-        public VanityDetailListResponse GetVanityDetails()
-        {
-            VanityDetailListResponse response = new VanityDetailListResponse();
-            using (WSCEntities db = new WSCEntities())
-            {
-
-                response.List = db.VanityLevels.Select(x => new VanityDetail()
-                {
-                    ID = x.VanityID,
-                    Name = x.Description,
-                    Price = x.Price,
-                    Discount = x.Discount
-                }).ToList();
-            }
-            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return response;
         }
 
         public GetMSISDNsByCreditCardIDsResponse GetActiveMSISDNsByCreditCardIDs(List<int> CreditCardIDs)
