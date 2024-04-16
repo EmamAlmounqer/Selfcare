@@ -220,6 +220,7 @@ namespace LP.WSC.Core.SessionsManagement
                             {
                                 MSISDN = Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                                 string NobillAccountNo = Utilites.CommonUtilites.GetNobillAccountNumber(MSISDN, out Brand);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("GetNobillAccountNumber", " NobillAccountNo: " + NobillAccountNo + " MSISDN: " + MSISDN + " Brand: " + Brand);
                                 if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                                 {
                                     if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == Brand))
