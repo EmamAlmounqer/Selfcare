@@ -10,6 +10,7 @@ using LP.WSC.Micro.RechargeAccountBalance;
 //using LP.WSC.Micro.ChangeNumber;
 using LP.WSC.Micro.NBO.ConfirmDelivery.API;
 using LP.WSC.Micro.RegisterCCWVerify.API;
+using LP.WSC.Micro.QuickTopUp.API;
 
 namespace LP.ESBSubscriber
 {
@@ -20,9 +21,11 @@ namespace LP.ESBSubscriber
         {
             bool result = false;
             responseCode = 1;
+            List<LP.WSC.Micro.DataContract.QuickTopUp.BalanceData> BalanceData = new List<LP.WSC.Micro.DataContract.QuickTopUp.BalanceData>();
             NumberBooking numberBookingObj = new NumberBooking();
             RegisterCCWVerify registerCCWVerify = new RegisterCCWVerify();
             RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance();
+            QuickTopUp quickTopupaccountbalance = new QuickTopUp();
             LP.WSC.Micro.PaymentManagement.API.PaymentManagement _paymentManagement = new LP.WSC.Micro.PaymentManagement.API.PaymentManagement();
             // ChangeNumber changenumber = new ChangeNumber();
             ConfirmDelivery confirmdelivery = new ConfirmDelivery();
@@ -56,7 +59,7 @@ namespace LP.ESBSubscriber
                 case (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge:
                 case (int)LP.WSC.Core.Utilites.Services.TopUp:
 
-                case (int)LP.WSC.Core.Utilites.Services.QuickRecharge:
+
                     //if (bool.Parse(System.Configuration.ConfigurationManager.AppSettings["IgnorefirstRechargeCall"]) && DeliveryCount <= 1)
                     //{
                     //    result = false;
@@ -65,6 +68,12 @@ namespace LP.ESBSubscriber
                     //{
                     result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);
                     //}
+                    break;
+
+                case (int)LP.WSC.Core.Utilites.Services.QuickRecharge:
+
+                    result = quickTopupaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode, out BalanceData);
+
                     break;
                 //case (int)LP.WSC.Core.Utilites.Services.CancellationDeliveryFees:
                 //    result = confirmdelivery.ConfirmCancelDeliveryOnlinePaymentCallBack(paymentTransactionID, orderId, status, callBackData, out responseCode);

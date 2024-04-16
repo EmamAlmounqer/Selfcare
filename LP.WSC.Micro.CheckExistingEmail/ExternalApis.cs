@@ -619,6 +619,18 @@ namespace LP.WSC.Micro.ExternalApis
 
 
                         SavedPlanResponseObj.IsDigitalOffer = _isDigitalPromo;
+                        EvaluateCustomerResponse evaluateCustomerResponse = null;
+                        if (bookednumbers.ProductCode== "10")
+                        {
+                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = "2000000006", MSISDN = null, PricePlanCode = "code", TransactionType = 1 });
+
+                            if (evaluateCustomerResponse != null)
+                            {
+                                SavedPlanResponseObj.Deposit = evaluateCustomerResponse.Deposit;
+                                SavedPlanResponseObj.AdvancePayment = evaluateCustomerResponse.AdvancePayment;
+                                SavedPlanResponseObj.RankScoreSource = evaluateCustomerResponse.RankScoreSource;
+                            }
+                        }
 
                         responseCode = 0;
                         return SavedPlanResponseObj;

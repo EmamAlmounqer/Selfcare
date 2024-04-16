@@ -552,6 +552,9 @@ namespace LP.WSC.Core.SessionsManagement
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("App_Lang")))
                         postEventData.EventParam.Add(new EventParam() { Name = "App_Lang", Value = HttpClientContext.Get("App_Lang") });
 
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Language")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "Language", Value = HttpClientContext.Get("Language") });
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("Lang")))
                         postEventData.EventParam.Add(new EventParam() { Name = "Lang", Value = HttpClientContext.Get("Lang") });
 

@@ -135,28 +135,7 @@
     <Compile Include="ShapeTypeAssociation.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="StoreFrontTree1_Result.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="StoreFrontTree2_Result.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="StoreFrontTree3_Result.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="StoreFrontTree4_Result.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="StoreFrontTree5_Result.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="StoreFrontTree_Result.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="StoreFrontTree_Result1.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="StoreFrontTree_Result2.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
     <Compile Include="SubCategories.cs">

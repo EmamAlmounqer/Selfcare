@@ -166,29 +166,29 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                     int ErrorCode;
                     string EligibilityAmount = "0";
                     string OutstandingAmount = "0";
-                    SOSEligibility oSOSEligibility = new SOSEligibility();
-                    bool _shouldAllowAdvance = oSOSEligibility.SOSEligibilityCheck(MSISDN, out ErrorCode, out EligibilityAmount);
-                    if (_shouldAllowAdvance)
-                    {
-                        StatusCheckResponse SOSStatusCheck = oSOSEligibility.StatusCheck(MSISDN, out ErrorCode);
+                    //SOSEligibility oSOSEligibility = new SOSEligibility();
+                    //bool _shouldAllowAdvance = oSOSEligibility.SOSEligibilityCheck(MSISDN, out ErrorCode, out EligibilityAmount);
+                    //if (_shouldAllowAdvance)
+                    //{
+                    //    StatusCheckResponse SOSStatusCheck = oSOSEligibility.StatusCheck(MSISDN, out ErrorCode);
 
 
 
-                        // string nAdvanceFee = db.AdvanceCreditFeeLookups.FirstOrDefault(x => x.Value == decimal.Parse(EligibilityAmount)).Fee.ToString();
-                        //float.Parse(EligibilityAmount) == float.Parse("0.200") ? float.Parse("0.020")
-                        //    : float.Parse(EligibilityAmount) == float.Parse("0.450") ? float.Parse("0.050")
-                        //    : float.Parse(EligibilityAmount) == float.Parse("0.900") ? float.Parse("0.100") : 0;
+                    //    // string nAdvanceFee = db.AdvanceCreditFeeLookups.FirstOrDefault(x => x.Value == decimal.Parse(EligibilityAmount)).Fee.ToString();
+                    //    //float.Parse(EligibilityAmount) == float.Parse("0.200") ? float.Parse("0.020")
+                    //    //    : float.Parse(EligibilityAmount) == float.Parse("0.450") ? float.Parse("0.050")
+                    //    //    : float.Parse(EligibilityAmount) == float.Parse("0.900") ? float.Parse("0.100") : 0;
 
 
-                        result.AdvanceAllowance = Convert.ToInt32(EligibilityAmount);
-                        result.ShouldAllowAdvance = _shouldAllowAdvance;
-                        result.AdvanceCredit = float.Parse(SOSStatusCheck.OutstandingAmount);
-                        //result.AdvanceFee = float.Parse(nAdvanceFee);
-                        result.AdvanceDuration = 30;
-                        result.AdvanceExpiryDate = DateTime.Now.AddDays(30).ToShortDateString();
-                    }
-                    else
-                    {
+                    //    result.AdvanceAllowance = Convert.ToInt32(EligibilityAmount);
+                    //    result.ShouldAllowAdvance = _shouldAllowAdvance;
+                    //    result.AdvanceCredit = float.Parse(SOSStatusCheck.OutstandingAmount);
+                    //    //result.AdvanceFee = float.Parse(nAdvanceFee);
+                    //    result.AdvanceDuration = 30;
+                    //    result.AdvanceExpiryDate = DateTime.Now.AddDays(30).ToShortDateString();
+                    //}
+                    //else
+                    //{
 
                         float nAdvanceFee = 0;
 
@@ -199,7 +199,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                         result.AdvanceFee = 0;
                         result.AdvanceDuration = 0;
                         result.AdvanceExpiryDate = null;
-                    }
+                    //}
 
                 }
                 catch (Exception ex)

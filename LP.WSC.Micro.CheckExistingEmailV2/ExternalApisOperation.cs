@@ -2269,19 +2269,19 @@ namespace LP.WSC.Micro.ExternalApisV2
             return DeepLinkingGeneratorByIdResponseobj;
         }
 
-        public VanityDetailListResponse GetVanityDetails()
+        public DenominationsResponse GetDenominations(string brand)
         {
-            VanityDetailListResponse response = new VanityDetailListResponse();
+            DenominationsResponse response = new DenominationsResponse();
             using (WSCEntities db = new WSCEntities())
             {
 
-                response.List = db.VanityLevels.Select(x => new VanityDetail()
-                {
-                    ID = x.VanityID,
-                    Name = x.Description,
-                    Price = x.Price,
-                    Discount = x.Discount
-                }).ToList();
+                response.List = db.PromotionDenominations.Where(y => y.Brand == brand)
+                    .Select(x => new DataContact.ExternalApis.Denomination()
+                    {
+                        Id = x.id,
+                        Value = x.Value.Value,
+                        Brand = x.Brand
+                    }).ToList();
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;

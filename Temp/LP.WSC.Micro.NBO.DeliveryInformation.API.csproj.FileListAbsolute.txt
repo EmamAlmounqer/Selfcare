@@ -1029,8 +1029,6 @@ C:\Users\LAP-MAS\source\repos\selfcare\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryIn
 C:\Users\LAP-MAS\source\repos\selfcare\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.pdb
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Common.dll
 C:\Users\LP-EnasA\source\repos\SC\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll
-C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csprojAssemblyReference.cache
-C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CoreCompileInputs.cache
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WinSCP.exe
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\roslyn\csc.exe
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\roslyn\csc.exe.config
@@ -1127,6 +1125,9 @@ C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryIn
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.DataContracts.pdb
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.DataContracts.dll.config
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WCF.Validation.Engine.pdb
+C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CoreCompileInputs.cache
 C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CopyComplete
 C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
 C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.pdb
+C:\Users\pam_lp_3\source\repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Net.Http.Formatting.dll
+C:\Users\pam_lp_3\source\repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.AssemblyReference.cache

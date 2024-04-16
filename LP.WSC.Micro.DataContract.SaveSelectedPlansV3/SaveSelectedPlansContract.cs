@@ -202,7 +202,23 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         
         [DataMember]
         public bool IsNumberPaid { set; get; }
+
+        [DataMember]
+        public decimal Deposit { set; get; }
+
+        [DataMember]
+        public decimal AdvancePayment { set; get; }
+
+        [DataMember]
+        public decimal CreditLimit { set; get; }
+
+        [DataMember]
+        public bool EnablePayNow { set; get; }
+
+        [DataMember]
+        public bool EnablePayLater { set; get; }
     }
+
 
     [Serializable]
     [DataContract]

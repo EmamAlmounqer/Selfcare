@@ -112,6 +112,7 @@ namespace LP.WSC.Micro.MNP.API
                 HttpClientContext.Add("uniqueDeviceId", MSISDN);
                 HttpClientContext.Add("VerficationCode", verficationCode);
                 HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
+                HttpClientContext.Add("Language", (string)HttpClientContext.Get("Lang"));
 
                 MNPResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return MNPResult;

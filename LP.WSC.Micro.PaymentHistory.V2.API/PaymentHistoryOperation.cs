@@ -299,6 +299,8 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
                                 if (detail.ServiceType.ToString() == "ESIM_PRICE")
                                     transaction.ServiceType = "ESIM_PRICE";
+                                else if(detail.ServiceType.ToString() == "QUICK_RECHARGE")
+                                    transaction.ServiceType = "QUICK_RECHARGE";
                                 else
                                     transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
                                 TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);

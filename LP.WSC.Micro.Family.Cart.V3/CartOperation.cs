@@ -198,10 +198,10 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                     }
 
 
-                                    string donorID;
-                                    List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                    eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.SimCards.FirstOrDefault().MSISDN[3].ToString()]);
-                                    MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDNWithoutCountry });
+                                    //string donorID;
+                                    //List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                    //eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.SimCards.FirstOrDefault().MSISDN[3].ToString()]);
+                                    //MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDNWithoutCountry });
                                     if (broadcast.recipientId != null)
                                     {
                                         donorID = broadcast.recipientId;
@@ -220,7 +220,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                         donorID = donor.DonorId.ToString();
                                     }
 
-                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donorID.ToString() });
+                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donorID.ToString() });
 
                                     if (accountVerification.MobileType == "PostPaid")
                                     {

@@ -452,7 +452,7 @@ namespace LP.WSC.Core.CRMIntegration
         public string Message { get; set; }
         public string ContactNumber { get; set; }
 
-        
+
 
     }
 
@@ -588,6 +588,45 @@ namespace LP.WSC.Core.CRMIntegration
         [JsonProperty("Name")]
         public string Name { get; set; }
     }
+
+
+
+
+    public class EvaluateCustomerRequest
+    {
+
+        public string CustomerIDNumber { get; set; }
+
+        public string PricePlanCode { get; set; }
+
+        public string MSISDN { get; set; }
+
+        public int TransactionType { get; set; }
+
+
+    }
+
+    public class EvaluateCustomerResponse
+    {
+
+        public bool AllowPostpaidActivation { get; set; }
+        public bool AllowPreToPostMigration { get; set; }
+        public bool AllowPricePlanUpgrade { get; set; }
+        public bool IsDepositRequired { get; set; }
+        public decimal DepositAmount { get; set; }
+        public bool IsAdvancePaymentRequired { get; set; }
+        public decimal AdvancePaymentAmount { get; set; }
+        public string RankScoreSource { get; set; }
+        public bool IsEligible { get; set; }
+
+
+
+    }
+
+
+
+
+
 
 
     //public class TicketCategory

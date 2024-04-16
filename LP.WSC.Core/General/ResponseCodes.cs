@@ -3047,6 +3047,14 @@ namespace LP.WSC.Core.General
         [Description("Balance Not Enough.")]
         [WSCEnumAttribute("-7299")]
         BalanceNotEnough,
+
+        [Description("Customer ID Not Eligible for Postpaid plan.")]
+        [WSCEnumAttribute("-7300")]
+        CustomerIDNotEligibleforPostpaidplan,
+
+        [Description("Invalid data.")]
+        [WSCEnumAttribute("-7301")]
+        InvalidData,
     }
 
 

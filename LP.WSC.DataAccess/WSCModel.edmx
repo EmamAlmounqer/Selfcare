@@ -793,6 +793,15 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Key" Type="nvarchar" MaxLength="50" />
           <Property Name="Value" Type="nvarchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="DeliveryMethods">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" />
+          <Property Name="EnablePayNow" Type="bit" Nullable="false" />
+          <Property Name="EnablePayLater" Type="bit" Nullable="false" />
+        </EntityType>
         <EntityType Name="DeliveryRequest">
           <Key>
             <PropertyRef Name="ID" />
@@ -911,7 +920,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Key" Type="varchar" MaxLength="50" />
-          <Property Name="Value" Type="varchar" MaxLength="50" />
+          <Property Name="Value" Type="varchar(max)" />
           <Property Name="DeviceId" Type="nvarchar" MaxLength="200" />
         </EntityType>
         <EntityType Name="DeviceRegistration">
@@ -1562,6 +1571,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="PreRequisite" Type="nvarchar" MaxLength="50" />
           <Property Name="GroupName" Type="nvarchar" MaxLength="50" />
           <Property Name="IsAdvertising" Type="bit" />
+          <Property Name="ProductCode" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="OffersDetail_preprod">
           <Key>
@@ -1594,6 +1604,18 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           </Key>
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="OTP">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="10" />
+          <Property Name="MSISDN" Type="nvarchar" MaxLength="50" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreationDate" Type="datetime" Nullable="false" />
+          <Property Name="ExpiryDate" Type="datetime" Nullable="false" />
+          <Property Name="IsUsed" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="PACIRequests">
           <Key>
@@ -4723,6 +4745,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="DeepLinkingParams" EntityType="Self.DeepLinkingParams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryCancellationReason" EntityType="Self.DeliveryCancellationReason" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryLookUPs" EntityType="Self.DeliveryLookUPs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DeliveryMethods" EntityType="Self.DeliveryMethods" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryRequest" EntityType="Self.DeliveryRequest" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryRequestStatus" EntityType="Self.DeliveryRequestStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryRequestTracking" EntityType="Self.DeliveryRequestTracking" Schema="dbo" store:Type="Tables" />
@@ -4787,6 +4810,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="OffersDetail_preprod" EntityType="Self.OffersDetail_preprod" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OneTimeRechargeByCardLog" EntityType="Self.OneTimeRechargeByCardLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OperationType" EntityType="Self.OperationType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OTP" EntityType="Self.OTP" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PACIRequests" EntityType="Self.PACIRequests" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentBatchTransactions" EntityType="Self.PaymentBatchTransactions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentStatus" EntityType="Self.PaymentStatus" Schema="dbo" store:Type="Tables" />
@@ -5695,7 +5719,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="DeliveryTrackingStatus" EntityType="WSCModel.DeliveryTrackingStatus" />
           <EntitySet Name="Denomination" EntityType="WSCModel.Denomination" />
           <EntitySet Name="DenominationLog" EntityType="WSCModel.DenominationLog" />
-          <EntitySet Name="DeviceProperty" EntityType="WSCModel.DeviceProperty" />
           <EntitySet Name="DeviceRegistration" EntityType="WSCModel.DeviceRegistration" />
           <EntitySet Name="DocumentationPage" EntityType="WSCModel.DocumentationPage" />
           <EntitySet Name="DWH_Events" EntityType="WSCModel.DWH_Events" />
@@ -5746,7 +5769,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="NotificationTypes" EntityType="WSCModel.NotificationTypes" />
           <EntitySet Name="NotificationTypesChannels" EntityType="WSCModel.NotificationTypesChannels" />
           <EntitySet Name="NPSLogs" EntityType="WSCModel.NPSLogs" />
-          <EntitySet Name="OffersDetail" EntityType="WSCModel.OffersDetail" />
           <EntitySet Name="OneTimeRechargeByCardLog" EntityType="WSCModel.OneTimeRechargeByCardLog" />
           <EntitySet Name="OperationType" EntityType="WSCModel.OperationType" />
           <EntitySet Name="PACIRequests" EntityType="WSCModel.PACIRequests" />
@@ -6426,6 +6448,10 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="UsersAppRate" EntityType="WSCModel.UsersAppRate" />
           <EntitySet Name="UsersAppRatingTransactions" EntityType="WSCModel.UsersAppRatingTransactions" />
           <EntitySet Name="OffersDetail_preprod" EntityType="WSCModel.OffersDetail_preprod" />
+          <EntitySet Name="DeviceProperty" EntityType="WSCModel.DeviceProperty" />
+          <EntitySet Name="OffersDetail" EntityType="WSCModel.OffersDetail" />
+          <EntitySet Name="OTP" EntityType="WSCModel.OTP" />
+          <EntitySet Name="DeliveryMethods" EntityType="WSCModel.DeliveryMethods" />
           </EntityContainer>
         <EntityType Name="ActivationModuleDependency">
           <Key>
@@ -7325,15 +7351,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="PaymentTransactionId" Type="Int32" />
           <NavigationProperty Name="Denomination" Relationship="WSCModel.FK_DenominationLog_DenominationLog" FromRole="DenominationLog" ToRole="Denomination" />
         </EntityType>
-        <EntityType Name="DeviceProperty">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Key" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DeviceId" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-        </EntityType>
         <EntityType Name="DeviceRegistration">
           <Key>
             <PropertyRef Name="Id" />
@@ -7936,19 +7953,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="Rating" Type="Int32" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_NPSLogs_Registration1" FromRole="NPSLogs" ToRole="Registration" />
           <NavigationProperty Name="SCChannels" Relationship="WSCModel.FK_NPSLogs_SCChannels" FromRole="NPSLogs" ToRole="SCChannels" />
-        </EntityType>
-        <EntityType Name="OffersDetail">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="PromotionId" Type="Int32" Nullable="false" />
-          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="OfferType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="NavigationKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PreRequisite" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="IsAdvertising" Type="Boolean" />
         </EntityType>
         <EntityType Name="OneTimeRechargeByCardLog">
           <Key>
@@ -11276,6 +11280,50 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="IsAdvertising" Type="Boolean" />
         </EntityType>
+        <EntityType Name="DeviceProperty">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Key" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Value" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DeviceId" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="OffersDetail">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PromotionId" Type="Int32" Nullable="false" />
+          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OfferType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NavigationKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PreRequisite" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsAdvertising" Type="Boolean" />
+          <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="OTP">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="MSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ExpiryDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsUsed" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DeliveryMethods">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EnablePayNow" Type="Boolean" Nullable="false" />
+          <Property Name="EnablePayLater" Type="Boolean" Nullable="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -12160,16 +12208,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="DeviceProperty">
-            <EntityTypeMapping TypeName="WSCModel.DeviceProperty">
-              <MappingFragment StoreEntitySet="DeviceProperty">
-                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
-                <ScalarProperty Name="Value" ColumnName="Value" />
-                <ScalarProperty Name="Key" ColumnName="Key" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="DeviceRegistration">
             <EntityTypeMapping TypeName="WSCModel.DeviceRegistration">
               <MappingFragment StoreEntitySet="DeviceRegistration">
@@ -12776,20 +12814,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
                 <ScalarProperty Name="Email" ColumnName="Email" />
                 <ScalarProperty Name="Feedback" ColumnName="Feedback" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OffersDetail">
-            <EntityTypeMapping TypeName="WSCModel.OffersDetail">
-              <MappingFragment StoreEntitySet="OffersDetail">
-                <ScalarProperty Name="IsAdvertising" ColumnName="IsAdvertising" />
-                <ScalarProperty Name="GroupName" ColumnName="GroupName" />
-                <ScalarProperty Name="PreRequisite" ColumnName="PreRequisite" />
-                <ScalarProperty Name="NavigationKey" ColumnName="NavigationKey" />
-                <ScalarProperty Name="OfferType" ColumnName="OfferType" />
-                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
-                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -14403,6 +14427,54 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
                 <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
                 <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DeviceProperty">
+            <EntityTypeMapping TypeName="WSCModel.DeviceProperty">
+              <MappingFragment StoreEntitySet="DeviceProperty">
+                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Key" ColumnName="Key" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OffersDetail">
+            <EntityTypeMapping TypeName="WSCModel.OffersDetail">
+              <MappingFragment StoreEntitySet="OffersDetail">
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="IsAdvertising" ColumnName="IsAdvertising" />
+                <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+                <ScalarProperty Name="PreRequisite" ColumnName="PreRequisite" />
+                <ScalarProperty Name="NavigationKey" ColumnName="NavigationKey" />
+                <ScalarProperty Name="OfferType" ColumnName="OfferType" />
+                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
+                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OTP">
+            <EntityTypeMapping TypeName="WSCModel.OTP">
+              <MappingFragment StoreEntitySet="OTP">
+                <ScalarProperty Name="IsUsed" ColumnName="IsUsed" />
+                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DeliveryMethods">
+            <EntityTypeMapping TypeName="WSCModel.DeliveryMethods">
+              <MappingFragment StoreEntitySet="DeliveryMethods">
+                <ScalarProperty Name="EnablePayLater" ColumnName="EnablePayLater" />
+                <ScalarProperty Name="EnablePayNow" ColumnName="EnablePayNow" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

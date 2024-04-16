@@ -33,6 +33,28 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     }
     [Serializable]
     [DataContract]
+    public class DenominationsResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<Denomination> List { set; get; }
+
+    }
+    [Serializable]
+    [DataContract]
+    public class Denomination
+    {
+        [DataMember]
+        public int Id { set; get; }
+        
+        [DataMember]
+        public int Value { set; get; }
+        
+        [DataMember]
+        public string Brand { set; get; }
+
+    }
+    [Serializable]
+    [DataContract]
     public enum PromoStausEnum
     {
         [EnumMember]
@@ -279,15 +301,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string AccountNo { set; get; }
     }
-    [Serializable]
-    [DataContract]
-    public class VanityDetailListResponse : ReturnResponse
-    {
-        [DataMember]
-        public List<VanityDetail> List { set; get; }
-
-    }
-
     [Serializable]
     [DataContract]
     public class GetEmailByMsisdinResponse : ReturnResponse
@@ -887,6 +900,15 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public bool IsDigitalOffer { get; set; }
+
+        [DataMember]
+        public decimal Deposit { get; set; }
+
+        [DataMember]
+        public decimal AdvancePayment { get; set; }
+
+        [DataMember]
+        public string RankScoreSource { get; set; }
 
 
 
@@ -1732,23 +1754,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public string Balance { set; get; }
-    }
-
-    [Serializable]
-    [DataContract]
-    public class VanityDetail
-    {
-        [DataMember]
-        public int ID { get; set; }
-
-        [DataMember]
-        public string Name { get; set; }
-
-        [DataMember]
-        public decimal Price { get; set; }
-
-        [DataMember]
-        public decimal Discount { get; set; }
     }
 
     [Serializable]

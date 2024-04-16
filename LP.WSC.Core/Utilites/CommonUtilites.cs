@@ -81,7 +81,7 @@ namespace LP.WSC.Core.Utilites
         private static string NotificationSystemKey = ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
         private static int NumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings["NumberOfRetries"]);
         private static bool IsKSA = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKSA"]);
-        
+
         #region =============== Members ================
 
         // private string htmlpathEn = ConfigurationManager.AppSettings.Get(@"htmlpathEn");
@@ -2599,7 +2599,7 @@ namespace LP.WSC.Core.Utilites
 
                                 foreach (ServicePayment payment in payments)
                                 {
-                                    if (payment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed || (payment.IsServiceDelivered==true && payment.IsConfirmed==true))
+                                    if (payment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed || (payment.IsServiceDelivered == true && payment.IsConfirmed == true))
                                     {
                                         if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 && p.ServicePaymentId == payment.ID) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus != 1 && p.Booked_Numbers.ServicePaymentId == payment.ID)))
                                         {
@@ -2738,7 +2738,7 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsAgeRangeSelected:
-                                if (AgeRange != null && AgeRange.BookedNumberId == null  )
+                                if (AgeRange != null && AgeRange.BookedNumberId == null)
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else if (AgeRange != null && AgeRange.Booked_Numbers.BookingStatus == 0)
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -4436,6 +4436,7 @@ namespace LP.WSC.Core.Utilites
         UFC = 26,
         Discovery = 27,
         BluTV = 28,
+        STC = 35,
     }
 
     [Serializable]
@@ -4763,7 +4764,9 @@ namespace LP.WSC.Core.Utilites
         [Description("DevicePrice")]
         DEVICE_PRICE = 38,
         [Description("ESIM_PRICE")]
-        ESIM_PRICE = 39
+        ESIM_PRICE = 39,
+        [Description("QUICK_RECHARGE")]
+        QUICK_RECHARGE = 40
 
     }
     public enum ePaymentMethod
@@ -4887,14 +4890,18 @@ namespace LP.WSC.Core.Utilites
 
         public static List<string> ToStringList(this String str)
         {
-            string[] strList = str.Split(',');
             List<string> stringList = new List<string>();
-
-            for (int i = 0; i < strList.Length; i++)
+            if (!string.IsNullOrEmpty(str))
             {
-                stringList.Add(strList[i].Trim());
-            }
+                string[] strList = str.Split(',');
+               
 
+                for (int i = 0; i < strList.Length; i++)
+                {
+                    stringList.Add(strList[i].Trim());
+                }
+
+            }
             return stringList;
         }
 

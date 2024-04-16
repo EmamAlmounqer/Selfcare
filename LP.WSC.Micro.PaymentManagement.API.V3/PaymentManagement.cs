@@ -431,16 +431,16 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                         return new ConfirmOnlinePaymentTransactionResult();
                     }
                     int currentCreditCardId = -99;
-                    UserCreditCard credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
-                    if (credit != null)
-                    {
-                        currentCreditCardId = credit.CreditID;
-                    }
-                    else
-                    {
-                        responseCode = (int)ResponseCode.InvalidCreditCard;
-                        return new ConfirmOnlinePaymentTransactionResult();
-                    }
+                    //UserCreditCard credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
+                    //if (credit != null)
+                    //{
+                    //    currentCreditCardId = credit.CreditID;
+                    //}
+                    //else
+                    //{
+                    //    responseCode = (int)ResponseCode.InvalidCreditCard;
+                    //    return new ConfirmOnlinePaymentTransactionResult();
+                    //}
 
                     //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
                     Registration userReg = db.Registration.Where(p => p.ID == regId && p.IsActive == true).FirstOrDefault();

@@ -17,6 +17,17 @@ namespace LP.WSC.Micro.DataContract.QuickTopUp
         //public bool result { set; get; }
     }
 
+    
+
+
+    [Serializable]
+    [DataContract]
+    public class LRechargeData
+    {
+        [DataMember]
+        public RechargeData[] RechargesData { set; get; }
+    }
+
     [Serializable]
     [DataContract]
     public class RechargeData
@@ -26,6 +37,29 @@ namespace LP.WSC.Micro.DataContract.QuickTopUp
 
         [DataMember]
         public string Number { set; get; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class BalanceData
+    {
+        [DataMember]
+        public decimal balance { set; get; }
+
+        [DataMember]
+        public decimal rechargeAmount { set; get; }
+
+        [DataMember]
+        public decimal rechargeAmountWithVAT { set; get; }
+
+        [DataMember]
+        public string number { set; get; }
+
+
+        
+
+            
     }
 
     [DataContract]
@@ -57,13 +91,13 @@ namespace LP.WSC.Micro.DataContract.QuickTopUp
         [DataMember]
         public string Number { set; get; }
         [DataMember]
-        public double RechargeAmount { set; get; }
+        public decimal RechargeAmount { set; get; }
 
         [DataMember]
-        public double RechargeAmountWithVat { get; set; }
+        public decimal RechargeAmountWithVat { get; set; }
 
         [DataMember]
-        public double Balance { get; set; }
+        public decimal Balance { get; set; }
     }
 
 
@@ -168,5 +202,10 @@ namespace LP.WSC.Micro.DataContract.QuickTopUp
         TopUpForSubAccount = 10
 
     }
+    public enum PromotionPluginCode
+    {
+        manual_recharge = 1,
+        auto_topup = 2,
 
+    }
 }

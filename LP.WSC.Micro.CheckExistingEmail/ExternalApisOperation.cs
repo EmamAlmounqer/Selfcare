@@ -2077,7 +2077,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                     numberOfRedeemedPromotionFromSC = promoForLatersCount + numberOfRedeemedPromotion;
 
-                    var numberOfReservationsFromDealerApp = db.DealerAppReservePromo.Where(x => x.PromoCode == promoCode && x.IsRedeem == true || (x.ExpiryDate < DateTime.Now && x.IsRedeem == false)).Count();
+                    var numberOfReservationsFromDealerApp = db.DealerAppReservePromo.Where(x => x.PromoCode == promoCode && x.IsRedeem == true || (x.PromoCode == promoCode && x.ExpiryDate < DateTime.Now && x.IsRedeem == false)).Count();
                     if ((numberOfReservationsFromDealerApp + numberOfRedeemedPromotionFromSC) >= maxNumberOfUses)
                     {
                         response.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
@@ -2258,6 +2258,22 @@ namespace LP.WSC.Micro.ExternalApis
                     Price = x.Price,
                     Discount = x.Discount
 
+                }).ToList();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+        public DenominationsResponse GetDenominations(string brand)
+        {
+            DenominationsResponse response = new DenominationsResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                response.List = db.PromotionDenominations.Where(y => y.Brand == brand)
+                    .Select(x => new DataContact.ExternalApis.Denomination()
+                {
+                    Id = x.id,
+                    Value = x.Value.Value,
+                    Brand = x.Brand
                 }).ToList();
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

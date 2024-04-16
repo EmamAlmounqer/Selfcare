@@ -21,6 +21,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private string FamilyESIMPrice = ConfigurationManager.AppSettings.Get("FamilyESIMPrice");
         private string Plan_Type = System.Configuration.ConfigurationManager.AppSettings["Plan_Type"];
+        private static string VanityVersion = System.Configuration.ConfigurationManager.AppSettings["VanityVersion"];
 
 
         public List<FamilySimCard> GetNumberDetails(int RegId, string UIProcess, out bool isPlanPaid)
@@ -126,7 +127,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 {
                     var Access = context.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1);
                     threshold = context.Threshold.FirstOrDefault(x => x.BookedNumberID == number.ID && x.IsActive == 1);
-                    vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
+                    vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId && v.Version== VanityVersion).FirstOrDefault();
                     UserSelectedAddOns userAddon = new UserSelectedAddOns();
                     UserSelectedAddOnsDetails userAddonDetails = null;
                     userAddon = context.UserSelectedAddOns.FirstOrDefault(x => x.RegID == number.RegId && x.ProcessID == 2 && number.ID == x.BookedNumberId);

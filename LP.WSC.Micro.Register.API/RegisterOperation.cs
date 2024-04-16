@@ -29,6 +29,8 @@ namespace LP.WSC.Micro.Register.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
 
+        private static List<string> DigitalSubsriptionFor5GTypes = ConfigurationManager.AppSettings["DigitalSubsriptionFor5GTypes"]?.Split(',').ToList();
+
         private static string Domain = ConfigurationManager.AppSettings["Domain"].ToString();
         private ValidationMsg validationMsg = new ValidationMsg();
 
@@ -607,6 +609,9 @@ namespace LP.WSC.Micro.Register.API
 
             else
                 ProductCode = "1";
+
+           
+
             string subscriptionType = null;
             using (WSCEntities db = new WSCEntities())
             {
@@ -619,6 +624,10 @@ namespace LP.WSC.Micro.Register.API
                     {
                         MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                     }
+
+                    if(MSISDN.Length >12 && ProductCode == "1" && !MSISDN.Remove(0,3).StartsWith("57"))
+                        ProductCode = "8";
+
 
                     bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
                     string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
@@ -691,6 +700,11 @@ namespace LP.WSC.Micro.Register.API
                                 {
                                     result = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotDigital].Result;
                                     return result;
+                                }
+
+                                if(DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
+                                {
+                                    ProductCode = "8";
                                 }
 
                                 if (!string.IsNullOrWhiteSpace(NobillAccountNo))

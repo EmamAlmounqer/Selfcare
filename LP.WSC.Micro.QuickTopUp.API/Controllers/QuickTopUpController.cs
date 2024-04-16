@@ -34,7 +34,7 @@ namespace LP.WSC.Micro.QuickTopUp.API.Controllers
         #endregion
         [Route("OnlineOneOff")]
         [HttpPost]
-        public PaymentOneTimeResults OnlineOneOff(string alias, List<RechargeData> RechargeData)
+        public PaymentOneTimeResults OnlineOneOff(string alias, LRechargeData RechargeData)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "alias", alias }, { "RechargeData", RechargeData } };
@@ -153,30 +153,30 @@ namespace LP.WSC.Micro.QuickTopUp.API.Controllers
                     using (QuickTopUpOperation opration = new QuickTopUpOperation())
                     {
 
-                        //returnParam = opration.OnlineOneOffConfirmation(Orderid, Statusid, MSISDN);
+                        returnParam = opration.OnlineOneOffConfirmation(Orderid, Statusid);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "OnlineOneOffConfirmation");
-                        returnParam.ConfirmationList = new List<OnlineOneOffConfirmation>()
-                        {
-                            new OnlineOneOffConfirmation()
-                            {
-                                Number="966573999711",
-                                RechargeAmount = 10,
-                                RechargeAmountWithVat = 10.5,
-                                Balance = 110,
-                            },
-                             new OnlineOneOffConfirmation()
-                            {
-                                Number="966573999744",
-                                RechargeAmount = 100,
-                                RechargeAmountWithVat = 100.5,
-                                Balance = 210,
-                            },
+                        audit.NotifyOutputParameters(outParam, "", "OnlineOneOffConfirmationv2");
+                        //returnParam.ConfirmationList = new List<OnlineOneOffConfirmation>()
+                        //{
+                        //    new OnlineOneOffConfirmation()
+                        //    {
+                        //        Number="966573999711",
+                        //        RechargeAmount = 10,
+                        //        RechargeAmountWithVat = 10.5m,
+                        //        Balance = 110,
+                        //    },
+                        //     new OnlineOneOffConfirmation()
+                        //    {
+                        //        Number="966573999744",
+                        //        RechargeAmount = 100,
+                        //        RechargeAmountWithVat = 100.5m,
+                        //        Balance = 210,
+                        //    },
 
-                        };
+                        //};
 
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -240,7 +240,7 @@ namespace LP.WSC.Micro.QuickTopUp.API.Controllers
 
         [Route("OnlineOneOffApplePay")]
         [HttpPost]
-        public OnlineOneOffConfirmationResponse OnlineOneOffApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, List<RechargeData> RechargeData)
+        public OnlineOneOffConfirmationResponse OnlineOneOffApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, LRechargeData RechargeData)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "apple_data", apple_data }, { "apple_signature", apple_signature }, { "apple_transactionId", apple_transactionId }, { "apple_ephemeralPublicKey", apple_ephemeralPublicKey }, { "apple_publicKeyHash", apple_publicKeyHash }, { "apple_displayName", apple_displayName }, { "apple_network", apple_network }, { "apple_type", apple_type }, { "Apple_ApplicationData", Apple_ApplicationData }, { "RechargeData", RechargeData } };
@@ -254,30 +254,30 @@ namespace LP.WSC.Micro.QuickTopUp.API.Controllers
                     using (QuickTopUpOperation opration = new QuickTopUpOperation())
                     {
 
-                        //returnParam = opration.OnlineOneOffApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, amount, MSISDN);
+                        returnParam = opration.OnlineOneOffApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, RechargeData);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "OnlineOneOffApplePay");
-                        returnParam.ConfirmationList = new List<OnlineOneOffConfirmation>()
-                        {
-                            new OnlineOneOffConfirmation()
-                            {
-                                Number = "966573999711",
-                                RechargeAmount = 10,
-                                RechargeAmountWithVat = 10.5,
-                                Balance = 110,
-                            },
-                             new OnlineOneOffConfirmation()
-                             {
-                                 Number = "966573999744",
-                                 RechargeAmount = 100,
-                                 RechargeAmountWithVat = 100.5,
-                                 Balance = 210,
-                             },
+                        audit.NotifyOutputParameters(outParam, "", "OnlineOneOffApplePayv2");
+                        //returnParam.ConfirmationList = new List<OnlineOneOffConfirmation>()
+                        //{
+                        //    new OnlineOneOffConfirmation()
+                        //    {
+                        //        Number = "966573999711",
+                        //        RechargeAmount = 10,
+                        //        RechargeAmountWithVat = 10.5,
+                        //        Balance = 110,
+                        //    },
+                        //     new OnlineOneOffConfirmation()
+                        //     {
+                        //         Number = "966573999744",
+                        //         RechargeAmount = 100,
+                        //         RechargeAmountWithVat = 100.5,
+                        //         Balance = 210,
+                        //     },
 
-                        };
+                        //};
 
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
 
                     }
                 }
@@ -322,7 +322,7 @@ namespace LP.WSC.Micro.QuickTopUp.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.IsSuccess)
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8 )
                 {
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
@@ -339,11 +339,10 @@ namespace LP.WSC.Micro.QuickTopUp.API.Controllers
                 }
             }
         }
-
-
+        
         [Route("KnetOnlineOneOff")]
         [HttpPost]
-        public PaymentOneTimeResults KnetOnlineOneOff(List<RechargeData> RechargeData)
+        public PaymentOneTimeResults KnetOnlineOneOff(LRechargeData RechargeData)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "RechargeData", RechargeData } };
@@ -357,14 +356,14 @@ namespace LP.WSC.Micro.QuickTopUp.API.Controllers
                     using (QuickTopUpOperation opration = new QuickTopUpOperation())
                     {
 
-                        //returnParam = opration.KnetOnlineOneOff(amount, MSISDN);
+                        returnParam = opration.KnetOnlineOneOff(RechargeData);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "KnetOnlineOneOffV2");
-                        returnParam.Status = "2";
-                        returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
-                        returnParam.OrderID = "34332162247420203b61c632-ff1a-";
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.Status = "2";
+                        //returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
+                        //returnParam.OrderID = "34332162247420203b61c632-ff1a-";
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -428,7 +427,7 @@ namespace LP.WSC.Micro.QuickTopUp.API.Controllers
 
         [Route("Summary")]
         [HttpGet]
-        public SummaryResponse Summary(List<RechargeData> RechargeData)
+        public SummaryResponse Summary(LRechargeData RechargeData)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "RechargeData", RechargeData } };
@@ -442,32 +441,9 @@ namespace LP.WSC.Micro.QuickTopUp.API.Controllers
                     using (QuickTopUpOperation opration = new QuickTopUpOperation())
                     {
 
-                        //returnParam = opration.OnlineOneOffConfirmation(Orderid, Statusid, MSISDN);
+                        returnParam = opration.Summary(RechargeData);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "QuickTopUpSummary");
-                        returnParam.NumberList = new List<NumberList>()
-                        {
-                            new NumberList()
-                            {
-                               number= "966573999743",
-                               amount= 28.0,
-                               cashback= 2.0,
-
-                            },
-                            new NumberList()
-                            {
-                               number= "966573999711",
-                               amount= 25.0,
-                               cashback= 3.0,
-
-                            }
-                        };
-                        returnParam.VatPercentage = 5.0;
-                        returnParam.WithoutVatAmount = 48;
-                        returnParam.VatAmount = 4.0;
-                        returnParam.TotalAmount = 53.0;
-                        returnParam.Response.Code = 8;
-                        return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -545,15 +521,9 @@ namespace LP.WSC.Micro.QuickTopUp.API.Controllers
                     using (QuickTopUpOperation opration = new QuickTopUpOperation())
                     {
 
-                        //returnParam = opration.OnlineOneOffConfirmation(Orderid, Statusid, MSISDN);
+                        returnParam = opration.NumberElgibility(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "NumberElgibility");
-
-
-                        returnParam.IsEligible = true;
-                        returnParam.MaximumRechargeAmount = 4000;
-
-                        return returnParam;
                     }
                 }
                 catch (FaultException ex)

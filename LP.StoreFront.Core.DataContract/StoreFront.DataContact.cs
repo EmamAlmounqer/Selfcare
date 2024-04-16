@@ -35,6 +35,9 @@ namespace LP.StoreFront.Core.DataContract
         public bool IsHidden { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
+        public bool? IsSuggestedPrepaidPlan { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
         public List<CardDetail> CardDetailList { get; set; }
 
 
@@ -160,6 +163,8 @@ namespace LP.StoreFront.Core.DataContract
         [DataMember(EmitDefaultValue = false)]
         public bool DisplayInStoreFront { get; set; }
 
+        [DataMember(EmitDefaultValue = false)]
+        public bool DisplayOnlyToNonLoggedInUsers { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public bool IsHidden { get; set; }
@@ -222,6 +227,9 @@ namespace LP.StoreFront.Core.DataContract
         public int NumberOfCardsForWeb { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int NumberOfCardsForApp { get; set; }
+        
+        [DataMember(EmitDefaultValue = false)]
+        public string DeepLink { get; set; }
 
     }
     public class CardsBySub
@@ -306,6 +314,8 @@ namespace LP.StoreFront.Core.DataContract
         public bool IsDeleted { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public DateTime? DeletionDate { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public bool? IsSuggestedPrepaidPlan { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public List<CardDetail> CardList { get; set; }
@@ -450,14 +460,18 @@ namespace LP.StoreFront.Core.DataContract
         public decimal? DiscountedPercent { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public decimal? DiscountedAmount { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int? PredefinedAmount { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public DateTime? DeletionDate { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public List<string> NameListForDigitalServices { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public bool? EnableOptima { get; set; }
 
-        }
+    }
     [DataContract]
     [Serializable]
     public class Mesurment
@@ -528,6 +542,8 @@ namespace LP.StoreFront.Core.DataContract
         //public string CTA { get; set; }
         [DataMember]
         public int? CTAId { get; set; }
+        [DataMember]
+        public string DeepLink { get; set; }
 
     }
     [Serializable]
@@ -546,6 +562,8 @@ namespace LP.StoreFront.Core.DataContract
         public bool DisplayInChangePlan { get; set; }
         [DataMember]
         public bool DisplayInStorefront { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public bool DisplayOnlyToNonLoggedInUsers { get; set; }
         [DataMember]
         public string DeepLink { get; set; }
         [DataMember]
@@ -585,6 +603,15 @@ namespace LP.StoreFront.Core.DataContract
     [Serializable]
     [DataContract]
     public class GetChangePlanCardsResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<Card> Cards { get; set; }
+    }
+    
+
+    [Serializable]
+    [DataContract]
+    public class GetPrepaidPlanCardsResponse : ReturnResponse
     {
         [DataMember(EmitDefaultValue = false)]
         public List<Card> Cards { get; set; }
@@ -672,7 +699,7 @@ namespace LP.StoreFront.Core.DataContract
         [DataMember(EmitDefaultValue = false)]
         public List<Channel> Channels { get; set; }
     }
- 
+
     public class Channel
     {
         [DataMember(EmitDefaultValue = false)]
@@ -862,6 +889,8 @@ namespace LP.StoreFront.Core.DataContract
             [DataMember(EmitDefaultValue = false)]
             public int NumberOfCardsForApp { get; set; }
             [DataMember(EmitDefaultValue = false)]
+            public string DeepLink { get; set; }
+            [DataMember(EmitDefaultValue = false)]
             public List<Cards> Cards { get; set; }
 
         }
@@ -990,6 +1019,10 @@ namespace LP.StoreFront.Core.DataContract
             public decimal DiscountedPercent { get; set; }
             [DataMember(EmitDefaultValue = false)]
             public decimal DiscountedAmount { get; set; }
+            [DataMember(EmitDefaultValue = false)]
+            public int? PredefinedAmount { get; set; }
+            [DataMember(EmitDefaultValue = false)]
+            public bool? EnableOptima { get; set; }
         }
 
     }
@@ -1115,6 +1148,7 @@ namespace LP.StoreFront.Core.DataContract
         DefaultBanner = 5,
         RechargeCards = 6,
         CVMCard = 7,
+        PredefinedDenominationCard = 17
     }
     public enum FriendiCardTypes
     {
@@ -1125,6 +1159,7 @@ namespace LP.StoreFront.Core.DataContract
         DefaultBanner = 12,
         RechargeCards = 13,
         CVMCard = 14,
+        PredefinedDenominationCard = 18
     }
     #endregion
 

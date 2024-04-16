@@ -1,0 +1,307 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
+using System.Configuration;
+using RestSharp;
+using LP.WSC.Micro.DataContract.Extras;
+using LP.WSC.Core.POPlanServices;
+using LP.WSC.DataAccess;
+using LP.WSC.Core.Utilites;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using LP.WSC.NobillCommunicator;
+using booleanResult = LP.WSC.Micro.DataContract.SaveSelectedPlansV3.booleanResult;
+using LP.WSC.Core.eNETIntegration;
+using LP.WSC.Core.MNPIntegration;
+using LP.WSC.Core.CRMIntegration;
+
+namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
+{
+    public class SaveSelectedPlansOperation : OperationBase
+    {
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+        private static decimal CreditLimitRatio = Convert.ToDecimal(ConfigurationManager.AppSettings["CreditLimitRatio"]);
+
+        private static string _summaryAPIURL = ConfigurationManager.AppSettings["SummaryAPIURL"];
+        public ConfirmationResponse Confirmation(string deliveryMethod, bool isIncludePromotion)
+        {
+            EvaluateCustomerResponse evaluateCustomerResponse = null;
+            decimal multiplier = (decimal)Math.Pow(10, 2);
+
+            ConfirmationResponse Response = new ConfirmationResponse();
+
+            int RegID = 0;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+
+            //else
+            //{
+            //    Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            //    return Response;
+            //}
+
+
+            SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
+            int responseCode = -1;
+            bool isPlansPaid;
+            Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlans(RegID, isIncludePromotion, out responseCode);
+
+            BookedNumber details = new BookedNumber();
+            List<SubscriptionType> Promotions = new List<SubscriptionType>();
+            bool isPlanPaid = false;
+            Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID, out Promotions, out isPlanPaid).FirstOrDefault();
+            Response.Promotions = Promotions;
+            Response.isPlanPaid = isPlanPaid;
+            if (Response.NumberDetails == null)
+            {
+                Response.NumberDetails = new BookedNumber();
+                //Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                //return Response;
+            }
+            if (Response != null && responseCode == 0)
+            {
+                decimal planCost = 0;
+                decimal OriginalplanCost = 0;
+                //if (!isPlanPaid || (isPlanPaid && Response.NumberDetails.IsNumberPaid))
+                planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
+                OriginalplanCost = (decimal)Response.SavedPlans.Sum(p => p.OriginalPriceVATExc);
+
+                // we need to add flge to return the price in ksa and not kwat Afer the payment 
+
+                Response.TotalAmountVatExcluded = 0;
+                if (!Response.NumberDetails.IsNumberPaid)
+                {
+                    Response.TotalAmountVatExcluded += Math.Ceiling(Response.NumberDetails.DiscountedPrice * multiplier) / multiplier;
+                    Response.TotalOriginalAmountVatExcluded += Math.Ceiling(((planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier) / multiplier;
+                }
+                if (!isPlanPaid)
+                {
+                    Response.TotalAmountVatExcluded += Math.Ceiling(planCost * multiplier) / multiplier;
+                    Response.TotalOriginalAmountVatExcluded += Math.Ceiling(OriginalplanCost * multiplier) / multiplier;
+                }
+                else
+                {
+                    Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (planCost == 0 ? (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.DiscountedPrice) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.DiscountedPrice)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
+                    Response.TotalOriginalAmountVatExcluded = Math.Ceiling(((OriginalplanCost + (planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
+                }
+                Response.VATAmount = Math.Ceiling(((Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                Response.TotalAmountVatIncluded = Math.Ceiling((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
+                Response.TotalOriginalAmountVatIncluded = Math.Ceiling((Response.TotalOriginalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
+                Response.TotalDiscountAmount = Response.TotalOriginalAmountVatIncluded - Response.TotalAmountVatIncluded;
+                // fix to return the full Amount After Success Payment for display purposes
+                if (planCost == 0 && Response.NumberDetails.IsNumberPaid)
+                {
+                    using (WSCEntities context = new WSCEntities())
+                    {
+                        DeliveryMethods deliveryMethods = context.DeliveryMethods.FirstOrDefault(x => x.Type.ToLower() == deliveryMethod.ToLower());
+                        UserSelectedPlan userSelectedPlan = context.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID);
+                        ServicePayment PaymentDetails = context.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == RegID && x.IsServiceDelivered == true && x.IsConfirmed == true && (x.ServiceId == 20 || x.ServiceId == 26));
+
+                        if (PaymentDetails != null && userSelectedPlan != null && userSelectedPlan.ServicePayment != null && userSelectedPlan.ServicePaymentId == PaymentDetails.ID)
+                        {
+                            Response.VATAmount = Math.Ceiling(((PaymentDetails.Amount ?? 0 * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            Response.TotalAmountVatIncluded = Math.Ceiling((PaymentDetails.Amount ?? 0 + Response.VATAmount) * multiplier) / multiplier;
+                            Response.TotalAmountVatExcluded = Math.Ceiling((PaymentDetails.Amount ?? 0 - Response.VATAmount) * multiplier) / multiplier;
+
+                        }
+
+                    }
+                }
+
+                if (Response.NumberDetails.MSISDN == null)
+                {
+                    Response.NumberDetails = null;
+                }
+
+                //Response.NumberDetails.Price = Response.NumberDetails.Price;
+                //Response.NumberDetails.SimPrice = (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : 0);
+                // Get Extras
+
+                var summary = GetSummary();
+                if (summary != null)
+                {
+                    Response.Extras = summary.Extras;
+                    if (summary.CostVATex + summary.VATAmount > 0)
+                    {
+                        Response.TotalAmountVatExcluded += summary.CostVATex;
+                        Response.VATAmount += Math.Ceiling((summary.VATAmount * multiplier)) / multiplier;
+                        Response.TotalAmountVatIncluded += Math.Ceiling((summary.TotalCost * multiplier)) / multiplier;
+                    }
+                }
+
+
+                if (Response.NumberDetails != null)
+                {
+                    Response.IsNumberPaid = Response.NumberDetails.IsNumberPaid;
+
+                    if (Response.NumberDetails.IsMNP)
+                    {
+                        Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
+                        string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+
+                        if (IseNET)
+                        {
+                            if (Response.NumberDetails.MSISDN != null)
+                            {
+                                string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                                var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+
+                                Dictionary<string, string> dict = new Dictionary<string, string>();
+                                foreach (var item in prefixesList)
+                                {
+                                    dict.Add(item[0], item[1]);
+                                }
+
+                                string MSISDNWithoutCountry = Response.NumberDetails.MSISDN;
+
+                                if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                {
+                                    MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                }
+                                string donorID = string.Empty;
+                                List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.NumberDetails.MSISDN[3].ToString()]);
+
+
+                                MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDNWithoutCountry });
+                                if (broadcast.recipientId != null)
+                                {
+                                    donorID = broadcast.recipientId;
+                                    string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
+                                    var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                                    Dictionary<string, string> mapDict = new Dictionary<string, string>();
+                                    foreach (var item in mappingList)
+                                    {
+                                        mapDict.Add(item[0], item[1]);
+                                    }
+                                    donorID = mapDict[donorID];
+                                    donor = donorsList.FirstOrDefault(x => x.DonorId == Convert.ToInt16(donorID));
+                                }
+                                else
+                                {
+                                    donorID = donor.DonorId.ToString();
+                                }
+
+
+                                eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+
+                                if (accountVerification.MobileType == "PostPaid")
+                                {
+                                    Response.OutstandingAmount = accountVerification.CurrentBalance;
+                                    if (Response.OutstandingAmount < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                        Response.OutstandingAmount = 0;
+
+                                    if (!Response.IsNumberPaid)
+                                    {
+                                        Response.TotalAmountVatExcluded += (decimal)Response.OutstandingAmount;
+                                        Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                        Response.TotalAmountVatIncluded += Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+
+                string prodCode = (Response.SavedPlans.Any() ? (Response.SavedPlans.FirstOrDefault().ProductCode != null ? Response.SavedPlans.FirstOrDefault().ProductCode : "1") : "1"); ;
+                using (POPlanServices client = new POPlanServices())
+                {
+
+                    ResultCode Result;
+                    List<PlanPrice> packagePriceList = client.GetPackagePriceList(int.Parse(prodCode), isIncludePromotion, out Result);
+
+                    if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                    {
+                        if (packagePriceList.Count() > 0)
+                            Response.PlanCommitmentPeriod = packagePriceList.FirstOrDefault().CommitmentPeriod;
+
+
+                    }
+                }
+
+                if (postpaidproducts.Contains(prodCode))
+                {
+                    WSCEntities context = new WSCEntities();
+                    Registration userAccount = context.Registration.FirstOrDefault(x => x.ID == RegID);
+                    CustomerEligibililty customerEligibililtyInfo = context.CustomerEligibililty.FirstOrDefault(x => x.ID == userAccount.CustomerEligibililtyID);
+                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PricePlanCode = planCost.ToString(), TransactionType = 1 });
+
+                    if (evaluateCustomerResponse == null)
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.CustomerIDNotEligibleforPostpaidplan].Result;
+                        return Response;
+                    }
+                    else
+                    {
+                        Response.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
+                        Response.Deposit = evaluateCustomerResponse.DepositAmount;
+                        Response.CreditLimit = (planCost * CreditLimitRatio) / 100;
+
+
+                    }
+                }
+
+                using (WSCEntities context = new WSCEntities())
+                {
+                    DeliveryMethods deliveryMethods = context.DeliveryMethods.FirstOrDefault(x => x.Type.ToLower() == deliveryMethod.ToLower());
+
+                    if(deliveryMethods!=null)
+                    {
+                        Response.EnablePayLater = deliveryMethods.EnablePayLater;
+                        Response.EnablePayNow = deliveryMethods.EnablePayNow;
+                    }
+                }
+
+
+
+
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Nosavedplanforthisuser].Result;
+                return Response;
+            }
+            if (responseCode == 3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return Response;
+            }
+
+
+        }
+
+        private SummaryResult GetSummary()
+        {
+            SummaryResult summaryResult = null;
+            var client = new RestClient(_summaryAPIURL);
+            var request = new RestRequest(RestSharp.Method.GET);
+            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+            request.AddHeader("Content-Type", "application/json");
+            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+            request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+            IRestResponse response = client.Execute(request);
+            if (response.IsSuccessful)
+            {
+                summaryResult = Newtonsoft.Json.JsonConvert.DeserializeObject<SummaryResult>(response.Content);
+            }
+            return summaryResult;
+        }
+
+    }
+}

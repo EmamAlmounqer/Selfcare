@@ -49,10 +49,10 @@
       <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
     </Reference>
     <Reference Include="ASPSnippets.FaceBookAPI">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\aspsnippets.facebookapi.dll</HintPath>
+      <HintPath>..\LP.WSC.Micro.Promotion.API.v2\bin\aspsnippets.facebookapi.dll</HintPath>
     </Reference>
     <Reference Include="ASPSnippets.GoogleAPI">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\ASPSnippets.GoogleAPI.dll</HintPath>
+      <HintPath>..\LP.WSC.Micro.Promotion.API.v2\bin\ASPSnippets.GoogleAPI.dll</HintPath>
     </Reference>
     <Reference Include="BasicAuthenticationUsingWCF">
       <HintPath>..\..\..\..\Desktop\Dlls\Dlls\BasicAuthenticationUsingWCF.dll</HintPath>
@@ -64,7 +64,7 @@
       <HintPath>..\packages\EntityFramework.6.0.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Facebook">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Facebook.dll</HintPath>
+      <HintPath>..\LP.WSC.Micro.FraudManagement.API\bin\Facebook.dll</HintPath>
     </Reference>
     <Reference Include="Google.Apis">
       <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Google.Apis.dll</HintPath>
@@ -94,29 +94,29 @@
       <HintPath>..\..\..\..\Desktop\Dlls\Dlls\MailChimpHelper.dll</HintPath>
     </Reference>
     <Reference Include="Mandrill">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Mandrill.dll</HintPath>
+      <HintPath>..\LP.WSC.Micro.Promotion.API.v2\bin\Mandrill.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.AI.Web">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.AI.Web.dll</HintPath>
+      <HintPath>..\LP.WSC.Micro.SaveSelectedPlans.API.V5\bin\Microsoft.AI.Web.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.ApplicationInsights">
       <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.ApplicationInsights.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Caching">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.Practices.EnterpriseLibrary.Caching.dll</HintPath>
+      <HintPath>..\LP.WSC.Micro.Offers.Api\bin\Microsoft.Practices.EnterpriseLibrary.Caching.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+      <HintPath>..\LP.WSC.Micro.Offers.Api\bin\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Configuration.Design">
       <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+      <HintPath>..\LP.WSC.Micro.Offers.Api\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.Design">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.Design.dll</HintPath>
+      <HintPath>..\..\..\..\..\pam_lp_1\Downloads\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.Design.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging.Database">
       <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.Database.dll</HintPath>
@@ -125,13 +125,13 @@
       <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.Database.Configuration.Design.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.ServiceLocation">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.Practices.ServiceLocation.dll</HintPath>
+      <HintPath>..\LP.WSC.Micro.GetPlans.API.v6\bin\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.Practices.Unity.dll</HintPath>
+      <HintPath>..\LP.WSC.Micro.GetPlans.API.v6\bin\Microsoft.Practices.Unity.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity.Interception">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.Practices.Unity.Interception.dll</HintPath>
+      <HintPath>..\LP.WSC.Micro.GetPlans.API.v6\bin\Microsoft.Practices.Unity.Interception.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.ServiceModel.Web">
       <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.ServiceModel.Web.dll</HintPath>
@@ -158,6 +158,7 @@
     </Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Web" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />

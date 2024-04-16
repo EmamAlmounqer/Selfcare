@@ -94,7 +94,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<DeliveryTrackingStatus> DeliveryTrackingStatus { get; set; }
         public virtual DbSet<Denomination> Denomination { get; set; }
         public virtual DbSet<DenominationLog> DenominationLog { get; set; }
-        public virtual DbSet<DeviceProperty> DeviceProperty { get; set; }
         public virtual DbSet<DeviceRegistration> DeviceRegistration { get; set; }
         public virtual DbSet<DocumentationPage> DocumentationPage { get; set; }
         public virtual DbSet<DWH_Events> DWH_Events { get; set; }
@@ -145,7 +144,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<NotificationTypes> NotificationTypes { get; set; }
         public virtual DbSet<NotificationTypesChannels> NotificationTypesChannels { get; set; }
         public virtual DbSet<NPSLogs> NPSLogs { get; set; }
-        public virtual DbSet<OffersDetail> OffersDetail { get; set; }
         public virtual DbSet<OneTimeRechargeByCardLog> OneTimeRechargeByCardLog { get; set; }
         public virtual DbSet<OperationType> OperationType { get; set; }
         public virtual DbSet<PACIRequests> PACIRequests { get; set; }
@@ -269,5 +267,9 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<UsersAppRate> UsersAppRate { get; set; }
         public virtual DbSet<UsersAppRatingTransactions> UsersAppRatingTransactions { get; set; }
         public virtual DbSet<OffersDetail_preprod> OffersDetail_preprod { get; set; }
+        public virtual DbSet<DeviceProperty> DeviceProperty { get; set; }
+        public virtual DbSet<OffersDetail> OffersDetail { get; set; }
+        public virtual DbSet<OTP> OTP { get; set; }
+        public virtual DbSet<DeliveryMethods> DeliveryMethods { get; set; }
     }
 }

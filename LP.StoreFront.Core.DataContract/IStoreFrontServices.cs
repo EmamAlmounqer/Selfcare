@@ -66,7 +66,7 @@ namespace LP.StoreFront.Core.DataContract
         [OperationContract]
         LookupsReponse GetLookups(int brandId);
         [OperationContract]
-        StoreFrontTreeResponse GetStoreFrontTree(int brandId);
+        StoreFrontTreeResponse GetStoreFrontTree(int brandId, bool displayToNonLoggedInUsers = false);
         [OperationContract]
         GetChangePlanCardsResponse GetChangePlanCards(int brandId);
         [OperationContract]
@@ -89,6 +89,7 @@ namespace LP.StoreFront.Core.DataContract
         GetAttachedListByIdResponse GetAttachedMainBySubId(int id);
         [OperationContract]
         GetChannelsResponse GetChannels(int brandId);
-      
+        [OperationContract]
+        GetPrepaidPlanCardsResponse GetPrepaidPlans(int brandId);
     }
 }

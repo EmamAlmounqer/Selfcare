@@ -18,6 +18,8 @@ using System.Text;
 using System.IO;
 using Newtonsoft.Json;
 using LP.WSC.Core.Utilites;
+using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.CheckEligibility.V2.API
 {
@@ -34,6 +36,8 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
         private static List<string> OTPVerificationSkippedTypes = (ConfigurationManager.AppSettings["OTPVerificationSkippedTypes"]).ToStringList();
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static bool EnableTahaqoq = Convert.ToBoolean(ConfigurationManager.AppSettings["EnableTahaqoq"]);
+
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
 
         public NationalitiesResponse GetNationalities(string IdType)
         {
@@ -168,9 +172,12 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
         public CheckEligibilityV2Response CheckEligibility(string IDNumber, string IDType, string NationalityID, string CityId, string ContactNumber)
         {
             bool CheckEligibilityAgain = true;
+            EvaluateCustomerResponse evaluateCustomerResponse = null;
             string UserSessionId = (string)HttpClientContext.Get("APISessionId");
             CheckEligibilityV2Response Result = new CheckEligibilityV2Response();
-            ContactNumber = ContactNumber.Replace(" ", "");
+            if (ContactNumber != null)
+                ContactNumber = ContactNumber.Replace(" ", "");
+
             using (WSCEntities db = new WSCEntities())
             {
                 try
@@ -181,6 +188,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                         int UserRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                         ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
                         Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == UserRegidInt);
+                        UserSelectedPlan userplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == UserRegidInt);
                         if (UserRegistration.CustomerEligibililty == null)
                         {
                             UserRegistration.CustomerEligibililty = new CustomerEligibililty()
@@ -239,6 +247,14 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                     else
                                         _SubscriptionType = ActivationService.ActivationSubscriptionType.Prepaid;
 
+
+
+                                    if (userplan != null && postpaidproducts.Contains(userplan.ProductCode))
+                                    {
+                                        _SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid;
+
+                                    }
+
                                     checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest { IDNumber = IDNumber, IDType = IDType, NationalityCode = NationalityID, SubscriptionType = _SubscriptionType /*ActivationService.ActivationSubscriptionType.Postpaid */ });
                                     Result.IsEligible = checkEligibility.IsEligible;
                                     UserRegistration.CustomerEligibililty.IsEligibile = checkEligibility.IsEligible;
@@ -248,6 +264,36 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                         UserRegistration.CustomerEligibililty.IsEligibleForAbsher = client.IsIdTypeEligibleForAbsher(UserRegistration.CustomerEligibililty.IDType);
                                         //UserRegistration.CustomerEligibililty.IsEligibleForAbsher ?? false;
                                         db.SaveChanges();
+                                    }
+                                }
+
+                                if (userplan != null && postpaidproducts.Contains(userplan.ProductCode) && (checkEligibility.IsEligible || CheckEligibilityAgain == false))
+                                {
+                                    //-------------------Get Customer Plan -----------------//
+
+                                    if (userplan == null)
+                                    {
+                                        Result.Response = (new ValidationMsg())[ResponseCode.CustomerIDNotEligibleforPostpaidplan].Result;
+                                        return Result;
+                                    }
+
+                                    //------------------------------------------------------------------
+
+                                    POPlanServices POclient = new POPlanServices();
+
+                                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = IDNumber, MSISDN = null, PricePlanCode = "100", TransactionType = 1 });
+
+                                    if (evaluateCustomerResponse == null || evaluateCustomerResponse.IsEligible == false)
+                                    {
+                                        
+                                        db.UserSelectedPlan.Remove(userplan);
+                                        db.SaveChanges();
+                                        Result.Response = (new ValidationMsg())[ResponseCode.CustomerIDNotEligibleforPostpaidplan].Result;
+                                        return Result;
+                                    }
+                                    else
+                                    {
+                                        Result.IsPostPaid = true;
                                     }
                                 }
 
@@ -475,6 +521,8 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                     parameterList = new List<EventParam>();
                                     parameterList.Add(new EventParam() { Name = "VerficationCode", Value = verficationCode });
                                     parameterList.Add(new EventParam() { Name = "App_Lang", Value = (string)HttpClientContext.Get("Lang") });
+                                    parameterList.Add(new EventParam() { Name = "Lang", Value = (string)HttpClientContext.Get("Lang") });
+                                    parameterList.Add(new EventParam() { Name = "Language", Value = (string)HttpClientContext.Get("Lang") });
 
                                     notification.CallNotification("Activation/SendActivationOTP", ContactNumber, new PostEventData() { EventParam = parameterList }, "OTP").GetAwaiter().GetResult();
 

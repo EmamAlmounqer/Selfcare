@@ -316,6 +316,7 @@ namespace LP.WSC.Micro.CheckEmail.API
 
         public CheckMSISDNResponse CheckMSISDN(string MSISDN, bool sendOTP)
         {
+            //*** mmnp
             string brand = HttpClientContext.Get("Virgin-Brand");
             string verficationCode = string.Empty;
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
@@ -412,14 +413,14 @@ namespace LP.WSC.Micro.CheckEmail.API
                                             checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
                                             return checkmsisdnresp;
                                         }
-                                        else
-                                        {
-                                            if(_DigitalSubsriptionFor5GTypes != null && _DigitalSubsriptionFor5GTypes.Count > 0 && _DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
-                                            {
-                                                checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.Cannotlogingwith5GNumber].Result;
-                                                return checkmsisdnresp;
-                                            }
-                                        }
+                                        //else
+                                        //{
+                                        //    if(_DigitalSubsriptionFor5GTypes != null && _DigitalSubsriptionFor5GTypes.Count > 0 && _DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
+                                        //    {
+                                        //        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.Cannotlogingwith5GNumber].Result;
+                                        //        return checkmsisdnresp;
+                                        //    }
+                                        //}
 
                                         
                                     }
@@ -470,14 +471,14 @@ namespace LP.WSC.Micro.CheckEmail.API
                                                 checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
                                                 return checkmsisdnresp;
                                             }
-                                            else
-                                            {
-                                                if (_DigitalSubsriptionFor5GTypes!=null && _DigitalSubsriptionFor5GTypes.Count>0 && _DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
-                                                {
-                                                    checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.Cannotlogingwith5GNumber].Result;
-                                                    return checkmsisdnresp;
-                                                }
-                                            }
+                                            //else
+                                            //{
+                                            //    if (_DigitalSubsriptionFor5GTypes!=null && _DigitalSubsriptionFor5GTypes.Count>0 && _DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
+                                            //    {
+                                            //        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.Cannotlogingwith5GNumber].Result;
+                                            //        return checkmsisdnresp;
+                                            //    }
+                                            //}
                                         }
 
                                     }
@@ -514,14 +515,14 @@ namespace LP.WSC.Micro.CheckEmail.API
                                 checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
                                 return checkmsisdnresp;
                             }
-                            else
-                            {
-                                if (_DigitalSubsriptionFor5GTypes != null && _DigitalSubsriptionFor5GTypes.Count > 0 && _DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
-                                {
-                                    checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.Cannotlogingwith5GNumber].Result;
-                                    return checkmsisdnresp;
-                                }
-                            }
+                            //else
+                            //{
+                            //    if (_DigitalSubsriptionFor5GTypes != null && _DigitalSubsriptionFor5GTypes.Count > 0 && _DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
+                            //    {
+                            //        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.Cannotlogingwith5GNumber].Result;
+                            //        return checkmsisdnresp;
+                            //    }
+                            //}
                         }
 
                         Core.CRMIntegration.ActivationDetailsResponse CRMResp = Core.CRMIntegration.CRMWrapper.GetActivationDetails(NobillAccountNo);

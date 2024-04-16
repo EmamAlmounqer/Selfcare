@@ -141,7 +141,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
 
         //}
-
+       
         public ConfirmationResponse Confirmation(bool isIncludePromotion)
         {
 
@@ -1036,7 +1036,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             {
                                 response.Response = (new ValidationMsg())[ResponseCode.Notallowedbecuaseofthresholdvalidation].Result;
                             }
-                            else if (result.ErrorCode == "161")
+                            else if (result.ErrorCode == "161" || result.ErrorCode == "160")
                             {
                                 response.Response = (new ValidationMsg())[ResponseCode.Notallowedbecuaseofthresholdvalidation].Result;
                             }
@@ -1094,6 +1094,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             if (result.ErrorCode == "000")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+            else if (result.ErrorCode == "015")
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
                 return Response;
             }
             else

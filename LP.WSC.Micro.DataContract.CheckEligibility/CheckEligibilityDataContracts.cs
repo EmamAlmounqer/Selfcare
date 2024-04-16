@@ -81,6 +81,10 @@ namespace LP.WSC.Micro.DataContract.CheckEligibility
 
         [DataMember]
         public bool OTPNeeded { set; get; }
+
+        [DataMember]
+        public bool IsPostPaid { set; get; }
+
     }
 
     [Serializable]

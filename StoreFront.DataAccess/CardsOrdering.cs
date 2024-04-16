@@ -22,7 +22,7 @@ namespace StoreFront.DataAccess
         public Nullable<System.DateTime> DeletionDate { get; set; }
         public bool IsHidden { get; set; }
     
-        public virtual SubCategories SubCategories { get; set; }
         public virtual Cards Cards { get; set; }
+        public virtual SubCategories SubCategories { get; set; }
     }
 }

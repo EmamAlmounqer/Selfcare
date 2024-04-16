@@ -44,8 +44,6 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         /// <returns></returns>
         public bool OneTimeRechargeByCard(string MSISDN, decimal amount, int regId, int PaymentMethodId, out int responseCode)
         {
-
-
             bool result = false;
             string ChannelID = "Web";
             string comment = null;
