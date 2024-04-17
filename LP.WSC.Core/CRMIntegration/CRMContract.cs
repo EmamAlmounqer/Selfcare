@@ -625,8 +625,152 @@ namespace LP.WSC.Core.CRMIntegration
 
 
 
+    public class GetContractCreditLimitDetailsRequest
+    {
+        public string MSISDN { get; set; }
+    }
 
 
+    public class GetContractCreditLimitDetailsResponse
+    {
+        public decimal DefaultCreditLimitAmount { get; set; }
+
+
+        public decimal AdditionalPaidAmount { get; set; }
+
+
+        public decimal AdditionalNonPaidAmount { get; set; }
+
+
+        public decimal RemainingCreditLimit { get; set; }
+
+
+        public decimal ConsumedCreditLimitAmount { get; set; }
+
+    }
+
+
+    public class GetPendingInvoiceDetailsRequest
+    {
+        public string InvoiceNo { get; set; }
+    }
+
+    public class GetPendingInvoiceDetailsResponse
+    {
+        public string InvoiceNo { get; set; }
+        public DateTime DueDate { get; set; }
+        public string PricePlanName { get; set; }
+        public string PricePlanCode { get; set; }
+        public decimal OutOfBundleUsage { get; set; }
+        public decimal MonthlySubFees { get; set; }
+        public decimal UsageBasedSubFees { get; set; }
+        public decimal TaxAmount { get; set; }
+        public decimal TotalInvoiceAmount { get; set; }
+    }
+
+
+    public class PaymentAPIRequest
+    {
+        public string MSISDN { get; set; }
+        public decimal Amount { get; set; }
+        public string Notes { get; set; }
+        public string ContactNo { get; set; }
+        public string PaymentMethod { get; set; }
+        public string ReceiptNumber { get; set; }
+    }
+
+    public class PaymentAPIResponse
+    {
+        public string Message { get; set; }
+        public string ErrorCode { get; set; }
+    }
+
+
+    public class UpdateOOBUARequest
+    {
+        public string PhoneNo { get; set; }
+        public decimal Amount { get; set; }
+    }
+
+    public class UpdateOOBUAResponse
+    {
+        public string Message { get; set; }
+        public string ErrorCode { get; set; }
+    }
+
+
+    public class DownloadBillInvoiceRequest
+    {
+        public string InvoiceNo { get; set; }
+    }
+
+    public class DownloadBillInvoiceResponse
+    {
+        public byte[] FileByteArray { get; set; }
+    }
+
+
+    public class GetInvoicesListRequest
+    {
+        public string MSISDN { get; set; }
+        public Language Language { get; set; }
+        public short NumberOfRecords { get; set; }
+    }
+
+    public enum Language
+    {
+        EN,
+        AR,
+    }
+
+    public class GetInvoicesListResponse
+    {
+        public List<InvoiceDetails> InvoicesList { get; set; }
+    }
+
+
+    public class InvoiceDetails
+    {
+        public string Month { get; set; }
+        public string BillDate { get; set; }
+        public string BillDueDate { get; set; }
+        public decimal BillAmount { get; set; }
+        public string Status { get; set; }
+        public string InvoiceNo { get; set; }
+    }
+
+
+    public class GetLastInvoiceUsageRequest
+    {
+        public string PhoneNo { get; set; }
+    }
+
+
+    public class GetLastInvoiceUsageResponse
+    {
+        public double SavedAmount { get; set; }
+        public double OutOfBundleUsage { get; set; }
+        public double TotalDueAmount { get; set; }
+        public double DueAmount { get; set; }
+        public string Package { get; set; }
+        public string Date { get; set; }
+        public string DueDate { get; set; }
+        public string InvoiceNo { get; set; }
+        public string TaxAmount { get; set; }
+        public string SelectedTier { get; set; }
+        public TierDetails TierDetails { get; set; }
+
+    }
+
+
+    public class TierDetails
+    {
+        public string OnnetMinutes { get; set; }
+        public string OffnetMinutes { get; set; }
+        public string OnnetSMS { get; set; }
+        public string OffnetSMS { get; set; }
+        public string Data { get; set; }
+    }
 
 
     //public class TicketCategory
