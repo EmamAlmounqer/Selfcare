@@ -1,12 +1,140 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
+using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.General;
 
-namespace LP.WSC.Micro.DataContract.PoatPaidBillManagment
+namespace LP.WSC.Micro.DataContract.PostPaidBillManagment
 {
-    class PostPaidBillManagment
+    [Serializable]
+    [DataContract]
+    public class PendingInvoiceDetailsResponse : ReturnResponse
     {
+        [DataMember]
+        public string InvoiceNo { get; set; }
+        [DataMember]
+        public DateTime DueDate { get; set; }
+        [DataMember]
+        public string PricePlanName { get; set; }
+        [DataMember]
+        public string PricePlanCode { get; set; }
+        [DataMember]
+        public decimal OutOfBundleUsage { get; set; }
+        [DataMember]
+        public decimal MonthlySubFees { get; set; }
+        [DataMember]
+        public decimal UsageBasedSubFees { get; set; }
+        [DataMember]
+        public decimal TaxAmount { get; set; }
+        [DataMember]
+        public decimal TotalInvoiceAmount { get; set; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class SCDownloadBillInvoiceResponse : ReturnResponse
+    {
+        [DataMember]
+        public byte[] FileByteArray { get; set; }
+    }
+   
+    [Serializable]
+    [DataContract]
+    public class InvoicesListResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<InvoiceDetails> InvoicesList { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class InvoiceDetails
+    {
+        [DataMember]
+        public string Month { get; set; }
+        [DataMember]
+        public string BillDate { get; set; }
+        [DataMember]
+        public string BillDueDate { get; set; }
+        [DataMember]
+        public decimal BillAmount { get; set; }
+        [DataMember]
+        public string Status { get; set; }
+        [DataMember]
+        public string InvoiceNo { get; set; }
+    }
+
+   
+
+    [Serializable]
+    [DataContract]
+    public class LastInvoiceUsageResponse : ReturnResponse
+    {
+        [DataMember]
+        public double SavedAmount { get; set; }
+        [DataMember]
+        public double OutOfBundleUsage { get; set; }
+        [DataMember]
+        public double TotalDueAmount { get; set; }
+        [DataMember]
+        public double DueAmount { get; set; }
+        [DataMember]
+        public string Package { get; set; }
+        [DataMember]
+        public string Date { get; set; }
+        [DataMember]
+        public string DueDate { get; set; }
+        [DataMember]
+        public string InvoiceNo { get; set; }
+        [DataMember]
+        public string TaxAmount { get; set; }
+        [DataMember]
+        public string SelectedTier { get; set; }
+        [DataMember]
+        public TierDetails TierDetails { get; set; }
+
+    }
+
+
+    public class TierDetails
+    {
+        [DataMember]
+        public string OnnetMinutes { get; set; }
+        [DataMember]
+        public string OffnetMinutes { get; set; }
+        [DataMember]
+        public string OnnetSMS { get; set; }
+        [DataMember]
+        public string OffnetSMS { get; set; }
+        [DataMember]
+        public string Data { get; set; }
+    }
+
+
+
+    [DataContract]
+    [Serializable]
+    public class PaymentOneTimeResults : ReturnResponse
+    {
+        [DataMember]
+        public string Status { set; get; }
+
+        [DataMember]
+        public string HTML_ANSWER { get; set; }
+
+        [DataMember]
+        public string OrderID { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+        //[DataMember]
+        //public bool result { set; get; }
+    }
+
 }

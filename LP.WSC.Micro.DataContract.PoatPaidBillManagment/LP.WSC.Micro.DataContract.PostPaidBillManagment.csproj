@@ -7,8 +7,8 @@
     <ProjectGuid>{AD21277F-7D4D-4CF8-ADEE-070A08C688DE}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>LP.WSC.Micro.DataContract.PoatPaidBillManagment</RootNamespace>
-    <AssemblyName>LP.WSC.Micro.DataContract.PoatPaidBillManagment</AssemblyName>
+    <RootNamespace>LP.WSC.Micro.DataContract.PostPaidBillManagment</RootNamespace>
+    <AssemblyName>LP.WSC.Micro.DataContract.PostPaidBillManagment</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
@@ -33,6 +33,7 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -43,6 +44,12 @@
   <ItemGroup>
     <Compile Include="PostPaidBillManagment.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
+      <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
+      <Name>LP.WSC.Core</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

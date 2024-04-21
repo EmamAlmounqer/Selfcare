@@ -826,7 +826,7 @@ namespace LP.WSC.Core.CRMIntegration
             return oCreditLimitDetailsResponse;
         }
 
-        public static GetPendingInvoiceDetailsResponse GetPendingInvoiceDetails(GetPendingInvoiceDetailsRequest InvoiceDetails)
+        public static GetPendingInvoiceDetailsResponse GetPendingInvoiceDetails(GetPendingInvoiceDetailsRequest InvoiceNo)
         {
             GetPendingInvoiceDetailsResponse oPendingInvoiceDetailsResponse = new GetPendingInvoiceDetailsResponse();
             HttpClient client = new HttpClient(new CRMHandler());
@@ -837,7 +837,7 @@ namespace LP.WSC.Core.CRMIntegration
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
                 HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/GetPendingInvoiceDetails");
 
-                var JsonObjDMSDocument = JsonConvert.SerializeObject(InvoiceDetails);
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(InvoiceNo);
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
@@ -882,12 +882,12 @@ namespace LP.WSC.Core.CRMIntegration
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
-                    oPendingInvoiceDetailsResponse = JsonConvert.DeserializeObject<GetPendingInvoiceDetailsResponse>(result);
+                    oPaymentAPIResponse = JsonConvert.DeserializeObject<PaymentAPIResponse>(result);
                 }
                 else
                 {
                     PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-GetPendingInvoiceDetails", "StatusCode: " + response.StatusCode);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-PaymentAPIResponse", "StatusCode: " + response.StatusCode);
                 }
                 //if (oEvaluateCustomerResponse.ErrorCode != LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success.ToString())
                 //{
@@ -897,13 +897,167 @@ namespace LP.WSC.Core.CRMIntegration
             catch (Exception ex)
             {
                 PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
-                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-GetPendingInvoiceDetails", "ex: " + ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-PaymentAPIResponse", "ex: " + ex);
             }
-            return oPendingInvoiceDetailsResponse;
+            return oPaymentAPIResponse;
+        }
+
+        public static UpdateOOBUAResponse UpdateOOBUA (UpdateOOBUARequest OOBUA)
+        {
+            UpdateOOBUAResponse oOOBUAResponse = new UpdateOOBUAResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/UpdateOOBUA");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(OOBUA);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oOOBUAResponse = JsonConvert.DeserializeObject<UpdateOOBUAResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateOOBUA", "StatusCode: " + response.StatusCode);
+                }
+                //if (oEvaluateCustomerResponse.ErrorCode != LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success.ToString())
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddTicket", "ErrorCode: " + oEvaluateCustomerResponse.ErrorCode + " message: " + oEvaluateCustomerResponse.ErrorMessage);
+                //}
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateOOBUA", "ex: " + ex);
+            }
+            return oOOBUAResponse;
+        }
+
+        public static DownloadBillInvoiceResponse DownloadBillInvoice (DownloadBillInvoiceRequest InvoiceNo)
+        {
+            DownloadBillInvoiceResponse oDownloadBillInvoiceResponse = new DownloadBillInvoiceResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/DownloadBillInvoice");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(InvoiceNo);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oDownloadBillInvoiceResponse = JsonConvert.DeserializeObject<DownloadBillInvoiceResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DownloadBillInvoiceResponse", "StatusCode: " + response.StatusCode);
+                }
+                //if (oEvaluateCustomerResponse.ErrorCode != LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success.ToString())
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddTicket", "ErrorCode: " + oEvaluateCustomerResponse.ErrorCode + " message: " + oEvaluateCustomerResponse.ErrorMessage);
+                //}
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DownloadBillInvoiceResponse", "ex: " + ex);
+            }
+            return oDownloadBillInvoiceResponse;
+        }
+
+        public static GetInvoicesListResponse GetInvoicesList(GetInvoicesListRequest BillDetails)
+        {
+            GetInvoicesListResponse oGetInvoicesListResponse = new GetInvoicesListResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/GetInvoicesList");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(BillDetails);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oGetInvoicesListResponse = JsonConvert.DeserializeObject<GetInvoicesListResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-GetInvoicesList", "StatusCode: " + response.StatusCode);
+                }
+                //if (oEvaluateCustomerResponse.ErrorCode != LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success.ToString())
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddTicket", "ErrorCode: " + oEvaluateCustomerResponse.ErrorCode + " message: " + oEvaluateCustomerResponse.ErrorMessage);
+                //}
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-GetInvoicesList", "ex: " + ex);
+            }
+            return oGetInvoicesListResponse;
+        }
+
+        public static GetLastInvoiceUsageResponse GetLastInvoiceUsage (GetLastInvoiceUsageRequest BillDetails)
+        {
+            GetLastInvoiceUsageResponse oGetLastInvoiceUsage = new GetLastInvoiceUsageResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/GetLastInvoiceUsage");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(BillDetails);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oGetLastInvoiceUsage = JsonConvert.DeserializeObject<GetLastInvoiceUsageResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-GetInvoicesList", "StatusCode: " + response.StatusCode);
+                }
+                //if (oEvaluateCustomerResponse.ErrorCode != LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success.ToString())
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddTicket", "ErrorCode: " + oEvaluateCustomerResponse.ErrorCode + " message: " + oEvaluateCustomerResponse.ErrorMessage);
+                //}
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-GetInvoicesList", "ex: " + ex);
+            }
+            return oGetLastInvoiceUsage;
         }
 
 
-        
+
+
+
 
     }
 

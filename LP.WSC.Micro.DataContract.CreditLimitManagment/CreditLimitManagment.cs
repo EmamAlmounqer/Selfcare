@@ -13,16 +13,48 @@ namespace LP.WSC.Micro.DataContract.CreditLimitManagment
     [DataContract]
     public class CreditLimitDetailsResult : ReturnResponse
     {
-        //[DataMember]
-        //public bool result { set; get; }
+        [DataMember]
+        public decimal DefaultCreditLimitAmount { get; set; }
+
+        [DataMember]
+        public decimal AdditionalPaidAmount { get; set; }
+
+        [DataMember]
+        public decimal AdditionalNonPaidAmount { get; set; }
+        [DataMember]
+
+        public decimal RemainingCreditLimit { get; set; }
+
+        [DataMember]
+        public decimal ConsumedCreditLimitAmount { get; set; }
+
+
     }
+
 
 
     [Serializable]
     [DataContract]
-    public class IncreaseCreditLimitResult : ReturnResponse
+    public class booleanResult : ReturnResponse
     {
         //[DataMember]
         //public bool result { set; get; }
     }
+
+
+
+    [DataContract]
+    [Serializable]
+    public class PaymentOneTimeResults : ReturnResponse
+    {
+        [DataMember]
+        public string Status { set; get; }
+
+        [DataMember]
+        public string HTML_ANSWER { get; set; }
+
+        [DataMember]
+        public string OrderID { get; set; }
+    }
 }
+
