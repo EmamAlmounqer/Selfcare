@@ -1090,7 +1090,6 @@ C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryIn
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Web.Infrastructure.dll
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Facebook.dll
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.IdentityModel.Tokens.Jwt.dll
-C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\jose-jwt.dll
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\ASPSnippets.GoogleAPI.dll
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.Core.Utilities.pdb
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.Core.Utilities.dll.config
@@ -1120,14 +1119,14 @@ C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryIn
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.NobillCommunicator.dll.config
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Gma.QrCodeNet.Encoding.pdb
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Gma.QrCodeNet.Encoding.xml
-C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\SocialMediaProxy.pdb
-C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\SocialMediaProxy.dll.config
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.DataContracts.pdb
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.DataContracts.dll.config
 C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WCF.Validation.Engine.pdb
 C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CoreCompileInputs.cache
-C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CopyComplete
 C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
 C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.pdb
 C:\Users\pam_lp_3\source\repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Net.Http.Formatting.dll
 C:\Users\pam_lp_3\source\repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.AssemblyReference.cache
+C:\Users\pam_lp_3\Source\Repos\Selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.dll
+C:\Users\pam_lp_3\Source\Repos\Selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.xml
+C:\Users\pam_lp_3\Source\Repos\Selfcare\Temp\LP.WSC.M.5BE22415.Up2Date

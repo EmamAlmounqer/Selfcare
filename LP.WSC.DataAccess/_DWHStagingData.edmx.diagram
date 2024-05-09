@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="261f84edce6c45228febda112ff5efdf" Name="Diagram1" ZoomLevel="57" >
+      <Diagram DiagramId="261f84edce6c45228febda112ff5efdf" Name="Diagram1" >
         <EntityTypeShape EntityType="DWHStagingDataModel.C_adjustment_details_old1_" Width="1.5" PointX="0.75" PointY="0.75" />
         <EntityTypeShape EntityType="DWHStagingDataModel.C_dbo___adjustment_details_old_" Width="1.5" PointX="2.75" PointY="0.75" />
         <EntityTypeShape EntityType="DWHStagingDataModel.adjustment_details" Width="1.5" PointX="4.75" PointY="0.75" />

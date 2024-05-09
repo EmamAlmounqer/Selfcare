@@ -17,6 +17,7 @@ using booleanResult = LP.WSC.Micro.DataContract.SaveSelectedPlansV3.booleanResul
 using LP.WSC.Core.eNETIntegration;
 using LP.WSC.Core.MNPIntegration;
 using LP.WSC.Core.CRMIntegration;
+using LP.WSC.NobillCommunicator.NumberManagementCalls;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 {
@@ -84,6 +85,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     Response.TotalAmountVatExcluded += Math.Ceiling(planCost * multiplier) / multiplier;
                     Response.TotalOriginalAmountVatExcluded += Math.Ceiling(OriginalplanCost * multiplier) / multiplier;
                 }
+
                 else
                 {
                     Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (planCost == 0 ? (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.DiscountedPrice) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.DiscountedPrice)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
@@ -230,31 +232,46 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     WSCEntities context = new WSCEntities();
                     Registration userAccount = context.Registration.FirstOrDefault(x => x.ID == RegID);
                     CustomerEligibililty customerEligibililtyInfo = context.CustomerEligibililty.FirstOrDefault(x => x.ID == userAccount.CustomerEligibililtyID);
-                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PricePlanCode = planCost.ToString(), TransactionType = 1 });
-
-                    if (evaluateCustomerResponse == null)
+                    if (customerEligibililtyInfo != null)
                     {
-                        Response.Response = (new ValidationMsg())[ResponseCode.CustomerIDNotEligibleforPostpaidplan].Result;
-                        return Response;
+                        evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PPLCode = planCost.ToString(), TransactionType = 1 });
                     }
-                    else
+                    if (evaluateCustomerResponse != null)
                     {
                         Response.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
                         Response.Deposit = evaluateCustomerResponse.DepositAmount;
                         Response.CreditLimit = (planCost * CreditLimitRatio) / 100;
 
+                        if (Response.Deposit != 0)
+                        {
+                            Response.TotalAmountVatExcluded += (decimal)Response.Deposit;
+                            //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            Response.TotalAmountVatIncluded += (decimal)Response.Deposit;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
+                        }
+                        if (Response.AdvancePayment != 0)
+                        {
+                            Response.TotalAmountVatExcluded += (decimal)Response.AdvancePayment;
+                            //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            Response.TotalAmountVatIncluded += (decimal)Response.AdvancePayment;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
+                        }
 
                     }
+                   
                 }
 
                 using (WSCEntities context = new WSCEntities())
                 {
                     DeliveryMethods deliveryMethods = context.DeliveryMethods.FirstOrDefault(x => x.Type.ToLower() == deliveryMethod.ToLower());
 
-                    if(deliveryMethods!=null)
+                    if (deliveryMethods != null)
                     {
                         Response.EnablePayLater = deliveryMethods.EnablePayLater;
                         Response.EnablePayNow = deliveryMethods.EnablePayNow;
+                    }
+                    else
+                    {
+                        Response.EnablePayLater = false;
+                        Response.EnablePayNow = false;
                     }
                 }
 

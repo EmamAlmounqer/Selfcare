@@ -1618,4 +1618,19 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="IsEligibleToPurchaseAddOnService">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element xmlns:q120="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="serviceType" type="q120:eServiceType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsEligibleToPurchaseAddOnServiceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q121="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="IsEligibleToPurchaseAddOnServiceResult" nillable="true" type="q121:AddOnEligibility" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
 </xs:schema>

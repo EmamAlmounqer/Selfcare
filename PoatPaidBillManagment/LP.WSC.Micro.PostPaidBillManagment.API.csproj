@@ -51,6 +51,10 @@
       <HintPath>..\LP.WSC.Core\bin\Debug\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\CallDeliveryAPIs\bin\Debug\RestSharp.dll</HintPath>
+    </Reference>
     <Reference Include="Swashbuckle.Core">
       <HintPath>..\LP.WSC.Micro.CheckEligibility.V2.API\bin\Swashbuckle.Core.dll</HintPath>
     </Reference>
@@ -143,6 +147,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.PoatPaidBillManagment\LP.WSC.Micro.DataContract.PostPaidBillManagment.csproj">
       <Project>{ad21277f-7d4d-4cf8-adee-070a08c688de}</Project>
       <Name>LP.WSC.Micro.DataContract.PostPaidBillManagment</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+      <Project>{33ACDE7E-0EC4-4EE0-B628-678A4311F011}</Project>
+      <Name>LP.WSC.NobillCommunicator</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>

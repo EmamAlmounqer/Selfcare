@@ -13,6 +13,7 @@ using LP.WSC.Core.CRMIntegration;
 using System.Threading.Tasks;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.wsPaymentGateWay;
+using LP.WSC.NobillCommunicator;
 
 namespace LP.WSC.Micro.GetPlans.API
 {
@@ -51,6 +52,7 @@ namespace LP.WSC.Micro.GetPlans.API
         private string ServiceContentCategory = ConfigurationManager.AppSettings["ServiceContentCategory"];
         private string SRE_ChargingType = ConfigurationManager.AppSettings["SRE_ChargingType"];
         private bool IncludeZonesInPack = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IncludeZonesInPack") ?? "true");
+        private string LineValidityStatus = ConfigurationManager.AppSettings["LineValidityStatus"];
 
 
         /// <summary>
@@ -2212,6 +2214,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             List<int> ListIDs = serviceTypes.ToIntegerList();
 
+            bool isLineValidity = ListIDs.Count == 1 && ListIDs.FirstOrDefault() == (int)eServiceType.LineValidity;
 
 
             if (ListIDs.Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) || ListIDs.Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
@@ -2242,11 +2245,16 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         if (productCode == 5)
                         {
-                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle } }, out resultCode);
+                            if (isLineValidity)
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.NonRenewableBundle } }, out resultCode);
+                            else
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle } }, out resultCode);
                         }
                         else
                         {
-                            if (IsKuwait)
+                            if (isLineValidity)
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.NonRenewableBundle } }, out resultCode);
+                            else if (IsKuwait)
                                 AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = null, ProductCode = productCode, ServiceChargingType = null }, out resultCode);
                             else
                                 AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
@@ -2259,11 +2267,16 @@ namespace LP.WSC.Micro.GetPlans.API
                         contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI, out resultCode);
                         if (productCode == 5)
                         {
-                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle } }, out resultCode);
+                            if (isLineValidity)
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.NonRenewableBundle } }, out resultCode);
+                            else
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle, eServiceChargingType.NonRenewableBundle } }, out resultCode);
                         }
                         else
                         {
-                            if (IsKuwait)
+                            if (isLineValidity)
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.NonRenewableBundle } }, out resultCode);
+                            else if (IsKuwait)
                                 AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = null, ProductCode = productCode, ServiceChargingType = null }, out resultCode);
                             else
                                 AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
@@ -2352,6 +2365,18 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                     {
+                        DateTime ExtendedValidityDate = DateTime.Now;
+                        if (isLineValidity)
+                        {
+                            if (!string.IsNullOrEmpty(MSISDN))
+                            {
+                                NobillCommunicator.VMNobillAPIs.SubscribtionData subscribtionDetails = new NobillCommunicator.VMNobillAPIs.SubscribtionData();
+                                NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                                if (subscribtionDetails.status.ToString().ToLower() == LineValidityStatus)
+                                    ExtendedValidityDate = subscribtionDetails.expiry_date;
+                            }
+                        }
+
                         if (!includeVanityPlan)
                         {
                             List<Service> lstExcludedVanityPlans = AvailableService.Where(p => ServiceIdToExcludedPlanVanityIDs.Any(c => c == p.Id)).ToList();
@@ -2402,7 +2427,10 @@ namespace LP.WSC.Micro.GetPlans.API
                             purchasablePlan.Commitment = 1;
                             purchasablePlan.isEligible = service.IsEnabled;
                             purchasablePlan.simType = _simType;
-
+                            if (isLineValidity)
+                            {
+                                purchasablePlan.ExtendedValidityDate = ExtendedValidityDate.AddDays(service.DurationInDays).ToWSCFormat();
+                            }
                             plans.Add(purchasablePlan);
                         }
                     }
@@ -3122,7 +3150,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                 else if (_freePlanService.PromotionClass == PromotionContentPromotionClass && AddContentService)
                                                 {
                                                     var freePlans = freePlan.Promotions.FirstOrDefault(x => x.FreePlan.PromotionClass == PromotionContentPromotionClass);
-                                                    if (freePlans != null && Services.ChargingType != eServiceChargingType.Promotion.ToString() )
+                                                    if (freePlans != null && Services.ChargingType != eServiceChargingType.Promotion.ToString())
                                                     {
                                                         AddContentService = false;
                                                         AddContentPromotion(CurrentPacksResponseobj, IsChangeBase, Service, SubscriptionContentService, freePlans);
@@ -3622,7 +3650,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
             pack.Services.Add(Freeservices);
         }
- 
+
 
         static bool HasActiveContentServiceWithSameSubscriptionId(dynamic contentService, IEnumerable<dynamic> allContentServices)
         {
@@ -3633,5 +3661,28 @@ namespace LP.WSC.Micro.GetPlans.API
                 cs != contentService
             );
         }
+
+        public EvaluateContentServicesResponse IsEligibleForLineValidity(string MSISDN, out string responseCode)
+        {
+            EvaluateContentServicesResponse oEvaluateContentServicesResponse = new EvaluateContentServicesResponse();
+            try
+            {
+                using (POPlanServices client = new POPlanServices())
+                {
+                    responseCode = "000";
+                    Core.POPlanServices.ResultCode resultCode;
+                    var IsEligibleResponse = client.IsEligibleToPurchaseAddOnService(MSISDN, eServiceType.LineValidity, out resultCode);
+                    oEvaluateContentServicesResponse.IsEligible = IsEligibleResponse.IsEligible;
+                    return oEvaluateContentServicesResponse;
+                }
+            }
+            catch (Exception)
+            {
+                responseCode = "-999";
+                oEvaluateContentServicesResponse.IsEligible = false;
+                return oEvaluateContentServicesResponse;
+            }
+        }
+
     }
 }

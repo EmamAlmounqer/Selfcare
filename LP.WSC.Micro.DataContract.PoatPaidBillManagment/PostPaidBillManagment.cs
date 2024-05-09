@@ -136,5 +136,18 @@ namespace LP.WSC.Micro.DataContract.PostPaidBillManagment
         //[DataMember]
         //public bool result { set; get; }
     }
+    public enum Services
+    {
+        BookingNumber = 1,
+        OneTimeRecharge = 2,
+        RecurrentRecharge = 3,
+        ThresholdRecharge = 4,
+        subscribBilling = 5,
+        PayPostPaidBill = 6,
+        IncreaseCreditLimit = 7,
+        VerifyCC = 8,
+        ExchangePP = 9,
+        TopUpForSubAccount = 10
 
+    }
 }

@@ -657,27 +657,27 @@ namespace LP.WSC.Micro.ExternalApis
             return booleanResultobj;
         }
 
-        public UsageHistoryResponse GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate)
-        {
-            UsageHistoryResponse UsageHistoryResponseobj = new UsageHistoryResponse();
-            ExternalApis ExternalApisObj = new ExternalApis();
-            UsageHistoryResponseobj.UsageHistory = ExternalApisObj.GetUsageHistorySummary(msisdn, fromDate, toDate);
+        //public UsageHistoryResponse GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate)
+        //{
+        //    UsageHistoryResponse UsageHistoryResponseobj = new UsageHistoryResponse();
+        //    ExternalApis ExternalApisObj = new ExternalApis();
+        //    UsageHistoryResponseobj.UsageHistory = ExternalApisObj.GetUsageHistorySummary(msisdn, fromDate, toDate);
 
-            UsageHistoryResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //    UsageHistoryResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-            return UsageHistoryResponseobj;
-        }
+        //    return UsageHistoryResponseobj;
+        //}
 
-        public UsageHistoryResponse GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate)
-        {
-            UsageHistoryResponse UsageHistoryResponseobj = new UsageHistoryResponse();
-            ExternalApis ExternalApisObj = new ExternalApis();
-            UsageHistoryResponseobj.UsageHistory = ExternalApisObj.GetUsageHistorySummaryForPayAsYouGo(msisdn, fromDate, toDate);
+        //public UsageHistoryResponse GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate)
+        //{
+        //    UsageHistoryResponse UsageHistoryResponseobj = new UsageHistoryResponse();
+        //    ExternalApis ExternalApisObj = new ExternalApis();
+        //    UsageHistoryResponseobj.UsageHistory = ExternalApisObj.GetUsageHistorySummaryForPayAsYouGo(msisdn, fromDate, toDate);
 
-            UsageHistoryResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //    UsageHistoryResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-            return UsageHistoryResponseobj;
-        }
+        //    return UsageHistoryResponseobj;
+        //}
 
 
         public PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate)

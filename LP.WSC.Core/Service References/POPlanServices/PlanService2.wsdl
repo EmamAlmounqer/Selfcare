@@ -985,6 +985,15 @@
   <wsdl:message name="IPlanService_GetSubscriptionPackagePriceById_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q107="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q107:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_IsEligibleToPurchaseAddOnService_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsEligibleToPurchaseAddOnService" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsEligibleToPurchaseAddOnService_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsEligibleToPurchaseAddOnServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsEligibleToPurchaseAddOnService_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q108="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q108:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -1526,6 +1535,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceById" message="tns:IPlanService_GetSubscriptionPackagePriceById_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResponse" message="tns:IPlanService_GetSubscriptionPackagePriceById_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetSubscriptionPackagePriceById_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsEligibleToPurchaseAddOnService">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnService" message="tns:IPlanService_IsEligibleToPurchaseAddOnService_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResponse" message="tns:IPlanService_IsEligibleToPurchaseAddOnService_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_IsEligibleToPurchaseAddOnService_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -2817,6 +2831,18 @@
     </wsdl:operation>
     <wsdl:operation name="GetSubscriptionPackagePriceById">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="IsEligibleToPurchaseAddOnService">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnService" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

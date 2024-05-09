@@ -14,12 +14,6 @@ namespace LP.WSC.DataAccess
     
     public partial class PromotionalAds_Preprod
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public PromotionalAds_Preprod()
-        {
-            this.ProAdsParams_Preprod = new HashSet<ProAdsParams_Preprod>();
-        }
-    
         public int ID { get; set; }
         public string Action { get; set; }
         public System.DateTime StartDate { get; set; }
@@ -29,8 +23,5 @@ namespace LP.WSC.DataAccess
         public string Brand { get; set; }
         public string PromoNature { get; set; }
         public string PlanType { get; set; }
-    
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<ProAdsParams_Preprod> ProAdsParams_Preprod { get; set; }
     }
 }

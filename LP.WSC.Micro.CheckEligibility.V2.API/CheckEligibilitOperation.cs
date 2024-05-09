@@ -643,7 +643,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                 if (resultCode.ErrorCode == "000" && predefinedPlan != null && predefinedPlan.Count > 0)
                                 {
 
-                                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PricePlanCode = predefinedPlan.FirstOrDefault().PlanPrice.NetCost.ToString(), TransactionType = 1 });
+                                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().PlanPrice.NetCost.ToString(), TransactionType = 1 });
 
                                     if (evaluateCustomerResponse == null || evaluateCustomerResponse.IsEligible == false)
                                     {

@@ -95,14 +95,14 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="aspsnippets.facebookapi">
-      <HintPath>..\External\Dlls\aspsnippets.facebookapi.dll</HintPath>
+      <HintPath>..\..\..\..\..\pam_lp_4\Downloads\Dlls\aspsnippets.facebookapi.dll</HintPath>
     </Reference>
     <Reference Include="ASPSnippets.GoogleAPI">
-      <HintPath>..\External\Dlls\ASPSnippets.GoogleAPI.dll</HintPath>
+      <HintPath>..\..\..\..\..\pam_lp_4\Downloads\Dlls\ASPSnippets.GoogleAPI.dll</HintPath>
     </Reference>
     <Reference Include="BasicAuthenticationUsingWCF, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\External\Dlls\BasicAuthenticationUsingWCF.dll</HintPath>
+      <HintPath>..\..\..\..\..\pam_lp_4\Downloads\Dlls\BasicAuthenticationUsingWCF.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
@@ -111,7 +111,10 @@
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Facebook">
-      <HintPath>..\External\Dlls\Facebook.dll</HintPath>
+      <HintPath>..\..\..\..\..\pam_lp_4\Downloads\Dlls\Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Core">
+      <HintPath>..\..\..\..\..\pam_lp_4\Downloads\Dlls\Genesyslab.Core.dll</HintPath>
     </Reference>
     <Reference Include="Gma.QrCodeNet.Encoding, Version=0.4.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\QrCode.Net.0.4.0.0\lib\net45\Gma.QrCodeNet.Encoding.dll</HintPath>
@@ -122,7 +125,7 @@
     </Reference>
     <Reference Include="Microsoft.ServiceModel.Web, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\External\Dlls\Microsoft.ServiceModel.Web.dll</HintPath>
+      <HintPath>..\..\..\..\..\pam_lp_4\Downloads\Dlls\Microsoft.ServiceModel.Web.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
@@ -133,6 +136,9 @@
     </Reference>
     <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
       <HintPath>..\packages\RestSharp.106.6.10\lib\net452\RestSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="SocialMediaProxy">
+      <HintPath>..\LP.WSC.Micro.Login.API.V2\bin\SocialMediaProxy.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
       <HintPath>..\LP.WSC.Micro.Login.API.V2\bin\Swashbuckle.Core.dll</HintPath>
@@ -145,12 +151,11 @@
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.IdentityModel.Tokens.Jwt">
-      <HintPath>..\External\Dlls\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+      <HintPath>..\..\..\..\..\pam_lp_4\Downloads\Dlls\System.IdentityModel.Tokens.Jwt.dll</HintPath>
     </Reference>
     <Reference Include="System.Net.Http" />
-    <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\pam_lp_1\Downloads\Dlls\System.Net.Http.Formatting.dll</HintPath>
+    <Reference Include="System.Net.Http.Formatting">
+      <HintPath>..\LP.WSC.Micro.CheckEligibility.V2.API\bin\System.Net.Http.Formatting.dll</HintPath>
     </Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Security" />
@@ -353,10 +358,6 @@
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\SocialMediaProxy\SocialMediaProxy\SocialMediaProxy.csproj">
-      <Project>{6b1a770d-759e-40a9-9b27-9a8d35dcafc7}</Project>
-      <Name>SocialMediaProxy</Name>
     </ProjectReference>
     <ProjectReference Include="..\WCF.Validation.Engine\WCF.Validation.Engine.csproj">
       <Project>{25d8726d-9174-4c0d-aacb-eb8def8a2789}</Project>
@@ -926,6 +927,9 @@
     </None>
     <None Include="Service References\PlanServices\Virgin.SRE.DataTypes.xsd">
       <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.AddOnEligibility.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.ContentSubscriptionStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>

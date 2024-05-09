@@ -1055,9 +1055,272 @@ namespace LP.WSC.Core.CRMIntegration
         }
 
 
+        public static ReconnectResponse Reconnect( ReconnectRequest Info)
+        {
+            ReconnectResponse oReconnectResponse = new ReconnectResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/Reconnect");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(Info);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oReconnectResponse = JsonConvert.DeserializeObject<ReconnectResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-Reconnect", "StatusCode: " + response.StatusCode);
+                }
+                //if (oEvaluateCustomerResponse.ErrorCode != LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success.ToString())
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddTicket", "ErrorCode: " + oEvaluateCustomerResponse.ErrorCode + " message: " + oEvaluateCustomerResponse.ErrorMessage);
+                //}
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-Reconnect", "ex: " + ex);
+            }
+            return oReconnectResponse;
+        }
 
 
+        public static SuspendResponse Suspend(SuspendRequest Info)
+        {
+            SuspendResponse oSuspendResponse = new SuspendResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/Reconnect");
 
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(Info);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oSuspendResponse = JsonConvert.DeserializeObject<SuspendResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-Suspend", "StatusCode: " + response.StatusCode);
+                }
+                //if (oEvaluateCustomerResponse.ErrorCode != LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success.ToString())
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddTicket", "ErrorCode: " + oEvaluateCustomerResponse.ErrorCode + " message: " + oEvaluateCustomerResponse.ErrorMessage);
+                //}
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-Suspend", "ex: " + ex);
+            }
+            return oSuspendResponse;
+        }
+
+        public static GetFullOutstandingAmountResponse FullOutstandingAmount(GetFullOutstandingAmountRequest CustomerDetail)
+        {
+            GetFullOutstandingAmountResponse oGetFullOutstandingAmountResponse = new GetFullOutstandingAmountResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/GetFullOutstandingAmount");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(CustomerDetail);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oGetFullOutstandingAmountResponse = JsonConvert.DeserializeObject<GetFullOutstandingAmountResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-GetFullOutstandingAmount", "StatusCode: " + response.StatusCode);
+                }
+                //if (oEvaluateCustomerResponse.ErrorCode != LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success.ToString())
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddTicket", "ErrorCode: " + oEvaluateCustomerResponse.ErrorCode + " message: " + oEvaluateCustomerResponse.ErrorMessage);
+                //}
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-GetFullOutstandingAmount", "ex: " + ex);
+            }
+            return oGetFullOutstandingAmountResponse;
+        }
+
+        public static GetDowngradeDetailsResponse GetDowngradeDetails(GetDowngradeDetailsRequest CustomerDetail)
+        {
+            GetDowngradeDetailsResponse oGetDowngradeDetailsResponse = new GetDowngradeDetailsResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/GetDowngradeDetails");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(CustomerDetail);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oGetDowngradeDetailsResponse = JsonConvert.DeserializeObject<GetDowngradeDetailsResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-GetDowngradeDetails", "StatusCode: " + response.StatusCode);
+                }
+                //if (oEvaluateCustomerResponse.ErrorCode != LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success.ToString())
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddTicket", "ErrorCode: " + oEvaluateCustomerResponse.ErrorCode + " message: " + oEvaluateCustomerResponse.ErrorMessage);
+                //}
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-GetDowngradeDetails", "ex: " + ex);
+            }
+            return oGetDowngradeDetailsResponse;
+        }
+
+        public static CancelDowngradeResponse CancelDowngrade(CancelDowngradeRequest CustomerDetail)
+        {
+            CancelDowngradeResponse oCancelDowngradeResponse = new CancelDowngradeResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/CancelDowngrade");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(CustomerDetail);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oCancelDowngradeResponse = JsonConvert.DeserializeObject<CancelDowngradeResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CancelDowngrade", "StatusCode: " + response.StatusCode);
+                }
+                //if (oEvaluateCustomerResponse.ErrorCode != LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success.ToString())
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddTicket", "ErrorCode: " + oEvaluateCustomerResponse.ErrorCode + " message: " + oEvaluateCustomerResponse.ErrorMessage);
+                //}
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CancelDowngrade", "ex: " + ex);
+            }
+            return oCancelDowngradeResponse;
+        }
+
+        public static MigrateResponse MigratePostToPre(MigrateRequest CustomerDetail)
+        {
+            MigrateResponse oMigrateResponse = new MigrateResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/MigratePostToPre");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(CustomerDetail);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oMigrateResponse = JsonConvert.DeserializeObject<MigrateResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-MigratePostToPre", "StatusCode: " + response.StatusCode);
+                }
+                //if (oEvaluateCustomerResponse.ErrorCode != LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success.ToString())
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddTicket", "ErrorCode: " + oEvaluateCustomerResponse.ErrorCode + " message: " + oEvaluateCustomerResponse.ErrorMessage);
+                //}
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-MigratePostToPre", "ex: " + ex);
+            }
+            return oMigrateResponse;
+        }
+
+        public static MigrateResponse ExchangePricePlan(ExchangePricePlanRequest PlanDetail)
+        {
+            MigrateResponse oMigrateResponse = new MigrateResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/ExchangePricePlan");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(PlanDetail);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oMigrateResponse = JsonConvert.DeserializeObject<MigrateResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ExchangePricePlan", "StatusCode: " + response.StatusCode);
+                }
+                //if (oEvaluateCustomerResponse.ErrorCode != LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success.ToString())
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddTicket", "ErrorCode: " + oEvaluateCustomerResponse.ErrorCode + " message: " + oEvaluateCustomerResponse.ErrorMessage);
+                //}
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ExchangePricePlan", "ex: " + ex);
+            }
+            return oMigrateResponse;
+        }
 
     }
 

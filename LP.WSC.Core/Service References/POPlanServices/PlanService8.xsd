@@ -367,6 +367,7 @@
       <xs:element minOccurs="0" name="Commitment" type="xs:int" />
       <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="Duration" type="xs:double" />
+      <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ExtensionPeriodInDays" type="xs:int" />
       <xs:element minOccurs="0" name="GroupName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ID" type="xs:int" />
@@ -1224,6 +1225,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="LineValidity">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">37</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
@@ -2047,4 +2055,11 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ManageSubscriptionsRequest" nillable="true" type="tns:ManageSubscriptionsRequest" />
+  <xs:complexType name="AddOnEligibility">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IsEligible" type="xs:boolean" />
+      <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" minOccurs="0" name="Reason" type="q22:BizErrorCodes" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AddOnEligibility" nillable="true" type="tns:AddOnEligibility" />
 </xs:schema>

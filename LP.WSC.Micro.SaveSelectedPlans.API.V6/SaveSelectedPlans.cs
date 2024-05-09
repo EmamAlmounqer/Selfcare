@@ -38,7 +38,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
         private List<int> lstVanityIds = System.Configuration.ConfigurationManager.AppSettings["lstVanityIds"].ToIntegerList();
         private int pageSize = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageSize"]);
         private int pageIndex = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageIndex"]);
-        private List<string> productcategoryfor5G =System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"].ToStringList();
+        private List<string> productcategoryfor5G = System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"].ToStringList();
 
 
 
@@ -234,7 +234,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     if (!Is5G && bookedNumberId != 0)
                     {
                         NumberResponse numberDetails = NobillCommunicator.NumberBookingAPIs.GetNumberDetails(booked_number.BookedNumber);
-                        if (numberDetails != null && numberDetails.Number  != null && numberDetails.Number.Category == FiveGCategory && productcategoryfor5G.Contains(booked_number.ProductCode))
+                        if (numberDetails != null && numberDetails.Number != null && numberDetails.Number.Category == FiveGCategory && productcategoryfor5G.Contains(booked_number.ProductCode))
                         {
                             responseCode = NobillCommunicator.NumberBookingAPIs.UnReserveNumber(booked_number.BookedNumber);
                             if (responseCode == 0)
@@ -464,10 +464,16 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == RegID);
                 if (registration != null && !string.IsNullOrEmpty(registration.ProductCode))
                     result.ProductCode = registration.ProductCode;
+
                 userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID);
                 UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == SRegID);
                 //isPlansPaid = db.ServicePayment.Any(x => x.ID == userSelectedPlan.ServicePaymentId && x.PaymentStatus ==  (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed && x.IsConfirmed == true);
-
+                if (userSelectedPlan!=null && userSelectedPlan.ProductCode!=null && result.ProductCode != userSelectedPlan.ProductCode )
+                {
+                    result.ProductCode = userSelectedPlan.ProductCode;
+                    registration.ProductCode = userSelectedPlan.ProductCode;
+                    db.SaveChanges();
+                }
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                 //if (bookednumber != null && bookednumber.PromotionID != null)
                 //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);

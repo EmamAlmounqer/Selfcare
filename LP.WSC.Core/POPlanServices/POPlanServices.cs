@@ -3078,6 +3078,35 @@ namespace LP.WSC.Core.POPlanServices
             }
             return planPrice;
         }
+
+        public AddOnEligibility IsEligibleToPurchaseAddOnService(string MSISDN, eServiceType eServiceType, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            AddOnEligibility oAddOnEligibility = new AddOnEligibility();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        oAddOnEligibility = client.IsEligibleToPurchaseAddOnService(MSISDN, eServiceType);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("IsEligibleToPurchaseAddOnService", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "IsEligibleToPurchaseAddOnService-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("IsEligibleToPurchaseAddOnService", "", ex);
+            }
+            return oAddOnEligibility;
+        }
     }
 }
 

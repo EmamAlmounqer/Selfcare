@@ -22,6 +22,5 @@ namespace LP.WSC.DataAccess
         public string PreRequisite { get; set; }
         public string GroupName { get; set; }
         public Nullable<bool> IsAdvertising { get; set; }
-        public string ProductCode { get; set; }
     }
 }

@@ -125,7 +125,13 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public int PlanValidity { get; set; }
-    }
+        [DataMember]
+        public string ExtendedValidityDate
+        {
+            get; set;
+        }
+
+        }
     [Serializable]
     [DataContract]
     public class SubscriptionPlan

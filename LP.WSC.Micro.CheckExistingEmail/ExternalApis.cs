@@ -78,6 +78,7 @@ namespace LP.WSC.Micro.ExternalApis
         private string ListOfDigitalPromotionId = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalPromotionId"];
         private string ListOfDigitalProduct = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalProduct"];
         private bool ReplaceNumberForUnReserveNumber = !string.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"])? Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"]):false;
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
 
 
         APIResponse APIResultResponse = null;
@@ -620,14 +621,20 @@ namespace LP.WSC.Micro.ExternalApis
 
                         SavedPlanResponseObj.IsDigitalOffer = _isDigitalPromo;
                         EvaluateCustomerResponse evaluateCustomerResponse = null;
-                        if (bookednumbers.ProductCode== "10")
+                        Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == bookednumbers.RegId);
+                        if (saveplan != null && postpaidproducts.Contains(saveplan.ProductCode))
                         {
-                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = "2000000006", MSISDN = null, PricePlanCode = "code", TransactionType = 1 });
+                            Core.POPlanServices.ResultCode resultCode;
+                            List<int> planIds = saveplan.SubscriptionTypeIDs.ToIntegerList();
+                            POPlanServices POclient = new POPlanServices();
+
+                            List<Core.POPlanServices.PredefinedPlan> predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(saveplan.ProductCode), ServiceIds = planIds }, out resultCode);
+                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().PlanPrice.NetCost.ToString(), TransactionType = 1 });
 
                             if (evaluateCustomerResponse != null)
                             {
-                                SavedPlanResponseObj.Deposit = evaluateCustomerResponse.Deposit;
-                                SavedPlanResponseObj.AdvancePayment = evaluateCustomerResponse.AdvancePayment;
+                                SavedPlanResponseObj.Deposit = evaluateCustomerResponse.DepositAmount;
+                                SavedPlanResponseObj.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
                                 SavedPlanResponseObj.RankScoreSource = evaluateCustomerResponse.RankScoreSource;
                             }
                         }
@@ -3204,251 +3211,251 @@ namespace LP.WSC.Micro.ExternalApis
             return data;
         }
 
-        public List<UsageHistory> GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate)
-        {
-            List<int> DataSocialServiceIDs = SocialServiceIDs.Split(',').Select(int.Parse).ToList();
-            History GetDWHData = new History();
-            GetDWHData.Data = new List<GetDataUsage_Result>();
-            GetDWHData.InitCalls = new List<GetInternationalCalls_Result>();
-            GetDWHData.InitSMSs = new List<GetInternationalSMS_Result>();
-            GetDWHData.LocalCalls = new List<GetLocalCalls_Result>();
-            GetDWHData.LocalSMSs = new List<GetNationalSMS_Result>();
-            GetDWHData.RoamData = new List<GetRoamingDataUsage_Result>();
-            GetDWHData.RoamInCalls = new List<GetRoamInCalls_Result>();
-            GetDWHData.RoamOutCalls = new List<GetRoamOutCalls_Result>();
-            GetDWHData.RoamSMSs = new List<GetRoamingSMS_Result>();
+        //public List<UsageHistory> GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate)
+        //{
+        //    List<int> DataSocialServiceIDs = SocialServiceIDs.Split(',').Select(int.Parse).ToList();
+        //    History GetDWHData = new History();
+        //    GetDWHData.Data = new List<GetDataUsage_Result>();
+        //    GetDWHData.InitCalls = new List<GetInternationalCalls_Result>();
+        //    GetDWHData.InitSMSs = new List<GetInternationalSMS_Result>();
+        //    GetDWHData.LocalCalls = new List<GetLocalCalls_Result>();
+        //    GetDWHData.LocalSMSs = new List<GetNationalSMS_Result>();
+        //    GetDWHData.RoamData = new List<GetRoamingDataUsage_Result>();
+        //    GetDWHData.RoamInCalls = new List<GetRoamInCalls_Result>();
+        //    GetDWHData.RoamOutCalls = new List<GetRoamOutCalls_Result>();
+        //    GetDWHData.RoamSMSs = new List<GetRoamingSMS_Result>();
 
-            var task1 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalCalls = db.Database.SqlQuery<GetLocalCalls_Result>("exec GetLocalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task2 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitCalls = db.Database.SqlQuery<GetInternationalCalls_Result>("exec GetInternationalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE  ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task3 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamInCalls = db.Database.SqlQuery<GetRoamInCalls_Result>("exec GetRoamInCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task4 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamOutCalls = db.Database.SqlQuery<GetRoamOutCalls_Result>("exec GetRoamOutCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task5 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalSMSs = db.Database.SqlQuery<GetNationalSMS_Result>("exec GetNationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task6 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitSMSs = db.Database.SqlQuery<GetInternationalSMS_Result>("exec GetInternationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task7 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamSMSs = db.Database.SqlQuery<GetRoamingSMS_Result>("exec GetRoamingSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task8 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.Data = db.Database.SqlQuery<GetDataUsage_Result>("exec GetDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task9 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamData = db.Database.SqlQuery<GetRoamingDataUsage_Result>("exec GetRoamingDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task1 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalCalls = db.Database.SqlQuery<GetLocalCalls_Result>("exec GetLocalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task2 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitCalls = db.Database.SqlQuery<GetInternationalCalls_Result>("exec GetInternationalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE  ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task3 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamInCalls = db.Database.SqlQuery<GetRoamInCalls_Result>("exec GetRoamInCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task4 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamOutCalls = db.Database.SqlQuery<GetRoamOutCalls_Result>("exec GetRoamOutCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task5 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalSMSs = db.Database.SqlQuery<GetNationalSMS_Result>("exec GetNationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task6 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitSMSs = db.Database.SqlQuery<GetInternationalSMS_Result>("exec GetInternationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task7 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamSMSs = db.Database.SqlQuery<GetRoamingSMS_Result>("exec GetRoamingSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task8 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.Data = db.Database.SqlQuery<GetDataUsage_Result>("exec GetDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task9 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamData = db.Database.SqlQuery<GetRoamingDataUsage_Result>("exec GetRoamingDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
 
-            System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] { task1, task2, task3, task4, task5, task6, task7, task8, task9 });
+        //    System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] { task1, task2, task3, task4, task5, task6, task7, task8, task9 });
 
-            List<UsageHistory> usageHistory = new List<UsageHistory>();
-            List<LP.WSC.DataAccess.PlanType> planType = null;
-            using (WSCEntities db = new WSCEntities())
-            {
-                planType = db.PlanType.ToList();
-            }
+        //    List<UsageHistory> usageHistory = new List<UsageHistory>();
+        //    List<LP.WSC.DataAccess.PlanType> planType = null;
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        planType = db.PlanType.ToList();
+        //    }
 
-            usageHistory.Add(new UsageHistory()
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.LocalCalls.Sum(p => p.duration).Value,
-                Amount = GetDWHData.LocalCalls.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory()
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.InitCalls.Sum(p => p.duration).Value,
-                Amount = GetDWHData.InitCalls.Sum(p => p.amount).Value
+        //    usageHistory.Add(new UsageHistory()
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.LocalCalls.Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.LocalCalls.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory()
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.InitCalls.Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.InitCalls.Sum(p => p.amount).Value
 
-            });
+        //    });
 
-            usageHistory.Add(new UsageHistory()
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.RoamOutCalls.Sum(p => p.duration).Value,
-                Amount = GetDWHData.RoamOutCalls.Sum(p => p.amount).Value
-            });
+        //    usageHistory.Add(new UsageHistory()
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.RoamOutCalls.Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.RoamOutCalls.Sum(p => p.amount).Value
+        //    });
 
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.RoamInCalls.Sum(p => p.duration).Value,
-                Amount = GetDWHData.RoamInCalls.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
-                Unit = "sms",
-                Value = GetDWHData.LocalSMSs.Count,
-                Amount = GetDWHData.LocalSMSs.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
-                Unit = "sms",
-                Value = GetDWHData.InitSMSs.Count,
-                Amount = GetDWHData.InitSMSs.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
-                Unit = "sms",
-                Value = GetDWHData.RoamSMSs.Count,
-                Amount = GetDWHData.RoamSMSs.Sum(p => p.amount).Value
-            });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.RoamInCalls.Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.RoamInCalls.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
+        //        Unit = "sms",
+        //        Value = GetDWHData.LocalSMSs.Count,
+        //        Amount = GetDWHData.LocalSMSs.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
+        //        Unit = "sms",
+        //        Value = GetDWHData.InitSMSs.Count,
+        //        Amount = GetDWHData.InitSMSs.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
+        //        Unit = "sms",
+        //        Value = GetDWHData.RoamSMSs.Count,
+        //        Amount = GetDWHData.RoamSMSs.Sum(p => p.amount).Value
+        //    });
 
-            SizeType data = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota)));
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
-                Unit = data.Type,
-                Value = data.Size,
-                Amount = GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
-            });
-            SizeType dataSocial = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota)));
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
-                Unit = dataSocial.Type,
-                Value = dataSocial.Size,
-                Amount = GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
-            });
-            SizeType dataRoam = GetSizeType(Convert.ToDouble(GetDWHData.RoamData.Sum(p => p.usedquota)));
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
-                Unit = dataRoam.Type,
-                Value = dataRoam.Size,
-                Amount = GetDWHData.RoamData.Sum(p => p.amount).Value
-            });
-            return usageHistory;
-        }
+        //    SizeType data = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota)));
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+        //        Unit = data.Type,
+        //        Value = data.Size,
+        //        Amount = GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
+        //    });
+        //    SizeType dataSocial = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota)));
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
+        //        Unit = dataSocial.Type,
+        //        Value = dataSocial.Size,
+        //        Amount = GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
+        //    });
+        //    SizeType dataRoam = GetSizeType(Convert.ToDouble(GetDWHData.RoamData.Sum(p => p.usedquota)));
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
+        //        Unit = dataRoam.Type,
+        //        Value = dataRoam.Size,
+        //        Amount = GetDWHData.RoamData.Sum(p => p.amount).Value
+        //    });
+        //    return usageHistory;
+        //}
 
-        public List<UsageHistory> GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate)
-        {
-            List<int> DataSocialServiceIDs = SocialServiceIDs.Split(',').Select(int.Parse).ToList();
-            History GetDWHData = new History();
-            GetDWHData.Data = new List<GetDataUsage_Result>();
-            GetDWHData.InitCalls = new List<GetInternationalCalls_Result>();
-            GetDWHData.InitSMSs = new List<GetInternationalSMS_Result>();
-            GetDWHData.LocalCalls = new List<GetLocalCalls_Result>();
-            GetDWHData.LocalSMSs = new List<GetNationalSMS_Result>();
-            GetDWHData.RoamData = new List<GetRoamingDataUsage_Result>();
-            GetDWHData.RoamInCalls = new List<GetRoamInCalls_Result>();
-            GetDWHData.RoamOutCalls = new List<GetRoamOutCalls_Result>();
-            GetDWHData.RoamSMSs = new List<GetRoamingSMS_Result>();
+        //public List<UsageHistory> GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate)
+        //{
+        //    List<int> DataSocialServiceIDs = SocialServiceIDs.Split(',').Select(int.Parse).ToList();
+        //    History GetDWHData = new History();
+        //    GetDWHData.Data = new List<GetDataUsage_Result>();
+        //    GetDWHData.InitCalls = new List<GetInternationalCalls_Result>();
+        //    GetDWHData.InitSMSs = new List<GetInternationalSMS_Result>();
+        //    GetDWHData.LocalCalls = new List<GetLocalCalls_Result>();
+        //    GetDWHData.LocalSMSs = new List<GetNationalSMS_Result>();
+        //    GetDWHData.RoamData = new List<GetRoamingDataUsage_Result>();
+        //    GetDWHData.RoamInCalls = new List<GetRoamInCalls_Result>();
+        //    GetDWHData.RoamOutCalls = new List<GetRoamOutCalls_Result>();
+        //    GetDWHData.RoamSMSs = new List<GetRoamingSMS_Result>();
 
-            var task1 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalCalls = db.Database.SqlQuery<GetLocalCalls_Result>("exec GetLocalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task2 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitCalls = db.Database.SqlQuery<GetInternationalCalls_Result>("exec GetInternationalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE  ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task3 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamInCalls = db.Database.SqlQuery<GetRoamInCalls_Result>("exec GetRoamInCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task4 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamOutCalls = db.Database.SqlQuery<GetRoamOutCalls_Result>("exec GetRoamOutCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task5 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalSMSs = db.Database.SqlQuery<GetNationalSMS_Result>("exec GetNationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task6 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitSMSs = db.Database.SqlQuery<GetInternationalSMS_Result>("exec GetInternationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task7 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamSMSs = db.Database.SqlQuery<GetRoamingSMS_Result>("exec GetRoamingSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task8 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.Data = db.Database.SqlQuery<GetDataUsage_Result>("exec GetDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task9 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamData = db.Database.SqlQuery<GetRoamingDataUsage_Result>("exec GetRoamingDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task1 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalCalls = db.Database.SqlQuery<GetLocalCalls_Result>("exec GetLocalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task2 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitCalls = db.Database.SqlQuery<GetInternationalCalls_Result>("exec GetInternationalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE  ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task3 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamInCalls = db.Database.SqlQuery<GetRoamInCalls_Result>("exec GetRoamInCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task4 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamOutCalls = db.Database.SqlQuery<GetRoamOutCalls_Result>("exec GetRoamOutCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task5 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalSMSs = db.Database.SqlQuery<GetNationalSMS_Result>("exec GetNationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task6 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitSMSs = db.Database.SqlQuery<GetInternationalSMS_Result>("exec GetInternationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task7 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamSMSs = db.Database.SqlQuery<GetRoamingSMS_Result>("exec GetRoamingSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task8 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.Data = db.Database.SqlQuery<GetDataUsage_Result>("exec GetDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task9 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamData = db.Database.SqlQuery<GetRoamingDataUsage_Result>("exec GetRoamingDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
 
-            System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] { task1, task2, task3, task4, task5, task6, task7, task8, task9 });
+        //    System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] { task1, task2, task3, task4, task5, task6, task7, task8, task9 });
 
-            List<UsageHistory> usageHistory = new List<UsageHistory>();
-            List<LP.WSC.DataAccess.PlanType> planType = null;
-            using (WSCEntities db = new WSCEntities())
-            {
-                planType = db.PlanType.ToList();
-            }
+        //    List<UsageHistory> usageHistory = new List<UsageHistory>();
+        //    List<LP.WSC.DataAccess.PlanType> planType = null;
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        planType = db.PlanType.ToList();
+        //    }
 
-            usageHistory.Add(new UsageHistory()
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.LocalCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
-                Amount = GetDWHData.LocalCalls.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory()
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.InitCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
-                Amount = GetDWHData.InitCalls.Sum(p => p.amount).Value
+        //    usageHistory.Add(new UsageHistory()
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.LocalCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.LocalCalls.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory()
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.InitCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.InitCalls.Sum(p => p.amount).Value
 
-            });
+        //    });
 
-            usageHistory.Add(new UsageHistory()
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.RoamOutCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
-                Amount = GetDWHData.RoamOutCalls.Sum(p => p.amount).Value
-            });
+        //    usageHistory.Add(new UsageHistory()
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.RoamOutCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.RoamOutCalls.Sum(p => p.amount).Value
+        //    });
 
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.RoamInCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
-                Amount = GetDWHData.RoamInCalls.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
-                Unit = "sms",
-                Value = GetDWHData.LocalSMSs.Where(p => p.amount > 0).Count(),
-                Amount = GetDWHData.LocalSMSs.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
-                Unit = "sms",
-                Value = GetDWHData.InitSMSs.Where(p => p.amount > 0).Count(),
-                Amount = GetDWHData.InitSMSs.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
-                Unit = "sms",
-                Value = GetDWHData.RoamSMSs.Where(p => p.amount > 0).Count(),
-                Amount = GetDWHData.RoamSMSs.Sum(p => p.amount).Value
-            });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.RoamInCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.RoamInCalls.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
+        //        Unit = "sms",
+        //        Value = GetDWHData.LocalSMSs.Where(p => p.amount > 0).Count(),
+        //        Amount = GetDWHData.LocalSMSs.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
+        //        Unit = "sms",
+        //        Value = GetDWHData.InitSMSs.Where(p => p.amount > 0).Count(),
+        //        Amount = GetDWHData.InitSMSs.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
+        //        Unit = "sms",
+        //        Value = GetDWHData.RoamSMSs.Where(p => p.amount > 0).Count(),
+        //        Amount = GetDWHData.RoamSMSs.Sum(p => p.amount).Value
+        //    });
 
-            SizeType data = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0) && p.amount > 0).Sum(p => p.usedquota)));
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
-                Unit = data.Type,
-                Value = data.Size,
-                Amount = GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
-            });
-            SizeType dataSocial = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0) && p.amount > 0).Sum(p => p.usedquota)));
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
-                Unit = dataSocial.Type,
-                Value = dataSocial.Size,
-                Amount = GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
-            });
-            SizeType dataRoam = GetSizeType(Convert.ToDouble(GetDWHData.RoamData.Where(p => p.amount > 0).Sum(p => p.usedquota)));
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
-                Unit = dataRoam.Type,
-                Value = dataRoam.Size,
-                Amount = GetDWHData.RoamData.Sum(p => p.amount).Value
-            });
-            return usageHistory;
-        }
+        //    SizeType data = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0) && p.amount > 0).Sum(p => p.usedquota)));
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+        //        Unit = data.Type,
+        //        Value = data.Size,
+        //        Amount = GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
+        //    });
+        //    SizeType dataSocial = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0) && p.amount > 0).Sum(p => p.usedquota)));
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
+        //        Unit = dataSocial.Type,
+        //        Value = dataSocial.Size,
+        //        Amount = GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
+        //    });
+        //    SizeType dataRoam = GetSizeType(Convert.ToDouble(GetDWHData.RoamData.Where(p => p.amount > 0).Sum(p => p.usedquota)));
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
+        //        Unit = dataRoam.Type,
+        //        Value = dataRoam.Size,
+        //        Amount = GetDWHData.RoamData.Sum(p => p.amount).Value
+        //    });
+        //    return usageHistory;
+        //}
 
         public PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate, out ResponseCode responseCode)
         {
