@@ -1879,7 +1879,6 @@ namespace LP.Storefront.Core
             return response;
         }
         #endregion
-        //test
         /// <summary>
         /// 
         /// </summary>

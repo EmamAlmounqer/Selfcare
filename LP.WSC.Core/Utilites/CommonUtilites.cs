@@ -81,6 +81,7 @@ namespace LP.WSC.Core.Utilites
         private static string NotificationSystemKey = ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
         private static int NumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings["NumberOfRetries"]);
         private static bool IsKSA = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKSA"]);
+        private static string _customerTagName = ConfigurationManager.AppSettings["CustomerTagName"];
 
         #region =============== Members ================
 
@@ -2738,7 +2739,9 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsAgeRangeSelected:
-                                if (AgeRange != null && AgeRange.BookedNumberId == null)
+                                if(AgeRange != null && AgeRange.TagName == _customerTagName)
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                else if (AgeRange != null && AgeRange.BookedNumberId == null)
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else if (AgeRange != null && AgeRange.Booked_Numbers.BookingStatus == 0)
                                     flowStatusFlags.Add(item.FlagsName, true);

@@ -7,6 +7,7 @@ using LP.WSC.Micro.StoreFront.API.StoreFrontReference;
 using LP.WSC.Micro.StoreFront.DataContract;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using Newtonsoft.Json;
+using RestSharp;
 using ServiceStack;
 using ServiceStack.Text;
 using System;
@@ -14,10 +15,12 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Diagnostics;
 using System.Linq;
+using System.Net.Http;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
 using System.Threading.Tasks;
 using WebGrease.Css.Extensions;
+using static ServiceStack.Diagnostics.Events;
 using Card = LP.WSC.Micro.StoreFront.DataContract.Card;
 using GetSubCategoryByIdResponse = LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse;
 using MainCategory = LP.WSC.Micro.StoreFront.DataContract.MainCategory;
@@ -34,6 +37,9 @@ namespace LP.WSC.Micro.StoreFront.API
         private readonly string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");
         private readonly bool _allowToChangeProductCode = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("AllowToChangeProductCode"));
         private readonly string _familyProcess = ConfigurationManager.AppSettings.Get("FamilyProcess");
+        private static readonly string _familyEndpoint = ConfigurationManager.AppSettings.Get("Family.V1.URL");
+        private readonly bool _enableStartFamilyOnboardingCall = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableStartFamilyOnboardingCall"));
+
         #endregion
 
         // 1- Getting vanity details for current customer by RegID if StoreFrontTree contains any number card
@@ -345,7 +351,7 @@ namespace LP.WSC.Micro.StoreFront.API
                                         }
                                     }
                                     PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions/*Promotion = new PromotionRequest { PromotionId = PromotionId, PluginCode = PluginCode, PromotionDetails = _PromotionDetails } */}, out resultCode);
-                                                                    }
+                                }
                                 else
                                 {
                                     PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotion = null }, out resultCode);
@@ -920,6 +926,31 @@ namespace LP.WSC.Micro.StoreFront.API
             return result;
         }
         #endregion
+
+        async Task StartFamilyOnboarding()
+        {
+            IRestResponse response = null;
+            try
+            {
+                RestClient client = new RestClient(_familyEndpoint);
+                RestRequest request = new RestRequest(_familyEndpoint, RestSharp.Method.POST);
+                request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                request.AddHeader("Channelid", HttpClientContext.Get("Channelid"));
+                request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                response = client.Execute(request);
+                if (!response.IsSuccessful)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("StartFamilyOnboarding", $"Failed to call the API. Status code: {response.StatusCode}");
+                }
+            }
+            catch (HttpRequestException ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("StartFamilyOnboarding", $"Status code: {response.StatusCode}, StatusMessage: {response.ErrorMessage}");
+            }
+        }
         /// <summary>
         /// 
         /// </summary>
@@ -945,6 +976,10 @@ namespace LP.WSC.Micro.StoreFront.API
             }
             isFamily = !string.IsNullOrEmpty(process) && process.ToLower() == _familyProcess.ToLower() ? true : false;
             int brandId = Brands.Virgin.ToString() == brand ? (int)Brands.Virgin : (int)Brands.Friendi;
+            // calling start family onboarding
+            if (_enableStartFamilyOnboardingCall && isFamily)
+                StartFamilyOnboarding().GetResult();
+
             // check if the current user has an account in SelfCare
             bool isCustomerHasActiveAccount = CheckCustomerActiveAccountInSelfCare(RegId);
             // calling StoreFront to get tree
@@ -1367,11 +1402,12 @@ namespace LP.WSC.Micro.StoreFront.API
             return response;
         }
 
-        public PrepaidPlansExplorerResponse ChangePrepaidPlanCards()
+        public PrepaidPlansExplorerResponse PrepaidPlanCards()
         {
             PrepaidPlansExplorerResponse response = new PrepaidPlansExplorerResponse();
 
             int RegId = -1;
+            bool isFamily = false;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
                 RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -1379,7 +1415,7 @@ namespace LP.WSC.Micro.StoreFront.API
 
             string brand = HttpClientContext.Get("Virgin-Brand");
             string channel = HttpClientContext.Get("ChannelID");
-
+           
             if (brand != null && brand.ToLower() == "friendi") brand = "friendi";
             else if (brand != null && brand.ToLower() == "virgin") brand = "Virgin";
             else
