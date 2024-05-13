@@ -594,39 +594,173 @@ namespace LP.WSC.Core.CRMIntegration
 
     public class EvaluateCustomerRequest
     {
-
         public string CustomerIDNumber { get; set; }
-
-        public string PricePlanCode { get; set; }
-
+        public string PPLCode { get; set; }
         public string MSISDN { get; set; }
-
         public int TransactionType { get; set; }
-
-
     }
 
     public class EvaluateCustomerResponse
     {
-
         public bool AllowPostpaidActivation { get; set; }
         public bool AllowPreToPostMigration { get; set; }
-        public bool AllowPricePlanUpgrade { get; set; }
+        public bool AllowPPLUpgrade { get; set; }
         public bool IsDepositRequired { get; set; }
         public decimal DepositAmount { get; set; }
         public bool IsAdvancePaymentRequired { get; set; }
         public decimal AdvancePaymentAmount { get; set; }
         public string RankScoreSource { get; set; }
         public bool IsEligible { get; set; }
-
-
-
     }
 
 
 
+    public class GetContractCreditLimitDetailsRequest
+    {
+        public string MSISDN { get; set; }
+    }
 
 
+    public class GetContractCreditLimitDetailsResponse
+    {
+        public decimal DefaultCreditLimitAmount { get; set; }
+
+
+        public decimal AdditionalPaidAmount { get; set; }
+        
+
+        public decimal AdditionalNonPaidAmount { get; set; }
+
+
+        public decimal RemainingCreditLimit { get; set; }
+
+
+        public decimal ConsumedCreditLimitAmount { get; set; }
+
+    }
+
+
+    public class GetPendingInvoiceDetailsRequest
+    {
+        public string InvoiceNo { get; set; }
+    }
+
+    public class GetPendingInvoiceDetailsResponse
+    {
+        public string InvoiceNo { get; set; }
+        public DateTime DueDate { get; set; }
+        public string PricePlanName { get; set; }
+        public string PricePlanCode { get; set; }
+        public decimal OutOfBundleUsage { get; set; }
+        public decimal MonthlySubFees { get; set; }
+        public decimal UsageBasedSubFees { get; set; }
+        public decimal TaxAmount { get; set; }
+        public decimal TotalInvoiceAmount { get; set; }
+    }
+
+
+    public class PaymentAPIRequest
+    {
+        public string MSISDN { get; set; }
+        public decimal Amount { get; set; }
+        public string Notes { get; set; }
+        public string ContactNo { get; set; }
+        public string PaymentMethod { get; set; }
+        public string ReceiptNumber { get; set; }
+    }
+
+    public class PaymentAPIResponse
+    {
+        public string Message { get; set; }
+        public string ErrorCode { get; set; }
+    }
+
+
+    public class UpdateOOBUARequest
+    {
+        public string PhoneNo { get; set; }
+        public decimal Amount { get; set; }
+    }
+
+    public class UpdateOOBUAResponse
+    {
+        public string Message { get; set; }
+        public string ErrorCode { get; set; }
+    }
+
+
+    public class DownloadBillInvoiceRequest
+    {
+        public string InvoiceNo { get; set; }
+    }
+
+    public class DownloadBillInvoiceResponse
+    {
+        public byte[] FileByteArray { get; set; }
+    }
+
+
+    public class GetInvoicesListRequest
+    {
+        public string MSISDN { get; set; }
+        public Language Language { get; set; }
+        public short NumberOfRecords { get; set; }
+    }
+
+    public enum Language
+    {
+        EN,
+        AR,
+    }
+
+    public class GetInvoicesListResponse
+    {
+        public List<InvoiceDetails> InvoicesList { get; set; }
+    }
+
+
+    public class InvoiceDetails
+    {
+        public string Month { get; set; }
+        public string BillDate { get; set; }
+        public string BillDueDate { get; set; }
+        public decimal BillAmount { get; set; }
+        public string Status { get; set; }
+        public string InvoiceNo { get; set; }
+    }
+
+
+    public class GetLastInvoiceUsageRequest
+    {
+        public string PhoneNo { get; set; }
+    }
+
+
+    public class GetLastInvoiceUsageResponse
+    {
+        public double SavedAmount { get; set; }
+        public double OutOfBundleUsage { get; set; }
+        public double TotalDueAmount { get; set; }
+        public double DueAmount { get; set; }
+        public string Package { get; set; }
+        public string Date { get; set; }
+        public string DueDate { get; set; }
+        public string InvoiceNo { get; set; }
+        public string TaxAmount { get; set; }
+        public string SelectedTier { get; set; }
+        public TierDetails TierDetails { get; set; }
+
+    }
+
+
+    public class TierDetails
+    {
+        public string OnnetMinutes { get; set; }
+        public string OffnetMinutes { get; set; }
+        public string OnnetSMS { get; set; }
+        public string OffnetSMS { get; set; }
+        public string Data { get; set; }
+    }
 
 
     //public class TicketCategory
@@ -668,8 +802,144 @@ namespace LP.WSC.Core.CRMIntegration
     //    public string Name { get; set; }
     //}
 
+    public class ReconnectRequest
+    {
+        public string PhoneNo { get; set; }
+        public Level Level { get; set; }
+        public string Note { get; set; }
+        public ReconnectionReason Reason { get; set; }
+    }
+
+    public enum ReconnectionReason
+    {
+        AmountPaid,
+        VIPCustomer,
+        Lost,
+        Exception,
+        Others,
+    }
+
+    public class ReconnectResponse
+    {
+        public string ErrorCode { get; set; }
+        public string ErrorMessage { get; set; }
+        public string ResultValue { get; set; }
+    }
 
 
+
+    public class SuspendRequest
+    {
+        public string PhoneNo { get; set; }
+        public Level Level { get; set; }
+        public string Note { get; set; }
+        public SuspentionReason Reason { get; set; }
+    }
+
+    public enum Level
+    {
+        Account,
+        Subscription,
+    }
+
+    public enum SuspentionReason
+    {
+        BadDebtOnDebtReview,
+        ArrearsAndCollections,
+        DUNNING,
+    }
+    public class SuspendResponse
+    {
+        public string ErrorCode { get; set; }
+        public string ErrorMessage { get; set; }
+        public string ResultValue { get; set; }
+    }
+
+
+    public class GetFullOutstandingAmountRequest
+    {
+        public string MSISDN { get; set; }
+    }
+
+    public class GetFullOutstandingAmountResponse
+    {
+        public decimal FullOutstandingAmount { get; set; }
+        public decimal BilledAmount { get; set; }
+        public decimal UnbilledAmounts { get; set; }
+        public decimal OutOfBundleUsage { get; set; }
+    }
+
+    public class ExchangePricePlanRequest
+    {
+        public string PhoneNo { get; set; }
+        public string PPLCode { get; set; }
+        public bool IsVanity { get; set; }
+        public int AdvancedPaymentAmount { get; set; }
+        public int PricePlanDeposit { get; set; }
+        public int PaymentMethod { get; set; }
+        public string ReceiptNumber { get; set; }
+    }
+
+    public class MigrateResponse
+    {
+        public string ErrorCode { get; set; }
+        public string ErrorMessage { get; set; }
+        public string ResultValue { get; set; }
+    }
+
+    public class MigrateRequest
+    {
+        public string PhoneNo { get; set; }
+        public string PPLCode { get; set; }
+    }
+
+    public class CancelDowngradeRequest
+    {
+        public string TransactionNumber { get; set; }
+    }
+
+    public class CancelDowngradeResponse
+    {
+        public string ErrorCode { get; set; }
+        public string ErrorMessage { get; set; }
+        public string ResultValue { get; set; }
+    }
+
+    public class GetDowngradeDetailsRequest
+    {
+        public string MSISDN { get; set; }
+    }
+
+    public class GetDowngradeDetailsResponse
+    {
+        public int Status { get; set; }
+        public string EffectiveDate { get; set; }
+        public string PricePlanName { get; set; }
+        public string PricePlanCode { get; set; }
+    }
+
+    public class ChangeAccountStatusRequest
+    {
+        public string MSISDN { get; set; }
+        public Level Level { get; set; }
+        public string Note { get; set; }
+        public WarnReason Reason { get; set; }
+    }
+
+    
+
+    public enum WarnReason
+    {
+        DUNNING,
+        Others,
+    }
+
+
+    public class ChangeAccountStatusResponse
+    {
+        public string Message { get; set; }
+        public string ErrorCode { get; set; }
+    }
 
 }
 

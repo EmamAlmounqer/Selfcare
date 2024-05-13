@@ -511,6 +511,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (SIMCostVatIncluded > 0)
                             lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
 
+                        if (summaryResponse.Deposit != 0)
+                            lstpayment.Add(new PaymentItem() { Amount = summaryResponse.Deposit, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.ACCOUNT_DEPOSIT, ExtraDetails = number.BookedNumber });
+
+                        if (summaryResponse.AdvancePayment != 0)
+                            lstpayment.Add(new PaymentItem() { Amount = summaryResponse.AdvancePayment, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.ACCOUNT_DEPOSIT, ExtraDetails = number.BookedNumber });
                     }
 
                     if (string.IsNullOrEmpty(emailAddresss))
@@ -3435,7 +3440,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
                     RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], RestSharp.Method.GET);
                     request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-
+                    request.AddParameter("deliveryMethod", null);
+                    request.AddParameter("isIncludePromotion", true);
                     request.AddHeader("Channelid", ChannelID);
                     request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
                     request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
@@ -3473,6 +3479,12 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION, ExtraDetails = plansListId });
                             }
 
+                            if (summaryResponse.Deposit != 0)
+                                lstpayment.Add(new PaymentItem() { Amount = summaryResponse.Deposit, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.ACCOUNT_DEPOSIT, ExtraDetails = number.BookedNumber });
+
+                            if (summaryResponse.AdvancePayment != 0)
+                                lstpayment.Add(new PaymentItem() { Amount = summaryResponse.AdvancePayment, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.ACCOUNT_DEPOSIT, ExtraDetails = number.BookedNumber });
+
                         }
                         if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0 && summaryResponse.isPlanPaid == false)
                         {
@@ -3508,6 +3520,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             {
                                 lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
                             }
+
+                          
+
                         }
 
 

@@ -1,0 +1,77 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Threading.Tasks;
+using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.General;
+
+namespace LP.WSC.Micro.DataContract.PostPaidPlan
+{
+
+
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class DowngradeDetailsResponse : ReturnResponse
+    {
+        [DataMember]
+        public int Status { get; set; }
+        [DataMember]
+        public string EffectiveDate { get; set; }
+        [DataMember]
+        public string PricePlanName { get; set; }
+        [DataMember]
+        public string PricePlanCode { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class ExchangePlanSummaryResponse : ReturnResponse
+    {
+        [DataMember]
+        public decimal DepositAmount { get; set; }
+        [DataMember]
+        public decimal AdvancePaymentAmount { get; set; }
+        [DataMember]
+        public string RankScoreSource { get; set; }
+        [DataMember]
+        public bool IsEligible { get; set; }
+    }
+
+    [DataContract]
+    [Serializable]
+    public class OnlineExchangePlanPaymentResults : ReturnResponse
+    {
+        [DataMember]
+        public string Status { set; get; }
+
+        [DataMember]
+        public string HTML_ANSWER { get; set; }
+
+        [DataMember]
+        public string OrderID { get; set; }
+    }
+    public enum Services
+    {
+        BookingNumber = 1,
+        OneTimeRecharge = 2,
+        RecurrentRecharge = 3,
+        ThresholdRecharge = 4,
+        subscribBilling = 5,
+        PayPostPaidBill = 6,
+        IncreaseCreditLimit = 7,
+        VerifyCC = 8,
+        ExchangePP = 9,
+        TopUpForSubAccount = 10
+
+    }
+
+}

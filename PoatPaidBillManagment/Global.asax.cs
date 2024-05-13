@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.Http;
 using System.Web.Routing;
 
-namespace PoatPaidBillManagment
+namespace LP.WSC.Micro.PostPaidBillManagment.API
 {
     public class WebApiApplication : System.Web.HttpApplication
     {

@@ -39,11 +39,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6.Controllers
                     {
                         returnParam = opration.Confirmation(deliveryMethod, isIncludePromotion ?? false);
                        
-                        returnParam.AdvancePayment = 10.2;
-                        returnParam.CreditLimit = 20;
-                        returnParam.Deposit = 19.3;
-                        returnParam.EnablePayLater = false;
-                        returnParam.EnablePayNow = true;
+                        
 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetSavedPlansv3");

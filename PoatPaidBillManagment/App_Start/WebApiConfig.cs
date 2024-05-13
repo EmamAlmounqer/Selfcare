@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
 
-namespace PoatPaidBillManagment
+namespace LP.WSC.Micro.PostPaidBillManagment.API
 {
     public static class WebApiConfig
     {

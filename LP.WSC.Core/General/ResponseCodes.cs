@@ -3055,6 +3055,14 @@ namespace LP.WSC.Core.General
         [Description("Invalid data.")]
         [WSCEnumAttribute("-7301")]
         InvalidData,
+
+        [Description("Invalid InvoiceNo.")]
+        [WSCEnumAttribute("-7302")]
+        InvalidInvoiceNo,
+
+        [Description("There Is No Eligibility Recourd for that number ")]
+        [WSCEnumAttribute("-7302")]
+        IsNoEligibilityRecourd,
     }
 
 

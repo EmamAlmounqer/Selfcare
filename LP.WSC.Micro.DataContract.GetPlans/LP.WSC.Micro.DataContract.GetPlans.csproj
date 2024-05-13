@@ -113,9 +113,6 @@
     <OutputPath>bin\x86\KWA_Prod_2\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="LP.WSC.Core">
-      <HintPath>..\LP.WSC.Micro.SaveSelectedPlans.API.V5\bin\LP.WSC.Core.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Runtime.Serialization" />
@@ -134,6 +131,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
+      <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
+      <Name>LP.WSC.Core</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

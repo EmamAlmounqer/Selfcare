@@ -885,6 +885,10 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         [DataMember]
         public string JoiningDate { get; set; }
         [DataMember]
+        public string ExpiryDate { get; set; }
+        [DataMember]
+        public string Status { get; set; }
+        [DataMember]
         public bool AnyFrozenNumber { get; set; }
         [DataMember]
         public int FlowStatus { get; set; }

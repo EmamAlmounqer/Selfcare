@@ -2101,6 +2101,9 @@ namespace LP.WSC.Core.POPlanServices {
         private double DurationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ExtensionPeriodInDaysField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2225,6 +2228,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.DurationField.Equals(value) != true)) {
                     this.DurationField = value;
                     this.RaisePropertyChanged("Duration");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ExpiryDate {
+            get {
+                return this.ExpiryDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ExpiryDateField, value) != true)) {
+                    this.ExpiryDateField = value;
+                    this.RaisePropertyChanged("ExpiryDate");
                 }
             }
         }
@@ -3109,6 +3125,12 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         CutomerReachedMaxNumberOfStandaloneSubscriptions = 183,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerHasRemainingCommitmentCycles = 184,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidServiceType = 185,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -5803,6 +5825,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         STCFM = 36,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        LineValidity = 37,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -11094,6 +11119,67 @@ namespace LP.WSC.Core.POPlanServices {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AddOnEligibility", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class AddOnEligibility : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsEligibleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.BizErrorCodes ReasonField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsEligible {
+            get {
+                return this.IsEligibleField;
+            }
+            set {
+                if ((this.IsEligibleField.Equals(value) != true)) {
+                    this.IsEligibleField = value;
+                    this.RaisePropertyChanged("IsEligible");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.BizErrorCodes Reason {
+            get {
+                return this.ReasonField;
+            }
+            set {
+                if ((this.ReasonField.Equals(value) != true)) {
+                    this.ReasonField = value;
+                    this.RaisePropertyChanged("Reason");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="POPlanServices.IPlanService")]
     public interface IPlanService {
@@ -11875,6 +11961,13 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceById", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetSubscriptionPackagePriceByIdAsync(string msisdn, int subscriptionId, bool includeOptionalPromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnService", ReplyAction="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.AddOnEligibility IsEligibleToPurchaseAddOnService(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnService", ReplyAction="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.AddOnEligibility> IsEligibleToPurchaseAddOnServiceAsync(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -12774,6 +12867,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetSubscriptionPackagePriceByIdAsync(string msisdn, int subscriptionId, bool includeOptionalPromotions) {
             return base.Channel.GetSubscriptionPackagePriceByIdAsync(msisdn, subscriptionId, includeOptionalPromotions);
+        }
+        
+        public LP.WSC.Core.POPlanServices.AddOnEligibility IsEligibleToPurchaseAddOnService(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+            return base.Channel.IsEligibleToPurchaseAddOnService(msisdn, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.AddOnEligibility> IsEligibleToPurchaseAddOnServiceAsync(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+            return base.Channel.IsEligibleToPurchaseAddOnServiceAsync(msisdn, serviceType);
         }
     }
 }

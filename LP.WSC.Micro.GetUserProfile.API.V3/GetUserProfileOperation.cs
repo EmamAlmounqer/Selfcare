@@ -148,6 +148,14 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                     userdata.IDType = customerData.Data.idtype.ToLower() == IdType.Passport.ToString().ToLower() ? (int)IdType.Passport : (int)IdType.EID;
                                 if (customerData.Data.nationality != null)
                                     userdata.nationality = customerData.Data.nationality;
+
+                                if (!string.IsNullOrEmpty(msisdn))
+                                {
+                                    SubscribtionData subscribtionDetails = null;
+                                    NobillCustomerDetails.GetSubscribtionData(msisdn, out subscribtionDetails);
+                                    userdata.ExpiryDate = subscribtionDetails.expiry_date.ToWSCFormat();
+                                    userdata.Status = subscribtionDetails.status.ToString();
+                                }
                                 //Commented out by adham since there is no logic for Suspension or termintaion on ID expiry 
                                 //if (!(user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || user.AccountStatus == (int)AccountStatus.AccountRecovery))
                                 //{

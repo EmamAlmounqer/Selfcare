@@ -808,7 +808,7 @@ warning 6002: The table/view 'DWHStagingData.dbo.simbox' does not have a primary
           <EntitySet Name="lastDaysPadsDeatils" EntityType="DWHStagingDataModel.lastDaysPadsDeatils" />
           <EntitySet Name="simbox" EntityType="DWHStagingDataModel.simbox" />
           <FunctionImport Name="GetNumberChangeHistory" IsComposable="true" ReturnType="Collection(String)">
-          <Parameter Name="msisdn" Mode="In" Type="String" />
+            <Parameter Name="msisdn" Mode="In" Type="String" />
           </FunctionImport>
         </EntityContainer>
         <ComplexType Name="GetDataUsage_Result">
