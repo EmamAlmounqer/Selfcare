@@ -5,6 +5,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 using LP.WSC.Micro.DataContract.CreditLimitManagment;
 using LP.WSC.Micro.Family.DataContract.PaymentManagement;
 using LP.WSC.NobillCommunicator;
@@ -16,6 +17,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Web;
+using booleanResult = LP.WSC.Micro.DataContract.CreditLimitManagment.booleanResult;
 using Services = LP.WSC.Micro.DataContract.CreditLimitManagment.Services;
 
 namespace LP.WSC.Micro.CreditLimitManagment.API
@@ -242,20 +244,20 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
 
-                                    updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = amount });
+                                    updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = amount, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), PaymentMethod = 3 });
 
                                     if (updateOOBUAResponse.ErrorCode == "000")//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
-                                            NotificationEngine notification = new NotificationEngine();
-                                            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "IncreaseCreditLimit", Value = "ONE-OFF" });
-                                            HttpClientContext.Add("OffilnelneIncreaseCreditLimit", param);
-                                            HttpClientContext.Add("ResponseCode", "8");
+                                            //NotificationEngine notification = new NotificationEngine();
+                                            //List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "IncreaseCreditLimit", Value = "ONE-OFF" });
+                                            //HttpClientContext.Add("OffilnelneIncreaseCreditLimit", param);
+                                            //HttpClientContext.Add("ResponseCode", "8");
 
                                             result = true;
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
@@ -370,7 +372,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                                     //var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
-                                    updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = amount });
+                                    updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = amount, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), PaymentMethod = 3 });
                                     if (updateOOBUAResponse.ErrorCode == "000")//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
@@ -378,18 +380,18 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
 
 
                                             result = true;
-                                            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                            NotificationEngine notification = new NotificationEngine();
+                                            //List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                            //NotificationEngine notification = new NotificationEngine();
 
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber != null ? bookednumber.TagName : Booked_NumbersForAccessNumber != null ? Booked_NumbersForAccessNumber.TagName : "" });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "IncreaseCreditLimit", Value = "ONE-OFF" });
-                                            HttpClientContext.Add("IncreaseCreditLimitForSubAccount", "8");
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber != null ? bookednumber.TagName : Booked_NumbersForAccessNumber != null ? Booked_NumbersForAccessNumber.TagName : "" });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "IncreaseCreditLimit", Value = "ONE-OFF" });
+                                            //HttpClientContext.Add("IncreaseCreditLimitForSubAccount", "8");
 
 
-                                            HttpClientContext.Add("OffilneIncreaseCreditLimit", param);
-                                            HttpClientContext.Add("ResponseCode", "8");
+                                            //HttpClientContext.Add("OffilneIncreaseCreditLimit", param);
+                                            //HttpClientContext.Add("ResponseCode", "8");
 
                                             //notification.CallNotification("AccountBalance/Recharge", bookednumber.Email, new Core.Utilites.PostEventData() { EventParam = param }, "Recharge").GetAwaiter().GetResult();
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
@@ -653,49 +655,49 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             {
 
                                 db.SaveChanges();
-                                if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
-                                {
+                                //if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
+                                //{
 
-                                    // call Confirm Payment 
+                                //    // call Confirm Payment 
 
-                                    IRestResponse Response = null;
-                                    RestClient ConfirmClient = new RestClient(ConfigurationManager.AppSettings["SCAPIBasePaymentManagementURL"]);
-                                    RestRequest ConfirmRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmOnlinePaymentTransactionApiURL"], Method.POST);
+                                //    IRestResponse Response = null;
+                                //    RestClient ConfirmClient = new RestClient(ConfigurationManager.AppSettings["SCAPIBasePaymentManagementURL"]);
+                                //    RestRequest ConfirmRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmOnlinePaymentTransactionApiURL"], Method.POST);
 
-                                    ConfirmRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-                                    ConfirmRequest.AddHeader("Channelid", ChannelID);
-                                    ConfirmRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                                    ConfirmRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                                    ConfirmRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                                    ConfirmRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                                    ConfirmRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                                    ConfirmRequest.AddParameter("orderId", paymentresponse.OrderId, ParameterType.QueryString);
-                                    ConfirmRequest.AddParameter("status", paymentresponse.Status, ParameterType.QueryString);
+                                //    ConfirmRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                                //    ConfirmRequest.AddHeader("Channelid", ChannelID);
+                                //    ConfirmRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                //    ConfirmRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                //    ConfirmRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                //    ConfirmRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                //    ConfirmRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                //    ConfirmRequest.AddParameter("orderId", paymentresponse.OrderId, ParameterType.QueryString);
+                                //    ConfirmRequest.AddParameter("status", paymentresponse.Status, ParameterType.QueryString);
 
 
 
-                                    Response = ConfirmClient.Execute(ConfirmRequest);
-                                    var ConfirmResponse = JsonConvert.DeserializeObject<ConfirmOnlinePaymentTransactionResult>(Response.Content);
+                                //    Response = ConfirmClient.Execute(ConfirmRequest);
+                                //    var ConfirmResponse = JsonConvert.DeserializeObject<ConfirmOnlinePaymentTransactionResult>(Response.Content);
 
-                                    if (ConfirmResponse.Response.Code == 0)
-                                    {
-                                        paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                //    if (ConfirmResponse.Response.Code == 0)
+                                //    {
+                                //        paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-                                        //Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+                                //        //Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
 
-                                        return paymentonetimeresults;
-                                    }
-                                    else
-                                    {
+                                //        return paymentonetimeresults;
+                                //    }
+                                //    else
+                                //    {
 
-                                        paymentonetimeresults.Response.Code = ConfirmResponse.Response.Code;
-                                        paymentonetimeresults.Response.ErrorMessage = ConfirmResponse.Response.ErrorMessage;
-                                        paymentonetimeresults.Response.IsSuccess = false;
-                                        paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        return paymentonetimeresults;
-                                    }
-                                }
-                                else if (Convert.ToInt32(paymentresponse.Status) == 9)
+                                //        paymentonetimeresults.Response.Code = ConfirmResponse.Response.Code;
+                                //        paymentonetimeresults.Response.ErrorMessage = ConfirmResponse.Response.ErrorMessage;
+                                //        paymentonetimeresults.Response.IsSuccess = false;
+                                //        paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                //        return paymentonetimeresults;
+                                //    }
+                                // }
+                                if (Convert.ToInt32(paymentresponse.Status) == 9)
                                 {
                                     paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
 
@@ -706,15 +708,15 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
 
-                                            paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = Amount.ToString() });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TopUpType", Value = "IncreaseCreditLimit" });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "AutoTopUp_Bonus", Value = "IncreaseCreditLimit" });
-                                            HttpClientContext.Add("OnlineTopUP", param);
-                                            HttpClientContext.Add("ResponseCode", "IncreaseCreditLimit");
+                                            //paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            //List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = Amount.ToString() });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TopUpType", Value = "IncreaseCreditLimit" });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "AutoTopUp_Bonus", Value = "IncreaseCreditLimit" });
+                                            //HttpClientContext.Add("OnlineTopUP", param);
+                                            //HttpClientContext.Add("ResponseCode", "IncreaseCreditLimit");
 
                                             return paymentonetimeresults;
                                         }
@@ -852,37 +854,37 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             try
                             {
 
-                                if (Convert.ToInt32(paymentresponse.Status) == 9)
-                                {
-                                    paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
+                                //if (Convert.ToInt32(paymentresponse.Status) == 9)
+                                //{
+                                //    paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
 
-                                    updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = Amount });
-                                    if (updateOOBUAResponse.ErrorCode == "000")
-                                    {
-                                        if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
-                                        {
+                                //    updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = Amount });
+                                //    if (updateOOBUAResponse.ErrorCode == "000")
+                                //    {
+                                //        if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
+                                //        {
 
 
-                                            paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = Amount.ToString() });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ChildMSISDN", Value = MSISDN });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "FatherMSISDN", Value = FatherMSISDN.BookedNumber });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = IfHaveAccess.TagName });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TopUpType", Value = "IncreaseCreditLimit" });
-                                            HttpClientContext.Add("OnlineIncreaseCreditLimit", param);
-                                            HttpClientContext.Add("ResponseCode", "FamilyIncreaseCreditLimit");
-                                            return paymentonetimeresults;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
-                                        return paymentonetimeresults;
-                                    }
+                                //            paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                //            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                //            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = Amount.ToString() });
+                                //            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ChildMSISDN", Value = MSISDN });
+                                //            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "FatherMSISDN", Value = FatherMSISDN.BookedNumber });
+                                //            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = IfHaveAccess.TagName });
+                                //            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TopUpType", Value = "IncreaseCreditLimit" });
+                                //            HttpClientContext.Add("OnlineIncreaseCreditLimit", param);
+                                //            HttpClientContext.Add("ResponseCode", "FamilyIncreaseCreditLimit");
+                                //            return paymentonetimeresults;
+                                //        }
+                                //    }
+                                //    else
+                                //    {
+                                //        paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                                //        return paymentonetimeresults;
+                                //    }
 
-                                }
-                                else if (Convert.ToInt32(paymentresponse.Status) == 20)
+                                //}
+                                if (Convert.ToInt32(paymentresponse.Status) == 20)
                                 {
                                     paymentonetimeresults = new PaymentOneTimeResults
                                     {
@@ -1017,12 +1019,12 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                 try
                 {
 
-                   
+
                     ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == paymentTransactionId);
                     OneTimeRechargeByCardLog onetimerechargebycardlog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == servicepayment.ID);
                     PostEventData postEventData = new PostEventData();
 
-                    
+
 
                     if (status == ePaymentStatus.COMPLETED)
                     {
@@ -1065,8 +1067,8 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                                 {
                                     comment = "ApplePay;" + servicepayment.PAYID;
                                 }
-                               
-                               updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = servicepayment.MSISDN, Amount = Convert.ToDecimal(servicepayment.Amount) });
+
+                                updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = servicepayment.MSISDN, Amount = Convert.ToDecimal(servicepayment.Amount), ReceiptNumber = paymentTransactionId.ToString(), PaymentMethod = 3 });
                                 if (updateOOBUAResponse.ErrorCode == "0")
                                 {
                                     servicepayment.UpdateStatusDate = DateTime.Now;
@@ -1074,7 +1076,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                                     servicepayment.IsConfirmed = true;
                                     servicepayment.IsServiceDelivered = true;
                                     db.SaveChanges();
-                                   
+
                                 }
                                 else
                                 {
@@ -1101,7 +1103,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                     else if (status == ePaymentStatus.DECLINED)
                     {
 
-                       
+
                         responseCode = 5;
                         return true;
                     }
@@ -1117,6 +1119,329 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
 
             }
             return result;
+        }
+
+        public booleanResult OnlineCreditLimitRechargeApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal amount, string MSISDN)
+        {
+            bool paymentonetimeresults = false;
+            string ChannelID = "Web";
+            string comment = null;
+            string userIp = "10.10.10.10";
+            int responseCode = 0;
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            booleanResult Result = new booleanResult();
+            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            string emailAddresss = ClientContext.Instance["Email"];
+            SubscribtionData subscribtionDetails = null;
+            PaymentClientResponse paymentresponse = new PaymentClientResponse();
+            PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+            PaymentsManagement paymentsmanagement = new PaymentsManagement();
+            if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
+            {
+                ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
+                userIp = HttpContext.Current.Items["UserIP"].ToString();
+            }
+            if (!string.IsNullOrEmpty(emailAddresss))
+            {
+                using (var db = new WSCEntities())
+                {
+                    Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
+
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
+                    var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId && x.AccessTypeID == 1);
+
+                    if (bookednumber == null && IfHaveAccess == null)
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return Result;
+                    }
+                    if (amount > 0)
+                    {
+                        int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                        if (NumberDetails == 0)
+                        {
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+                                return Result;
+                            }
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetSubscribtionData", "MSISDN=" + MSISDN + ",responseCode=" + NumberDetails);
+                            Result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                            return Result;
+                        }
+
+
+
+
+                        decimal AmountWithVat = amount;
+
+                        var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT, ExtraDetails = MSISDN } };
+                        var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT, ExtraDetails = MSISDN } };
+                        int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                        var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                        var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == RegIdForMSISDN.ID && x.AccessTypeID == 1);
+
+                        if (regId == RegIdForMSISDN.RegId)
+                        {
+                            string BenefitedUID = UserRegistration.AccountNumber;
+                            if (bookednumber != null && (bookednumber.CRMAccountID != null && bookednumber.CRMAccountID != string.Empty))
+                            {
+                                BenefitedUID = bookednumber.CRMAccountID;
+                            }
+
+                            string MainUaid = UserRegistration.AccountNumber;
+                            if (MainUaid == null)
+                            {
+                                MainUaid = bookednumber.CRMAccountID;
+                            }
+                            PaymentRequest paymentRequest = new PaymentRequest();
+                            paymentRequest.Apple_Header = new AppleHeader();
+                            paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
+                            paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
+                            paymentRequest.Apple_Data = apple_data;
+                            paymentRequest.Apple_Signature = apple_signature;
+                            paymentRequest.Apple_Header.apple_ephemeralPublicKey = apple_ephemeralPublicKey;
+                            paymentRequest.Apple_Header.apple_publicKeyHash = apple_publicKeyHash;
+                            paymentRequest.Apple_Header.apple_transactionId = apple_transactionId;
+                            paymentRequest.Apple_PaymentMethod.apple_displayName = apple_displayName;
+                            paymentRequest.Apple_PaymentMethod.apple_network = apple_network;
+                            paymentRequest.Apple_PaymentMethod.apple_type = apple_type;
+                            paymentRequest.Items = lstpayment.ToArray();
+                            paymentRequest.EmailAddresss = emailAddresss;
+                            paymentRequest.UserIp = userIp;
+                            paymentRequest.UID = MainUaid;
+                            paymentRequest.Channel = ChannelID;
+                            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                            paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                            paymentRequest.COM = Services.IncreaseCreditLimit.ToString();
+                            paymentRequest.IsOnlinePayment = false;
+                            paymentRequest.Benefited_UID = BenefitedUID;
+
+
+                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            try
+                            {
+                                if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                                    return Result;
+                                }
+                                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
+                                {
+                                    HttpClientContext.Add("ResponseCode", "InsufficientFunds");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                                    return Result;
+                                }
+                                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                                {
+                                    HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                                    return Result;
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+
+                            }
+                            var servicepayment = new ServicePayment
+                            {
+                                ServiceId = (int)Services.IncreaseCreditLimit,
+                                MSISDN = MSISDN,
+                                PaymentTransactionId = paymentresponse.PaymentTransactionsId,
+                                Amount = AmountWithVat,
+                                ChannelId = ChannelID,
+                                CreationDate = DateTime.Now,
+                                RegId = regId,
+                                PAYID = paymentresponse.PAYID,
+                                OrderID = paymentresponse.OrderId,
+                                PaymentStatus = (int)Core.Utilites.PaymentStatus.Initiated
+
+                            };
+                            db.ServicePayment.Add(servicepayment);
+
+                            db.SaveChanges();
+
+                            if (ConfirmOneTimeRecharge(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, out responseCode))
+                            {
+                                RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
+                                RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
+                                PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                PaymentMethodsRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                PaymentMethodsRequest.AddHeader("Content-Type", "application/json");
+                                PaymentMethodsRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                PaymentMethodsRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                                PaymentMethodsRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                PaymentMethodsRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                PaymentMethodsRequest.AddParameter("MSISDN", null, ParameterType.QueryString);
+                                PaymentMethodsRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                                IRestResponse ConfirmationResponse = PaymentMethodsClient.Execute(PaymentMethodsRequest);
+                                if (ConfirmationResponse.IsSuccessful)
+                                {
+                                    var Results = Newtonsoft.Json.JsonConvert.DeserializeObject<PaymentMethodsResponse>(ConfirmationResponse.Content);
+                                    var ApplePay = Results.PaymentMethods.FirstOrDefault(x => x.method == ePaymentTypes.ApplePay.ToString());
+
+                                    if (ApplePay != null)
+                                    {
+                                        List<UserCreditCard> UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
+                                        UserPaymentMethod.ForEach(x => x.IsDefaultForTopUp = false);
+                                        UserCreditCard ApplePayCard = UserPaymentMethod.FirstOrDefault(x => x.CreditID == ApplePay.Id);
+                                        ApplePayCard.IsDefaultForTopUp = true;
+                                        db.SaveChanges();
+                                    }
+
+                                }
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
+                                return Result;
+                            }
+                        }
+                        else if (regId != RegIdForMSISDN.RegId && RegIdHaveAcsses != null)
+                        {
+                            var FatherMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
+                            string CRMAccountNumber;
+                            if (bookednumber == null)
+                            {
+                                CRMAccountNumber = Booked_NumbersForAccessNumber.CRMAccountID;
+                            }
+                            else
+                            {
+                                CRMAccountNumber = bookednumber.CRMAccountID;
+                            }
+
+                            //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
+                            PaymentRequest paymentRequest = new PaymentRequest();
+                            paymentRequest.Apple_Header = new AppleHeader();
+                            paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
+                            paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
+                            paymentRequest.Apple_Data = apple_data;
+                            paymentRequest.Apple_Signature = apple_signature;
+                            paymentRequest.Apple_Header.apple_ephemeralPublicKey = apple_ephemeralPublicKey;
+                            paymentRequest.Apple_Header.apple_publicKeyHash = apple_publicKeyHash;
+                            paymentRequest.Apple_Header.apple_transactionId = apple_transactionId;
+                            paymentRequest.Apple_PaymentMethod.apple_displayName = apple_displayName;
+                            paymentRequest.Apple_PaymentMethod.apple_network = apple_network;
+                            paymentRequest.Apple_PaymentMethod.apple_type = apple_type;
+                            paymentRequest.Items = lstpaymentForSubAccont.ToArray();
+                            paymentRequest.EmailAddresss = emailAddresss;
+                            paymentRequest.UserIp = userIp;
+                            paymentRequest.UID = UserRegistration.AccountNumber; // Father CrmAccount
+                            paymentRequest.Channel = ChannelID;
+                            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString() + "_Family_Numbe_" + MSISDN;
+                            paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                          
+                            paymentRequest.Benefited_UID = CRMAccountNumber; // Sub Account CrmAccount 
+                            paymentRequest.IsOnlinePayment = false;
+
+                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            try
+                            {
+
+                                if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                                    return Result;
+                                }
+                                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
+                                {
+                                    HttpClientContext.Add("ResponseCode", "InsufficientFunds");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                                    return Result;
+                                }
+                                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                                {
+                                    HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                                    return Result;
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+
+                            }
+                            var servicepayment = new ServicePayment
+                            {
+                                ServiceId = (int)Services.IncreaseCreditLimit,
+                                MSISDN = MSISDN,
+                                PaymentTransactionId = paymentresponse.PaymentTransactionsId,
+                                Amount = AmountWithVat,
+                                ChannelId = ChannelID,
+                                CreationDate = DateTime.Now,
+                                RegId = regId,
+                                PAYID = paymentresponse.PAYID,
+                                OrderID = paymentresponse.OrderId,
+                                PaymentStatus = (int)Core.Utilites.PaymentStatus.Initiated
+
+                            };
+
+                            db.ServicePayment.Add(servicepayment);
+                          
+                            db.SaveChanges();
+                            //return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
+                            if (ConfirmOneTimeRecharge(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, out responseCode))
+                            {
+                                RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
+                                RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
+                                PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                PaymentMethodsRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                PaymentMethodsRequest.AddHeader("Content-Type", "application/json");
+                                PaymentMethodsRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                PaymentMethodsRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                                PaymentMethodsRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                PaymentMethodsRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                PaymentMethodsRequest.AddParameter("MSISDN", null, ParameterType.QueryString);
+                                PaymentMethodsRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                                IRestResponse ConfirmationResponse = PaymentMethodsClient.Execute(PaymentMethodsRequest);
+                                if (ConfirmationResponse.IsSuccessful)
+                                {
+                                    var Results = Newtonsoft.Json.JsonConvert.DeserializeObject<PaymentMethodsResponse>(ConfirmationResponse.Content);
+                                    var ApplePay = Results.PaymentMethods.FirstOrDefault(x => x.method == ePaymentTypes.ApplePay.ToString());
+
+                                    if (ApplePay != null)
+                                    {
+                                        List<UserCreditCard> UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
+                                        UserPaymentMethod.ForEach(x => x.IsDefaultForTopUp = false);
+                                        UserCreditCard ApplePayCard = UserPaymentMethod.FirstOrDefault(x => x.CreditID == ApplePay.Id);
+                                        ApplePayCard.IsDefaultForTopUp = true;
+                                        db.SaveChanges();
+                                    }
+
+                                }
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
+                                return Result;
+                            }
+
+                        }
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.Invalidamount].Result;
+                        return Result;
+                    }
+                }
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
+                return Result;
+            }
+            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Result;
         }
     }
 }

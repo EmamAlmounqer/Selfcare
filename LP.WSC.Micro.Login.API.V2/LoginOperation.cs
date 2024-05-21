@@ -165,7 +165,7 @@ namespace LP.WSC.Micro.Login.API.V2
             {
 
 
-                var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
+                var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).OrderByDescending(x => x.DateTime).FirstOrDefault();
                 if (string.IsNullOrWhiteSpace(Password))
                 {
                     //if (!isSocial)

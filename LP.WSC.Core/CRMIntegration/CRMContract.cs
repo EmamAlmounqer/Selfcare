@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using LP.WSC.Core.ActvationService;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -665,7 +666,7 @@ namespace LP.WSC.Core.CRMIntegration
         public decimal Amount { get; set; }
         public string Notes { get; set; }
         public string ContactNo { get; set; }
-        public string PaymentMethod { get; set; }
+        public int PaymentMethod { get; set; }
         public string ReceiptNumber { get; set; }
     }
 
@@ -680,6 +681,8 @@ namespace LP.WSC.Core.CRMIntegration
     {
         public string PhoneNo { get; set; }
         public decimal Amount { get; set; }
+        public string ReceiptNumber { get; set; }
+        public int PaymentMethod { get; set; }
     }
 
     public class UpdateOOBUAResponse
@@ -941,6 +944,51 @@ namespace LP.WSC.Core.CRMIntegration
         public string ErrorCode { get; set; }
     }
 
+    public class GetSubscriptionDataRequest
+    {
+        public string MSISDN { get; set; }
+    }
+    public class GetSubscriptionDataResponse
+    {
+        public string PricePlanName { get; set; }
+        public string PricePlanCode { get; set; }
+        public decimal MonthlySubFees { get; set; }
+        public decimal Usagebasedsubscriptionfees { get; set; }
+        public string SubscriptionStatus { get; set; }
+        public decimal BilledDues { get; set; }
+        public List<BundleDetails> BundleDetails { get; set; }
+        public decimal AdvancePaymentBalance { get; set; }
+        public int UnpaidBillsNo { get; set; }
+        public string BillDueDate { get; set; }
+        public string BillDueAction { get; set; }
+        public string NextBillDate { get; set; }
+        public string LastInvoiceDate { get; set; }
+    }
+
+
+    public class BundleDetails
+    {
+        public string Value { get; set; }
+        public string Remaining { get; set; }
+        public string Used { get; set; }
+        public string Type { get; set; }
+        public string Unit { get; set; }
+        public string PlanValidity { get; set; }
+    }
+
+    public class SecondaryMigrateRequest
+    {
+        public string PhoneNo { get; set; }
+        public string PPLCode { get; set; }
+        public bool IsVanity { get; set; }
+        public string AbshirOTP { get; set; }
+        public decimal AdvancedPaymentAmount { get; set; }
+        public decimal PricePlanDeposit { get; set; }
+        public int PaymentMethod { get; set; }
+        public string ReceiptNumber { get; set; }
+    }
+
+   
 }
 
 

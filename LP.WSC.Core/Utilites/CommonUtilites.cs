@@ -4905,6 +4905,24 @@ namespace LP.WSC.Core.Utilites
             return stringList;
         }
 
+        public static List<string> ToStringListwithSpecialChar(this String str)
+        {
+            List<string> stringList = new List<string>();
+            if (!string.IsNullOrEmpty(str))
+            {
+                string[] strList = str.Split('-');
+
+
+                for (int i = 0; i < strList.Length; i++)
+                {
+                    stringList.Add(strList[i].Trim());
+                }
+
+            }
+            return stringList;
+        }
+
+
 
         public static IEnumerable<TSource> DistinctBy<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector)
         {

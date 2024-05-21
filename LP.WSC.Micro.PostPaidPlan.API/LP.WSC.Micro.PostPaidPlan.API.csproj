@@ -144,6 +144,10 @@
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
       <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContact.RegisterCCWVerify\LP.WSC.Micro.DataContract.RegisterCCWVerify.csproj">
+      <Project>{88A9F1B6-D1DE-4B13-ABE3-7E6AFA45ABE4}</Project>
+      <Name>LP.WSC.Micro.DataContract.RegisterCCWVerify</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.PostPaidPlan\LP.WSC.Micro.DataContract.PostPaidPlan.csproj">
       <Project>{3b2466b8-c526-473a-9741-38c22afb7ab8}</Project>
       <Name>LP.WSC.Micro.DataContract.PostPaidPlan</Name>

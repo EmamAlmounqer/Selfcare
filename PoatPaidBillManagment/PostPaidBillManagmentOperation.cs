@@ -5,14 +5,17 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 using LP.WSC.Micro.DataContract.PostPaidBillManagment;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using RestSharp;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Web;
+using booleanResult = LP.WSC.Micro.DataContract.PostPaidBillManagment.booleanResult;
 using Services = LP.WSC.Micro.DataContract.PostPaidBillManagment.Services;
 
 namespace LP.WSC.Micro.PostPaidBillManagment.API
@@ -21,54 +24,62 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATAmount"]);
-        public PendingInvoiceDetailsResponse PendingInvoiceDetails(string InvoiceNo)
+        public ListofPendingInvoiceDetailsResponse PendingInvoiceDetails(string InvoiceNo)
         {
             GetPendingInvoiceDetailsResponse PendingInvoiceDetailsResponse = new GetPendingInvoiceDetailsResponse();
-            PendingInvoiceDetailsResponse Result = new PendingInvoiceDetailsResponse();
+            ListofPendingInvoiceDetailsResponse Result = new ListofPendingInvoiceDetailsResponse();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            List<string> InvoicesNo = InvoiceNo.ToStringList();
 
             if (regId != 0)
             {
                 if (!string.IsNullOrEmpty(InvoiceNo))
                 {
-
-                    PendingInvoiceDetailsResponse = CRMWrapper.GetPendingInvoiceDetails(new GetPendingInvoiceDetailsRequest() { InvoiceNo = InvoiceNo });
-
-                    if (PendingInvoiceDetailsResponse != null)
+                    Result.PendingInvoiceDetails = new List<PendingInvoiceDetails>();
+                    foreach (string _InvoicesNo in InvoicesNo)
                     {
-                        Result.InvoiceNo = PendingInvoiceDetailsResponse.InvoiceNo;
-                        Result.DueDate = PendingInvoiceDetailsResponse.DueDate;
-                        Result.PricePlanName = PendingInvoiceDetailsResponse.PricePlanName;
-                        Result.PricePlanCode = PendingInvoiceDetailsResponse.PricePlanCode;
-                        Result.OutOfBundleUsage = PendingInvoiceDetailsResponse.OutOfBundleUsage;
-                        Result.MonthlySubFees = PendingInvoiceDetailsResponse.MonthlySubFees;
-                        Result.UsageBasedSubFees = PendingInvoiceDetailsResponse.UsageBasedSubFees;
-                        Result.TaxAmount = PendingInvoiceDetailsResponse.TaxAmount;
-                        Result.TotalInvoiceAmount = PendingInvoiceDetailsResponse.TotalInvoiceAmount;
+                        PendingInvoiceDetailsResponse = CRMWrapper.GetPendingInvoiceDetails(new GetPendingInvoiceDetailsRequest() { InvoiceNo = _InvoicesNo });
+                        PendingInvoiceDetails InvoiceDetails = new PendingInvoiceDetails();
+                        if (PendingInvoiceDetailsResponse != null)
+                        {
+                            InvoiceDetails.InvoiceNo = PendingInvoiceDetailsResponse.InvoiceNo;
+                            InvoiceDetails.DueDate = PendingInvoiceDetailsResponse.DueDate;
+                            InvoiceDetails.PricePlanName = PendingInvoiceDetailsResponse.PricePlanName;
+                            InvoiceDetails.PricePlanCode = PendingInvoiceDetailsResponse.PricePlanCode;
+                            InvoiceDetails.OutOfBundleUsage = PendingInvoiceDetailsResponse.OutOfBundleUsage;
+                            InvoiceDetails.MonthlySubFees = PendingInvoiceDetailsResponse.MonthlySubFees;
+                            InvoiceDetails.UsageBasedSubFees = PendingInvoiceDetailsResponse.UsageBasedSubFees;
+                            InvoiceDetails.TaxAmount = PendingInvoiceDetailsResponse.TaxAmount;
+                            InvoiceDetails.TotalInvoiceAmount = PendingInvoiceDetailsResponse.TotalInvoiceAmount;
 
-                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                        return Result;
+                            Result.PendingInvoiceDetails.Add(InvoiceDetails);
 
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.NoInvoicesfoundforInsertedPhoneNumber].Result;
+                            return Result;
+                        }
                     }
-                    else
-                    {
-                        Result.Response = (new ValidationMsg())[ResponseCode.InvalidInvoiceNo].Result;
-                        return Result;
-                    }
 
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
                 }
+
                 else
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.InvalidInvoiceNo].Result;
                     return Result;
                 }
             }
+
             else
             {
                 Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Result;
             }
         }
+
 
         public SCDownloadBillInvoiceResponse DownloadBillInvoice(string InvoiceNo)
         {
@@ -141,7 +152,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                     InvoicesListResponse.InvoicesList = new List<Core.CRMIntegration.InvoiceDetails>();
                     InvoicesListResponse = CRMWrapper.GetInvoicesList(new GetInvoicesListRequest() { MSISDN = MSISDN, Language = lang == "AR" ? Language.AR : Language.EN, NumberOfRecords = (short)NumberOfRecords });
 
-                    if (InvoicesListResponse != null && InvoicesListResponse.InvoicesList.Count > 0)
+                    if (InvoicesListResponse.InvoicesList != null && InvoicesListResponse.InvoicesList.Count > 0)
                     {
                         Result.InvoicesList = new List<DataContract.PostPaidBillManagment.InvoiceDetails>();
                         foreach (Core.CRMIntegration.InvoiceDetails invoice in InvoicesListResponse.InvoicesList)
@@ -163,7 +174,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                     }
                     else
                     {
-                        Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        Result.Response = (new ValidationMsg())[ResponseCode.NoInvoicesfoundforInsertedPhoneNumber].Result;
                         return Result;
                     }
 
@@ -208,7 +219,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                         Result.TaxAmount = LastInvoiceUsage.TaxAmount;
                         Result.SelectedTier = LastInvoiceUsage.SelectedTier;
                         Result.InvoiceNo = LastInvoiceUsage.InvoiceNo;
-                        Result.TierDetails = new DataContract.PostPaidBillManagment.TierDetails()
+                        Result.TierDetails = LastInvoiceUsage.TierDetails== null ? null : new DataContract.PostPaidBillManagment.TierDetails()
                         {
                             Data = LastInvoiceUsage.TierDetails.Data,
                             OnnetMinutes = LastInvoiceUsage.TierDetails.OnnetMinutes,
@@ -227,7 +238,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                     }
                     else
                     {
-                        Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        Result.Response = (new ValidationMsg())[ResponseCode.NoInvoicesfoundforInsertedPhoneNumber].Result;
                         return Result;
                     }
 
@@ -245,7 +256,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
             }
         }
 
-        public booleanResult OfflineBillPayment(string MSISDN, decimal amount,  int PaymentMethodId)
+        public booleanResult OfflineBillPayment(string MSISDN, decimal amount, int PaymentMethodId)
         {
             bool result = false;
             string ChannelID = "Web";
@@ -274,7 +285,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                 using (var db = new WSCEntities())
                 {
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                   // var threshold = db.Threshold.FirstOrDefault(x => x.IsActive == 1 && x.RegId == regId && x.TypeID == 1);
+                    // var threshold = db.Threshold.FirstOrDefault(x => x.IsActive == 1 && x.RegId == regId && x.TypeID == 1);
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                     var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId && x.AccessTypeID == 1);
@@ -356,7 +367,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                             if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                             else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString() + "_ReceiptNumber_"+ ReceiptNumber;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString();
                             paymentRequest.CardId = userCreditCard.CreditID;
                             paymentRequest.PaymentTransActionId = -1;
                             paymentRequest.IsOnlinePayment = false;
@@ -407,22 +418,22 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
 
-                                    paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN=MSISDN, Amount= AmountWithVat, Notes = "", ContactNo=null ,PaymentMethod= cardInfo.CardType, ReceiptNumber=ReceiptNumber, });
+                                    paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = MSISDN, Amount = AmountWithVat, Notes = "", ContactNo = null, PaymentMethod =3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), });
 
                                     if (paymentAPIResponse.ErrorCode == "000")//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
-                                            NotificationEngine notification = new NotificationEngine();
-                                            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "BillPayment", Value = "ONE-OFF" });
-                                            HttpClientContext.Add("OfflineBillPayment", param);
-                                            HttpClientContext.Add("ResponseCode", "8");
+                                            //NotificationEngine notification = new NotificationEngine();
+                                            //List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "BillPayment", Value = "ONE-OFF" });
+                                            //HttpClientContext.Add("OfflineBillPayment", param);
+                                            //HttpClientContext.Add("ResponseCode", "8");
 
-                                            result = true;
+                                            //result = true;
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
                                             userCreditCard.IsDefultforRecurringPayment = true;
                                             db.SaveChanges();
@@ -485,7 +496,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                             if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                             else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString()+ "_ReceiptNumber_"+ ReceiptNumber + "_Family_Numbe_" + MSISDN;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString() + "_Family_Numbe_" + MSISDN;
                             paymentRequest.CardId = userCreditCard.CreditID;
                             paymentRequest.PaymentTransActionId = -1;
                             paymentRequest.IsOnlinePayment = false;
@@ -535,7 +546,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                                     //var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
-                                    paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = MSISDN, Amount = AmountWithVat, Notes = "", ContactNo = null, PaymentMethod = cardInfo.CardType, ReceiptNumber = ReceiptNumber, });
+                                    paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = MSISDN, Amount = AmountWithVat, Notes = "", ContactNo = null, PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
                                     if (paymentAPIResponse.ErrorCode == "000")//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
@@ -543,18 +554,18 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
 
 
                                             result = true;
-                                            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                            NotificationEngine notification = new NotificationEngine();
+                                            //List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                            //NotificationEngine notification = new NotificationEngine();
 
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber != null ? bookednumber.TagName : Booked_NumbersForAccessNumber != null ? Booked_NumbersForAccessNumber.TagName : "" });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "BillPayment", Value = "ONE-OFF" });
-                                            HttpClientContext.Add("OfflineBillPaymenttForSubAccount", "8");
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber != null ? bookednumber.TagName : Booked_NumbersForAccessNumber != null ? Booked_NumbersForAccessNumber.TagName : "" });
+                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "BillPayment", Value = "ONE-OFF" });
+                                            //HttpClientContext.Add("OfflineBillPaymenttForSubAccount", "8");
 
 
-                                            HttpClientContext.Add("OfflineBillPayment", param);
-                                            HttpClientContext.Add("ResponseCode", "8");
+                                            //HttpClientContext.Add("OfflineBillPayment", param);
+                                            //HttpClientContext.Add("ResponseCode", "8");
 
                                             //notification.CallNotification("AccountBalance/Recharge", bookednumber.Email, new Core.Utilites.PostEventData() { EventParam = param }, "Recharge").GetAwaiter().GetResult();
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
@@ -635,7 +646,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
             return result;
         }
 
-        public PaymentOneTimeResults OnlineBillPayment(string MSISDN, decimal Amount, string CustomerName, bool skipPendingPaymentCheck, string ReceiptNumber, bool SaveCard = false, string Alias = "", string CVV = "")
+        public PaymentOneTimeResults OnlineBillPayment(string MSISDN, decimal Amount, string CustomerName, bool skipPendingPaymentCheck, bool SaveCard = false, string Alias = "", string CVV = "")
         {
             PaymentOneTimeResults paymentonetimeresults = new PaymentOneTimeResults();
             string ChannelID = "Web";
@@ -648,7 +659,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
             PaymentClientResponse paymentresponse;
             PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
             PaymentsManagement paymentsmanagement = new PaymentsManagement();
-            
+
             if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
             {
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
@@ -700,8 +711,8 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
 
 
                         decimal AmountWithVat = Amount + (Amount * VATAmount);
-                        var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL, ExtraDetails = ReceiptNumber } };
-                        var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL, ExtraDetails = ReceiptNumber } };
+                        var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL, ExtraDetails = MSISDN } };
+                        var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL, ExtraDetails = MSISDN } };
                         int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
                         var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                         var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == RegIdForMSISDN.ID && x.AccessTypeID == 1);
@@ -732,12 +743,12 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
                                 paymentRequest.CardAlias = Alias;
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString() + "_ReceiptNumber_" + ReceiptNumber; 
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString();
                                 //paymentRequest.PaymentTransActionId = -1;
                                 //paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = BenefitedUID;
                                 paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
-                                
+
                                 //paymentRequest.CVV = "";
 
 
@@ -759,7 +770,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                                 paymentRequest.CardAlias = Alias;
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString() + "_ReceiptNumber_" + ReceiptNumber;
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString();
                                 paymentRequest.PaymentTransActionId = -1;
                                 paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = BenefitedUID;
@@ -819,7 +830,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                             {
 
                                 db.SaveChanges();
-                               
+
                                 if (Convert.ToInt32(paymentresponse.Status) == 20)
                                 {
                                     paymentonetimeresults = new PaymentOneTimeResults
@@ -876,7 +887,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
                                 paymentRequest.CardAlias = Alias;
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + "Family_Number_" + MSISDN + "_" + Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString() + "_ReceiptNumber_" + ReceiptNumber; ;
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + "Family_Number_" + MSISDN + "_" + Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString();
                                 //paymentRequest.PaymentTransActionId = -1;
                                 //paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = UserRegistration.AccountNumber;
@@ -899,7 +910,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
                                 paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
-                                paymentRequest.COM = "Family_Number_" + MSISDN + "_" + Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString() + "_ReceiptNumber_" + ReceiptNumber; ;
+                                paymentRequest.COM = "Family_Number_" + MSISDN + "_" + Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString();
                                 paymentRequest.PaymentTransActionId = -1;
                                 paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = CRMAccountNumber;
@@ -976,7 +987,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                                 //    }
 
                                 //}
-                                 if (Convert.ToInt32(paymentresponse.Status) == 20)
+                                if (Convert.ToInt32(paymentresponse.Status) == 20)
                                 {
                                     paymentonetimeresults = new PaymentOneTimeResults
                                     {
@@ -1024,7 +1035,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
             return paymentonetimeresults;
         }
 
-        public booleanResult ConfirmOnlinBillPayment(string orderId, string status, string ReceiptNumber)
+        public booleanResult ConfirmOnlinBillPayment(string orderId, string status)
         {
             PaymentsManagement paymentsManagement = new PaymentsManagement();
             NotificationEngine notification = new NotificationEngine();
@@ -1045,7 +1056,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
 
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
 
-                        ConfirmBillPayment(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, ReceiptNumber , out responseCode);
+                        ConfirmBillPayment(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
                         if (responseCode == 0)
                         {
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1099,7 +1110,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
         }
 
 
-        public bool ConfirmBillPayment(int paymentTransactionId, string orderID, ePaymentStatus status,string ReceiptNumber, out int responseCode)
+        public bool ConfirmBillPayment(int paymentTransactionId, string orderID, ePaymentStatus status, out int responseCode)
         {
             PaymentAPIResponse paymentAPIResponse = new PaymentAPIResponse();
             bool result = false;
@@ -1160,7 +1171,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                                     comment = "ApplePay;" + servicepayment.PAYID;
                                 }
 
-                                paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = servicepayment.MSISDN, Amount = Convert.ToDecimal(servicepayment.Amount), ContactNo=null , Notes=null , PaymentMethod= payment.CardBrand, ReceiptNumber = ReceiptNumber });
+                                paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = servicepayment.MSISDN, Amount = Convert.ToDecimal(servicepayment.Amount), ContactNo = null, Notes = null, PaymentMethod = 3, ReceiptNumber = paymentTransactionId.ToString() });
                                 if (paymentAPIResponse.ErrorCode == "0")
                                 {
                                     servicepayment.UpdateStatusDate = DateTime.Now;
@@ -1211,6 +1222,374 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
 
             }
             return result;
+        }
+
+        public booleanResult OnlineBillPaymentApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal amount, string MSISDN)
+        {
+            bool paymentonetimeresults = false;
+            string ChannelID = "Web";
+            string comment = null;
+            string userIp = "10.10.10.10";
+            int responseCode = 0;
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            booleanResult Result = new booleanResult();
+            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            string emailAddresss = ClientContext.Instance["Email"];
+            SubscribtionData subscribtionDetails = null;
+            PaymentClientResponse paymentresponse = new PaymentClientResponse();
+            PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+            PaymentsManagement paymentsmanagement = new PaymentsManagement();
+            if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
+            {
+                ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
+                userIp = HttpContext.Current.Items["UserIP"].ToString();
+            }
+            if (!string.IsNullOrEmpty(emailAddresss))
+            {
+                using (var db = new WSCEntities())
+                {
+                    Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
+
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
+                    var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId && x.AccessTypeID == 1);
+
+                    if (bookednumber == null && IfHaveAccess == null)
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return Result;
+                    }
+                    if (amount > 0)
+                    {
+                        int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                        if (NumberDetails == 0)
+                        {
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+                                return Result;
+                            }
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetSubscribtionData", "MSISDN=" + MSISDN + ",responseCode=" + NumberDetails);
+                            Result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                            return Result;
+                        }
+
+
+
+
+                        decimal AmountWithVat = amount;
+
+                        var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL, ExtraDetails = MSISDN } };
+                        var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL, ExtraDetails = MSISDN } };
+                        int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                        var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                        var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == RegIdForMSISDN.ID && x.AccessTypeID == 1);
+
+                        if (regId == RegIdForMSISDN.RegId)
+                        {
+                            string BenefitedUID = UserRegistration.AccountNumber;
+                            if (bookednumber != null && (bookednumber.CRMAccountID != null && bookednumber.CRMAccountID != string.Empty))
+                            {
+                                BenefitedUID = bookednumber.CRMAccountID;
+                            }
+
+                            string MainUaid = UserRegistration.AccountNumber;
+                            if (MainUaid == null)
+                            {
+                                MainUaid = bookednumber.CRMAccountID;
+                            }
+                            PaymentRequest paymentRequest = new PaymentRequest();
+                            paymentRequest.Apple_Header = new AppleHeader();
+                            paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
+                            paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
+                            paymentRequest.Apple_Data = apple_data;
+                            paymentRequest.Apple_Signature = apple_signature;
+                            paymentRequest.Apple_Header.apple_ephemeralPublicKey = apple_ephemeralPublicKey;
+                            paymentRequest.Apple_Header.apple_publicKeyHash = apple_publicKeyHash;
+                            paymentRequest.Apple_Header.apple_transactionId = apple_transactionId;
+                            paymentRequest.Apple_PaymentMethod.apple_displayName = apple_displayName;
+                            paymentRequest.Apple_PaymentMethod.apple_network = apple_network;
+                            paymentRequest.Apple_PaymentMethod.apple_type = apple_type;
+                            paymentRequest.Items = lstpayment.ToArray();
+                            paymentRequest.EmailAddresss = emailAddresss;
+                            paymentRequest.UserIp = userIp;
+                            paymentRequest.UID = MainUaid;
+                            paymentRequest.Channel = ChannelID;
+                            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                            paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                            paymentRequest.COM = Services.PayPostPaidBill.ToString();
+                            paymentRequest.IsOnlinePayment = false;
+                            paymentRequest.Benefited_UID = BenefitedUID;
+
+
+                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            try
+                            {
+                                if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                                    return Result;
+                                }
+                                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
+                                {
+                                    HttpClientContext.Add("ResponseCode", "InsufficientFunds");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                                    return Result;
+                                }
+                                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                                {
+                                    HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                                    return Result;
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+
+                            }
+                            var servicepayment = new ServicePayment
+                            {
+                                ServiceId = (int)Services.PayPostPaidBill,
+                                MSISDN = MSISDN,
+                                PaymentTransactionId = paymentresponse.PaymentTransactionsId,
+                                Amount = AmountWithVat,
+                                ChannelId = ChannelID,
+                                CreationDate = DateTime.Now,
+                                RegId = regId,
+                                PAYID = paymentresponse.PAYID,
+                                OrderID = paymentresponse.OrderId,
+                                PaymentStatus = (int)Core.Utilites.PaymentStatus.Initiated
+
+                            };
+                            db.ServicePayment.Add(servicepayment);
+
+                            db.SaveChanges();
+
+                            if (ConfirmBillPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, out responseCode))
+                            {
+                                RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
+                                RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
+                                PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                PaymentMethodsRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                PaymentMethodsRequest.AddHeader("Content-Type", "application/json");
+                                PaymentMethodsRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                PaymentMethodsRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                                PaymentMethodsRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                PaymentMethodsRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                PaymentMethodsRequest.AddParameter("MSISDN", null, ParameterType.QueryString);
+                                PaymentMethodsRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                                IRestResponse ConfirmationResponse = PaymentMethodsClient.Execute(PaymentMethodsRequest);
+                                if (ConfirmationResponse.IsSuccessful)
+                                {
+                                    var Results = Newtonsoft.Json.JsonConvert.DeserializeObject<PaymentMethodsResponse>(ConfirmationResponse.Content);
+                                    var ApplePay = Results.PaymentMethods.FirstOrDefault(x => x.method == ePaymentTypes.ApplePay.ToString());
+
+                                    if (ApplePay != null)
+                                    {
+                                        List<UserCreditCard> UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
+                                        UserPaymentMethod.ForEach(x => x.IsDefaultForTopUp = false);
+                                        UserCreditCard ApplePayCard = UserPaymentMethod.FirstOrDefault(x => x.CreditID == ApplePay.Id);
+                                        ApplePayCard.IsDefaultForTopUp = true;
+                                        db.SaveChanges();
+                                    }
+
+                                }
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
+                                return Result;
+                            }
+                        }
+                        else if (regId != RegIdForMSISDN.RegId && RegIdHaveAcsses != null)
+                        {
+                            var FatherMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
+                            string CRMAccountNumber;
+                            if (bookednumber == null)
+                            {
+                                CRMAccountNumber = Booked_NumbersForAccessNumber.CRMAccountID;
+                            }
+                            else
+                            {
+                                CRMAccountNumber = bookednumber.CRMAccountID;
+                            }
+
+                            //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
+                            PaymentRequest paymentRequest = new PaymentRequest();
+                            paymentRequest.Apple_Header = new AppleHeader();
+                            paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
+                            paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
+                            paymentRequest.Apple_Data = apple_data;
+                            paymentRequest.Apple_Signature = apple_signature;
+                            paymentRequest.Apple_Header.apple_ephemeralPublicKey = apple_ephemeralPublicKey;
+                            paymentRequest.Apple_Header.apple_publicKeyHash = apple_publicKeyHash;
+                            paymentRequest.Apple_Header.apple_transactionId = apple_transactionId;
+                            paymentRequest.Apple_PaymentMethod.apple_displayName = apple_displayName;
+                            paymentRequest.Apple_PaymentMethod.apple_network = apple_network;
+                            paymentRequest.Apple_PaymentMethod.apple_type = apple_type;
+                            paymentRequest.Items = lstpaymentForSubAccont.ToArray();
+                            paymentRequest.EmailAddresss = emailAddresss;
+                            paymentRequest.UserIp = userIp;
+                            paymentRequest.UID = UserRegistration.AccountNumber; // Father CrmAccount
+                            paymentRequest.Channel = ChannelID;
+                            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString() + "_Family_Numbe_" + MSISDN;
+                            paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+
+                            paymentRequest.Benefited_UID = CRMAccountNumber; // Sub Account CrmAccount 
+                            paymentRequest.IsOnlinePayment = false;
+
+                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            try
+                            {
+
+                                if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                                    return Result;
+                                }
+                                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
+                                {
+                                    HttpClientContext.Add("ResponseCode", "InsufficientFunds");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                                    return Result;
+                                }
+                                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                                {
+                                    HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                                    return Result;
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+
+                            }
+                            var servicepayment = new ServicePayment
+                            {
+                                ServiceId = (int)Services.PayPostPaidBill,
+                                MSISDN = MSISDN,
+                                PaymentTransactionId = paymentresponse.PaymentTransactionsId,
+                                Amount = AmountWithVat,
+                                ChannelId = ChannelID,
+                                CreationDate = DateTime.Now,
+                                RegId = regId,
+                                PAYID = paymentresponse.PAYID,
+                                OrderID = paymentresponse.OrderId,
+                                PaymentStatus = (int)Core.Utilites.PaymentStatus.Initiated
+
+                            };
+
+                            db.ServicePayment.Add(servicepayment);
+
+                            db.SaveChanges();
+                            //return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
+                            if (ConfirmBillPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, out responseCode))
+                            {
+                                RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
+                                RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
+                                PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                PaymentMethodsRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                PaymentMethodsRequest.AddHeader("Content-Type", "application/json");
+                                PaymentMethodsRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                PaymentMethodsRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                                PaymentMethodsRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                PaymentMethodsRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                PaymentMethodsRequest.AddParameter("MSISDN", null, ParameterType.QueryString);
+                                PaymentMethodsRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                                IRestResponse ConfirmationResponse = PaymentMethodsClient.Execute(PaymentMethodsRequest);
+                                if (ConfirmationResponse.IsSuccessful)
+                                {
+                                    var Results = Newtonsoft.Json.JsonConvert.DeserializeObject<PaymentMethodsResponse>(ConfirmationResponse.Content);
+                                    var ApplePay = Results.PaymentMethods.FirstOrDefault(x => x.method == ePaymentTypes.ApplePay.ToString());
+
+                                    if (ApplePay != null)
+                                    {
+                                        List<UserCreditCard> UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
+                                        UserPaymentMethod.ForEach(x => x.IsDefaultForTopUp = false);
+                                        UserCreditCard ApplePayCard = UserPaymentMethod.FirstOrDefault(x => x.CreditID == ApplePay.Id);
+                                        ApplePayCard.IsDefaultForTopUp = true;
+                                        db.SaveChanges();
+                                    }
+
+                                }
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
+                                return Result;
+                            }
+
+                        }
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.Invalidamount].Result;
+                        return Result;
+                    }
+                }
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
+                return Result;
+            }
+            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Result;
+        }
+
+        public FullOutstandingAmountResponse FullOutstandingAmount(string MSISDN)
+        {
+
+            GetFullOutstandingAmountResponse OFullOutstandingAmount = new GetFullOutstandingAmountResponse();
+            FullOutstandingAmountResponse Result = new FullOutstandingAmountResponse();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
+
+            if (regId != 0)
+            {
+                if (!string.IsNullOrEmpty(MSISDN))
+                {
+                    OFullOutstandingAmount = CRMWrapper.FullOutstandingAmount(new GetFullOutstandingAmountRequest() { MSISDN = MSISDN });
+
+                    if (OFullOutstandingAmount != null)
+                    {
+                        Result.FullOutstandingAmount = OFullOutstandingAmount.FullOutstandingAmount;
+                        Result.OutOfBundleUsage = OFullOutstandingAmount.OutOfBundleUsage;
+                        Result.BilledAmount = OFullOutstandingAmount.BilledAmount;
+                        Result.UnbilledAmounts = OFullOutstandingAmount.UnbilledAmounts;
+
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Result;
+
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        return Result;
+                    }
+
+                }
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Result;
+                }
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
         }
     }
 }

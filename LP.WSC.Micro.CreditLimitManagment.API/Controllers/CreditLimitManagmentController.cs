@@ -141,12 +141,12 @@ namespace LP.WSC.Micro.CreditLimitManagment.API.Controllers
                     using (CreditLimitManagmentOperation opration = new CreditLimitManagmentOperation())
                     {
 
-                        //returnParam = opration.RechargeBalance(MSISDN, amount, PaymentMethodId);
+                        returnParam = opration.OfflineCreditLimitRecharge(MSISDN, amount, PaymentMethodId);
 
                         outParam.Add("returnParam", returnParam);
-                        //audit.NotifyOutputParameters(outParam, "", "OfflineBillPayment");
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        audit.NotifyOutputParameters(outParam, "", "OfflineBillPayment");
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -212,85 +212,85 @@ namespace LP.WSC.Micro.CreditLimitManagment.API.Controllers
 
             PaymentOneTimeResults returnParam = new PaymentOneTimeResults();
             WebAPIResponse faildresponse;
-            //using (Audit audit = new Audit(param, () => returnParam))
-            //{
-            try
+            using (Audit audit = new Audit(param, () => returnParam))
             {
-
-                using (CreditLimitManagmentOperation opration = new CreditLimitManagmentOperation())
+                try
                 {
-                    //returnParam = opration.PaySelfcare(MSISDN, Amount, Alias, CustomerName, CVV, skipPendingPaymentCheck, SaveCard);
-                    outParam.Add("returnParam", returnParam);
-                    //audit.NotifyOutputParameters(outParam, "", "OnlineBillPayment");
-                    returnParam.Status = "2";
-                    returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
-                    returnParam.OrderID = "34332162247420203b61c632-ff1a-";
-                    returnParam.Response.Code = 8;
+
+                    using (CreditLimitManagmentOperation opration = new CreditLimitManagmentOperation())
+                    {
+                        returnParam = opration.OnlineCreditLimitRecharge(MSISDN, Amount, CustomerName, skipPendingPaymentCheck, SaveCard, Alias, CVV);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "OnlineBillPayment");
+                        //returnParam.Status = "2";
+                        //returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
+                        //returnParam.OrderID = "34332162247420203b61c632-ff1a-";
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
+                    }
+                    ////using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
+                    ////{
+
+
+
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.IsSuccess)
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                }
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }
-                ////using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
-                ////{
-
-
-                ////}
             }
-            catch (FaultException ex)
-            {
-                LP.WSC.Core.Logs.Logs.Error(ex, null);
-
-                returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                faildresponse = new WebAPIResponse();
-                faildresponse.ErrorCode = returnParam.Response.Code;
-                faildresponse.ErrorMessage = ex.Message;
-                SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-            }
-            catch (SessionTimeOutException stoe)
-            {
-                LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                faildresponse = new WebAPIResponse();
-                faildresponse.ErrorCode = returnParam.Response.Code;
-                faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-            }
-            catch (UnAuthorizedException e)
-            {
-                returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                faildresponse = new WebAPIResponse();
-                faildresponse.ErrorCode = returnParam.Response.Code;
-                faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-            }
-            catch (LoginIdExpireException)
-            {
-                returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                faildresponse = new WebAPIResponse();
-                faildresponse.ErrorCode = returnParam.Response.Code;
-                faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-            }
-            catch (Exception ex)
-            {
-                returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                LP.WSC.Core.Logs.Logs.Error(ex, null);
-            }
-
-            if (returnParam.Response.IsSuccess)
-            {
-                faildresponse = new WebAPIResponse();
-                faildresponse.ErrorCode = returnParam.Response.Code;
-                faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                return SendResponse(returnParam, HttpStatusCode.OK);
-            }
-            else
-            {
-                faildresponse = new WebAPIResponse();
-                faildresponse.ErrorCode = returnParam.Response.Code;
-                faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                return returnParam;
-            }
-            //}
         }
 
         #region API Validation MSG
@@ -313,76 +313,76 @@ namespace LP.WSC.Micro.CreditLimitManagment.API.Controllers
             var outParam = new Dictionary<string, object>();
             booleanResult boolResult = new booleanResult();
             WebAPIResponse faildresponse;
-            //using (Audit audit = new Audit(param, () => boolResult))
-            //{
-            try
+            using (Audit audit = new Audit(param, () => boolResult))
             {
-                using (CreditLimitManagmentOperation opration = new CreditLimitManagmentOperation())
+                try
                 {
+                    using (CreditLimitManagmentOperation opration = new CreditLimitManagmentOperation())
+                    {
 
-                    //boolResult = subscribePlansOperation.ConfirmOnlinePaymentTransaction(orderId, status);
-                    outParam.Add("boolResult", boolResult);
-                    //audit.NotifyOutputParameters(outParam, "", "ConfirmOnlineCreditLimitRecharge");
-                    boolResult.Response.Code = 8;
-                    return boolResult;
+                        boolResult = opration.ConfirmOnlineCreditLimitRecharge(orderId, status);
+                        outParam.Add("boolResult", boolResult);
+                        audit.NotifyOutputParameters(outParam, "", "ConfirmOnlineCreditLimitRecharge");
+                        //boolResult.Response.Code = 8;
+                        //return boolResult;
+                    }
+
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    boolResult.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    //audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
+                if (boolResult.Response.Code == 8)
+                    return SendResponse(boolResult, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return boolResult;
+                }
             }
-            catch (FaultException ex)
-            {
-                LP.WSC.Core.Logs.Logs.Error(ex, null);
-
-                boolResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                faildresponse = new WebAPIResponse();
-                faildresponse.ErrorCode = boolResult.Response.Code;
-                faildresponse.ErrorMessage = ex.Message;
-                SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-            }
-            catch (SessionTimeOutException stoe)
-            {
-                LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                boolResult.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                faildresponse = new WebAPIResponse();
-                faildresponse.ErrorCode = boolResult.Response.Code;
-                faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
-                SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-            }
-            catch (UnAuthorizedException e)
-            {
-                boolResult.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                faildresponse = new WebAPIResponse();
-                faildresponse.ErrorCode = boolResult.Response.Code;
-                faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
-                SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-            }
-            catch (LoginIdExpireException)
-            {
-                boolResult.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                faildresponse = new WebAPIResponse();
-                faildresponse.ErrorCode = boolResult.Response.Code;
-                faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
-                SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-            }
-            catch (Exception ex)
-            {
-                //audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
-                LP.WSC.Core.Logs.Logs.Error(ex, null);
-
-                boolResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                LP.WSC.Core.Logs.Logs.Error(ex, null);
-            }
-
-            if (boolResult.Response.Code == 8)
-                return SendResponse(boolResult, HttpStatusCode.OK);
-            else
-            {
-                faildresponse = new WebAPIResponse();
-                faildresponse.ErrorCode = boolResult.Response.Code;
-                faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
-                SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                return boolResult;
-            }
-            //}
 
         }
 
@@ -404,11 +404,11 @@ namespace LP.WSC.Micro.CreditLimitManagment.API.Controllers
                     using (CreditLimitManagmentOperation opration = new CreditLimitManagmentOperation())
                     {
 
-                        //returnParam = opration.OnlineOneOffApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, amount, MSISDN);
+                        returnParam = opration.OnlineCreditLimitRechargeApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, amount, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "OnlineCreditLimitRechargeApplePay");
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
 
                     }
                 }

@@ -911,6 +911,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string RankScoreSource { get; set; }
 
 
+        [DataMember]
+        public string PPLCode { get; set; }
+
+
 
     }
 

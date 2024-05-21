@@ -628,6 +628,8 @@ namespace LP.WSC.Micro.Register.API
                     if(MSISDN.Length >12 && ProductCode == "1" && !MSISDN.Remove(0,3).StartsWith("57"))
                         ProductCode = "8";
 
+                    
+
 
                     bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
                     string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
@@ -693,7 +695,12 @@ namespace LP.WSC.Micro.Register.API
                             //Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
                             if (checkResponse.ErrorCode == "-3")
                             {
+                                string value;
                                 string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+                               
+                                int PropertyValue = NobillCustomerDetails.GetPropertyValue(MSISDN, "ProductCode", out value);
+                                if (value != null)
+                                    ProductCode = value;
 
                                 //Validate the subscription type before proceed with registrtion
                                 if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
@@ -702,10 +709,10 @@ namespace LP.WSC.Micro.Register.API
                                     return result;
                                 }
 
-                                if(DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
-                                {
-                                    ProductCode = "8";
-                                }
+                                //if(DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
+                                //{
+                                //    ProductCode = "8";
+                                //}
 
                                 if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                                 {
@@ -713,6 +720,10 @@ namespace LP.WSC.Micro.Register.API
                                     if (CRMResp != null && !string.IsNullOrEmpty(CRMResp.ContactID))
 
                                     {
+
+                                        //Get Prodact Code forom nobill //
+
+
                                         reg = new Registration()
                                         {
                                             Email = Email,
