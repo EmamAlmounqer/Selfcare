@@ -211,3 +211,4 @@ FakesAssemblies/
 /LP.WSC.DataAccess
 /LP.WSC.Micro.GetPlans.API.v6/GetPlans.cs
 /LP.WSC.Core/SessionsManagement/ParameterInspection.cs
+/LP.WSC.Micro.Promotion.API.v2/PromotionOperation.cs
