@@ -16,6 +16,9 @@ using LP.WSC.Core.wsPaymentGateWay;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
 using LP.WSC.NobillCommunicator;
+using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
+using System.Globalization;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.GetPlans.API.V7
 {
@@ -58,6 +61,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
         private int _CanBoostPercentage = Convert.ToInt32(ConfigurationManager.AppSettings.Get("CanBoostPercentage"));
         private int _UpgraegeplanPercentage = Convert.ToInt32(ConfigurationManager.AppSettings.Get("UpgraegeplanPercentage"));
         private int _DaysofDowngraegeplan = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DaysofDowngraegeplan"));
+        private int _DowngeplanPercentage = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DowngeplanPercentage"));
+
 
 
 
@@ -1260,6 +1265,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             PlanPrice nextRenewalPrice = null;
             string _simType = "both";
             List<PromotionBenefit> scheduledPromotions = new List<PromotionBenefit>();
+
+            List<LP.WSC.Core.POPlanServices.PredefinedPlan> PredefinedPlanService = null;
             string value;
             string ProductCode = "1";
             int PropertyValue = NobillCustomerDetails.GetPropertyValue(MSISDN, "ProductCode", out value);
@@ -1948,8 +1955,15 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                         () =>
                         {
                             currents = client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                        });
+                        },
+                        () =>
+                        {
 
+                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(ProductCode), MSISDN = MSISDN }, out resultCode);
+                        }
+                        );
+
+                        var str = JsonConvert.SerializeObject(PostPaidCurrent);
                         if (PostPaidCurrent != null)
                         {
                             using (WSCEntities db = new WSCEntities())
@@ -1963,6 +1977,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 CurrentPlansResponseobj.Local.PlanSuspension = null;
                                 CurrentPlansResponseobj.Local.PlanVanity = (int)bookedNumber.VanityLevels.VanityID;
 
+                                PredefinedPlan predefinedPlanDetails = PredefinedPlanService.FirstOrDefault(x => x.PlanPrice.NetCost == PostPaidCurrent.MonthlySubFees);
+
                                 foreach (BundleDetails bundle in PostPaidCurrent.BundleDetails)
                                 {
                                     string Servicetype = MapNobillPlanType(bundle.Type);
@@ -1972,7 +1988,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     RemainingUnit = string.Empty;
                                     double orignalSize = bundle.Value == "Unlimited" ? -1 : Convert.ToDouble(bundle.Value);
                                     orignalUnit = string.Empty;
-                                    
+                                    LP.WSC.Core.POPlanServices.Service serviceDetails = new Service();
+                                    serviceDetails = predefinedPlanDetails.ServiceList.FirstOrDefault(x => (int)x.ServiceType == planType.ID);
                                     if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET)
                                     {
                                         Used = ConvertMillisecondsToMinutes(bundle.Used == "Unlimited" ? -1 : Convert.ToDouble(bundle.Used)); ;
@@ -1982,11 +1999,11 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     }
                                     if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || planType.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
                                     {
-                                        Remaining = GetSizeType(bundle.Remaining == "Unlimited" ? -1 : Convert.ToDouble(bundle.Remaining)).Size;
-                                        Used = GetSizeType(bundle.Used == "Unlimited" ? -1 : Convert.ToDouble(bundle.Used)).Size;
+                                        Remaining = bundle.Remaining == "Unlimited" ? -1 : Convert.ToInt64(bundle.Remaining) * 1048576;
+                                        Used = bundle.Used == "Unlimited" ? -1 : Convert.ToInt64(bundle.Used) * 1048576;
                                         RemainingUnit = GetSizeType(bundle.Remaining == "Unlimited" ? -1 : Convert.ToDouble(bundle.Remaining)).Type;
-                                        orignalSize = GetSizeType(bundle.Remaining == "Unlimited" ? -1 : Convert.ToDouble(bundle.Value)).Size;
-                                        orignalUnit = GetSizeType(bundle.Remaining == "Unlimited" ? -1 : Convert.ToDouble(bundle.Value)).Type;
+                                        orignalSize = bundle.Value == "Unlimited" ? -1 : Convert.ToInt64(bundle.Value) * 1048576;
+                                        orignalUnit = GetSizeType(bundle.Value == "Unlimited" ? -1 : Convert.ToDouble(bundle.Value)).Type;
                                     }
                                     if ((int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                                     {
@@ -2005,7 +2022,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     CurrentPlansObj.Add(new SubscribedPlan
                                     {
 
-                                        ID = 0,
+                                        ID = serviceDetails.Id,
                                         Name = null,
                                         Remaining = Remaining,//bundle.Remaining == "Unlimited" ? -1 : Convert.ToDouble(bundle.Remaining),
                                         Type = Servicetype,//bundle.Type,
@@ -2019,19 +2036,20 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                         isBooster = false,
                                         PriceVATExc = 0,
                                         VATPercentage = 0,
-                                        ChargingType = null,
+                                        ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), serviceDetails.ChargingType),
                                         ResetDate = null,
                                         ZoneID = 0,
                                         CountryCode = null,
                                         PausedRenewal = false,
                                         Used = Used,//bundle.Used == "Unlimited" ? -1 : Convert.ToDouble(bundle.Used),
-                                        ServiceStatus = null,
+                                        ServiceStatus = PostPaidCurrent.SubscriptionStatus,
                                         CanSwitch = false,
                                         IsScheduled = false,
                                         simType = _simType,
-                                        PlanValidity = 0,
+                                        PlanValidity = serviceDetails.DurationInDays,
                                         SubscriptionID = 0,
                                         canBoost = bundle.Used == "Unlimited" ? false : PostPaidCanBoost(bundle.Value, bundle.Remaining)
+
 
                                     }
 
@@ -2067,6 +2085,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                 SubscriptionPlanV2 currentPlanToModify = SubscriptionPlansList
                                                     .FirstOrDefault(plan => plan.CurrentPlans
                                                         .Any(p => string.Equals(p.Type, planType.Name, StringComparison.OrdinalIgnoreCase)));
+
+
 
                                                 if (currentPlanToModify != null)
                                                 {
@@ -2192,30 +2212,68 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             CurrentPlansResponseobj.Local.NextRenewalPackagePrice = 0;
                             CurrentPlansResponseobj.Local.PackName = PostPaidCurrent.PricePlanCode;
                             CurrentPlansResponseobj.Local.PlanPrice = PostPaidCurrent.MonthlySubFees; //Convert.ToDecimal(PostPaidCurrent.PricePlanName);
+                            CurrentPlansResponseobj.Local.HasBasePlan = true;
 
                             CurrentPlansResponseobj.Local.MonthlySubFees = PostPaidCurrent.MonthlySubFees;
-                            CurrentPlansResponseobj.Local.Usagebasedsubscriptionfees = PostPaidCurrent.Usagebasedsubscriptionfees;
+                            CurrentPlansResponseobj.Local.UsageSubFee = PostPaidCurrent.UsageSubFee;
                             CurrentPlansResponseobj.Local.SubscriptionStatus = PostPaidCurrent.SubscriptionStatus;
                             CurrentPlansResponseobj.Local.BilledDues = PostPaidCurrent.BilledDues;
                             CurrentPlansResponseobj.Local.AdvancePaymentBalance = PostPaidCurrent.AdvancePaymentBalance;
                             CurrentPlansResponseobj.Local.UnpaidBillsNo = PostPaidCurrent.UnpaidBillsNo;
-                            CurrentPlansResponseobj.Local.BillDueDate = PostPaidCurrent.BillDueDate;
+
+
+
+                            string dateFormat = "dd/MM/yyyy";
+                            DateTime nextBillDate = DateTime.ParseExact(PostPaidCurrent.NextBillDate, dateFormat, CultureInfo.InvariantCulture);
+                            DateTime billDueDate = DateTime.ParseExact(PostPaidCurrent.BillDueDate, dateFormat, CultureInfo.InvariantCulture);
+                            DateTime lastInvoiceDate = DateTime.ParseExact(PostPaidCurrent.LastInvoiceDate, dateFormat, CultureInfo.InvariantCulture);
+
+
+                            CurrentPlansResponseobj.Local.BillDueDate = billDueDate.ToWSCFormat();
                             CurrentPlansResponseobj.Local.BillDueAction = PostPaidCurrent.BillDueAction;
-                            CurrentPlansResponseobj.Local.NextBillDate = PostPaidCurrent.NextBillDate;
-                            CurrentPlansResponseobj.Local.LastInvoiceDate = PostPaidCurrent.LastInvoiceDate;
+                            CurrentPlansResponseobj.Local.NextBillDate = nextBillDate.ToWSCFormat();
+                            CurrentPlansResponseobj.Local.LastInvoiceDate = lastInvoiceDate.ToWSCFormat();
 
-                            if (PostPaidCanUpgraedPlan(PostPaidCurrent.MonthlySubFees, PostPaidCurrent.Usagebasedsubscriptionfees))
+                            if (PostPaidCanUpgraedPlan(PostPaidCurrent.MonthlySubFees, PostPaidCurrent.UsageSubFee))
                             {
-                                CurrentPlansResponseobj.UpgradePlanDetails = new UpgradePlanDetails();
 
-                                LP.WSC.Core.POPlanServices.PredefinedPlan PredefinedPlanService = null;
-                                PredefinedPlanService = client.GetCustomerUpsellPredefinedPlan(MSISDN, out resultCode);
-                                CurrentPlansResponseobj.UpgradePlanDetails.nextPlanName = PredefinedPlanService.PredefinedPlanNameEn;
-                                CurrentPlansResponseobj.UpgradePlanDetails.amountToBePaid = (PredefinedPlanService.PlanPrice.NetCost - (Convert.ToDecimal(PostPaidCurrent.PricePlanName)));
+                                CurrentPlansResponseobj.UpgradePlanDetails = new UpgradePlanDetails();
+                                PredefinedPlan predefinedPlanDetails = PredefinedPlanService.FirstOrDefault(x => x.PlanPrice.NetCost == PostPaidCurrent.MonthlySubFees);
+                                PredefinedPlan NextpredefinedPlan = GetNextHigherPlan(PredefinedPlanService, predefinedPlanDetails.PlanPrice.NetCost);
+
+                                if (NextpredefinedPlan != null)
+                                {
+                                    CurrentPlansResponseobj.UpgradePlanDetails.nextPlanName = NextpredefinedPlan.PlanPrice.MonthlyNetCost.ToString();
+                                    CurrentPlansResponseobj.UpgradePlanDetails.amountToBePaid = (NextpredefinedPlan.PlanPrice.MonthlyNetCost - PostPaidCurrent.MonthlySubFees);
+                                    CurrentPlansResponseobj.UpgradePlanDetails.nextPPLCode = NextpredefinedPlan.Code;
+                                    List<BundelDetails> BundelDetail = new List<BundelDetails>();
+                                    foreach (var Service in NextpredefinedPlan.ServiceList)
+                                    {
+                                        if (Service.ServiceCategory != eServiceCategory.Content)
+                                        {
+                                            var planType = plantypes.FirstOrDefault(x => x.ID == (int)Service.ServiceType);
+                                            BundelDetails bundel = new BundelDetails();
+                                            bundel.ID = Service.Id;
+                                            bundel.Value = Service.ActualInitialValue;
+                                            bundel.Unit = UnitMaping(Service.Unit);
+                                            bundel.Type = planType.Name;//Service.ServiceCategory.ToString();
+
+                                            BundelDetail.Add(bundel);
+                                        }
+                                    }
+                                    CurrentPlansResponseobj.UpgradePlanDetails.BundelDetail = BundelDetail;
+
+                                }
+                                else
+                                {
+                                    CurrentPlansResponseobj.UpgradePlanDetails.nextPlanName = PostPaidCurrent.MonthlySubFees.ToString();
+                                    CurrentPlansResponseobj.UpgradePlanDetails.amountToBePaid = 0;
+                                }
+
 
                             }
 
-                            CurrentPlansResponseobj.NeedToDowngradeplan = PostPaidCanDowngraedPlan(PostPaidCurrent.BillDueDate, PostPaidCurrent.MonthlySubFees, PostPaidCurrent.Usagebasedsubscriptionfees);
+                            CurrentPlansResponseobj.NeedToDowngradeplan = PostPaidCanDowngraedPlan(PostPaidCurrent.BillDueDate, PostPaidCurrent.MonthlySubFees, PostPaidCurrent.UsageSubFee);
 
                             responseCode = "000";
                             return CurrentPlansResponseobj;
@@ -2286,16 +2344,18 @@ namespace LP.WSC.Micro.GetPlans.API.V7
         {
             if (BillDueDate != null)
             {
-                DateTime Date = Convert.ToDateTime(BillDueDate).AddDays(_DaysofDowngraegeplan);
+                string dateFormat = "dd/MM/yyyy";
+                DateTime Date = DateTime.ParseExact(BillDueDate, dateFormat, CultureInfo.InvariantCulture);
+               // DateTime Date = Convert.ToDateTime(BillDueDate).AddDays(_DaysofDowngraegeplan);
                 if (Date >= DateTime.Now)
                 {
-                    decimal usedValue = MonthlySubFees - Usagebasedsubscriptionfees;
+                    decimal usedValue = Usagebasedsubscriptionfees;
 
                     // Calculate the percentage used
                     decimal percentageUsed = (usedValue / MonthlySubFees) * 100;
 
                     // Check if the used percentage is 80% or more
-                    return percentageUsed <= 80;
+                    return percentageUsed < _DowngeplanPercentage;
                 }
                 else
                     return false;
@@ -2415,7 +2475,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             List<SubscribedPlan> CurrentPlansObj = new List<SubscribedPlan>();
             SubscribedPlan SubscribedPlanObj = new SubscribedPlan();
             PurchasablePlan NextRenew = new PurchasablePlan();
-            PlanPrice planPrice = null;
+            //PlanPrice planPrice = null;
             ResultCode resultCode = new ResultCode();
             CustomerSubscriptionInfo currents = null;
             List<int> IsChangeBaseList = new List<int>();
@@ -2452,17 +2512,17 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                     POPlanServices client1 = new POPlanServices();
                     currents = client1.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                    if (EnableNewPoService)
-                    {
-                        if (IsKuwait)
-                            planPrice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = 1 } }, isIncludePromotion, out priceResultCode);//DK-22844
-                        else
-                            planPrice = client1.GetLastSubscriptionPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), MSISDN = MSISDN } }, isIncludePromotion, out priceResultCode);//DK-22844
-                    }
-                    else
-                    {
-                        planPrice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), MSISDN = MSISDN } }, isIncludePromotion, out priceResultCode);//DK-22844
-                    }
+                    //if (EnableNewPoService)
+                    //{
+                    //    if (IsKuwait)
+                    //        planPrice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = 1 } }, isIncludePromotion, out priceResultCode);//DK-22844
+                    //    else
+                    //        planPrice = client1.GetLastSubscriptionPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), MSISDN = MSISDN } }, isIncludePromotion, out priceResultCode);//DK-22844
+                    //}
+                    //else
+                    //{
+                    //    planPrice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), MSISDN = MSISDN } }, isIncludePromotion, out priceResultCode);//DK-22844
+                    //}
                     List<LP.WSC.Core.POPlanServices.CustomerService> ListOfContentServices = new List<LP.WSC.Core.POPlanServices.CustomerService>();
                     ListOfContentServices = currents.CustomerServices.Where(x => plantypesName.Contains(x.ServiceType.ToString())).ToList<CustomerService>();
 
@@ -2472,8 +2532,10 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                     //--------------------Angami As Promation ---------------------------------------------------------
                     //var planPriceForContentServices = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client1.GetProductCode(regId), MSISDN = MSISDN } }, out priceResultCode);
-                    var objFreePlanPromos = planPrice.Promotions.Where(p => p.FreeServiceId != 0).ToList();
+                    //var objFreePlanPromos = planPrice.Promotions.Where(p => p.FreeServiceId != 0).ToList();
                     //List<Service> freePlansServices = new List<Core.POPlanServices.Service>();
+                    nextRenewalPrice = client1.GetNextRenewablePlansPriceWithOptions(MSISDN, IncludeExpiredPromo, isIncludePromotion, out resultCode);
+
                     LP.WSC.Core.POPlanServices.PlanPrice freePlansServicesWithExpiredPromo = new LP.WSC.Core.POPlanServices.PlanPrice();
                     /* if (IncludeExpiredPromo)*/
                     freePlansServicesWithExpiredPromo = nextRenewalPrice;//client1.GetNextRenewablePlansPriceWithOptions(MSISDN, IncludeExpiredPromo, isIncludePromotion, out ResultCode);
@@ -3299,7 +3361,15 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
         }
 
+        static PredefinedPlan GetNextHigherPlan(List<PredefinedPlan> plans, decimal currentPrice)
+        {
+            PredefinedPlan nextHigherPlan = plans
+            .Where(plan => plan.PlanPrice.MonthlyNetCost > currentPrice)
+            .OrderBy(plan => plan.PlanPrice.MonthlyNetCost)
+            .FirstOrDefault();
 
+            return nextHigherPlan ?? null;
+        }
     }
 }
 

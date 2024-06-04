@@ -45,11 +45,5 @@
     <Compile Include="EvaluateCustomer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
-      <Project>{31E06681-30A3-422C-8760-B9EF7EF49947}</Project>
-      <Name>LP.WSC.Core</Name>
-    </ProjectReference>
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

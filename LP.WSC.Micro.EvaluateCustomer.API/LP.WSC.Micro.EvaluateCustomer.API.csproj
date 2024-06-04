@@ -45,18 +45,12 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="EntityFramework">
-      <HintPath>..\External\Dlls\EntityFramework.dll</HintPath>
-    </Reference>
-    <Reference Include="EntityFramework.SqlServer">
-      <HintPath>..\External\Dlls\EntityFramework.SqlServer.dll</HintPath>
+    <Reference Include="EntityFramework, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.5.0.0\lib\net45\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="RestSharp">
-      <HintPath>..\External\Dlls\RestSharp.dll</HintPath>
-    </Reference>
-    <Reference Include="Swashbuckle.Core">
-      <HintPath>..\External\Dlls\Swashbuckle.Core.dll</HintPath>
+    <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.6.10\lib\net452\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
@@ -66,9 +60,11 @@
       <HintPath>..\packages\System.Configuration.ConfigurationManager.6.0.0\lib\net461\System.Configuration.ConfigurationManager.dll</HintPath>
     </Reference>
     <Reference Include="System.Data" />
+    <Reference Include="System.Data.Entity" />
     <Reference Include="System.Data.OracleClient" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Net" />
+    <Reference Include="System.Numerics" />
     <Reference Include="System.Security" />
     <Reference Include="System.Security.AccessControl, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Security.AccessControl.6.0.0\lib\net461\System.Security.AccessControl.dll</HintPath>
@@ -164,14 +160,47 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="BasicAuthenticationAttribute.cs" />
     <Compile Include="Controllers\EvaluateCustomerController.cs" />
+    <Compile Include="CreditScoring.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CreditScoring.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CreditScoring.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CreditScoring.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CreditScoring.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CreditScoring.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Customer_Rating.cs">
+      <DependentUpon>CreditScoring.tt</DependentUpon>
+    </Compile>
     <Compile Include="EvaluateCustomerOperation.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Log.cs">
+      <DependentUpon>CreditScoring.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Logging.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="CreditScoring.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>CreditScoring.Context.cs</LastGenOutput>
+      <DependentUpon>CreditScoring.edmx</DependentUpon>
+    </Content>
+    <Content Include="CreditScoring.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>CreditScoring.edmx</DependentUpon>
+      <LastGenOutput>CreditScoring.cs</LastGenOutput>
+    </Content>
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -186,22 +215,23 @@
     <Folder Include="Models\" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="LoggingConfiguration.config" />
+    <EntityDeploy Include="CreditScoring.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>CreditScoring.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="CreditScoring.edmx.diagram">
+      <DependentUpon>CreditScoring.edmx</DependentUpon>
+    </Content>
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\3.Common\VMSA.Common\VMSA.Common.csproj">
-      <Project>{7409E0BF-8328-41E6-977D-E2E9D87EC980}</Project>
-      <Name>VMSA.Common</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
-      <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
-      <Name>LP.WSC.Core</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.EvaluateCustomer\LP.WSC.Micro.DataContract.EvaluateCustomer.csproj">
       <Project>{04DA2470-B4B5-4B41-9724-98BD694BA7A1}</Project>
       <Name>LP.WSC.Micro.DataContract.EvaluateCustomer</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

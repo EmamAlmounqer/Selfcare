@@ -1132,3 +1132,6 @@ C:\Users\pam_lp_3\Source\Repos\Selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryIn
 C:\Users\pam_lp_3\Source\Repos\Selfcare\Temp\LP.WSC.M.5BE22415.Up2Date
 C:\Users\AQADRI\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.AssemblyReference.cache
 C:\Users\AQADRI\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CoreCompileInputs.cache
+C:\Users\pam_lp_3\Source\Repos\Selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\jose-jwt.dll
+C:\Users\pam_lp_3\Source\Repos\Selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\SocialMediaProxy.pdb
+C:\Users\pam_lp_3\Source\Repos\Selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\SocialMediaProxy.dll.config

@@ -265,6 +265,14 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     [Serializable]
     [DataContract]
+    public class IsprimaryResult : ReturnResponse
+    {
+        [DataMember]
+        public bool? Isprimary { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
     public class PaymentbooleanResult : ReturnResponse
     {
         [DataMember]

@@ -22,12 +22,15 @@ using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 using RestSharp;
 using booleanResult = LP.WSC.Micro.DataContract.PostPaidPlan.booleanResult;
 using System.Configuration;
+using System.Globalization;
 
 namespace LP.WSC.Micro.PostPaidPlan.API
 {
     public class PostPaidPlanOperation : OperationBase
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+
         public booleanResult Suspend(string MSISDN, string Reason)
         {
             SuspendResponse OSuspendResponseResponse = new SuspendResponse();
@@ -211,8 +214,10 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                             if (ODowngradeDetailsResponse != null)
                             {
+                                string dateFormat = "dd/MM/yyyy";
+                                DateTime effectiveDate = DateTime.ParseExact(ODowngradeDetailsResponse.EffectiveDate, dateFormat, CultureInfo.InvariantCulture);
                                 Result.Status = ODowngradeDetailsResponse.Status;
-                                Result.EffectiveDate = ODowngradeDetailsResponse.EffectiveDate;
+                                Result.EffectiveDate = effectiveDate.ToWSCFormat();
                                 Result.PricePlanName = ODowngradeDetailsResponse.PricePlanName;
                                 Result.PricePlanCode = ODowngradeDetailsResponse.PricePlanCode;
                                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -306,18 +311,42 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             ExchangePlanSummaryResponse Result = new ExchangePlanSummaryResponse();
             EvaluateCustomerResponse evaluateCustomerResponse = null;
+            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            string lang = HttpClientContext.Get("Lang").ToLower();
+            bool ispostpaid = false;
 
             if (regId != 0)
             {
                 using (WSCEntities db = new WSCEntities())
                 {
-                    UserSelectedPlan userplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                    Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    if (UserDetails.CustomerEligibililty != null)
+                    Booked_Numbers numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                   // Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    if (numberdetails == null)
                     {
 
+                        Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        return Result;
+                    }
+                    string value;
+                    string ProductCode = null;
+                    int PropertyValue = NobillCustomerDetails.GetPropertyValue(MSISDN, "ProductCode", out value);
+                    if (value != null)
+                        ProductCode = value;
 
-                        evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = PPLCode, TransactionType = 1 });
+                    if (string.IsNullOrEmpty(ProductCode))
+                        ProductCode = numberdetails.ProductCode;
+
+                    if (postpaidproducts.Contains(ProductCode))
+                        ispostpaid = true;
+
+
+                    string userid = getUserIdNumber(MSISDN, ispostpaid, lang);
+                    if (userid != null)
+                    {
+                        if (ispostpaid)
+                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = userid, MSISDN = MSISDN, PPLCode = PPLCode, TransactionType = 2 });
+                        else
+                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = userid, MSISDN = MSISDN, PPLCode = PPLCode, TransactionType = 3 });
 
 
                         if (evaluateCustomerResponse != null)
@@ -340,7 +369,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                     else
                     {
                         Result.IsEligible = false;
-                        Result.Response = (new ValidationMsg())[ResponseCode.IsNoEligibilityRecourd].Result;
+                        Result.Response = (new ValidationMsg())[ResponseCode.CustomerIDNotEligibleforPostpaidplan].Result;
                         return Result;
                     }
                 }
@@ -353,7 +382,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             }
         }
 
-        public booleanResult OfflineExchangePlanPayment(string MSISDN, decimal amount, int AdvancedPaymentAmount, int DepositAmount, int PaymentMethodId, string PPLCode)
+        public booleanResult OfflineExchangePlanPayment(string MSISDN, decimal amount, decimal AdvancedPaymentAmount, decimal DepositAmount, int PaymentMethodId, string PPLCode)
         {
             bool result = false;
             string ChannelID = "Web";
@@ -464,7 +493,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                             if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                             else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString();
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Number_" + MSISDN + "_PPLCode_" + PPLCode;
                             paymentRequest.CardId = userCreditCard.CreditID;
                             paymentRequest.PaymentTransActionId = -1;
                             paymentRequest.IsOnlinePayment = false;
@@ -500,6 +529,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 ChannelId = ChannelID,
                                 CreationDate = DateTime.Now,
                                 RegId = RegID,
+                                PaymentStatus = 1
 
                             };
                             db.ServicePayment.Add(obj);
@@ -519,18 +549,11 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                         isvanity = true;
                                     ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
 
-                                    if (ExchangePricePlanRequest.ErrorCode == "000")//  "0" Success reponce from nobil
+                                    if (ExchangePricePlanRequest.ErrorCode == "0")//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
-                                            //NotificationEngine notification = new NotificationEngine();
-                                            //List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
-                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
-                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
-                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "BillPayment", Value = "ONE-OFF" });
-                                            //HttpClientContext.Add("OfflineBillPayment", param);
-                                            //HttpClientContext.Add("ResponseCode", "8");
+
 
                                             result = true;
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
@@ -595,7 +618,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                             if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                             else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Family_Numbe_" + MSISDN;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Family_Number_" + MSISDN + "_" + "_PPLCode_" + PPLCode;
                             paymentRequest.CardId = userCreditCard.CreditID;
                             paymentRequest.PaymentTransActionId = -1;
                             paymentRequest.IsOnlinePayment = false;
@@ -630,6 +653,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 ChannelId = ChannelID,
                                 CreationDate = DateTime.Now,
                                 RegId = RegIdForMSISDN.RegId,
+                                PaymentStatus = 1
 
                             };
                             db.ServicePayment.Add(obj);
@@ -649,27 +673,14 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     if (bookednumber.VanityLevelId > 0)
                                         isvanity = true;
                                     ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
-                                    if (ExchangePricePlanRequest.ErrorCode == "000")//  "0" Success reponce from nobil
+                                    if (ExchangePricePlanRequest.ErrorCode == "0")//  "0" Success reponce from CRM
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
 
 
                                             result = true;
-                                            //List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                            //Core.Utilites.NotificationEngine notification = new Core.Utilites.NotificationEngine();
 
-                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
-                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
-                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber != null ? bookednumber.TagName : Booked_NumbersForAccessNumber != null ? Booked_NumbersForAccessNumber.TagName : "" });
-                                            //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "BillPayment", Value = "ONE-OFF" });
-                                            //HttpClientContext.Add("OfflineBillPaymenttForSubAccount", "8");
-
-
-                                            //HttpClientContext.Add("OfflineBillPayment", param);
-                                            //HttpClientContext.Add("ResponseCode", "8");
-
-                                            //notification.CallNotification("AccountBalance/Recharge", bookednumber.Email, new Core.Utilites.PostEventData() { EventParam = param }, "Recharge").GetAwaiter().GetResult();
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
                                             userCreditCard.IsDefultforRecurringPayment = true;
                                             db.SaveChanges();
@@ -748,7 +759,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             return result;
         }
 
-        public OnlineExchangePlanPaymentResults OnlineExchangePlanPayment(string MSISDN, decimal Amount, int AdvancedPaymentAmount, int DepositAmount, string PPLCode, string CustomerName, bool skipPendingPaymentCheck, bool SaveCard = false, string Alias = "", string CVV = "")
+        public OnlineExchangePlanPaymentResults OnlineExchangePlanPayment(string MSISDN, decimal Amount, decimal AdvancedPaymentAmount, decimal DepositAmount, string PPLCode, string CustomerName, bool skipPendingPaymentCheck, bool SaveCard = false, string Alias = "", string CVV = "")
         {
             OnlineExchangePlanPaymentResults paymentonetimeresults = new OnlineExchangePlanPaymentResults();
             string ChannelID = "Web";
@@ -813,8 +824,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
 
                         decimal AmountWithVat = Amount;
-                        var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN, ExtraDetails = PPLCode } };
-                        var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN, ExtraDetails = PPLCode } };
+                        var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN, ExtraDetails = MSISDN } };
+                        var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN, ExtraDetails = MSISDN } };
                         int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
                         var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                         var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == RegIdForMSISDN.ID && x.AccessTypeID == 1);
@@ -845,7 +856,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
                                 paymentRequest.CardAlias = Alias;
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "PPLCode" + PPLCode;
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Number_" + MSISDN + "_PPLCode_" + PPLCode;
                                 //paymentRequest.PaymentTransActionId = -1;
                                 //paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = BenefitedUID;
@@ -872,7 +883,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                                 paymentRequest.CardAlias = Alias;
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "PPLCode" + PPLCode;
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Number_" + MSISDN + "_PPLCode_" + PPLCode;
                                 paymentRequest.PaymentTransActionId = -1;
                                 paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = BenefitedUID;
@@ -1108,7 +1119,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             return paymentonetimeresults;
         }
 
-        public booleanResult ConfirmOnlineExchangePlanPayment(string orderId, string status, string PPLCode, int AdvancedPaymentAmount, int DepositAmount)
+        public booleanResult ConfirmOnlineExchangePlanPayment(string orderId, string status, string PPLCode, decimal AdvancedPaymentAmount, decimal DepositAmount, string MSISDN, bool SkipPayment)
         {
             PaymentsManagement paymentsManagement = new PaymentsManagement();
             NotificationEngine notification = new NotificationEngine();
@@ -1116,8 +1127,22 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             booleanResult Result = new booleanResult();
             int responseCode = 0;
-
+            if (SkipPayment)
+            {
+                ConfirmExchangePlanPayment(0, orderId, ePaymentStatus.COMPLETED, PPLCode, Convert.ToInt32(AdvancedPaymentAmount), Convert.ToInt32(DepositAmount), MSISDN, SkipPayment, out responseCode);
+                if (responseCode == 0)
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
+                }
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                    return Result;
+                }
+            }
             CreditCardRegistrationResponse result = paymentGateWayAPIs.ConfirmUIPaymentAsync(orderId, status);
+
             if (result.ID != 0)
             {
                 using (WSCEntities db = new WSCEntities())
@@ -1129,7 +1154,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
 
-                        ConfirmExchangePlanPayment(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, PPLCode, AdvancedPaymentAmount, DepositAmount, out responseCode);
+                        ConfirmExchangePlanPayment(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, PPLCode, Convert.ToInt32(AdvancedPaymentAmount), Convert.ToInt32(DepositAmount), null, false, out responseCode);
                         if (responseCode == 0)
                         {
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1181,7 +1206,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             return Result;
         }
 
-        public bool ConfirmExchangePlanPayment(int paymentTransactionId, string orderID, ePaymentStatus status, string PPLCode, int AdvancedPaymentAmount, int DepositAmount, out int responseCode)
+        public bool ConfirmExchangePlanPayment(int paymentTransactionId, string orderID, ePaymentStatus status, string PPLCode, int AdvancedPaymentAmount, int DepositAmount, string MSISDN, bool SkipPayment, out int responseCode)
         {
             MigrateResponse ExchangePricePlanRequest = new MigrateResponse();
 
@@ -1193,13 +1218,38 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             {
                 try
                 {
+                    if (SkipPayment)
+                    {
+                        Booked_Numbers vanityid = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                        if (vanityid != null)
+                        {
+                            bool isvanity = false;
+                            if (vanityid.VanityLevelId > 0)
+                                isvanity = true;
 
+                            ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = null });
+                            if (ExchangePricePlanRequest.ErrorCode == "0")
+                            {
+                                responseCode = 0;
+                                return true;
+
+                            }
+                            else
+                            {
+                                responseCode = 0;
+                                return false;
+                            }
+                        }
+                        else
+                        {
+                            responseCode = 0;
+                            return false;
+                        }
+                    }
 
                     ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == paymentTransactionId);
                     //OneTimeRechargeByCardLog onetimerechargebycardlog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == servicepayment.ID);
                     PostEventData postEventData = new PostEventData();
-
-
 
                     if (status == ePaymentStatus.COMPLETED)
                     {
@@ -1299,8 +1349,9 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             return result;
         }
 
-        public booleanResult OnlineExchangePlanApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal amount, int AdvancedPaymentAmount, int DepositAmount, string PPLCode, string MSISDN)
+        public booleanResult OnlineExchangePlanApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal amount, decimal AdvancedPaymentAmount, decimal DepositAmount, string PPLCode, string MSISDN)
         {
+            MigrateResponse ExchangePricePlanRequest = new MigrateResponse();
             bool paymentonetimeresults = false;
             string ChannelID = "Web";
             string comment = null;
@@ -1395,7 +1446,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString();
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_MSISDN_" + MSISDN + "_PPLCode_" + PPLCode;
                             paymentRequest.IsOnlinePayment = false;
                             paymentRequest.Benefited_UID = BenefitedUID;
 
@@ -1443,8 +1494,18 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                             db.SaveChanges();
 
-                            if (ConfirmExchangePlanPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED,PPLCode,AdvancedPaymentAmount,DepositAmount, out responseCode))
+                            if (ConfirmExchangePlanPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, PPLCode, Convert.ToInt32(AdvancedPaymentAmount), Convert.ToInt32(DepositAmount), null, false, out responseCode))
                             {
+                                bool isvanity = false;
+                                if (bookednumber.VanityLevelId > 0)
+                                    isvanity = true;
+                                ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
+
+                                if (ExchangePricePlanRequest.ErrorCode != "0")//  "0" Success reponce from nobil
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                    return Result;
+                                }
                                 RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
                                 RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
                                 PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
@@ -1514,7 +1575,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             paymentRequest.UID = UserRegistration.AccountNumber; // Father CrmAccount
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Family_Number_" + MSISDN;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Family_Number_" + MSISDN + "_PPLCode_" + PPLCode;
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
                             paymentRequest.Benefited_UID = CRMAccountNumber; // Sub Account CrmAccount 
@@ -1565,8 +1626,18 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                             db.SaveChanges();
                             //return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
-                            if (ConfirmExchangePlanPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED,PPLCode,AdvancedPaymentAmount,DepositAmount, out responseCode))
+                            if (ConfirmExchangePlanPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, PPLCode, Convert.ToInt32(AdvancedPaymentAmount), Convert.ToInt32(DepositAmount), null, false, out responseCode))
                             {
+                                bool isvanity = false;
+                                if (bookednumber.VanityLevelId > 0)
+                                    isvanity = true;
+                                ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
+
+                                if (ExchangePricePlanRequest.ErrorCode != "0")//  "0" Success reponce from nobil
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                    return Result;
+                                }
                                 RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
                                 RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
                                 PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
@@ -1624,7 +1695,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
         //-------------------
 
-        public booleanResult OfflinMigratePreToPostPayment(string MSISDN, decimal amount, int AdvancedPaymentAmount, int DepositAmount, string AbshirOTP, int PaymentMethodId, string PPLCode)
+        public booleanResult OfflinMigratePreToPostPayment(string MSISDN, decimal amount, decimal AdvancedPaymentAmount, decimal DepositAmount, string AbshirOTP, int PaymentMethodId, string PPLCode)
         {
             bool result = false;
             string ChannelID = "Web";
@@ -1652,6 +1723,14 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             {
                 using (var db = new WSCEntities())
                 {
+                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Token == AbshirOTP);
+                    if (AbsherDetails == null)
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                        return Result;
+                    }
+
+
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
                     // var threshold = db.Threshold.FirstOrDefault(x => x.IsActive == 1 && x.RegId == regId && x.TypeID == 1);
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
@@ -1735,7 +1814,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                             if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                             else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString()+"PPLCode_"+ PPLCode;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "PPLCode_" + PPLCode;
                             paymentRequest.CardId = userCreditCard.CreditID;
                             paymentRequest.PaymentTransActionId = -1;
                             paymentRequest.IsOnlinePayment = false;
@@ -1788,17 +1867,18 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     bool isvanity = false;
                                     if (bookednumber.VanityLevelId > 0)
                                         isvanity = true;
-                                    MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo=MSISDN, PPLCode = PPLCode, IsVanity = isvanity, AbshirOTP = AbshirOTP, AdvancedPaymentAmount= Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount),  PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
+                                    MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = MSISDN, PPLCode = PPLCode, IsVanity = isvanity, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
 
-                                    if (MigratePlanRequest.ErrorCode == "000")//  "0" Success reponce from nobil
+                                    if (MigratePlanRequest.ErrorCode == "0")//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
-                                            
 
+                                            AbsherDetails.IsValid = false;
                                             result = true;
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
                                             userCreditCard.IsDefultforRecurringPayment = true;
+
                                             db.SaveChanges();
                                         }
                                         else
@@ -1859,7 +1939,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                             if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                             else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_Family_Numbe_" + MSISDN + "_PPLCode_"+ PPLCode;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_Family_Numbe_" + MSISDN + "_PPLCode_" + PPLCode;
                             paymentRequest.CardId = userCreditCard.CreditID;
                             paymentRequest.PaymentTransActionId = -1;
                             paymentRequest.IsOnlinePayment = false;
@@ -1913,14 +1993,14 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     if (bookednumber.VanityLevelId > 0)
                                         isvanity = true;
                                     MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = MSISDN, PPLCode = PPLCode, IsVanity = isvanity, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
-                                    if (MigratePlanRequest.ErrorCode == "000")//  "0" Success reponce from nobil
+                                    if (MigratePlanRequest.ErrorCode == "0")//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
 
 
                                             result = true;
-                                          
+                                            AbsherDetails.IsValid = false;
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
                                             userCreditCard.IsDefultforRecurringPayment = true;
                                             db.SaveChanges();
@@ -1978,7 +2058,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             return Result;
         }
 
-        public OnlineExchangePlanPaymentResults OnlineMigratePreToPostPayment(string MSISDN, decimal Amount, int AdvancedPaymentAmount, int DepositAmount, string AbshirOTP, string PPLCode, string CustomerName, bool skipPendingPaymentCheck, bool SaveCard = false, string Alias = "", string CVV = "")
+        public OnlineExchangePlanPaymentResults OnlineMigratePreToPostPayment(string MSISDN, decimal Amount, decimal AdvancedPaymentAmount, decimal DepositAmount, string AbshirOTP, string PPLCode, string CustomerName, bool skipPendingPaymentCheck, bool SaveCard = false, string Alias = "", string CVV = "")
         {
 
             OnlineExchangePlanPaymentResults paymentonetimeresults = new OnlineExchangePlanPaymentResults();
@@ -2003,6 +2083,12 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             {
                 using (var db = new WSCEntities())
                 {
+                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Token == AbshirOTP);
+                    if (AbsherDetails == null)
+                    {
+                        paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                        return paymentonetimeresults;
+                    }
                     MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
                     if (!string.IsNullOrEmpty(CVV))
                     {
@@ -2044,8 +2130,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
 
                         decimal AmountWithVat = Amount;
-                        var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN, ExtraDetails = PPLCode } };
-                        var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN, ExtraDetails = PPLCode } };
+                        var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN, ExtraDetails = MSISDN } };
+                        var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN, ExtraDetails = MSISDN } };
                         int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
                         var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                         var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == RegIdForMSISDN.ID && x.AccessTypeID == 1);
@@ -2076,7 +2162,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
                                 paymentRequest.CardAlias = Alias;
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "PPLCode" + PPLCode;
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_MSISDN_" + MSISDN + "_PPLCode_" + PPLCode;
                                 //paymentRequest.PaymentTransActionId = -1;
                                 //paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = BenefitedUID;
@@ -2103,7 +2189,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                                 paymentRequest.CardAlias = Alias;
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "PPLCode" + PPLCode;
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_MSISDN_" + MSISDN + "_PPLCode_" + PPLCode;
                                 paymentRequest.PaymentTransActionId = -1;
                                 paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = BenefitedUID;
@@ -2339,7 +2425,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             return paymentonetimeresults;
         }
 
-        public booleanResult ConfirmOnlineMigratePreToPostPayment(string orderId, string status, string PPLCode, int AdvancedPaymentAmount, string AbshirOTP, int DepositAmount)
+        public booleanResult ConfirmOnlineMigratePreToPostPayment(string orderId, string status, string PPLCode, decimal AdvancedPaymentAmount, string AbshirOTP, decimal DepositAmount)
         {
             PaymentsManagement paymentsManagement = new PaymentsManagement();
             NotificationEngine notification = new NotificationEngine();
@@ -2354,13 +2440,19 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                 using (WSCEntities db = new WSCEntities())
                 {
                     ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.OrderID == orderId);
+                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == servicepayment.RegId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Token == AbshirOTP);
+                    if (AbsherDetails == null)
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                        return Result;
+                    }
 
                     if (servicepayment != null)
                     {
 
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
 
-                        ConfirmMigratePreToPostPayment(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, PPLCode, AdvancedPaymentAmount, DepositAmount,AbshirOTP, out responseCode);
+                        ConfirmMigratePreToPostPayment(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, PPLCode, AdvancedPaymentAmount, DepositAmount, AbshirOTP, out responseCode);
                         if (responseCode == 0)
                         {
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -2412,9 +2504,9 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             return Result;
         }
 
-        public bool ConfirmMigratePreToPostPayment(int paymentTransactionId, string orderID, ePaymentStatus status, string PPLCode, int AdvancedPaymentAmount, int DepositAmount,string AbshirOTP, out int responseCode)
+        public bool ConfirmMigratePreToPostPayment(int paymentTransactionId, string orderID, ePaymentStatus status, string PPLCode, decimal AdvancedPaymentAmount, decimal DepositAmount, string AbshirOTP, out int responseCode)
         {
-          
+
             MigrateResponse MigratePlanRequest = new MigrateResponse();
             bool result = false;
             responseCode = 1;
@@ -2530,7 +2622,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             return result;
         }
 
-        public booleanResult OnlineMigratePreToPostApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal amount, int AdvancedPaymentAmount, int DepositAmount, string AbshirOTP, string PPLCode, string MSISDN)
+        public booleanResult OnlineMigratePreToPostApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal amount, decimal AdvancedPaymentAmount, decimal DepositAmount, string AbshirOTP, string PPLCode, string MSISDN)
         {
             bool paymentonetimeresults = false;
             string ChannelID = "Web";
@@ -2555,6 +2647,12 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             {
                 using (var db = new WSCEntities())
                 {
+                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Token == AbshirOTP);
+                    if (AbsherDetails == null)
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                        return Result;
+                    }
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
 
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
@@ -2627,7 +2725,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_PPLCode_" + PPLCode;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_MSISDN_" + MSISDN + "_PPLCode_" + PPLCode;
                             paymentRequest.IsOnlinePayment = false;
                             paymentRequest.Benefited_UID = BenefitedUID;
 
@@ -2675,13 +2773,17 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                             db.SaveChanges();
 
-                            if (ConfirmExchangePlanPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, PPLCode, AdvancedPaymentAmount, DepositAmount, out responseCode))
+                            if (ConfirmExchangePlanPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, PPLCode, Convert.ToInt32(AdvancedPaymentAmount), Convert.ToInt32(DepositAmount), null, false, out responseCode))
                             {
                                 bool isvanity = false;
                                 if (bookednumber.VanityLevelId > 0)
                                     isvanity = true;
                                 MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = MSISDN, PPLCode = PPLCode, IsVanity = isvanity, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
-
+                                if (MigratePlanRequest.ErrorCode != "0")
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                    return Result;
+                                }
                                 RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
                                 RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
                                 PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
@@ -2706,10 +2808,14 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                         UserPaymentMethod.ForEach(x => x.IsDefaultForTopUp = false);
                                         UserCreditCard ApplePayCard = UserPaymentMethod.FirstOrDefault(x => x.CreditID == ApplePay.Id);
                                         ApplePayCard.IsDefaultForTopUp = true;
-                                        db.SaveChanges();
+
                                     }
 
+
+
                                 }
+                                AbsherDetails.IsValid = false;
+                                db.SaveChanges();
                                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Result;
                             }
@@ -2732,7 +2838,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 CRMAccountNumber = bookednumber.CRMAccountID;
                             }
 
-                           
+
                             PaymentRequest paymentRequest = new PaymentRequest();
                             paymentRequest.Apple_Header = new AppleHeader();
                             paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
@@ -2751,7 +2857,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             paymentRequest.UID = UserRegistration.AccountNumber; // Father CrmAccount
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_Family_Numbe_" + MSISDN+"_PPLCode_" + PPLCode;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_Family_Number_" + MSISDN + "_PPLCode_" + PPLCode;
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
                             paymentRequest.Benefited_UID = CRMAccountNumber; // Sub Account CrmAccount 
@@ -2802,13 +2908,17 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                             db.SaveChanges();
                             //return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
-                            if (ConfirmExchangePlanPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, PPLCode, AdvancedPaymentAmount, DepositAmount, out responseCode))
+                            if (ConfirmExchangePlanPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, PPLCode, Convert.ToInt32(AdvancedPaymentAmount), Convert.ToInt32(DepositAmount), null, false, out responseCode))
                             {
                                 bool isvanity = false;
                                 if (bookednumber.VanityLevelId > 0)
                                     isvanity = true;
                                 MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = MSISDN, PPLCode = PPLCode, IsVanity = isvanity, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
-
+                                if (MigratePlanRequest.ErrorCode != "0")
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                    return Result;
+                                }
                                 RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
                                 RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
                                 PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
@@ -2833,10 +2943,14 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                         UserPaymentMethod.ForEach(x => x.IsDefaultForTopUp = false);
                                         UserCreditCard ApplePayCard = UserPaymentMethod.FirstOrDefault(x => x.CreditID == ApplePay.Id);
                                         ApplePayCard.IsDefaultForTopUp = true;
-                                        db.SaveChanges();
+
                                     }
 
+
                                 }
+
+                                AbsherDetails.IsValid = false;
+                                db.SaveChanges();
                                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Result;
                             }
@@ -2863,5 +2977,69 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return Result;
         }
+
+        public string getUserIdNumber(string MSISDN, bool ispostpaid, string lang)
+        {
+            ActivationService.EngineLanguage language;
+            SubscribtionData subscribtionDetails = null;
+            int result = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+
+            if (result == 0)
+            {
+                string accountNumber = subscribtionDetails.account_number;
+                using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                {
+                    try
+                    {
+                        ActivationService.ActivationSubscriptionType _SubscriptionType;
+
+                        if (ispostpaid)
+                            _SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid;
+                        else
+                            _SubscriptionType = ActivationService.ActivationSubscriptionType.Prepaid;
+
+                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                        client.ClientCredentials.UserName.UserName = _activationUsername;
+                        client.ClientCredentials.UserName.Password = _activationPassword;
+
+                        if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
+                        else language = ActivationService.EngineLanguage.Local;
+                        var checkEligibilityServiceRequest = new ActivationService.CheckEligibilityServiceByMSISDNRequest
+                        {
+                            MSISDN = MSISDN,
+                            NobillAccountNumber = accountNumber,
+                            SubscriptionType = _SubscriptionType,
+                            Language = language
+                        };
+                        ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityResponse = client.CheckEligibilityServiceByMSISDN(checkEligibilityServiceRequest);
+
+                        if (CheckEligibilityResponse != null && CheckEligibilityResponse.IsEligible)
+                            return CheckEligibilityResponse.IDNumber;
+                        else
+                            return null;
+
+                    }
+                    catch (Exception ex)
+                    {
+                        return null;
+                    }
+
+
+                }
+
+            }
+            else
+                return null;
+        }
     }
 }
+
+
+
+
+
+
+
+
+

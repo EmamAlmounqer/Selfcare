@@ -261,7 +261,11 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<UsersAppRate> UsersAppRate { get; set; }
         public virtual DbSet<UsersAppRatingTransactions> UsersAppRatingTransactions { get; set; }
         public virtual DbSet<OffersDetail_preprod> OffersDetail_preprod { get; set; }
+        public virtual DbSet<ContactNumberValidation> ContactNumberValidation { get; set; }
+        public virtual DbSet<DeliveryMethods> DeliveryMethods { get; set; }
+        public virtual DbSet<OTP> OTP { get; set; }
         public virtual DbSet<PACIRequests> PACIRequests { get; set; }
         public virtual DbSet<UserIdentity> UserIdentity { get; set; }
+        public virtual DbSet<CNCounterOfRetry> CNCounterOfRetry { get; set; }
     }
 }

@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
             routes.MapRoute(
                 name: "Default",
                 url: "{controller}/{action}/{id}",
-                defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional }
+                defaults: new { controller = "EvaluateCustomer", action = "Scoring", id = UrlParameter.Optional }
             );
         }
     }

@@ -219,7 +219,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                         Result.TaxAmount = LastInvoiceUsage.TaxAmount;
                         Result.SelectedTier = LastInvoiceUsage.SelectedTier;
                         Result.InvoiceNo = LastInvoiceUsage.InvoiceNo;
-                        Result.TierDetails = LastInvoiceUsage.TierDetails== null ? null : new DataContract.PostPaidBillManagment.TierDetails()
+                        Result.TierDetails = LastInvoiceUsage.TierDetails == null ? null : new DataContract.PostPaidBillManagment.TierDetails()
                         {
                             Data = LastInvoiceUsage.TierDetails.Data,
                             OnnetMinutes = LastInvoiceUsage.TierDetails.OnnetMinutes,
@@ -418,9 +418,9 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
 
-                                    paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = MSISDN, Amount = AmountWithVat, Notes = "", ContactNo = null, PaymentMethod =3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), });
+                                    paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = MSISDN, Amount = AmountWithVat, Notes = "", ContactNo = null, PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), });
 
-                                    if (paymentAPIResponse.ErrorCode == "000")//  "0" Success reponce from nobil
+                                    if (paymentAPIResponse.ErrorCode == "0")//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
@@ -437,6 +437,9 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
                                             userCreditCard.IsDefultforRecurringPayment = true;
                                             db.SaveChanges();
+                                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            return Result;
+
                                         }
                                         else
                                         {
@@ -547,7 +550,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                     paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = MSISDN, Amount = AmountWithVat, Notes = "", ContactNo = null, PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
-                                    if (paymentAPIResponse.ErrorCode == "000")//  "0" Success reponce from nobil
+                                    if (paymentAPIResponse.ErrorCode == "0")//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
@@ -571,6 +574,8 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
                                             userCreditCard.IsDefultforRecurringPayment = true;
                                             db.SaveChanges();
+                                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            return Result;
                                         }
                                         else
                                         {
@@ -957,36 +962,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                             try
                             {
 
-                                //if (Convert.ToInt32(paymentresponse.Status) == 9)
-                                //{
-                                //    paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
-
-                                //    updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = Amount });
-                                //    if (updateOOBUAResponse.ErrorCode == "000")
-                                //    {
-                                //        if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
-                                //        {
-
-
-                                //            paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                //            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                //            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = Amount.ToString() });
-                                //            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ChildMSISDN", Value = MSISDN });
-                                //            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "FatherMSISDN", Value = FatherMSISDN.BookedNumber });
-                                //            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = IfHaveAccess.TagName });
-                                //            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TopUpType", Value = "IncreaseCreditLimit" });
-                                //            HttpClientContext.Add("OnlineIncreaseCreditLimit", param);
-                                //            HttpClientContext.Add("ResponseCode", "FamilyIncreaseCreditLimit");
-                                //            return paymentonetimeresults;
-                                //        }
-                                //    }
-                                //    else
-                                //    {
-                                //        paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
-                                //        return paymentonetimeresults;
-                                //    }
-
-                                //}
+                               
                                 if (Convert.ToInt32(paymentresponse.Status) == 20)
                                 {
                                     paymentonetimeresults = new PaymentOneTimeResults
@@ -1231,6 +1207,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
             string comment = null;
             string userIp = "10.10.10.10";
             int responseCode = 0;
+            PaymentAPIResponse paymentAPIResponse = new PaymentAPIResponse();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             booleanResult Result = new booleanResult();
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
@@ -1370,6 +1347,13 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
 
                             if (ConfirmBillPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, out responseCode))
                             {
+                                paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = MSISDN, Amount = AmountWithVat, Notes = "", ContactNo = null, PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), });
+                                if (paymentAPIResponse.ErrorCode != "0")//  "0" Success reponce from nobil
+                                {
+                                    HttpClientContext.Add("ResponseCode", "TechnicalError");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                    return Result;
+                                }
                                 RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
                                 RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
                                 PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
@@ -1492,6 +1476,13 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                             //return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
                             if (ConfirmBillPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, out responseCode))
                             {
+                                paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = MSISDN, Amount = AmountWithVat, Notes = "", ContactNo = null, PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), });
+                                if (paymentAPIResponse.ErrorCode != "0")//  "0" Success reponce from nobil
+                                {
+                                    HttpClientContext.Add("ResponseCode", "TechnicalError");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                    return Result;
+                                }
                                 RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
                                 RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
                                 PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));

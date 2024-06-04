@@ -347,7 +347,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal MonthlySubFees { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
-        public decimal Usagebasedsubscriptionfees { get; set; }
+        public decimal UsageSubFee { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public string SubscriptionStatus { get; set; }
@@ -452,8 +452,30 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public string nextPlanName { set; get; }
+        [DataMember]
+        public string nextPPLCode { set; get; }
+        [DataMember]
+        public List<BundelDetails> BundelDetail { set; get; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class BundelDetails
+    {
+        [DataMember]
+        public int ID { set; get; }
+
+        [DataMember]
+        public string Type { set; get; }
+
+        [DataMember]
+        public double Value { set; get; }
+
+        [DataMember]
+        public string Unit { set; get; }
+    }
+
+    
 
 
     [Serializable]

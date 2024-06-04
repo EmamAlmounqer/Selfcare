@@ -617,7 +617,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
         }
 
 
-        public IsEligibleForAbsherResponse IsEligibleForPostPaid()
+        public IsEligibleForAbsherResponse IsEligibleForPostPaid(string MSISDN, string PPLCode)
         {
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             IsEligibleForAbsherResponse Result = new IsEligibleForAbsherResponse();
@@ -633,7 +633,27 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                     {
                         try
                         {
-                            if (userplan != null && postpaidproducts.Contains(userplan.ProductCode))
+                            if (!string.IsNullOrEmpty(MSISDN) && !string.IsNullOrEmpty(PPLCode))
+                            {
+                                evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = MSISDN, PPLCode = PPLCode, TransactionType = 3 });
+                                if (evaluateCustomerResponse == null || evaluateCustomerResponse.IsEligible == false)
+                                {
+
+                                   
+                                    Result.IsEligible = false;
+                                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                                    return Result;
+                                }
+                                else
+                                {
+                                    Result.IsEligible = true;
+                                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Result;
+                                }
+                            }
+
+                            else if (userplan != null && postpaidproducts.Contains(userplan.ProductCode))
                             {
                                 ResultCode resultCode;
                                 List<int> planIds = userplan.SubscriptionTypeIDs.ToIntegerList();
@@ -643,7 +663,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                 if (resultCode.ErrorCode == "000" && predefinedPlan != null && predefinedPlan.Count > 0)
                                 {
 
-                                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().PlanPrice.NetCost.ToString(), TransactionType = 1 });
+                                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().Code, TransactionType = 1 });
 
                                     if (evaluateCustomerResponse == null || evaluateCustomerResponse.IsEligible == false)
                                     {

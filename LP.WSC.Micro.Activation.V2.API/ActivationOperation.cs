@@ -33,6 +33,7 @@ namespace LP.WSC.Micro.Activation.V2.API
         private static double ExpectedExpiryTimeOfAbsherInMin = Convert.ToDouble(ConfigurationManager.AppSettings["ExpectedExpiryTimeOfAbsherInMin"]);
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
         private string customerjourneystatus = System.Configuration.ConfigurationManager.AppSettings["customerjourneystatus"];
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
         //private static bool IsEligibleForAbsher = Convert.ToBoolean(ConfigurationManager.AppSettings["IsEligibleForAbsher"]);
 
         //public DataContract.Activations.booleanResult token(string Token, string CreationDate)
@@ -1084,6 +1085,10 @@ namespace LP.WSC.Micro.Activation.V2.API
                                     if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                                     else language = ActivationService.EngineLanguage.Local;
                                     absherToken = CheckIdentity.AbsherToken;
+                                    if (postpaidproducts.Contains(UserCommitNumber.ProductCode))
+                                    {
+                                        ratePlan = "postpaid";
+                                    }
                                     var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
                                     {
                                         Email = UserCommitNumber.Email,
@@ -2802,6 +2807,10 @@ namespace LP.WSC.Micro.Activation.V2.API
                 string lang = HttpClientContext.Get("Lang").ToLower();
                 if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                 else language = ActivationService.EngineLanguage.Local;
+                if (postpaidproducts.Contains(UserCommitNumber.ProductCode))
+                {
+                    ratePlan = "postpaid";
+                }
                 var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
                 {
                     Email = UserCommitNumber.Email,

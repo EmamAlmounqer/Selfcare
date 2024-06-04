@@ -672,8 +672,10 @@ namespace LP.WSC.Core.CRMIntegration
 
     public class PaymentAPIResponse
     {
-        public string Message { get; set; }
         public string ErrorCode { get; set; }
+        public string ErrorMessage { get; set; }
+        public string ResultValue { get; set; }
+        public bool IsSuccess { get; set; }
     }
 
 
@@ -687,8 +689,10 @@ namespace LP.WSC.Core.CRMIntegration
 
     public class UpdateOOBUAResponse
     {
-        public string Message { get; set; }
         public string ErrorCode { get; set; }
+        public string ErrorMessage { get; set; }
+        public string ResultValue { get; set; }
+        public bool IsSuccess { get; set; }
     }
 
 
@@ -953,7 +957,7 @@ namespace LP.WSC.Core.CRMIntegration
         public string PricePlanName { get; set; }
         public string PricePlanCode { get; set; }
         public decimal MonthlySubFees { get; set; }
-        public decimal Usagebasedsubscriptionfees { get; set; }
+        public decimal UsageSubFee { get; set; }
         public string SubscriptionStatus { get; set; }
         public decimal BilledDues { get; set; }
         public List<BundleDetails> BundleDetails { get; set; }

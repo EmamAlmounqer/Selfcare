@@ -246,7 +246,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
 
                                     updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = amount, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), PaymentMethod = 3 });
 
-                                    if (updateOOBUAResponse.ErrorCode == "000")//  "0" Success reponce from nobil
+                                    if (updateOOBUAResponse.ErrorCode == "0")//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
@@ -263,6 +263,8 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
                                             userCreditCard.IsDefultforRecurringPayment = true;
                                             db.SaveChanges();
+                                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            return Result;
                                         }
                                         else
                                         {
@@ -373,7 +375,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                     updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = amount, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), PaymentMethod = 3 });
-                                    if (updateOOBUAResponse.ErrorCode == "000")//  "0" Success reponce from nobil
+                                    if (updateOOBUAResponse.ErrorCode == "0")//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
@@ -397,6 +399,8 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
                                             userCreditCard.IsDefultforRecurringPayment = true;
                                             db.SaveChanges();
+                                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            return Result;
                                         }
                                         else
                                         {
@@ -703,7 +707,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
 
                                     updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = Amount });
 
-                                    if (updateOOBUAResponse.ErrorCode == "000")//  "0" Success reponce from nobil
+                                    if (updateOOBUAResponse.ErrorCode == "0")//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
@@ -1136,6 +1140,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
             PaymentClientResponse paymentresponse = new PaymentClientResponse();
             PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
             PaymentsManagement paymentsmanagement = new PaymentsManagement();
+            UpdateOOBUAResponse updateOOBUAResponse = new UpdateOOBUAResponse();
             if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
             {
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
@@ -1267,6 +1272,12 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
 
                             if (ConfirmOneTimeRecharge(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, out responseCode))
                             {
+                                updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = amount, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), PaymentMethod = 3 });
+                                if (updateOOBUAResponse.ErrorCode != "0")//  "0" Success reponce from nobil
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                    return Result;
+                                }
                                 RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
                                 RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
                                 PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
@@ -1338,7 +1349,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                             paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString() + "_Family_Numbe_" + MSISDN;
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                          
+
                             paymentRequest.Benefited_UID = CRMAccountNumber; // Sub Account CrmAccount 
                             paymentRequest.IsOnlinePayment = false;
 
@@ -1384,11 +1395,17 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             };
 
                             db.ServicePayment.Add(servicepayment);
-                          
+
                             db.SaveChanges();
                             //return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
                             if (ConfirmOneTimeRecharge(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, out responseCode))
                             {
+                                updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = amount, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), PaymentMethod = 3 });
+                                if (updateOOBUAResponse.ErrorCode != "0")//  "0" Success reponce from nobil
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                    return Result;
+                                }
                                 RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
                                 RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
                                 PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));

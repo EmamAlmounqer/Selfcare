@@ -640,15 +640,15 @@ namespace LP.WSC.Micro.ExternalApis
                             List<int> planIds = saveplan.SubscriptionTypeIDs.ToIntegerList();
                             POPlanServices POclient = new POPlanServices();
 
-                            List<Core.POPlanServices.PredefinedPlan> predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(saveplan.ProductCode), ServiceIds = planIds }, out resultCode);
-                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().PlanPrice.NetCost.ToString(), TransactionType = 1 });
+                            Core.POPlanServices.PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(saveplan.ProductCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
+                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
 
                             if (evaluateCustomerResponse != null)
                             {
                                 SavedPlanResponseObj.Deposit = evaluateCustomerResponse.DepositAmount;
                                 SavedPlanResponseObj.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
                                 SavedPlanResponseObj.RankScoreSource = evaluateCustomerResponse.RankScoreSource;
-                                SavedPlanResponseObj.PPLCode = predefinedPlan.FirstOrDefault().PlanPrice.NetCost.ToString();
+                                SavedPlanResponseObj.PPLCode = predefinedPlan.Code;
                             }
                         }
 

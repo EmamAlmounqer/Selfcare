@@ -95,6 +95,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
                 Response.Response = (new ValidationMsg())[ResponseCode.NoAvailable5Gnumbers].Result;
                 return Response;
             }
+            if (responseCode == 12)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CustomerIDNotEligibleforPostpaidplan].Result;
+                return Response;
+            }
             else
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;

@@ -34,6 +34,7 @@ namespace LP.WSC.Micro.Activation.API
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
         private static string CRMSIMType = ConfigurationManager.AppSettings["CRMSIMType"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
 
         public DataContract.Activations.booleanResult token(string Token, string CreationDate)
         {
@@ -953,6 +954,10 @@ namespace LP.WSC.Micro.Activation.API
                                             if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                                             else language = ActivationService.EngineLanguage.Local;
                                             absherToken = CheckIdentity.AbsherToken;
+                                            if(postpaidproducts.Contains(UserCommitNumber.ProductCode))
+                                            {
+                                                ratePlan = "postpaid";
+                                            }
                                             var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
                                             {
                                                 Email = UserRegistrationDetails.Email,
@@ -1624,6 +1629,10 @@ namespace LP.WSC.Micro.Activation.API
                     string lang = HttpClientContext.Get("Lang").ToLower();
                     if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                     else language = ActivationService.EngineLanguage.Local;
+                    if (postpaidproducts.Contains(UserCommitNumber.ProductCode))
+                    {
+                        ratePlan = "postpaid";
+                    }
                     var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
                     {
                         Email = UserRegistrationDetails.Email,

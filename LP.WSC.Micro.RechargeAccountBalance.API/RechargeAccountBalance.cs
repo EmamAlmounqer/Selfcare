@@ -221,6 +221,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 ChannelId = ChannelID,
                                 CreationDate = DateTime.Now,
                                 RegId = RegID,
+                               
 
                             };
                             db.ServicePayment.Add(obj);
