@@ -53,7 +53,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 int NumberDetails = NobillCustomerDetails.GetSubscribtionData(data.Number, out subscribtionDetails);
                 if (NumberDetails == 0)
                 {
-                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
                     {
                         responseCode = 28;
                         reCodee = 28;
@@ -326,7 +326,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 int NumberDetails = NobillCustomerDetails.GetSubscribtionData(data.Number, out subscribtionDetails);
                 if (NumberDetails == 0)
                 {
-                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
                     {
                         responseCode = 28;
                         return paymentonetimeresults;
@@ -570,7 +570,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 int NumberDetails = NobillCustomerDetails.GetSubscribtionData(data.Number, out subscribtionDetails);
                 if (NumberDetails == 0)
                 {
-                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
                     {
                         responseCode = 28;
                         _BalanceData = new List<BalanceData>();

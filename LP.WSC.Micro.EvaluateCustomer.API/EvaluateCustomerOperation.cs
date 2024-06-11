@@ -1,9 +1,15 @@
 ﻿using LP.WSC.Micro.DataContract.EvaluateCustomer;
+using Newtonsoft.Json;
 using RestSharp;
 using RestSharp.Authenticators;
 using System;
 using System.Configuration;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Threading.Tasks;
 using Vertica.Data.VerticaClient;
 
 namespace LP.WSC.Micro.EvaluateCustomer.API
@@ -11,110 +17,112 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
     public class EvaluateCustomerOperation
     {
         private string _SEMAApiAddress = ConfigurationManager.AppSettings["SEMAApiUrl"];
+        private string SemaUserName = ConfigurationManager.AppSettings["SemaUserName"];
+        private string SemaPass = ConfigurationManager.AppSettings["SemaPass"];
         private string SemaScoreSchema = ConfigurationManager.AppSettings["SemaScoreSchema"];
         private int ScoringThreshold = int.Parse(ConfigurationManager.AppSettings["ScoringThreshold"] ?? "3");
         private int SemaScoringThreshold = int.Parse(ConfigurationManager.AppSettings["SemaScoringThreshold"] ?? "499");
         private int ExpiredAfterDays = int.Parse(ConfigurationManager.AppSettings["ExpiredAfterDays"] ?? "180");
+        private object _httpClient;
+
         public ScoringResponse Scoring(string CustomerID)
         {
-            ScoringResponse scoringResponse = new ScoringResponse();
-            var responseResult = new ResponseResult();
-            var Customer = new Customer_Rating();
-            using (CreditScoringEntities db = new CreditScoringEntities())
-            {
-                Customer = db.Customer_Rating.Where(x => x.CustIDNo == CustomerID).OrderByDescending(x => x.Timestamp).FirstOrDefault();
-            }
-            if (Customer != null && Customer.ScoreValue >= ScoringThreshold && Customer.Timestamp.AddDays(ExpiredAfterDays) >= DateTime.Now)
-            {
-                scoringResponse.score = Customer.ScoreValue;
-                scoringResponse.source = Customer.ScoreSource;
+            //ScoringResponse scoringResponse = new ScoringResponse();
+            //var responseResult = new ResponseResult();
+            //var Customer = new Customer_Rating();
+            //using (CreditScoringEntities db = new CreditScoringEntities())
+            //{
+            //    Customer = db.Customer_Rating.Where(x => x.CustIDNo == CustomerID).OrderByDescending(x => x.Timestamp).FirstOrDefault();
+            //}
+            //if (Customer != null && Customer.ScoreValue >= ScoringThreshold && Customer.Timestamp.AddDays(ExpiredAfterDays) >= DateTime.Now)
+            //{
+            //    scoringResponse.score = Customer.ScoreValue;
+            //    scoringResponse.source = Customer.ScoreSource;
 
-                responseResult.ErrorMessage = string.Empty;
-                responseResult.Code = 1;
-                responseResult.IsSuccess = true;
-                scoringResponse.responseResult = responseResult;
-            }
-            else if (Customer != null && Customer.SimaScore !=null && Customer.SimaScore<SemaScoringThreshold && Customer.Timestamp.AddDays(ExpiredAfterDays)>=DateTime.Now)
-            {
-                scoringResponse.score = Customer.ScoreValue;
-                scoringResponse.source = Customer.ScoreSource;
+            //    responseResult.ErrorMessage = string.Empty;
+            //    responseResult.Code = 1;
+            //    responseResult.IsSuccess = true;
+            //    scoringResponse.responseResult = responseResult;
+            //}
+            //else if (Customer != null && Customer.SimaScore !=null && Customer.SimaScore<SemaScoringThreshold && Customer.Timestamp.AddDays(ExpiredAfterDays)>=DateTime.Now)
+            //{
+            //    scoringResponse.score = Customer.ScoreValue;
+            //    scoringResponse.source = Customer.ScoreSource;
 
-                responseResult.ErrorMessage = string.Empty;
-                responseResult.Code = 1;
-                responseResult.IsSuccess = true;
-                scoringResponse.responseResult = responseResult;
-            }
-            else
-            {
-                var DwhScore = 0;
-                #region DWH
-                VerticaConnection DWHConnection = new VerticaConnection();
-                DWHConnection.ConnectionString = ConfigurationManager.AppSettings["DWH_ConnectionString"];
+            //    responseResult.ErrorMessage = string.Empty;
+            //    responseResult.Code = 1;
+            //    responseResult.IsSuccess = true;
+            //    scoringResponse.responseResult = responseResult;
+            //}
+            //else
+            //{
+            //    var DwhScore = 0;
+            //    #region DWH
+            //    VerticaConnection DWHConnection = new VerticaConnection();
+            //    DWHConnection.ConnectionString = ConfigurationManager.AppSettings["DWH_ConnectionString"];
 
-                DWHConnection.Open();
+            //    DWHConnection.Open();
 
-                VerticaCommand command = DWHConnection.CreateCommand();
+            //    VerticaCommand command = DWHConnection.CreateCommand();
 
-                command.CommandText = "SELECT COALESCE(VPPR_SCORE) as VPPR_SCORE FROM ksa_prod.cust_vppr_score WHERE IdNumber = @CustomerID;";
-                command.Parameters.Add(new VerticaParameter("CustomerID", VerticaType.VarChar));
-                command.Parameters["CustomerID"].Value = CustomerID;
-                VerticaDataReader reader = command.ExecuteReader();
-                if (reader.HasRows)
-                {
-                    while (reader.Read())
+            //    command.CommandText = "SELECT COALESCE(VPPR_SCORE) as VPPR_SCORE FROM ksa_prod.cust_vppr_score WHERE IdNumber = @CustomerID;";
+            //    command.Parameters.Add(new VerticaParameter("CustomerID", VerticaType.VarChar));
+            //    command.Parameters["CustomerID"].Value = CustomerID;
+            //    VerticaDataReader reader = command.ExecuteReader();
+            //    if (reader.HasRows)
+            //    {
+            //        while (reader.Read())
+            //        {
+            //            DwhScore = int.Parse(reader[0].ToString());
+            //            //accountStatementData.EndingBalance = decimal.Parse(reader[2].ToString());
+            //        }
+            //    }
+            //    reader.Close();
+            //    DWHConnection.Close();
+            //    #endregion
+            //    if (DwhScore > 0 && DwhScore >= ScoringThreshold)
+            //    {
+            //        Customer = new Customer_Rating();
+            //        Customer.ScoreSource = "DWH";
+            //        Customer.ScoreValue = DwhScore;
+            //        Customer.CustIDNo = CustomerID;
+            //        Customer.SimaScore = null;
+            //        StoreCustomerRating(Customer);
+            //        scoringResponse.score = DwhScore;
+            //        scoringResponse.source = Customer.ScoreSource;
+            //        responseResult.ErrorMessage = string.Empty;
+            //        responseResult.Code = 1;
+            //        responseResult.IsSuccess = true;
+            //    }
+            //    else
+            //    {
+            ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
+            HttpClient client = new HttpClient
                     {
-                        DwhScore = int.Parse(reader[0].ToString());
-                        //accountStatementData.EndingBalance = decimal.Parse(reader[2].ToString());
-                    }
-                }
-                reader.Close();
-                DWHConnection.Close();
-                #endregion
-                if (DwhScore > 0 && DwhScore >= ScoringThreshold)
-                {
-                    Customer = new Customer_Rating();
-                    Customer.ScoreSource = "DWH";
-                    Customer.ScoreValue = DwhScore;
-                    Customer.CustIDNo = CustomerID;
-                    Customer.SimaScore = null;
-                    StoreCustomerRating(Customer);
-                    scoringResponse.score = DwhScore;
-                    scoringResponse.source = Customer.ScoreSource;
-                    responseResult.ErrorMessage = string.Empty;
-                    responseResult.Code = 1;
-                    responseResult.IsSuccess = true;
-                }
-                else
-                {
-                    RestClient client = new RestClient(_SEMAApiAddress);
-                    RestRequest request = new RestRequest(Method.GET);
-                    request.AddObject(CustomerID);
-                    IRestResponse ScoringResponse = client.Execute(request);
+                        BaseAddress = new Uri(_SEMAApiAddress)
+                    };
 
-                    if (ScoringResponse.IsSuccessful)
-                    {
-                        scoringResponse = Newtonsoft.Json.JsonConvert.DeserializeObject<ScoringResponse>(ScoringResponse.Content);
-                        Customer = new Customer_Rating();
-                        Customer.ScoreSource = "SEMA";
-                        Customer.ScoreValue = MapSemaScore(scoringResponse.score);
-                        Customer.CustIDNo = CustomerID;
-                        Customer.SimaScore = scoringResponse.score;
-                        StoreCustomerRating(Customer);
-                        responseResult.ErrorMessage = string.Empty;
-                        responseResult.Code = 1;
-                        responseResult.IsSuccess = true;
-                    }
-                    else
-                    {
-                        responseResult.ErrorMessage = "NoSemaApiResult";
-                        responseResult.Code = -1;
-                        responseResult.IsSuccess = false;
+                    var plainTextBytes = System.Text.Encoding.UTF8.GetBytes($"{SemaUserName}:{SemaPass}");
+                    string val = System.Convert.ToBase64String(plainTextBytes);
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", val);
+                    client.DefaultRequestHeaders.Accept.Clear();
+                    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                    HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "api/v1/Identity/login");
 
+                    //var JsonObjDMSDocument = JsonConvert.SerializeObject(CustomerID);
+                    //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                    HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                    if (response.IsSuccessStatusCode)
+                    {
+                        var result = response.Content.ReadAsStringAsync().Result;
+                        //oReadCustomerResponse = JsonConvert.DeserializeObject<DeleteCustomerResponse>(result);
                     }
-                }
-            }
-            scoringResponse.responseResult = responseResult;
-            return scoringResponse;
+                //}
+            //}
+            return null;
+            //scoringResponse.responseResult = responseResult;
+            //return scoringResponse;
         }
         private void StoreCustomerRating(Customer_Rating customer_Rating)
         {

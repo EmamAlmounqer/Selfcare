@@ -320,7 +320,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                 using (WSCEntities db = new WSCEntities())
                 {
                     Booked_Numbers numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                   // Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    // Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
                     if (numberdetails == null)
                     {
 
@@ -343,18 +343,28 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                     string userid = getUserIdNumber(MSISDN, ispostpaid, lang);
                     if (userid != null)
                     {
+                        bool AllowedAction = false;
+
+
                         if (ispostpaid)
+                        {
                             evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = userid, MSISDN = MSISDN, PPLCode = PPLCode, TransactionType = 2 });
+                            AllowedAction = evaluateCustomerResponse.AllowPPLUpgrade;
+
+                        }
                         else
+                        {
                             evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = userid, MSISDN = MSISDN, PPLCode = PPLCode, TransactionType = 3 });
+                            AllowedAction = evaluateCustomerResponse.AllowPreToPostMigration;
+                        }
 
 
-                        if (evaluateCustomerResponse != null)
+                        if (evaluateCustomerResponse != null && AllowedAction)
                         {
                             Result.RankScoreSource = evaluateCustomerResponse.RankScoreSource;
                             Result.AdvancePaymentAmount = evaluateCustomerResponse.AdvancePaymentAmount;
                             Result.DepositAmount = evaluateCustomerResponse.DepositAmount;
-                            Result.IsEligible = evaluateCustomerResponse.IsEligible;
+                            Result.IsEligible = AllowedAction;
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Result;
                         }
@@ -429,7 +439,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
                         {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                             {
                                 Result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
                                 return Result;
@@ -809,7 +819,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
                         {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                             {
                                 paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
                                 return paymentonetimeresults;
@@ -1390,7 +1400,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
                         {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                             {
                                 Result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
                                 return Result;
@@ -1750,7 +1760,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
                         {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                             {
                                 Result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
                                 return Result;
@@ -2115,7 +2125,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
                         {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                             {
                                 paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
                                 return paymentonetimeresults;
@@ -2669,7 +2679,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
                         {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                             {
                                 Result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
                                 return Result;

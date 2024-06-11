@@ -80,7 +80,7 @@ namespace LP.WSC.Micro.ExternalApis
         private string ListOfDigitalProduct = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalProduct"];
         private bool ReplaceNumberForUnReserveNumber = !string.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"]) ? Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"]) : false;
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
-        //private string ListOfDigitalPlan = ConfigurationManager.AppSettings["ListOfDigitalPlan"];
+        private string ListOfDigitalPlan = ConfigurationManager.AppSettings["ListOfDigitalPlan"];
 
 
 
@@ -235,7 +235,7 @@ namespace LP.WSC.Micro.ExternalApis
         {
             List<int> _listOfDigitalPromotionId = ListOfDigitalPromotionId.ToIntegerList();
             List<string> _listOfDigitalProduct = ListOfDigitalProduct.ToStringList();
-            //List<string> _ListOfDigitalPlan = ListOfDigitalPlan.ToStringListwithSpecialChar();
+            List<string> _ListOfDigitalPlan = ListOfDigitalPlan.ToStringListwithSpecialChar();
             bool _isDigitalPromo = false;
             List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
             SavedPlanResponse SavedPlanResponseObj = new SavedPlanResponse();
@@ -619,12 +619,12 @@ namespace LP.WSC.Micro.ExternalApis
 
                         }
 
-                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.ProductCode != null && _listOfDigitalProduct.Contains(SavedPlanResponseObj.ProductCode))
+                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.ProductCode != null && _listOfDigitalProduct !=null && _listOfDigitalProduct.Contains(SavedPlanResponseObj.ProductCode))
                             _isDigitalPromo = true;
 
 
-                        //if (!_isDigitalPromo && !_ListOfDigitalPlan.IsNullOrEmpty() && _ListOfDigitalPlan.Contains(saveplan.SubscriptionTypeIDs))
-                        //    _isDigitalPromo = true;
+                        if (!_isDigitalPromo && !_ListOfDigitalPlan.IsNullOrEmpty() && _ListOfDigitalPlan.Contains(saveplan.SubscriptionTypeIDs))
+                            _isDigitalPromo = true;
 
 
                         SavedPlanResponseObj.IsDigitalOffer = _isDigitalPromo;
@@ -632,25 +632,25 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-                        EvaluateCustomerResponse evaluateCustomerResponse = null;
-                        Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == bookednumbers.RegId);
-                        if (saveplan != null && postpaidproducts.Contains(saveplan.ProductCode))
-                        {
-                            Core.POPlanServices.ResultCode resultCode;
-                            List<int> planIds = saveplan.SubscriptionTypeIDs.ToIntegerList();
-                            POPlanServices POclient = new POPlanServices();
+                        //EvaluateCustomerResponse evaluateCustomerResponse = null;
+                        //Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == bookednumbers.RegId);
+                        //if (saveplan != null && postpaidproducts.Contains(saveplan.ProductCode))
+                        //{
+                        //    Core.POPlanServices.ResultCode resultCode;
+                        //    List<int> planIds = saveplan.SubscriptionTypeIDs.ToIntegerList();
+                        //    POPlanServices POclient = new POPlanServices();
 
-                            Core.POPlanServices.PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(saveplan.ProductCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
-                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
+                        //    Core.POPlanServices.PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(saveplan.ProductCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
+                        //    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
 
-                            if (evaluateCustomerResponse != null)
-                            {
-                                SavedPlanResponseObj.Deposit = evaluateCustomerResponse.DepositAmount;
-                                SavedPlanResponseObj.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
-                                SavedPlanResponseObj.RankScoreSource = evaluateCustomerResponse.RankScoreSource;
-                                SavedPlanResponseObj.PPLCode = predefinedPlan.Code;
-                            }
-                        }
+                        //    if (evaluateCustomerResponse != null)
+                        //    {
+                        //        SavedPlanResponseObj.Deposit = evaluateCustomerResponse.DepositAmount;
+                        //        SavedPlanResponseObj.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
+                        //        SavedPlanResponseObj.RankScoreSource = evaluateCustomerResponse.RankScoreSource;
+                        //        SavedPlanResponseObj.PPLCode = predefinedPlan.Code;
+                        //    }
+                        //}
 
                         responseCode = 0;
                         return SavedPlanResponseObj;

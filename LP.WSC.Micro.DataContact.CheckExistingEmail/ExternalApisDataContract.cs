@@ -912,15 +912,15 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public decimal Deposit { get; set; }
 
-        [DataMember]
-        public decimal AdvancePayment { get; set; }
+        //[DataMember]
+        //public decimal AdvancePayment { get; set; }
 
-        [DataMember]
-        public string RankScoreSource { get; set; }
+        //[DataMember]
+        //public string RankScoreSource { get; set; }
 
 
-        [DataMember]
-        public string PPLCode { get; set; }
+        //[DataMember]
+        //public string PPLCode { get; set; }
 
 
 

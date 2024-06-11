@@ -636,7 +636,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                             if (!string.IsNullOrEmpty(MSISDN) && !string.IsNullOrEmpty(PPLCode))
                             {
                                 evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = MSISDN, PPLCode = PPLCode, TransactionType = 3 });
-                                if (evaluateCustomerResponse == null || evaluateCustomerResponse.IsEligible == false)
+                                if (evaluateCustomerResponse == null || evaluateCustomerResponse.AllowPreToPostMigration == false)
                                 {
 
                                    
@@ -665,7 +665,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
 
                                     evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().Code, TransactionType = 1 });
 
-                                    if (evaluateCustomerResponse == null || evaluateCustomerResponse.IsEligible == false)
+                                    if (evaluateCustomerResponse == null || evaluateCustomerResponse.AllowPostpaidActivation == false)
                                     {
 
                                         db.UserSelectedPlan.Remove(userplan);
