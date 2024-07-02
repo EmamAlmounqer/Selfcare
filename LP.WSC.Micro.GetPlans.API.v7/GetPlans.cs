@@ -1962,7 +1962,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(ProductCode), MSISDN = MSISDN }, out resultCode);
                         }
                         );
-
+                        double DATAorignalSize = 0;
+                        double DataUsed = 0;
                         var str = JsonConvert.SerializeObject(PostPaidCurrent);
                         if (PostPaidCurrent != null)
                         {
@@ -1981,6 +1982,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                                 foreach (BundleDetails bundle in PostPaidCurrent.BundleDetails)
                                 {
+
                                     string Servicetype = MapNobillPlanType(bundle.Type);
                                     var planType = plantypes.FirstOrDefault(x => x.Name == Servicetype);
                                     double Used = bundle.Used == "Unlimited" ? -1 : Convert.ToDouble(bundle.Used);
@@ -2004,6 +2006,12 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                         RemainingUnit = GetSizeType(bundle.Remaining == "Unlimited" ? -1 : Convert.ToDouble(bundle.Remaining)).Type;
                                         orignalSize = bundle.Value == "Unlimited" ? -1 : Convert.ToInt64(bundle.Value) * 1048576;
                                         orignalUnit = GetSizeType(bundle.Value == "Unlimited" ? -1 : Convert.ToDouble(bundle.Value)).Type;
+
+                                        if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA)
+                                        {
+                                            DATAorignalSize = orignalSize;
+                                            DataUsed = Used;
+                                        }
                                     }
                                     if ((int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                                     {
@@ -2224,54 +2232,67 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
 
                             string dateFormat = "dd/MM/yyyy";
-                            DateTime nextBillDate = DateTime.ParseExact(PostPaidCurrent.NextBillDate, dateFormat, CultureInfo.InvariantCulture);
-                            DateTime billDueDate = DateTime.ParseExact(PostPaidCurrent.BillDueDate, dateFormat, CultureInfo.InvariantCulture);
-                            DateTime lastInvoiceDate = DateTime.ParseExact(PostPaidCurrent.LastInvoiceDate, dateFormat, CultureInfo.InvariantCulture);
+                            DateTime? nextBillDate = null;
+
+                            if (PostPaidCurrent.NextBillDate != null)
+                                nextBillDate = DateTime.ParseExact(PostPaidCurrent.NextBillDate, dateFormat, CultureInfo.InvariantCulture);
 
 
-                            CurrentPlansResponseobj.Local.BillDueDate = billDueDate.ToWSCFormat();
+                            DateTime? billDueDate = null;
+                            if (PostPaidCurrent.BillDueDate != null)
+                                billDueDate = DateTime.ParseExact(PostPaidCurrent.BillDueDate, dateFormat, CultureInfo.InvariantCulture);
+
+
+                            DateTime? lastInvoiceDate = null;
+                            if (PostPaidCurrent.LastInvoiceDate != null)
+                                lastInvoiceDate = DateTime.ParseExact(PostPaidCurrent.LastInvoiceDate, dateFormat, CultureInfo.InvariantCulture);
+
+
+
+                            CurrentPlansResponseobj.Local.BillDueDate = billDueDate?.ToWSCFormat();
                             CurrentPlansResponseobj.Local.BillDueAction = PostPaidCurrent.BillDueAction;
-                            CurrentPlansResponseobj.Local.NextBillDate = nextBillDate.ToWSCFormat();
-                            CurrentPlansResponseobj.Local.LastInvoiceDate = lastInvoiceDate.ToWSCFormat();
+                            CurrentPlansResponseobj.Local.NextBillDate = nextBillDate?.ToWSCFormat();
+                            CurrentPlansResponseobj.Local.LastInvoiceDate = lastInvoiceDate?.ToWSCFormat();
 
-                            if (PostPaidCanUpgraedPlan(PostPaidCurrent.MonthlySubFees, PostPaidCurrent.UsageSubFee))
-                            {
-
-                                CurrentPlansResponseobj.UpgradePlanDetails = new UpgradePlanDetails();
-                                PredefinedPlan predefinedPlanDetails = PredefinedPlanService.FirstOrDefault(x => x.PlanPrice.NetCost == PostPaidCurrent.MonthlySubFees);
-                                PredefinedPlan NextpredefinedPlan = GetNextHigherPlan(PredefinedPlanService, predefinedPlanDetails.PlanPrice.NetCost);
-
-                                if (NextpredefinedPlan != null)
+                            if (DATAorignalSize != 0)
+                                if (PostPaidCanUpgraedPlan(Convert.ToDecimal(DATAorignalSize), Convert.ToDecimal(DataUsed)))
                                 {
-                                    CurrentPlansResponseobj.UpgradePlanDetails.nextPlanName = NextpredefinedPlan.PlanPrice.MonthlyNetCost.ToString();
-                                    CurrentPlansResponseobj.UpgradePlanDetails.amountToBePaid = (NextpredefinedPlan.PlanPrice.MonthlyNetCost - PostPaidCurrent.MonthlySubFees);
-                                    CurrentPlansResponseobj.UpgradePlanDetails.nextPPLCode = NextpredefinedPlan.Code;
-                                    List<BundelDetails> BundelDetail = new List<BundelDetails>();
-                                    foreach (var Service in NextpredefinedPlan.ServiceList)
+
+                                    CurrentPlansResponseobj.UpgradePlanDetails = new UpgradePlanDetails();
+                                    PredefinedPlan predefinedPlanDetails = PredefinedPlanService.FirstOrDefault(x => x.PlanPrice.NetCost == PostPaidCurrent.MonthlySubFees);
+                                    PredefinedPlan NextpredefinedPlan = GetNextHigherPlan(PredefinedPlanService, predefinedPlanDetails.PlanPrice.NetCost);
+
+                                    if (NextpredefinedPlan != null)
                                     {
-                                        if (Service.ServiceCategory != eServiceCategory.Content)
+                                        CurrentPlansResponseobj.UpgradePlanDetails.nextPlanName = NextpredefinedPlan.PlanPrice.MonthlyNetCost.ToString();
+                                        CurrentPlansResponseobj.UpgradePlanDetails.amountToBePaid = (NextpredefinedPlan.PlanPrice.MonthlyNetCost - PostPaidCurrent.MonthlySubFees);
+                                        CurrentPlansResponseobj.UpgradePlanDetails.nextPPLCode = NextpredefinedPlan.Code;
+                                        List<BundelDetails> BundelDetail = new List<BundelDetails>();
+                                        foreach (var Service in NextpredefinedPlan.ServiceList)
                                         {
-                                            var planType = plantypes.FirstOrDefault(x => x.ID == (int)Service.ServiceType);
-                                            BundelDetails bundel = new BundelDetails();
-                                            bundel.ID = Service.Id;
-                                            bundel.Value = Service.ActualInitialValue;
-                                            bundel.Unit = UnitMaping(Service.Unit);
-                                            bundel.Type = planType.Name;//Service.ServiceCategory.ToString();
+                                            if (Service.ServiceCategory != eServiceCategory.Content)
+                                            {
+                                                var planType = plantypes.FirstOrDefault(x => x.ID == (int)Service.ServiceType);
+                                                BundelDetails bundel = new BundelDetails();
+                                                bundel.ID = Service.Id;
+                                                bundel.Value = Service.InitialValue;
+                                                bundel.Unit = UnitMaping(Service.Unit);
+                                                bundel.Type = planType.Name;//Service.ServiceCategory.ToString();
 
-                                            BundelDetail.Add(bundel);
+                                                BundelDetail.Add(bundel);
+                                            }
                                         }
+                                        CurrentPlansResponseobj.UpgradePlanDetails.BundelDetail = BundelDetail;
+
                                     }
-                                    CurrentPlansResponseobj.UpgradePlanDetails.BundelDetail = BundelDetail;
+                                    else
+                                    {
+                                        CurrentPlansResponseobj.UpgradePlanDetails.nextPlanName = PostPaidCurrent.MonthlySubFees.ToString();
+                                        CurrentPlansResponseobj.UpgradePlanDetails.amountToBePaid = 0;
+                                    }
+
 
                                 }
-                                else
-                                {
-                                    CurrentPlansResponseobj.UpgradePlanDetails.nextPlanName = PostPaidCurrent.MonthlySubFees.ToString();
-                                    CurrentPlansResponseobj.UpgradePlanDetails.amountToBePaid = 0;
-                                }
-
-
-                            }
 
                             CurrentPlansResponseobj.NeedToDowngradeplan = PostPaidCanDowngraedPlan(PostPaidCurrent.BillDueDate, PostPaidCurrent.MonthlySubFees, PostPaidCurrent.UsageSubFee);
 
@@ -2346,7 +2367,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             {
                 string dateFormat = "dd/MM/yyyy";
                 DateTime Date = DateTime.ParseExact(BillDueDate, dateFormat, CultureInfo.InvariantCulture);
-               // DateTime Date = Convert.ToDateTime(BillDueDate).AddDays(_DaysofDowngraegeplan);
+                // DateTime Date = Convert.ToDateTime(BillDueDate).AddDays(_DaysofDowngraegeplan);
                 if (Date >= DateTime.Now)
                 {
                     decimal usedValue = Usagebasedsubscriptionfees;

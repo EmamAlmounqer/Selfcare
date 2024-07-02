@@ -805,7 +805,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
         #endregion
         [Route("OfflineMigratePreToPostPayment")]
         [HttpPost]
-        public booleanResult OfflinMigratePreToPostPayment(string MSISDN, decimal amount, int AdvancedPaymentAmount, int DepositAmount, string AbshirOTP, int PaymentMethodId, string PPLCode)
+        public booleanResult OfflinMigratePreToPostPayment(string MSISDN, decimal amount, decimal AdvancedPaymentAmount, decimal DepositAmount, string AbshirOTP, int PaymentMethodId, string PPLCode)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", amount }, { "AdvancedPaymentAmount", AdvancedPaymentAmount }, { "DepositAmount", DepositAmount }, { "PaymentMethodId", PaymentMethodId } };
@@ -883,7 +883,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
 
         [Route("OnlineMigratePreToPostPayment")]
         [HttpPost]
-        public OnlineExchangePlanPaymentResults OnlineMigratePreToPostPayment(string MSISDN, decimal Amount, int AdvancedPaymentAmount, int DepositAmount, string AbshirOTP, string PPLCode, string CustomerName, bool skipPendingPaymentCheck, bool SaveCard = false, string Alias = "", string CVV = "")
+        public OnlineExchangePlanPaymentResults OnlineMigratePreToPostPayment(string MSISDN, decimal Amount, decimal AdvancedPaymentAmount, decimal DepositAmount, string AbshirOTP, string PPLCode, string CustomerName, bool skipPendingPaymentCheck, bool SaveCard = false, string Alias = "", string CVV = "")
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", Amount }, { "AdvancedPaymentAmount", AdvancedPaymentAmount }, { "DepositAmount", DepositAmount },{ "AbshirOTP", AbshirOTP },{ "PPLCode" , PPLCode }, { "Alias", Alias }, { "CustomerName", CustomerName }, { "CVV", CVV }, { "SaveCard", SaveCard }, { "skipPendingPaymentCheck", skipPendingPaymentCheck } };
@@ -983,7 +983,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
         #endregion
         [Route("ConfirmOnlineMigratePreToPostPayment")]
         [HttpPost]
-        public booleanResult ConfirmOnlineMigratePreToPostPayment(string orderId, string status, string PPLCode, int AdvancedPaymentAmount, string AbshirOTP, int DepositAmount)
+        public booleanResult ConfirmOnlineMigratePreToPostPayment(string orderId, string status, string PPLCode, decimal AdvancedPaymentAmount, string AbshirOTP, decimal DepositAmount)
         {
             var param = new Dictionary<string, object>();
             param.Add("orderId", orderId);
@@ -1070,7 +1070,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
 
         [Route("OnlineMigratePreToPostApplePay")]
         [HttpPost]
-        public booleanResult OnlineMigratePreToPostApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal amount, int AdvancedPaymentAmount, int DepositAmount, string AbshirOTP, string PPLCode, string MSISDN)
+        public booleanResult OnlineMigratePreToPostApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal amount, decimal AdvancedPaymentAmount, decimal DepositAmount, string AbshirOTP, string PPLCode, string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "apple_data", apple_data }, { "apple_signature", apple_signature }, { "apple_transactionId", apple_transactionId }, { "apple_ephemeralPublicKey", apple_ephemeralPublicKey }, { "apple_publicKeyHash", apple_publicKeyHash }, { "apple_displayName", apple_displayName }, { "apple_network", apple_network }, { "apple_type", apple_type }, { "Apple_ApplicationData", Apple_ApplicationData }, { "amount", amount }, { "AdvancedPaymentAmount", AdvancedPaymentAmount }, { "DepositAmount", DepositAmount }, { "PPLCode", PPLCode }, { "MSISDN", MSISDN } };

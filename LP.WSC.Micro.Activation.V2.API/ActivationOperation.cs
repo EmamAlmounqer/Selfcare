@@ -2807,9 +2807,13 @@ namespace LP.WSC.Micro.Activation.V2.API
                 string lang = HttpClientContext.Get("Lang").ToLower();
                 if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                 else language = ActivationService.EngineLanguage.Local;
-                if (postpaidproducts.Contains(UserCommitNumber.ProductCode))
+                if (postpaidproducts.Contains(UserCommitNumber.ProductCode) &&( UserCommitNumber.ProductCode == "10" || UserCommitNumber.ProductCode == "11"))
                 {
                     ratePlan = "postpaid";
+                }
+                else
+                {
+                    ratePlan = "prepaid";
                 }
                 var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
                 {
@@ -2837,6 +2841,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                         IsPortIn = true
                     } : new ActivationService.MNPPortIn()
                 });
+                LP.WSC.Core.Logs.Logs.Information("RequestActivationv2", "RatePlan=" + ratePlan + "" + "Email=" + UserCommitNumber.Email, null);
                 using (WSCEntities db = new WSCEntities())
                 {
                     if (Results.IsSuccess == true)

@@ -23,6 +23,8 @@ using RestSharp;
 using booleanResult = LP.WSC.Micro.DataContract.PostPaidPlan.booleanResult;
 using System.Configuration;
 using System.Globalization;
+using LP.WSC.Core.POPlanServices;
+using static System.Net.WebRequestMethods;
 
 namespace LP.WSC.Micro.PostPaidPlan.API
 {
@@ -30,6 +32,9 @@ namespace LP.WSC.Micro.PostPaidPlan.API
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+        private decimal VatValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VatValue"]);
+
+
 
         public booleanResult Suspend(string MSISDN, string Reason)
         {
@@ -308,7 +313,9 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
         public ExchangePlanSummaryResponse ExchangePlanSummary(string MSISDN, string PPLCode)
         {
+            ResultCode resultCode;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            decimal _planAdvancePaymentAmount = 0;
             ExchangePlanSummaryResponse Result = new ExchangePlanSummaryResponse();
             EvaluateCustomerResponse evaluateCustomerResponse = null;
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
@@ -358,6 +365,32 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             AllowedAction = evaluateCustomerResponse.AllowPreToPostMigration;
                         }
 
+                        if (AllowedAction)
+                        {
+                            GetSubscriptionDataResponse PostPaidCurrent = new GetSubscriptionDataResponse();
+                            POPlanServices client = new POPlanServices();
+
+                            PostPaidCurrent = CRMWrapper.GetSubscriptionDataByMSISDN(new GetSubscriptionDataRequest() { MSISDN = MSISDN });
+                            List<PredefinedPlan> PredefinedPlanService = new List<PredefinedPlan>();
+                            if (ispostpaid)
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(ProductCode), MSISDN = MSISDN }, out resultCode);
+                            else
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = 10, MSISDN = MSISDN }, out resultCode);
+
+                            //---------------Plan Amount to pay (it is the deffrant bettwen old plan price and the new plan price) ----------------------------
+                            if (ispostpaid)
+                            {
+                                decimal currentplanprice = PredefinedPlanService.FirstOrDefault(x => x.Code == PostPaidCurrent.PricePlanCode).PlanPrice.NetCost;
+                                decimal nextplanprice = PredefinedPlanService.FirstOrDefault(x => x.Code == PPLCode).PlanPrice.NetCost;
+                                _planAdvancePaymentAmount = nextplanprice - currentplanprice;
+                            }
+                            else
+                            {
+                                _planAdvancePaymentAmount = PredefinedPlanService.FirstOrDefault(x => x.Code == PPLCode).PlanPrice.NetCost;
+                            }
+
+
+                        }
 
                         if (evaluateCustomerResponse != null && AllowedAction)
                         {
@@ -365,6 +398,31 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             Result.AdvancePaymentAmount = evaluateCustomerResponse.AdvancePaymentAmount;
                             Result.DepositAmount = evaluateCustomerResponse.DepositAmount;
                             Result.IsEligible = AllowedAction;
+                            Result.PlanAdvancePaymentAmount = _planAdvancePaymentAmount;
+                            Result.VatValue = VatValue;
+                            Result.EligibilityCreditLimitAmount = 0;
+                            Result.PaymentAmount = (_planAdvancePaymentAmount + Result.DepositAmount);
+
+
+                            if (VatValue > 0)
+                                Result.TotalAmount = (_planAdvancePaymentAmount + Result.DepositAmount) * (1 + VatValue);
+                            else
+                                Result.TotalAmount = (_planAdvancePaymentAmount + Result.DepositAmount);
+
+                            if (evaluateCustomerResponse.AdvancePaymentAmount > Result.TotalAmount)
+                                Result.RemainingAdvancepayment = evaluateCustomerResponse.AdvancePaymentAmount - Result.TotalAmount;
+
+                            if (evaluateCustomerResponse.AdvancePaymentAmount > 0 && (Result.TotalAmount > evaluateCustomerResponse.AdvancePaymentAmount))
+                                Result.TotalAmount = Result.TotalAmount - evaluateCustomerResponse.AdvancePaymentAmount;
+                            else
+                                Result.TotalAmount = evaluateCustomerResponse.AdvancePaymentAmount - Result.TotalAmount;
+
+                            if (evaluateCustomerResponse.AdvancePaymentAmount > Result.TotalAmount)
+                            {
+
+                                Result.TotalAmount = 0;
+                            }
+
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Result;
                         }
@@ -1246,7 +1304,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             }
                             else
                             {
-                                responseCode = 0;
+                                responseCode = 1;
                                 return false;
                             }
                         }

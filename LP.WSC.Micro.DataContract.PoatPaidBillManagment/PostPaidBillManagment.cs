@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.DataContract.PostPaidBillManagment
         [DataMember]
         public string InvoiceNo { get; set; }
         [DataMember]
-        public DateTime DueDate { get; set; }
+        public string DueDate { get; set; }
         [DataMember]
         public string PricePlanName { get; set; }
         [DataMember]

@@ -1,6 +1,8 @@
 ﻿using LP.Core.Utilities.Logging;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
+using LP.WSC.Core.Integration;
+using LP.WSC.Core.PlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.wsPaymentGateWay;
@@ -13,6 +15,7 @@ using RestSharp;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Globalization;
 using System.Linq;
 using System.Web;
 using booleanResult = LP.WSC.Micro.DataContract.PostPaidBillManagment.booleanResult;
@@ -24,6 +27,13 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATAmount"]);
+        private string DefaultSpendLimit = System.Configuration.ConfigurationManager.AppSettings["DefaultSpendLimit"];
+
+        private int ActivationCompletionTime = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ActivationCompletionTime"));
+
+        private bool ActivationCompletion = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("ActivationCompletion"));
+        private bool SREWrapperFlag = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("SREWrapperFlag"));
+        private string customerjourneystatus = System.Configuration.ConfigurationManager.AppSettings["customerjourneystatus"];
         public ListofPendingInvoiceDetailsResponse PendingInvoiceDetails(string InvoiceNo)
         {
             GetPendingInvoiceDetailsResponse PendingInvoiceDetailsResponse = new GetPendingInvoiceDetailsResponse();
@@ -42,8 +52,19 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                         PendingInvoiceDetails InvoiceDetails = new PendingInvoiceDetails();
                         if (PendingInvoiceDetailsResponse != null)
                         {
+
+                            string dateFormat = "dd/MM/yyyy";
+                            DateTime? dueDate = null;
+
+                            if (PendingInvoiceDetailsResponse.DueDate != null)
+                            {
+                                string SDueDate = PendingInvoiceDetailsResponse.DueDate.ToString(dateFormat);
+                                dueDate = DateTime.ParseExact(SDueDate, dateFormat, CultureInfo.InvariantCulture);
+                            }
+
+
                             InvoiceDetails.InvoiceNo = PendingInvoiceDetailsResponse.InvoiceNo;
-                            InvoiceDetails.DueDate = PendingInvoiceDetailsResponse.DueDate;
+                            InvoiceDetails.DueDate = dueDate.ToWSCFormat();
                             InvoiceDetails.PricePlanName = PendingInvoiceDetailsResponse.PricePlanName;
                             InvoiceDetails.PricePlanCode = PendingInvoiceDetailsResponse.PricePlanCode;
                             InvoiceDetails.OutOfBundleUsage = PendingInvoiceDetailsResponse.OutOfBundleUsage;
@@ -157,10 +178,20 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                         Result.InvoicesList = new List<DataContract.PostPaidBillManagment.InvoiceDetails>();
                         foreach (Core.CRMIntegration.InvoiceDetails invoice in InvoicesListResponse.InvoicesList)
                         {
+                            DateTime? billDate = null;
+                            if (invoice.BillDate != null)
+                                billDate = ParseInvoiceBillDate(invoice.BillDate);
+
+
+
+                            DateTime? billDueDate = null;
+                            if (invoice.BillDueDate != null)
+                                billDueDate = ParseInvoiceBillDate(invoice.BillDueDate);
+
                             SCinvoice.InvoiceNo = invoice.InvoiceNo;
-                            SCinvoice.Month = invoice.Month;
-                            SCinvoice.BillDate = invoice.BillDate;
-                            SCinvoice.BillDueDate = invoice.BillDueDate;
+                            SCinvoice.Month = Month(invoice.Month); //invoice.Month;
+                            SCinvoice.BillDate = billDate.ToWSCFormat();
+                            SCinvoice.BillDueDate = billDueDate.ToWSCFormat();
                             SCinvoice.BillAmount = invoice.BillAmount;
                             SCinvoice.Status = invoice.Status;
                             Result.InvoicesList.Add(SCinvoice);
@@ -701,7 +732,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
                         {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                             {
                                 paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
                                 return paymentonetimeresults;
@@ -813,7 +844,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                             int serviceId = (int)Services.PayPostPaidBill;
                             if (SaveCard)
                             {
-                                serviceId = (int)Core.Utilites.Services.PayPostPaidBill;
+                                serviceId = (int)Core.Utilites.Services.VerifyCCWithPayment;
                             }
                             var servicepayment = new ServicePayment
                             {
@@ -962,7 +993,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                             try
                             {
 
-                               
+
                                 if (Convert.ToInt32(paymentresponse.Status) == 20)
                                 {
                                     paymentonetimeresults = new PaymentOneTimeResults
@@ -1031,7 +1062,11 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                     {
 
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment)
+                        {
 
+                            ConfirmRegisterCCWVerifyPaymentCallBackPayFort(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
+                        }
                         ConfirmBillPayment(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
                         if (responseCode == 0)
                         {
@@ -1582,5 +1617,249 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                 return Result;
             }
         }
+
+
+        public bool ConfirmRegisterCCWVerifyPaymentCallBackPayFort(int paymentTransactionId, string orderID, ePaymentStatus status, out int responseCode)
+        {
+            bool result = false;
+            responseCode = 8;
+            bool IsSavedCardId = false;
+            PaymentsManagement paymentsManagement = new PaymentsManagement();
+            PlanServices planservices = new PlanServices();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                ServicePayment servicePayment = db.ServicePayment.FirstOrDefault(p => p.PaymentTransactionId == paymentTransactionId);
+                if (status == ePaymentStatus.COMPLETED)//&& paymentStatus == PaymentStatus.WaitingPINVerification)
+                {
+                    //if (paymentsManagement.ConfirmPaymentByPaymentTransactionId(paymentTransactionId, db))
+                    //{
+                    try
+                    {
+                        using (var pay = new PaymentGateWayAPIs())
+                        {
+                            var payment = pay.GetPaymentTransactionById(paymentTransactionId);
+                            var cardid = pay.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
+                            var ConfirmPaymentStatus = pay.ConfirmPaymentByOrderId(payment.OrderID);
+                            var paymenttransaction = db.ServicePayment.OrderByDescending(p => p.ID).FirstOrDefault(x => x.PaymentTransactionId == payment.ID);
+                            if (cardid.ID != 0)
+                            {
+                                var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == (int)paymenttransaction.RegId && x.IsActive && x.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
+                                Registration user = db.Registration.FirstOrDefault(p => p.ID == (int)paymenttransaction.RegId);
+                                var bookednumber = user.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                                UserSelectedPlan userselectedplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == servicePayment.RegId);
+                                var paymentgateway = new PaymentGateWayAPIs();
+                                decimal SpendLimit = Convert.ToDecimal(DefaultSpendLimit);
+                                paymentgateway.UpdateCardLimit(cardid.ID, Convert.ToDecimal(SpendLimit), Core.wsPaymentGateWay.eSetLimitPeriod.MONTHLY);
+                                if (oldCreditCard == null)
+                                {
+                                    db.ChangeSpendingLimitLog.Add(new ChangeSpendingLimitLog() { CardId = cardid.ID, DateTime = DateTime.Now, RegId = Convert.ToInt32(paymenttransaction.RegId), OldSpendLimit = 0, NewSpendLimit = Convert.ToDecimal(SpendLimit) });
+                                    db.SaveChanges();
+                                }
+                                if (oldCreditCard != null)
+                                {
+
+                                    paymentgateway.ReplaceCreditCard(oldCreditCard.CreditID, cardid.ID);
+                                    if (userselectedplan != null && servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)
+                                    {
+                                        userselectedplan.ServicePaymentId = servicePayment.ID;
+                                        if (bookednumber != null && bookednumber.ReservationStatus == (int)ReservationType.initial)
+                                            bookednumber.ServicePaymentId = servicePayment.ID;
+                                        db.SaveChanges();
+                                    }
+                                    responseCode = 10;
+                                }
+                                else
+                                {
+                                    //if (CheckIsUserHaveSocialPlan(paymenttransaction.RegId ?? 0))
+                                    //{
+                                    //    CancelPromoCode(paymenttransaction.RegId ?? 0);
+                                    //}
+                                    paymentsManagement.SaveCreditCard_Payfort_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");
+                                    IsSavedCardId = true;
+                                    CCRegistrationSacleCompletion(servicePayment, user.ChannelID.ToUpper());
+                                    if (user.ChannelID.ToUpper() == "DST")
+                                    {
+                                        if (bookednumber.PromotionID != null)
+                                            responseCode = 12;
+                                        else
+                                            responseCode = 11;
+                                    }
+                                }
+                                if (IsSavedCardId == false)
+                                {
+                                    paymentsManagement.SaveCreditCard_Payfort_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");
+                                }
+                                LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
+                                LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "Success.", customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                                if (user != null)
+                                {
+                                    user.IsSubscribed = true;
+                                    Booked_Numbers bookednumbers = db.Booked_Numbers.FirstOrDefault(c => c.RegId == (int)paymenttransaction.RegId && c.ReservationStatus == 3 && c.BookingStatus == 1);
+                                    if (bookednumbers != null)
+                                    {
+                                        var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == paymenttransaction.RegId && x.IsActive && x.PaymentType == 1);
+                                        if (SREWrapperFlag)
+                                        {
+                                            Core.POPlanServices.POPlanServices POPlanServices = new Core.POPlanServices.POPlanServices();
+                                            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                                            POPlanServices.UpdateCustomerInfo(new Core.POPlanServices.SRECustomerInfo { CardId = usercredit.CreditID, MSISDN = bookednumbers.BookedNumber, Email = user.Email, ProductCode = Convert.ToInt32(user.ProductCode) }, out resultCode);
+                                        }
+                                        else
+                                        {
+                                            planservices.UpdateCustomerCreditCardId(bookednumbers.BookedNumber, usercredit.CreditID);
+                                            planservices.ForceRetryActivateServices(bookednumbers.BookedNumber, usercredit.CreditID);
+                                        }
+                                    }
+                                }
+
+                                #region ---------Home screen Notification for CC Expire----------
+
+                                //DateTime expiryDate = DateTime.Parse(cardid.ExpiryDate);
+                                //List<HomeScreenNotification> homeScreenNotifications = db.HomeScreenNotification.ToList();
+                                //CommonUtilites.HomeNotificationStatusId(user.ID, homeScreenNotifications.FirstOrDefault(x => x.ID == (int)eHomeNotification.CC_About_To_Expire).DependNotificationIDs, (int)eHomeNotification.CC_About_To_Expire);
+                                //if (expiryDate >= DateTime.Now.Date)
+                                //{
+                                //    db.RegistrationHomeScreenNotification.Add(new RegistrationHomeScreenNotification
+                                //    {
+                                //        ActiveOn = expiryDate.AddMonths(-1),
+                                //        IsDissmissed = false,
+                                //        RegID = user.ID,
+                                //        ValidUntil = expiryDate,
+                                //        HSNID = (int)eHomeNotification.CC_About_To_Expire,
+                                //    });
+                                //}
+
+                                //CommonUtilites.HomeNotificationStatusId(user.ID, homeScreenNotifications.FirstOrDefault(x => x.ID == (int)eHomeNotification.CC_About_To_Expire).DependNotificationIDs, (int)eHomeNotification.CC_Expired);
+                                //db.RegistrationHomeScreenNotification.Add(new RegistrationHomeScreenNotification
+                                //{
+                                //    ActiveOn = expiryDate,
+                                //    IsDissmissed = false,
+                                //    RegID = user.ID,
+                                //    ValidUntil = DateTime.MaxValue,
+                                //    HSNID = (int)eHomeNotification.CC_Expired,
+                                //});
+
+                                #endregion ---------Home screen Notification for CC Expire----------
+                                LP.WSC.Core.Logs.Logs.IntegrationError("Login", "ErrorMessage=" + (int)paymenttransaction.RegId + "" + "ResponseCode=" + cardid.ID, null);
+                                db.SaveChanges();
+                            }
+                        }
+                        paymentsManagement.UpdateserviceDelivery(paymentTransactionId, db);
+                        result = true;
+                    }
+                    catch (Exception ex)
+                    {
+                        LP.WSC.Core.Logs.Logs.ESBErrorLogs("ConfirmRegisterCCWVerifyPaymentCallBackPayFort", " regId: " + servicePayment.RegId, ex);
+                        servicePayment.IsConfirmed = false;
+                        servicePayment.IsServiceDelivered = false;
+                        result = false;
+                    }
+                    //}
+                    //else
+                    //{
+                    //    return true;
+                    //}
+                    db.SaveChanges();
+                }
+                else
+                {
+                    responseCode = 5;
+                    result = true;
+                }
+
+
+            }
+            return result;
+        }
+
+        private bool CCRegistrationSacleCompletion(ServicePayment servicePayment, string channelID)
+        {
+            try
+            {
+                CAS_ServicesIntegration cas_servicesintegration = new CAS_ServicesIntegration();
+                using (WSCEntities db = new WSCEntities())
+                {
+                    UserSelectedPlan userselectedplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == servicePayment.RegId);
+                    UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == servicePayment.RegId);
+                    if (usercreditcard != null)
+                    {
+                        if (userselectedplan != null && servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)
+                        {
+                            userselectedplan.ServicePaymentId = servicePayment.ID;
+                            db.SaveChanges();
+                        }
+                        Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+
+                        if (bookednumber != null)
+                        {
+                            if (bookednumber.ReservationStatus == (int)ReservationType.initial && ActivationCompletion)
+                            {
+                                // to handling issue from front end
+                                CommonUtilites.commitReservation(bookednumber);
+                            }
+                            else if (bookednumber.ReservationStatus == (int)ReservationType.commit && bookednumber.BookingStatus == 1 && ActivationCompletion)
+                            {
+                                if (bookednumber.RedemptionTime.Value.AddDays(ActivationCompletionTime) < DateTime.Now || channelID != "DST")
+                                {
+                                    cas_servicesintegration.NotifyOfActivationCompletion(bookednumber.BookedNumber);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.ESBErrorLogs("CCRegistration-CCRegistrationSacleCompletion", " regId: " + servicePayment.RegId, ex);
+            }
+            return true;
+        }
+
+        public string Month(string Mothvalue)
+        {
+            string input = Mothvalue;
+            int year = 2024;
+
+            // Parse the input string to get the month
+            DateTime parsedDate = DateTime.ParseExact(input.Trim(), "MMMM", CultureInfo.InvariantCulture);
+
+            // Create a DateTime object for the first day of the parsed month in the target year
+            DateTime dateTime = new DateTime(year, parsedDate.Month, 1);
+
+            // Define the time of day (21:00:00)
+            TimeSpan timeOfDay = new TimeSpan(21, 0, 0);
+
+            // Combine the date and time to create a DateTimeOffset object in UTC
+            DateTimeOffset dateTimeOffset = new DateTimeOffset(dateTime.Add(timeOfDay), TimeSpan.Zero);
+
+            // Format the DateTimeOffset object to the desired format
+            string formattedDate = dateTimeOffset.ToString("yyyy-MM-ddTHH:mm:ssZ");
+
+            return formattedDate;
+        }
+
+        public static DateTime? ParseInvoiceBillDate(string invoice)
+        {
+            string dateFormat = "dd-MMM-yyyy";
+
+            DateTime? billDate = null;
+
+            if (invoice != null)
+            {
+                try
+                {
+                    billDate = DateTime.ParseExact(invoice, dateFormat, CultureInfo.InvariantCulture);
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("String was not recognized as a valid DateTime.");
+                }
+            }
+
+            return billDate;
+        }
     }
+
+
 }

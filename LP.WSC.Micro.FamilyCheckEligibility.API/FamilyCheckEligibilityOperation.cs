@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
             if (MainAccountRegid != 0)
             {
                 WSCEntities db = new WSCEntities();
-                Booked_Numbers MainAccountMSISD = db.Booked_Numbers.FirstOrDefault(x => x.RegId == MainAccountRegid && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 );
+                Booked_Numbers MainAccountMSISD = db.Booked_Numbers.FirstOrDefault(x => x.RegId == MainAccountRegid && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 Access SubAccount = db.Access.FirstOrDefault(x => x.RegID == MainAccountRegid && x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && x.Booked_Numbers.BookingStatus == 1 && x.AccessTypeID == 1);
 
                 if (MainAccountMSISD != null)
@@ -78,6 +78,25 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                 familyCheckEligibilityResponse.CityId = CheckEligibilityResponse.CityID;
                                 familyCheckEligibilityResponse.CityDescription = CheckEligibilityResponse.City;
                                 familyCheckEligibilityResponse.NationalityDescription = CheckEligibilityResponse.Nationality;
+
+                                if (MainAccountMSISD.Registration.CustomerEligibililtyID == null)
+                                {
+                                    MainAccountMSISD.Registration.CustomerEligibililty = new CustomerEligibililty()
+                                    {
+                                        IDNumber = CheckEligibilityResponse.IDNumber,
+                                        IDType = CheckEligibilityResponse.IDType,
+                                        NationalityID = CheckEligibilityResponse.Nationality,
+                                        CityID = CheckEligibilityResponse.CityID
+
+                                    };
+                                   
+
+                                    MainAccountMSISD.Registration.CustomerEligibililty.IsEligibleForAbsher = client.IsIdTypeEligibleForAbsher(CheckEligibilityResponse.IDType);
+                                    db.SaveChanges();
+
+                                }
+
+
 
                                 familyCheckEligibilityResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return familyCheckEligibilityResponse;
@@ -131,6 +150,23 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                 familyCheckEligibilityResponse.CityId = CheckEligibilityResponse.CityID;
                                 familyCheckEligibilityResponse.CityDescription = CheckEligibilityResponse.City;
                                 familyCheckEligibilityResponse.NationalityDescription = CheckEligibilityResponse.Nationality;
+
+                                if (MainAccountMSISD.Registration.CustomerEligibililtyID == null)
+                                {
+                                    MainAccountMSISD.Registration.CustomerEligibililty = new CustomerEligibililty()
+                                    {
+                                        IDNumber = CheckEligibilityResponse.IDNumber,
+                                        IDType = CheckEligibilityResponse.IDType,
+                                        NationalityID = CheckEligibilityResponse.Nationality,
+                                        CityID = CheckEligibilityResponse.CityID
+
+                                    };
+
+
+                                    MainAccountMSISD.Registration.CustomerEligibililty.IsEligibleForAbsher = client.IsIdTypeEligibleForAbsher(CheckEligibilityResponse.IDType);
+                                    db.SaveChanges();
+
+                                }
 
                                 familyCheckEligibilityResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return familyCheckEligibilityResponse;

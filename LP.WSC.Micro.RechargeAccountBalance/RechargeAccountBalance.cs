@@ -12,6 +12,9 @@ using LP.Core.Utilities.Logging;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System.Threading.Tasks;
+using RestSharp;
+using Newtonsoft.Json;
+using System.Configuration;
 
 namespace LP.WSC.Micro.RechargeAccountBalance
 {
@@ -175,6 +178,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                 DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                 comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
+                                ModifyCustomerStatus(MSISDN);
                                 responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, amount, paymentresponse.OrderId /*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                 if (responseCode == 0 || responseCode == 15)//  "0" Success reponce from nobil
                                 {
@@ -359,6 +363,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                 DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                 comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
+                                ModifyCustomerStatus(MSISDN);
                                 responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, amount, paymentresponse.OrderId/* Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                 if (responseCode == 0 || responseCode == 15)
                                 {
@@ -495,6 +500,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 {
                                     comment = "ApplePay;" + servicepayment.PAYID;
                                 }
+                                ModifyCustomerStatus(servicepayment.MSISDN);
                                 responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), Guid.NewGuid().ToString()/*orderID*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                 if (responseCode == 0 || responseCode == 15)
                                 {
@@ -713,6 +719,35 @@ namespace LP.WSC.Micro.RechargeAccountBalance
             }
             return true;
         }
+
+
+        public bool ModifyCustomerStatus(string MSISDN)
+        {
+            #region Check nobill status
+            IRestResponse response = null;
+            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseModifyStatusURL"]);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ModifyStatusApiURL"], Method.POST);
+            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+            request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+            request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
+            response = client1.Execute(request);
+            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+            dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+            if (!response.IsSuccessful)
+            {
+                return false;
+            }
+            return true;
+            #endregion
+        }
+
+
+
         /// <summary>
         /// To Make sure the money is enough to buy the plan
         /// </summary>

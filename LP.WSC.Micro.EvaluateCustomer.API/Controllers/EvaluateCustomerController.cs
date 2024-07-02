@@ -6,6 +6,7 @@ using RestSharp.Serialization.Json;
 using System.IO;
 using System.Web;
 using System;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.EvaluateCustomer.API.Controllers
 {
@@ -13,7 +14,7 @@ namespace LP.WSC.Micro.EvaluateCustomer.API.Controllers
     {
         [HttpGet]
         [BasicAuthentication]
-        public ScoringResponse Scoring(string CustomerID)
+        public async Task<ScoringResponse> Scoring(string CustomerID)
         {
             ScoringResponse returnParam = new ScoringResponse();
             returnParam.responseResult = new ResponseResult();
@@ -22,7 +23,7 @@ namespace LP.WSC.Micro.EvaluateCustomer.API.Controllers
             {
                 EvaluateCustomerOperation evaluateCustomerOperation = new EvaluateCustomerOperation();
 
-                returnParam = evaluateCustomerOperation.Scoring(CustomerID);
+                returnParam =await evaluateCustomerOperation.Scoring(CustomerID);
                 Logging.Log(CustomerID, returnParam,null);
             }
             catch (Exception ex)

@@ -453,6 +453,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             PlanPrice planprice = null;
             List<SavedPlan> SavedPlans = new List<SavedPlan>();
             string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+            string planCode = "";
             if (RegID == 0 && string.IsNullOrWhiteSpace(deviceId))
             {
                 responseCode = 3;
@@ -545,6 +546,21 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
                         if (priceResultCode.ErrorCode == "000")
                         {
+
+                            try
+                            {
+                                List<int> ServiceIds = userSelectedPlan.SubscriptionTypeIDs.ToIntegerList();
+                                ResultCode resultCode;
+                                var PredefinedPlanService = Client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = null, ServiceIds = ServiceIds }, out resultCode);
+                                if (PredefinedPlanService != null && PredefinedPlanService.Count > 0)
+                                {
+                                    planCode = PredefinedPlanService.Select(x => x.PredefinedPlanNameEn).FirstOrDefault();
+                                }
+                            }
+                            catch
+                            {
+
+                            };
                             if (userSelectedPlan.PromotionId != null && userSelectedPlan.PromotionId != 0 && bookednumber != null && bookednumber.VanityLevelId != 0)
                             {
                                 result.DiscountedPrice = 0;
@@ -555,6 +571,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 result.VATPercentage = 0;
                                 result.DiscountedPriceVATExc = 0;
                                 result.PriceDetails = null;
+                                result.PlanCode = planCode;
                             }
                             else
                             {
@@ -568,6 +585,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 result.VATPercentage = planprice.VATPercentage;
                                 result.DiscountedPriceVATExc = planprice.NetCostVATExc;
                                 result.PriceDetails = planprice.PriceDetails == null ? null : planprice.PriceDetails.Select(x => new DataContract.SaveSelectedPlansV3.PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                                result.PlanCode = planCode;
+
                             }
 
                             result.PlanPromotions = new List<Promotions>();
@@ -778,7 +797,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 Value = item.Value,
                                 ChargingType = item.ChargingType,
                                 IsChangeBase = false,
-                                SubscriptionID = 0
+                                SubscriptionID = 0,
+                                PlanValidity = item.PlanValidity
                             });
                         }
 
@@ -839,6 +859,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
                         purchasablePlan.Validity = service.DurationInDays.ToString();
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
+                        purchasablePlan.PlanValidity = service.DurationInDays;
                         purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType);
                         if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
@@ -879,10 +900,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             {
                 foreach (var items in saveplan)
                 {
-                    foreach (var item in items.Plans)
-                    {
-                        packagedetails = packagedetails + "ID:" + item.ID + " Name:" + item.Name + " Price:" + item.Price + " Type:" + item.Type + Environment.NewLine;
-                    }
+                    if (items.Plans != null)
+                        foreach (var item in items.Plans)
+                        {
+                            packagedetails = packagedetails + "ID:" + item.ID + " Name:" + item.Name + " Price:" + item.Price + " Type:" + item.Type + Environment.NewLine;
+                        }
                 }
             }
             return packagedetails;
