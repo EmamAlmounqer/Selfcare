@@ -82,6 +82,25 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                 familyCheckEligibilityResponse.CityDescription = CheckEligibilityResponse.City;
                                 familyCheckEligibilityResponse.NationalityDescription = CheckEligibilityResponse.Nationality;
 
+                                if (MainAccountMSISD.Registration.CustomerEligibililtyID == null)
+                                {
+                                    MainAccountMSISD.Registration.CustomerEligibililty = new CustomerEligibililty()
+                                    {
+                                        IDNumber = CheckEligibilityResponse.IDNumber,
+                                        IDType = CheckEligibilityResponse.IDType,
+                                        NationalityID = CheckEligibilityResponse.Nationality,
+                                        CityID = CheckEligibilityResponse.CityID
+
+                                    };
+                                   
+
+                                    MainAccountMSISD.Registration.CustomerEligibililty.IsEligibleForAbsher = client.IsIdTypeEligibleForAbsher(CheckEligibilityResponse.IDType);
+                                    db.SaveChanges();
+
+                                }
+
+
+
                                 familyCheckEligibilityResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return familyCheckEligibilityResponse;
                             }
@@ -134,6 +153,23 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                 familyCheckEligibilityResponse.CityId = CheckEligibilityResponse.CityID;
                                 familyCheckEligibilityResponse.CityDescription = CheckEligibilityResponse.City;
                                 familyCheckEligibilityResponse.NationalityDescription = CheckEligibilityResponse.Nationality;
+
+                                if (MainAccountMSISD.Registration.CustomerEligibililtyID == null)
+                                {
+                                    MainAccountMSISD.Registration.CustomerEligibililty = new CustomerEligibililty()
+                                    {
+                                        IDNumber = CheckEligibilityResponse.IDNumber,
+                                        IDType = CheckEligibilityResponse.IDType,
+                                        NationalityID = CheckEligibilityResponse.Nationality,
+                                        CityID = CheckEligibilityResponse.CityID
+
+                                    };
+
+
+                                    MainAccountMSISD.Registration.CustomerEligibililty.IsEligibleForAbsher = client.IsIdTypeEligibleForAbsher(CheckEligibilityResponse.IDType);
+                                    db.SaveChanges();
+
+                                }
 
                                 familyCheckEligibilityResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return familyCheckEligibilityResponse;

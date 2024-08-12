@@ -21,12 +21,12 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
         [APIResponse(-27, "Please call login first.")]
         [Route("PendingInvoiceDetails")]
         [HttpGet]
-        public PendingInvoiceDetailsResponse PendingInvoiceDetails(string InvoiceNo)
+        public ListofPendingInvoiceDetailsResponse PendingInvoiceDetails(string InvoiceNo)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "InvoiceNo", InvoiceNo } };
 
-            PendingInvoiceDetailsResponse returnParam = new PendingInvoiceDetailsResponse();
+            ListofPendingInvoiceDetailsResponse returnParam = new ListofPendingInvoiceDetailsResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -35,22 +35,22 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
                     using (PostPaidBillManagmentOperation opration = new PostPaidBillManagmentOperation())
                     {
 
-                        //returnParam = opration.PendingInvoiceDetails(InvoiceNo);
+                        returnParam = opration.PendingInvoiceDetails(InvoiceNo);
 
-                        returnParam.InvoiceNo = "INV2024001";
-                        returnParam.DueDate = DateTime.Parse("2024-05-15");
-                        returnParam.PricePlanName = "Gold Plan";
-                        returnParam.PricePlanCode = "GOLD123";
-                        returnParam.OutOfBundleUsage = 25.50m;
-                        returnParam.MonthlySubFees = 150.00m;
-                        returnParam.UsageBasedSubFees = 30.75m;
-                        returnParam.TaxAmount = 20.25m;
-                        returnParam.TotalInvoiceAmount = 226.50m;
+                        //returnParam.InvoiceNo = "INV2024001";
+                        //returnParam.DueDate = DateTime.Parse("2024-05-15");
+                        //returnParam.PricePlanName = "Gold Plan";
+                        //returnParam.PricePlanCode = "GOLD123";
+                        //returnParam.OutOfBundleUsage = 25.50m;
+                        //returnParam.MonthlySubFees = 150.00m;
+                        //returnParam.UsageBasedSubFees = 30.75m;
+                        //returnParam.TaxAmount = 20.25m;
+                        //returnParam.TotalInvoiceAmount = 226.50m;
 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PendingInvoiceDetails");
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
 
                     }
                 }
@@ -215,41 +215,41 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
                     using (PostPaidBillManagmentOperation opration = new PostPaidBillManagmentOperation())
                     {
 
-                        //returnParam = opration.InvoicesList(MSISDN, NumberOfRecords);
-                        returnParam.InvoicesList = new List<DataContract.PostPaidBillManagment.InvoiceDetails>
-    {
-        new DataContract.PostPaidBillManagment.InvoiceDetails
-        {
-            Month = "January",
-            BillDate = "2024-01-15",
-            BillDueDate = "2024-01-31",
-            BillAmount = 150.50m,
-            Status = "Paid",
-            InvoiceNo = "INV2024001"
-        },
-        new DataContract.PostPaidBillManagment.InvoiceDetails
-        {
-            Month = "February",
-            BillDate = "2024-02-15",
-            BillDueDate = "2024-02-28",
-            BillAmount = 180.25m,
-            Status = "Pending",
-            InvoiceNo = "INV2024002"
-        },
-        new DataContract.PostPaidBillManagment.InvoiceDetails
-        {
-            Month = "March",
-            BillDate = "2024-03-15",
-            BillDueDate = "2024-03-31",
-            BillAmount = 200.75m,
-            Status = "Paid",
-            InvoiceNo = "INV2024003"
-        }
-    };
+                        returnParam = opration.InvoicesList(MSISDN, NumberOfRecords);
+                        //                    returnParam.InvoicesList = new List<DataContract.PostPaidBillManagment.InvoiceDetails>
+                        //{
+                        //    new DataContract.PostPaidBillManagment.InvoiceDetails
+                        //    {
+                        //        Month = "January",
+                        //        BillDate = "2024-01-15",
+                        //        BillDueDate = "2024-01-31",
+                        //        BillAmount = 150.50m,
+                        //        Status = "Paid",
+                        //        InvoiceNo = "INV2024001"
+                        //    },
+                        //    new DataContract.PostPaidBillManagment.InvoiceDetails
+                        //    {
+                        //        Month = "February",
+                        //        BillDate = "2024-02-15",
+                        //        BillDueDate = "2024-02-28",
+                        //        BillAmount = 180.25m,
+                        //        Status = "Pending",
+                        //        InvoiceNo = "INV2024002"
+                        //    },
+                        //    new DataContract.PostPaidBillManagment.InvoiceDetails
+                        //    {
+                        //        Month = "March",
+                        //        BillDate = "2024-03-15",
+                        //        BillDueDate = "2024-03-31",
+                        //        BillAmount = 200.75m,
+                        //        Status = "Paid",
+                        //        InvoiceNo = "INV2024003"
+                        //    }
+                        //};
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "InvoicesList");
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
 
                     }
                 }
@@ -329,34 +329,34 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
                 {
                     using (PostPaidBillManagmentOperation opration = new PostPaidBillManagmentOperation())
                     {
-                        returnParam.SavedAmount = 25.50;
-                        returnParam.OutOfBundleUsage = 15.75;
-                        returnParam.TotalDueAmount = 200.25;
-                        returnParam.DueAmount = 150.00;
-                        returnParam.Package = "Gold Package";
-                        returnParam.Date = "2024-04-20";
-                        returnParam.DueDate = "2024-05-05";
-                        returnParam.InvoiceNo = "INV2024004";
-                        returnParam.TaxAmount = "15.75";
-                        returnParam.SelectedTier = "Tier 2";
-                        returnParam.TierDetails = new DataContract.PostPaidBillManagment.TierDetails
-                        {
-                            OnnetMinutes = "500",
-                            OffnetMinutes = "200",
-                            OnnetSMS = "100",
-                            OffnetSMS = "50",
-                            Data = "5GB"
-                        };
+                        //returnParam.SavedAmount = 25.50;
+                        //returnParam.OutOfBundleUsage = 15.75;
+                        //returnParam.TotalDueAmount = 200.25;
+                        //returnParam.DueAmount = 150.00;
+                        //returnParam.Package = "Gold Package";
+                        //returnParam.Date = "2024-04-20";
+                        //returnParam.DueDate = "2024-05-05";
+                        //returnParam.InvoiceNo = "INV2024004";
+                        //returnParam.TaxAmount = "15.75";
+                        //returnParam.SelectedTier = "Tier 2";
+                        //returnParam.TierDetails = new DataContract.PostPaidBillManagment.TierDetails
+                        //{
+                        //    OnnetMinutes = "500",
+                        //    OffnetMinutes = "200",
+                        //    OnnetSMS = "100",
+                        //    OffnetSMS = "50",
+                        //    Data = "5GB"
+                        //};
 
-                        //returnParam = opration.LastInvoiceUsage(MSISDN);
+                        returnParam = opration.LastInvoiceUsage(MSISDN);
 
 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "LastInvoiceUsage");
 
 
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
 
                     }
                 }
@@ -436,7 +436,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
         #endregion
         [Route("OfflineBillPayment")]
         [HttpPost]
-        public booleanResult OfflineBillPayment(string MSISDN, decimal amount,  int PaymentMethodId)
+        public booleanResult OfflineBillPayment(string MSISDN, decimal amount, int PaymentMethodId)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", amount }, { "PaymentMethodId", PaymentMethodId } };
@@ -450,12 +450,12 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
                     using (PostPaidBillManagmentOperation opration = new PostPaidBillManagmentOperation())
                     {
 
-                        //returnParam = opration.RechargeBalance(MSISDN, amount, PaymentMethodId);
+                        returnParam = opration.OfflineBillPayment(MSISDN, amount, PaymentMethodId);
 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "OfflineBillPayment");
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -514,7 +514,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
 
         [Route("OnlineBillPaymentApplePay")]
         [HttpPost]
-        public booleanResult OnlineOneOffApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal amount, string MSISDN)
+        public booleanResult OnlineBillPaymentApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal amount, string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "apple_data", apple_data }, { "apple_signature", apple_signature }, { "apple_transactionId", apple_transactionId }, { "apple_ephemeralPublicKey", apple_ephemeralPublicKey }, { "apple_publicKeyHash", apple_publicKeyHash }, { "apple_displayName", apple_displayName }, { "apple_network", apple_network }, { "apple_type", apple_type }, { "Apple_ApplicationData", Apple_ApplicationData }, { "amount", amount }, { "MSISDN", MSISDN } };
@@ -528,7 +528,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
                     using (PostPaidBillManagmentOperation opration = new PostPaidBillManagmentOperation())
                     {
 
-                        //returnParam = opration.OnlineOneOffApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, amount, MSISDN);
+                        returnParam = opration.OnlineBillPaymentApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, amount, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "OnlineOneOffApplePay");
                         returnParam.Response.Code = 8;
@@ -612,14 +612,14 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
 
                     using (PostPaidBillManagmentOperation opration = new PostPaidBillManagmentOperation())
                     {
-                        //returnParam = opration.PaySelfcare(MSISDN, Amount, Alias, CustomerName, CVV, skipPendingPaymentCheck, SaveCard);
+                        returnParam = opration.OnlineBillPayment(MSISDN, Amount,  CustomerName, skipPendingPaymentCheck, SaveCard, Alias, CVV);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "OnlineBillPayment");
-                        returnParam.Status = "2";
-                        returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
-                        returnParam.OrderID = "34332162247420203b61c632-ff1a-";
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.Status = "2";
+                        //returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
+                        //returnParam.OrderID = "34332162247420203b61c632-ff1a-";
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
                     }
                     ////using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
                     ////{
@@ -703,7 +703,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
             var param = new Dictionary<string, object>();
             param.Add("orderId", orderId);
             param.Add("status", status);
-           
+
             var outParam = new Dictionary<string, object>();
             booleanResult boolResult = new booleanResult();
             WebAPIResponse faildresponse;
@@ -714,7 +714,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
                     using (PostPaidBillManagmentOperation opration = new PostPaidBillManagmentOperation())
                     {
 
-                        //boolResult = subscribePlansOperation.ConfirmOnlinePaymentTransaction(orderId, status);
+                        boolResult = opration.ConfirmOnlinBillPayment(orderId, status);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmOnlineBillPayment");
                         boolResult.Response.Code = 8;
@@ -775,6 +775,90 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
                     faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return boolResult;
+                }
+            }
+
+        }
+
+
+        [Route("FullOutstandingAmount")]
+        [HttpGet]
+        public FullOutstandingAmountResponse FullOutstandingAmount(string MSISDN)
+        {
+            var param = new Dictionary<string, object>();
+            param.Add("MSISDN", MSISDN);
+
+
+            var outParam = new Dictionary<string, object>();
+            FullOutstandingAmountResponse returnParam = new FullOutstandingAmountResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (PostPaidBillManagmentOperation opration = new PostPaidBillManagmentOperation())
+                    {
+
+                        returnParam = opration.FullOutstandingAmount(MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "FullOutstandingAmount");
+
+                    }
+
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
                 }
             }
 

@@ -38,11 +38,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6.Controllers
                     using (LP.WSC.Micro.SaveSelectedPlans.API.V6.SaveSelectedPlansOperation opration = new LP.WSC.Micro.SaveSelectedPlans.API.V6.SaveSelectedPlansOperation())
                     {
                         returnParam = opration.Confirmation(deliveryMethod, isIncludePromotion ?? false);
-                       
-                        
-
-                        outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "GetSavedPlansv3");
+                        audit.NotifyOutputParameters(outParam, "", "GetSavedPlansv6");
                         return returnParam;
                     }
                 }

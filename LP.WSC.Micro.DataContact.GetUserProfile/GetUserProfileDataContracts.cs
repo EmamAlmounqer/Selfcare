@@ -1057,4 +1057,15 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public string PluginCode { set; get; }
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class LineValidityStatusResponse : ReturnResponse
+    {
+        [DataMember]
+        public string ExpiryDate { get; set; }
+        [DataMember]
+        public string Status { get; set; }
+
+    }
 }

@@ -9,14 +9,22 @@ using LP.WSC.Core.General;
 
 namespace LP.WSC.Micro.DataContract.PostPaidBillManagment
 {
+
     [Serializable]
     [DataContract]
-    public class PendingInvoiceDetailsResponse : ReturnResponse
+    public class ListofPendingInvoiceDetailsResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<PendingInvoiceDetails> PendingInvoiceDetails { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class PendingInvoiceDetails 
     {
         [DataMember]
         public string InvoiceNo { get; set; }
         [DataMember]
-        public DateTime DueDate { get; set; }
+        public string DueDate { get; set; }
         [DataMember]
         public string PricePlanName { get; set; }
         [DataMember]
@@ -149,5 +157,19 @@ namespace LP.WSC.Micro.DataContract.PostPaidBillManagment
         ExchangePP = 9,
         TopUpForSubAccount = 10
 
+    }
+
+    [DataContract]
+    [Serializable]
+    public class FullOutstandingAmountResponse :ReturnResponse
+    {
+        [DataMember]
+        public decimal FullOutstandingAmount { get; set; }
+        [DataMember]
+        public decimal BilledAmount { get; set; }
+        [DataMember]
+        public decimal UnbilledAmounts { get; set; }
+        [DataMember]
+        public decimal OutOfBundleUsage { get; set; }
     }
 }

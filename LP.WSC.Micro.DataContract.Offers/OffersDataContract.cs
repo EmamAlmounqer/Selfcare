@@ -67,6 +67,9 @@ namespace LP.WSC.Micro.DataContract.Offers
         [DataMember]
         public int eligiblePlanIds { set; get; }
 
+        [DataMember]
+        public int [][] PlanIds { set; get; }
+
     }
 
 

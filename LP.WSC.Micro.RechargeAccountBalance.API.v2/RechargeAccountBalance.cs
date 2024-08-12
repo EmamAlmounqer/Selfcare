@@ -105,7 +105,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
                         {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                             {
                                 responseCode = 28;
                                 result = false;
@@ -254,7 +254,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                     ModifyCustomerStatus(MSISDN);
-                                    responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, AmountWithVat, paymentresponse.OrderId /*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                                     responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, AmountWithVat, paymentresponse.OrderId /*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                     if (responseCode == 0 || responseCode == 15)//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
@@ -514,7 +514,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                     if (NumberDetails == 0)
                     {
-                        if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                        if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                         {
                             responseCode = 28;
                             result = false;
@@ -852,7 +852,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
                         {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                             {
                                 responseCode = 28;
                                 return paymentonetimeresults;
@@ -1730,7 +1730,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
             if (NumberDetails == 0)
             {
-                if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                 {
                     responseCode = 28;
                     return paymentonetimeresults;
@@ -2203,7 +2203,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
                         {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                             {
                                 responseCode = 28;
                                 return paymentonetimeresults;
@@ -2445,7 +2445,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
             if (NumberDetails == 0)
             {
-                if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                 {
                     responseCode = 28;
                     return paymentonetimeresults;
@@ -2643,7 +2643,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
                         {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                             {
                                 responseCode = 28;
                                 return paymentonetimeresults;
@@ -3105,7 +3105,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
             if (NumberDetails == 0)
             {
-                if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                 {
                     responseCode = 28;
                     return paymentonetimeresults;
@@ -3342,7 +3342,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             return RemainingBalanceValue;
         }
 
-        public bool ModifyCustomerStatus(string MSISDN)
+                public bool ModifyCustomerStatus(string MSISDN)
         {
             #region Check nobill status
             IRestResponse response = null;

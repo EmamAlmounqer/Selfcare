@@ -28,6 +28,7 @@ using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.Core.eNETIntegration;
 using System.Threading.Tasks;
 using LP.WSC.Micro.ExternalApis.PromotionService;
+using LP.Utilities;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -77,8 +78,11 @@ namespace LP.WSC.Micro.ExternalApis
 
         private string ListOfDigitalPromotionId = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalPromotionId"];
         private string ListOfDigitalProduct = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalProduct"];
-        private bool ReplaceNumberForUnReserveNumber = !string.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"])? Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"]):false;
+        private bool ReplaceNumberForUnReserveNumber = !string.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"]) ? Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"]) : false;
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+        private string ListOfDigitalPlan = ConfigurationManager.AppSettings["ListOfDigitalPlan"];
+
+
 
 
         APIResponse APIResultResponse = null;
@@ -231,6 +235,7 @@ namespace LP.WSC.Micro.ExternalApis
         {
             List<int> _listOfDigitalPromotionId = ListOfDigitalPromotionId.ToIntegerList();
             List<string> _listOfDigitalProduct = ListOfDigitalProduct.ToStringList();
+            List<string> _ListOfDigitalPlan = ListOfDigitalPlan.ToStringListwithSpecialChar();
             bool _isDigitalPromo = false;
             List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
             SavedPlanResponse SavedPlanResponseObj = new SavedPlanResponse();
@@ -614,30 +619,38 @@ namespace LP.WSC.Micro.ExternalApis
 
                         }
 
-                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.ProductCode != null && _listOfDigitalProduct.Contains(SavedPlanResponseObj.ProductCode))
+                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.ProductCode != null && _listOfDigitalProduct !=null && _listOfDigitalProduct.Contains(SavedPlanResponseObj.ProductCode))
                             _isDigitalPromo = true;
 
 
+                        if (!_isDigitalPromo && !_ListOfDigitalPlan.IsNullOrEmpty() && _ListOfDigitalPlan.Contains(saveplan.SubscriptionTypeIDs))
+                            _isDigitalPromo = true;
+
 
                         SavedPlanResponseObj.IsDigitalOffer = _isDigitalPromo;
-                        EvaluateCustomerResponse evaluateCustomerResponse = null;
-                        Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == bookednumbers.RegId);
-                        if (saveplan != null && postpaidproducts.Contains(saveplan.ProductCode))
-                        {
-                            Core.POPlanServices.ResultCode resultCode;
-                            List<int> planIds = saveplan.SubscriptionTypeIDs.ToIntegerList();
-                            POPlanServices POclient = new POPlanServices();
 
-                            List<Core.POPlanServices.PredefinedPlan> predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(saveplan.ProductCode), ServiceIds = planIds }, out resultCode);
-                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().PlanPrice.NetCost.ToString(), TransactionType = 1 });
 
-                            if (evaluateCustomerResponse != null)
-                            {
-                                SavedPlanResponseObj.Deposit = evaluateCustomerResponse.DepositAmount;
-                                SavedPlanResponseObj.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
-                                SavedPlanResponseObj.RankScoreSource = evaluateCustomerResponse.RankScoreSource;
-                            }
-                        }
+
+
+                        //EvaluateCustomerResponse evaluateCustomerResponse = null;
+                        //Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == bookednumbers.RegId);
+                        //if (saveplan != null && postpaidproducts.Contains(saveplan.ProductCode))
+                        //{
+                        //    Core.POPlanServices.ResultCode resultCode;
+                        //    List<int> planIds = saveplan.SubscriptionTypeIDs.ToIntegerList();
+                        //    POPlanServices POclient = new POPlanServices();
+
+                        //    Core.POPlanServices.PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(saveplan.ProductCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
+                        //    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
+
+                        //    if (evaluateCustomerResponse != null)
+                        //    {
+                        //        SavedPlanResponseObj.Deposit = evaluateCustomerResponse.DepositAmount;
+                        //        SavedPlanResponseObj.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
+                        //        SavedPlanResponseObj.RankScoreSource = evaluateCustomerResponse.RankScoreSource;
+                        //        SavedPlanResponseObj.PPLCode = predefinedPlan.Code;
+                        //    }
+                        //}
 
                         responseCode = 0;
                         return SavedPlanResponseObj;
@@ -1171,7 +1184,7 @@ namespace LP.WSC.Micro.ExternalApis
                     LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), access.Booked_Numbers.ReservationStatus.ToString());
                     string reservationDate = string.Empty;
                     reservationDate = access.Booked_Numbers.ReservationTime.ToWSCFormat();
-                   
+
                     BookedNumber bookedNumber = new BookedNumber()
                     {
                         MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
@@ -7110,6 +7123,9 @@ namespace LP.WSC.Micro.ExternalApis
             }
 
         }
+
+
+
 
     }
 }

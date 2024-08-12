@@ -37,6 +37,8 @@ namespace LP.WSC.Micro.DataContract.PostPaidPlan
     public class ExchangePlanSummaryResponse : ReturnResponse
     {
         [DataMember]
+        public decimal PlanAdvancePaymentAmount { get; set; }
+        [DataMember]
         public decimal DepositAmount { get; set; }
         [DataMember]
         public decimal AdvancePaymentAmount { get; set; }
@@ -44,6 +46,23 @@ namespace LP.WSC.Micro.DataContract.PostPaidPlan
         public string RankScoreSource { get; set; }
         [DataMember]
         public bool IsEligible { get; set; }
+        [DataMember]
+        public decimal TotalAmount { get; set; }
+        [DataMember]
+        public decimal PaymentAmount { get; set; }
+
+        [DataMember]
+        public decimal VatValue { get; set; }
+
+        [DataMember]
+        public decimal EligibilityCreditLimitAmount { get; set; }
+
+        [DataMember]
+        public decimal RemainingAdvancepayment { get; set; }
+
+
+
+
     }
 
     [DataContract]

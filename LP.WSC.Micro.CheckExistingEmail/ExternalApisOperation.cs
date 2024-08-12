@@ -2263,6 +2263,18 @@ namespace LP.WSC.Micro.ExternalApis
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
+
+        public IsprimaryResult IsPrimary(string MSISDN)
+        {
+            IsprimaryResult response = new IsprimaryResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                bool? isprimary = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.IsPrimary??null;
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
         public DenominationsResponse GetDenominations(string brand)
         {
             DenominationsResponse response = new DenominationsResponse();

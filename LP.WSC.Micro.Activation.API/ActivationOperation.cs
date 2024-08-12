@@ -34,6 +34,7 @@ namespace LP.WSC.Micro.Activation.API
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
         private static string CRMSIMType = ConfigurationManager.AppSettings["CRMSIMType"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
 
         public DataContract.Activations.booleanResult token(string Token, string CreationDate)
         {
@@ -401,7 +402,7 @@ namespace LP.WSC.Micro.Activation.API
                         }
                         else
                         {
-                            if (usereSimDetails.BookedNumberID != null && usereSimDetails.BookedNumberID != 0 && (UserbookedNumber!=null && usereSimDetails.BookedNumberID != UserbookedNumber.ID))
+                            if (usereSimDetails.BookedNumberID != null && usereSimDetails.BookedNumberID != 0 && (UserbookedNumber != null && usereSimDetails.BookedNumberID != UserbookedNumber.ID))
                             {
                                 usereSimDetails.BookedNumberID = UserbookedNumber.ID;
                                 db.SaveChanges();
@@ -953,6 +954,10 @@ namespace LP.WSC.Micro.Activation.API
                                             if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                                             else language = ActivationService.EngineLanguage.Local;
                                             absherToken = CheckIdentity.AbsherToken;
+                                            if (postpaidproducts.Contains(UserCommitNumber.ProductCode))
+                                            {
+                                                ratePlan = "postpaid";
+                                            }
                                             var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
                                             {
                                                 Email = UserRegistrationDetails.Email,
@@ -1624,6 +1629,16 @@ namespace LP.WSC.Micro.Activation.API
                     string lang = HttpClientContext.Get("Lang").ToLower();
                     if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                     else language = ActivationService.EngineLanguage.Local;
+                    if (postpaidproducts.Contains(UserCommitNumber.ProductCode) && UserCommitNumber.ProductCode == "10")
+                    {
+                        ratePlan = "postpaid";
+                    }
+                    else
+                    {
+                        ratePlan = "prepaid";
+                    }
+
+
                     var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
                     {
                         Email = UserRegistrationDetails.Email,
@@ -1650,7 +1665,7 @@ namespace LP.WSC.Micro.Activation.API
                             IsPortIn = true
                         } : new ActivationService.MNPPortIn()
                     });
-
+                    LP.WSC.Core.Logs.Logs.Information("RequestActivationV1", "RatePlan=" + ratePlan + "" + "Email=" + UserRegistrationDetails.Email, null);
                     using (WSCEntities db = new WSCEntities())
                     {
                         if (Results.IsSuccess == true)
@@ -1721,7 +1736,7 @@ namespace LP.WSC.Micro.Activation.API
 
             if (regId != 0)
             {
-               
+
                 using (WSCEntities db = new WSCEntities())
                 {
                     //Registration UserDetail = db.Registration.FirstOrDefault(x => x.ID == regId);
@@ -1800,7 +1815,7 @@ namespace LP.WSC.Micro.Activation.API
         }
 
 
-       
+
 
 
     }

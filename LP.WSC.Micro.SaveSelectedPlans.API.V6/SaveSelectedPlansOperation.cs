@@ -66,6 +66,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             }
             if (Response != null && responseCode == 0)
             {
+                string prodCode = (Response.SavedPlans.Any() ? (Response.SavedPlans.FirstOrDefault().ProductCode != null ? Response.SavedPlans.FirstOrDefault().ProductCode : "1") : "1"); ;
                 decimal planCost = 0;
                 decimal OriginalplanCost = 0;
                 //if (!isPlanPaid || (isPlanPaid && Response.NumberDetails.IsNumberPaid))
@@ -73,7 +74,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 OriginalplanCost = (decimal)Response.SavedPlans.Sum(p => p.OriginalPriceVATExc);
 
                 // we need to add flge to return the price in ksa and not kwat Afer the payment 
-
+                if (postpaidproducts.Contains(prodCode))
+                {
+                    planCost = 0;
+                    OriginalplanCost = 0;
+                    Response.NumberDetails.PriceWithoutPlan = 0;
+                }
                 Response.TotalAmountVatExcluded = 0;
                 if (!Response.NumberDetails.IsNumberPaid)
                 {
@@ -92,6 +98,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     Response.TotalOriginalAmountVatExcluded = Math.Ceiling(((OriginalplanCost + (planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
                 }
                 Response.VATAmount = Math.Ceiling(((Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                if (postpaidproducts.Contains(prodCode))
+                {
+                    Response.VATAmount = Math.Ceiling(Response.VATAmount - ((Math.Ceiling(planCost * multiplier) / multiplier) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])));
+                }
                 Response.TotalAmountVatIncluded = Math.Ceiling((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
                 Response.TotalOriginalAmountVatIncluded = Math.Ceiling((Response.TotalOriginalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
                 Response.TotalDiscountAmount = Response.TotalOriginalAmountVatIncluded - Response.TotalAmountVatIncluded;
@@ -211,7 +221,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 }
 
 
-                string prodCode = (Response.SavedPlans.Any() ? (Response.SavedPlans.FirstOrDefault().ProductCode != null ? Response.SavedPlans.FirstOrDefault().ProductCode : "1") : "1"); ;
+
                 using (POPlanServices client = new POPlanServices())
                 {
 
@@ -230,36 +240,43 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 if (postpaidproducts.Contains(prodCode))
                 {
                     ResultCode resultCode;
-                    List<int> planIds = Response.SavedPlans.FirstOrDefault().Plans.Select(x => x.ID).ToList();
-                    WSCEntities context = new WSCEntities();
-                    Registration userAccount = context.Registration.FirstOrDefault(x => x.ID == RegID);
-                    CustomerEligibililty customerEligibililtyInfo = context.CustomerEligibililty.FirstOrDefault(x => x.ID == userAccount.CustomerEligibililtyID);
-                    POPlanServices POclient = new POPlanServices();
-                    PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(prodCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
-                    if (customerEligibililtyInfo != null)
+                    if (Response.SavedPlans.Any(x=>x.Plans!=null))
                     {
-                        evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
-                    }
-                    if (evaluateCustomerResponse != null)
-                    {
-                        Response.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
-                       // Response.Deposit = evaluateCustomerResponse.DepositAmount;
-                        Response.Deposit = planCost;
-                        Response.CreditLimit = (planCost * CreditLimitRatio) / 100;
-
-                        if (Response.Deposit != 0)
+                        List<int> planIds = Response.SavedPlans.FirstOrDefault().Plans.Select(x => x.ID).ToList();
+                        WSCEntities context = new WSCEntities();
+                        Registration userAccount = context.Registration.FirstOrDefault(x => x.ID == RegID);
+                        CustomerEligibililty customerEligibililtyInfo = context.CustomerEligibililty.FirstOrDefault(x => x.ID == userAccount.CustomerEligibililtyID);
+                        POPlanServices POclient = new POPlanServices();
+                        PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(prodCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
+                        if (customerEligibililtyInfo != null)
                         {
-                            Response.TotalAmountVatExcluded += (decimal)Response.Deposit;
-                            //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            Response.TotalAmountVatIncluded += (decimal)Response.Deposit;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
+                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
                         }
-                        if (Response.AdvancePayment != 0)
+                        if (evaluateCustomerResponse != null)
                         {
-                            Response.TotalAmountVatExcluded += (decimal)Response.AdvancePayment;
-                            //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            Response.TotalAmountVatIncluded += (decimal)Response.AdvancePayment;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
-                        }
+                            Response.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
+                            Response.Deposit = evaluateCustomerResponse.DepositAmount;
+                            Response.CreditLimit = (evaluateCustomerResponse.AdvancePaymentAmount * CreditLimitRatio) / 100;
 
+                            //if (Response.Deposit != 0)
+                            //{
+                            //    Response.TotalAmountVatExcluded += (decimal)Response.Deposit;
+                            //    //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            //    Response.TotalAmountVatIncluded += (decimal)Response.Deposit;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
+                            //}
+                            if (Response.AdvancePayment != 0)
+                            {
+                                Response.TotalAmountVatExcluded += (decimal)Response.AdvancePayment;
+                                //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                Response.TotalAmountVatIncluded += (decimal)Response.AdvancePayment;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
+
+
+                                Response.TotalOriginalAmountVatExcluded += (decimal)Response.AdvancePayment;
+                                //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                Response.TotalOriginalAmountVatIncluded += (decimal)Response.AdvancePayment;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
+                            }
+
+                        }
                     }
 
                 }

@@ -456,5 +456,38 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                 }
             }
         }
+
+        public LineValidityStatusResponse GetLineValidityStatus(string Msisdn)
+        {
+            LineValidityStatusResponse oResponse = new LineValidityStatusResponse();
+            oResponse.Response = new ResponseResult();
+            if (!string.IsNullOrEmpty(Msisdn))
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Msisdn = CommonUtilites.AddCountryCodeToMSISDN(Msisdn);
+                    var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == Msisdn && p.ReservationStatus == 3 && p.BookingStatus == 1);
+                    if (bookedNumber != null)
+                    {
+                        SubscribtionData subscribtionDetails = null;
+                        NobillCustomerDetails.GetSubscribtionData(Msisdn, out subscribtionDetails);
+                        oResponse.ExpiryDate = subscribtionDetails.expiry_date.ToWSCFormat();
+                        oResponse.Status = subscribtionDetails.status.ToString();
+                        oResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    }
+                    else
+                        oResponse.Response = validationMsg[ResponseCode.InvalidMSISDN].Result;
+
+                    return oResponse;
+                }
+            }
+            else
+            {
+                oResponse.Response = validationMsg[ResponseCode.ValidateMSISDNFirst].Result;
+                return oResponse;
+            }
+
+        }
+
     }
 }

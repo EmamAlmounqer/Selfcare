@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
                         {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
                             {
                                 responseCode = 28;
                                 result = false;
@@ -224,6 +224,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 ChannelId = ChannelID,
                                 CreationDate = DateTime.Now,
                                 RegId = RegID,
+                               
 
                             };
                             db.ServicePayment.Add(obj);
@@ -494,7 +495,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                     if (NumberDetails == 0)
                     {
-                        if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                        if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
                         {
                             responseCode = 28;
                             result = false;

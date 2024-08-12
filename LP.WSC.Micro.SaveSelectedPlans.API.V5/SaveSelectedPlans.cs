@@ -18,6 +18,7 @@ using LP.WSC.NobillCommunicator.NumberManagementCalls;
 using RestSharp;
 using Newtonsoft.Json;
 using LP.WSC.Micro.DataContact.NBO.ReserveNumbers;
+using LP.WSC.Core.CRMIntegration;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
 {
@@ -39,6 +40,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
         private int pageSize = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageSize"]);
         private int pageIndex = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageIndex"]);
         private List<string> productcategoryfor5G = System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"].ToStringList();
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
 
 
 
@@ -59,6 +61,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
             string Url = string.Empty;
             bool vanityCheckResult = false;
             bool promoWithSocialCheckResult = false;
+            EvaluateCustomerResponse evaluateCustomerResponse = null;
 
 
             if (RegID != 0)
@@ -285,10 +288,38 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
                     if (RegID != 0)
                     {
                         UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == RegID);
+                        Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == RegID);
+
                         if (userOldPlan != null)
                         {
                             if (userOldPlan.ServicePaymentId == null)
                             {
+                                if (userOldPlan.ProductCode != productCode && postpaidproducts.Contains(productCode) && UserDetails.CustomerEligibililtyID != null)
+                                {
+                                    ResultCode resultCode;
+                                    List<int> planIds = selectedSubscriptionTypeIDs.ToIntegerList();
+                                    POPlanServices POclient = new POPlanServices();
+
+                                    PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(productCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
+                                    if (resultCode.ErrorCode == "000" && predefinedPlan != null )
+                                    {
+
+                                        evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
+
+                                        if (evaluateCustomerResponse == null || evaluateCustomerResponse.IsEligible == false)
+                                        {
+                                            responseCode = 12;
+                                            return saveSelectedPlanResponse;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        responseCode = 5;
+                                        return saveSelectedPlanResponse;
+                                    }
+                                }
+
+
                                 userOldPlan.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
                                 userOldPlan.IsDiscounted = DiscountFlag;
                                 userOldPlan.CreationDate = DateTime.Now;
