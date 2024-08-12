@@ -587,7 +587,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             {
                                 LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, serviceId.ToArray(), null);
 
-                                if (promo != null && promo.IsAllowed && promo.IsApplicable)
+                                if (promo != null && promo.IsAllowed && (promo.IsApplicable || Event.PromoNature == "5G"))
                                 {
                                     AddEvent(Event, promo, Response);
 

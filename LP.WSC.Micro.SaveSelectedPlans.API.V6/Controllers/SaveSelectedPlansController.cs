@@ -35,7 +35,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6.Controllers
             {
                 try
                 {
-                    using (SaveSelectedPlansOperation opration = new SaveSelectedPlansOperation())
+                    using (LP.WSC.Micro.SaveSelectedPlans.API.V6.SaveSelectedPlansOperation opration = new LP.WSC.Micro.SaveSelectedPlans.API.V6.SaveSelectedPlansOperation())
                     {
                         returnParam = opration.Confirmation(deliveryMethod, isIncludePromotion ?? false);
                        

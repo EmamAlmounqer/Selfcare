@@ -249,76 +249,76 @@ namespace LP.WSC.Micro.Ads.v2.API
                                 }
                             }
                             string ParamsValue = ConfigurationManager.AppSettings["CVMProAdsParamsValue"];
-                            if (ad.ProAdsParams_Preprod.Any(x => x.ParamValue == ParamsValue))
-                            {
-                                using (POPlanServices POPlanServicesclient = new POPlanServices())
-                                {
-                                    currents = POPlanServicesclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                                    if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
-                                    {
-                                        string PlansIDs = "";
-                                        foreach (var current in currents.CustomerServices)
-                                        {
-                                            if (current.ServiceStatus == eSubscriptionStatus.Failed && current.ServiceChargingType == eServiceChargingType.RenewableBundle)
-                                            {
-                                                HasFailedPlan = true;
-                                                PlansIDs += current.CurrentServiceID.ToString() + ",";
-                                            }
-                                        }
-                                        if (HasFailedPlan)
-                                        {
-                                            NextRenewalParams.Add(ad.ProAdsParams_Preprod.FirstOrDefault(x => x.ProAdID == ad.ID).ParamKey, PlansIDs.TrimEnd(','));
-                                            GetAdS oGetAdS = new GetAdS();
+                            //if (ad.ProAdsParams_Preprod.Any(x => x.ParamValue == ParamsValue))
+                            //{
+                            //    using (POPlanServices POPlanServicesclient = new POPlanServices())
+                            //    {
+                            //        currents = POPlanServicesclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                            //        if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                            //        {
+                            //            string PlansIDs = "";
+                            //            foreach (var current in currents.CustomerServices)
+                            //            {
+                            //                if (current.ServiceStatus == eSubscriptionStatus.Failed && current.ServiceChargingType == eServiceChargingType.RenewableBundle)
+                            //                {
+                            //                    HasFailedPlan = true;
+                            //                    PlansIDs += current.CurrentServiceID.ToString() + ",";
+                            //                }
+                            //            }
+                            //            if (HasFailedPlan)
+                            //            {
+                            //                NextRenewalParams.Add(ad.ProAdsParams_Preprod.FirstOrDefault(x => x.ProAdID == ad.ID).ParamKey, PlansIDs.TrimEnd(','));
+                            //                GetAdS oGetAdS = new GetAdS();
 
-                                            oGetAdS.UID = ad.ID;
-                                            oGetAdS.Action = ad.Action;
-                                            oGetAdS.Extras = NextRenewalParams;
-                                            if (promotion != null && promotion.PromotionDTO != null)
-                                                oGetAdS.DTO = promotion.PromotionDTO.Value;
-                                            Results.ListOfAds.Add(oGetAdS);
-                                        }
-                                    }
-                                }
-                            }
+                            //                oGetAdS.UID = ad.ID;
+                            //                oGetAdS.Action = ad.Action;
+                            //                oGetAdS.Extras = NextRenewalParams;
+                            //                if (promotion != null && promotion.PromotionDTO != null)
+                            //                    oGetAdS.DTO = promotion.PromotionDTO.Value;
+                            //                Results.ListOfAds.Add(oGetAdS);
+                            //            }
+                            //        }
+                            //    }
+                            //}
 
-                            else
-                            {
-                                if ((ad.Action == "PlanPause" || ad.Action == "DataShare") && CurrentsServices != null && ((CurrentsServices.SuspensionDetails != null && CurrentsServices.SuspensionDetails.Status == "Active") || (CurrentsServices.CustomerServices.Any(x => x.ServiceChargingType == eServiceChargingType.PAYG)) || CurrentsServices.IsHibernateRequested || CurrentsServices.CustomerServices.Any(x => x.ServiceStatus == eSubscriptionStatus.Failed)))
-                                {
-                                    continue;
-                                }
+                            //else
+                            //{
+                            //    if ((ad.Action == "PlanPause" || ad.Action == "DataShare") && CurrentsServices != null && ((CurrentsServices.SuspensionDetails != null && CurrentsServices.SuspensionDetails.Status == "Active") || (CurrentsServices.CustomerServices.Any(x => x.ServiceChargingType == eServiceChargingType.PAYG)) || CurrentsServices.IsHibernateRequested || CurrentsServices.CustomerServices.Any(x => x.ServiceStatus == eSubscriptionStatus.Failed)))
+                            //    {
+                            //        continue;
+                            //    }
 
-                                if ((ad.Action == "DataShare" && CurrentsServices.CustomerServices.Any(x => x.ServiceChargingType == eServiceChargingType.PAYG)))
-                                {
-                                    continue;
-                                }
-
-
-                                Params = new Dictionary<string, string>();
-                                foreach (ProAdsParams_Preprod Param in ad.ProAdsParams_Preprod)
-                                {
-                                    Params.Add(Param.ParamKey, Param.ParamValue);
-                                }
-                                GetAdS _listOfAds = new GetAdS();
-
-                                _listOfAds.UID = ad.ID;
-                                _listOfAds.Action = ad.Action;
-                                _listOfAds.Extras = Params;
-                                if (promotion != null && promotion.PromotionDTO != null)
-                                {
-                                    if (ad.PromoNature == "Warba" && promotion.Name == "VanityPercentDiscount")
-                                        _listOfAds.DTO = promotion.PromotionDTO.Value + "%";
-
-                                    else
-                                        _listOfAds.DTO = promotion.PromotionDTO.Value;
-                                }
+                            //    if ((ad.Action == "DataShare" && CurrentsServices.CustomerServices.Any(x => x.ServiceChargingType == eServiceChargingType.PAYG)))
+                            //    {
+                            //        continue;
+                            //    }
 
 
-                                if (promotion != null && promotion.PromotionDTO != null)
-                                    _listOfAds.DTO = promotion.PromotionDTO.Value;
+                            //    Params = new Dictionary<string, string>();
+                            //    //foreach (ProAdsParams_Preprod Param in ad.ProAdsParams_Preprod)
+                            //    //{
+                            //    //    Params.Add(Param.ParamKey, Param.ParamValue);
+                            //    //}
+                            //    GetAdS _listOfAds = new GetAdS();
 
-                                Results.ListOfAds.Add(_listOfAds);
-                            }
+                            //    _listOfAds.UID = ad.ID;
+                            //    _listOfAds.Action = ad.Action;
+                            //    _listOfAds.Extras = Params;
+                            //    if (promotion != null && promotion.PromotionDTO != null)
+                            //    {
+                            //        if (ad.PromoNature == "Warba" && promotion.Name == "VanityPercentDiscount")
+                            //            _listOfAds.DTO = promotion.PromotionDTO.Value + "%";
+
+                            //        else
+                            //            _listOfAds.DTO = promotion.PromotionDTO.Value;
+                            //    }
+
+
+                            //    if (promotion != null && promotion.PromotionDTO != null)
+                            //        _listOfAds.DTO = promotion.PromotionDTO.Value;
+
+                            //    Results.ListOfAds.Add(_listOfAds);
+                            //}
                         }
                     }
                 }

@@ -298,7 +298,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             using (WSCEntities db = new WSCEntities())
             {
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == RegID);
-                if (registration != null && !string.IsNullOrEmpty(registration.ProductCode))
+                if (registration != null && string.IsNullOrEmpty(registration.ProductCode))
                     result.ProductCode = registration.ProductCode;
                 userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID);
                 UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == SRegID);

@@ -130,7 +130,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     Response.Extras = summary.Extras;
                     if (summary.CostVATex + summary.VATAmount > 0)
                     {
-                        Response.TotalAmountVatExcluded += summary.CostVATex;
+                     //   Response.TotalAmountVatExcluded += summary.CostVATex;
                         Response.VATAmount += Math.Ceiling((summary.VATAmount * multiplier)) / multiplier;
                         Response.TotalAmountVatIncluded += Math.Ceiling((summary.TotalCost * multiplier)) / multiplier;
                     }
@@ -229,17 +229,22 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
                 if (postpaidproducts.Contains(prodCode))
                 {
+                    ResultCode resultCode;
+                    List<int> planIds = Response.SavedPlans.FirstOrDefault().Plans.Select(x => x.ID).ToList();
                     WSCEntities context = new WSCEntities();
                     Registration userAccount = context.Registration.FirstOrDefault(x => x.ID == RegID);
                     CustomerEligibililty customerEligibililtyInfo = context.CustomerEligibililty.FirstOrDefault(x => x.ID == userAccount.CustomerEligibililtyID);
+                    POPlanServices POclient = new POPlanServices();
+                    PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(prodCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
                     if (customerEligibililtyInfo != null)
                     {
-                        evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PPLCode = planCost.ToString(), TransactionType = 1 });
+                        evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
                     }
                     if (evaluateCustomerResponse != null)
                     {
                         Response.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
-                        Response.Deposit = evaluateCustomerResponse.DepositAmount;
+                       // Response.Deposit = evaluateCustomerResponse.DepositAmount;
+                        Response.Deposit = planCost;
                         Response.CreditLimit = (planCost * CreditLimitRatio) / 100;
 
                         if (Response.Deposit != 0)
@@ -256,7 +261,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         }
 
                     }
-                   
+
                 }
 
                 using (WSCEntities context = new WSCEntities())

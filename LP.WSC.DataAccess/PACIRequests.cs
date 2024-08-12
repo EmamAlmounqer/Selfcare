@@ -30,7 +30,6 @@ namespace LP.WSC.DataAccess
         public string InitiateAuthRequestPNRequest { get; set; }
         public string Response { get; set; }
         public bool IsActive { get; set; }
-        public Nullable<bool> IsMatch { get; set; }
     
         public virtual Registration Registration { get; set; }
     }

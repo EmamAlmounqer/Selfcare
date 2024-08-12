@@ -287,6 +287,7 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Controllers\StoreFrontController.cs" />
+    <Compile Include="Enum.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -389,11 +390,14 @@
     <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPrepaidPlanCardsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.EligibleProductCodesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\StoreFrontReference\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront1.disco" />
+    <None Include="Connected Services\StoreFrontReference\StoreFront.disco" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -402,22 +406,22 @@
     <Content Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
-    <None Include="Connected Services\StoreFrontReference\StoreFront.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront5.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront1.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront51.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront2.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront52.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront3.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront53.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront4.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront54.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFrontServices.wsdl" />
+    <None Include="Connected Services\StoreFrontReference\StoreFrontServices1.wsdl" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -476,7 +480,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>65243</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.StoreFront.API</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.StoreFront.API.V101</IISUrl>
           <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
           <IISAppRootUrl>http://localhost/LP.WSC.Micro.StoreFront.API</IISAppRootUrl>
           <NTLMAuthentication>False</NTLMAuthentication>

@@ -36,6 +36,8 @@ namespace LP.StoreFront.Core.DataContract
 
         [DataMember(EmitDefaultValue = false)]
         public bool? IsSuggestedPrepaidPlan { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public List<int> VisibilityTypeList { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public List<CardDetail> CardDetailList { get; set; }
@@ -316,6 +318,8 @@ namespace LP.StoreFront.Core.DataContract
         public DateTime? DeletionDate { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public bool? IsSuggestedPrepaidPlan { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public List<int> CardVisibilityList { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public List<CardDetail> CardList { get; set; }
@@ -624,7 +628,19 @@ namespace LP.StoreFront.Core.DataContract
         [DataMember(EmitDefaultValue = false)]
         public List<Card> Cards { get; set; }
     }
+    
+    [Serializable]
+    [DataContract]
+    public class EligibleProductCodesResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public string Key { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int Value { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Codes { get; set; }
 
+    }
 
     [Serializable]
     [DataContract]

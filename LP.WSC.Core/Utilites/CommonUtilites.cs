@@ -1162,7 +1162,10 @@ namespace LP.WSC.Core.Utilites
         }
 
 
-
+        private class Code
+        {
+            public int ProductCode { get; set; }
+        }
         public static Dictionary<string, bool> GetFlowStatusFlags(int RegId, /*out ReadCustomerResponse Response,*/ bool isLogin = false)
         {
             using (WSCEntities db = new WSCEntities())
@@ -1176,8 +1179,25 @@ namespace LP.WSC.Core.Utilites
                 //CRMWrapper CRMIntegration = new CRMWrapper();
                 //subscribtionStatus = new status();
                 POPlanServices.POPlanServices POPlanServices = new POPlanServices.POPlanServices();
+
                 var POFamilyProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
-                var PORegularProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                var PostoaidFamilyProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyPostpaidAttribute"]);
+                var Family5GFamilyProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyFiveGAttribute"]);
+
+
+                var PORegularProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
+                var POPostpaidRegularProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["PostpaidAttribute"] ?? null);
+                var PO5GRegularProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FiveGProductCodes"] ?? null);
+                List<Code> regularCodes = new List<Code>();
+                regularCodes.AddRange(PORegularProdact.Select(x => x.ProductCode).Select(x => new Code() { ProductCode = x }).ToList());
+                regularCodes.AddRange(POPostpaidRegularProdact.Select(x => x.ProductCode).Select(x => new Code() { ProductCode = x }).ToList());
+                regularCodes.AddRange(PO5GRegularProdact.Select(x => x.ProductCode).Select(x => new Code() { ProductCode = x }).ToList());
+
+                List<Code> familyCodes = new List<Code>();
+                regularCodes.AddRange(POFamilyProdact.Select(x => x.ProductCode).Select(x => new Code() { ProductCode = x }).ToList());
+                regularCodes.AddRange(PostoaidFamilyProdact.Select(x => x.ProductCode).Select(x => new Code() { ProductCode = x }).ToList());
+                regularCodes.AddRange(Family5GFamilyProdact.Select(x => x.ProductCode).Select(x => new Code() { ProductCode = x }).ToList());
+
                 var POiotProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
                 //LP.WSC.Core.Integration.CAS_ServicesIntegration CallCAS = new LP.WSC.Core.Integration.CAS_ServicesIntegration();
                 #region CheckDeliveryInfo
@@ -1474,8 +1494,8 @@ namespace LP.WSC.Core.Utilites
                                     {
                                         if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 && p.ServicePaymentId == payment.ID) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus != 1 && p.Booked_Numbers.ServicePaymentId == payment.ID)))
                                         {
-                                            if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
-                                                 || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (PORegularProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)))))
+                                            if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (regularCodes.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
+                                                 || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (regularCodes.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)) || POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)))))
                                                  && (number.Count(p => p.BookingStatus == 1) + Accesses.Count(p => p.Booked_Numbers.BookingStatus == 1) >= 1))
                                             {
                                                 flowStatusFlags.Add(item.FlagsName, true);
@@ -2491,8 +2511,8 @@ namespace LP.WSC.Core.Utilites
                 return flowStatusFlags;
             }
         }
-
-
+        /**/
+        /**/
         public static Dictionary<string, bool> GetFamilyFlowStatusFlags(int RegId, /*out ReadCustomerResponse Response,*/ bool isLogin = false)
         {
             using (WSCEntities db = new WSCEntities())
@@ -2509,11 +2529,29 @@ namespace LP.WSC.Core.Utilites
                 POPlanServices.POPlanServices POPlanServices = new POPlanServices.POPlanServices();
                 var FamilyProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"] ?? null);
                 var RegularProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
+
                 var IOTProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"] ?? null);
                 var FiveGProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FiveGProductCodes"] ?? null);
+                var Family5GCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyFiveGAttribute"] ?? null);
+
+                var PostpaidCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["PostpaidAttribute"] ?? null);
+                var FamilyPostpaidCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyPostpaidAttribute"] ?? null);
                 //var FamilyFiveGProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyFiveGProductCodes"] ?? null);
                 //FamilyProductCodes.AddRange(FamilyFiveGProductCodes);
-                RegularProductCodes.AddRange(FiveGProductCodes);
+
+                List<Code> reqularCodes = new List<Code>();
+                reqularCodes.AddRange(RegularProductCodes.Select(x => new Code() { ProductCode = x.ProductCode }).ToList());
+                reqularCodes.AddRange(FiveGProductCodes.Select(x => new Code() { ProductCode = x.ProductCode }).ToList());
+                reqularCodes.AddRange(PostpaidCodes.Select(x => new Code() { ProductCode = x.ProductCode }).ToList());
+
+
+                List<Code> familyCodes = new List<Code>();
+                familyCodes.AddRange(FamilyProductCodes.Select(x => new Code() { ProductCode = x.ProductCode }).ToList());
+                familyCodes.AddRange(Family5GCodes.Select(x => new Code() { ProductCode = x.ProductCode }).ToList());
+                familyCodes.AddRange(FamilyPostpaidCodes.Select(x => new Code() { ProductCode = x.ProductCode }).ToList());
+
+
+
                 //LP.WSC.Core.Integration.CAS_ServicesIntegration CallCAS = new LP.WSC.Core.Integration.CAS_ServicesIntegration();
                 #region CheckDeliveryInfo
                 //bool enableuploaddocument = false;
@@ -2556,6 +2594,14 @@ namespace LP.WSC.Core.Utilites
                 //var POFamilyProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
                 //var PORegularProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
                 //var POiotProdact = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"]*/);
+                CustomerAgeRange customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == RegId && x.TagName == _customerTagName).FirstOrDefault();
+                CustomerAgeRange existAgeRange = db.CustomerAgeRange.Include(x => x.Booked_Numbers).Where(x => x.MainRegId == RegId).OrderByDescending(x => x.Id).FirstOrDefault();
+
+                List<Booked_Numbers> numberList = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 1).ToList();
+                UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.Where(x => x.RegId == RegId && x.BookedNumberId == null).FirstOrDefault();
+                UserSelectedPlan lastActiveChild = null;
+                if (existAgeRange != null && existAgeRange.BookedNumberId != null)
+                    lastActiveChild = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).Where(x => x.RegId == RegId && x.BookedNumberId == existAgeRange.BookedNumberId).FirstOrDefault();
 
                 List<Booked_Numbers> number = db.Booked_Numbers.Where(x => x.RegId == RegId).ToList();
                 CustomerAgeRange AgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == RegId);
@@ -2604,8 +2650,8 @@ namespace LP.WSC.Core.Utilites
                                     {
                                         if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 && p.ServicePaymentId == payment.ID) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus != 1 && p.Booked_Numbers.ServicePaymentId == payment.ID)))
                                         {
-                                            if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (FamilyProductCodes.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)) || RegularProductCodes.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
-                                                 || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (FamilyProductCodes.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)) || RegularProductCodes.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)))))
+                                            if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (familyCodes.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)) || reqularCodes.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
+                                                 || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (familyCodes.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)) || reqularCodes.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)))))
                                                  && (number.Count(p => p.BookingStatus == 1) + Accesses.Count(p => p.Booked_Numbers.BookingStatus == 1) >= 1))
                                             {
                                                 flowStatusFlags.Add(item.FlagsName, true);
@@ -2660,8 +2706,8 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasCompletedFamilyActivation:
-                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (FamilyProductCodes.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)) || RegularProductCodes.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
-                                    || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (FamilyProductCodes.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)) || RegularProductCodes.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)))))
+                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (familyCodes.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)) || reqularCodes.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode))))
+                                    || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (familyCodes.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)) || reqularCodes.Any(x => x.ProductCode == Convert.ToInt32(p.Booked_Numbers.ProductCode)))))
                                     && (number.Count(p => p.BookingStatus == 1) + Accesses.Count(p => p.Booked_Numbers.BookingStatus == 1) >= 1))
                                     //|| (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2680,6 +2726,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingFamilyReservation:
+                                //if (number.Any(p => (p.ReservationStatus == (int)ReservationType.initial || (p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0)) && p.BookingExpiryDate > DateTime.Now && !(IOTProductCodes.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)))) || Accesses.Any(p => (p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial || (p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0)) && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
                                 if (number.Any(p => (p.ReservationStatus == (int)ReservationType.initial || (p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0)) && p.BookingExpiryDate > DateTime.Now && !(IOTProductCodes.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)))) || Accesses.Any(p => (p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial || (p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0)) && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
@@ -2739,7 +2786,40 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsAgeRangeSelected:
-                                if(AgeRange != null && AgeRange.TagName == _customerTagName)
+                                if (existAgeRange != null && existAgeRange.TagName == _customerTagName /*&& existAgeRange.BookedNumberId == null*/)
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else if (existAgeRange != null && existAgeRange.TagName != _customerTagName)
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                }
+                                else
+                                if (existAgeRange != null && existAgeRange.TagName != _customerTagName &&( existAgeRange?.Booked_Numbers?.ServicePaymentId != null) && (existAgeRange.Booked_Numbers != null &&existAgeRange.Booked_Numbers?.ReservationStatus != 3 && existAgeRange?.Booked_Numbers?.BookingStatus != 1))
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                }
+                                else if (existAgeRange != null && existAgeRange.TagName != _customerTagName && existAgeRange.BookedNumberId == null)
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                }
+                                else if (existAgeRange != null && existAgeRange.TagName == _customerTagName && (existAgeRange.BookedNumberId != null && userSelectedPlan != null))
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else if (existAgeRange != null && existAgeRange.TagName != _customerTagName && (existAgeRange.BookedNumberId != null && lastActiveChild != null && existAgeRange?.Booked_Numbers?.ReservationStatus != 3))
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                }
+                                else if (existAgeRange != null && existAgeRange.TagName != _customerTagName && (existAgeRange.BookedNumberId != null && lastActiveChild != null && existAgeRange?.Booked_Numbers?.ReservationStatus == 3))
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else if (existAgeRange != null && existAgeRange.TagName != _customerTagName && (existAgeRange.BookedNumberId != null || userSelectedPlan != null))
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                }
+                                else if (AgeRange != null && AgeRange.TagName == _customerTagName)
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 else if (AgeRange != null && AgeRange.BookedNumberId == null)
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -4897,7 +4977,7 @@ namespace LP.WSC.Core.Utilites
             if (!string.IsNullOrEmpty(str))
             {
                 string[] strList = str.Split(',');
-               
+
 
                 for (int i = 0; i < strList.Length; i++)
                 {

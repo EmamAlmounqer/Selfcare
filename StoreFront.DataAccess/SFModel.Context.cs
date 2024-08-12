@@ -46,10 +46,13 @@ namespace StoreFront.DataAccess
         public DbSet<ChannelShapeAssociation> ChannelShapeAssociation { get; set; }
         public DbSet<MainCategories> MainCategories { get; set; }
         public DbSet<CardDetails> CardDetails { get; set; }
-        public DbSet<Cards> Cards { get; set; }
         public DbSet<SubCategories> SubCategories { get; set; }
+        public DbSet<VisibilityTypesForCards> VisibilityTypesForCards { get; set; }
+        public DbSet<EligibleProductCodes> EligibleProductCodes { get; set; }
+        public DbSet<Cards> Cards { get; set; }
+        public DbSet<CardVisibility> CardVisibility { get; set; }
     
-        public virtual ObjectResult<StoreFrontTree_Result> StoreFrontTree(Nullable<int> channelId, Nullable<int> brandId, Nullable<bool> isSupportTool, Nullable<bool> nONLoggedInUsers)
+        public virtual ObjectResult<StoreFrontTree_Result> StoreFrontTree(Nullable<int> channelId, Nullable<int> brandId, Nullable<bool> isSupportTool, Nullable<bool> nONLoggedInUsers, string productCodes, Nullable<int> visibilityTypeForCard)
         {
             var channelIdParameter = channelId.HasValue ?
                 new ObjectParameter("ChannelId", channelId) :
@@ -67,7 +70,15 @@ namespace StoreFront.DataAccess
                 new ObjectParameter("NONLoggedInUsers", nONLoggedInUsers) :
                 new ObjectParameter("NONLoggedInUsers", typeof(bool));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<StoreFrontTree_Result>("StoreFrontTree", channelIdParameter, brandIdParameter, isSupportToolParameter, nONLoggedInUsersParameter);
+            var productCodesParameter = productCodes != null ?
+                new ObjectParameter("ProductCodes", productCodes) :
+                new ObjectParameter("ProductCodes", typeof(string));
+    
+            var visibilityTypeForCardParameter = visibilityTypeForCard.HasValue ?
+                new ObjectParameter("VisibilityTypeForCard", visibilityTypeForCard) :
+                new ObjectParameter("VisibilityTypeForCard", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<StoreFrontTree_Result>("StoreFrontTree", channelIdParameter, brandIdParameter, isSupportToolParameter, nONLoggedInUsersParameter, productCodesParameter, visibilityTypeForCardParameter);
         }
     }
 }

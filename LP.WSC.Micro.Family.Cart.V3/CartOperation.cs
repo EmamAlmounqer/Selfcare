@@ -224,6 +224,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                                     if (accountVerification.MobileType == "PostPaid")
                                     {
+                                        
                                         Response.OutstandingAmount = accountVerification.CurrentBalance;
                                         if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
                                         {
@@ -284,16 +285,32 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         {
                             if (process.ToLower() == "family")
                             {
+                                CustomerAgeRange customerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).Where(x => x.MainRegId == regId).FirstOrDefault();
                                 POPlanServices POClient = new POPlanServices();
-                                var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
-                                var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
-                                var PO5GProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["5GAttribute"]);
+                                if (customerAgeRange != null)
+                                {
+                                    if (regId == customerAgeRange.SubRegId)
+                                    {
 
-                                productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());
-                                productcodes.AddRange(POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
-                                productcodes.AddRange(PO5GProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
+                                        var POProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
+                                        var PO5GProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["5GAttribute"]);
+                                        var RegularPostPaid = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["RegularPostPaid"]);
 
+                                        productcodes = POProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                                        productcodes.AddRange(PO5GProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
+                                        productcodes.AddRange(RegularPostPaid.ConvertAll<string>(y => y.ProductCode.ToString()));
+                                    }
+                                    else
+                                    {
+                                        var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                                        var PO5GFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["Family5G"]);
+                                        var POFamilyPostpaidProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyPostPaid"]);
 
+                                        productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
+                                        productcodes.AddRange(PO5GFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
+                                        productcodes.AddRange(POFamilyPostpaidProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
+                                    }
+                                }
                             }
                             else
                             {

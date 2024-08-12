@@ -22,8 +22,8 @@ namespace StoreFront.DataAccess
             this.ImageSize = new HashSet<ImageSize>();
             this.ChannelShapeAssociation = new HashSet<ChannelShapeAssociation>();
             this.MainCategories = new HashSet<MainCategories>();
-            this.Cards = new HashSet<Cards>();
             this.SubCategories = new HashSet<SubCategories>();
+            this.Cards = new HashSet<Cards>();
         }
     
         public int Id { get; set; }
@@ -35,7 +35,7 @@ namespace StoreFront.DataAccess
         public virtual ICollection<ImageSize> ImageSize { get; set; }
         public virtual ICollection<ChannelShapeAssociation> ChannelShapeAssociation { get; set; }
         public virtual ICollection<MainCategories> MainCategories { get; set; }
-        public virtual ICollection<Cards> Cards { get; set; }
         public virtual ICollection<SubCategories> SubCategories { get; set; }
+        public virtual ICollection<Cards> Cards { get; set; }
     }
 }

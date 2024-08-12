@@ -416,10 +416,10 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
         #endregion
         [Route("IsEligibleForPostpaid")]
         [HttpPost]
-        public IsEligibleForAbsherResponse IsEligibleForPostpaid()
+        public IsEligibleForAbsherResponse IsEligibleForPostpaid(string MSISDN = "", string PPLCode = "")
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PPLCode", PPLCode } };
             IsEligibleForAbsherResponse returnParam = new IsEligibleForAbsherResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -428,7 +428,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
                 {
                     using (CheckEligibilitOperation activationOperation = new CheckEligibilitOperation())
                     {
-                        returnParam = activationOperation.IsEligibleForPostPaid();
+                        returnParam = activationOperation.IsEligibleForPostPaid(MSISDN, PPLCode);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "IsEligibleForPostpaid");
 

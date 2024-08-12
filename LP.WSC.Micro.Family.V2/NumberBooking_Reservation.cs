@@ -562,6 +562,11 @@ namespace LP.WSC.Micro.Family.V2
                 VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
                 //--------promo code list ----------------------
 
+                var childSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).Where(x => x.IsPlanPaid == false && x.ServicePaymentId == null && x.RegId == registration.ID).FirstOrDefault();
+                string childCode = childSelectedPlan != null ? childSelectedPlan.ProductCode : null;
+             //   string initialCode = productcodes != null && productcodes.Count() > 0 ? productcodes.Min() : "1";
+                string initialCode = (string)HttpClientContext.Get("Virgin-Brand").ToLower() == "virgin" ? "1" : "5";
+
                 List<PromoCode> promocods = db.PromoCode.ToList();
                 //----------------------------
                 Booked_Numbers booked_numbers = new Booked_Numbers();
@@ -576,7 +581,7 @@ namespace LP.WSC.Micro.Family.V2
                 booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
                 booked_numbers.VanityLevelId = vanityDetails == null ? 0 : vanityDetails.Id /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
                 booked_numbers.Language = lang;
-                booked_numbers.ProductCode = productcodes.FirstOrDefault();
+                booked_numbers.ProductCode = !string.IsNullOrEmpty(childCode) ? childCode : initialCode;
 
                 db.Booked_Numbers.Add(booked_numbers);
 

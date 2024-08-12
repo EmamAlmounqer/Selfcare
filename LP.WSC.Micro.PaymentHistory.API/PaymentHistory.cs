@@ -56,7 +56,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
         {
             var paymentgateway = new PaymentGateWayAPIs();
             Core.wsPaymentGateWay.PaymentTransaction[] PaymentHistory = paymentgateway.GetPaymentTransactionsAllStatusesWithDetails(creditCardIDs.ToArray(), uid, fromDate, toDate);
-            return PaymentHistory.Where(p => p.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed /*&& p.PaymentService != Core.wsPaymentGateWay.Services.PLAN_SUBSCRIPTION*/).ToArray();
+                     return PaymentHistory.Where(p => p.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed /*&& p.PaymentService != Core.wsPaymentGateWay.Services.PLAN_SUBSCRIPTION*/).ToArray();
         }
     }
 }
