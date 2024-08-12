@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Core.Utilites;
@@ -137,9 +138,22 @@ namespace LP.WSC.Micro.FraudManagement.API
                 ReportingChannel = 4;
             }
 
-            /* if (!ReportedMSISDN.StartsWith(COUNTRY_CODE))*/
-            ReportedMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportedMSISDN);
-            //if (!ReportingMSISDN.StartsWith(COUNTRY_CODE)) ReportingMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportingMSISDN);
+            if (!ReportedMSISDN.StartsWith(COUNTRY_CODE) && !ReportedMSISDN.StartsWith("+") && ChannelID.ToLower() == "web" && !ReportedMSISDN.StartsWith("00") )
+                ReportedMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportedMSISDN);
+
+            if (ChannelID.ToLower() == "web"&& ReportedMSISDN.StartsWith("+"))
+            {
+                // Remove the "+" by taking a substring starting from the 1st index
+                ReportedMSISDN = ReportedMSISDN.Substring(1);
+            }
+            else if (ChannelID.ToLower() == "web"&& ReportedMSISDN.StartsWith("00"))
+            {
+                // Remove the "00" by taking a substring starting from the 2nd index
+                ReportedMSISDN = ReportedMSISDN.Substring(2);
+            }
+
+             ReportedMSISDN= Regex.Replace(ReportedMSISDN, @"\s+", "");
+
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == ReportedMSISDN && p.Code == OTP && p.Status == 1);
             if (ChannelID.ToLower() == "web")
             {

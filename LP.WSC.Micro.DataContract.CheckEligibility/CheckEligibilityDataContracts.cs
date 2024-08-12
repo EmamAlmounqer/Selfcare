@@ -93,11 +93,49 @@ namespace LP.WSC.Micro.DataContract.CheckEligibility
     {
         [DataMember]
         public bool IsEligible { set; get; }
+
+
     }
 
     [Serializable]
     [DataContract]
-    public class TahaqoqRequest 
+    public class IsEligibleForPostpaidResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsEligible { set; get; }
+
+        [DataMember]
+        public bool NeedToUpdateCRMRecord { set; get; }
+
+
+        [DataMember]
+        public CRMINFO CRMINFO { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CRMINFO
+    {
+        [DataMember]
+        public string FirstName { set; get; }
+        [DataMember]
+        public string LastName { set; get; }
+        [DataMember]
+        public string DateOfBirth { set; get; }
+        [DataMember]
+        public string MaritalStatus { set; get; }
+        [DataMember]
+        public string Gender { set; get; }
+        [DataMember]
+        public string Residence { set; get; }
+    }
+
+
+
+
+    [Serializable]
+    [DataContract]
+    public class TahaqoqRequest
     {
         [DataMember]
         public string mobileNumber { set; get; }

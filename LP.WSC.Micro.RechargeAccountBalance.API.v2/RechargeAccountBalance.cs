@@ -247,14 +247,14 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             {
                                 oneTimeRechargeByCardLog.ServicePaymentId = obj.ID;
                                 db.SaveChanges();
-                                if (Convert.ToInt32(paymentresponse.Status) == 9 || Convert.ToInt32(paymentresponse.Status) == 14 || paymentresponse.Status== "CAPTURED")
+                                if (Convert.ToInt32(paymentresponse.Status) == 9 || Convert.ToInt32(paymentresponse.Status) == 14 || paymentresponse.Status == "CAPTURED")
                                 {
                                     paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
                                     //var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                     ModifyCustomerStatus(MSISDN);
-                                     responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, AmountWithVat, paymentresponse.OrderId /*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                                    responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, AmountWithVat, paymentresponse.OrderId /*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                     if (responseCode == 0 || responseCode == 15)//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
@@ -3342,7 +3342,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             return RemainingBalanceValue;
         }
 
-                public bool ModifyCustomerStatus(string MSISDN)
+        public bool ModifyCustomerStatus(string MSISDN)
         {
             #region Check nobill status
             IRestResponse response = null;

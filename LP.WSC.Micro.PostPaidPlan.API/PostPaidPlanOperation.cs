@@ -219,8 +219,11 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                             if (ODowngradeDetailsResponse != null)
                             {
-                                string dateFormat = "dd/MM/yyyy";
-                                DateTime effectiveDate = DateTime.ParseExact(ODowngradeDetailsResponse.EffectiveDate, dateFormat, CultureInfo.InvariantCulture);
+                                DateTime? effectiveDate = null;
+                                string dateFormat = "M/d/yyyy h:mm:ss tt";
+                                if (ODowngradeDetailsResponse.EffectiveDate != null)
+                                    effectiveDate = DateTime.ParseExact(ODowngradeDetailsResponse.EffectiveDate, dateFormat, CultureInfo.InvariantCulture);
+
                                 Result.Status = ODowngradeDetailsResponse.Status;
                                 Result.EffectiveDate = effectiveDate.ToWSCFormat();
                                 Result.PricePlanName = ODowngradeDetailsResponse.PricePlanName;
@@ -258,6 +261,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
         public booleanResult CancelDowngrade(string MSISDN)
         {
+            GetDowngradeDetailsResponse ODowngradeDetailsResponse = new GetDowngradeDetailsResponse();
             CancelDowngradeResponse OCancelDowngradeResponse = new CancelDowngradeResponse();
             booleanResult Result = new booleanResult();
             string Email = string.Empty;
@@ -275,19 +279,31 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                         Booked_Numbers userNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                         if (userNumber != null)
                         {
-                            OCancelDowngradeResponse = CRMWrapper.CancelDowngrade(new CancelDowngradeRequest() { TransactionNumber = MSISDN });
+                            ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
 
-                            if (OCancelDowngradeResponse.ErrorCode == "0")
+                            if (ODowngradeDetailsResponse.ID != null)
                             {
 
-                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                return Result;
+                                OCancelDowngradeResponse = CRMWrapper.CancelDowngrade(new CancelDowngradeRequest() { TransactionNumber = ODowngradeDetailsResponse.ID });
+
+                                if (OCancelDowngradeResponse.ErrorCode == "0" || OCancelDowngradeResponse.ResultValue == "Success")
+                                {
+
+                                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Result;
+                                }
+                                else
+                                {
+
+                                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                    return Result;
+                                }
                             }
                             else
                             {
-
-                                Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                Result.Response = (new ValidationMsg())[ResponseCode.ThereIsNoDowngradeRecourdforthatnumber].Result;
                                 return Result;
+
                             }
                         }
                         else
@@ -316,11 +332,17 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             ResultCode resultCode;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             decimal _planAdvancePaymentAmount = 0;
+            decimal Deffrantoldandnewbudel = 0;
+            GetSubscriptionDataResponse PostPaidCurrent = new GetSubscriptionDataResponse();
             ExchangePlanSummaryResponse Result = new ExchangePlanSummaryResponse();
             EvaluateCustomerResponse evaluateCustomerResponse = null;
+            decimal currentAdvancePaymentAmount = 0;
+            decimal nextplanprice = 0;
+            decimal currentplanprice = 0;
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             string lang = HttpClientContext.Get("Lang").ToLower();
             bool ispostpaid = false;
+            GetFullOutstandingAmountResponse OFullOutstandingAmountResponse = new GetFullOutstandingAmountResponse();
 
             if (regId != 0)
             {
@@ -355,6 +377,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                         if (ispostpaid)
                         {
+
                             evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = userid, MSISDN = MSISDN, PPLCode = PPLCode, TransactionType = 2 });
                             AllowedAction = evaluateCustomerResponse.AllowPPLUpgrade;
 
@@ -367,7 +390,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                         if (AllowedAction)
                         {
-                            GetSubscriptionDataResponse PostPaidCurrent = new GetSubscriptionDataResponse();
+
                             POPlanServices client = new POPlanServices();
 
                             PostPaidCurrent = CRMWrapper.GetSubscriptionDataByMSISDN(new GetSubscriptionDataRequest() { MSISDN = MSISDN });
@@ -380,13 +403,26 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             //---------------Plan Amount to pay (it is the deffrant bettwen old plan price and the new plan price) ----------------------------
                             if (ispostpaid)
                             {
-                                decimal currentplanprice = PredefinedPlanService.FirstOrDefault(x => x.Code == PostPaidCurrent.PricePlanCode).PlanPrice.NetCost;
-                                decimal nextplanprice = PredefinedPlanService.FirstOrDefault(x => x.Code == PPLCode).PlanPrice.NetCost;
-                                _planAdvancePaymentAmount = nextplanprice - currentplanprice;
+                                currentplanprice = PredefinedPlanService.FirstOrDefault(x => x.Code == PostPaidCurrent.PricePlanCode).PlanPrice.NetCost;
+                                nextplanprice = PredefinedPlanService.FirstOrDefault(x => x.Code == PPLCode).PlanPrice.NetCost;
+
+                                if (PostPaidCurrent.AdvancePaymentBalance < 0)
+                                    currentAdvancePaymentAmount = PostPaidCurrent.AdvancePaymentBalance * -1;
+                                else
+                                    currentAdvancePaymentAmount = PostPaidCurrent.AdvancePaymentBalance;
+
+                                if (evaluateCustomerResponse.AdvancePaymentAmount > currentAdvancePaymentAmount)
+                                    Deffrantoldandnewbudel = evaluateCustomerResponse.AdvancePaymentAmount - currentAdvancePaymentAmount;
+                                else
+                                    Deffrantoldandnewbudel = 0;
+
+
+
+
                             }
                             else
                             {
-                                _planAdvancePaymentAmount = PredefinedPlanService.FirstOrDefault(x => x.Code == PPLCode).PlanPrice.NetCost;
+                                Deffrantoldandnewbudel = evaluateCustomerResponse.AdvancePaymentAmount;
                             }
 
 
@@ -394,34 +430,79 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                         if (evaluateCustomerResponse != null && AllowedAction)
                         {
-                            Result.RankScoreSource = evaluateCustomerResponse.RankScoreSource;
-                            Result.AdvancePaymentAmount = evaluateCustomerResponse.AdvancePaymentAmount;
-                            Result.DepositAmount = evaluateCustomerResponse.DepositAmount;
-                            Result.IsEligible = AllowedAction;
-                            Result.PlanAdvancePaymentAmount = _planAdvancePaymentAmount;
-                            Result.VatValue = VatValue;
-                            Result.EligibilityCreditLimitAmount = 0;
-                            Result.PaymentAmount = (_planAdvancePaymentAmount + Result.DepositAmount);
-
-
-                            if (VatValue > 0)
-                                Result.TotalAmount = (_planAdvancePaymentAmount + Result.DepositAmount) * (1 + VatValue);
-                            else
-                                Result.TotalAmount = (_planAdvancePaymentAmount + Result.DepositAmount);
-
-                            if (evaluateCustomerResponse.AdvancePaymentAmount > Result.TotalAmount)
-                                Result.RemainingAdvancepayment = evaluateCustomerResponse.AdvancePaymentAmount - Result.TotalAmount;
-
-                            if (evaluateCustomerResponse.AdvancePaymentAmount > 0 && (Result.TotalAmount > evaluateCustomerResponse.AdvancePaymentAmount))
-                                Result.TotalAmount = Result.TotalAmount - evaluateCustomerResponse.AdvancePaymentAmount;
-                            else
-                                Result.TotalAmount = evaluateCustomerResponse.AdvancePaymentAmount - Result.TotalAmount;
-
-                            if (evaluateCustomerResponse.AdvancePaymentAmount > Result.TotalAmount)
+                            if (ispostpaid)
                             {
+                                Result.RankScoreSource = evaluateCustomerResponse.RankScoreSource;
+                                Result.AdvancePaymentAmount = currentAdvancePaymentAmount;
+                                Result.DepositAmount = evaluateCustomerResponse.DepositAmount;
+                                Result.IsEligible = AllowedAction;
+                                Result.PlanAdvancePaymentAmount = evaluateCustomerResponse.AdvancePaymentAmount == 0 ? nextplanprice : evaluateCustomerResponse.AdvancePaymentAmount;
+                                Result.VatValue = VatValue;
+                                Result.EligibilityCreditLimitAmount = 0;
+                                Result.PaymentAmount = Deffrantoldandnewbudel;
 
-                                Result.TotalAmount = 0;
+                                if (VatValue > 0)
+                                    Result.TotalAmount = evaluateCustomerResponse.AdvancePaymentAmount;//(Deffrantoldandnewbudel + Result.DepositAmount) * (1 + VatValue);
+                                else
+                                    Result.TotalAmount = evaluateCustomerResponse.AdvancePaymentAmount; //(Deffrantoldandnewbudel + Result.DepositAmount);
+
+
+                                Result.RemainingAdvancepayment = currentAdvancePaymentAmount;
+
+                                Result.OldbundlePrice = currentplanprice;
+                                Result.NewbundlePrice = nextplanprice;
+
+                                //if (currentplanprice < nextplanprice)
+                                //{
+                                //    OFullOutstandingAmountResponse = CRMWrapper.FullOutstandingAmount(new GetFullOutstandingAmountRequest() { MSISDN = MSISDN });
+
+                                //    if (OFullOutstandingAmountResponse.FullOutstandingAmount != 0)
+                                //        Result.TotalAmountWithUnpaidBills = OFullOutstandingAmountResponse.FullOutstandingAmount + Result.TotalAmount;
+                                //}
                             }
+                            else
+                            {
+                                Result.RankScoreSource = evaluateCustomerResponse.RankScoreSource;
+                                Result.AdvancePaymentAmount = evaluateCustomerResponse.AdvancePaymentAmount;
+                                Result.DepositAmount = evaluateCustomerResponse.DepositAmount;
+                                Result.IsEligible = AllowedAction;
+                                Result.PlanAdvancePaymentAmount = evaluateCustomerResponse.AdvancePaymentAmount;
+                                Result.VatValue = VatValue;
+                                Result.EligibilityCreditLimitAmount = 0;
+                                Result.PaymentAmount = evaluateCustomerResponse.AdvancePaymentAmount;
+
+                                Result.TotalAmount = evaluateCustomerResponse.AdvancePaymentAmount;
+
+                                Result.RemainingAdvancepayment = 0;
+
+                                Result.OldbundlePrice = currentplanprice;
+                                Result.NewbundlePrice = evaluateCustomerResponse.AdvancePaymentAmount;
+                            }
+
+
+
+
+
+
+
+                            //if (VatValue > 0)
+                            //    Result.TotalAmount = (_planAdvancePaymentAmount + Result.DepositAmount) * (1 + VatValue);
+                            //else
+                            //    Result.TotalAmount = (_planAdvancePaymentAmount + Result.DepositAmount);
+
+                            //if (evaluateCustomerResponse.AdvancePaymentAmount > Result.TotalAmount)
+                            //    Result.RemainingAdvancepayment = evaluateCustomerResponse.AdvancePaymentAmount - Result.TotalAmount;
+
+                            //if (evaluateCustomerResponse.AdvancePaymentAmount > 0 && (Result.TotalAmount > evaluateCustomerResponse.AdvancePaymentAmount))
+                            //    Result.TotalAmount = Result.TotalAmount - evaluateCustomerResponse.AdvancePaymentAmount;
+                            //else
+                            //    Result.TotalAmount = evaluateCustomerResponse.AdvancePaymentAmount - Result.TotalAmount;
+
+                            //if (evaluateCustomerResponse.AdvancePaymentAmount > Result.TotalAmount)
+                            //{
+
+                            //    Result.TotalAmount = 0;
+                            //}
 
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Result;
@@ -450,8 +531,11 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             }
         }
 
+       
+
         public booleanResult OfflineExchangePlanPayment(string MSISDN, decimal amount, decimal AdvancedPaymentAmount, decimal DepositAmount, int PaymentMethodId, string PPLCode)
         {
+
             bool result = false;
             string ChannelID = "Web";
             string comment = null;
@@ -462,6 +546,9 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             {
                 userIp = HttpContext.Current.Items["UserIP"].ToString();
             }
+
+            GetDowngradeDetailsResponse ODowngradeDetailsResponse = new GetDowngradeDetailsResponse();
+            CancelDowngradeResponse OCancelDowngradeResponse = new CancelDowngradeResponse();
 
             SubscribtionData subscribtionDetails;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -613,6 +700,17 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                     bool isvanity = false;
+
+                                    ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
+
+                                    if (ODowngradeDetailsResponse.ID != null)
+                                    {
+
+                                        OCancelDowngradeResponse = CRMWrapper.CancelDowngrade(new CancelDowngradeRequest() { TransactionNumber = ODowngradeDetailsResponse.ID });
+
+                                    }
+
+
                                     if (bookednumber.VanityLevelId > 0)
                                         isvanity = true;
                                     ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
@@ -738,6 +836,19 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                     bool isvanity = false;
+
+
+                                   
+
+
+                                    ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
+
+                                    if (ODowngradeDetailsResponse.ID != null)
+                                    {
+
+                                        OCancelDowngradeResponse = CRMWrapper.CancelDowngrade(new CancelDowngradeRequest() { TransactionNumber = ODowngradeDetailsResponse.ID });
+
+                                    }
                                     if (bookednumber.VanityLevelId > 0)
                                         isvanity = true;
                                     ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
@@ -1276,6 +1387,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
         public bool ConfirmExchangePlanPayment(int paymentTransactionId, string orderID, ePaymentStatus status, string PPLCode, int AdvancedPaymentAmount, int DepositAmount, string MSISDN, bool SkipPayment, out int responseCode)
         {
+            GetDowngradeDetailsResponse ODowngradeDetailsResponse = new GetDowngradeDetailsResponse();
+            CancelDowngradeResponse OCancelDowngradeResponse = new CancelDowngradeResponse();
             MigrateResponse ExchangePricePlanRequest = new MigrateResponse();
 
             bool result = false;
@@ -1291,6 +1404,15 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                         Booked_Numbers vanityid = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                         if (vanityid != null)
                         {
+                            ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
+
+                            if (ODowngradeDetailsResponse.ID != null)
+                            {
+
+                                OCancelDowngradeResponse = CRMWrapper.CancelDowngrade(new CancelDowngradeRequest() { TransactionNumber = ODowngradeDetailsResponse.ID });
+
+
+                            }
                             bool isvanity = false;
                             if (vanityid.VanityLevelId > 0)
                                 isvanity = true;
@@ -1361,6 +1483,15 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     comment = "ApplePay;" + servicepayment.PAYID;
                                 }
 
+                                ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
+
+                                if (ODowngradeDetailsResponse.ID != null)
+                                {
+
+                                    OCancelDowngradeResponse = CRMWrapper.CancelDowngrade(new CancelDowngradeRequest() { TransactionNumber = ODowngradeDetailsResponse.ID });
+
+
+                                }
                                 bool isvanity = false;
                                 if (servicepayment.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == servicepayment.MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1).VanityLevelId > 0)
                                     isvanity = true;
@@ -1438,6 +1569,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
                 userIp = HttpContext.Current.Items["UserIP"].ToString();
             }
+            GetDowngradeDetailsResponse ODowngradeDetailsResponse = new GetDowngradeDetailsResponse();
+            CancelDowngradeResponse OCancelDowngradeResponse = new CancelDowngradeResponse();
             if (!string.IsNullOrEmpty(emailAddresss))
             {
                 using (var db = new WSCEntities())
@@ -1564,6 +1697,15 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                             if (ConfirmExchangePlanPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, PPLCode, Convert.ToInt32(AdvancedPaymentAmount), Convert.ToInt32(DepositAmount), null, false, out responseCode))
                             {
+                                ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
+
+                                if (ODowngradeDetailsResponse.ID != null)
+                                {
+
+                                    OCancelDowngradeResponse = CRMWrapper.CancelDowngrade(new CancelDowngradeRequest() { TransactionNumber = ODowngradeDetailsResponse.ID });
+
+
+                                }
                                 bool isvanity = false;
                                 if (bookednumber.VanityLevelId > 0)
                                     isvanity = true;
@@ -1696,6 +1838,15 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             //return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
                             if (ConfirmExchangePlanPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, PPLCode, Convert.ToInt32(AdvancedPaymentAmount), Convert.ToInt32(DepositAmount), null, false, out responseCode))
                             {
+                                ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
+
+                                if (ODowngradeDetailsResponse.ID != null)
+                                {
+
+                                    OCancelDowngradeResponse = CRMWrapper.CancelDowngrade(new CancelDowngradeRequest() { TransactionNumber = ODowngradeDetailsResponse.ID });
+
+
+                                }
                                 bool isvanity = false;
                                 if (bookednumber.VanityLevelId > 0)
                                     isvanity = true;

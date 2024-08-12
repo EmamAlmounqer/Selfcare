@@ -670,7 +670,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             try
                             {
 
-                                db.SaveChanges();
+                               
                                 //if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
                                 //{
 
@@ -1026,7 +1026,6 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
 
         }
 
-
         public bool ConfirmOneTimeRecharge(int paymentTransactionId, string orderID, ePaymentStatus status, out int responseCode)
         {
             UpdateOOBUAResponse updateOOBUAResponse = new UpdateOOBUAResponse();
@@ -1291,12 +1290,12 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
 
                             if (ConfirmOneTimeRecharge(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, out responseCode))
                             {
-                                updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = amount, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), PaymentMethod = 3 });
-                                if (updateOOBUAResponse.ErrorCode != "0")//  "0" Success reponce from nobil
-                                {
-                                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
-                                    return Result;
-                                }
+                                //updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = amount, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), PaymentMethod = 3 });
+                                //if (updateOOBUAResponse.ErrorCode != "0")//  "0" Success reponce from nobil
+                                //{
+                                //    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                //    return Result;
+                                //}
                                 RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
                                 RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
                                 PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
@@ -1419,12 +1418,12 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             //return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
                             if (ConfirmOneTimeRecharge(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, out responseCode))
                             {
-                                updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = amount, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), PaymentMethod = 3 });
-                                if (updateOOBUAResponse.ErrorCode != "0")//  "0" Success reponce from nobil
-                                {
-                                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
-                                    return Result;
-                                }
+                               //// updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = amount, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), PaymentMethod = 3 });
+                               // if (updateOOBUAResponse.ErrorCode != "0")//  "0" Success reponce from nobil
+                               // {
+                               //     Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                               //     return Result;
+                               // }
                                 RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
                                 RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
                                 PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));

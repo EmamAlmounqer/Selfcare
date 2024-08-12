@@ -250,10 +250,6 @@
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>
     </ProjectReference>
-    <ProjectReference Include="..\SocialMediaProxy\SocialMediaProxy\SocialMediaProxy.csproj">
-      <Project>{6b1a770d-759e-40a9-9b27-9a8d35dcafc7}</Project>
-      <Name>SocialMediaProxy</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />

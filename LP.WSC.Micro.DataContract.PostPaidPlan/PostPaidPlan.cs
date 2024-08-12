@@ -60,6 +60,32 @@ namespace LP.WSC.Micro.DataContract.PostPaidPlan
         [DataMember]
         public decimal RemainingAdvancepayment { get; set; }
 
+        [DataMember]
+        public decimal NewbundlePrice { get; set; }
+
+        [DataMember]
+        public decimal OldbundlePrice { get; set; }
+
+        //[DataMember]
+        //public decimal TotalAmountWithUnpaidBills { get; set; }
+
+
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class FullOutstandingAmountResponse : ReturnResponse
+    {
+        [DataMember]
+        public decimal FullOutstandingAmount { get; set; }
+        [DataMember]
+        public decimal BilledAmount { get; set; }
+        [DataMember]
+        public decimal UnbilledAmounts { get; set; }
+        [DataMember]
+        public decimal OutOfBundleUsage { get; set; }
 
 
 

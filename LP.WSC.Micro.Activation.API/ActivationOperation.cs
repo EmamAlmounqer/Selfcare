@@ -954,10 +954,15 @@ namespace LP.WSC.Micro.Activation.API
                                             if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                                             else language = ActivationService.EngineLanguage.Local;
                                             absherToken = CheckIdentity.AbsherToken;
-                                            if (postpaidproducts.Contains(UserCommitNumber.ProductCode))
+                                            if (postpaidproducts.Contains(UserCommitNumber.ProductCode) && UserCommitNumber.ProductCode == "10")
                                             {
                                                 ratePlan = "postpaid";
                                             }
+                                            else
+                                            {
+                                                ratePlan = "prepaid";
+                                            }
+
                                             var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
                                             {
                                                 Email = UserRegistrationDetails.Email,

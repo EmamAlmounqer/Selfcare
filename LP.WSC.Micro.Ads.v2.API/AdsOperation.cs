@@ -162,10 +162,13 @@ namespace LP.WSC.Micro.Ads.v2.API
                 List<PromoCode> promocode = db.PromoCode.ToList();
                 List<PromoForLater> promoForLater = db.PromoForLater.Where(x => x.RegID == RegId && x.IsReserved == true).ToList();
                 //-----------------------------------------------------------------------------------------------
-                using (POPlanServices POclient = new POPlanServices())
+                if (!postpaidproducts.Contains(number.ProductCode))
                 {
-                    CurrentsServices = POclient.GetCustomerSubscriptionInfo(MSISDN, out SREresultCode);
-                    serviceId = CurrentsServices.CustomerServices.Where(y => y.ServiceChargingType == eServiceChargingType.RenewableBundle).Select(x => x.CurrentServiceID).ToList();
+                    using (POPlanServices POclient = new POPlanServices())
+                    {
+                        CurrentsServices = POclient.GetCustomerSubscriptionInfo(MSISDN, out SREresultCode);
+                        serviceId = CurrentsServices.CustomerServices.Where(y => y.ServiceChargingType == eServiceChargingType.RenewableBundle).Select(x => x.CurrentServiceID).ToList();
+                    }
                 }
                 if (IsKuwait)
                 {
@@ -332,6 +335,8 @@ namespace LP.WSC.Micro.Ads.v2.API
                 //{
                 if (ads != null && ads.Count >= 1)
                 {
+                    var customerAgeRangeSubRegIds = db.CustomerAgeRange.Where(x => x.MainRegId == RegId).Select(x=>x.SubRegId).ToList();
+                    var redeemedPromotion = db.RedeemedPromotion.Where(x => customerAgeRangeSubRegIds.Contains(x.RegID)).ToList();
                     foreach (PromotionalAds ad in ads)
                     {
                         promotion = null;
@@ -393,7 +398,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                                     }
 
                                 }
-                                else
+                                else if ((redeemedPromotion.Count == 0 && ad.PromoNature == "5G") || ad.PromoNature != "5G")
                                 {
 
                                     using (new OperationContextScope(client.InnerChannel))
@@ -402,6 +407,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                                         promotion = client.EvaluatePromotion(productCode, ad.PromotionId.Value, ad.PluginCode, MSISDN, serviceId.ToArray(), promotionDetails);
                                     }
                                 }
+                                
                                 if (promotion == null || (promotion != null && !promotion.IsAllowed))
                                     continue;
 
@@ -451,7 +457,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                                 continue;
                             }
 
-                            if ((ad.Action == "DataShare" && CurrentsServices.CustomerServices.Any(x => x.ServiceChargingType == eServiceChargingType.PAYG)))
+                            if ((ad.Action == "DataShare" && CurrentsServices !=null && CurrentsServices.CustomerServices.Any(x => x.ServiceChargingType == eServiceChargingType.PAYG)))
                             {
                                 continue;
                             }

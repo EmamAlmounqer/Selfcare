@@ -171,5 +171,14 @@ namespace LP.WSC.Micro.DataContract.PostPaidBillManagment
         public decimal UnbilledAmounts { get; set; }
         [DataMember]
         public decimal OutOfBundleUsage { get; set; }
+        [DataMember]
+        public string BillStartDate { get; set; }
+        [DataMember]
+        public string BillEndtDate { get; set; }
+    }
+    [DataContract]
+    [Serializable]
+    public class AutomaticBillFromCardResponse : ReturnResponse
+    {
     }
 }

@@ -13,8 +13,8 @@ namespace LP.WSC.Micro.EvaluateCustomer.API.Controllers
     public class EvaluateCustomerController : ApiController
     {
         [HttpGet]
-        [BasicAuthentication]
-        public async Task<ScoringResponse> Scoring(string CustomerID)
+        //[BasicAuthentication]
+        public async Task<ScoringResponse> Scoring(string CustomerID, int idType,/*decimal amount,int productType,*/ string idExpiryDate, string firstName, string secondName, string familyName, int gender, string dateOfBirth, int nationality, int maritalStatus)
         {
             ScoringResponse returnParam = new ScoringResponse();
             returnParam.responseResult = new ResponseResult();
@@ -22,12 +22,12 @@ namespace LP.WSC.Micro.EvaluateCustomer.API.Controllers
             try
             {
                 EvaluateCustomerOperation evaluateCustomerOperation = new EvaluateCustomerOperation();
-
-                returnParam =await evaluateCustomerOperation.Scoring(CustomerID);
+                returnParam = await evaluateCustomerOperation.Scoring(CustomerID, idType,/*amount, productType,*/ idExpiryDate, firstName, secondName, familyName, gender, dateOfBirth, nationality, maritalStatus);
                 Logging.Log(CustomerID, returnParam,null);
             }
             catch (Exception ex)
             {
+                returnParam.responseResult.ErrorMessage = ex.Message;
                 Logging.Log(CustomerID,null, ex);
             }
 

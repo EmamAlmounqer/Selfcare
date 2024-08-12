@@ -45,6 +45,9 @@ namespace LP.WSC.Micro.Login.API
         private bool UpdateCRMLANG = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UpdateCRMLANG"]);
         private bool UpdateNobillLANG = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UpdateNobillLANG"]);
         private List<int> productCodefor5G = System.Configuration.ConfigurationManager.AppSettings["productCodefor5G"].ToIntegerList();
+        private List<string> postpaidproducts = System.Configuration.ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+
+
 
 
 
@@ -410,8 +413,25 @@ namespace LP.WSC.Micro.Login.API
                         {
                             UserProfileData.RefererCode = null;//user?.PromoCode?.Code;
                         }
+                        string Activaebookednumber = null;
+                        if (user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary == true) != null)
+                            Activaebookednumber = user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber ;
+                        if (Activaebookednumber != null)
+                        {
+                            bool ispostpaid = false;
+                            string subscriptionType = null;
+                            string value;
+                            string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(Activaebookednumber, out subscriptionType);
 
-                        if (user.CustomerEligibililtyID != null && user.CustomerEligibililtyID != 0 && user.CustomerEligibililty != null)
+                            int PropertyValue = NobillCustomerDetails.GetPropertyValue(Activaebookednumber, "ProductCode", out value);
+                            if (value != null)
+                                if (postpaidproducts.Contains(value))
+                                    ispostpaid = true;
+
+
+                            Response.IdNumber = getUserIdNumber(Activaebookednumber, ispostpaid, HttpClientContext.Get("Lang").ToLower());
+                        }
+                        else if (user.CustomerEligibililtyID != null && user.CustomerEligibililty.IDNumber != null)
                             Response.IdNumber = user.CustomerEligibililty.IDNumber;
                         else
                             Response.IdNumber = null;
@@ -580,7 +600,7 @@ namespace LP.WSC.Micro.Login.API
                     Response.loginStatus = LoginStatus.WrongOTPORExpired;
                     return Response;
                 }
-                var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).OrderByDescending(x=>x.DateTime).FirstOrDefault();
+                var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).OrderByDescending(x => x.DateTime).FirstOrDefault();
 
                 //-------------------------------------------------------
                 if (user != null)
@@ -739,6 +759,29 @@ namespace LP.WSC.Micro.Login.API
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
                             ClientContext.Instance = new APISession();
+
+                        string Activaebookednumber = user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber ?? null;
+                        if (Activaebookednumber != null)
+                        {
+                            bool ispostpaid = false;
+                            string subscriptionType = null;
+                            string value;
+                            string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(Activaebookednumber, out subscriptionType);
+
+                            int PropertyValue = NobillCustomerDetails.GetPropertyValue(Activaebookednumber, "ProductCode", out value);
+                            if (value != null)
+                                if (postpaidproducts.Contains(value))
+                                    ispostpaid = true;
+
+
+                            Response.IdNumber = getUserIdNumber(Activaebookednumber, ispostpaid, HttpClientContext.Get("Lang").ToLower());
+                        }
+                        else if (user.CustomerEligibililtyID != null && user.CustomerEligibililty.IDNumber != null)
+                            Response.IdNumber = user.CustomerEligibililty.IDNumber;
+                        else
+                            Response.IdNumber = null;
+
+
                         //-------------------ADD New Changes for to check if it is a app login -----------------------------
 
                         if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
@@ -929,7 +972,8 @@ namespace LP.WSC.Micro.Login.API
             logindata.Profile = userdata;
             logindata.Profile.UID = GetRegId(Email);
             logindata.SessionID = logindata.ValidationResponse.SessionID;
-            logindata.IdNumber= logindata.ValidationResponse.IdNumber;
+            logindata.IdNumber = logindata.ValidationResponse.IdNumber;
+
 
 
             string channelId = (string)HttpClientContext.Get("ChannelID") ?? "Web";
@@ -1991,6 +2035,7 @@ namespace LP.WSC.Micro.Login.API
             logindata.Profile.UID = GetRegId(Email);
             logindata.SessionID = logindata.ValidationResponse.SessionID;
             string channelId = (string)HttpClientContext.Get("ChannelID") ?? "Web";
+            logindata.IdNumber = logindata.ValidationResponse.IdNumber;
             if (logindata.ValidationResponse.loginStatus == LoginStatus.EmailAddressNotVerfied)
             {
                 var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
@@ -2147,6 +2192,62 @@ namespace LP.WSC.Micro.Login.API
                     return logindata;
                 }
             }
+        }
+
+
+        public string getUserIdNumber(string MSISDN, bool ispostpaid, string lang)
+        {
+            ActivationService.EngineLanguage language;
+            SubscribtionData subscribtionDetails = null;
+            int result = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+
+            if (result == 0)
+            {
+                string accountNumber = subscribtionDetails.account_number;
+                using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                {
+                    try
+                    {
+                        ActivationService.ActivationSubscriptionType _SubscriptionType;
+
+                        if (ispostpaid)
+                            _SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid;
+                        else
+                            _SubscriptionType = ActivationService.ActivationSubscriptionType.Prepaid;
+
+                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                        client.ClientCredentials.UserName.UserName = _activationUsername;
+                        client.ClientCredentials.UserName.Password = _activationPassword;
+
+                        if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
+                        else language = ActivationService.EngineLanguage.Local;
+                        var checkEligibilityServiceRequest = new ActivationService.CheckEligibilityServiceByMSISDNRequest
+                        {
+                            MSISDN = MSISDN,
+                            NobillAccountNumber = accountNumber,
+                            SubscriptionType = _SubscriptionType,
+                            Language = language
+                        };
+                        ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityResponse = client.CheckEligibilityServiceByMSISDN(checkEligibilityServiceRequest);
+
+                        if (CheckEligibilityResponse != null && CheckEligibilityResponse.IsEligible)
+                            return CheckEligibilityResponse.IDNumber;
+                        else
+                            return null;
+
+                    }
+                    catch (Exception ex)
+                    {
+                        return null;
+                    }
+
+
+                }
+
+            }
+            else
+                return null;
         }
 
         //private static void Register(string LoginId, WSCAPISession WSCAPISession, string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial)

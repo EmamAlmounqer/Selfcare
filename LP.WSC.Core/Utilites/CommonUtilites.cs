@@ -14,6 +14,7 @@ using LP.WSC.DataContracts;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using Mandrill;
+using Newtonsoft.Json.Linq;
 using SocialMediaProxy;
 using System;
 using System.Collections.Generic;
@@ -2666,9 +2667,9 @@ namespace LP.WSC.Core.Utilites
                                             flowStatusFlags.Add(item.FlagsName, false);
                                         break;
                                     }
-                                    else
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                    break;
+                                    //else
+                                    //    flowStatusFlags.Add(item.FlagsName, false);
+                                    //break;
 
                                 }
 
