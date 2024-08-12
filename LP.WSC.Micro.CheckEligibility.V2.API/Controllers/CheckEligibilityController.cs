@@ -8,6 +8,7 @@ using System.ServiceModel;
 using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.CheckEligibility;
+using LP.WSC.DataAccess;
 
 namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
 {
@@ -20,7 +21,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
         #endregion
         [Route("CheckEligibility")]
         [HttpPost]
-        public CheckEligibilityV2Response CheckEligibilityV2(string IDNumber, string IDType, string NationalityID, string CityId, string ContactNumber)
+        public CheckEligibilityV2Response CheckEligibilityV2(string IDNumber, string IDType, string NationalityID, string CityId, string ContactNumber )
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "IDNumber", IDNumber }, { "IDType", IDType }, { "NationalityID", NationalityID }, { "CityId", CityId }, { "ContactNumber", ContactNumber } };
@@ -416,11 +417,11 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
         #endregion
         [Route("IsEligibleForPostpaid")]
         [HttpPost]
-        public IsEligibleForAbsherResponse IsEligibleForPostpaid(string MSISDN = "", string PPLCode = "")
+        public IsEligibleForPostpaidResponse IsEligibleForPostpaid(string MSISDN = "", string PPLCode = "", string FirstName = null, string LastName = null, string DateOfBirth = null, string MaritalStatus = null, string Gender = null, string Residence = null,  string Nationality = null , string PhoneNumber = null )
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN" , MSISDN },{ "PPLCode" , PPLCode } };
-            IsEligibleForAbsherResponse returnParam = new IsEligibleForAbsherResponse();
+            var param = new Dictionary<string, object> { { "MSISDN" , MSISDN },{ "PPLCode" , PPLCode },{ "FirstName" , FirstName } ,{ "LastName", LastName }, { "DateOfBirth", DateOfBirth },{ "MaritalStatus", MaritalStatus }, { "Gender", Gender }, { "Residence", Residence }, { "Nationality", Nationality }, { "PhoneNumber", PhoneNumber } };
+            IsEligibleForPostpaidResponse returnParam = new IsEligibleForPostpaidResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {

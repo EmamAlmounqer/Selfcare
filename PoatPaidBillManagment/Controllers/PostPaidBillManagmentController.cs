@@ -11,6 +11,7 @@ using VMSA.Common.AuditLog;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Micro.DataContract.PostPaidBillManagment;
 using LP.WSC.Core.SessionsManagement;
+using System.IO;
 
 namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
 {
@@ -113,89 +114,53 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
             }
         }
 
-
-        [APIResponse(-7302, "Invalid InvoiceNo.")]
-        [APIResponse(-27, "Please call login first.")]
         [Route("DownloadBillInvoice")]
         [HttpGet]
-        public SCDownloadBillInvoiceResponse DownloadBillInvoice(string InvoiceNo)
+        public IHttpActionResult DownloadBillInvoice(string InvoiceNo)
         {
-            var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "InvoiceNo", InvoiceNo } };
+            // Ensure that `UsageSummaryName` is defined and assigned correctly.
+            string UsageSummaryName = "Invoice.pdf";
 
-            SCDownloadBillInvoiceResponse returnParam = new SCDownloadBillInvoiceResponse();
-            WebAPIResponse faildresponse;
-            using (Audit audit = new Audit(param, () => returnParam))
+            DownloadBillInvoiceResponse downloadBillInvoiceResponse = new DownloadBillInvoiceResponse();
+            SCDownloadBillInvoiceResponse result = new SCDownloadBillInvoiceResponse();
+
+
+            downloadBillInvoiceResponse = CRMWrapper.DownloadBillInvoice(new DownloadBillInvoiceRequest() { InvoiceNo = InvoiceNo });
+
+            var dataStream = downloadBillInvoiceResponse.FileByteArray;
+            MemoryStream memoryStream = new MemoryStream(dataStream);
+
+            // Ensure that `Request` is accessible and properly passed to the custom IHttpActionResult
+            return new eDownloadBill(memoryStream, this.Request, UsageSummaryName);
+        }
+
+        public class eDownloadBill : IHttpActionResult
+        {
+            MemoryStream bookStuff;
+            string PdfFileName;
+            HttpRequestMessage httpRequestMessage;
+            HttpResponseMessage httpResponseMessage;
+
+            public eDownloadBill(MemoryStream data, HttpRequestMessage request, string filename)
             {
-                try
-                {
-                    using (PostPaidBillManagmentOperation opration = new PostPaidBillManagmentOperation())
-                    {
+                bookStuff = data ?? throw new ArgumentNullException(nameof(data)); // Ensure data is not null
+                httpRequestMessage = request ?? throw new ArgumentNullException(nameof(request)); // Ensure request is not null
+                PdfFileName = filename ?? throw new ArgumentNullException(nameof(filename)); // Ensure filename is not null
+            }
 
-                        returnParam = opration.DownloadBillInvoice(InvoiceNo);
-                        outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "DownloadBillInvoice");
-
-                    }
-                }
-                catch (FaultException ex)
+            public System.Threading.Tasks.Task<HttpResponseMessage> ExecuteAsync(System.Threading.CancellationToken cancellationToken)
+            {
+                httpResponseMessage = httpRequestMessage.CreateResponse(HttpStatusCode.OK);
+                httpResponseMessage.Content = new StreamContent(bookStuff);
+                httpResponseMessage.Content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment")
                 {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                }
-                catch (SessionTimeOutException stoe)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-                }
-                catch (UnAuthorizedException e)
-                {
-                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-                }
-                catch (LoginIdExpireException)
-                {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-                }
-                catch (Exception ex)
-                {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                }
-
-                if (returnParam.Response.IsSuccess)
-                {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return SendResponse(returnParam, HttpStatusCode.OK);
-                }
-                else
-                {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                    return returnParam;
-                }
+                    FileName = PdfFileName
+                };
+                httpResponseMessage.Content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/pdf");
+                return System.Threading.Tasks.Task.FromResult(httpResponseMessage);
             }
         }
+
 
         [APIResponse(-8002, "Invalid MSISDN.")]
         [APIResponse(-27, "Please call login first.")]
@@ -216,40 +181,10 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
                     {
 
                         returnParam = opration.InvoicesList(MSISDN, NumberOfRecords);
-                        //                    returnParam.InvoicesList = new List<DataContract.PostPaidBillManagment.InvoiceDetails>
-                        //{
-                        //    new DataContract.PostPaidBillManagment.InvoiceDetails
-                        //    {
-                        //        Month = "January",
-                        //        BillDate = "2024-01-15",
-                        //        BillDueDate = "2024-01-31",
-                        //        BillAmount = 150.50m,
-                        //        Status = "Paid",
-                        //        InvoiceNo = "INV2024001"
-                        //    },
-                        //    new DataContract.PostPaidBillManagment.InvoiceDetails
-                        //    {
-                        //        Month = "February",
-                        //        BillDate = "2024-02-15",
-                        //        BillDueDate = "2024-02-28",
-                        //        BillAmount = 180.25m,
-                        //        Status = "Pending",
-                        //        InvoiceNo = "INV2024002"
-                        //    },
-                        //    new DataContract.PostPaidBillManagment.InvoiceDetails
-                        //    {
-                        //        Month = "March",
-                        //        BillDate = "2024-03-15",
-                        //        BillDueDate = "2024-03-31",
-                        //        BillAmount = 200.75m,
-                        //        Status = "Paid",
-                        //        InvoiceNo = "INV2024003"
-                        //    }
-                        //};
+                       
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "InvoicesList");
-                        //returnParam.Response.Code = 8;
-                        //return returnParam;
+                       
 
                     }
                 }
@@ -531,8 +466,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
                         returnParam = opration.OnlineBillPaymentApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, amount, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "OnlineOneOffApplePay");
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                       
 
                     }
                 }
@@ -612,7 +546,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
 
                     using (PostPaidBillManagmentOperation opration = new PostPaidBillManagmentOperation())
                     {
-                        returnParam = opration.OnlineBillPayment(MSISDN, Amount,  CustomerName, skipPendingPaymentCheck, SaveCard, Alias, CVV);
+                        returnParam = opration.OnlineBillPayment(MSISDN, Amount, CustomerName, skipPendingPaymentCheck, SaveCard, Alias, CVV);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "OnlineBillPayment");
                         //returnParam.Status = "2";
@@ -864,6 +798,339 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
 
         }
 
+        //[Route("AutomaticBillfromCardForFailed")]
+        //[HttpGet]
+        //public AutomaticBillFromCardResponse AutomaticBillFromCard(string MSISDN,decimal Amount)
+        //{
+        //    //shadi Change
+        //    var outParam = new Dictionary<string, object>();
+        //    var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
 
+        //    AutomaticBillFromCardResponse returnParam = new AutomaticBillFromCardResponse();
+        //    WebAPIResponse faildresponse;
+
+        //    using (Audit audit = new Audit(param, () => returnParam))
+        //    {
+        //        try
+        //        {
+        //            using (PostPaidBillManagmentOperation opration = new PostPaidBillManagmentOperation())
+        //            {
+        //                int responseCode;
+        //                returnParam = opration.AutomaticBillFromCard(MSISDN, Amount,out responseCode);
+        //                outParam.Add("returnParam", returnParam);
+        //                audit.NotifyOutputParameters(outParam, "", "AutomaticBillfromCardForFailed");
+        //                // return returnParam;
+        //            }
+        //        }
+        //        catch (FaultException ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = ex.Message;
+        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+        //        }
+        //        catch (SessionTimeOutException stoe)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+        //        }
+        //        catch (UnAuthorizedException e)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+        //        }
+        //        catch (LoginIdExpireException)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //        }
+
+        //        if (returnParam.Response.Code == 8)
+        //            return SendResponse(returnParam, HttpStatusCode.OK);
+        //        else
+        //        {
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+        //            return returnParam;
+        //        }
+        //    }
+        //}
+
+
+
+
+
+
+        //----------------Web bill Paymnet process------------
+       
+        
+        [Route("OnlineBillPaymentApplePayForWeb")]
+        [HttpPost]
+        public booleanResult OnlineBillPaymentApplePayForWeb(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal amount, string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "apple_data", apple_data }, { "apple_signature", apple_signature }, { "apple_transactionId", apple_transactionId }, { "apple_ephemeralPublicKey", apple_ephemeralPublicKey }, { "apple_publicKeyHash", apple_publicKeyHash }, { "apple_displayName", apple_displayName }, { "apple_network", apple_network }, { "apple_type", apple_type }, { "Apple_ApplicationData", Apple_ApplicationData }, { "amount", amount }, { "MSISDN", MSISDN } };
+
+            booleanResult returnParam = new booleanResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (PostPaidBillManagmentOperation opration = new PostPaidBillManagmentOperation())
+                    {
+
+                        returnParam = opration.OnlineBillPaymentApplePayForweb(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, amount, MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "OnlineBillPaymentApplePayForWeb");
+                      
+
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.IsSuccess)
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                }
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+
+        [Route("OnlineBillPaymentForWeb")]
+        [HttpPost]
+        public PaymentOneTimeResults OnlineBillPaymentForWeb(string MSISDN, decimal Amount,   string Alias )
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", Amount }, { "Alias", Alias }  };
+
+            PaymentOneTimeResults returnParam = new PaymentOneTimeResults();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+
+                    using (PostPaidBillManagmentOperation opration = new PostPaidBillManagmentOperation())
+                    {
+                        returnParam = opration.OnlineBillPaymentForWeb(MSISDN, Amount,  Alias);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "OnlineBillPaymentForWeb");
+                       
+                    }
+                   
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.IsSuccess)
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                }
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+
+        [Route("BillPaymentConfirmationForWeb")]
+        [HttpPost]
+        public booleanResult BillPaymentConfirmationForWeb(string Orderid, string Statusid)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "Orderid", Orderid }, { "Statusid", Statusid } };
+
+            booleanResult returnParam = new booleanResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (PostPaidBillManagmentOperation opration = new PostPaidBillManagmentOperation())
+                    {
+
+                        returnParam = opration.BillPaymentConfirmationForWeb(Orderid, Statusid);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "BillPaymentConfirmationForWeb");
+                     
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                }
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+        //----------------Web bill Paymnet process------------
     }
 }

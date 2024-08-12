@@ -3063,6 +3063,10 @@ namespace LP.WSC.Core.General
         [Description("There Is No Eligibility Recourd for that number ")]
         [WSCEnumAttribute("-7302")]
         IsNoEligibilityRecourd,
+
+        [Description("There Is No Downgrade Recourd for that number ")]
+        [WSCEnumAttribute("-7303")]
+        ThereIsNoDowngradeRecourdforthatnumber,
     }
 
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ActivationService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="ActivationService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsp:Policy wsu:Id="WSHttpBinding_IActivationService_policy">
     <wsp:ExactlyOne>
       <wsp:All>
@@ -9,24 +9,24 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.CRMDataContracts" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd7" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/System" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/Integration" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd17" namespace="http://schemas.datacontract.org/2004/07/Virgin.Provisioning.Manager.DataContracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.CRMDataContracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd7" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/System" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/Integration" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc?xsd=xsd17" namespace="http://schemas.datacontract.org/2004/07/Virgin.Provisioning.Manager.DataContracts" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IActivationService_DoSIMSwapProvisioning_InputMessage">
@@ -88,6 +88,42 @@
   </wsdl:message>
   <wsdl:message name="IActivationService_GetIdNumberByIMSI_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetIdNumberByIMSIResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetIMSIByKitID_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIMSIByKitID" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetIMSIByKitID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIMSIByKitIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_CheckPortInStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckPortInStatus" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_CheckPortInStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckPortInStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetActivationDataForCRMByNobillAccountNoV2_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetActivationDataForCRMByNobillAccountNoV2" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetActivationDataForCRMByNobillAccountNoV2_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetActivationDataForCRMByNobillAccountNoV2Response" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetActivationOTPDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetActivationOTPDetails" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetActivationOTPDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetActivationOTPDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetIdDetailsByIMSI_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIdDetailsByIMSI" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetIdDetailsByIMSI_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIdDetailsByIMSIResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SubmitOwnershipChangeForOnline_InputMessage">
+    <wsdl:part name="parameters" element="tns:SubmitOwnershipChangeForOnline" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SubmitOwnershipChangeForOnline_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SubmitOwnershipChangeForOnlineResponse" />
   </wsdl:message>
   <wsdl:message name="IActivationService_Activate_InputMessage">
     <wsdl:part name="parameters" element="tns:Activate" />
@@ -898,6 +934,30 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetIdNumberByIMSI" message="tns:IActivationService_GetIdNumberByIMSI_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetIdNumberByIMSIResponse" message="tns:IActivationService_GetIdNumberByIMSI_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="GetIMSIByKitID">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetIMSIByKitID" message="tns:IActivationService_GetIMSIByKitID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetIMSIByKitIDResponse" message="tns:IActivationService_GetIMSIByKitID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckPortInStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/CheckPortInStatus" message="tns:IActivationService_CheckPortInStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/CheckPortInStatusResponse" message="tns:IActivationService_CheckPortInStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDataForCRMByNobillAccountNoV2">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetActivationDataForCRMByNobillAccountNoV2" message="tns:IActivationService_GetActivationDataForCRMByNobillAccountNoV2_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetActivationDataForCRMByNobillAccountNoV2Response" message="tns:IActivationService_GetActivationDataForCRMByNobillAccountNoV2_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationOTPDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetActivationOTPDetails" message="tns:IActivationService_GetActivationOTPDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetActivationOTPDetailsResponse" message="tns:IActivationService_GetActivationOTPDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIdDetailsByIMSI">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetIdDetailsByIMSI" message="tns:IActivationService_GetIdDetailsByIMSI_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetIdDetailsByIMSIResponse" message="tns:IActivationService_GetIdDetailsByIMSI_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitOwnershipChangeForOnline">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/SubmitOwnershipChangeForOnline" message="tns:IActivationService_SubmitOwnershipChangeForOnline_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/SubmitOwnershipChangeForOnlineResponse" message="tns:IActivationService_SubmitOwnershipChangeForOnline_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="Activate">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/Activate" message="tns:IActivationService_Activate_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/ActivateResponse" message="tns:IActivationService_Activate_OutputMessage" />
@@ -1497,6 +1557,60 @@
     </wsdl:operation>
     <wsdl:operation name="GetIdNumberByIMSI">
       <soap12:operation soapAction="http://tempuri.org/IActivationService/GetIdNumberByIMSI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIMSIByKitID">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetIMSIByKitID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckPortInStatus">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CheckPortInStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDataForCRMByNobillAccountNoV2">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationDataForCRMByNobillAccountNoV2" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationOTPDetails">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationOTPDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIdDetailsByIMSI">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetIdDetailsByIMSI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitOwnershipChangeForOnline">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SubmitOwnershipChangeForOnline" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -2659,9 +2773,9 @@
   </wsdl:binding>
   <wsdl:service name="ActivationService">
     <wsdl:port name="WSHttpBinding_IActivationService" binding="tns:WSHttpBinding_IActivationService">
-      <soap12:address location="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc" />
+      <soap12:address location="http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc" />
       <wsa10:EndpointReference>
-        <wsa10:Address>http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc</wsa10:Address>
+        <wsa10:Address>http://10.125.9.102/CAS.Digital.Prod/Services/ActivationService.svc</wsa10:Address>
       </wsa10:EndpointReference>
     </wsdl:port>
   </wsdl:service>

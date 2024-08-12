@@ -617,10 +617,10 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
         }
 
 
-        public IsEligibleForAbsherResponse IsEligibleForPostPaid(string MSISDN, string PPLCode)
+        public IsEligibleForPostpaidResponse IsEligibleForPostPaid(string MSISDN, string PPLCode)
         {
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            IsEligibleForAbsherResponse Result = new IsEligibleForAbsherResponse();
+            IsEligibleForPostpaidResponse Result = new IsEligibleForPostpaidResponse();
             EvaluateCustomerResponse evaluateCustomerResponse = null;
 
             if (regId != 0)
@@ -639,15 +639,34 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                 if (evaluateCustomerResponse == null || evaluateCustomerResponse.AllowPreToPostMigration == false)
                                 {
 
-                                   
+
                                     Result.IsEligible = false;
+                                    Result.NeedToUpdateCRMRecord = false;
                                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
                                     return Result;
                                 }
                                 else
                                 {
+
                                     Result.IsEligible = true;
+                                    if (Result.NeedToUpdateCRMRecord)
+                                    {
+                                        ReadCustomerResponse result = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = UserDetails.CustomerID });
+
+                                        if(result.Data!=null)
+                                        {
+                                            Result.CRMINFO = new CRMINFO();
+                                            Result.CRMINFO.FirstName = result.Data.firstname;
+                                            Result.CRMINFO.LastName = result.Data.lastname;
+                                            Result.CRMINFO.DateOfBirth = result.Data.birthdate;
+                                            Result.CRMINFO.Residence = result.Data.address;
+                                            Result.CRMINFO.Gender = result.Data.gender;
+                                            Result.CRMINFO.MaritalStatus = null;
+
+                                        }
+
+                                    }
                                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                     return Result;
                                 }
@@ -677,7 +696,23 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                     }
                                     else
                                     {
-                                        Result.IsEligible = true;
+                                        Result.IsEligible = true; if (Result.NeedToUpdateCRMRecord)
+                                        {
+                                            ReadCustomerResponse result = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = UserDetails.CustomerID });
+
+                                            if (result.Data != null)
+                                            {
+                                                Result.CRMINFO = new CRMINFO();
+                                                Result.CRMINFO.FirstName = result.Data.firstname;
+                                                Result.CRMINFO.LastName = result.Data.lastname;
+                                                Result.CRMINFO.DateOfBirth = result.Data.birthdate;
+                                                Result.CRMINFO.Residence = result.Data.address;
+                                                Result.CRMINFO.Gender = result.Data.gender;
+                                                Result.CRMINFO.MaritalStatus = null;
+
+                                            }
+
+                                        }
                                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         return Result;
                                     }

@@ -63,7 +63,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
         private int _DaysofDowngraegeplan = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DaysofDowngraegeplan"));
         private int _DowngeplanPercentage = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DowngeplanPercentage"));
 
-
+        private static List<string> SocialChannelsForPostpaid = ConfigurationManager.AppSettings["SocialChannelsForPostpaid"]?.Split(',').ToList();
+        
 
 
         /// <summary>
@@ -2062,7 +2063,25 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     }
 
 
+
                                    );
+
+
+
+                                    if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
+                                    {
+                                        subscriptionPlan.SocialChannels = new List<SocialChannels>();
+                                        foreach (var SocialChannel in SocialChannelsForPostpaid)
+                                        {
+                                            var _SocialChannel = new SocialChannels();
+                                            _SocialChannel.Code = SocialChannel;
+                                            _SocialChannel.IsLimited = false;
+                                            subscriptionPlan.SocialChannels.Add(_SocialChannel);
+
+                                        }
+
+
+                                    }
                                     subscriptionPlan.NextRenew = new List<PurchasablePlan>();
                                     PurchasablePlan ObjPurchasablePlan = null;
                                     subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
@@ -2340,7 +2359,6 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             return percentageUsed >= _CanBoostPercentage;
             //}
 
-            return false;
 
         }
         public bool PostPaidCanUpgraedPlan(decimal MonthlySubFees, decimal Usagebasedsubscriptionfees)

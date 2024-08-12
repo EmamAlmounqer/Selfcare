@@ -919,6 +919,7 @@ namespace LP.WSC.Core.CRMIntegration
 
     public class GetDowngradeDetailsResponse
     {
+        public string ID { get; set; }
         public int Status { get; set; }
         public string EffectiveDate { get; set; }
         public string PricePlanName { get; set; }

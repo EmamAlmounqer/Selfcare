@@ -14,6 +14,7 @@ using LP.WSC.DataContracts;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using Mandrill;
+using Newtonsoft.Json.Linq;
 using SocialMediaProxy;
 using System;
 using System.Collections.Generic;
@@ -2510,9 +2511,12 @@ namespace LP.WSC.Core.Utilites
                 var RegularProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
                 var IOTProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["IOTAttribute"] ?? null);
                 var FiveGProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FiveGProductCodes"] ?? null);
+                var PostpaidProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["PostpaidProductCodes"] ?? null);
+                
                 //var FamilyFiveGProductCodes = POPlanServices.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyFiveGProductCodes"] ?? null);
                 //FamilyProductCodes.AddRange(FamilyFiveGProductCodes);
                 RegularProductCodes.AddRange(FiveGProductCodes);
+                RegularProductCodes.AddRange(PostpaidProductCodes);
                 //LP.WSC.Core.Integration.CAS_ServicesIntegration CallCAS = new LP.WSC.Core.Integration.CAS_ServicesIntegration();
                 #region CheckDeliveryInfo
                 //bool enableuploaddocument = false;
@@ -2619,9 +2623,9 @@ namespace LP.WSC.Core.Utilites
                                             flowStatusFlags.Add(item.FlagsName, false);
                                         break;
                                     }
-                                    else
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                    break;
+                                    //else
+                                    //    flowStatusFlags.Add(item.FlagsName, false);
+                                    //break;
 
                                 }
 

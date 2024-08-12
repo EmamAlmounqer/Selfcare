@@ -72,6 +72,8 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                     request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
                     request.AddHeader("Virgin-Device-Id", DeviceID);
                     request.AddParameter("UIProcess", "Family", ParameterType.QueryString);
+                    request.AddParameter("deliveryMethod", "", ParameterType.QueryString);
+                    
 
                     response = client.Execute(request);
                     if (response.StatusCode != System.Net.HttpStatusCode.OK)
