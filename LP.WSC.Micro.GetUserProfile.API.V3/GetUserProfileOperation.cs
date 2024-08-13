@@ -14,6 +14,7 @@ using LP.WSC.Core.POPlanServices;
 using System.Collections.ObjectModel;
 using System.Configuration;
 using LP.WSC.Core.CRMIntegration;
+using System.Diagnostics;
 
 namespace LP.WSC.Micro.GetUserProfile.API.V2
 {
@@ -27,6 +28,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
         private ValidationMsg validationMsg;
         public LoginDatav2 GetUserProfile()
         {
+            Stopwatch processStopwatch = null;
             Access Acces = null;
             UserProfileDataV2 userdata = null;
             int scheduledaction = 0;
@@ -148,6 +150,13 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                     userdata.IDType = customerData.Data.idtype.ToLower() == IdType.Passport.ToString().ToLower() ? (int)IdType.Passport : (int)IdType.EID;
                                 if (customerData.Data.nationality != null)
                                     userdata.nationality = customerData.Data.nationality;
+                                if (!string.IsNullOrEmpty(msisdn))
+                                {
+                                    SubscribtionData subscribtionDetails = null;
+                                    NobillCustomerDetails.GetSubscribtionData(msisdn, out subscribtionDetails);
+                                    userdata.ExpiryDate = subscribtionDetails.expiry_date.ToWSCFormat();
+                                    userdata.Status = subscribtionDetails.status.ToString();
+                                }
                                 //Commented out by adham since there is no logic for Suspension or termintaion on ID expiry 
                                 //if (!(user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || user.AccountStatus == (int)AccountStatus.AccountRecovery))
                                 //{
@@ -442,6 +451,39 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                     return new booleanResult { Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result };
                 }
             }
+        }
+
+
+        public LineValidityStatusResponse GetLineValidityStatus(string Msisdn)
+        {
+            LineValidityStatusResponse oResponse = new LineValidityStatusResponse();
+            oResponse.Response = new ResponseResult();
+            if (!string.IsNullOrEmpty(Msisdn))
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Msisdn = CommonUtilites.AddCountryCodeToMSISDN(Msisdn);
+                    var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == Msisdn && p.ReservationStatus == 3 && p.BookingStatus == 1);
+                    if (bookedNumber != null)
+                    {
+                        SubscribtionData subscribtionDetails = null;
+                        NobillCustomerDetails.GetSubscribtionData(Msisdn, out subscribtionDetails);
+                        oResponse.ExpiryDate = subscribtionDetails.expiry_date.ToWSCFormat();
+                        oResponse.Status = subscribtionDetails.status.ToString();
+                        oResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    }
+                    else
+                        oResponse.Response = validationMsg[ResponseCode.InvalidMSISDN].Result;
+
+                    return oResponse;
+                }
+            }
+            else
+            {
+                oResponse.Response = validationMsg[ResponseCode.ValidateMSISDNFirst].Result;
+                return oResponse;
+            }
+
         }
     }
 }

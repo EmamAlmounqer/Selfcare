@@ -65,7 +65,7 @@
     <ManifestKeyFile>LP.WSC.WindowsHost_TemporaryKey.pfx</ManifestKeyFile>
   </PropertyGroup>
   <PropertyGroup>
-    <GenerateManifests>true</GenerateManifests>
+    <GenerateManifests>false</GenerateManifests>
   </PropertyGroup>
   <PropertyGroup>
     <SignManifests>false</SignManifests>
@@ -149,6 +149,12 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KWA_Prod_2|x86'">
     <OutputPath>bin\x86\KWA_Prod_2\</OutputPath>
   </PropertyGroup>
+  <PropertyGroup>
+    <TargetZone>LocalIntranet</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\Desktop\Dlls\Dlls\EntityFramework.dll</HintPath>
@@ -227,6 +233,10 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.DataContracts\LP.WSC.DataContracts.csproj">
       <Project>{50c844d6-c547-4863-8bb6-4b629b58acf5}</Project>
       <Name>LP.WSC.DataContracts</Name>
@@ -249,6 +259,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="packages.config" />
+    <None Include="Properties\app.manifest" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.AccountBalance.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.BillingPaymentDetailResult.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.booleanResult.datasource" />

@@ -27,12 +27,14 @@ namespace LP.WSC.Micro.MNP.V2.API
     {
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
+        private static string MNPCodeExpiryPeriod = ConfigurationManager.AppSettings["MNPCodeExpiryPeriod"].ToString();
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
         private string InitialReserveAfterAccountCreation = System.Configuration.ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"];
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
         private static bool IgnoreOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["IgnoreOTP"]);
         private static string MNPBaseAddress = ConfigurationManager.AppSettings["MNPBaseAddress"].ToString();
+        private int MNPExpiryDateInMin = Convert.ToInt32(ConfigurationManager.AppSettings["MNPExpiryDateInMin"] ?? "0");
 
         //public MNPResponse GetMNPOTP(string MSISDN)
         //{
@@ -672,9 +674,6 @@ namespace LP.WSC.Micro.MNP.V2.API
                         return Result;
                     }
 
-
-
-
                     string MSISDN_To_Send = MSISDN.Remove(0, 3);
                     string donorID = string.Empty;
                     string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
@@ -715,7 +714,17 @@ namespace LP.WSC.Micro.MNP.V2.API
                     Result.OperatorId = donor.CompanyID.ToString();
 
 
-
+                    Verification verficationTbl = (new Verification
+                    {
+                        RegID = regId,
+                        CodeDateTime = DateTime.Now,
+                        MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.MNP_OTP,
+                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(MNPCodeExpiryPeriod)),
+                        Status = 1
+                    });
+                    db.Verification.Add(verficationTbl);
+                    db.SaveChanges();
+                    Result.MNPOTPExpiryDate = verficationTbl.CodeDateTime.Value.AddMinutes(MNPExpiryDateInMin).ToWSCFormat();
 
                     //var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                     //if (number != null)
@@ -751,6 +760,102 @@ namespace LP.WSC.Micro.MNP.V2.API
             }
         }
 
+
+
+        public NumberDetailsResponse GetOutStanding(string MSISDN, string OTP)
+        {
+            NumberDetailsResponse Result = new NumberDetailsResponse();
+            try
+            {
+                int regId = 0;
+                using (WSCEntities db = new WSCEntities())
+                {
+                    try
+                    {
+                        regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    }
+                    catch
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                        return Result;
+                    }
+
+                    if (!string.IsNullOrEmpty(MSISDN))
+                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return Result;
+                    }
+
+
+                    Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+
+                    if (ExistVerification != null)
+                    {
+                        ExistVerification.Code = OTP;
+                        db.SaveChanges();
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.PinExpired].Result;
+                        return Result;
+                    }
+
+                    string MSISDN_To_Send = MSISDN.Remove(0, 3);
+                    string donorID = string.Empty;
+                    string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
+                    var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                    Dictionary<string, string> dict = new Dictionary<string, string>();
+                    foreach (var item in prefixesList)
+                    {
+                        dict.Add(item[0], item[1]);
+                    }
+
+                    List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                    eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MSISDN[3].ToString()]);
+                    MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDN_To_Send });
+                    if (broadcast.recipientId != null)
+                    {
+                        donorID = broadcast.recipientId;
+                        string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
+                        var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
+                        Dictionary<string, string> mapDict = new Dictionary<string, string>();
+                        foreach (var item in mappingList)
+                        {
+                            mapDict.Add(item[0], item[1]);
+                        }
+                        donorID = mapDict[donorID];
+                        donor = donorsList.FirstOrDefault(x => x.DonorId == Convert.ToInt16(donorID));
+                    }
+                    else
+                    {
+                        donorID = donor.DonorId.ToString();
+                    }
+
+                    eNETAccountVerificationResponse OutStandingtVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donorID, OTP = OTP });
+
+                    if (OutStandingtVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                        OutStandingtVerification.CurrentBalance = 0;
+                    Result.Amount = OutStandingtVerification.CurrentBalance;
+                    Result.OperatorName = donor.CompanyName;
+                    Result.OperatorId = donor.CompanyID.ToString();
+
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
+                }
+            }
+            catch (Exception ex)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                var param = new Dictionary<string, object>();
+                param.Add("MSISDN", MSISDN);
+                Audit audit = new Audit(param, () => Result);
+                audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                return Result;
+            }
+        }
 
     }
 }

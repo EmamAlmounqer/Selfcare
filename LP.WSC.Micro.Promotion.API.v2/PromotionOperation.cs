@@ -315,9 +315,10 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                     if (IfHadpromo == null && !isChildRedeemedPromotion)
                     {
+                        bool IsChild = db.CustomerAgeRange.Any(x => x.MainRegId == regId && x.BookedNumberId == null);
                         PromoForLater UserPromoDetails = new PromoForLater()
                         {
-                            BookedNumberID = BookedNumberDetails?.ID ?? 0,
+                            BookedNumberID = IsChild ? 0 : BookedNumberDetails?.ID ?? 0,
                             PromoCodeID = PromoDetails.ID,
                             IsReserved = true,
                             RegID = regId
@@ -578,7 +579,6 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 }
                             }
                         }
-
                         else if ((Event.Type == "FreePlan" || Event.Type == "Discount") && Event.PromoNature != "CVM" && Event.PromoNature != "Warba")
                         {
 
@@ -587,15 +587,13 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             {
                                 LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), Event.promoId, Event.plugincode, MSISDN, serviceId.ToArray(), null);
 
-                                if (promo != null && promo.IsAllowed && promo.IsApplicable)
+                                if (promo != null && promo.IsAllowed && (promo.IsApplicable || Event.PromoNature == "5G"))
                                 {
                                     AddEvent(Event, promo, Response);
 
                                 }
                             }
                         }
-
-
                         else
                         {
                             AddEvent(Event, null, Response);

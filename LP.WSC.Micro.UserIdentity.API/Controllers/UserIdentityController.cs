@@ -23,7 +23,7 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
         #endregion
         [Route("OCRData")]
         [HttpPost]
-        public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, [FromBody] string Signature, string PACINumber = "", string ContactNumber = "")
+        public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, [FromBody] string Signature, string PACINumber = "", string ContactNumber = "", bool IsUpdate = false)
         {
             var param = new Dictionary<string, object>();
             param.Add("IDNumber", IDNumber);
@@ -40,6 +40,7 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
             param.Add("Signature", Signature);
             param.Add("PACINumber", PACINumber);
             param.Add("ContactNumber", ContactNumber);
+            param.Add("IsUpdate", IsUpdate);
 
             var outParam = new Dictionary<string, object>();
             OCRDataResponse returnParam = new OCRDataResponse();
@@ -50,7 +51,7 @@ namespace LP.WSC.Micro.UserIdentity.Controllers
                 {
                     using (UserIdentityOperation userIdentityOperation = new UserIdentityOperation())
                     {
-                        returnParam = userIdentityOperation.OCRData(IDNumber, IDType, FirstName, SecondName, ThirdName, LastName, NationalityID, NationalityName, DateOfBirth, ExpiryDate, Gender, Signature, PACINumber, ContactNumber);
+                        returnParam = userIdentityOperation.OCRData(IDNumber, IDType, FirstName, SecondName, ThirdName, LastName, NationalityID, NationalityName, DateOfBirth, ExpiryDate, Gender, Signature, PACINumber, ContactNumber,IsUpdate);
 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "UserIdentityOCRData");

@@ -173,7 +173,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
 
                             //logindata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
                             //return logindata;
-                        }
+                        }                  
                     }
                 }
                 logindata.Profile = userdata;

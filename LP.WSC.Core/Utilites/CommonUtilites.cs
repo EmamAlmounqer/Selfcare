@@ -81,7 +81,7 @@ namespace LP.WSC.Core.Utilites
         private static string NotificationSystemKey = ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
         private static int NumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings["NumberOfRetries"]);
         private static bool IsKSA = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKSA"]);
-        
+
         #region =============== Members ================
 
         // private string htmlpathEn = ConfigurationManager.AppSettings.Get(@"htmlpathEn");
@@ -2349,7 +2349,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.ActivationInProgress:
                                 if (SimActivated == true)
                                     break;
-                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 1)))
+                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 1 || (p.IsMNP && p.BookingStatus == 0 && p.ActivationState != null && p.ActivationState == 2))))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2463,6 +2463,16 @@ namespace LP.WSC.Core.Utilites
                                 }
                                 break;
 
+                            case (int)FlowStatusFlags.HasValidMNPOTP:
+                                if (SimActivated == true)
+                                    break;
+                                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == RegId && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
                             //case (int)FlowStatusFlags.Tahaqoq_Reached_max_number_of_retries:
                             //    if (SimActivated == true && IsKSA==true)
                             //        break;
@@ -2599,7 +2609,7 @@ namespace LP.WSC.Core.Utilites
 
                                 foreach (ServicePayment payment in payments)
                                 {
-                                    if (payment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed || (payment.IsServiceDelivered==true && payment.IsConfirmed==true))
+                                    if (payment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed || (payment.IsServiceDelivered == true && payment.IsConfirmed == true))
                                     {
                                         if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 && p.ServicePaymentId == payment.ID) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus != 1 && p.Booked_Numbers.ServicePaymentId == payment.ID)))
                                         {
@@ -2738,7 +2748,7 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsAgeRangeSelected:
-                                if (AgeRange != null && AgeRange.BookedNumberId == null  )
+                                if (AgeRange != null && AgeRange.BookedNumberId == null)
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else if (AgeRange != null && AgeRange.Booked_Numbers.BookingStatus == 0)
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -2845,7 +2855,19 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 }
                                 break;
-
+                            case (int)FlowStatusFlags.IsMnp:
+                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now || x.ReservationStatus == (int)ReservationType.commit) && x.IsMNP == true))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.HasValidMNPOTP:
+                                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == RegId && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
                             default:
                                 if (CustomerFlowStatusFlagList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -3955,7 +3977,8 @@ namespace LP.WSC.Core.Utilites
 
         [EnumMember]
         plan_selection_started = 82,
-
+        [EnumMember]
+        HasValidMNPOTP = 84,
     }
     public enum ScannedDocumentPageID
     {
@@ -4578,7 +4601,9 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         ResetPasswordOTP = 8,
         [EnumMember]
-        ActivationOTP = 9
+        ActivationOTP = 9,
+        [EnumMember]
+        MNP_OTP = 10
     }
 
     [Serializable]
@@ -4887,12 +4912,15 @@ namespace LP.WSC.Core.Utilites
 
         public static List<string> ToStringList(this String str)
         {
-            string[] strList = str.Split(',');
             List<string> stringList = new List<string>();
-
-            for (int i = 0; i < strList.Length; i++)
+            if (!string.IsNullOrEmpty(str))
             {
-                stringList.Add(strList[i].Trim());
+                string[] strList = str.Split(',');
+
+                for (int i = 0; i < strList.Length; i++)
+                {
+                    stringList.Add(strList[i].Trim());
+                }
             }
 
             return stringList;

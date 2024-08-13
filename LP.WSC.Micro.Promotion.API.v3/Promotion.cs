@@ -222,85 +222,74 @@ namespace LP.WSC.Micro.Promotion.API.v3
                             bool IsMGM = promocode.IsMGM ?? false;
                             if (IsMGM)
                             {
-                                DateTime UserActivationDateTime = DateTime.MinValue;
-                                SubscribtionData subscribtionDetails = null;
-                                int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
-                                if (NobillResult == 0)
+
+                                ValidatePromoCodeV5 _MGMPromo = new ValidatePromoCodeV5();
+                                if (promocode.ExpiryDate > DateTime.Now)
                                 {
-                                    string accountNumber = subscribtionDetails.account_number;
-                                    ActivationService.GetClient Client = new ActivationService.GetClient();
                                     try
                                     {
-                                        var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                                        UserActivationDateTime = ActivationDetails.ActivationDate;
+                                        _MGMPromo.Type = ConfigurationManager.AppSettings.Get("MGMPromoType");
+                                        _MGMPromo.Value = "";
+                                        _MGMPromo.PromotionCategory = "MGM";
+                                        using (new OperationContextScope(client.InnerChannel))
+                                        {
+                                            Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
+                                            var generatorCustomer = db.Booked_Numbers.FirstOrDefault(x => x.ID == promocode.BookedNumberId);
+                                            promotionDetails.Add("ReferrerMSISDN", generatorCustomer.BookedNumber);
+                                            OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                            promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, promotionDetails);
+                                        }
                                     }
-                                    catch
+                                    catch (FaultException<PromotionService.svc.ResultCode> ex)
                                     {
-                                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
-                                        responseCode = ResponseCode.UnknownErrorFromNobil;
+
+                                        switch (ex.Detail.ErrorCode)
+                                        {
+                                            case "150":
+                                                {
+                                                    responseCode = ResponseCode.TheMGMPromoReachedTheMax;
+                                                    return promotion;
+                                                }
+                                            case "152":
+                                                {
+                                                    responseCode = ResponseCode.RefereeOlderThanReferrer;
+                                                    return promotion;
+                                                }
+                                            case "153":
+                                                {
+                                                    responseCode = ResponseCode.MustBeActiveLessThanMonthAgo;
+                                                    return promotion;
+                                                }
+                                            case "154":
+                                                {
+                                                    responseCode = ResponseCode.MustBeActiveFromMonthAgo;
+                                                    return promotion;
+                                                }
+                                            case "171":
+
+                                                {
+                                                    responseCode = ResponseCode.Noteligibleredemptionforthisduration;
+                                                    return promotion;
+                                                }
+                                        }
+                                    }
+                                    if (!promotionBenefit.IsApplicable)
+                                    {
+                                        responseCode = ResponseCode.TheMGMPromoReachedTheMax;
                                         return promotion;
-                                    }
-                                }
-                                else
-                                {
-                                    LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + bookednumber.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
-                                    responseCode = ResponseCode.UnknownErrorFromNobil;
-                                    return promotion;
-                                }
-                                int NoOfActiveDays = Convert.ToInt32(ConfigurationManager.AppSettings.Get("NoOfActivationDays"));
-                                if (!((DateTime.Now.AddDays(-NoOfActiveDays)) > UserActivationDateTime))
-                                {
-                                    if (UserActivationDateTime > DateTime.ParseExact(ConfigurationManager.AppSettings.Get("MGMDateOfUserActivation"), "yyyy-MM-dd HH:mm:ss,fff", System.Globalization.CultureInfo.InvariantCulture))
-                                    {
-                                        if (promocode.ExpiryDate > DateTime.Now)
-                                        {
-                                            ValidatePromoCodeV5 Promo = new ValidatePromoCodeV5();
-                                            Promo.Type = ConfigurationManager.AppSettings.Get("MGMPromoType");
-                                            Promo.Value = "";
-                                            Promo.PromotionCategory = "MGM";
-                                            promotion.Add(Promo);
-                                            using (new OperationContextScope(client.InnerChannel))
-                                            {
-                                                Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
-                                                var generatorCustomer = db.Booked_Numbers.FirstOrDefault(x => x.ID == promocode.BookedNumberId);
-                                                promotionDetails.Add("ReferrerMSISDN", generatorCustomer.BookedNumber);
-                                                OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                                promotionBenefit = client.EvaluatePromotion(POclient.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, promotionDetails);
-                                            }
-
-
-
-                                            if (!promotionBenefit.IsApplicable)
-                                            {
-                                                responseCode = ResponseCode.TheMGMPromoReachedTheMax;
-                                                //responseCode = ResponseCode.Success;
-                                                return promotion;
-                                            }
-                                            else
-                                            {
-
-                                                responseCode = ResponseCode.Success;
-                                                return promotion;
-                                            }
-
-
-                                        }
-                                        else
-                                        {
-                                            responseCode = ResponseCode.PromoCodeNotExistOrExpired;
-                                            return promotion;
-                                        }
                                     }
                                     else
                                     {
-                                        responseCode = ResponseCode.TheUserActivationDateBeforeTheAllowedPeriod;
+                                        promotion.Add(_MGMPromo);
+                                        responseCode = ResponseCode.Success;
                                         return promotion;
                                     }
+
+
                                 }
                                 else
                                 {
-
-                                    responseCode = ResponseCode.MustBeActiveLessThanMonthAgo;
+                                    responseCode = ResponseCode.PromoCodeNotExistOrExpired;
                                     return promotion;
                                 }
                             }

@@ -903,22 +903,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                                         }
 
                                                         List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
-
-                                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
-                                                        if (accountVerification.MobileType == "PostPaid")
-                                                        {
-                                                            if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
-                                                                accountVerification.CurrentBalance = 0;
-
-                                                            if (accountVerification.CurrentBalance > 0)
-                                                            {
-                                                                string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
-                                                                if (!string.IsNullOrEmpty(transactionId))
-                                                                    eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
-                                                            }
-                                                        }
-
+                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
+                                                        string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                        if (!string.IsNullOrEmpty(transactionId))
+                                                            eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
                                                     }
 
                                                 }
@@ -1042,19 +1030,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                                                         List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
                                                         var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
-                                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
-                                                        if (accountVerification.MobileType == "PostPaid")
-                                                        {
-                                                            if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
-                                                                accountVerification.CurrentBalance = 0;
 
-                                                            if (accountVerification.CurrentBalance > 0)
-                                                            {
-                                                                string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
-                                                                if (!string.IsNullOrEmpty(transactionId))
-                                                                    eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
-                                                            }
-                                                        }
+                                                        string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                        if (!string.IsNullOrEmpty(transactionId))
+                                                            eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+
 
                                                     }
 

@@ -2994,6 +2994,62 @@ namespace LP.WSC.Core.POPlanServices
             return IsSuccess;
         }
 
+        public AddOnEligibility IsEligibleToPurchaseAddOnService(string MSISDN, eServiceType eServiceType, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            AddOnEligibility oAddOnEligibility = new AddOnEligibility();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        oAddOnEligibility = client.IsEligibleToPurchaseAddOnService(MSISDN, eServiceType);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("IsEligibleToPurchaseAddOnService", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "IsEligibleToPurchaseAddOnService-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("IsEligibleToPurchaseAddOnService", "", ex);
+            }
+            return oAddOnEligibility;
+        }
+        public bool CheckAutoRenewForLastSubscribtion(string MSISDN, List<int> lstServicesIDs, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            bool Check = false;
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        Check = client.CheckAutoRenewForLastSubscribtion(MSISDN, lstServicesIDs);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "OptInCustomer-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+            }
+            return Check;
+        }
     }
 }
 

@@ -13,6 +13,12 @@ using LP.WSC.Core.CRMIntegration;
 using System.Text.RegularExpressions;
 using System.Globalization;
 using Microsoft.SqlServer.Server;
+using LP.WSC.Core.Utilites;
+using System.Net.Http.Headers;
+using System.Net.Http;
+using System.Text;
+using System.Threading.Tasks;
+using LP.WSC.Micro.DataContract.PACI;
 
 namespace LP.WSC.Micro.UserIdentity.API
 {
@@ -24,7 +30,11 @@ namespace LP.WSC.Micro.UserIdentity.API
 
     public class UserIdentityOperation : OperationBase
     {
-        public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, string Signature, string PACINumber, string ContactNumber)
+        private int DaysToCheck = Convert.ToInt16(ConfigurationManager.AppSettings["DaysToCheck"]);
+        private string CustomerIdUpdateNotificaitonBaseURL = ConfigurationManager.AppSettings["CustomerIdUpdateNotificaitonBaseURL"] ?? "";
+        private string customerIdUpdateNotificaitonAPI = ConfigurationManager.AppSettings["customerIdUpdateNotificaitonAPI"] ?? "";
+
+        public OCRDataResponse OCRData(string IDNumber, int IDType, string FirstName, string SecondName, string ThirdName, string LastName, string NationalityID, string NationalityName, DateTime DateOfBirth, DateTime ExpiryDate, int? Gender, string Signature, string PACINumber, string ContactNumber, bool IsUpdate)
         {
             OCRDataResponse Result = new OCRDataResponse();
 
@@ -41,7 +51,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                     return Result;
                 }
 
-                if (!Enum.IsDefined(typeof(IdType), IDType))
+                if (!Enum.IsDefined(typeof(DataContract.UserIdentity.IdType), IDType))
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.InvalidIDType].Result;
                     return Result;
@@ -52,6 +62,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                     Result.Response = (new ValidationMsg())[ResponseCode.InvalidNationalityID].Result;
                     return Result;
                 }
+                var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit);
 
                 //if (string.IsNullOrEmpty(Signature))
                 //{
@@ -60,14 +71,35 @@ namespace LP.WSC.Micro.UserIdentity.API
                 //}
 
                 IDNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(IDNumber);
-                if (db.UserIdentity.Any(x => x.RegId == regId))
+                DataAccess.UserIdentity identity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
+                if (identity != null)
                 {
-                    if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
+                    if (oBooked_Numbers != null && IsUpdate == false)
                     {
                         Result.Response = (new ValidationMsg())[ResponseCode.NotAllowedToChangeIdentityData].Result;
                         return Result;
                     }
-                    DataAccess.UserIdentity identity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
+                    #region Check Update ID 
+                    if (IsUpdate)
+                    {
+                        if (!(oBooked_Numbers != null && ((DateTime)identity.ExpiryDate - DateTime.Now).TotalDays <= DaysToCheck))
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.InvalidParameter].Result;
+                            return Result;
+                        }
+                        if (identity.IDNumber != IDNumber)
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.IdMismatch].Result;
+                            return Result;
+                        }
+                        if (!((identity.NationalityID == NationalityID && Convert.ToDateTime(identity.DateOfBirth) == Convert.ToDateTime(DateOfBirth)) && (identity.FirstName == FirstName)))
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.IdMismatch].Result;
+                            return Result;
+                        }
+                    }
+
+                    #endregion
                     identity.IDNumber = IDNumber;
                     identity.IDType = IDType;
                     identity.FirstName = FirstName;
@@ -81,9 +113,10 @@ namespace LP.WSC.Micro.UserIdentity.API
                     identity.Gender = Gender;
                     identity.PACINumber = (string.IsNullOrEmpty(PACINumber) ? identity.PACINumber : PACINumber);
                     identity.ContactNumber = (string.IsNullOrEmpty(ContactNumber) ? identity.ContactNumber : ContactNumber);
-                    identity.Provider = (int)IdentityProvider.OCR;
+                    identity.Provider = (int)DataContract.UserIdentity.IdentityProvider.OCR;
                     identity.Channel = ClientContext.Instance["ChannelID"];
-
+                    if (IsUpdate)
+                        identity.UpdateDate = DateTime.Now;
                     if (!string.IsNullOrEmpty(Signature))
                     {
 
@@ -101,16 +134,16 @@ namespace LP.WSC.Micro.UserIdentity.API
                             return Result;
                         }
 
-                        if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.SignatureOnID))
+                        if (db.IdentityImages.Any(x => x.UserIdentityID == identity.ID && x.Type == (int)DataContract.UserIdentity.IdentityImageType.SignatureOnID))
                         {
-                            IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == identity.ID && x.Type == (int)IdentityImageType.SignatureOnID);
+                            IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == identity.ID && x.Type == (int)DataContract.UserIdentity.IdentityImageType.SignatureOnID);
                             image.Base64String = SignatureDocumentId;
                         }
                         else
                         {
                             db.IdentityImages.Add(new IdentityImages()
                             {
-                                Type = (int)IdentityImageType.SignatureOnID,
+                                Type = (int)DataContract.UserIdentity.IdentityImageType.SignatureOnID,
                                 Base64String = SignatureDocumentId,
                                 UserIdentityID = identity.ID
                             });
@@ -139,7 +172,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                         RegId = regId,
                         PACINumber = PACINumber,
                         ContactNumber = ContactNumber,
-                        Provider = (int)IdentityProvider.OCR,
+                        Provider = (int)DataContract.UserIdentity.IdentityProvider.OCR,
                         Channel = ClientContext.Instance["ChannelID"]
 
                     };
@@ -164,7 +197,7 @@ namespace LP.WSC.Micro.UserIdentity.API
 
                         db.IdentityImages.Add(new IdentityImages()
                         {
-                            Type = (int)IdentityImageType.SignatureOnID,
+                            Type = (int)DataContract.UserIdentity.IdentityImageType.SignatureOnID,
                             Base64String = SignatureDocumentId,
                             UserIdentityID = userIdentityObj.ID
                         });
@@ -195,6 +228,63 @@ namespace LP.WSC.Micro.UserIdentity.API
                     });
                 }
                 #endregion
+
+                if (IsUpdate)
+                {
+                    string subscriptionType = String.Empty;
+                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(oBooked_Numbers.BookedNumber, out subscriptionType);
+                    string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+                    if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                    {
+                        List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+                        List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+                        string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
+                        if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                        {
+                            subscriptionType = NotificationBrandFriendi;
+                        }
+                        else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                        {
+                            subscriptionType = NotificationBrandVirgin;
+                        }
+
+                    }
+                    else
+                    {
+                        subscriptionType = NotificationBrandVirgin;
+                    }
+
+                    var SendInDayes = ConfigurationManager.AppSettings["SendInDayes"]?.Split(',').ToList();
+                    NotificationEngine notification = new NotificationEngine();
+                    notification.CallNotification("Cancel/Identity/Update", oBooked_Numbers.BookedNumber, new PostEventData() { EventParam = new List<EventParam>() }, "8", subscriptionType).GetAwaiter().GetResult();
+                    System.Threading.Thread.Sleep(500);
+                    foreach (string Days in SendInDayes)
+                    {
+                        int NoOfDays = Convert.ToInt16(Days);
+                        string date = Convert.ToDateTime(ExpiryDate).AddDays(-NoOfDays).AddHours(DateTime.Now.Hour).AddMinutes(DateTime.Now.Minute).ToWSCFormat();
+                        date = date.Remove(date.Length - 1);
+                        List<EventParam> parameterList = new List<EventParam>
+                                            {
+                                                new EventParam() { Name = "scheduledDate", Value =date },
+                                                new EventParam() { Name = "ExpiryDate", Value =Convert.ToDateTime(ExpiryDate).ToString("dd-MM-yyyy") },
+                                                new EventParam() { Name = "IDNumber", Value =IDNumber},
+                                                new EventParam() { Name = "MSISDN", Value = oBooked_Numbers.BookedNumber}
+                                            };
+                        notification.CallNotification("Identity/Update", oBooked_Numbers.BookedNumber, new PostEventData() { EventParam = parameterList }, Days, subscriptionType).GetAwaiter().GetResult();
+                    }
+
+
+                    if (IsUpdate)
+                    {
+                        CustomerIdUpdateNotificaitonRequest oCustomerIdUpdateNotificaitonRequest = new CustomerIdUpdateNotificaitonRequest()
+                        {
+                            crmContactId = Convert.ToInt32(user.CustomerID),
+                            dealerInfo = new DealerInfo() { channel = "Online", dealerCode = "Online" },
+                            msisdn = oBooked_Numbers.BookedNumber
+                        };
+                        CustomerIdUpdateNotificaiton(oCustomerIdUpdateNotificaitonRequest);
+                    }
+                }
             }
 
 
@@ -226,13 +316,13 @@ namespace LP.WSC.Micro.UserIdentity.API
                     return Result;
                 }
 
-                if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
+                DataAccess.UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
+                if (db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit) && userIdentity != null && userIdentity.UpdateDate == null)
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.NotAllowedToChangeIdentityData].Result;
                     return Result;
                 }
 
-                DataAccess.UserIdentity userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
 
                 if (userIdentity == null)
                 {
@@ -255,16 +345,16 @@ namespace LP.WSC.Micro.UserIdentity.API
                     return Result;
                 }
 
-                if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.FrontPageDocument))
+                if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)DataContract.UserIdentity.IdentityImageType.FrontPageDocument))
                 {
-                    IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.FrontPageDocument);
+                    IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)DataContract.UserIdentity.IdentityImageType.FrontPageDocument);
                     image.Base64String = FrontPageDocumentId;
                 }
                 else
                 {
                     db.IdentityImages.Add(new IdentityImages()
                     {
-                        Type = (int)IdentityImageType.FrontPageDocument,
+                        Type = (int)DataContract.UserIdentity.IdentityImageType.FrontPageDocument,
                         Base64String = FrontPageDocumentId,
                         UserIdentityID = userIdentity.ID
                     });
@@ -286,16 +376,16 @@ namespace LP.WSC.Micro.UserIdentity.API
                         return Result;
                     }
 
-                    if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.BackPageDocument))
+                    if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)DataContract.UserIdentity.IdentityImageType.BackPageDocument))
                     {
-                        IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.BackPageDocument);
+                        IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)DataContract.UserIdentity.IdentityImageType.BackPageDocument);
                         image.Base64String = BackPageDocumentId;
                     }
                     else
                     {
                         db.IdentityImages.Add(new IdentityImages()
                         {
-                            Type = (int)IdentityImageType.BackPageDocument,
+                            Type = (int)DataContract.UserIdentity.IdentityImageType.BackPageDocument,
                             Base64String = BackPageDocumentId,
                             UserIdentityID = userIdentity.ID
                         });
@@ -361,16 +451,16 @@ namespace LP.WSC.Micro.UserIdentity.API
                     return Result;
                 }
 
-                if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature))
+                if (db.IdentityImages.Any(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)DataContract.UserIdentity.IdentityImageType.UserSignature))
                 {
-                    IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)IdentityImageType.UserSignature);
+                    IdentityImages image = db.IdentityImages.FirstOrDefault(x => x.UserIdentityID == userIdentity.ID && x.Type == (int)DataContract.UserIdentity.IdentityImageType.UserSignature);
                     image.Base64String = UserSignatureDocumentId;
                 }
                 else
                 {
                     db.IdentityImages.Add(new IdentityImages()
                     {
-                        Type = (int)IdentityImageType.UserSignature,
+                        Type = (int)DataContract.UserIdentity.IdentityImageType.UserSignature,
                         Base64String = UserSignatureDocumentId,
                         UserIdentityID = userIdentity.ID
                     });
@@ -411,16 +501,16 @@ namespace LP.WSC.Micro.UserIdentity.API
                     string IDTypeValue = string.Empty;
                     switch (userIdentity.IDType.Value)
                     {
-                        case (int)IdType.Passport:
+                        case (int)DataContract.UserIdentity.IdType.Passport:
                             IDTypeValue = "P";
                             break;
-                        case (int)IdType.CivilID:
+                        case (int)DataContract.UserIdentity.IdType.CivilID:
                             IDTypeValue = "K";
                             break;
-                        case (int)IdType.GCCId:
+                        case (int)DataContract.UserIdentity.IdType.GCCId:
                             IDTypeValue = "G";
                             break;
-                        case (int)IdType.Bedon:
+                        case (int)DataContract.UserIdentity.IdType.Bedon:
                             IDTypeValue = "B";
                             break;
                     }
@@ -807,7 +897,7 @@ namespace LP.WSC.Micro.UserIdentity.API
                 db.SaveChanges();
 
 
-                List<Documents> docs = new List<Documents> { new Documents { DocumentType = Enum.GetName(typeof(IdentityImageType), imageType), Key = DocumentId } };
+                List<Documents> docs = new List<Documents> { new Documents { DocumentType = Enum.GetName(typeof(DataContract.UserIdentity.IdentityImageType), imageType), Key = DocumentId } };
 
                 CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
                 {
@@ -874,5 +964,35 @@ namespace LP.WSC.Micro.UserIdentity.API
             // Step 7
             return d[n, m];
         }
+
+        public bool CustomerIdUpdateNotificaiton(CustomerIdUpdateNotificaitonRequest customerIdUpdateNotificaitonRequest)
+        {
+            HttpResponseMessage serviceResponse = new HttpResponseMessage();
+            try
+            {
+                HttpClient client = new HttpClient()
+                {
+                    BaseAddress = new Uri(CustomerIdUpdateNotificaitonBaseURL)
+                };
+                string UserNameAndPassword = ConfigurationManager.AppSettings["CustomerIdUpdateNotificaitonUserNameAndPassword"];
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, customerIdUpdateNotificaitonAPI);
+                request.Headers.Add("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(UserNameAndPassword)));
+                var json = JsonConvert.SerializeObject(customerIdUpdateNotificaitonRequest);
+                request.Content = new StringContent(json, Encoding.UTF8, "application/json");
+                serviceResponse = Task.Run(() => client.SendAsync(request)).Result;
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("PACI-ustomerIdUpdateNotificaiton", " ex: " + ex + "," + "msisdn=" + customerIdUpdateNotificaitonRequest.msisdn);
+                return false;
+            }
+            bool isSuccess = serviceResponse.StatusCode == System.Net.HttpStatusCode.OK;
+            if (!isSuccess)
+                LP.WSC.Core.Logs.Logs.IntegrationError("PACI-ustomerIdUpdateNotificaiton", "StatusCode" + serviceResponse.StatusCode + "," + "msisdn=" + customerIdUpdateNotificaitonRequest.msisdn);
+            return isSuccess;
+        }
+
     }
 }

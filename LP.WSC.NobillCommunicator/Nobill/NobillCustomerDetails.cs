@@ -143,7 +143,6 @@ namespace LP.WSC.NobillCommunicator
             using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                //MSISDN = "96898400515";
                 result = serviceInstance.GetSimData(MSISDN, out simDataDetails);
             }
             return result;
@@ -167,11 +166,8 @@ namespace LP.WSC.NobillCommunicator
             using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                //MSISDN = "96898400515";
                 result = serviceInstance.GetSubscribtionData(MSISDN, out subscribtionDataDetails);
-                //result = GetLastCalledNumbers("");
-                //APIsProxyCommunicator.NobillCalls.Counter[] counters = null;
-                //result =  GetRemainingFreeMinutesAndSms("",out   counters);
+
             }
             return result;
         }

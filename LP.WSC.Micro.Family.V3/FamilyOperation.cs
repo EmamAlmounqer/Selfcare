@@ -212,7 +212,7 @@ namespace LP.WSC.Micro.Family.V3
                                         Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.ID == oUserSelectedPlan.BookedNumberId);
                                         if (oCustomerAgeRange.BookedNumberId != null)
                                         {
-                                            if ((oBooked_Numbers == null) || (oBooked_Numbers.BookingStatus == 1 && oBooked_Numbers.ReservationStatus == (int)ReservationType.commit))
+                                            if ((oBooked_Numbers == null || oBooked_Numbers.ReservationStatus == (int)ReservationType.Termination) || (oBooked_Numbers.BookingStatus == 1 && oBooked_Numbers.ReservationStatus == (int)ReservationType.commit))
                                             {
                                                 UserSelectedPlan UserSelectedPlanobj = new UserSelectedPlan
                                                 {

@@ -12,6 +12,9 @@ using LP.Core.Utilities.Logging;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System.Threading.Tasks;
+using System.Configuration;
+using RestSharp;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.RechargeAccountBalance
 {
@@ -458,6 +461,43 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                     {
                         if (servicepayment != null)
                         {
+                            #region Check nobill status
+                            SubscribtionData subscribtionDetails = null;
+                            int NobillResult = NobillCustomerDetails.GetSubscribtionData(servicepayment.MSISDN, out subscribtionDetails);
+                            if (NobillResult == 0)
+                            {
+                                if (subscribtionDetails.status == NobillCommunicator.VMNobillAPIs.status.activeForzen)
+                                {
+                                    IRestResponse response = null;
+                                    RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCommitURL"]);
+                                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CommitApiURL"], Method.POST);
+                                    request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                    request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                                    request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                    request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                    request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                    request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                                    request.AddParameter("MSISDN", servicepayment.MSISDN, ParameterType.QueryString);
+                                    request.AddParameter("PropertyName", ConfigurationManager.AppSettings["PropertyName"], ParameterType.QueryString);
+                                    request.AddParameter("PropertyValue", ConfigurationManager.AppSettings["PropertyValue"], ParameterType.QueryString);
+
+                                    response = client1.Execute(request);
+
+                                    var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                                    dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+
+                                    //Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
+                                    if (!response.IsSuccessful)
+                                    {
+                                        responseCode = -1;
+                                        return false;
+                                    }
+                                }
+                            }
+                            #endregion
+
+
                             if (!servicepayment.IsServiceDelivered /*|| servicepayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithRecharge*/)
                             {
                                 var payment = paymentgateway.GetPaymentTransactionById(paymentTransactionId);

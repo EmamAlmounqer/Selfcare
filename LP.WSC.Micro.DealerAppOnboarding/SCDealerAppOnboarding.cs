@@ -1588,7 +1588,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
         }
 
 
-        public booleanResult ReserveMNPNumber(string Email,  string MNPNumber, string ContactNumber)
+        public booleanResult ReserveMNPNumber(string Email, string MNPNumber, string ContactNumber)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -1604,7 +1604,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_ReserveMNPNumber");
                     return returnParam;
-                   
+
                 }
                 catch (FaultException ex)
                 {
@@ -1637,9 +1637,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     return returnParam;
                 }
             }
-        } 
+        }
 
-        public booleanResult ReserveMNPNumberV2(string Email,  string MNPNumber, string ContactNumber,int OperatorId)
+        public booleanResult ReserveMNPNumberV2(string Email, string MNPNumber, string ContactNumber, int OperatorId)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -1655,7 +1655,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_ReserveMNPNumberV2");
                     return returnParam;
-                   
+
                 }
                 catch (FaultException ex)
                 {
@@ -1805,6 +1805,104 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                     returnParam = opration.AssignPromo(MSISDN, UID, DummyID);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "AssignPromo");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public CheckMNPNumberResponse CheckOutStandingMNPNumber(string Email, string MSISDN, string OTP)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "OTP", OTP } };
+            CheckMNPNumberResponse returnParam = new CheckMNPNumberResponse();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    DealerAppOnboardingOperation oDealerAppOnboardingOperation = new DealerAppOnboardingOperation();
+                    returnParam = oDealerAppOnboardingOperation.GetOutStandingBalance(Email, MSISDN, OTP);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_CheckOutStandingMNPNumber");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public CheckMNPNumberResponse CheckMNPNumberV2(string Email,string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "Email", Email } };
+            CheckMNPNumberResponse returnParam = new CheckMNPNumberResponse();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    DealerAppOnboardingOperation oDealerAppOnboardingOperation = new DealerAppOnboardingOperation();
+                    returnParam = oDealerAppOnboardingOperation.NumberDetailsV2(MSISDN, Email);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "DealerAppOnboarding_CheckMNPNumberV2");
                     return returnParam;
                 }
                 catch (FaultException ex)

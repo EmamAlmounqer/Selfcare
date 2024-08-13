@@ -26,6 +26,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
         private int LimitPromoCodeToEID = Convert.ToInt32(ConfigurationManager.AppSettings.Get("LimitPromoCodeToEID"));
         private bool ValidatePromoWithDevicesIdFlag = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("ValidatePromoWithDevicesIdFlag"));
         private bool ValidatePromoWithIdNumberFlag = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("ValidatePromoWithIdNumberFlag"));
+        private bool CheckPermission = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("CheckPermission"));
         private int UnderAge = Convert.ToInt32(ConfigurationManager.AppSettings.Get("UnderAge"));
         private decimal MGMInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"]);
         private decimal RecurringInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["RecurringInitialValue"]);
@@ -335,7 +336,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 List<string> permissionList = promocode.Permission.ToStringList();
                 List<string> channelList = channles.ToStringList();
                 bool permission = permissionList.Any(s => channelList.Contains(s));
-                if (!permission)
+                if (!permission && CheckPermission)
                 {
                     responseCode = ResponseCode.YouDonotHavePermissionToReserveThisPromoCode;
                     return promotion;

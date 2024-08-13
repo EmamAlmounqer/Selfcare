@@ -87,7 +87,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
             GetCountriesRatesResponse result = new GetCountriesRatesResponse();
             GetCountryRates GetCountryRatesobj = new GetCountryRates();
 
-            GetCountriesRates( null, out Int32 _cacheTimestamp);
+            //GetCountriesRates( null, out Int32 _cacheTimestamp);
 
 
 

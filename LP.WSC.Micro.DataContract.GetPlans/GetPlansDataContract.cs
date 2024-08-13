@@ -44,7 +44,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public bool IsNeedTopUp { get; set; }
-
+        [DataMember]
+        public string SubscriptionType { get; set; }
 
         public SubscribedPlan()
         {
@@ -123,7 +124,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string simType { get; set; }
 
         [DataMember]
-        public int PlanValidity { get; set; }
+        public int PlanValidity { get; set; }    
+        [DataMember]
+        public string ExtendedValidityDate { get; set; }
     }
     [Serializable]
     [DataContract]
@@ -140,7 +143,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
-
+        [DataMember]
+        public int SubscriptionID { set; get; }
     }
 
     [Serializable]
@@ -424,6 +428,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public decimal Price { set; get; }
         [DataMember]
+        public decimal OriginalPrice { set; get; }
+        [DataMember]
         public string ExpiryDate { set; get; }
         [DataMember]
         public string packagestatus { set; get; }
@@ -448,8 +454,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
-        //[DataMember]
-        //public SocialChannels SocialChannels { get; set; }
+        [DataMember]
+        public bool EligibleToAutoRenew { get; set; }
+        [DataMember]
+        public decimal AutoRenewDiscountPercentage { get; set; }
     }
 
     [Serializable]
@@ -575,6 +583,13 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public List<SubscriptionPlanV2> ContentServices { set; get; }
 
+        [DataMember]
+        public bool EligibleToAutoRenew { set; get; }
+        [DataMember]
+        public decimal AutoRenewDiscountPercentage { set; get; }
+        [DataMember]
+        public decimal OriginalPrice { set; get; }
+
     }
 
 
@@ -652,6 +667,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public bool IsVocherPlan { get; set; }
+        public bool EligibeToAutoRenew { get; set; }
 
         [DataMember]
         public List<SocialChannels> SocialChannels { get; set; }
@@ -661,7 +677,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public RepurchaseBonus RepurchaseBonus { get; set; }
 
-
+        [DataMember]
+        public string PromotionCode { get; set; }
 
     }
 
@@ -690,7 +707,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string PromotionCode { set; get; }
         [DataMember]
-        public decimal Price { set; get; }  
+        public decimal Price { set; get; }
         [DataMember]
         public DateTime ExpiryDate { set; get; }
     }
@@ -1224,7 +1241,12 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public int? Weight { set; get; }
-
+        [DataMember]
+        public bool EligibleToAutoRenew { set; get; }
+        [DataMember]
+        public decimal AutoRenewDiscountPercentage { set; get; }
+        [DataMember]
+        public decimal OriginalPrice { set; get; }
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
     }
@@ -1269,7 +1291,14 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     public class EnableOPTinResponse : ReturnResponse
     {
 
+    }
 
+    [Serializable]
+    [DataContract]
+    public class EvaluateContentServicesResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsEligible { get; set; }
 
     }
 }

@@ -93,6 +93,9 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         [OperationContract(Name = "CheckMNPNumber")]
         CheckMNPNumberResponse CheckMNPNumber(string MSISDN);
 
+        [OperationContract(Name = "CheckOutStandingMNPNumber")]
+        CheckMNPNumberResponse CheckOutStandingMNPNumber(string Email, string MSISDN, string OTP);
+
         [OperationContract(Name = "CheckMNPStatus")]
         CheckMNPStatusResponse CheckMNPStatus(string MSISDN);
 
@@ -109,6 +112,7 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         [OperationContract]
         booleanResult AssignPromo(string MSISDN, int UID, int DummyID);
 
-
+        [OperationContract(Name = "CheckMNPNumberV2")]
+        CheckMNPNumberResponse CheckMNPNumberV2(string Email,string MSISDN);
     }
 }
