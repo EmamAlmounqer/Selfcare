@@ -1969,7 +1969,7 @@ namespace LP.Storefront.Core
                     CardShapeId = x.Cards.CardShapId,
                     BrandId = x.Cards.BrandId,
                     ChannelId = x.Cards.ChannelId,
-                    CardList = x.Cards.CardDetails.Where(t => (!isSupportTool && !t.IsHidden && !t.IsDeleted) || isSupportTool).Select(q => new CardDetail()
+                    CardList = x.Cards.CardDetails.Where(t => ((!isSupportTool && !t.IsHidden && !t.IsDeleted) || isSupportTool) && ((!isSupportTool && !x.IsHidden && !x.IsDeleted) || isSupportTool)).Select(q => new CardDetail()
                     {
                         Id = q.Id,
                         ImageKey = string.Format(_cardDetail_ImageKey, q.Id),

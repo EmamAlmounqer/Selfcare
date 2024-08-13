@@ -632,6 +632,7 @@ namespace LP.WSC.Micro.Family
 
                 if (UserPlan != null && UserPlan.BookedNumberId == null)
                 {
+                    //****************************
                     ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == null);
                     if (SimDetails != null)
                         SimDetails.BookedNumberID = NewNumber.ID;

@@ -160,32 +160,24 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         {
                             Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
                             string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
-
                             if (IseNET)
                             {
                                 if (Response.SimCards.FirstOrDefault().MSISDN != null)
                                 {
+                                    string MSISDN = (Response.SimCards.FirstOrDefault().MSISDN);
+                                    string MSISDN_To_Send = MSISDN.Remove(0, 3);
+                                    string donorID = string.Empty;
                                     string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
                                     var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
-
                                     Dictionary<string, string> dict = new Dictionary<string, string>();
                                     foreach (var item in prefixesList)
                                     {
                                         dict.Add(item[0], item[1]);
                                     }
 
-                                    string MSISDNWithoutCountry = Response.SimCards.FirstOrDefault().MSISDN;
-
-                                    if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
-                                    {
-                                        MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
-                                    }
-
-
-                                    string donorID;
                                     List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                    eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.SimCards.FirstOrDefault().MSISDN[3].ToString()]);
-                                    MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDNWithoutCountry });
+                                    eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[MSISDN[3].ToString()]);
+                                    MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDN_To_Send });
                                     if (broadcast.recipientId != null)
                                     {
                                         donorID = broadcast.recipientId;
@@ -203,8 +195,21 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                     {
                                         donorID = donor.DonorId.ToString();
                                     }
+                                    string OTP = "";
 
-                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donorID.ToString() });
+
+                                    Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == FatherRegidInt && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                    if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
+                                    {
+                                        OTP = ExistVerification.Code;
+                                    }
+                                    else
+                                    {
+                                        Response.Response = (new ValidationMsg())[ResponseCode.MNPOTPExpired].Result;
+                                        return Response;
+                                    }
+
+                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donor.DonorId.ToString(), OTP = OTP });
 
                                     if (accountVerification.MobileType == "PostPaid")
                                     {
@@ -226,6 +231,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                     }
                                 }
                             }
+
                         }
                     }
 

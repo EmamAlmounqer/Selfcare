@@ -254,8 +254,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         GetCustomerContactNumberResponse GetCustomerContactNumber(string MSISDN);
 
         [OperationContract]
-        booleanResult ReplaceNumber(string OldMSISDN, string NewMSISDN,string Email, bool IsPortIn);
+        booleanResult ReplaceNumber(string OldMSISDN, string NewMSISDN, string Email, bool IsPortIn);
         [OperationContract]
         VanityDetailListResponse GetVanityDetails();
+        [OperationContract]
+        IsprimaryResult IsPrimary(string MSISDN);
     }
 }

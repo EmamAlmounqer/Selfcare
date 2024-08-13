@@ -4578,7 +4578,9 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         ResetPasswordOTP = 8,
         [EnumMember]
-        ActivationOTP = 9
+        ActivationOTP = 9,
+        [EnumMember]
+        MNP_OTP = 10
     }
 
     [Serializable]

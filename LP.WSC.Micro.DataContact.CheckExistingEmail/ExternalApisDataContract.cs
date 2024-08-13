@@ -7,6 +7,14 @@ using System.Runtime.Serialization;
 
 namespace LP.WSC.Micro.DataContact.ExternalApis
 {
+
+    [Serializable]
+    [DataContract]
+    public class IsprimaryResult : ReturnResponse
+    {
+        [DataMember]
+        public bool IsPrimary { get; set; }
+    }
     [Serializable]
     [DataContract]
     public class VanityDetail
@@ -279,7 +287,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string AccountNo { set; get; }
     }
-  
+
 
     [Serializable]
     [DataContract]
@@ -1437,7 +1445,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public int Age { get; set; }
     }
-    
+
     [Serializable]
     [DataContract]
     public class CustomerPromoCodes

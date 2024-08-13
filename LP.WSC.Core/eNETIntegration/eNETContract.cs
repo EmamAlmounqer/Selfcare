@@ -11,6 +11,7 @@ namespace LP.WSC.Core.eNETIntegration
     {
         public string MSISDN { get; set; }
         public string DonorId { get; set; }
+        public string OTP { get; set; }
     }
 
     public class eNETAccountVerificationResponse

@@ -500,6 +500,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                         }
                         else
                         {
+                            Dictionary<string, string> Filter = new Dictionary<string, string>();
+                            Filter["isChild"] = "true";
                             List<PromotionRequest> Promotions = new List<PromotionRequest>();
                             List<CustomersOffers> ApplayedOffer = null;
                             List<PromoForLater> BTLPromotion = null;
@@ -621,12 +623,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 //}
 
 
-                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions /*Promotion = new PromotionRequest { PromotionId = OfferDetails.PromotionId, PluginCode = OfferDetails.PluginCode, PromotionDetails = _PromotionDetails }*/ }, out resultCode);
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions, Filters = Filter  /*Promotion = new PromotionRequest { PromotionId = OfferDetails.PromotionId, PluginCode = OfferDetails.PluginCode, PromotionDetails = _PromotionDetails }*/ }, out resultCode);
                                 responseCode1 = resultCode.ErrorCode;
                             }
                             else
                             {
-                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotion = null }, out resultCode);
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotion = null, Filters = Filter }, out resultCode);
                                 responseCode1 = resultCode.ErrorCode;
                             }
                         }

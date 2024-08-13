@@ -349,7 +349,7 @@ namespace LP.WSC.Micro.ExternalApis
                             if (UserPromation != null && CustomerOffers != null && CustomerOffers.Count > 0)
                             {
 
-                                PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                                PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1);
                                 if (promocode != null/* && promocode.PluginCode != null*/)
                                 {
                                     if (SavedPlanResponseObj.PromotionIDs != null && !string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
@@ -1914,7 +1914,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                     {
 
-                        PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                        PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1);
                         if (promocode != null && promocode.PluginCode != null)
                         {
                             UserPromation.IsReserved = false;
@@ -6711,7 +6711,7 @@ namespace LP.WSC.Micro.ExternalApis
                             PromoForLater UserPromation = db.PromoForLater.FirstOrDefault(x => /*x.BookedNumberID == number.ID &&*/ x.RegID == bookednumbers.RegId && x.IsReserved == true);
                             if (UserPromation != null && CustomerOffers != null && CustomerOffers.Count > 0)
                             {
-                                PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                                PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1);
                                 if (promocode != null && db.CustomersOffers.Any(x => x.RegId == bookednumbers.RegId && x.BookedNumberId == UserPromation.BookedNumberID && x.PromotionId == promocode.PromoID && x.PluginCode == promocode.PluginCode))
                                 {
                                     if (SavedPlanResponseObj.PromotionIDs != null && saveplan.PromotionIDs != null)
@@ -7005,13 +7005,13 @@ namespace LP.WSC.Micro.ExternalApis
             Dictionary<string, string> _promotionDetails = new Dictionary<string, string>();
             _promotionDetails.Add("VanityLevel", vanity.Id.ToString());
             List<PromoForLater> UserSelectedPromos = db.PromoForLater.Where(x => x.RegID == regId).ToList();
-            List<PromoCode> AvPromoCode = db.PromoCode.Where(x => x.ExpiryDate > DateTime.Now).ToList();
+            //List<PromoCode> AvPromoCode = db.PromoCode.ToList();
             List<CustomersOffers> lstCustomersOffers = db.CustomersOffers.Where(x => x.RegId == regId).ToList();
             using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
             {
                 foreach (var promo in UserSelectedPromos)
                 {
-                    PromoCode promoDetails = AvPromoCode.FirstOrDefault(x => x.ID == promo.PromoCodeID);
+                    PromoCode promoDetails = db.PromoCode.FirstOrDefault(x => x.ID == promo.PromoCodeID);
                     if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
                     {
                         if (lstCustomersOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode))
