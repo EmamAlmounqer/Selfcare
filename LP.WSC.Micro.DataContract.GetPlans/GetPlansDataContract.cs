@@ -333,6 +333,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool HasBasePlan { get; set; }
 
         [DataMember]
+        public bool EnablePAYG { get; set; }
+
+        [DataMember]
         public PlanSuspension PlanSuspension { get; set; }
 
         [DataMember]

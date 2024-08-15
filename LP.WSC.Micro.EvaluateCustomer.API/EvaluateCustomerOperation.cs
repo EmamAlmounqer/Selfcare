@@ -8,6 +8,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Net.Security;
 using System.Security.Authentication;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
@@ -27,11 +28,17 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
         private int ScoringThreshold = int.Parse(ConfigurationManager.AppSettings["ScoringThreshold"] ?? "3");
         private int SemaScoringThreshold = int.Parse(ConfigurationManager.AppSettings["SemaScoringThreshold"] ?? "499");
         private int ExpiredAfterDays = int.Parse(ConfigurationManager.AppSettings["ExpiredAfterDays"] ?? "180");
-        public async Task<ScoringResponse> Scoring(string CustomerID, int idType, /*decimal amount,*/ /*int productType,*/ string idExpiryDate, string firstName, string secondName, string familyName, int gender, string dateOfBirth, int nationality, int maritalStatus)
+        public async Task<ScoringResponse> Scoring(string CustomerID, int idType,decimal amount, /*int productType,*/ string idExpiryDate, string firstName, string secondName, string familyName, int gender, string dateOfBirth, int nationality, int maritalStatus)
         {
+            ServicePointManager.Expect100Continue = true;
+            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12| SecurityProtocolType.Tls11| SecurityProtocolType.Tls13| SecurityProtocolType.Tls| SecurityProtocolType.Ssl3;
+            ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
+
+
             ScoringResponse scoringResponse = new ScoringResponse();
             var responseResult = new ResponseResult();
             var Customer = new Customer_Rating();
+
             using (CreditScoringEntities db = new CreditScoringEntities())
             {
                 Customer = db.Customer_Rating.Where(x => x.CustIDNo == CustomerID).OrderByDescending(x => x.Timestamp).FirstOrDefault();
@@ -101,7 +108,6 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
                 }
                 else
                 {
-
                     var client = new RestClient(_SEMAApiAddress);
                     var loginRequest = new RestRequest(SEMAApiLoginUrl, Method.POST);
                     loginRequest.AddJsonBody(new
@@ -120,8 +126,8 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
                             ScoreRequest scoreRequest = new ScoreRequest();
                             scoreRequest.identityInfo = new IdentityInfo();
                             scoreRequest.applicationDetails = new ApplicationDetails();
-                            //scoreRequest.applicationDetails.amount = (double)amount;
-                            scoreRequest.applicationDetails.amount = 999999999999.99;
+                            scoreRequest.applicationDetails.amount = (double)amount;
+                            //scoreRequest.applicationDetails.amount = 999999999999.99;
                             //scoreRequest.applicationDetails.productType = productType;
                             scoreRequest.applicationDetails.productType = 17;//17 Mobile Phone product
                             scoreRequest.identityInfo.idType = idType;
@@ -141,6 +147,7 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
                             scoreRequest.demographicInfo.maritalStatus = maritalStatus;
                             scoreRequest.accept = true;
                             scoreRequest.referenceNumber = Guid.NewGuid().ToString("N");
+                            ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
                             var ScoringRequest = new RestRequest(SEMAApiScoreUrl, Method.POST);
                             ScoringRequest.AddHeader("Authorization", $"Bearer {loginResponse.data.token}");
                             ScoringRequest.AddJsonBody(scoreRequest);
@@ -182,7 +189,7 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
                     }
                     else
                     {
-                        responseResult.ErrorMessage = restResponse.ErrorMessage;
+                        responseResult.ErrorMessage = restResponse.ErrorMessage + "" + restResponse.ErrorException ?? "";
                         responseResult.Code = -1;
                         responseResult.IsSuccess = false;
                     }
@@ -195,11 +202,11 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
         private void StoreCustomerRating(Customer_Rating customer_Rating)
         {
             customer_Rating.Timestamp = DateTime.Now;
-            //using (CreditScoringEntities db = new CreditScoringEntities())
-            //{
-            //    db.Customer_Rating.Add(customer_Rating);
-            //    db.SaveChanges();
-            //}
+            using (CreditScoringEntities db = new CreditScoringEntities())
+            {
+                db.Customer_Rating.Add(customer_Rating);
+                db.SaveChanges();
+            }
         }
         private int MapSemaScore(int SemaScore)
         {

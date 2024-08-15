@@ -3067,6 +3067,10 @@ namespace LP.WSC.Core.General
         [Description("There Is No Downgrade Recourd for that number ")]
         [WSCEnumAttribute("-7303")]
         ThereIsNoDowngradeRecourdforthatnumber,
+
+        [Description("Number Is Terminated Or Incorrect ")]
+        [WSCEnumAttribute("-7304")]
+        NumberIsTerminatedOrIncorrect,
     }
 
 

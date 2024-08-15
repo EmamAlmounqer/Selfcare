@@ -289,6 +289,16 @@ namespace LP.WSC.Micro.Family
                             if (oCustomerAgeRange != null)
                             {
                                 oCustomerAgeRange.SubRegId = RegistarionId;
+                                var promoforLater=db.PromoForLater.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == 0);
+                                if (promoforLater != null)
+                                {
+                                    promoforLater.RegID = RegistarionId;
+                                }
+                                var CustomerOffer = db.CustomersOffers.OrderByDescending(x => x.Id).FirstOrDefault(x => x.RegId == FatherRegidInt && x.BookedNumberId == null);
+                                if(CustomerOffer != null)
+                                {
+                                    CustomerOffer.RegId= RegistarionId;
+                                }
                                 db.SaveChanges();
                             }
 

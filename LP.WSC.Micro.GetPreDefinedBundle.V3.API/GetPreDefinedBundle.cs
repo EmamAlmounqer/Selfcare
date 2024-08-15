@@ -528,9 +528,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                     }
                                     else
                                     {
-                                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == null).ToList();
+                                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == PendingNumberDetails.SubRegId && x.BookedNumberId == null).ToList();
                                         simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingNumberDetails.MainRegId && x.IsValid == true && x.BookedNumberID == null);
-                                        BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && x.BookedNumberID == null).ToList();
+                                        BTLPromotion = db.PromoForLater.Where(x => x.RegID == PendingNumberDetails.SubRegId && x.BookedNumberID == null).ToList();
                                     }
                                 }
                                 if (simDetails != null && simDetails.IsESIM == true)
@@ -698,7 +698,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                             service.PlanPrice.Promotions.ForEach(p =>
                             {
-                                if (p.PromotionDTO != null)
+                                if (p.IsAllowed && p.PromotionDTO != null)
                                 {
                                     Promotion.Add(new PackagePromotion()
                                     {
@@ -710,7 +710,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
                                     });
                                 }
-                                else if (p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
+                                else if (p.IsAllowed && p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
                                 {
                                     Promotion.Add(new PackagePromotion()
                                     {

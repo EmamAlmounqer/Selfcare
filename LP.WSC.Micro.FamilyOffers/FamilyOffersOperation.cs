@@ -1066,7 +1066,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     {
                                         CustomersOffers AddCustomerOffer = new CustomersOffers();
                                         AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
-                                        AddCustomerOffer.RegId = MainRegId;
+                                        AddCustomerOffer.RegId = (int)oBooked_Numbers.RegId;
                                         AddCustomerOffer.PromotionId = nPromoID;
                                         AddCustomerOffer.GroupName = offer.GroupName;
                                         AddCustomerOffer.PluginCode = offer.PluginCode ?? "";
@@ -1081,9 +1081,9 @@ namespace LP.WSC.Micro.FamilyOffers
                                                 BookedNumberID = oBooked_Numbers.ID,
                                                 PromoCodeID = oPromoCode.ID,
                                                 IsReserved = true,
-                                                RegID = MainRegId
+                                                RegID = (int)oBooked_Numbers.RegId
 
-                                            };
+                                        };
                                             db.PromoForLater.Add(UserPromoDetails);
                                         }
                                     }
@@ -1095,7 +1095,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     {
                                         CustomersOffers AddCustomerOffer = new CustomersOffers();
                                         AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
-                                        AddCustomerOffer.RegId = MainRegId;
+                                        AddCustomerOffer.RegId = (int)oBooked_Numbers.RegId;
                                         AddCustomerOffer.PromotionId = nPromoID;
                                         AddCustomerOffer.GroupName = null;
                                         AddCustomerOffer.PluginCode = "";
@@ -1110,9 +1110,9 @@ namespace LP.WSC.Micro.FamilyOffers
                                                 BookedNumberID = oBooked_Numbers.ID,
                                                 PromoCodeID = oPromoCode.ID,
                                                 IsReserved = true,
-                                                RegID = MainRegId
+                                                RegID = (int)oBooked_Numbers.RegId
 
-                                            };
+                                        };
                                             db.PromoForLater.Add(UserPromoDetails);
                                         }
                                     }

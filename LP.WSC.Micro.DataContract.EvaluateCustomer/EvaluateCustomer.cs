@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.DataContract.EvaluateCustomer
     {
         [DataMember]
         public int score { get; set; }
-        //[DataMember]
+        [DataMember]
         public int SimaScore { get; set; }
         [DataMember]
         public string source { get; set; }
