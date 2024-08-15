@@ -22,7 +22,7 @@ using static ServiceStack.Diagnostics.Events;
 using Card = LP.WSC.Micro.StoreFront.DataContract.Card;
 using GetSubCategoryByIdResponse = LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse;
 using MainCategory = LP.WSC.Micro.StoreFront.DataContract.MainCategory;
-//test
+
 namespace LP.WSC.Micro.StoreFront.API
 {/// <summary>
  /// 
