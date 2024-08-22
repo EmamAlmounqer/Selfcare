@@ -1,6 +1,7 @@
 ﻿using LP.WSC.Micro.DataContract.EvaluateCustomer;
 using Newtonsoft.Json;
 using RestSharp;
+using RestSharp.Serialization.Json;
 using System;
 using System.Configuration;
 using System.Globalization;
@@ -9,10 +10,12 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Security;
+using System.Reflection;
 using System.Security.Authentication;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 using Vertica.Data.VerticaClient;
 
 namespace LP.WSC.Micro.EvaluateCustomer.API
@@ -28,22 +31,23 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
         private int ScoringThreshold = int.Parse(ConfigurationManager.AppSettings["ScoringThreshold"] ?? "3");
         private int SemaScoringThreshold = int.Parse(ConfigurationManager.AppSettings["SemaScoringThreshold"] ?? "499");
         private int ExpiredAfterDays = int.Parse(ConfigurationManager.AppSettings["ExpiredAfterDays"] ?? "180");
-        public async Task<ScoringResponse> Scoring(string CustomerID, int idType,decimal amount, /*int productType,*/ string idExpiryDate, string firstName, string secondName, string familyName, int gender, string dateOfBirth, int nationality, int maritalStatus)
+        public async Task<ScoringResponse> Scoring(string CustomerID, int idType/*,decimal amount, int productType, string idExpiryDate*/, string firstName, /*string secondName,*/ string familyName, int gender, string dateOfBirth, int nationality, int maritalStatus)
         {
-            ServicePointManager.Expect100Continue = true;
-            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12| SecurityProtocolType.Tls11| SecurityProtocolType.Tls13| SecurityProtocolType.Tls| SecurityProtocolType.Ssl3;
-            ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
-
-
             ScoringResponse scoringResponse = new ScoringResponse();
             var responseResult = new ResponseResult();
             var Customer = new Customer_Rating();
-
+            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+            ServicePointManager.ServerCertificateValidationCallback = (sender, certificate, chain, sslPolicyErrors) =>
+            {
+                Console.WriteLine("Certificate received: " + certificate.Subject);
+                Logging.Log(CustomerID, (sender as HttpWebRequest)?.ServicePoint, null);
+                return true; // Accept the certificate for demonstration purposes
+            };
             using (CreditScoringEntities db = new CreditScoringEntities())
             {
                 Customer = db.Customer_Rating.Where(x => x.CustIDNo == CustomerID).OrderByDescending(x => x.Timestamp).FirstOrDefault();
             }
-            if (Customer != null && Customer.ScoreValue >= ScoringThreshold && Customer.Timestamp.AddDays(ExpiredAfterDays) >= DateTime.Now)
+            if (Customer != null && Customer.ScoreValue >= ScoringThreshold )
             {
                 scoringResponse.score = Customer.ScoreValue;
                 scoringResponse.SimaScore = Customer.SimaScore ?? 0;
@@ -108,6 +112,7 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
                 }
                 else
                 {
+
                     var client = new RestClient(_SEMAApiAddress);
                     var loginRequest = new RestRequest(SEMAApiLoginUrl, Method.POST);
                     loginRequest.AddJsonBody(new
@@ -117,6 +122,7 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
                     });
 
                     IRestResponse restResponse = client.Execute(loginRequest);
+
                     if (restResponse.IsSuccessful)
                     {
 
@@ -126,28 +132,25 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
                             ScoreRequest scoreRequest = new ScoreRequest();
                             scoreRequest.identityInfo = new IdentityInfo();
                             scoreRequest.applicationDetails = new ApplicationDetails();
-                            scoreRequest.applicationDetails.amount = (double)amount;
-                            //scoreRequest.applicationDetails.amount = 999999999999.99;
-                            //scoreRequest.applicationDetails.productType = productType;
+                            scoreRequest.applicationDetails.amount = null;
                             scoreRequest.applicationDetails.productType = 17;//17 Mobile Phone product
                             scoreRequest.identityInfo.idType = idType;
                             scoreRequest.identityInfo.idNumber = CustomerID;
                             scoreRequest.demographicInfo = new DemographicInfo();
                             scoreRequest.demographicInfo.dateOfBirth = dateOfBirth;
                             DateTime dtDateOfBirth = DateTime.ParseExact(dateOfBirth, "dd/MM/yyyy", CultureInfo.InvariantCulture);
-                            DateTime dtIdExpiryDate = DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy", CultureInfo.InvariantCulture);
-                            scoreRequest.demographicInfo.idExpiryDate = idExpiryDate;
+                            //DateTime dtIdExpiryDate = DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy", CultureInfo.InvariantCulture);
+                            scoreRequest.demographicInfo.idExpiryDate = "";
                             scoreRequest.demographicInfo.isHijriDateOfBirth = dtDateOfBirth.Year < 1900 ? true : false;
-                            scoreRequest.demographicInfo.isHijriIDExpiryDate = dtIdExpiryDate.Year < 1900 ? true : false;
+                            scoreRequest.demographicInfo.isHijriIDExpiryDate = false;
                             scoreRequest.demographicInfo.firstName = firstName;
-                            scoreRequest.demographicInfo.secondName = secondName;
+                            scoreRequest.demographicInfo.secondName = "";
                             scoreRequest.demographicInfo.familyName = familyName;
                             scoreRequest.demographicInfo.gender = gender;
                             scoreRequest.demographicInfo.nationality = nationality;
                             scoreRequest.demographicInfo.maritalStatus = maritalStatus;
                             scoreRequest.accept = true;
                             scoreRequest.referenceNumber = Guid.NewGuid().ToString("N");
-                            ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
                             var ScoringRequest = new RestRequest(SEMAApiScoreUrl, Method.POST);
                             ScoringRequest.AddHeader("Authorization", $"Bearer {loginResponse.data.token}");
                             ScoringRequest.AddJsonBody(scoreRequest);
@@ -199,6 +202,7 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
             scoringResponse.responseResult = responseResult;
             return scoringResponse;
         }
+      
         private void StoreCustomerRating(Customer_Rating customer_Rating)
         {
             customer_Rating.Timestamp = DateTime.Now;

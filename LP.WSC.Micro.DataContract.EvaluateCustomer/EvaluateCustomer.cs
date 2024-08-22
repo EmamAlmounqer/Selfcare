@@ -58,7 +58,7 @@ namespace LP.WSC.Micro.DataContract.EvaluateCustomer
 
     public class ApplicationDetails
     {
-        public double amount { get; set; }
+        public double? amount { get; set; }
         public int productType { get; set; }
     }
 

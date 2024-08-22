@@ -42,4 +42,11 @@ namespace LP.WSC.Micro.DataContract.Deactivation
         [DataMember]
         public string Name { get; set; }
     }
+    [Serializable]
+    [DataContract]
+    public class PostPaidTerminationTicketResponse : ReturnResponse
+    {
+        [DataMember]
+        public string TicketId { set; get; }
+    }
 }

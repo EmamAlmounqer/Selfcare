@@ -34,6 +34,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATAmount"]);
+        private decimal FullOutstandingVATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["FullOutstandingVATAmount"]);
         private string DefaultSpendLimit = System.Configuration.ConfigurationManager.AppSettings["DefaultSpendLimit"];
 
         private int ActivationCompletionTime = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ActivationCompletionTime"));
@@ -1094,6 +1095,8 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                                     servicepayment.IsConfirmed = true;
                                     servicepayment.IsServiceDelivered = true;
                                     db.SaveChanges();
+                                    responseCode = 0;
+                                    return true;
 
                                 }
                                 else
@@ -1493,12 +1496,16 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
 
                             if (OFullOutstandingAmountResponse != null)
                             {
-                                Result.FullOutstandingAmount = OFullOutstandingAmountResponse.FullOutstandingAmount;
                                 Result.OutOfBundleUsage = OFullOutstandingAmountResponse.OutOfBundleUsage;
                                 Result.BilledAmount = OFullOutstandingAmountResponse.BilledAmount;
-                                Result.UnbilledAmounts = OFullOutstandingAmountResponse.UnbilledAmounts;
+                                var UnVatedUnbilledAmount = (OFullOutstandingAmountResponse.UnbilledAmounts* FullOutstandingVATAmount) /(1 + FullOutstandingVATAmount);//Get UnvatedAmount
+                                Result.UnbilledAmounts = OFullOutstandingAmountResponse.UnbilledAmounts- UnVatedUnbilledAmount;
+                                Result.VatAmount = UnVatedUnbilledAmount;
+                                Result.FullOutstandingAmount = Result.BilledAmount + Result.UnbilledAmounts;
+                                Result.FullOutstandingAmountVated = OFullOutstandingAmountResponse.BilledAmount + OFullOutstandingAmountResponse.UnbilledAmounts;
+
                                 Result.BillStartDate=  new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1).ToWSCFormat();
-                                Result.BillStartDate = DateTime.Now.ToWSCFormat();
+                                Result.BillEndtDate = DateTime.Now.ToWSCFormat();
 
                                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Result;

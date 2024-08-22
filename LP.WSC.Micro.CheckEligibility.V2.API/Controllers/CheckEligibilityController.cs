@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
         #endregion
         [Route("CheckEligibility")]
         [HttpPost]
-        public CheckEligibilityV2Response CheckEligibilityV2(string IDNumber, string IDType, string NationalityID, string CityId, string ContactNumber )
+        public CheckEligibilityV2Response CheckEligibilityV2(string IDNumber, string IDType, string NationalityID, string CityId, string ContactNumber)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "IDNumber", IDNumber }, { "IDType", IDType }, { "NationalityID", NationalityID }, { "CityId", CityId }, { "ContactNumber", ContactNumber } };
