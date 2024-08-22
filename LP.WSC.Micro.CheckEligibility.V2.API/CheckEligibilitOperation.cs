@@ -654,7 +654,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                     {
                                         ReadCustomerResponse result = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = UserDetails.CustomerID });
 
-                                        if(result.Data!=null)
+                                        if (result.Data != null)
                                         {
                                             Result.CRMINFO = new CRMINFO();
                                             Result.CRMINFO.FirstName = result.Data.firstname;
@@ -750,6 +750,41 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                 Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Result;
             }
+        }
+
+
+        public MaritalStatusesAndGendersResponse GetMaritalStatuses()
+        {
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            MaritalStatusesAndGendersResponse Result = new MaritalStatusesAndGendersResponse();
+
+            if (regId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Result.MaritalStatuses = db.MaritalStatuses.Select(x => new Lookup()
+                    {
+                        Id = x.Id,
+                        NameEn = x.NameEN,
+                        NameAR = x.NameAR,
+                        Code = x.Code
+                    }).ToList();
+
+                    Result.Genders = db.Genders.Select(x => new Lookup()
+                    {
+                        Id = x.Id,
+                        NameEn = x.NameEN,
+                        NameAR = x.NameAR,
+                        Code = x.Code
+                    }).ToList();
+                }
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            }
+            return Result;
         }
     }
 }

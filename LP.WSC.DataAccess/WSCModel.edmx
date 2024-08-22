@@ -1020,6 +1020,20 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="ActionStateId" Type="int" />
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.Genders' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="Genders">
+          <Key>
+            <PropertyRef Name="Id" />
+            <PropertyRef Name="NameEN" />
+            <PropertyRef Name="NameAR" />
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="NameEN" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="NameAR" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="10" Nullable="false" />
+        </EntityType>
         <EntityType Name="GovernorateAreas">
           <Key>
             <PropertyRef Name="ID" />
@@ -1276,6 +1290,20 @@ warning 6002: The table/view 'VMWSC.dbo.IdentityProviders' does not have a prima
           <Property Name="BookedNumberId" Type="int" Nullable="false" />
           <Property Name="CreationDate" Type="datetime" Nullable="false" />
           <Property Name="IsReplaced" Type="bit" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.MaritalStatuses' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="MaritalStatuses">
+          <Key>
+            <PropertyRef Name="Id" />
+            <PropertyRef Name="NameEN" />
+            <PropertyRef Name="NameAR" />
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="NameEN" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="NameAR" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Code" Type="char" MaxLength="1" Nullable="false" />
         </EntityType>
         <EntityType Name="MessagesTemplates">
           <Key>
@@ -1590,12 +1618,6 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="OperationTypeDelivery">
-          <Property Name="id" Type="int" />
-          <Property Name="Operation" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="OTP">
           <Key>
             <PropertyRef Name="Id" />
@@ -4878,11 +4900,27 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
     [connected].[ExpiryTime] AS [ExpiryTime]
     FROM [dbo].[connected] AS [connected]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="Genders" EntityType="Self.Genders" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [Genders].[Id] AS [Id], 
+    [Genders].[NameEN] AS [NameEN], 
+    [Genders].[NameAR] AS [NameAR], 
+    [Genders].[Code] AS [Code]
+    FROM [dbo].[Genders] AS [Genders]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="IdentityProviders" EntityType="Self.IdentityProviders" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [IdentityProviders].[ID] AS [ID], 
     [IdentityProviders].[Name] AS [Name]
     FROM [dbo].[IdentityProviders] AS [IdentityProviders]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="MaritalStatuses" EntityType="Self.MaritalStatuses" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [MaritalStatuses].[Id] AS [Id], 
+    [MaritalStatuses].[NameEN] AS [NameEN], 
+    [MaritalStatuses].[NameAR] AS [NameAR], 
+    [MaritalStatuses].[Code] AS [Code]
+    FROM [dbo].[MaritalStatuses] AS [MaritalStatuses]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="NobillRechargeConfiguration" EntityType="Self.NobillRechargeConfiguration" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -6353,6 +6391,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="CNCounterOfRetry" EntitySet="CNCounterOfRetry" />
             <End Role="ContactNumberValidation" EntitySet="ContactNumberValidation" />
           </AssociationSet>
+          <EntitySet Name="MaritalStatuses" EntityType="WSCModel.MaritalStatuses" />
+          <EntitySet Name="Genders" EntityType="WSCModel.Genders" />
           </EntityContainer>
         <EntityType Name="ActivationModuleDependency">
           <Key>
@@ -11156,6 +11196,30 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="MaritalStatuses">
+          <Key>
+            <PropertyRef Name="Id" />
+            <PropertyRef Name="NameEN" />
+            <PropertyRef Name="NameAR" />
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="NameEN" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="NameAR" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="1" FixedLength="true" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Genders">
+          <Key>
+            <PropertyRef Name="Id" />
+            <PropertyRef Name="NameEN" />
+            <PropertyRef Name="NameAR" />
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="NameEN" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="NameAR" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -14262,6 +14326,26 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
               <MappingFragment StoreEntitySet="CNCounterOfRetry">
                 <ScalarProperty Name="CountOfRetry" ColumnName="CountOfRetry" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MaritalStatuses">
+            <EntityTypeMapping TypeName="WSCModel.MaritalStatuses">
+              <MappingFragment StoreEntitySet="MaritalStatuses">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="NameAR" ColumnName="NameAR" />
+                <ScalarProperty Name="NameEN" ColumnName="NameEN" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Genders">
+            <EntityTypeMapping TypeName="WSCModel.Genders">
+              <MappingFragment StoreEntitySet="Genders">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="NameAR" ColumnName="NameAR" />
+                <ScalarProperty Name="NameEN" ColumnName="NameEN" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

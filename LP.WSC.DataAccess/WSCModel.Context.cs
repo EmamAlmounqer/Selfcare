@@ -267,5 +267,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<PACIRequests> PACIRequests { get; set; }
         public virtual DbSet<UserIdentity> UserIdentity { get; set; }
         public virtual DbSet<CNCounterOfRetry> CNCounterOfRetry { get; set; }
+        public virtual DbSet<MaritalStatuses> MaritalStatuses { get; set; }
+        public virtual DbSet<Genders> Genders { get; set; }
     }
 }
