@@ -35,6 +35,8 @@ namespace LP.WSC.Micro.Family.V3
         private List<int> lstVanityIds = System.Configuration.ConfigurationManager.AppSettings["lstVanityIds"].ToIntegerList();
         private int pageSize = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageSize"]);
         private int pageIndex = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageIndex"]);
+        private bool _enableCodeCheck = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableCodeCheck"]);
+        private string _postpaidCodes = Convert.ToString(System.Configuration.ConfigurationManager.AppSettings["postpaidproducts"]);
         public booleanResult SaveSelectedPlan(string selectedSubscriptionTypeIDs, string PromotionCodes, string productCode, bool Is5G)
         {
             try
@@ -189,7 +191,7 @@ namespace LP.WSC.Micro.Family.V3
 
 
                                         NumberResponse numberDetails = NobillCommunicator.NumberBookingAPIs.GetNumberDetails(oBooked_Numbers.BookedNumber);
-                                        if (numberDetails.Number.Category == FiveGCategory)
+                                        if (numberDetails.Number.Category == FiveGCategory &&(!_enableCodeCheck && (_postpaidCodes.Contains(productCode))))
                                         {
                                             responseCode = NobillCommunicator.NumberBookingAPIs.UnReserveNumber(oBooked_Numbers.BookedNumber);
                                             if (responseCode == 0)
@@ -494,7 +496,7 @@ namespace LP.WSC.Micro.Family.V3
                                         {
                                             vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes, productCode);
                                             var registration = db.Registration.FirstOrDefault(x => x.ID == oCustomerAgeRange.SubRegId);
-                                            if (registration != null)
+                                            if (registration != null && productCode == null)
                                                 registration.ProductCode = productCode;
                                             Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.ID == oUserSelectedPlan.BookedNumberId);
                                             oBooked_Numbers.ProductCode = productCode;
@@ -523,7 +525,7 @@ namespace LP.WSC.Micro.Family.V3
                                         vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes, productCode);
 
                                         var registration = db.Registration.FirstOrDefault(x => x.ID == oCustomerAgeRange.SubRegId);
-                                        if (registration != null)
+                                        if (registration != null && registration.ProductCode == null)
                                             registration.ProductCode = productCode;
 
                                         if (oCustomerAgeRange.Booked_Numbers != null)
@@ -574,7 +576,7 @@ namespace LP.WSC.Micro.Family.V3
                                         }
                                     }
                                     var registration = db.Registration.FirstOrDefault(x => x.ID == oCustomerAgeRange.SubRegId);
-                                    if (registration != null)
+                                    if (registration != null && registration.ProductCode == null)
                                         registration.ProductCode = productCode;
 
                                     db.SaveChanges();

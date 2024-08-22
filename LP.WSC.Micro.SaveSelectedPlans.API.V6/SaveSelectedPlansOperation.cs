@@ -140,7 +140,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     Response.Extras = summary.Extras;
                     if (summary.CostVATex + summary.VATAmount > 0)
                     {
-                        Response.TotalAmountVatExcluded += summary.CostVATex;
+                     //   Response.TotalAmountVatExcluded += summary.CostVATex;
                         Response.VATAmount += Math.Ceiling((summary.VATAmount * multiplier)) / multiplier;
                         Response.TotalAmountVatIncluded += Math.Ceiling((summary.TotalCost * multiplier)) / multiplier;
                     }

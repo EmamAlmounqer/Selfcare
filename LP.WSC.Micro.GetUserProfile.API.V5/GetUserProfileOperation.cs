@@ -793,6 +793,62 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
             }
         }
 
+        public booleanResult ModifySubscription(string MSISDN)
+        {
+            booleanResult Response = new booleanResult();
+            try
+            {
+
+                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                {
+                    if (MSISDN != null && !string.IsNullOrEmpty(MSISDN))
+                    {
+                        if (!MSISDN.StartsWith(COUNTRY_CODE))
+                        {
+                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                        }
+                        SubscribtionData subscribtionDetails = null;
+                        int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                        if (NobillResult == 0)
+                        {
+                            if (subscribtionDetails.status == NobillCommunicator.VMNobillAPIs.status.activeForzen)
+                            {
+
+                                int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.status, SubscibtionPropertyValue.Cold);
+                                if (result == 0)
+                                {
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Response;
+                                }
+                                else
+                                {
+                                    Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                    return Response;
+                                }
+                            }
+                        }
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Response;
+                    }
+                    else
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        return Response;
+                    }
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return Response;
+                }
+            }
+            catch (Exception ex)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.NobillReturnedErrCode].Result;
+                return Response;
+            }
+        }
+
 
     }
 }

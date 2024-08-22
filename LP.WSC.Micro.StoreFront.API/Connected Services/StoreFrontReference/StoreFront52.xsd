@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
-  <xs:import schemaLocation="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://localhost/LP.StoreFront.Core/StoreFront.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:import schemaLocation="http://localhost/LP.StoreFront.Core/StoreFront.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:complexType name="GetMainCategoriesResponse">
     <xs:complexContent mixed="false">
       <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
@@ -468,7 +468,7 @@
               </xs:appinfo>
             </xs:annotation>
           </xs:element>
-          <xs:element minOccurs="0" name="IsSuggestedPrepaidPlan" type="xs:boolean">
+          <xs:element minOccurs="0" name="IsSuggestedPrepaidPlan" nillable="true" type="xs:boolean">
             <xs:annotation>
               <xs:appinfo>
                 <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -873,7 +873,7 @@
               </xs:appinfo>
             </xs:annotation>
           </xs:element>
-          <xs:element minOccurs="0" name="IsSuggestedPrepaidPlan" type="xs:boolean">
+          <xs:element minOccurs="0" name="IsSuggestedPrepaidPlan" nillable="true" type="xs:boolean">
             <xs:annotation>
               <xs:appinfo>
                 <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -888,6 +888,13 @@
             </xs:annotation>
           </xs:element>
           <xs:element minOccurs="0" name="SubCategoryId" type="xs:int">
+            <xs:annotation>
+              <xs:appinfo>
+                <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
+          <xs:element minOccurs="0" name="VisibilityTypeId" nillable="true" type="xs:int">
             <xs:annotation>
               <xs:appinfo>
                 <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -2086,4 +2093,34 @@
     </xs:complexContent>
   </xs:complexType>
   <xs:element name="GetPrepaidPlanCardsResponse" nillable="true" type="tns:GetPrepaidPlanCardsResponse" />
+  <xs:complexType name="EligibleProductCodesResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q32="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q32:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Codes" nillable="true" type="xs:string">
+            <xs:annotation>
+              <xs:appinfo>
+                <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
+          <xs:element minOccurs="0" name="Key" nillable="true" type="xs:string">
+            <xs:annotation>
+              <xs:appinfo>
+                <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
+          <xs:element minOccurs="0" name="Value" type="xs:int">
+            <xs:annotation>
+              <xs:appinfo>
+                <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="EligibleProductCodesResponse" nillable="true" type="tns:EligibleProductCodesResponse" />
 </xs:schema>

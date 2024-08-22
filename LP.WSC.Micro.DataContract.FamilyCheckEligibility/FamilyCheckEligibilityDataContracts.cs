@@ -8,6 +8,26 @@ using LP.WSC.Core.General;
 
 namespace LP.WSC.Micro.DataContract.FamilyCheckEligibility
 {
+    public class EvaluateCustomerResponse
+    {
+        public bool AllowPostpaidActivation { get; set; }
+        public bool AllowPreToPostMigration { get; set; }
+        public bool AllowPPLUpgrade { get; set; }
+        public bool IsDepositRequired { get; set; }
+        public decimal DepositAmount { get; set; }
+        public bool IsAdvancePaymentRequired { get; set; }
+        public decimal AdvancePaymentAmount { get; set; }
+        public string RankScoreSource { get; set; }
+        public bool IsEligible { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class IsEligibleForAbsherResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsEligible { set; get; }
+    }
+
     [Serializable]
     [DataContract]
     public class GetTypeResponse : ReturnResponse

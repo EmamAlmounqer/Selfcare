@@ -1047,5 +1047,30 @@ namespace LP.WSC.Micro.QuickTopUp.API
             #endregion
         }
 
+        public bool ModifyCustomerStatus(string MSISDN)
+        {
+            #region Check nobill status
+            IRestResponse response = null;
+            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseModifyStatusURL"]);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ModifyStatusApiURL"], Method.POST);
+            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+            request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+            request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
+            response = client1.Execute(request);
+            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+            dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+            if (!response.IsSuccessful)
+            {
+                return false;
+            }
+            return true;
+            #endregion
+        }
+
     }
 }

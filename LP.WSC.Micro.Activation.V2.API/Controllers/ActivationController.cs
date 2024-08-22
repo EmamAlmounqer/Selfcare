@@ -766,6 +766,11 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
                     faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
+                catch (WebException ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;

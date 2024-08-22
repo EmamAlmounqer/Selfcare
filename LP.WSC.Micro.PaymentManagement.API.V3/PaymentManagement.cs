@@ -1,4 +1,5 @@
-﻿using LP.WSC.Core.General;
+﻿using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
@@ -18,6 +19,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
     public class PaymentManagement
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
 
         /// <summary>
         /// Submit Plan Transaction Online Payment
@@ -51,6 +53,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
             string emailAddresss = ClientContext.Instance["Email"];
             string ChannelID = (string)HttpClientContext.Get("ChannelID")/* System.ServiceModel.Web.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"]*/ ?? "Web";
             string PlanVanityIDs = string.Empty;
+            decimal planprice = 0;
             PaymentClientResponse paymentresponse;
             using (WSCEntities db = new WSCEntities())
             {
@@ -93,6 +96,11 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                         foreach (FamilySimCard sim in cartResponse.SimCards)
                         {
                             SimsList += "--" + sim.MSISDN;
+
+                            if (sim.PlanPrice != 0)
+                            {
+                                planprice = (decimal)sim.PlanPrice;
+                            }
 
                             if (sim.Allowance != 0)
                             {
@@ -169,6 +177,35 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                     {
                         MainUaid = number.CRMAccountID;
                     }
+                    var savedPlanList = cartResponse.SimCards.SelectMany(x => x.SavedPlans).ToList();
+                    string productCode = (savedPlanList.Any() ? (savedPlanList.FirstOrDefault().ProductCode != null ? savedPlanList.FirstOrDefault().ProductCode : "1") : "1");
+
+                    if (postpaidproducts.Contains(productCode))
+                    {
+
+                        EvaluateCustomerResponse evaluateCustomerResponse = null;
+
+                        Registration userAccount = db.Registration.FirstOrDefault(x => x.ID == regId);
+                        CustomerEligibililty customerEligibililtyInfo = db.CustomerEligibililty.FirstOrDefault(x => x.ID == userAccount.CustomerEligibililtyID);
+                        if (customerEligibililtyInfo != null)
+                        {
+                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PPLCode = planprice.ToString(), TransactionType = 1 });
+                        }
+                        if (evaluateCustomerResponse != null)
+                        {
+                            decimal advancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
+                            decimal deposit = evaluateCustomerResponse.DepositAmount;
+
+                            if (deposit != 0)
+                            {
+                                amount = amount + deposit;
+                            }
+                            if (advancePayment != 0)
+                            {
+                                amount = amount + advancePayment;
+                            }
+                        }
+                    }
                     //--------------------------------------------------------------------------
                     PaymentRequest paymentRequest = new PaymentRequest();
                     paymentRequest.Items = lstpayment.ToArray();
@@ -192,7 +229,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
 
 
 
-                 
+
                     //paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), emailAddresss, -1, string.Empty, DeviceID, number.BookedNumber, string.Empty, string.Empty, userIp, lstpayment.ToArray(), userReg.AccountNumber);
 
                     var servicePayment = new ServicePayment
@@ -325,6 +362,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                     request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
                     request.AddHeader("Virgin-Device-Id", DeviceID);
                     request.AddParameter("UIProcess", process, ParameterType.QueryString);
+                    request.AddParameter("deliveryMethod", null, ParameterType.QueryString);
 
                     response = client.Execute(request);
                     if (response.StatusCode != System.Net.HttpStatusCode.OK)
@@ -339,6 +377,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                     var lstpayment = new List<PaymentItem>();
                     decimal multiplier = (decimal)Math.Pow(10, 2);
                     bool isPlansSelected = false;
+                    decimal planprice = 0;
                     if (response.StatusCode == System.Net.HttpStatusCode.OK)
                     {
                         paymentAmount = cartResponse.Payment.TotalVatIncluded;
@@ -360,14 +399,51 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
 
                             if (sim.PlanPrice != 0)
                             {
-                                decimal planprice = (decimal)sim.PlanPrice;
-                                decimal PlanPriceFinalCost = Math.Ceiling((planprice * multiplier)) / multiplier;
-                                decimal PlanPriceVATAmount = Math.Ceiling(((PlanPriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                decimal PlanPriceCostVatIncluded = Math.Ceiling((PlanPriceFinalCost + PlanPriceVATAmount) * multiplier) / multiplier;
+                                if (!postpaidproducts.Contains(sim.SavedPlans.FirstOrDefault().ProductCode))
+                                {
+                                    planprice = (decimal)sim.PlanPrice;
+                                    decimal PlanPriceFinalCost = Math.Ceiling((planprice * multiplier)) / multiplier;
+                                    decimal PlanPriceVATAmount = Math.Ceiling(((PlanPriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                    decimal PlanPriceCostVatIncluded = Math.Ceiling((PlanPriceFinalCost + PlanPriceVATAmount) * multiplier) / multiplier;
 
-                                lstpayment.Add(new PaymentItem() { Amount = PlanPriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = sim.MSISDN });
-                                amount += PlanPriceCostVatIncluded;
+                                    lstpayment.Add(new PaymentItem() { Amount = PlanPriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = sim.MSISDN });
+                                    amount += PlanPriceCostVatIncluded;
+                                }
+                                else
+                                {
+                                    if (cartResponse.AdvancePayment == 0)
+                                    {
+                                        planprice = (decimal)sim.PlanPrice;
+                                        decimal PlanPriceFinalCost = Math.Ceiling((planprice * multiplier)) / multiplier;
+                                        decimal PlanPriceVATAmount = 0;
+                                        decimal PlanPriceCostVatIncluded = Math.Ceiling((PlanPriceFinalCost + PlanPriceVATAmount) * multiplier) / multiplier;
+
+                                        lstpayment.Add(new PaymentItem() { Amount = PlanPriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = sim.MSISDN });
+                                        amount += PlanPriceCostVatIncluded;
+                                    }
+                                    else if (cartResponse.AdvancePayment != 0)
+                                    {
+                                        planprice = (decimal)cartResponse.AdvancePayment;
+                                        decimal PlanPriceFinalCost = Math.Ceiling((planprice * multiplier)) / multiplier;
+                                        decimal PlanPriceVATAmount = 0;
+                                        decimal PlanPriceCostVatIncluded = Math.Ceiling((PlanPriceFinalCost + PlanPriceVATAmount) * multiplier) / multiplier;
+
+                                        lstpayment.Add(new PaymentItem() { Amount = PlanPriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = sim.MSISDN });
+                                        amount += PlanPriceCostVatIncluded;
+
+                                    }
+                                }
                             }
+                            //if (sim.PlanPrice != 0)
+                            //{
+                            //    planprice = (decimal)sim.PlanPrice;
+                            //    decimal PlanPriceFinalCost = Math.Ceiling((planprice * multiplier)) / multiplier;
+                            //    decimal PlanPriceVATAmount = Math.Ceiling(((PlanPriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            //    decimal PlanPriceCostVatIncluded = Math.Ceiling((PlanPriceFinalCost + PlanPriceVATAmount) * multiplier) / multiplier;
+
+                            //    lstpayment.Add(new PaymentItem() { Amount = PlanPriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = sim.MSISDN });
+                            //    amount += PlanPriceCostVatIncluded;
+                            //}
 
                             if (sim.DevicePrice != 0)
                             {
@@ -410,8 +486,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                                 amount += SIMCost;
                             }
                         }
-
-
+                        if (cartResponse.Deposit != 0)
+                        {
+                            amount += cartResponse.Deposit;
+                        }
 
                         if (cartResponse.OutstandingAmount != 0)
                         {
@@ -446,15 +524,42 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                     Registration userReg = db.Registration.Where(p => p.ID == regId && p.IsActive == true).FirstOrDefault();
                     Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
 
-                   
+
 
                     string MainUaid = number.Registration.AccountNumber;
                     if (MainUaid == null)
                     {
                         MainUaid = number.CRMAccountID;
                     }
+                    var savedPlanList = cartResponse.SimCards.SelectMany(x => x.SavedPlans).ToList();
+                    string productCode = (savedPlanList.Any() ? (savedPlanList.FirstOrDefault().ProductCode != null ? savedPlanList.FirstOrDefault().ProductCode : "1") : "1");
 
+                    //if (postpaidproducts.Contains(productCode))
+                    //{
 
+                    //    EvaluateCustomerResponse evaluateCustomerResponse = null;
+
+                    //    Registration userAccount = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    //    CustomerEligibililty customerEligibililtyInfo = db.CustomerEligibililty.FirstOrDefault(x => x.ID == userAccount.CustomerEligibililtyID);
+                    //    if (customerEligibililtyInfo != null)
+                    //    {
+                    //        evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PPLCode = planprice.ToString(), TransactionType = 1 });
+                    //    }
+                    //    if (evaluateCustomerResponse != null)
+                    //    {
+                    //        decimal advancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
+                    //        decimal deposit = evaluateCustomerResponse.DepositAmount;
+
+                    //        if (deposit != 0)
+                    //        {
+                    //            amount = amount + deposit;
+                    //        }
+                    //        if (advancePayment != 0)
+                    //        {
+                    //            amount = amount + advancePayment;
+                    //        }
+                    //    }
+                    //}
                     PaymentRequest paymentRequest = new PaymentRequest();
 
                     paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
@@ -652,7 +757,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
             PlanPrice planPrice;
             POPlanServices planservices = new POPlanServices();
             ResultCode resultCode = null;
-            planPrice = planservices.GetPackagePrice(new SubscribeRequest { ServiceIds = planIds, CustomerInfo = new SRECustomerInfo { ProductCode = planservices.GetProductCode(regId) } },true, out resultCode);
+            planPrice = planservices.GetPackagePrice(new SubscribeRequest { ServiceIds = planIds, CustomerInfo = new SRECustomerInfo { ProductCode = planservices.GetProductCode(regId) } }, true, out resultCode);
             if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
             {
                 return planPrice.NetCost;

@@ -26,6 +26,8 @@ using static LP.WSC.Core.CRMIntegration.CRMEnums;
 using LP.WSC.Core.NotificationIntegration;
 using System.IO;
 using System.Text.RegularExpressions;
+using System.Data.Entity;
+using static LP.WSC.Core.POPlanServices.POPlanServicesDataContract;
 
 namespace LP.WSC.Micro.Family
 {
@@ -47,6 +49,7 @@ namespace LP.WSC.Micro.Family
         private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
         private static string TestOTP = ConfigurationManager.AppSettings["TestOTP"];
         private static bool AllowedTestOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedTestOTP"]);
+        private static string _customerTagName = ConfigurationManager.AppSettings["CustomerTagName"];
 
         public CommitResult commitReservation(List<string> bookingCode)
         {
@@ -121,6 +124,9 @@ namespace LP.WSC.Micro.Family
             string Brand = "";
             booleanResult result = new booleanResult();
             RegexUtilities regUtil = new RegexUtilities();
+
+            int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
             using (WSCEntities db = new WSCEntities())
             {
                 try
@@ -158,7 +164,6 @@ namespace LP.WSC.Micro.Family
                     //productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
                     string familyProduct = product.ProductCode.ToString();    //geting the product code for the family member
 
-
                     if (Category == null)
                     {
                         if (checkEmailRegistration != null)
@@ -191,8 +196,6 @@ namespace LP.WSC.Micro.Family
                                     checkEmailRegistration.DeviceId = string.Empty;
                                     db.SaveChanges();
                                 }
-
-
                             }
                             else
                             {
@@ -289,19 +292,85 @@ namespace LP.WSC.Micro.Family
                             if (oCustomerAgeRange != null)
                             {
                                 oCustomerAgeRange.SubRegId = RegistarionId;
-                                var promoforLater=db.PromoForLater.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == 0);
-                                if (promoforLater != null)
+
+                            }
+                            db.SaveChanges();
+
+                            Booked_Numbers booked_Number = db.Booked_Numbers.Where(x => x.ReservationStatus.Value == 1 && x.RegId == FatherRegidInt).OrderByDescending(x => x.ID).FirstOrDefault();
+
+                            if (oCustomerAgeRange != null && booked_Number != null)
+                            {
+                                oCustomerAgeRange.SubRegId = RegistarionId;
+
+
+                                if (booked_Number != null)
                                 {
-                                    promoforLater.RegID = RegistarionId;
+                                    booked_Number.RegId = RegistarionId;
+                                    booked_Number.Email = Email;
                                 }
-                                var CustomerOffer = db.CustomersOffers.OrderByDescending(x => x.Id).FirstOrDefault(x => x.RegId == FatherRegidInt && x.BookedNumberId == null);
-                                if(CustomerOffer != null)
+                                List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => (x.RegId == FatherRegidInt && (x.BookedNumberId == null || x.BookedNumberId == booked_Number.ID)) || x.RegId == FatherRegidInt && x.BookedNumberId == booked_Number.ID).ToList();
+                                if (Customeroffer != null && Customeroffer.Count > 0)
                                 {
-                                    CustomerOffer.RegId= RegistarionId;
+                                    Customeroffer.ForEach(x => x.BookedNumberId = booked_Number.ID);
+                                    //db.SaveChanges();
+                                }
+
+                                if (booked_Number != null)
+                                {
+                                    Access acces = new Access();
+                                    acces.RegID = FatherRegidInt;
+                                    acces.BookedNumberID = booked_Number.ID;
+                                    acces.AccessTypeID = 1;
+                                    acces.TagName = booked_Number.TagName;
+                                    db.Access.Add(acces);
+                                    //add booked Number Id in user selected plan table 
+                                    UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == FatherRegidInt && x.BookedNumberId == booked_Number.ID);
+                                    int newCode = 0;
+                                    if (Convert.ToInt16(UserPlan.ProductCode) == 1)
+                                        newCode = 2;
+                                    if (Convert.ToInt16(UserPlan.ProductCode) == 10)
+                                        newCode = 11;
+                                    if (Convert.ToInt16(UserPlan.ProductCode) == 8)
+                                        newCode = 9;
+
+                                    if (UserPlan != null)
+                                    {
+                                        UserPlan.BookedNumberId = booked_Number.ID;
+                                        UserPlan.RegId = RegistarionId;
+                                        UserPlan.ProductCode = newCode.ToString();
+
+                                        var ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
+                                        POPlanServices POClient = new POPlanServices();
+                                        var POFamilyProdact = POClient.GetProductsByCategory(ProductsCategory);
+                                        var productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString()).FirstOrDefault();
+
+                                        if (UserPlan.ProductCode != null && productcodes.Contains(UserPlan.ProductCode))
+                                            booked_Number.ProductCode = newCode.ToString();
+                                    }
+                                }
+                                ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsValid == true);
+                                if (SimDetails != null)
+                                {
+                                    SimDetails.BookedNumberID = booked_Number.ID;
+                                }
+                                //-------------------ReAssigne Extras ----//
+                                List<UserSelectedAddOns> userAddOns = db.UserSelectedAddOns.Where(x => x.BookedNumberId == booked_Number.ID).ToList();
+                                userAddOns.ForEach(x => x.BookedNumberId = booked_Number.ID);
+                                //-------------------ReAssigne Extras ----//
+
+                                PromoForLater _promoforlater = db.PromoForLater.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsReserved == true && (x.BookedNumberID == null || x.BookedNumberID == booked_Number.ID));
+                                if (_promoforlater != null)
+                                {
+                                    _promoforlater.BookedNumberID = booked_Number.ID;
+                                    _promoforlater.RegID = RegistarionId;
                                 }
                                 db.SaveChanges();
                             }
 
+                            if (oCustomerAgeRange.TagName == _customerTagName)
+                            {
+
+                            }
                         }
                         else
                         {
@@ -1752,6 +1821,21 @@ namespace LP.WSC.Micro.Family
                     CustomerAgeRange PendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == MainRegId);
                     if (PendingCustomer != null)
                     {
+                        //// checking if there is paid number or paid plan, we should not clear anything
+                        if (PendingCustomer.BookedNumberId != null && (PendingCustomer.Booked_Numbers.ServicePaymentId != null || PendingCustomer.Booked_Numbers.ReservationStatus == 3))
+                        {
+                            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Results;
+                        }
+                        if (PendingCustomer.BookedNumberId != null)
+                        {
+                            var customerPlan = db.UserSelectedPlan.Where(x => x.BookedNumberId == PendingCustomer.BookedNumberId && x.ServicePaymentId != null).FirstOrDefault();
+                            if (customerPlan != null)
+                            {
+                                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Results;
+                            }
+                        }
                         if (PendingCustomer.BookedNumberId != null && (PendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit))
                         {
                             //delete the number 
@@ -1765,6 +1849,7 @@ namespace LP.WSC.Micro.Family
                         }
 
                         //Delete Plan ---------------------------------------------------------
+                        int? bookednumberid = PendingCustomer.BookedNumberId;
                         if (PendingCustomer.SubRegId == MainRegId)
                         {
                             UserSelectedPlan oPlanDetails = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == PendingCustomer.MainRegId && x.ServicePaymentId == null);
@@ -1875,22 +1960,24 @@ namespace LP.WSC.Micro.Family
                                 db.UserSelectedPlan.Remove(oPlanDetails);
 
                                 // Delete Access Record 
-                                Access AccessDetail = db.Access.FirstOrDefault(x => x.BookedNumberID == PendingCustomer.Booked_Numbers.ID && x.RegID == PendingCustomer.MainRegId);
-                                if (AccessDetail != null)
-                                    db.Access.Remove(AccessDetail);
-
-                                //Delete Add On Record 
-                                UserSelectedAddOns AddOns = db.UserSelectedAddOns.FirstOrDefault(x => x.BookedNumberId == PendingCustomer.Booked_Numbers.ID && x.RegID == PendingCustomer.SubRegId);
-                                if (AddOns != null)
+                                if (bookednumberid.HasValue)
                                 {
-                                    UserSelectedAddOnsDetails AddOnsDetails = db.UserSelectedAddOnsDetails.FirstOrDefault(x => x.UserSelectedAddOnID == AddOns.ID);
-                                    if (AddOnsDetails != null)
-                                    {
-                                        db.UserSelectedAddOnsDetails.Remove(AddOnsDetails);
-                                    }
-                                    db.UserSelectedAddOns.Remove(AddOns);
-                                }
+                                    Access AccessDetail = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumberid.Value && x.RegID == PendingCustomer.MainRegId);
+                                    if (AccessDetail != null)
+                                        db.Access.Remove(AccessDetail);
 
+                                    //Delete Add On Record 
+                                    UserSelectedAddOns AddOns = db.UserSelectedAddOns.FirstOrDefault(x => x.BookedNumberId == bookednumberid && x.RegID == PendingCustomer.SubRegId);
+                                    if (AddOns != null)
+                                    {
+                                        UserSelectedAddOnsDetails AddOnsDetails = db.UserSelectedAddOnsDetails.FirstOrDefault(x => x.UserSelectedAddOnID == AddOns.ID);
+                                        if (AddOnsDetails != null)
+                                        {
+                                            db.UserSelectedAddOnsDetails.Remove(AddOnsDetails);
+                                        }
+                                        db.UserSelectedAddOns.Remove(AddOns);
+                                    }
+                                }
                                 // check if the customer select Esim 
                                 ESimDetails esimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingCustomer.SubRegId && x.IsValid == true);
                                 if (esimDetails != null)
@@ -1973,7 +2060,7 @@ namespace LP.WSC.Micro.Family
                                 }
                             }
                         }
-                        if (PendingCustomer != null && PendingCustomer.SubRegId != null  && PendingCustomer.SubRegId != MainRegId)
+                        if (PendingCustomer != null && PendingCustomer.SubRegId != null && PendingCustomer.SubRegId != MainRegId)
                         {
                             PendingCustomer.Registration.Email = "";
                         }
@@ -2013,9 +2100,12 @@ namespace LP.WSC.Micro.Family
                         CustomerAgeRange DBCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == MainRegId);
                         if (DBCustomerAgeRange != null)
                         {
-
                             if (DBCustomerAgeRange != null && (DBCustomerAgeRange.BookedNumberId == null || (DBCustomerAgeRange.BookedNumberId != null && DBCustomerAgeRange.Booked_Numbers.BookingStatus == 0)))
                             {
+                                // if the record is dummy we will update the creationdate
+                                if (DBCustomerAgeRange.TagName == _customerTagName)
+                                    DBCustomerAgeRange.CreationDate = DateTime.Now;
+
                                 DBCustomerAgeRange.AgeRangeId = AgeRangID;
                                 DBCustomerAgeRange.TagName = TagName;
                                 db.SaveChanges();
@@ -2403,6 +2493,91 @@ namespace LP.WSC.Micro.Family
         }
 
 
+        public booleanResult StartFamilyOnboarding()
+        {
+            booleanResult Result = new booleanResult();
+            int regId = 0;
+            try
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch (Exception ex)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
+
+            if (regId == 0)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                string verficationCode = string.Empty;
+                ResponseResult Response = new ResponseResult();
+                // if we have number is initial will not insert dummy
+                // if we have selected plan with null bookied number
+
+                //old behavoiur reach set age range
+                CustomerAgeRange customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == regId && x.TagName == _customerTagName).FirstOrDefault();
+                CustomerAgeRange existAgeRange = db.CustomerAgeRange.Include(x => x.Booked_Numbers).Where(x => x.MainRegId == regId).OrderByDescending(x => x.Id).FirstOrDefault();
+
+                List<Booked_Numbers> numberList = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == 1).ToList();
+                UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.Where(x => x.RegId == regId && x.ServicePaymentId == null).FirstOrDefault();
+
+                //exist active(not dummy) age range with no bookednumber will not insert, will effect on flow, means not reacg SF yet
+                //// if customer cancel the plan and number, will not insert dummy will use the active
+                if (existAgeRange != null && existAgeRange.TagName != _customerTagName && existAgeRange.BookedNumberId == null)
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
+                }
+                if (existAgeRange != null && existAgeRange.TagName != _customerTagName && (existAgeRange.BookedNumberId != null && userSelectedPlan != null))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                //if (existAgeRange != null && existAgeRange.TagName != _customerTagName && (existAgeRange.BookedNumberId != null && userSelectedPlan == null))
+                //{
+                //    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                //}
+                //if (existAgeRange != null && existAgeRange.TagName != _customerTagName && (existAgeRange.BookedNumberId == null && userSelectedPlan != null))
+                //{
+                //    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                //    return Result;
+                //}
+                //if (existAgeRange != null && existAgeRange.TagName != _customerTagName && existAgeRange.BookedNumberId == null)
+                //{
+                //    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                //    return Result;
+                //}
+                //if (existAgeRange != null && existAgeRange.TagName != _customerTagName && (existAgeRange.BookedNumberId == null && userSelectedPlan != null))
+                //{
+                //    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                //    return Result;
+                //}
+                //if (existAgeRange != null && existAgeRange.TagName != _customerTagName && (existAgeRange.BookedNumberId != null && userSelectedPlan == null))
+                //{
+                //    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                //    return Result;
+                //}
+                if (customerAgeRange == null && (userSelectedPlan == null && (numberList != null && numberList.Count() == 0)))
+                {
+                    List<AgeRangeLookup> ageRangeList = db.AgeRangeLookup.ToList();
+
+                    CustomerAgeRange oCustomerAgeRange = new CustomerAgeRange();
+                    oCustomerAgeRange.SubRegId = regId;
+                    oCustomerAgeRange.MainRegId = regId;
+                    oCustomerAgeRange.AgeRangeId = ageRangeList != null && ageRangeList.Count() > 0 ? ageRangeList.FirstOrDefault().AgeRangeId : 1;
+                    oCustomerAgeRange.TagName = _customerTagName;
+                    oCustomerAgeRange.CreationDate = DateTime.Now;
+                    db.CustomerAgeRange.Add(oCustomerAgeRange);
+                    db.SaveChanges();
+                }
+            }
+            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Result;
+        }
 
         internal class APIResponse
         {

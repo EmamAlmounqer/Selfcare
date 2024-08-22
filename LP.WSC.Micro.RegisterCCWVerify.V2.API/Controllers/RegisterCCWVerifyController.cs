@@ -18,7 +18,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API.Controllers
         #region API Validation MSG
         [APIResponse(-27, "Please call login first.")]
         #endregion
-        [Route("UserPaymentMethods")]
+        [Route(
+)]
         [HttpGet]
         public PaymentMethodsResponse UserPaymentMethods(string MSISDN)
         {

@@ -14,6 +14,8 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System.Configuration;
 using LP.WSC.Core.Utilites;
+using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.FamilyCheckEligibility.API
 {
@@ -21,6 +23,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
     {
         string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
 
         public FamilyCheckEligibilityResponse FamilyCheckEligibility()
         {
@@ -194,6 +197,86 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                 return familyCheckEligibilityResponse;
             }
 
+        }
+
+        public IsEligibleForAbsherResponse IsEligibleForPostPaid(string MSISDN, string PPLCode)
+        {
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            IsEligibleForAbsherResponse Result = new IsEligibleForAbsherResponse();
+            Core.CRMIntegration.EvaluateCustomerResponse evaluateCustomerResponse = null;
+
+            if (regId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    UserSelectedPlan userplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == regId && x.ServicePaymentId == null);
+                    Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    if (UserDetails.CustomerEligibililty != null)
+                    {
+                        try
+                        {
+                            if (userplan != null && postpaidproducts.Contains(userplan.ProductCode))
+                            {
+                                ResultCode resultCode;
+                                List<int> planIds = userplan.SubscriptionTypeIDs.ToIntegerList();
+                                POPlanServices POclient = new POPlanServices();
+
+                                List<PredefinedPlan> predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(userplan.ProductCode), ServiceIds = planIds }, out resultCode);
+                                if (resultCode.ErrorCode == "000" && predefinedPlan != null && predefinedPlan.Count > 0)
+                                {
+
+                                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().Code, TransactionType = 1 });
+
+                                    if (evaluateCustomerResponse == null || evaluateCustomerResponse.AllowPostpaidActivation == false)
+                                    {
+
+                                        db.UserSelectedPlan.Remove(userplan);
+                                        db.SaveChanges();
+                                        Result.IsEligible = false;
+                                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                                        return Result;
+                                    }
+                                    else
+                                    {
+                                        Result.IsEligible = true;
+                                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        return Result;
+                                    }
+                                }
+                                else
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.TheSelectedplannotAvailableUnderTheSelectedProduct].Result;
+                                    return Result;
+                                }
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.NoPlansSelected].Result;
+                                return Result;
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Activation-IsIdTypeEligibleForAbsher", regId.ToString(), ex);
+                            Result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                            return Result;
+                        }
+                    }
+                    else
+                    {
+                        Result.IsEligible = false;
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Result;
+                    }
+                }
+
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
         }
 
     }
