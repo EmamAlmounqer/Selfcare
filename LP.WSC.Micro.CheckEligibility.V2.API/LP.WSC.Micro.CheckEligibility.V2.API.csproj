@@ -622,7 +622,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>55195</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.CheckEligibility.V2.API</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.CheckEligibility.V2.API.1</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

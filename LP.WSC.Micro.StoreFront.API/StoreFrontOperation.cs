@@ -401,9 +401,9 @@ namespace LP.WSC.Micro.StoreFront.API
                                     }
                                     else
                                     {
-                                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == null).ToList();
+                                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == PendingNumberDetails.SubRegId && x.BookedNumberId == null).ToList();
                                         simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingNumberDetails.MainRegId && x.IsValid == true && x.BookedNumberID == null);
-                                        BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && x.BookedNumberID == null).ToList();
+                                        BTLPromotion = db.PromoForLater.Where(x => x.RegID == PendingNumberDetails.SubRegId && x.BookedNumberID == null).ToList();
                                     }
                                 }
                                 if (simDetails != null && simDetails.IsESIM == true)

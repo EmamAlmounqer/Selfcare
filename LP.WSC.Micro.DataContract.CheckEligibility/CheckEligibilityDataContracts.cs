@@ -156,4 +156,32 @@ namespace LP.WSC.Micro.DataContract.CheckEligibility
         [EnumMember]
         GCCId = 3
     }
+
+    [Serializable]
+    [DataContract]
+    public class MaritalStatusesAndGendersResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<Lookup> MaritalStatuses { set; get; }
+        [DataMember]
+        public List<Lookup> Genders { set; get; }
+
+
+    }
+    [Serializable]
+    [DataContract]
+    public class Lookup
+    {
+        [DataMember]
+        public int Id { set; get; }
+        [DataMember]
+        public string NameEn { set; get; }
+        [DataMember]
+        public string NameAR { set; get; }
+        [DataMember]
+        public string Code { set; get; }
+
+
+    }
+
 }

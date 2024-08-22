@@ -417,7 +417,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
         #endregion
         [Route("IsEligibleForPostpaid")]
         [HttpPost]
-        public IsEligibleForPostpaidResponse IsEligibleForPostpaid(string MSISDN = "", string PPLCode = "", string FirstName = null, string LastName = null, string DateOfBirth = null, string MaritalStatus = null, string Gender = null, string Residence = null,  string Nationality = null , string PhoneNumber = null )
+        public IsEligibleForPostpaidResponse IsEligibleForPostpaid(string MSISDN = "", string PPLCode = "", string FirstName = null, string LastName = null, string DateOfBirth = null, int? MaritalStatus = null, int? Gender = null, string Residence = null,  string Nationality = null , string PhoneNumber = null )
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN" , MSISDN },{ "PPLCode" , PPLCode },{ "FirstName" , FirstName } ,{ "LastName", LastName }, { "DateOfBirth", DateOfBirth },{ "MaritalStatus", MaritalStatus }, { "Gender", Gender }, { "Residence", Residence }, { "Nationality", Nationality }, { "PhoneNumber", PhoneNumber } };
@@ -492,5 +492,80 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
 
 
 
+        #region API validation MSG
+        [APIResponse(-27, "Please call login first.")]
+        #endregion
+        [Route("MaritalStatusesAndGenders")]
+        [HttpGet]
+        public MaritalStatusesAndGendersResponse MaritalStatusesAndGenders()
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
+            MaritalStatusesAndGendersResponse returnParam = new MaritalStatusesAndGendersResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (CheckEligibilitOperation checkEligibilitOperation = new CheckEligibilitOperation())
+                    {
+                        returnParam = checkEligibilitOperation.GetMaritalStatuses();
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "MaritalStatusesAndGenders");
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
     }
 }

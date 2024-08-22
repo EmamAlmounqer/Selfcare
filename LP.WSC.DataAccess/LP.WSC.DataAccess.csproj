@@ -461,6 +461,9 @@
     <Compile Include="FulfillmentPreRequisites.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Genders.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="GetAdjustmentDetails_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
@@ -594,6 +597,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="LostSIMsLogs.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MaritalStatuses.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="MessagesTemplates.cs">

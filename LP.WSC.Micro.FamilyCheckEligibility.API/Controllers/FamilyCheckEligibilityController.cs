@@ -101,7 +101,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API.Controllers
         #endregion
         [Route("IsEligibleForPostpaid")]
         [HttpPost]
-        public IsEligibleForAbsherResponse IsEligibleForPostpaid(string MSISDN = "", string PPLCode = "", string FirstName = null, string LastName = null, string DateOfBirth = null, string MaritalStatus = null, string Gender = null, string Residence = null, string Nationality = null, string PhoneNumber = null)
+        public IsEligibleForAbsherResponse IsEligibleForPostpaid(string MSISDN = "", string PPLCode = "", string FirstName = null, string LastName = null, string DateOfBirth = null, int? MaritalStatus = null, int? Gender = null, string Residence = null, string Nationality = null, string PhoneNumber = null)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PPLCode", PPLCode }, { "FirstName", FirstName }, { "LastName", LastName }, { "DateOfBirth", DateOfBirth }, { "MaritalStatus", MaritalStatus }, { "Gender", Gender }, { "Residence", Residence }, { "Nationality", Nationality }, { "PhoneNumber", PhoneNumber } };
