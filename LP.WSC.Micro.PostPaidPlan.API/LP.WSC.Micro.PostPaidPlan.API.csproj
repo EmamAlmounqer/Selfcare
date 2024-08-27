@@ -14,7 +14,7 @@
     <RootNamespace>LP.WSC.Micro.PostPaidPlan.API</RootNamespace>
     <AssemblyName>LP.WSC.Micro.PostPaidPlan.API</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <Use64BitIISExpress />
     <IISExpressSSLPort>44399</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication />
@@ -494,7 +494,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>50703</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:50703/</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.PostPaidPlan.API</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

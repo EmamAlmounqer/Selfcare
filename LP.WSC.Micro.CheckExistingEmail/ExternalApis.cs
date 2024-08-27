@@ -619,7 +619,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                         }
 
-                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.ProductCode != null && _listOfDigitalProduct !=null && _listOfDigitalProduct.Contains(SavedPlanResponseObj.ProductCode))
+                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.ProductCode != null && _listOfDigitalProduct != null && _listOfDigitalProduct.Contains(SavedPlanResponseObj.ProductCode))
                             _isDigitalPromo = true;
 
 
@@ -632,25 +632,25 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-                        //EvaluateCustomerResponse evaluateCustomerResponse = null;
-                        //Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == bookednumbers.RegId);
-                        //if (saveplan != null && postpaidproducts.Contains(saveplan.ProductCode))
-                        //{
-                        //    Core.POPlanServices.ResultCode resultCode;
-                        //    List<int> planIds = saveplan.SubscriptionTypeIDs.ToIntegerList();
-                        //    POPlanServices POclient = new POPlanServices();
+                        EvaluateCustomerResponse evaluateCustomerResponse = null;
+                        Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == bookednumbers.RegId);
+                        if (saveplan != null && postpaidproducts.Contains(saveplan.ProductCode))
+                        {
+                            Core.POPlanServices.ResultCode resultCode;
+                            List<int> planIds = saveplan.SubscriptionTypeIDs.ToIntegerList();
+                            POPlanServices POclient = new POPlanServices();
 
-                        //    Core.POPlanServices.PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(saveplan.ProductCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
-                        //    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
+                            Core.POPlanServices.PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(saveplan.ProductCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
+                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
 
-                        //    if (evaluateCustomerResponse != null)
-                        //    {
-                        //        SavedPlanResponseObj.Deposit = evaluateCustomerResponse.DepositAmount;
-                        //        SavedPlanResponseObj.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
-                        //        SavedPlanResponseObj.RankScoreSource = evaluateCustomerResponse.RankScoreSource;
-                        //        SavedPlanResponseObj.PPLCode = predefinedPlan.Code;
-                        //    }
-                        //}
+                            if (evaluateCustomerResponse != null)
+                            {
+                                SavedPlanResponseObj.Deposit = evaluateCustomerResponse.DepositAmount;
+                                SavedPlanResponseObj.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
+                                SavedPlanResponseObj.RankScoreSource = evaluateCustomerResponse.RankScoreSource;
+                                SavedPlanResponseObj.PPLCode = predefinedPlan.Code;
+                            }
+                        }
 
                         responseCode = 0;
                         return SavedPlanResponseObj;
@@ -1341,6 +1341,8 @@ namespace LP.WSC.Micro.ExternalApis
                         }
 
                     }
+
+
                     var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == UserReg.ID && x.IsActive && x.PaymentType == 1);
                     if (usercredit != null)
                     {
@@ -1396,6 +1398,16 @@ namespace LP.WSC.Micro.ExternalApis
                             CustomerDetailsResponseobj.Relatives.Add(relatie);
                         }
                     }
+
+                    if (UserReg.CustomerEligibililtyID != null && UserReg.CustomerEligibililty != null && UserReg.CustomerEligibililty.MaritalStatus != null)
+                    {
+
+                        CustomerDetailsResponseobj.MaritalStatus = UserReg.CustomerEligibililty.MaritalStatus ?? 0;
+                        CustomerDetailsResponseobj.Gender = UserReg.CustomerEligibililty.Gender ?? 0;
+
+                    }
+
+
                     return CustomerDetailsResponseobj;
                 }
 

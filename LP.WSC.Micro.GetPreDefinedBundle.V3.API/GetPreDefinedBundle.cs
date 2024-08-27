@@ -681,7 +681,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 Name = plan.Name,
                                 Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
                                 Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
-                                Value = ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_INT) ? plan.InitialValue : string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
+                                Value = ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_INT || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_IN_ROM) ? plan.InitialValue : string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
                                 PlanID = (int)plan.Id,
                                 ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
                                 Validity = plan.DurationInDays
@@ -774,7 +774,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
                             PlanCode = service.PredefinedPlanNameEn,
                             MonthlyNetCost = service.PlanPrice.MonthlyNetCost,
-                            MonthlyDiscountedPrice = service.PlanPrice.NetCost / service.PlanPrice.CommitmentPeriod,
+                            MonthlyDiscountedPrice = service.PlanPrice.NetCost==0? 1: service.PlanPrice.NetCost / service.PlanPrice.CommitmentPeriod==0?1: service.PlanPrice.CommitmentPeriod,
                             simType = _simType
 
                         });

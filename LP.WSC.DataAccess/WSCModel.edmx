@@ -635,6 +635,8 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="CityID" Type="nvarchar" MaxLength="50" />
           <Property Name="IsEligibile" Type="bit" />
           <Property Name="IsEligibleForAbsher" Type="bit" />
+          <Property Name="MaritalStatus" Type="int" />
+          <Property Name="Gender" Type="int" />
         </EntityType>
         <EntityType Name="CustomerFlowStatusFlags">
           <Key>
@@ -7044,6 +7046,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <NavigationProperty Name="CustomerEligibililty1" Relationship="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" FromRole="CustomerEligibililty" ToRole="CustomerEligibililty1" />
           <NavigationProperty Name="CustomerEligibililty2" Relationship="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" FromRole="CustomerEligibililty1" ToRole="CustomerEligibililty" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Registration_CustomerEligibililty" FromRole="CustomerEligibililty" ToRole="Registration" />
+          <Property Name="MaritalStatus" Type="Int32" />
+          <Property Name="Gender" Type="Int32" />
         </EntityType>
         <EntityType Name="CustomerFlowStatusFlags">
           <Key>
@@ -11842,6 +11846,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySetMapping Name="CustomerEligibililty">
             <EntityTypeMapping TypeName="WSCModel.CustomerEligibililty">
               <MappingFragment StoreEntitySet="CustomerEligibililty">
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="MaritalStatus" ColumnName="MaritalStatus" />
                 <ScalarProperty Name="IsEligibleForAbsher" ColumnName="IsEligibleForAbsher" />
                 <ScalarProperty Name="IsEligibile" ColumnName="IsEligibile" />
                 <ScalarProperty Name="CityID" ColumnName="CityID" />

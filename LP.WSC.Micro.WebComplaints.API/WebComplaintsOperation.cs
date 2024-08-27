@@ -52,7 +52,23 @@ namespace LP.WSC.Micro.WebComplaints.API
                     Results.Response = (new ValidationMsg())[ResponseCode.NumberIsTerminatedOrIncorrect].Result;
                     return Results;
                 }
+
+                string ProductCode = "1";
+                string value;
+                int PropertyValue = NobillCustomerDetails.GetPropertyValue(MSISDN, "ProductCode", out value);
+                if (value != null)
+                    ProductCode = value;
+
+                if (ProductCode != "10")
+                {
+                    if (ProductCode != "11")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.BillPaymentForpostpaidAccountOnly].Result;
+                        return Results;
+                    }
+                }
             }
+
             WSCEntities db = new WSCEntities();
             VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1);
             if (ExistVerification != null)

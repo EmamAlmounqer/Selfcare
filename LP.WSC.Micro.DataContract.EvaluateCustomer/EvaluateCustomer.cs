@@ -116,4 +116,10 @@ namespace LP.WSC.Micro.DataContract.EvaluateCustomer
         public string instance { get; set; }
         public dynamic errors { get; set; }
     }
+    public class BadRequest
+    {
+        public bool isSuccess { get; set; }
+        public string data { get; set; }
+        public string message { get; set; }
+    }
 }

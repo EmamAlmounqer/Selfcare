@@ -20,6 +20,7 @@ using Newtonsoft.Json;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.POPlanServices;
+using System.Web.Http.ValueProviders;
 
 namespace LP.WSC.Micro.CheckEligibility.V2.API
 {
@@ -617,7 +618,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
         }
 
 
-        public IsEligibleForPostpaidResponse IsEligibleForPostPaid(string MSISDN, string PPLCode)
+        public IsEligibleForPostpaidResponse IsEligibleForPostPaid(string MSISDN, string PPLCode, string FirstName, string LastName, string DateOfBirth, int MaritalStatus , int Gender, string Residence , string Nationality , string PhoneNumber)
         {
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             IsEligibleForPostpaidResponse Result = new IsEligibleForPostpaidResponse();
@@ -635,11 +636,15 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                         {
                             if (!string.IsNullOrEmpty(MSISDN) && !string.IsNullOrEmpty(PPLCode))
                             {
+                                //-----------------update CRM Missing data -----------------------------
+                                if(MaritalStatus!=0 && MaritalStatus!=null)
+                                {
+                                    CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { });
+                                }
+
                                 evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = MSISDN, PPLCode = PPLCode, TransactionType = 3 });
                                 if (evaluateCustomerResponse == null || evaluateCustomerResponse.AllowPreToPostMigration == false)
                                 {
-
-
                                     Result.IsEligible = false;
                                     Result.NeedToUpdateCRMRecord = false;
                                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -688,15 +693,25 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                     {
 
                                         db.UserSelectedPlan.Remove(userplan);
+
+                                        if(MaritalStatus!=0 )
+                                        {
+                                            UserDetails.CustomerEligibililty.MaritalStatus = MaritalStatus;
+                                            UserDetails.CustomerEligibililty.Gender = Gender;
+                                        }
+
                                         db.SaveChanges();
                                         Result.IsEligible = false;
+
+
                                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
                                         return Result;
                                     }
                                     else
                                     {
-                                        Result.IsEligible = true; if (Result.NeedToUpdateCRMRecord)
+                                        Result.IsEligible = true;
+                                        if (Result.NeedToUpdateCRMRecord)
                                         {
                                             ReadCustomerResponse result = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = UserDetails.CustomerID });
 

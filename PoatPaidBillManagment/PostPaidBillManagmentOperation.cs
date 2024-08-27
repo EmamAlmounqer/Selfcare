@@ -1414,13 +1414,13 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
 
                             if (ConfirmPayment.Response.Code == 8)
                             {
-                                paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = MSISDN, Amount = AmountWithVat, Notes = "", ContactNo = null, PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), });
-                                if (paymentAPIResponse.ErrorCode != "0")//  "0" Success reponce from nobil
-                                {
-                                    HttpClientContext.Add("ResponseCode", "TechnicalError");
-                                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
-                                    return Result;
-                                }
+                                //paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = MSISDN, Amount = AmountWithVat, Notes = "", ContactNo = null, PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), });
+                                //if (paymentAPIResponse.ErrorCode != "0")//  "0" Success reponce from nobil
+                                //{
+                                //    HttpClientContext.Add("ResponseCode", "TechnicalError");
+                                //    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                //    return Result;
+                                //}
                                 RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
                                 RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
                                 PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));

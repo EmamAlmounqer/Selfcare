@@ -3071,6 +3071,10 @@ namespace LP.WSC.Core.General
         [Description("Number Is Terminated Or Incorrect ")]
         [WSCEnumAttribute("-7304")]
         NumberIsTerminatedOrIncorrect,
+
+        [Description("Bill Payment For postpaid Account Only ")]
+        [WSCEnumAttribute("-7305")]
+        BillPaymentForpostpaidAccountOnly,
     }
 
 
