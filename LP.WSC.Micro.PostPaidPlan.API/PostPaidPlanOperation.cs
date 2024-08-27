@@ -25,6 +25,7 @@ using System.Configuration;
 using System.Globalization;
 using LP.WSC.Core.POPlanServices;
 using static System.Net.WebRequestMethods;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.PostPaidPlan.API
 {
@@ -1720,13 +1721,14 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 bool isvanity = false;
                                 if (bookednumber.VanityLevelId > 0)
                                     isvanity = true;
-                                ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
+                                //ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
+                                //LP.WSC.Core.Logs.Logs.IntegrationError("CRMWrapper.ExchangePricePlan", "MSISDN=" + MSISDN + ",responseCode=" + JsonConvert.SerializeObject(ExchangePricePlanRequest));
 
-                                if (ExchangePricePlanRequest.ErrorCode != "0")//  "0" Success reponce from nobil
-                                {
-                                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
-                                    return Result;
-                                }
+                                //if (ExchangePricePlanRequest.ErrorCode != "0")//  "0" Success reponce from nobil
+                                //{
+                                //    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                //    return Result;
+                                //}
                                 RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
                                 RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
                                 PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
@@ -1861,13 +1863,14 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 bool isvanity = false;
                                 if (bookednumber.VanityLevelId > 0)
                                     isvanity = true;
-                                ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
+                                //ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
+                                //LP.WSC.Core.Logs.Logs.IntegrationError("CRMWrapper.ExchangePricePlan", "MSISDN=" + MSISDN + ",responseCode=" + JsonConvert.SerializeObject(ExchangePricePlanRequest));
 
-                                if (ExchangePricePlanRequest.ErrorCode != "0")//  "0" Success reponce from nobil
-                                {
-                                    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
-                                    return Result;
-                                }
+                                //if (ExchangePricePlanRequest.ErrorCode != "0")//  "0" Success reponce from nobil
+                                //{
+                                //    Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                //    return Result;
+                                //}
                                 RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
                                 RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
                                 PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));

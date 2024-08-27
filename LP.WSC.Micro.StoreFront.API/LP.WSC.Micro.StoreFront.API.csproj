@@ -480,7 +480,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>65243</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.StoreFront.API.V101</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.StoreFront.API.V1010</IISUrl>
           <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
           <IISAppRootUrl>http://localhost/LP.WSC.Micro.StoreFront.API</IISAppRootUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
