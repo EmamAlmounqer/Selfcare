@@ -1968,8 +1968,6 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                         );
                         double DATAorignalSize = 0;
                         double DataUsed = 0;
-                        var str = JsonConvert.SerializeObject(PostPaidCurrent);
-                        var str2 = JsonConvert.SerializeObject(currents);
                         if (PostPaidCurrent != null)
                         {
                             using (WSCEntities db = new WSCEntities())
