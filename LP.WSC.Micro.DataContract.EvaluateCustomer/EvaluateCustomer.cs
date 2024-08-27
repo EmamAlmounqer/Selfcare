@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.DataContract.EvaluateCustomer
     {
         [DataMember]
         public int score { get; set; }
-        //[DataMember]
+        [DataMember]
         public int SimaScore { get; set; }
         [DataMember]
         public string source { get; set; }
@@ -58,7 +58,7 @@ namespace LP.WSC.Micro.DataContract.EvaluateCustomer
 
     public class ApplicationDetails
     {
-        public double amount { get; set; }
+        public double? amount { get; set; }
         public int productType { get; set; }
     }
 
@@ -115,5 +115,11 @@ namespace LP.WSC.Micro.DataContract.EvaluateCustomer
         public string detail { get; set; }
         public string instance { get; set; }
         public dynamic errors { get; set; }
+    }
+    public class BadRequest
+    {
+        public bool isSuccess { get; set; }
+        public string data { get; set; }
+        public string message { get; set; }
     }
 }

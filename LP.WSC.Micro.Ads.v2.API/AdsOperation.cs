@@ -14,17 +14,21 @@ using LP.WSC.Core.POPlanServices;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
 using LP.WSC.Micro.Ads.v2.API.PromotionService;
+using Microsoft.Ajax.Utilities;
 
 namespace LP.WSC.Micro.Ads.v2.API
 {
     public class AdsOperation : OperationBase
     {
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private static string CVM5GPromoNature = ConfigurationManager.AppSettings["CVM5GPromoNature"];
         private static bool IsKuwait = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKuwait"]);
 
         private static bool AllowedPreprodEvent = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedPreprodEvent"]);
         private List<string> productcategoryfor5G = (System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"]).ToStringList() ?? null;
+        private List<int> FiveGPromoIDs = (System.Configuration.ConfigurationManager.AppSettings["5GPromoIDs"]).ToIntegerList() ;
         private List<string> postpaidproducts = (System.Configuration.ConfigurationManager.AppSettings["postpaidproducts"]).ToStringList() ?? null;
+        private bool AllowMultipleRedeemed = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["AllowMultipleRedeemed"]??"false");
 
         public DismissAdSResponse Dismiss(string MSISDN, int UID)
         {
@@ -335,8 +339,11 @@ namespace LP.WSC.Micro.Ads.v2.API
                 //{
                 if (ads != null && ads.Count >= 1)
                 {
+
                     var customerAgeRangeSubRegIds = db.CustomerAgeRange.Where(x => x.MainRegId == RegId).Select(x=>x.SubRegId).ToList();
-                    var redeemedPromotion = db.RedeemedPromotion.Where(x => customerAgeRangeSubRegIds.Contains(x.RegID)).ToList();
+                    var PromoCodeIDs = db.RedeemedPromotion.Where(x => customerAgeRangeSubRegIds.Contains(x.RegID)).Select(p => p.PromoCodeID).ToList();
+                    var HavePromocode = db.PromoCode.Where(x => PromoCodeIDs.Contains(x.ID)).Any(p => FiveGPromoIDs.Contains(p.PromoID));
+                    
                     foreach (PromotionalAds ad in ads)
                     {
                         promotion = null;
@@ -350,7 +357,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                             }
                             try
                             {
-                                if (ad.PromoNature == "CVM")
+                                if (ad.PromoNature == "CVM" || ((AllowMultipleRedeemed ||!HavePromocode )&& ad.PromoNature== CVM5GPromoNature))
                                 {
                                     if (_promotionDetails != null && _promotionDetails.Count() > 0)
                                     {
@@ -398,7 +405,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                                     }
 
                                 }
-                                else if ((redeemedPromotion.Count == 0 && ad.PromoNature == "5G") || ad.PromoNature != "5G")
+                                else if(ad.PromoNature != CVM5GPromoNature)
                                 {
 
                                     using (new OperationContextScope(client.InnerChannel))

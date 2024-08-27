@@ -1,6 +1,7 @@
 ﻿using LP.WSC.Micro.DataContract.EvaluateCustomer;
 using Newtonsoft.Json;
 using RestSharp;
+using RestSharp.Serialization.Json;
 using System;
 using System.Configuration;
 using System.Globalization;
@@ -8,10 +9,13 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Net.Security;
+using System.Reflection;
 using System.Security.Authentication;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 using Vertica.Data.VerticaClient;
 
 namespace LP.WSC.Micro.EvaluateCustomer.API
@@ -27,16 +31,23 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
         private int ScoringThreshold = int.Parse(ConfigurationManager.AppSettings["ScoringThreshold"] ?? "3");
         private int SemaScoringThreshold = int.Parse(ConfigurationManager.AppSettings["SemaScoringThreshold"] ?? "499");
         private int ExpiredAfterDays = int.Parse(ConfigurationManager.AppSettings["ExpiredAfterDays"] ?? "180");
-        public async Task<ScoringResponse> Scoring(string CustomerID, int idType, /*decimal amount,*/ /*int productType,*/ string idExpiryDate, string firstName, string secondName, string familyName, int gender, string dateOfBirth, int nationality, int maritalStatus)
+        public async Task<ScoringResponse> Scoring(string CustomerID, int? idType, string firstName,string familyName,  string dateOfBirth, int? gender, int? nationality, int? maritalStatus)
         {
             ScoringResponse scoringResponse = new ScoringResponse();
             var responseResult = new ResponseResult();
             var Customer = new Customer_Rating();
+            //ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+            //ServicePointManager.ServerCertificateValidationCallback = (sender, certificate, chain, sslPolicyErrors) =>
+            //{
+            //    Console.WriteLine("Certificate received: " + certificate.Subject);
+            //    Logging.Log(CustomerID, (sender as HttpWebRequest)?.ServicePoint, null);
+            //    return true; // Accept the certificate for demonstration purposes
+            //};
             using (CreditScoringEntities db = new CreditScoringEntities())
             {
                 Customer = db.Customer_Rating.Where(x => x.CustIDNo == CustomerID).OrderByDescending(x => x.Timestamp).FirstOrDefault();
             }
-            if (Customer != null && Customer.ScoreValue >= ScoringThreshold && Customer.Timestamp.AddDays(ExpiredAfterDays) >= DateTime.Now)
+            if (Customer != null && Customer.ScoreValue >= ScoringThreshold && Customer.Timestamp.AddDays(ExpiredAfterDays) < DateTime.Now)
             {
                 scoringResponse.score = Customer.ScoreValue;
                 scoringResponse.SimaScore = Customer.SimaScore ?? 0;
@@ -47,7 +58,7 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
                 responseResult.IsSuccess = true;
                 scoringResponse.responseResult = responseResult;
             }
-            else if (Customer != null && Customer.SimaScore != null && Customer.SimaScore < SemaScoringThreshold && Customer.Timestamp.AddDays(ExpiredAfterDays) >= DateTime.Now)
+            else if (Customer != null && ((Customer.SimaScore != null && Customer.SimaScore < SemaScoringThreshold)|| Customer.ScoreValue < ScoringThreshold) && Customer.Timestamp.AddDays(ExpiredAfterDays) < DateTime.Now)
             {
                 scoringResponse.score = Customer.ScoreValue;
                 scoringResponse.SimaScore = Customer.SimaScore ?? 0;
@@ -83,7 +94,7 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
                 }
                 reader.Close();
                 DWHConnection.Close();
-                #endregion
+                
                 if (DwhScore > 0 && DwhScore >= ScoringThreshold)
                 {
                     Customer = new Customer_Rating();
@@ -99,107 +110,131 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
                     responseResult.Code = 1;
                     responseResult.IsSuccess = true;
                 }
+                #endregion
+                #region Semah
                 else
                 {
-
-                    var client = new RestClient(_SEMAApiAddress);
-                    var loginRequest = new RestRequest(SEMAApiLoginUrl, Method.POST);
-                    loginRequest.AddJsonBody(new
+                    if (gender != null && maritalStatus != null && nationality != null && idType!=null && !string.IsNullOrEmpty(firstName)&& !string.IsNullOrEmpty(familyName)&& !string.IsNullOrEmpty(dateOfBirth))
                     {
-                        username = SemaUserName,
-                        password = SemaPass
-                    });
-
-                    IRestResponse restResponse = client.Execute(loginRequest);
-                    if (restResponse.IsSuccessful)
-                    {
-
-                        var loginResponse = JsonConvert.DeserializeObject<LoginResponse>(restResponse.Content);
-                        if (loginResponse.isSuccess)
+                        var client = new RestClient(_SEMAApiAddress);
+                        var loginRequest = new RestRequest(SEMAApiLoginUrl, Method.POST);
+                        loginRequest.AddJsonBody(new
                         {
-                            ScoreRequest scoreRequest = new ScoreRequest();
-                            scoreRequest.identityInfo = new IdentityInfo();
-                            scoreRequest.applicationDetails = new ApplicationDetails();
-                            //scoreRequest.applicationDetails.amount = (double)amount;
-                            scoreRequest.applicationDetails.amount = 999999999999.99;
-                            //scoreRequest.applicationDetails.productType = productType;
-                            scoreRequest.applicationDetails.productType = 17;//17 Mobile Phone product
-                            scoreRequest.identityInfo.idType = idType;
-                            scoreRequest.identityInfo.idNumber = CustomerID;
-                            scoreRequest.demographicInfo = new DemographicInfo();
-                            scoreRequest.demographicInfo.dateOfBirth = dateOfBirth;
-                            DateTime dtDateOfBirth = DateTime.ParseExact(dateOfBirth, "dd/MM/yyyy", CultureInfo.InvariantCulture);
-                            DateTime dtIdExpiryDate = DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy", CultureInfo.InvariantCulture);
-                            scoreRequest.demographicInfo.idExpiryDate = idExpiryDate;
-                            scoreRequest.demographicInfo.isHijriDateOfBirth = dtDateOfBirth.Year < 1900 ? true : false;
-                            scoreRequest.demographicInfo.isHijriIDExpiryDate = dtIdExpiryDate.Year < 1900 ? true : false;
-                            scoreRequest.demographicInfo.firstName = firstName;
-                            scoreRequest.demographicInfo.secondName = secondName;
-                            scoreRequest.demographicInfo.familyName = familyName;
-                            scoreRequest.demographicInfo.gender = gender;
-                            scoreRequest.demographicInfo.nationality = nationality;
-                            scoreRequest.demographicInfo.maritalStatus = maritalStatus;
-                            scoreRequest.accept = true;
-                            scoreRequest.referenceNumber = Guid.NewGuid().ToString("N");
-                            var ScoringRequest = new RestRequest(SEMAApiScoreUrl, Method.POST);
-                            ScoringRequest.AddHeader("Authorization", $"Bearer {loginResponse.data.token}");
-                            ScoringRequest.AddJsonBody(scoreRequest);
-                            IRestResponse ScoreRestResponse = client.Execute(ScoringRequest);
-                            if (ScoreRestResponse.IsSuccessful)
+                            username = SemaUserName,
+                            password = SemaPass
+                        });
+
+                        IRestResponse restResponse = client.Execute(loginRequest);
+
+                        if (restResponse.IsSuccessful)
+                        {
+
+                            var loginResponse = JsonConvert.DeserializeObject<LoginResponse>(restResponse.Content);
+                            if (loginResponse.isSuccess)
                             {
-                                var SuccessSemaScoreResponse = JsonConvert.DeserializeObject<SuccessSemaScoreResponse>(ScoreRestResponse.Content);
-                                Customer = new Customer_Rating();
-                                Customer.ScoreSource = "SEMA";
-                                Customer.ScoreValue = MapSemaScore(int.Parse(SuccessSemaScoreResponse.data.scoreView.FirstOrDefault().score));
-                                Customer.CustIDNo = CustomerID;
-                                Customer.SimaScore = int.Parse(SuccessSemaScoreResponse.data.scoreView.FirstOrDefault().score);
-                                StoreCustomerRating(Customer);
-                                scoringResponse.score = Customer.ScoreValue;
-                                scoringResponse.source = Customer.ScoreSource;
-                                scoringResponse.SimaScore = Customer.SimaScore ?? 0;
-                                responseResult.ErrorMessage = string.Empty;
-                                responseResult.Code = 1;
-                                responseResult.IsSuccess = true;
+                                ScoreRequest scoreRequest = new ScoreRequest();
+                                scoreRequest.identityInfo = new IdentityInfo();
+                                scoreRequest.applicationDetails = new ApplicationDetails();
+                                scoreRequest.applicationDetails.amount = null;
+                                scoreRequest.applicationDetails.productType = 17;//17 Mobile Phone product
+                                scoreRequest.identityInfo.idType = idType??0;
+                                scoreRequest.identityInfo.idNumber = CustomerID;
+                                scoreRequest.demographicInfo = new DemographicInfo();
+                                scoreRequest.demographicInfo.dateOfBirth = dateOfBirth;
+                                DateTime dtDateOfBirth = DateTime.ParseExact(dateOfBirth, "dd/MM/yyyy", CultureInfo.InvariantCulture);
+                                //DateTime dtIdExpiryDate = DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy", CultureInfo.InvariantCulture);
+                                scoreRequest.demographicInfo.idExpiryDate = "";
+                                scoreRequest.demographicInfo.isHijriDateOfBirth = dtDateOfBirth.Year < 1900 ? true : false;
+                                scoreRequest.demographicInfo.isHijriIDExpiryDate = false;
+                                scoreRequest.demographicInfo.firstName = firstName;
+                                scoreRequest.demographicInfo.secondName = "";
+                                scoreRequest.demographicInfo.familyName = familyName;
+                                scoreRequest.demographicInfo.gender = gender ?? 0;
+                                scoreRequest.demographicInfo.nationality = nationality ?? 0;
+                                scoreRequest.demographicInfo.maritalStatus = maritalStatus ?? 0;
+                                scoreRequest.accept = true;
+                                scoreRequest.referenceNumber = Guid.NewGuid().ToString("N");
+                                var ScoringRequest = new RestRequest(SEMAApiScoreUrl, Method.POST);
+                                ScoringRequest.AddHeader("Authorization", $"Bearer {loginResponse.data.token}");
+                                ScoringRequest.AddJsonBody(scoreRequest);
+                                IRestResponse ScoreRestResponse = client.Execute(ScoringRequest);
+                                if (ScoreRestResponse.IsSuccessful)
+                                {
+                                    var SuccessSemaScoreResponse = JsonConvert.DeserializeObject<SuccessSemaScoreResponse>(ScoreRestResponse.Content);
+                                    Customer = new Customer_Rating();
+                                    Customer.ScoreSource = "SEMA";
+                                    Customer.ScoreValue = MapSemaScore(int.Parse(SuccessSemaScoreResponse.data.scoreView.FirstOrDefault().score));
+                                    Customer.CustIDNo = CustomerID;
+                                    Customer.SimaScore = int.Parse(SuccessSemaScoreResponse.data.scoreView.FirstOrDefault().score);
+                                    StoreCustomerRating(Customer);
+                                    scoringResponse.score = Customer.ScoreValue;
+                                    scoringResponse.source = Customer.ScoreSource;
+                                    scoringResponse.SimaScore = Customer.SimaScore ?? 0;
+                                    responseResult.ErrorMessage = string.Empty;
+                                    responseResult.Code = 1;
+                                    responseResult.IsSuccess = true;
+                                }
+                                else
+                                {
+                                    if (ScoreRestResponse.StatusCode == HttpStatusCode.BadRequest)
+                                    {
+                                        var errorResponse = JsonConvert.DeserializeObject<ErrorResponse>(ScoreRestResponse.Content);
+                                        responseResult.ErrorMessage = Newtonsoft.Json.JsonConvert.SerializeObject(errorResponse.errors);
+                                        responseResult.Code = -3;
+                                        responseResult.IsSuccess = false;
+                                    }
+                                    else
+                                    {
+
+
+                                        var errorResponse = JsonConvert.DeserializeObject<BadRequest>(ScoreRestResponse.Content);
+                                        responseResult.ErrorMessage = "data :" + errorResponse.data + " message: " + errorResponse.message;
+                                        responseResult.Code = -2;
+                                        responseResult.IsSuccess = false;
+
+                                    }
+                                    
+                                }
+
+
                             }
                             else
                             {
-
-                                var errorResponse = JsonConvert.DeserializeObject<ErrorResponse>(ScoreRestResponse.Content);
-                                responseResult.ErrorMessage = Newtonsoft.Json.JsonConvert.SerializeObject(errorResponse.errors);
-                                responseResult.Code = -1;
+                                responseResult.ErrorMessage = "Unsuccess Semah login";
+                                responseResult.Code = -4;
                                 responseResult.IsSuccess = false;
+
                             }
-
-
                         }
                         else
                         {
-                            responseResult.ErrorMessage = "NoSemaApiResult";
-                            responseResult.Code = -1;
+                            responseResult.ErrorMessage = restResponse.ErrorMessage + "" + restResponse.ErrorException ?? "";
+                            responseResult.Code = -5;
                             responseResult.IsSuccess = false;
-
                         }
                     }
                     else
                     {
-                        responseResult.ErrorMessage = restResponse.ErrorMessage;
-                        responseResult.Code = -1;
+                        responseResult.ErrorMessage =  "Missing Fields for calling Semah";
+                        responseResult.Code = -6;
                         responseResult.IsSuccess = false;
                     }
                 }
+                #endregion
 
             }
             scoringResponse.responseResult = responseResult;
             return scoringResponse;
         }
+      
         private void StoreCustomerRating(Customer_Rating customer_Rating)
         {
             customer_Rating.Timestamp = DateTime.Now;
-            //using (CreditScoringEntities db = new CreditScoringEntities())
-            //{
-            //    db.Customer_Rating.Add(customer_Rating);
-            //    db.SaveChanges();
-            //}
+            using (CreditScoringEntities db = new CreditScoringEntities())
+            {
+                db.Customer_Rating.Add(customer_Rating);
+                db.SaveChanges();
+            }
         }
         private int MapSemaScore(int SemaScore)
         {

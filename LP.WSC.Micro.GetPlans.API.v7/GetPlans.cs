@@ -64,7 +64,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
         private int _DowngeplanPercentage = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DowngeplanPercentage"));
 
         private static List<string> SocialChannelsForPostpaid = ConfigurationManager.AppSettings["SocialChannelsForPostpaid"]?.Split(',').ToList();
-        
+
 
 
         /// <summary>
@@ -1329,6 +1329,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
                             CurrentPlansResponseobj.Local.ProductCode = Convert.ToInt32(bookedNumber?.ProductCode);
                             CurrentPlansResponseobj.Local.HasBasePlan = false;
+                            CurrentPlansResponseobj.Local.EnablePAYG = false;
 
                             if (currents.SuspensionDetails != null)
                             {
@@ -1659,6 +1660,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     if (subscriptionPlan.CurrentPlans.Any(x => x.ChargingType == eServiceChargingType.RenewableBundle.ToString()))
                                     {
                                         CurrentPlansResponseobj.Local.HasBasePlan = true;
+                                        CurrentPlansResponseobj.Local.EnablePAYG = true;
                                     }
                                     CurrentPlansObj = new List<SubscribedPlan>();
                                     subscriptionPlan = new SubscriptionPlanV2();
@@ -1945,6 +1947,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                 {
                     if (!string.IsNullOrWhiteSpace(MSISDN))
                     {
+                        bool enablepayg = false;
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                         GetSubscriptionDataResponse PostPaidCurrent = new GetSubscriptionDataResponse();
                         POPlanServices client = new POPlanServices();
@@ -1977,6 +1980,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
                                 CurrentPlansResponseobj.Local.ProductCode = Convert.ToInt16(ProductCode);
                                 CurrentPlansResponseobj.Local.HasBasePlan = false;
+                                CurrentPlansResponseobj.Local.EnablePAYG = false;
                                 CurrentPlansResponseobj.Local.PlanSuspension = null;
                                 CurrentPlansResponseobj.Local.PlanVanity = (int)bookedNumber.VanityLevels.VanityID;
 
@@ -2027,6 +2031,10 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                         Used = bundle.Used == "Unlimited" ? -1 : Convert.ToDouble(bundle.Used);
                                         RemainingUnit = "SMS";
 
+                                    }
+                                    if (bundle.Used != "Unlimited")
+                                    {
+                                        enablepayg = PostPaidCanBoost(bundle.Value, bundle.Remaining);
                                     }
 
                                     
@@ -2245,6 +2253,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             CurrentPlansResponseobj.Local.PackName = PostPaidCurrent.PricePlanCode;
                             CurrentPlansResponseobj.Local.PlanPrice = PostPaidCurrent.MonthlySubFees; //Convert.ToDecimal(PostPaidCurrent.PricePlanName);
                             CurrentPlansResponseobj.Local.HasBasePlan = true;
+                            CurrentPlansResponseobj.Local.EnablePAYG = enablepayg;
 
                             CurrentPlansResponseobj.Local.MonthlySubFees = PostPaidCurrent.MonthlySubFees;
                             CurrentPlansResponseobj.Local.UsageSubFee = PostPaidCurrent.UsageSubFee;

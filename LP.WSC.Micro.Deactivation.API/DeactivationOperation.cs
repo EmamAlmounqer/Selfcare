@@ -1,4 +1,5 @@
-﻿using LP.WSC.Core.General;
+﻿using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
@@ -365,6 +366,68 @@ namespace LP.WSC.Micro.Deactivation.API
             //    return oRequestOTPResponse;
             //}
         }
+        public PostPaidTerminationTicketResponse PostPaidTerminationTicket(string ContactPhone, string IBAN)
+        {
+            int Brand;
+            PostPaidTerminationTicketResponse Results = new PostPaidTerminationTicketResponse();
+            WSCEntities db = new WSCEntities();
+            if (!ContactPhone.StartsWith(COUNTRY_CODE)) ContactPhone = CommonUtilites.AddCountryCodeToMSISDN(ContactPhone);
+            ////-------------------------------check if User Exist in SC --------------------------//
+            Booked_Numbers UserNmber = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1 && x.BookedNumber == ContactPhone);
 
+                        Brand = 2;// for VM 
+                       string Summary = "IBAN" + " " + ":" + " " + IBAN + "," + " " + "ContactPhone" + " " + ":" + " " + ContactPhone;
+                    AddTicketResponse AddTicket = CRMWrapper.AddTicket(new AddTicketRequest()
+                    {
+                        PhoneNo = ContactPhone,
+                        Summary = Summary,
+                        Description = Summary,
+                        Group_ID = "",
+                        Priorty = "",
+                        Status = "",
+                        TicketType = "",
+                        TicketCategory = "End service",
+                        SubTicketCategory = "Final Postpaid Deactivation",
+                        Attachment = "",
+                        ContactPhone = ContactPhone,
+                        PendingFor = "",
+                        Source = "",
+                        numberLimit = "",
+                        FileName = "",
+                        Brand = Brand,
+                        Email = UserNmber.Email
+
+
+
+                    });
+
+                    if (AddTicket.ErrorCode == "0")
+                    {
+                        Results.TicketId = AddTicket.ResultValue;
+                        Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Results;
+                    }
+                    else
+                    {
+                        switch (AddTicket.ErrorCode)
+                        {
+                            case "API1021":
+                                Results.Response = (new ValidationMsg())[ResponseCode.Exceededthelimitofdailyduplicatedticketsatthesamesource].Result;
+                                return Results;
+                            case "API1022":
+                                Results.Response = (new ValidationMsg())[ResponseCode.SameTickethasbeenreportedDuplicatedTicketsarenotallowed].Result;
+                                return Results;
+                            case "-999":
+                                Results.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                return Results;
+                            default:
+                                Results.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                return Results;
+                        }
+                    }
+
+
+
+        }
     }
 }

@@ -528,9 +528,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                     }
                                     else
                                     {
-                                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == null).ToList();
+                                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == PendingNumberDetails.SubRegId && x.BookedNumberId == null).ToList();
                                         simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingNumberDetails.MainRegId && x.IsValid == true && x.BookedNumberID == null);
-                                        BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && x.BookedNumberID == null).ToList();
+                                        BTLPromotion = db.PromoForLater.Where(x => x.RegID == PendingNumberDetails.SubRegId && x.BookedNumberID == null).ToList();
                                     }
                                 }
                                 if (simDetails != null && simDetails.IsESIM == true)
@@ -681,7 +681,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 Name = plan.Name,
                                 Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
                                 Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
-                                Value = ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_INT) ? plan.InitialValue : string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
+                                Value = ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_INT || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_IN_ROM) ? plan.InitialValue : string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
                                 PlanID = (int)plan.Id,
                                 ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
                                 Validity = plan.DurationInDays
@@ -698,7 +698,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                             service.PlanPrice.Promotions.ForEach(p =>
                             {
-                                if (p.PromotionDTO != null)
+                                if (p.IsAllowed && p.PromotionDTO != null)
                                 {
                                     Promotion.Add(new PackagePromotion()
                                     {
@@ -710,7 +710,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
                                     });
                                 }
-                                else if (p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
+                                else if (p.IsAllowed && p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
                                 {
                                     Promotion.Add(new PackagePromotion()
                                     {
@@ -774,7 +774,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
                             PlanCode = service.PredefinedPlanNameEn,
                             MonthlyNetCost = service.PlanPrice.MonthlyNetCost,
-                            MonthlyDiscountedPrice = service.PlanPrice.NetCost / service.PlanPrice.CommitmentPeriod,
+                            MonthlyDiscountedPrice = service.PlanPrice.NetCost==0? 1: service.PlanPrice.NetCost / service.PlanPrice.CommitmentPeriod==0?1: service.PlanPrice.CommitmentPeriod,
                             simType = _simType
 
                         });

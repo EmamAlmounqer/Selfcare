@@ -175,6 +175,12 @@ namespace LP.WSC.Micro.DataContract.PostPaidBillManagment
         public string BillStartDate { get; set; }
         [DataMember]
         public string BillEndtDate { get; set; }
+        [DataMember]
+        public decimal VatAmount { get; set; }
+        [DataMember]
+        public decimal FullOutstandingAmountVated { get; set; }
+
+
     }
     [DataContract]
     [Serializable]

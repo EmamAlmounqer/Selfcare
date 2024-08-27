@@ -4040,6 +4040,15 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         plan_selection_started = 82,
 
+        [EnumMember]
+        postpaid_eligible = 83,
+
+
+        [EnumMember]
+        is_not_eligible_for_postpaid = 84,
+        [EnumMember]
+        is_SEMA_data_updated = 85,
+
     }
     public enum ScannedDocumentPageID
     {

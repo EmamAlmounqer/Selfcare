@@ -564,7 +564,7 @@ namespace LP.WSC.Micro.Family.V2
 
                 var childSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).Where(x => x.IsPlanPaid == false && x.ServicePaymentId == null && x.RegId == registration.ID).FirstOrDefault();
                 string childCode = childSelectedPlan != null ? childSelectedPlan.ProductCode : null;
-             //   string initialCode = productcodes != null && productcodes.Count() > 0 ? productcodes.Min() : "1";
+                //   string initialCode = productcodes != null && productcodes.Count() > 0 ? productcodes.Min() : "1";
                 string initialCode = (string)HttpClientContext.Get("Virgin-Brand").ToLower() == "virgin" ? "1" : "5";
 
                 List<PromoCode> promocods = db.PromoCode.ToList();
@@ -590,6 +590,7 @@ namespace LP.WSC.Micro.Family.V2
                 var chickIfHavePrimaryNumber = db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.IsPrimary == true && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
                 if (chickIfHavePrimaryNumber == false)
                 {
+
                     IRestResponse response = null;
                     RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSetPrimaryURL"]);
                     RestRequest request = new RestRequest(ConfigurationManager.AppSettings["SetPrimaryApiURL"], Method.POST);
@@ -599,12 +600,9 @@ namespace LP.WSC.Micro.Family.V2
                     request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
                     request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
                     request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                    //request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                     request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
-
-
                     response = client1.Execute(request);
-
                     var responseResult = new { ErrorCode = "", ErrorMessage = "" };
                     dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
                 }

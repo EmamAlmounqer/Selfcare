@@ -116,9 +116,9 @@ namespace LP.WSC.Micro.FraudManagement.API
 
         public booleanResult InsertFraud(string ReportingMSISDN,
             string ReportedMSISDN,
-            /* int ReportedOperatorID,*/ string UserName, 
+            /* int ReportedOperatorID,*/ string UserName,
             int FraudRequestTypeID,
-            /*int FraudRequestSubTypeID,*/ 
+            /*int FraudRequestSubTypeID,*/
             /*int CategoryID,*/ string Notes, string OTP)
         {
             int Brand;
@@ -138,21 +138,27 @@ namespace LP.WSC.Micro.FraudManagement.API
                 ReportingChannel = 4;
             }
 
-            if (!ReportedMSISDN.StartsWith(COUNTRY_CODE) && !ReportedMSISDN.StartsWith("+") && ChannelID.ToLower() == "web" && !ReportedMSISDN.StartsWith("00") )
+            if (!ReportedMSISDN.StartsWith(COUNTRY_CODE) && !ReportedMSISDN.StartsWith("+") && ChannelID.ToLower() == "web" && !ReportedMSISDN.StartsWith("00"))
                 ReportedMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportedMSISDN);
 
-            if (ChannelID.ToLower() == "web"&& ReportedMSISDN.StartsWith("+"))
+            if (ReportedMSISDN.StartsWith("+"))
             {
                 // Remove the "+" by taking a substring starting from the 1st index
                 ReportedMSISDN = ReportedMSISDN.Substring(1);
             }
-            else if (ChannelID.ToLower() == "web"&& ReportedMSISDN.StartsWith("00"))
+            else if (ReportedMSISDN.StartsWith("00"))
             {
                 // Remove the "00" by taking a substring starting from the 2nd index
                 ReportedMSISDN = ReportedMSISDN.Substring(2);
             }
 
-             ReportedMSISDN= Regex.Replace(ReportedMSISDN, @"\s+", "");
+            if (ReportedMSISDN.StartsWith("9660"))
+            {
+                ReportedMSISDN = ReportedMSISDN.Substring(4);
+                ReportedMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportedMSISDN);
+            }
+
+            ReportedMSISDN = Regex.Replace(ReportedMSISDN, @"\s+", "");
 
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == ReportedMSISDN && p.Code == OTP && p.Status == 1);
             if (ChannelID.ToLower() == "web")
@@ -186,8 +192,8 @@ namespace LP.WSC.Micro.FraudManagement.API
                 UserName = UserName,
                 IsReportedByOtherOperator = false,
                 FraudRequestTypeID = FraudRequestTypeID,
-               // FraudRequestSubTypeID = FraudRequestSubTypeID,
-               //  CategoryID = CategoryID,
+                // FraudRequestSubTypeID = FraudRequestSubTypeID,
+                //  CategoryID = CategoryID,
                 ReceivedDate = DateTime.Now,
                 Notes = Notes,
                 reportingChannel = ReportingChannel

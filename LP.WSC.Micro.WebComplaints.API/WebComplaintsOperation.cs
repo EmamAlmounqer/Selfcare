@@ -11,6 +11,7 @@ using System.Configuration;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.CRMIntegration;
+using System.Diagnostics;
 
 namespace LP.WSC.Micro.WebComplaints.API
 {
@@ -25,16 +26,49 @@ namespace LP.WSC.Micro.WebComplaints.API
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
         private static string DummyPhoneNumberForNONVirginNumbers = ConfigurationManager.AppSettings["DummyPhoneNumberForNONVirginNumbers"].ToString();
-        
-        public booleanResult CheckCustomerWithOTP(string MSISDN)
+
+        public booleanResult CheckCustomerWithOTP(string MSISDN, string process)
         {
             booleanResult Results = new booleanResult();
             string verficationCode = string.Empty;
             NobillCommunicator.VMNobillAPIs.CustomerData customerDataDetails;
+            SubscribtionData subscribtionDetails = null;
             if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-            int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
-            //if (customerDetails == 0)
-            //{
+            if (!string.IsNullOrEmpty(process) && process.ToLower() == "bill_payment")
+            {
+                int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                if (NumberDetails == 0)
+                {
+                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked)
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.Blocked].Result;
+                        return Results;
+
+                    }
+
+                }
+                else
+                {
+                    Results.Response = (new ValidationMsg())[ResponseCode.NumberIsTerminatedOrIncorrect].Result;
+                    return Results;
+                }
+
+                string ProductCode = "1";
+                string value;
+                int PropertyValue = NobillCustomerDetails.GetPropertyValue(MSISDN, "ProductCode", out value);
+                if (value != null)
+                    ProductCode = value;
+
+                if (ProductCode != "10")
+                {
+                    if (ProductCode != "11")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.BillPaymentForpostpaidAccountOnly].Result;
+                        return Results;
+                    }
+                }
+            }
+
             WSCEntities db = new WSCEntities();
             VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1);
             if (ExistVerification != null)
@@ -105,9 +139,9 @@ namespace LP.WSC.Micro.WebComplaints.API
 
         }
 
-        public SubmitTicketResponse SubmitTicket(string PhoneNo, string Summary, string Description, string TicketCategory, string TicketSubCategory, string ContactPhone, string Email,string OTP)
+        public SubmitTicketResponse SubmitTicket(string PhoneNo, string Summary, string Description, string TicketCategory, string TicketSubCategory, string ContactPhone, string Email, string OTP)
         {
-           
+
             int Brand;
             string subscriptionType;
             SubmitTicketResponse Results = new SubmitTicketResponse();
@@ -143,7 +177,7 @@ namespace LP.WSC.Micro.WebComplaints.API
                             Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description + "," + " " + "ContactPhone" + " " + ":" + " " + ContactPhone;
 
                         }
-                        else if(_lstVirginDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                        else if (_lstVirginDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                         {
                             Brand = Brand = (int)eBrand.VM;
                             Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description;
@@ -181,8 +215,8 @@ namespace LP.WSC.Micro.WebComplaints.API
                         Source = "",
                         numberLimit = "",
                         FileName = "",
-                        Brand= Brand,
-                        Email= Email
+                        Brand = Brand,
+                        Email = Email
 
 
 
