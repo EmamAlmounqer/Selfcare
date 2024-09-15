@@ -27,5 +27,8 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
     
         public DbSet<Log> Logs { get; set; }
         public DbSet<Customer_Rating> Customer_Rating { get; set; }
+        public DbSet<Nationality> Nationalities { get; set; }
+        public DbSet<SemahNationality> SemahNationalities { get; set; }
+        public DbSet<ScoreSource> ScoreSources { get; set; }
     }
 }

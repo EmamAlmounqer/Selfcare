@@ -85,7 +85,8 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
 
         public string Notes { get; set; }
         public int reportingChannel { get; set; }
-       
+        public string SMSContent { get; set; }
+
     }
 
 

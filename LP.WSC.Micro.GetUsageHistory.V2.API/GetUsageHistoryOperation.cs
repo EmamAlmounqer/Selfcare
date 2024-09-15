@@ -168,8 +168,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 NobillRequest.MSISDN = request.MSISDN;
                 NobillRequest.fromDate = request.toDate.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
                 NobillRequest.toDate = request.toDate;
-                Parallel.Invoke(() => GetDWHData = !IsOMAN && (Brand.ToLower() == "friendi" || IsFM_DWH) ? getUsageHistory.GetDWHData_V2(request) : getUsageHistory.GetDWHData(request),
-                                () => NobillData = getUsageHistory.GetAccountHistoryByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))));
+                /*Parallel.Invoke(*/
+                GetDWHData = !IsOMAN && (Brand.ToLower() == "friendi" || IsFM_DWH) ? getUsageHistory.GetDWHData_V2(request) : getUsageHistory.GetDWHData(request);
+                NobillData = getUsageHistory.GetAccountHistoryByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes)))/*)*/;
             }
             else
             {
@@ -1568,7 +1569,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             }
             else
             {
-                GetDWHData = !IsOMAN && (brand.ToLower() == "friendi" || IsFM_DWH )? getUsageHistory.GetDWHData_Details_V2(request, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))) : getUsageHistory.GetDWHData_Details(request, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes)));
+                GetDWHData = !IsOMAN && (brand.ToLower() == "friendi" || IsFM_DWH) ? getUsageHistory.GetDWHData_Details_V2(request, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))) : getUsageHistory.GetDWHData_Details(request, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes)));
             }
 
             #region ---------Remove Duplicate Records----------
@@ -1833,7 +1834,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 NobillRequest.fromDate = request.toDate.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
                 NobillRequest.toDate = request.toDate;
                 Parallel.Invoke(() => GetDWHData = !IsOMAN && IsFM_DWH ? getUsageHistory.GetDWHData_Details_V2(request, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))) : getUsageHistory.GetDWHData_Details(request, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))),
-                                () => NobillData =  getUsageHistory.GetAccountHistoryDetailsByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))));
+                                () => NobillData = getUsageHistory.GetAccountHistoryDetailsByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))));
             }
             else
             {
@@ -2406,22 +2407,22 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Parallel.Invoke(() =>
                     {
                         UsageDailyDetailsRespons.Add(GetUsageHistorySummary("1", MSISDN, 2, FatherRegidInt, brand));
-                    },
-                    () =>
-                    {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("2", MSISDN, 2, FatherRegidInt, brand));
-                    },
-                    () =>
-                    {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("3", MSISDN, 2, FatherRegidInt, brand));
-                    },
-                    () =>
-                    {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("4", MSISDN, 2, FatherRegidInt, brand));
-                    },
-                    () =>
-                    {
-                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("5", MSISDN, 2, FatherRegidInt, brand));
+                        //},
+                        //() =>
+                        //{
+                        //    UsageDailyDetailsRespons.Add(GetUsageHistorySummary("2", MSISDN, 2, FatherRegidInt, brand));
+                        //},
+                        //() =>
+                        //{
+                        //    UsageDailyDetailsRespons.Add(GetUsageHistorySummary("3", MSISDN, 2, FatherRegidInt, brand));
+                        //},
+                        //() =>
+                        //{
+                        //    UsageDailyDetailsRespons.Add(GetUsageHistorySummary("4", MSISDN, 2, FatherRegidInt, brand));
+                        //},
+                        //() =>
+                        //{
+                        //    UsageDailyDetailsRespons.Add(GetUsageHistorySummary("5", MSISDN, 2, FatherRegidInt, brand));
                     }
                     );
                     Response.ServicesSummary = new List<ServiceSummary>();

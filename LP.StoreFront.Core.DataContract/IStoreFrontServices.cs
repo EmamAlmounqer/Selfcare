@@ -93,5 +93,7 @@ namespace LP.StoreFront.Core.DataContract
         GetPrepaidPlanCardsResponse GetPrepaidPlans(int brandId, string codes);
         [OperationContract]
         EligibleProductCodesResponse EligibleProductCodes(int code);
+        [OperationContract]
+        GetPostpaidPlanCardsResponse GetPostpaidPlans(int brandId, string codes);
     }
 }

@@ -47,6 +47,19 @@ namespace LP.WSC.Micro.DataContract.Deactivation
     public class PostPaidTerminationTicketResponse : ReturnResponse
     {
         [DataMember]
-        public string TicketId { set; get; }
+        public string TicketId { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class checkMSISDNTypeResponse : ReturnResponse
+    {
+        [DataMember]
+        public string MSISDNType { get; set; }
+    }
+    public enum MSISDNType
+    {
+        Prepaid = 0,
+        Postpaid = 1,
+        _5G = 2,
     }
 }

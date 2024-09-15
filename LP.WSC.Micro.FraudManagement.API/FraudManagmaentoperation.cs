@@ -195,9 +195,10 @@ namespace LP.WSC.Micro.FraudManagement.API
                 // FraudRequestSubTypeID = FraudRequestSubTypeID,
                 //  CategoryID = CategoryID,
                 ReceivedDate = DateTime.Now,
-                Notes = Notes,
-                reportingChannel = ReportingChannel
-            });
+                
+                reportingChannel = ReportingChannel,
+                SMSContent = Notes
+            }) ;
 
             if (InsertFraud.IsSuccess == true)
             {

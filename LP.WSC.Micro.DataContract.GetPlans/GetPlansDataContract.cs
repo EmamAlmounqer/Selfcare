@@ -354,16 +354,22 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember(EmitDefaultValue = false)]
         public string SubscriptionStatus { get; set; }
+
         [DataMember(EmitDefaultValue = false)]
         public decimal BilledDues { get; set; }
+
         [DataMember(EmitDefaultValue = false)]
         public decimal AdvancePaymentBalance { get; set; }
+
         [DataMember(EmitDefaultValue = false)]
         public int UnpaidBillsNo { get; set; }
+
         [DataMember(EmitDefaultValue = false)]
         public string BillDueDate { get; set; }
+
         [DataMember(EmitDefaultValue = false)]
         public string BillDueAction { get; set; }
+
         [DataMember(EmitDefaultValue = false)]
         public string NextBillDate { get; set; }
 

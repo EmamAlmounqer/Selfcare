@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://localhost/LP.StoreFront.Core/StoreFront.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
-  <xs:import schemaLocation="http://localhost/LP.StoreFront.Core/StoreFront.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:import schemaLocation="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:complexType name="GetMainCategoriesResponse">
     <xs:complexContent mixed="false">
       <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
@@ -426,6 +426,13 @@
               </xs:appinfo>
             </xs:annotation>
           </xs:element>
+          <xs:element xmlns:q11="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="CardVisibilityList" nillable="true" type="q11:ArrayOfint">
+            <xs:annotation>
+              <xs:appinfo>
+                <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
           <xs:element minOccurs="0" name="ChannelId" type="xs:int">
             <xs:annotation>
               <xs:appinfo>
@@ -544,6 +551,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
+      <xs:element minOccurs="0" name="CardId" type="xs:int">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
       <xs:element minOccurs="0" name="CardType" nillable="true" type="xs:string">
         <xs:annotation>
           <xs:appinfo>
@@ -593,7 +607,7 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
-      <xs:element xmlns:q11="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DigitalServices" nillable="true" type="q11:ArrayOfint">
+      <xs:element xmlns:q12="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DigitalServices" nillable="true" type="q12:ArrayOfint">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -691,7 +705,7 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
-      <xs:element xmlns:q12="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="NameListForDigitalServices" nillable="true" type="q12:ArrayOfstring">
+      <xs:element xmlns:q13="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="NameListForDigitalServices" nillable="true" type="q13:ArrayOfstring">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -705,7 +719,7 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
-      <xs:element xmlns:q13="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Offers" nillable="true" type="q13:ArrayOfstring">
+      <xs:element xmlns:q14="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Offers" nillable="true" type="q14:ArrayOfstring">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -822,7 +836,7 @@
   <xs:element name="CardDetail" nillable="true" type="tns:CardDetail" />
   <xs:complexType name="CardRequest">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q14="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q14:ReturnResponse">
+      <xs:extension xmlns:q15="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q15:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="BrandId" type="xs:int">
             <xs:annotation>
@@ -894,7 +908,7 @@
               </xs:appinfo>
             </xs:annotation>
           </xs:element>
-          <xs:element minOccurs="0" name="VisibilityTypeId" nillable="true" type="xs:int">
+          <xs:element xmlns:q16="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="VisibilityTypeList" nillable="true" type="q16:ArrayOfint">
             <xs:annotation>
               <xs:appinfo>
                 <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -908,7 +922,7 @@
   <xs:element name="CardRequest" nillable="true" type="tns:CardRequest" />
   <xs:complexType name="LookupsReponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q15="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q15:ReturnResponse">
+      <xs:extension xmlns:q17="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q17:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="Lookups" nillable="true" type="tns:ArrayOfLookup">
             <xs:annotation>
@@ -974,7 +988,7 @@
   <xs:element name="Value" nillable="true" type="tns:Value" />
   <xs:complexType name="StoreFrontTreeResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q16="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q16:ReturnResponse">
+      <xs:extension xmlns:q18="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q18:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="MainCategory" nillable="true" type="tns:ArrayOfTree.MainCategory">
             <xs:annotation>
@@ -1407,14 +1421,14 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
-      <xs:element xmlns:q17="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DigitalServices" nillable="true" type="q17:ArrayOfstring">
+      <xs:element xmlns:q19="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DigitalServices" nillable="true" type="q19:ArrayOfstring">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
-      <xs:element xmlns:q18="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DigitalServicesIdList" nillable="true" type="q18:ArrayOfint">
+      <xs:element xmlns:q20="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DigitalServicesIdList" nillable="true" type="q20:ArrayOfint">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -1519,7 +1533,7 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
-      <xs:element xmlns:q19="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Offers" nillable="true" type="q19:ArrayOfstring">
+      <xs:element xmlns:q21="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Offers" nillable="true" type="q21:ArrayOfstring">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -1643,7 +1657,7 @@
   <xs:element name="Tree.CardDetail" nillable="true" type="tns:Tree.CardDetail" />
   <xs:complexType name="GetChangePlanCardsResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q20="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q20:ReturnResponse">
+      <xs:extension xmlns:q22="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q22:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="Cards" nillable="true" type="tns:ArrayOfCard">
             <xs:annotation>
@@ -1659,7 +1673,7 @@
   <xs:element name="GetChangePlanCardsResponse" nillable="true" type="tns:GetChangePlanCardsResponse" />
   <xs:complexType name="GetWebHomePageCardsResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q21="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q21:ReturnResponse">
+      <xs:extension xmlns:q23="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q23:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="Cards" nillable="true" type="tns:ArrayOfCard">
             <xs:annotation>
@@ -1675,7 +1689,7 @@
   <xs:element name="GetWebHomePageCardsResponse" nillable="true" type="tns:GetWebHomePageCardsResponse" />
   <xs:complexType name="GetChannelConfigurationsResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q22="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q22:ReturnResponse">
+      <xs:extension xmlns:q24="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q24:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="List" nillable="true" type="tns:ArrayOfChannelConfiguration">
             <xs:annotation>
@@ -1697,7 +1711,7 @@
   <xs:element name="ArrayOfChannelConfiguration" nillable="true" type="tns:ArrayOfChannelConfiguration" />
   <xs:complexType name="ChannelConfiguration">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q23="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q23:ReturnResponse">
+      <xs:extension xmlns:q25="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q25:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="BrandId" type="xs:int">
             <xs:annotation>
@@ -1748,7 +1762,7 @@
   <xs:element name="ConfigurationRequest" nillable="true" type="tns:ConfigurationRequest" />
   <xs:complexType name="GetVanityDetailsResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q24="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q24:ReturnResponse">
+      <xs:extension xmlns:q26="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q26:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="List" nillable="true" type="tns:ArrayOfVanityDetail">
             <xs:annotation>
@@ -1789,7 +1803,7 @@
   <xs:element name="VanityDetail" nillable="true" type="tns:VanityDetail" />
   <xs:complexType name="GetSubCategoryByIdResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q25="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q25:ReturnResponse">
+      <xs:extension xmlns:q27="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q27:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="BrandId" type="xs:int">
             <xs:annotation>
@@ -1945,7 +1959,7 @@
   <xs:element name="GetSubCategoryByIdResponse" nillable="true" type="tns:GetSubCategoryByIdResponse" />
   <xs:complexType name="GetCardShapesResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q26="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q26:ReturnResponse">
+      <xs:extension xmlns:q28="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q28:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="Shapes" nillable="true" type="tns:ArrayOfShape">
             <xs:annotation>
@@ -2018,7 +2032,7 @@
   <xs:element name="Type" nillable="true" type="tns:Type" />
   <xs:complexType name="GetLastMainIdResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q27="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q27:ReturnResponse">
+      <xs:extension xmlns:q29="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q29:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="MainId" type="xs:int">
             <xs:annotation>
@@ -2034,9 +2048,9 @@
   <xs:element name="GetLastMainIdResponse" nillable="true" type="tns:GetLastMainIdResponse" />
   <xs:complexType name="GetAttachedListByIdResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q28="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q28:ReturnResponse">
+      <xs:extension xmlns:q30="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q30:ReturnResponse">
         <xs:sequence>
-          <xs:element xmlns:q29="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="List" nillable="true" type="q29:ArrayOfint">
+          <xs:element xmlns:q31="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="List" nillable="true" type="q31:ArrayOfint">
             <xs:annotation>
               <xs:appinfo>
                 <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -2050,7 +2064,7 @@
   <xs:element name="GetAttachedListByIdResponse" nillable="true" type="tns:GetAttachedListByIdResponse" />
   <xs:complexType name="GetChannelsResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q30="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q30:ReturnResponse">
+      <xs:extension xmlns:q32="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q32:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="Channels" nillable="true" type="tns:ArrayOfChannel">
             <xs:annotation>
@@ -2079,7 +2093,7 @@
   <xs:element name="Channel" nillable="true" type="tns:Channel" />
   <xs:complexType name="GetPrepaidPlanCardsResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q31="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q31:ReturnResponse">
+      <xs:extension xmlns:q33="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q33:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="Cards" nillable="true" type="tns:ArrayOfCard">
             <xs:annotation>
@@ -2095,7 +2109,7 @@
   <xs:element name="GetPrepaidPlanCardsResponse" nillable="true" type="tns:GetPrepaidPlanCardsResponse" />
   <xs:complexType name="EligibleProductCodesResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q32="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q32:ReturnResponse">
+      <xs:extension xmlns:q34="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q34:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="Codes" nillable="true" type="xs:string">
             <xs:annotation>
@@ -2123,4 +2137,20 @@
     </xs:complexContent>
   </xs:complexType>
   <xs:element name="EligibleProductCodesResponse" nillable="true" type="tns:EligibleProductCodesResponse" />
+  <xs:complexType name="GetPostpaidPlanCardsResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q35="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q35:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Cards" nillable="true" type="tns:ArrayOfCard">
+            <xs:annotation>
+              <xs:appinfo>
+                <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetPostpaidPlanCardsResponse" nillable="true" type="tns:GetPostpaidPlanCardsResponse" />
 </xs:schema>

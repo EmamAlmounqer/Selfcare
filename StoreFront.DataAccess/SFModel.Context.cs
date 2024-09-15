@@ -49,8 +49,8 @@ namespace StoreFront.DataAccess
         public DbSet<SubCategories> SubCategories { get; set; }
         public DbSet<VisibilityTypesForCards> VisibilityTypesForCards { get; set; }
         public DbSet<EligibleProductCodes> EligibleProductCodes { get; set; }
-        public DbSet<Cards> Cards { get; set; }
         public DbSet<CardVisibility> CardVisibility { get; set; }
+        public DbSet<Cards> Cards { get; set; }
     
         public virtual ObjectResult<StoreFrontTree_Result> StoreFrontTree(Nullable<int> channelId, Nullable<int> brandId, Nullable<bool> isSupportTool, Nullable<bool> nONLoggedInUsers, string productCodes, Nullable<int> visibilityTypeForCard)
         {

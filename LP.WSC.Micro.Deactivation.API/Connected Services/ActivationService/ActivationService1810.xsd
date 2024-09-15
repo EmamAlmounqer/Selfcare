@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
-  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" />
-  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
   <xs:complexType name="SelfCareTerminationRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="Channel" nillable="true" type="xs:string" />
@@ -36,13 +36,16 @@
   <xs:element name="MNPPortIn" nillable="true" type="tns:MNPPortIn" />
   <xs:complexType name="ActivationResponse">
     <xs:sequence>
+      <xs:element minOccurs="0" name="AmountToBeCollected" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ESIMData" nillable="true" type="tns:ESIMData" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RedeemPromotionSummaryMessage" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ActivationResponse" nillable="true" type="tns:ActivationResponse" />
   <xs:complexType name="ESIMData">
     <xs:sequence>
+      <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="SMDP_URL" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
@@ -113,14 +116,23 @@
   <xs:element name="VoucherAddOn" nillable="true" type="tns:VoucherAddOn" />
   <xs:complexType name="Fields">
     <xs:sequence>
+      <xs:element minOccurs="0" name="ContactNumber" nillable="true" type="tns:ContactNumber" />
       <xs:element minOccurs="0" name="Email" nillable="true" type="tns:Email" />
       <xs:element minOccurs="0" name="Promotion" nillable="true" type="tns:Promotion" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Fields" nillable="true" type="tns:Fields" />
-  <xs:complexType name="Email">
+  <xs:complexType name="ContactNumber">
     <xs:complexContent mixed="false">
       <xs:extension xmlns:q7="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" base="q7:AbstractFields">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ContactNumber" nillable="true" type="tns:ContactNumber" />
+  <xs:complexType name="Email">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q8="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" base="q8:AbstractFields">
         <xs:sequence />
       </xs:extension>
     </xs:complexContent>
@@ -128,7 +140,7 @@
   <xs:element name="Email" nillable="true" type="tns:Email" />
   <xs:complexType name="Promotion">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q8="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" base="q8:AbstractFields">
+      <xs:extension xmlns:q9="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" base="q9:AbstractFields">
         <xs:sequence />
       </xs:extension>
     </xs:complexContent>
@@ -174,7 +186,7 @@
       <xs:element minOccurs="0" name="IDNumber" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="IDType" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="NationalityCode" nillable="true" type="xs:string" />
-      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="SubscriptionType" type="q9:ActivationSubscriptionType" />
+      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="SubscriptionType" type="q10:ActivationSubscriptionType" />
       <xs:element minOccurs="0" name="Token" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
@@ -189,10 +201,10 @@
   <xs:element name="EligibilityServiceResponse" nillable="true" type="tns:EligibilityServiceResponse" />
   <xs:complexType name="CheckEligibilityServiceByMSISDNRequest">
     <xs:sequence>
-      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Language" type="q10:EngineLanguage" />
+      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Language" type="q11:EngineLanguage" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="NobillAccountNumber" nillable="true" type="xs:string" />
-      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="SubscriptionType" type="q11:ActivationSubscriptionType" />
+      <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="SubscriptionType" type="q12:ActivationSubscriptionType" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="CheckEligibilityServiceByMSISDNRequest" nillable="true" type="tns:CheckEligibilityServiceByMSISDNRequest" />
@@ -272,7 +284,8 @@
   <xs:complexType name="TerminationRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
-      <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="Fingerprint" nillable="true" type="q12:FingerPrint" />
+      <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="Fingerprint" nillable="true" type="q13:FingerPrint" />
+      <xs:element minOccurs="0" name="IAmAppToken" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="IdNumber" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="IdType" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Latitude" nillable="true" type="xs:string" />

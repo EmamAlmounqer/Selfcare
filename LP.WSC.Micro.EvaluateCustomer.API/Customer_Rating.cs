@@ -17,8 +17,9 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
         public long ID { get; set; }
         public System.DateTime Timestamp { get; set; }
         public string CustIDNo { get; set; }
-        public int ScoreValue { get; set; }
-        public string ScoreSource { get; set; }
-        public Nullable<int> SimaScore { get; set; }
+        public int SourceScoreValue { get; set; }
+        public int MappedValue { get; set; }
+        public int SourceId { get; set; }
+        public System.DateTime ValidUntill { get; set; }
     }
 }

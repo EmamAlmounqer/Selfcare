@@ -1,0 +1,1 @@
+﻿<%@ Application Codebehind="Global.asax.cs" Inherits="LP.WSC.Micro.TWT.API.WebApiApplication" Language="C#" %>

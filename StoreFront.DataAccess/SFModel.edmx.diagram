@@ -50,14 +50,14 @@
         <AssociationConnector Association="StoreFrontModel.FK__SubCatego__SubCa__1B0907CE" />
         <EntityTypeShape EntityType="StoreFrontModel.VisibilityTypesForCards" Width="1.5" PointX="5.75" PointY="28" />
         <EntityTypeShape EntityType="StoreFrontModel.EligibleProductCodes" Width="1.5" PointX="8.375" PointY="0.75" />
-        <EntityTypeShape EntityType="StoreFrontModel.Cards" Width="1.5" PointX="8" PointY="12.875" />
         <EntityTypeShape EntityType="StoreFrontModel.CardVisibility" Width="1.5" PointX="11.25" PointY="20.25" />
+        <AssociationConnector Association="StoreFrontModel.fk_VisibilityTypes" />
+        <EntityTypeShape EntityType="StoreFrontModel.Cards" Width="1.5" PointX="8" PointY="12.75" />
         <AssociationConnector Association="StoreFrontModel.FK__Cards__BrandId__267ABA7A" />
         <AssociationConnector Association="StoreFrontModel.FK__CardDetai__CardI__4E53A1AA" />
         <AssociationConnector Association="StoreFrontModel.FK__Cards__CardShapI__276EDEB3" />
         <AssociationConnector Association="StoreFrontModel.FK__CardsOrde__CardI__33D4B598" />
         <AssociationConnector Association="StoreFrontModel.fk_Card" />
-        <AssociationConnector Association="StoreFrontModel.fk_VisibilityTypes" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

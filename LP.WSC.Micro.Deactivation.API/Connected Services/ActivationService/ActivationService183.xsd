@@ -14,4 +14,19 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ActivationData" nillable="true" type="tns:ActivationData" />
+  <xs:complexType name="ActivationDataV2">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BrandID" type="xs:int" />
+      <xs:element minOccurs="0" name="CRMAccountNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CRMCustomerID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CancelRequestDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ContactNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NumberStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubscriptionContract" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubscriptionDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="SubscriptionRequestDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TransferNumberDate" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ActivationDataV2" nillable="true" type="tns:ActivationDataV2" />
 </xs:schema>

@@ -1103,7 +1103,7 @@ namespace LP.WSC.Core.CRMIntegration
                 client.BaseAddress = new Uri(_baseAddress);
                 client.DefaultRequestHeaders.Accept.Clear();
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/Reconnect");
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/Suspend");
 
                 var JsonObjDMSDocument = JsonConvert.SerializeObject(Info);
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
