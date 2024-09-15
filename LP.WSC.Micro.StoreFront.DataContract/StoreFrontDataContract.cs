@@ -493,6 +493,14 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public List<Card> Cards { get; set; }
 
     }
+    [DataContract]
+    [Serializable]
+    public class PostpaidPlansExplorerResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<Card> Cards { get; set; }
+
+    }
 
     [DataContract]
     [Serializable]

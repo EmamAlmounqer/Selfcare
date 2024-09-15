@@ -59,6 +59,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
         private static List<string> _PostPaidProductCode = ConfigurationManager.AppSettings["PostPaidProductCode"].ToStringList();
 
         private int _CanBoostPercentage = Convert.ToInt32(ConfigurationManager.AppSettings.Get("CanBoostPercentage"));
+        private int _EnablePAYGPercentage = Convert.ToInt32(ConfigurationManager.AppSettings.Get("EnablePAYGPercentage"));
+
         private int _UpgraegeplanPercentage = Convert.ToInt32(ConfigurationManager.AppSettings.Get("UpgraegeplanPercentage"));
         private int _DaysofDowngraegeplan = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DaysofDowngraegeplan"));
         private int _DowngeplanPercentage = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DowngeplanPercentage"));
@@ -415,7 +417,6 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
                                 services.TimeSegment = Service.TimeSegment.ToString();
-                                pack.Services.Add(services);
 
                                 var freePlan = AvailableService.FirstOrDefault(x => x.Promotions != null && x.Id == Convert.ToInt16(Service.Id));
                                 if (freePlan != null)
@@ -430,6 +431,21 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                         }
                                     }
                                 }
+                                else if (Service.SocialChannels != null && Service.SocialChannels.Count > 0 && Service.ServiceType.ToString() == "DATA_SOCIAL")
+                                {
+                                    services.SocialChannels = new List<SocialChannels>();
+                                    foreach (var SocialChannel in Service.SocialChannels)
+                                    {
+                                        SocialChannels SChannel = new SocialChannels()
+                                        {
+                                            Code = SocialChannel.Code,
+                                            IsLimited = SocialChannel.IsLimited
+                                        };
+                                        services.SocialChannels.Add(SChannel);
+                                    }
+
+                                }
+                                pack.Services.Add(services);
 
 
                             }
@@ -2030,9 +2046,9 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                         RemainingUnit = "SMS";
 
                                     }
-                                    if (bundle.Used != "Unlimited")
+                                    if (bundle.Value != "Unlimited")
                                     {
-                                        enablepayg = PostPaidCanBoost(bundle.Value, bundle.Remaining);
+                                        enablepayg = EnablePAYG(bundle.Value, bundle.Remaining);
                                     }
 
                                     
@@ -2068,7 +2084,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                         simType = _simType,
                                         PlanValidity = serviceDetails.DurationInDays,
                                         SubscriptionID = 0,
-                                        canBoost = bundle.Used == "Unlimited" ? false : PostPaidCanBoost(bundle.Value, bundle.Remaining)
+                                        canBoost = bundle.Value == "Unlimited" ? false : PostPaidCanBoost(bundle.Value, bundle.Remaining)
 
 
                                     }
@@ -2325,7 +2341,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                                 }
 
-                            CurrentPlansResponseobj.NeedToDowngradeplan = PostPaidCanDowngraedPlan(PostPaidCurrent.BillDueDate, PostPaidCurrent.MonthlySubFees, PostPaidCurrent.UsageSubFee);
+                            CurrentPlansResponseobj.NeedToDowngradeplan = false;//PostPaidCanDowngraedPlan(PostPaidCurrent.BillDueDate, PostPaidCurrent.MonthlySubFees, PostPaidCurrent.UsageSubFee);
 
                             responseCode = "000";
                             return CurrentPlansResponseobj;
@@ -2352,6 +2368,23 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                     return CurrentPlansResponseobj;
                 }
             }
+        }
+        public bool EnablePAYG(string Value, string Remaining)
+        {
+            // Parse the string properties to numeric values
+            //if (decimal.TryParse(Value, out decimal totalValue) && decimal.TryParse(Remaining, out decimal remainingValue))
+            //{
+            // Calculate the used amount
+            decimal usedValue = Convert.ToDecimal(Value) - Convert.ToDecimal(Remaining);
+
+            // Calculate the percentage used
+            decimal percentageUsed = (usedValue / Convert.ToDecimal(Value)) * 100;
+
+            // Check if the used percentage is 80% or more
+            return percentageUsed >= _EnablePAYGPercentage;
+            //}
+
+
         }
 
 

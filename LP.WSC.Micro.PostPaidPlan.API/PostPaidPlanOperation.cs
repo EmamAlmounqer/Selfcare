@@ -34,6 +34,9 @@ namespace LP.WSC.Micro.PostPaidPlan.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
         private decimal VatValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VatValue"]);
+        private static List<string> _suspendReasons = ConfigurationManager.AppSettings["SuspendReasons"].ToStringList();
+        private decimal _CreditLimitPercentage = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["CreditLimitPercentage"]);
+        
 
 
 
@@ -112,8 +115,16 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                 return Result;
             }
         }
+        public ReasoneResult SuspendReasons()
+        {
+            ReasoneResult Result = new ReasoneResult ();
+            Result.Reasones = _suspendReasons;
 
-        public booleanResult Reconnect(string MSISDN, string Reason)
+            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Result;
+        }
+
+        public booleanResult Reconnect(string MSISDN)
         {
             ReconnectResponse OReconnectResponse = new ReconnectResponse();
             booleanResult Result = new booleanResult();
@@ -121,36 +132,36 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
 
             ReconnectionReason result;
-            if (Reason != null)
-            {
-                switch (Reason)
-                {
-                    case "AmountPaid":
-                        result = ReconnectionReason.AmountPaid;
-                        break;
-                    case "VIPCustomer":
-                        result = ReconnectionReason.VIPCustomer;
-                        break;
-                    case "Lost":
-                        result = ReconnectionReason.Lost;
-                        break;
-                    case "Exception":
-                        result = ReconnectionReason.Exception;
-                        break;
-                    case "Others":
-                        result = ReconnectionReason.Others;
-                        break;
-                    default:
-                        result = ReconnectionReason.Others;
-                        break;
-                }
+            //if (Reason != null)
+            //{
+            //    switch (Reason)
+            //    {
+            //        case "AmountPaid":
+            //            result = ReconnectionReason.AmountPaid;
+            //            break;
+            //        case "VIPCustomer":
+            //            result = ReconnectionReason.VIPCustomer;
+            //            break;
+            //        case "Lost":
+            //            result = ReconnectionReason.Lost;
+            //            break;
+            //        case "Exception":
+            //            result = ReconnectionReason.Exception;
+            //            break;
+            //        case "Others":
+            //            result = ReconnectionReason.Others;
+            //            break;
+            //        default:
+            //            result = ReconnectionReason.Others;
+            //            break;
+            //    }
 
 
-            }
-            else
-            {
+            //}
+            //else
+            //{
                 result = ReconnectionReason.Others;
-            }
+            //}
 
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
@@ -437,9 +448,9 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 Result.AdvancePaymentAmount = currentAdvancePaymentAmount;
                                 Result.DepositAmount = evaluateCustomerResponse.DepositAmount;
                                 Result.IsEligible = AllowedAction;
-                                Result.PlanAdvancePaymentAmount = evaluateCustomerResponse.AdvancePaymentAmount == 0 ? nextplanprice : evaluateCustomerResponse.AdvancePaymentAmount;
+                                Result.PlanAdvancePaymentAmount = evaluateCustomerResponse.AdvancePaymentAmount == 0 ? 0 : evaluateCustomerResponse.AdvancePaymentAmount;
                                 Result.VatValue = VatValue;
-                                Result.EligibilityCreditLimitAmount = 0;
+                                Result.EligibilityCreditLimitAmount = nextplanprice == 0 ? 0 : nextplanprice * _CreditLimitPercentage;
                                 Result.PaymentAmount = Deffrantoldandnewbudel;
 
                                 if (VatValue > 0)
@@ -469,7 +480,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 Result.IsEligible = AllowedAction;
                                 Result.PlanAdvancePaymentAmount = evaluateCustomerResponse.AdvancePaymentAmount;
                                 Result.VatValue = VatValue;
-                                Result.EligibilityCreditLimitAmount = 0;
+                                Result.EligibilityCreditLimitAmount = evaluateCustomerResponse.AdvancePaymentAmount == 0 ? 0 : evaluateCustomerResponse.AdvancePaymentAmount * _CreditLimitPercentage;
                                 Result.PaymentAmount = evaluateCustomerResponse.AdvancePaymentAmount;
 
                                 Result.TotalAmount = evaluateCustomerResponse.AdvancePaymentAmount;
@@ -1422,7 +1433,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             if (vanityid.VanityLevelId > 0)
                                 isvanity = true;
 
-                            ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = null });
+                            ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = SkipPayment?0: Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = SkipPayment? 0:3, PhoneNo = MSISDN, ReceiptNumber = null });
                             if (ExchangePricePlanRequest.ErrorCode == "0")
                             {
                                 responseCode = 0;
@@ -1709,20 +1720,19 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                             if (ConfirmExchangePlanPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, PPLCode, Convert.ToInt32(AdvancedPaymentAmount), Convert.ToInt32(DepositAmount), null, false, out responseCode))
                             {
-                                ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
+                                //ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
 
-                                if (ODowngradeDetailsResponse.ID != null)
-                                {
+                                //if (ODowngradeDetailsResponse.ID != null)
+                                //{
 
-                                    OCancelDowngradeResponse = CRMWrapper.CancelDowngrade(new CancelDowngradeRequest() { TransactionNumber = ODowngradeDetailsResponse.ID });
+                                //    OCancelDowngradeResponse = CRMWrapper.CancelDowngrade(new CancelDowngradeRequest() { TransactionNumber = ODowngradeDetailsResponse.ID });
 
 
-                                }
-                                bool isvanity = false;
-                                if (bookednumber.VanityLevelId > 0)
-                                    isvanity = true;
+                                //}
+                                //bool isvanity = false;
+                                //if (bookednumber.VanityLevelId > 0)
+                                //    isvanity = true;
                                 //ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
-                                //LP.WSC.Core.Logs.Logs.IntegrationError("CRMWrapper.ExchangePricePlan", "MSISDN=" + MSISDN + ",responseCode=" + JsonConvert.SerializeObject(ExchangePricePlanRequest));
 
                                 //if (ExchangePricePlanRequest.ErrorCode != "0")//  "0" Success reponce from nobil
                                 //{
@@ -1851,20 +1861,19 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             //return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
                             if (ConfirmExchangePlanPayment(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, PPLCode, Convert.ToInt32(AdvancedPaymentAmount), Convert.ToInt32(DepositAmount), null, false, out responseCode))
                             {
-                                ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
+                                //ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
 
-                                if (ODowngradeDetailsResponse.ID != null)
-                                {
+                                //if (ODowngradeDetailsResponse.ID != null)
+                                //{
 
-                                    OCancelDowngradeResponse = CRMWrapper.CancelDowngrade(new CancelDowngradeRequest() { TransactionNumber = ODowngradeDetailsResponse.ID });
+                                //    OCancelDowngradeResponse = CRMWrapper.CancelDowngrade(new CancelDowngradeRequest() { TransactionNumber = ODowngradeDetailsResponse.ID });
 
 
-                                }
-                                bool isvanity = false;
-                                if (bookednumber.VanityLevelId > 0)
-                                    isvanity = true;
+                                //}
+                                //bool isvanity = false;
+                                //if (bookednumber.VanityLevelId > 0)
+                                //    isvanity = true;
                                 //ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
-                                //LP.WSC.Core.Logs.Logs.IntegrationError("CRMWrapper.ExchangePricePlan", "MSISDN=" + MSISDN + ",responseCode=" + JsonConvert.SerializeObject(ExchangePricePlanRequest));
 
                                 //if (ExchangePricePlanRequest.ErrorCode != "0")//  "0" Success reponce from nobil
                                 //{
@@ -2100,7 +2109,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     bool isvanity = false;
                                     if (bookednumber.VanityLevelId > 0)
                                         isvanity = true;
-                                    MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = MSISDN, PPLCode = PPLCode, IsVanity = isvanity, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
+                                    MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = MSISDN, PPLCode = PPLCode, IsVanity = true, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
 
                                     if (MigratePlanRequest.ErrorCode == "0")//  "0" Success reponce from nobil
                                     {
@@ -2113,6 +2122,9 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                             userCreditCard.IsDefultforRecurringPayment = true;
 
                                             db.SaveChanges();
+
+                                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            return Result;
                                         }
                                         else
                                         {
@@ -2225,7 +2237,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     bool isvanity = false;
                                     if (bookednumber.VanityLevelId > 0)
                                         isvanity = true;
-                                    MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = MSISDN, PPLCode = PPLCode, IsVanity = isvanity, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
+                                    MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = MSISDN, PPLCode = PPLCode, IsVanity = true, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
                                     if (MigratePlanRequest.ErrorCode == "0")//  "0" Success reponce from nobil
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
@@ -2237,6 +2249,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
                                             userCreditCard.IsDefultforRecurringPayment = true;
                                             db.SaveChanges();
+                                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            return Result;
                                         }
                                         else
                                         {
@@ -2802,7 +2816,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 bool isvanity = false;
                                 if (servicepayment.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == servicepayment.MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1).VanityLevelId > 0)
                                     isvanity = true;
-                                MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = servicepayment.MSISDN, PPLCode = PPLCode, IsVanity = isvanity, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(servicepayment.Amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = servicepayment.PaymentTransactionId.ToString() });
+                                MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = servicepayment.MSISDN, PPLCode = PPLCode, IsVanity = true, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(servicepayment.Amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = servicepayment.PaymentTransactionId.ToString() });
                                 if (MigratePlanRequest.ErrorCode == "0")
                                 {
                                     servicepayment.UpdateStatusDate = DateTime.Now;
@@ -3011,7 +3025,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 bool isvanity = false;
                                 if (bookednumber.VanityLevelId > 0)
                                     isvanity = true;
-                                MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = MSISDN, PPLCode = PPLCode, IsVanity = isvanity, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
+                                MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = MSISDN, PPLCode = PPLCode, IsVanity = true, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
                                 if (MigratePlanRequest.ErrorCode != "0")
                                 {
                                     Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
@@ -3146,7 +3160,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 bool isvanity = false;
                                 if (bookednumber.VanityLevelId > 0)
                                     isvanity = true;
-                                MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = MSISDN, PPLCode = PPLCode, IsVanity = isvanity, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
+                                MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = MSISDN, PPLCode = PPLCode, IsVanity = true, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
                                 if (MigratePlanRequest.ErrorCode != "0")
                                 {
                                     Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;

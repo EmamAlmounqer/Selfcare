@@ -774,7 +774,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
                             PlanCode = service.PredefinedPlanNameEn,
                             MonthlyNetCost = service.PlanPrice.MonthlyNetCost,
-                            MonthlyDiscountedPrice = service.PlanPrice.NetCost==0? 1: service.PlanPrice.NetCost / service.PlanPrice.CommitmentPeriod==0?1: service.PlanPrice.CommitmentPeriod,
+                            MonthlyDiscountedPrice = service.PlanPrice.NetCost / service.PlanPrice.CommitmentPeriod,
                             simType = _simType
 
                         });

@@ -96,13 +96,91 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
             }
         }
 
+        [Route("SuspendReasons")]
+        [HttpGet]
+        public ReasoneResult SuspendReason()
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {  };
+            ReasoneResult returnParam = new ReasoneResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (PostPaidPlanOperation opration = new PostPaidPlanOperation())
+                    {
+
+                        returnParam = opration.SuspendReasons();
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "SuspendReasons");
+                        //returnParam.Response.Code = 8;
+
+
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+
         [Route("Reconnect")]
         [HttpPost]
-        public booleanResult Reconnect(string MSISDN, string Reason)
+        public booleanResult Reconnect(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
 
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "Reason", Reason } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
 
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
@@ -113,7 +191,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
                     using (PostPaidPlanOperation opration = new PostPaidPlanOperation())
                     {
 
-                        returnParam = opration.Reconnect(MSISDN, Reason);
+                        returnParam = opration.Reconnect(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PostPaidReconnect");
                         //returnParam.Response.Code = 8;

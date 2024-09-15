@@ -470,7 +470,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID);
                 UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == SRegID);
                 //isPlansPaid = db.ServicePayment.Any(x => x.ID == userSelectedPlan.ServicePaymentId && x.PaymentStatus ==  (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed && x.IsConfirmed == true);
-                bool isCustomerHasActiveNumber = db.Booked_Numbers.Where(x => x.RegId == RegID && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault() != null ? true : false;
+                //bool isCustomerHasActiveNumber = db.Booked_Numbers.Where(x => x.RegId == RegID && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault() != null ? true : false;
                 if (userSelectedPlan != null && userSelectedPlan.ProductCode != null && result.ProductCode != userSelectedPlan.ProductCode && !isCustomerHasActiveNumber)
                 {
                     result.ProductCode = userSelectedPlan.ProductCode;

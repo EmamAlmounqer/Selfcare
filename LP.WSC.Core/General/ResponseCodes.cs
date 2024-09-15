@@ -3075,6 +3075,10 @@ namespace LP.WSC.Core.General
         [Description("Bill Payment For postpaid Account Only ")]
         [WSCEnumAttribute("-7305")]
         BillPaymentForpostpaidAccountOnly,
+
+        [Description("Invalid Receiver Product Data Transfer")]
+        [WSCEnumAttribute("-7306")]
+        InvalidReceiverProductDataTransfer,
     }
 
 

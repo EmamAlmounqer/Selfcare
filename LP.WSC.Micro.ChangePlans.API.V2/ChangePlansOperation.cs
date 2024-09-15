@@ -699,7 +699,7 @@ namespace LP.WSC.Micro.ChangePlans.API
         {
             HasEligiblePlanForUpdateResponse result = new HasEligiblePlanForUpdateResponse();
             Core.POPlanServices.ResultCode resultCode;
-            
+            bool ispostpaid = false;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
@@ -712,11 +712,19 @@ namespace LP.WSC.Micro.ChangePlans.API
                         result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                         return result;
                     }
+
+                    if(number.ProductCode!=null && ( number.ProductCode=="10" || number.ProductCode=="11") )
+                    {
+                        result.HasEligiblePlanForUpdate = true;
+                        result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return result;
+                    }
                 }
                 
+               
                 using (POPlanServices Client = new POPlanServices())
                 {
-
+                   
                     result.HasEligiblePlanForUpdate = Client.CheckAbilityToChangePlan(MSISDN, out resultCode);
 
                     if (resultCode.ErrorCode == "000")

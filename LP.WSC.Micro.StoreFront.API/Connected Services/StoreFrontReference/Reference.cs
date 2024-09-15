@@ -39,6 +39,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelsResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPrepaidPlanCardsResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.EligibleProductCodesResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPostpaidPlanCardsResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetMainCategoriesResponse))]
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -328,6 +329,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int CardShapeIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int[] CardVisibilityListField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ChannelIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -395,6 +399,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.CardShapeIdField.Equals(value) != true)) {
                     this.CardShapeIdField = value;
                     this.RaisePropertyChanged("CardShapeId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int[] CardVisibilityList {
+            get {
+                return this.CardVisibilityListField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CardVisibilityListField, value) != true)) {
+                    this.CardVisibilityListField = value;
+                    this.RaisePropertyChanged("CardVisibilityList");
                 }
             }
         }
@@ -580,7 +597,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private int SubCategoryIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> VisibilityTypeIdField;
+        private int[] VisibilityTypeListField;
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public int BrandId {
@@ -713,14 +730,14 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public System.Nullable<int> VisibilityTypeId {
+        public int[] VisibilityTypeList {
             get {
-                return this.VisibilityTypeIdField;
+                return this.VisibilityTypeListField;
             }
             set {
-                if ((this.VisibilityTypeIdField.Equals(value) != true)) {
-                    this.VisibilityTypeIdField = value;
-                    this.RaisePropertyChanged("VisibilityTypeId");
+                if ((object.ReferenceEquals(this.VisibilityTypeListField, value) != true)) {
+                    this.VisibilityTypeListField = value;
+                    this.RaisePropertyChanged("VisibilityTypeList");
                 }
             }
         }
@@ -1466,6 +1483,29 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPostpaidPlanCardsResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class GetPostpaidPlanCardsResponse : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.StoreFront.API.StoreFrontReference.Card[] CardsField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.Card[] Cards {
+            get {
+                return this.CardsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CardsField, value) != true)) {
+                    this.CardsField = value;
+                    this.RaisePropertyChanged("Cards");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetMainCategoriesResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
     [System.SerializableAttribute()]
     public partial class GetMainCategoriesResponse : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
@@ -2079,6 +2119,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private System.Nullable<int> CTAIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CardIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CardTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2253,6 +2296,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.CTAIdField.Equals(value) != true)) {
                     this.CTAIdField = value;
                     this.RaisePropertyChanged("CTAId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int CardId {
+            get {
+                return this.CardIdField;
+            }
+            set {
+                if ((this.CardIdField.Equals(value) != true)) {
+                    this.CardIdField = value;
+                    this.RaisePropertyChanged("CardId");
                 }
             }
         }
@@ -5346,6 +5402,12 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/EligibleProductCodes", ReplyAction="http://tempuri.org/IStoreFrontServices/EligibleProductCodesResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.EligibleProductCodesResponse> EligibleProductCodesAsync(int code);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetPostpaidPlans", ReplyAction="http://tempuri.org/IStoreFrontServices/GetPostpaidPlansResponse")]
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPostpaidPlanCardsResponse GetPostpaidPlans(int brandId, string codes);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetPostpaidPlans", ReplyAction="http://tempuri.org/IStoreFrontServices/GetPostpaidPlansResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPostpaidPlanCardsResponse> GetPostpaidPlansAsync(int brandId, string codes);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -5693,6 +5755,14 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.EligibleProductCodesResponse> EligibleProductCodesAsync(int code) {
             return base.Channel.EligibleProductCodesAsync(code);
+        }
+        
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPostpaidPlanCardsResponse GetPostpaidPlans(int brandId, string codes) {
+            return base.Channel.GetPostpaidPlans(brandId, codes);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPostpaidPlanCardsResponse> GetPostpaidPlansAsync(int brandId, string codes) {
+            return base.Channel.GetPostpaidPlansAsync(brandId, codes);
         }
     }
 }

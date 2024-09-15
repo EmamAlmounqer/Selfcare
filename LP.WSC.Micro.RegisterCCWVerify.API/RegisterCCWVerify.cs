@@ -2200,6 +2200,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     lstpayment.Add(new PaymentItem() { Amount = summaryResponse.AdvancePayment, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.ACCOUNT_DEPOSIT, ExtraDetails = number.BookedNumber });
 
                             }
+                            else
+                            {
+                                if (summaryResponse.Deposit != 0)
+                                    lstpayment.Add(new PaymentItem() { Amount = summaryResponse.Deposit, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.ACCOUNT_DEPOSIT, ExtraDetails = number.BookedNumber });
+
+                                if (summaryResponse.AdvancePayment != 0)
+                                    lstpayment.Add(new PaymentItem() { Amount = summaryResponse.AdvancePayment, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.ACCOUNT_DEPOSIT, ExtraDetails = number.BookedNumber });
+                            }
                             if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0 && summaryResponse.isPlanPaid == false)
                             {
                                 decimal ExtrasCost = (decimal)summaryResponse.Extras.Sum(p => p.Price);

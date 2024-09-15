@@ -6,6 +6,10 @@ using System.ServiceModel;
 using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.Deactivation;
+using LP.WSC.DataAccess;
+using LP.WSC.Core.Utilites;
+using LP.WSC.NobillCommunicator;
+using System.Text.RegularExpressions;
 
 namespace LP.WSC.Micro.Deactivation.API.Controllers
 {
@@ -343,10 +347,10 @@ namespace LP.WSC.Micro.Deactivation.API.Controllers
         #endregion
         [Route("PostPaidTerminationTicket")]
         [HttpPost]
-        public PostPaidTerminationTicketResponse PostPaidTerminationTicket(string ContactPhone, string IBAN)
+        public PostPaidTerminationTicketResponse PostPaidTerminationTicket(string IDNumber, string IDType,string ContactPhone, string IBAN,string reason)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "ContactPhone", ContactPhone },{ "IBAN", IBAN } };
+            var param = new Dictionary<string, object> { { "IDNumber", IDNumber },{ "IDType", IDType },{ "ContactPhone", ContactPhone },{ "IBAN", IBAN },{ "reason", reason} };
 
             PostPaidTerminationTicketResponse returnParam = new PostPaidTerminationTicketResponse();
             WebAPIResponse faildresponse;
@@ -356,7 +360,7 @@ namespace LP.WSC.Micro.Deactivation.API.Controllers
                 {
                     using (DeactivationOperation oDeactivationOperation = new DeactivationOperation())
                     {
-                        returnParam = oDeactivationOperation.PostPaidTerminationTicket(ContactPhone, IBAN);
+                        returnParam = oDeactivationOperation.PostPaidTerminationTicket(IDNumber, IDType,ContactPhone, IBAN, reason);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PostPaidTerminationTicket");
                     }
@@ -406,6 +410,51 @@ namespace LP.WSC.Micro.Deactivation.API.Controllers
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+        #region API Response
+        [APIResponse(-8002, "Invalid MSISDN.")]
+        [APIResponse(-180, "FAILED.")]
+        [APIResponse(-810, "Invalid channel.")]
+        #endregion
+        [Route("checkMSISDNType")]
+        [HttpGet]
+        public checkMSISDNTypeResponse checkMSISDNType(string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+
+            checkMSISDNTypeResponse returnParam = new checkMSISDNTypeResponse();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (DeactivationOperation oDeactivationOperation = new DeactivationOperation())
+                    {
+                        returnParam = oDeactivationOperation.checkMSISDNType(MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "checkMSISDNType");
+                    }
+                }
+                catch (Exception ex)
+                {
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    WebAPIResponse faildresponse;
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
                     faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;

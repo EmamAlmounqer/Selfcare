@@ -20,6 +20,14 @@ namespace LP.WSC.Micro.DataContract.PostPaidPlan
 
     [Serializable]
     [DataContract]
+    public class ReasoneResult : ReturnResponse
+    {
+        [DataMember]
+        public List<string> Reasones { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
     public class DowngradeDetailsResponse : ReturnResponse
     {
         [DataMember]

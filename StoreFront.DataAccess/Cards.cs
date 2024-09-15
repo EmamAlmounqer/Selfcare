@@ -31,6 +31,7 @@ namespace StoreFront.DataAccess
         public bool IsChangePlanCard { get; set; }
         public int ChannelId { get; set; }
         public Nullable<bool> IsSuggestedPrepaidPlan { get; set; }
+        public Nullable<bool> IsSuggestedPostpaidPlan { get; set; }
     
         public virtual Brands Brands { get; set; }
         public virtual ICollection<CardDetails> CardDetails { get; set; }

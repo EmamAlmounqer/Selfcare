@@ -18,7 +18,7 @@ namespace StoreFront.DataAccess
         public int CardId { get; set; }
         public int VisibilityTypeId { get; set; }
     
-        public virtual Cards Cards { get; set; }
         public virtual VisibilityTypesForCards VisibilityTypesForCards { get; set; }
+        public virtual Cards Cards { get; set; }
     }
 }

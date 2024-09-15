@@ -297,22 +297,22 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                     if (amount >= 0.1m)
                     {
 
-                        int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
-                        if (NumberDetails == 0)
-                        {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
-                            {
-                                Result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
-                                return Result;
-                            }
-                        }
-                        else
-                        {
-                            LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetSubscribtionData", "MSISDN=" + MSISDN + ",responseCode=" + NumberDetails);
+                        //int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                        //if (NumberDetails == 0)
+                        //{
+                        //    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
+                        //    {
+                        //        Result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+                        //        return Result;
+                        //    }
+                        //}
+                        //else
+                        //{
+                        //    LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetSubscribtionData", "MSISDN=" + MSISDN + ",responseCode=" + NumberDetails);
 
-                            Result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
-                            return Result;
-                        }
+                        //    Result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                        //    return Result;
+                        //}
 
                         decimal AmountWithVat = amount + (amount * VATAmount);
 
@@ -673,21 +673,21 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                     }
                     if (Amount > 0)
                     {
-                        int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
-                        if (NumberDetails == 0)
-                        {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
-                            {
-                                paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
-                                return paymentonetimeresults;
-                            }
-                        }
-                        else
-                        {
-                            LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetSubscribtionData", "MSISDN=" + MSISDN + ",responseCode=" + NumberDetails);
-                            paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
-                            return paymentonetimeresults;
-                        }
+                        //int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                        //if (NumberDetails == 0)
+                        //{
+                        //    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
+                        //    {
+                        //        paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+                        //        return paymentonetimeresults;
+                        //    }
+                        //}
+                        //else
+                        //{
+                        //    LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetSubscribtionData", "MSISDN=" + MSISDN + ",responseCode=" + NumberDetails);
+                        //    paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                        //    return paymentonetimeresults;
+                        //}
 
 
                         decimal AmountWithVat = Amount + (Amount * VATAmount);
@@ -1180,21 +1180,21 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                     }
                     if (amount > 0)
                     {
-                        int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
-                        if (NumberDetails == 0)
-                        {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
-                            {
-                                Result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
-                                return Result;
-                            }
-                        }
-                        else
-                        {
-                            LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetSubscribtionData", "MSISDN=" + MSISDN + ",responseCode=" + NumberDetails);
-                            Result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
-                            return Result;
-                        }
+                        //int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                        //if (NumberDetails == 0)
+                        //{
+                        //    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
+                        //    {
+                        //        Result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+                        //        return Result;
+                        //    }
+                        //}
+                        //else
+                        //{
+                        //    LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetSubscribtionData", "MSISDN=" + MSISDN + ",responseCode=" + NumberDetails);
+                        //    Result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                        //    return Result;
+                        //}
 
 
 
@@ -1482,8 +1482,8 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
             FullOutstandingAmountResponse Result = new FullOutstandingAmountResponse();
             string Email = string.Empty;
 
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            {
+            //if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            //{
                 if (!string.IsNullOrEmpty(MSISDN))
                 {
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
@@ -1530,12 +1530,12 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                     Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                     return Result;
                 }
-            }
-            else
-            {
-                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return Result;
-            }
+            //}
+            //else
+            //{
+            //    Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            //    return Result;
+            //}
 
         }
 
@@ -2190,8 +2190,8 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
 
 
 
-            if (!string.IsNullOrEmpty(emailAddresss))
-            {
+            //if (!string.IsNullOrEmpty(emailAddresss))
+            //{
                 using (var db = new WSCEntities())
                 {
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
@@ -2212,21 +2212,21 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                     }
                     if (amount > 0)
                     {
-                        int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
-                        if (NumberDetails == 0)
-                        {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
-                            {
-                                Result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
-                                return Result;
-                            }
-                        }
-                        else
-                        {
-                            LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetSubscribtionData", "MSISDN=" + MSISDN + ",responseCode=" + NumberDetails);
-                            Result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
-                            return Result;
-                        }
+                        //int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                        //if (NumberDetails == 0)
+                        //{
+                        //    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
+                        //    {
+                        //        Result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+                        //        return Result;
+                        //    }
+                        //}
+                        //else
+                        //{
+                        //    LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetSubscribtionData", "MSISDN=" + MSISDN + ",responseCode=" + NumberDetails);
+                        //    Result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                        //    return Result;
+                        //}
 
 
 
@@ -2330,12 +2330,12 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                         return Result;
                     }
                 }
-            }
-            else
-            {
-                Result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
-                return Result;
-            }
+            //}
+            //else
+            //{
+            //    Result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
+            //    return Result;
+            //}
 
         }
 

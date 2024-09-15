@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://localhost/LP.StoreFront.Core/StoreFront.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" />
-  <xs:import schemaLocation="http://localhost/LP.StoreFront.Core/StoreFront.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" />
+  <xs:import schemaLocation="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:element name="GetMainCategories">
     <xs:complexType>
       <xs:sequence>
@@ -565,6 +565,21 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element xmlns:q54="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="EligibleProductCodesResult" nillable="true" type="q54:EligibleProductCodesResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPostpaidPlans">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="brandId" type="xs:int" />
+        <xs:element minOccurs="0" name="codes" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPostpaidPlansResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q55="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetPostpaidPlansResult" nillable="true" type="q55:GetPostpaidPlanCardsResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
