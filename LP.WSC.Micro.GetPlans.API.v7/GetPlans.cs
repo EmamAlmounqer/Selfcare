@@ -1984,7 +1984,6 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                         );
                         double DATAorignalSize = 0;
                         double DataUsed = 0;
-                        var str = JsonConvert.SerializeObject(PostPaidCurrent);
                         if (PostPaidCurrent != null)
                         {
                             using (WSCEntities db = new WSCEntities())
@@ -2034,7 +2033,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                             DataUsed = Used;
                                         }
                                     }
-                                    if ((int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                                    if ((int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT  || (int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_IN_ROM)
                                     {
                                         orignalSize = ConvertMillisecondsToMinutes(bundle.Remaining == "Unlimited" ? -1 : Convert.ToDouble(bundle.Value));
                                     }
@@ -2051,6 +2050,10 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     {
                                         enablepayg = EnablePAYG(bundle.Value, bundle.Remaining);
                                     }
+
+                                    
+                                  
+
 
                                     CurrentPlansObj.Add(new SubscribedPlan
                                     {

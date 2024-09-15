@@ -2001,8 +2001,17 @@ namespace LP.WSC.Micro.ExternalApis
                                     //}
                                 }
                             }
+
+
                             db.SaveChanges();
                         }
+                        CustomersOffers oCustomersOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == number.RegId && x.BookedNumberId == number.ID);
+                        if (oCustomersOffers != null)
+                        {
+                            db.CustomersOffers.Remove(oCustomersOffers);
+                            db.SaveChanges();
+                        }
+
 
                     }
 
