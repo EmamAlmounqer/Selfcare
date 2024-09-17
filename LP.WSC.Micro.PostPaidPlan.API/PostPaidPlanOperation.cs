@@ -71,8 +71,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                 result = SuspentionReason.DUNNING;
             }
 
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            {
+            //if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            //{
                 if (!string.IsNullOrEmpty(MSISDN))
                 {
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
@@ -108,12 +108,12 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                     Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                     return Result;
                 }
-            }
-            else
-            {
-                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return Result;
-            }
+            //}
+            //else
+            //{
+            //    Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            //    return Result;
+            //}
         }
         public ReasoneResult SuspendReasons()
         {
@@ -163,8 +163,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                 result = ReconnectionReason.Others;
             //}
 
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            {
+            //if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            //{
                 if (!string.IsNullOrEmpty(MSISDN))
                 {
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
@@ -200,12 +200,12 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                     Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                     return Result;
                 }
-            }
-            else
-            {
-                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return Result;
-            }
+            //}
+            //else
+            //{
+            //    Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            //    return Result;
+            //}
         }
 
         public DowngradeDetailsResponse DowngradeDetails(string MSISDN)
@@ -402,8 +402,15 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                         if (AllowedAction)
                         {
-
+                            var ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
+                            if (ODowngradeDetailsResponse != null && ODowngradeDetailsResponse.Status == 1)
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.UserHasScheduledDowngrade].Result;
+                                return Result;
+                            }
                             POPlanServices client = new POPlanServices();
+
+                            
 
                             PostPaidCurrent = CRMWrapper.GetSubscriptionDataByMSISDN(new GetSubscriptionDataRequest() { MSISDN = MSISDN });
                             List<PredefinedPlan> PredefinedPlanService = new List<PredefinedPlan>();
@@ -442,6 +449,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                         if (evaluateCustomerResponse != null && AllowedAction)
                         {
+                            
                             if (ispostpaid)
                             {
                                 Result.RankScoreSource = evaluateCustomerResponse.RankScoreSource;

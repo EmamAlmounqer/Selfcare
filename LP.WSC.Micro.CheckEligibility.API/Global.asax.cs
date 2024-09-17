@@ -7,6 +7,7 @@ using System.Web.Routing;
 
 namespace LP.WSC.Micro.CheckEligibility.API
 {
+
     public class WebApiApplication : System.Web.HttpApplication
     {
         protected void Application_Start()
@@ -14,4 +15,5 @@ namespace LP.WSC.Micro.CheckEligibility.API
             GlobalConfiguration.Configure(WebApiConfig.Register);
         }
     }
+
 }

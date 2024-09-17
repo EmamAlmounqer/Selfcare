@@ -3079,6 +3079,9 @@ namespace LP.WSC.Core.General
         [Description("Invalid Receiver Product Data Transfer")]
         [WSCEnumAttribute("-7306")]
         InvalidReceiverProductDataTransfer,
+        [Description("User Has Scheduled Downgrade")]
+        [WSCEnumAttribute("-7307")]
+        UserHasScheduledDowngrade,
     }
 
 

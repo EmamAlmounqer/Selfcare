@@ -2004,6 +2004,9 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 {
 
                                     string Servicetype = MapNobillPlanType(bundle.Type);
+                                    if (Servicetype == "UNKNOWN")
+                                        continue;
+
                                     var planType = plantypes.FirstOrDefault(x => x.Name == Servicetype);
                                     double Used = bundle.Used == "Unlimited" ? -1 : Convert.ToDouble(bundle.Used);
                                     double Remaining = bundle.Remaining == "Unlimited" ? -1 : Convert.ToDouble(bundle.Remaining);
@@ -2012,6 +2015,11 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     orignalUnit = string.Empty;
                                     LP.WSC.Core.POPlanServices.Service serviceDetails = new Service();
                                     serviceDetails = predefinedPlanDetails.ServiceList.FirstOrDefault(x => (int)x.ServiceType == planType.ID);
+                                    if(serviceDetails == null)
+                                    {
+                                        serviceDetails = predefinedPlanDetails.ServiceList.FirstOrDefault(x => x.ServiceType.ToString() == "VOICE_IN_ROM");
+
+                                    }
                                     if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET)
                                     {
                                         Used = ConvertMillisecondsToMinutes(bundle.Used == "Unlimited" ? -1 : Convert.ToDouble(bundle.Used)); ;
@@ -2461,6 +2469,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                     return "SMS-LCL";
                 case "519":
                     return "DATA-SOCIAL";
+                case "503":
+                    return "VOICE_IN_ROM";
                 // You can add more cases here if needed
                 default:
                     return "UNKNOWN";
