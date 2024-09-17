@@ -4530,6 +4530,7 @@ namespace LP.WSC.Core.Utilites
         Discovery = 27,
         BluTV = 28,
         STC = 35,
+      
     }
 
     [Serializable]
