@@ -1118,6 +1118,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContract.T
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.TWT.API", "LP.WSC.Micro.TWT.API\LP.WSC.Micro.TWT.API.csproj", "{66C38BBF-1606-496D-97EA-B735E7AA3B53}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.Family.Cart.V4", "LP.WSC.Micro.Family.Cart.V4\LP.WSC.Micro.Family.Cart.V4.csproj", "{F3F3648A-761E-4858-B757-B36759295AF2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
