@@ -153,7 +153,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 {
                     var Access = context.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1);
                     threshold = context.Threshold.FirstOrDefault(x => x.BookedNumberID == number.ID && x.IsActive == 1);
-                    vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId ).FirstOrDefault();
+                    vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
                     UserSelectedAddOns userAddon = new UserSelectedAddOns();
                     UserSelectedAddOnsDetails userAddonDetails = null;
                     userAddon = context.UserSelectedAddOns.FirstOrDefault(x => x.RegID == number.RegId && x.ProcessID == 2 && number.ID == x.BookedNumberId);
@@ -225,9 +225,9 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         bookedNumber.IsMonthlyTopup = false;
                         bookedNumber.Allowance = 0;
                         if (IsEsim)
-                        {
-                            bookedNumber.total = bookedNumber.SimPrice + bookedNumber.DevicePrice + 0;
-                            bookedNumber.totalWithoutDisc = bookedNumber.SimPrice + bookedNumber.DevicePrice + 0;
+                        {/****/
+                            bookedNumber.total = bookedNumber.SimPrice + bookedNumber.DevicePrice + bookedNumber.NumberDiscountedPrice;
+                            bookedNumber.totalWithoutDisc = bookedNumber.SimPrice + bookedNumber.DevicePrice + bookedNumber.NumberPrice;
                         }
                         else
                         {

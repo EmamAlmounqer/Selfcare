@@ -205,25 +205,11 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         if (details != null && details.Count() > 0 && details.FirstOrDefault().SavedPlans != null && postpaidproducts.Contains(details.FirstOrDefault().SavedPlans.FirstOrDefault().ProductCode))
                         {
                             _vatAmount = 0;
-                            // var _allowanceVat = Math.Ceiling((((details.FirstOrDefault().Allowance) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                             _totalVatIncluded = Math.Ceiling((_paymnetAmount + _vatAmount) * multiplier) / multiplier;
-                            //if (details.FirstOrDefault().VanityId > 0)
-                            //{
-                                _vatAmount = Math.Ceiling(((TotalnumberPrice * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                _totalVatIncluded = Math.Ceiling((_paymnetAmount + _vatAmount) * multiplier) / multiplier;
-                                _totalOriginalAmountVatIncluded = Math.Ceiling(((TotalnumberPriceWithoutDisc) + planCostwithDisc + TotalExtrasPrice + _vatAmount) * multiplier) / multiplier;
-                            //}
-                            //else
-                            //{
-                            //    _vatAmount = Math.Ceiling((((details.FirstOrDefault().NumberPrice) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            //    _totalVatIncluded = Math.Ceiling((_paymnetAmount + _vatAmount) * multiplier) / multiplier;
-                            //    _totalOriginalAmountVatIncluded = Math.Ceiling(((TotalnumberPriceWithoutDisc) + planCostwithDisc + TotalExtrasPrice + _vatAmount) * multiplier) / multiplier;
-
-                            //}
+                            _vatAmount = Math.Ceiling(((TotalnumberPrice * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            _totalVatIncluded = Math.Ceiling((_paymnetAmount + _vatAmount) * multiplier) / multiplier;
+                            _totalOriginalAmountVatIncluded = Math.Ceiling(((TotalnumberPriceWithoutDisc) + planCostwithDisc + TotalExtrasPrice + _vatAmount) * multiplier) / multiplier;
                         }
-
-
-
                         Response.Payment = new CartTotal
                         {
                             PaymnetAmount = _paymnetAmount,
@@ -347,38 +333,10 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         var planCode = Response.SimCards.SelectMany(x => x.SavedPlans).FirstOrDefault()?.PlanCode;
                         string productCode = (savedPlanList.Any() ? (savedPlanList.FirstOrDefault().ProductCode != null ? savedPlanList.FirstOrDefault().ProductCode : "1") : "1");
 
-                        //if (postpaidproducts.Contains(productCode))
-                        //{
-                        //    //Registration userAccount = entities.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
-                        //    //CustomerEligibililty customerEligibililtyInfo = entities.CustomerEligibililty.FirstOrDefault(x => x.ID == userAccount.CustomerEligibililtyID);
-                        //    //if (customerEligibililtyInfo != null)
-                        //    //{
-                        //    //    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PPLCode = planCode.ToString(), TransactionType = 1 });
-                        //    //}
-                        //    if (evaluateCustomerResponse != null)
-                        //    {
-                        //        Response.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
-                        //        Response.Deposit = evaluateCustomerResponse.DepositAmount;
-                        //        Response.CreditLimit = (planCost * CreditLimitRatio) / 100;
-
-                        //        if (Response.Deposit != 0)
-                        //        {
-                        //            Response.Payment.TotalVatIncluded += (decimal)Response.Deposit;
-                        //        }
-                        //        //if (Response.AdvancePayment != 0)
-                        //        //{
-                        //        //    Response.Payment.TotalVatIncluded += (decimal)Response.AdvancePayment;
-                        //        //}
-
-                        //    }
-                        //}
-
-                        /********************************************************/
-
                         if (postpaidproducts.Contains(productCode))
                         {
                             ResultCode resultCode;
-                            if (Response.SimCards.SelectMany(x=>x.SavedPlans).Any(x => x.Plans != null))
+                            if (Response.SimCards.SelectMany(x => x.SavedPlans).Any(x => x.Plans != null))
                             {
                                 List<int> planIds = Response.SimCards.SelectMany(x => x.SavedPlans).FirstOrDefault().Plans.Select(x => x.ID).ToList();
                                 WSCEntities context = new WSCEntities();
@@ -395,40 +353,9 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                     Response.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
                                     Response.Deposit = evaluateCustomerResponse.DepositAmount;
                                     Response.CreditLimit = (evaluateCustomerResponse.AdvancePaymentAmount * CreditLimitRatio) / 100;
-
-                                    //if (Response.Deposit != 0)
-                                    //{
-                                    //    Response.TotalAmountVatExcluded += (decimal)Response.Deposit;
-                                    //    //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                    //    Response.TotalAmountVatIncluded += (decimal)Response.Deposit;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
-                                    //}
-                                    if (Response.AdvancePayment != 0)
-                                    {
-                                       // Response.Payment.tota += (decimal)Response.AdvancePayment;
-                                        //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                       // Response.Payment.TotalVatIncluded += (decimal)Response.AdvancePayment;
-                                        //+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
-
-
-                                       // Response.Payment..TotalOriginalAmountVatExcluded += (decimal)Response.AdvancePayment;
-                                        //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                        //Response.Payment.TotalOriginalAmountVatIncluded += (decimal)Response.AdvancePayment;
-                                        //+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
-                                    }
-
                                 }
                             }
-
                         }
-
-
-
-
-
-
-                        //***************************************************
-
-
                         DeliveryMethods deliveryMethods = entities.DeliveryMethods.FirstOrDefault(x => x.Type.ToLower() == deliveryMethod.ToLower());
 
                         if (deliveryMethods != null)
