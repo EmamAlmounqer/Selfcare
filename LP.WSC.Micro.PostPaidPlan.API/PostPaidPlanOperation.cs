@@ -3287,6 +3287,35 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             else
                 return null;
         }
+        public UpgradePlanDetailsResult UpgradePlanDetails(string currentCode, string nextcode)
+        {
+            UpgradePlanDetailsResult upgradePlanDetails = new UpgradePlanDetailsResult();
+            try
+            {
+
+
+                POPlanServices client = new POPlanServices();
+                List<PredefinedPlan> PredefinedPlanService = new List<PredefinedPlan>();
+                ResultCode resultCode = new ResultCode();
+                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = 10, MSISDN = null }, out resultCode);
+                var currentPlanService = PredefinedPlanService.FirstOrDefault(x => x.Code == currentCode);
+                var nextPlanService = PredefinedPlanService.FirstOrDefault(x => x.Code == nextcode);
+                upgradePlanDetails.priceDifference = nextPlanService.PlanPrice.TotalCost - currentPlanService.PlanPrice.TotalCost;
+                var CurrentServiceList = currentPlanService.ServiceList.FirstOrDefault(x => x.ServiceType == eServiceType.DATA);
+                var NextServiceList = nextPlanService.ServiceList.FirstOrDefault(x => x.ServiceType == eServiceType.DATA);
+                upgradePlanDetails.DataDifference = NextServiceList.InitialValue - CurrentServiceList.InitialValue;
+                upgradePlanDetails.unit = "DATA";
+
+                upgradePlanDetails.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            }
+            catch (Exception ex)
+            {
+                upgradePlanDetails.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return upgradePlanDetails;
+
+        }
     }
 }
 

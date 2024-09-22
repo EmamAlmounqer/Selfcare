@@ -30,15 +30,37 @@ namespace LP.WSC.Micro.DataContract.PostPaidBillManagment
         [DataMember]
         public string PricePlanCode { get; set; }
         [DataMember]
-        public decimal OutOfBundleUsage { get; set; }
+        public List<OutOfBundleUsages> OutOfBundleUsage { get; set; }
         [DataMember]
         public decimal MonthlySubFees { get; set; }
         [DataMember]
-        public decimal UsageBasedSubFees { get; set; }
+        public decimal UsageSubFee { get; set; }
         [DataMember]
         public decimal TaxAmount { get; set; }
+       
+
         [DataMember]
-        public decimal TotalInvoiceAmount { get; set; }
+        public decimal TotalMonthlyCharges { get; set; }
+
+        [DataMember]
+        public decimal OptimaSavings { get; set; }
+
+        [DataMember]
+        public decimal TotalDueAmount { get; set; }
+
+        [DataMember]
+        public decimal TaxableAmount { get; set; }
+
+
+
+
+    }
+
+
+    public class OutOfBundleUsages
+    {
+        public string Type { get; set; }
+        public decimal UsageBasedSubFees { get; set; }
     }
 
     [Serializable]

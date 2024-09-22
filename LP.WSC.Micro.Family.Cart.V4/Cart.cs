@@ -226,8 +226,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         bookedNumber.Allowance = 0;
                         if (IsEsim)
                         {
-                            bookedNumber.total = bookedNumber.SimPrice + bookedNumber.DevicePrice + 0;
-                            bookedNumber.totalWithoutDisc = bookedNumber.SimPrice + bookedNumber.DevicePrice + 0;
+                            bookedNumber.total = bookedNumber.NumberDiscountedPrice+ bookedNumber.SimPrice + bookedNumber.DevicePrice + 0;
+                            bookedNumber.totalWithoutDisc = bookedNumber.NumberPrice + bookedNumber.SimPrice + bookedNumber.DevicePrice + 0;
                         }
                         else
                         {

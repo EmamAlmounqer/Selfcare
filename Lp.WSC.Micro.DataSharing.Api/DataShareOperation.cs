@@ -884,6 +884,8 @@ namespace Lp.WSC.Micro.DataSharing.Api
                 return "AlreadyWithSharedData";
             else if (EligibilityReasone == "Consumer has an active plan share")
                 return "AlreadyWithSharedData";
+            else if (EligibilityReasone == "Customer associated with this product is not eligible for shared plans")
+                return "AssociateCustomerNotEligible";
             else
                 return EligibilityReasone;
         }

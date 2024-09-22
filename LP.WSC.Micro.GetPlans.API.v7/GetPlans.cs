@@ -1676,8 +1676,13 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     if (subscriptionPlan.CurrentPlans.Any(x => x.ChargingType == eServiceChargingType.RenewableBundle.ToString()))
                                     {
                                         CurrentPlansResponseobj.Local.HasBasePlan = true;
-                                        CurrentPlansResponseobj.Local.EnablePAYG = true;
+
                                     }
+                                    if (!CurrentPlansResponseobj.Local.HasBasePlan || (CurrentPlansResponseobj.Local.RenewalStatus == 4 || CurrentPlansResponseobj.Local.RenewalStatus == 3) || (CurrentPlansResponseobj.Local.PlanSuspension != null && CurrentPlansResponseobj.Local.PlanSuspension.Status == "Active"))
+                                        CurrentPlansResponseobj.Local.EnablePAYG = true;
+                                    else
+                                        CurrentPlansResponseobj.Local.EnablePAYG = false;
+
                                     CurrentPlansObj = new List<SubscribedPlan>();
                                     subscriptionPlan = new SubscriptionPlanV2();
 
@@ -2015,7 +2020,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     orignalUnit = string.Empty;
                                     LP.WSC.Core.POPlanServices.Service serviceDetails = new Service();
                                     serviceDetails = predefinedPlanDetails.ServiceList.FirstOrDefault(x => (int)x.ServiceType == planType.ID);
-                                    if(serviceDetails == null)
+                                    if (serviceDetails == null)
                                     {
                                         serviceDetails = predefinedPlanDetails.ServiceList.FirstOrDefault(x => x.ServiceType.ToString() == "VOICE_IN_ROM");
 
@@ -2041,7 +2046,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                             DataUsed = Used;
                                         }
                                     }
-                                    if ((int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT  || (int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_IN_ROM)
+                                    if ((int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || (int)planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_IN_ROM)
                                     {
                                         orignalSize = ConvertMillisecondsToMinutes(bundle.Remaining == "Unlimited" ? -1 : Convert.ToDouble(bundle.Value));
                                     }
@@ -2059,8 +2064,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                         enablepayg = EnablePAYG(bundle.Value, bundle.Remaining);
                                     }
 
-                                    
-                                  
+
+
 
 
                                     CurrentPlansObj.Add(new SubscribedPlan
@@ -2470,7 +2475,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                 case "519":
                     return "DATA-SOCIAL";
                 case "503":
-                    return "VOICE_IN_ROM";
+                    return "VOICE-IN-ROM";
                 // You can add more cases here if needed
                 default:
                     return "UNKNOWN";
@@ -2589,6 +2594,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             string orignalUnit = string.Empty;
             PlanPrice nextRenewalPrice = null;
             string _simType = "both";
+            ResultCode _resultCode;
             try
             {
 
@@ -2596,6 +2602,13 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                 //----------------------------------------------------------------------Content Services Changes -----------------------------------
                 WSCEntities context = new WSCEntities();
+                Booked_Numbers numberdetails = context.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.BookingStatus == 1 && x.ReservationStatus == 3);
+                if (numberdetails == null)
+                {
+                    responseCode = "000";
+                    return CurrentPlansResponseobj;
+                }
+
                 List<DataAccess.PlanType> planTypes = context.PlanType.ToList();
                 List<Core.POPlanServices.Service> ListOfAvailableServiceThatLeft = new List<Core.POPlanServices.Service>();
                 List<string> plantypesName = planTypes.Where(x => ContentServicesId.Contains(x.ID)).Select(x => x.Name).ToList();
@@ -2628,9 +2641,20 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                     //var planPriceForContentServices = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client1.GetProductCode(regId), MSISDN = MSISDN } }, out priceResultCode);
                     //var objFreePlanPromos = planPrice.Promotions.Where(p => p.FreeServiceId != 0).ToList();
                     //List<Service> freePlansServices = new List<Core.POPlanServices.Service>();
-                    nextRenewalPrice = client1.GetNextRenewablePlansPriceWithOptions(MSISDN, IncludeExpiredPromo, isIncludePromotion, out resultCode);
+
+
+                    if (numberdetails.ProductCode == "10" || numberdetails.ProductCode == "11")
+                    {
+                        var PostPaidCurrent = CRMWrapper.GetSubscriptionDataByMSISDN(new GetSubscriptionDataRequest() { MSISDN = MSISDN });
+
+                        nextRenewalPrice = client1.GetPackagePrice(new SubscribeRequest() { CustomerInfo = new SRECustomerInfo() { MSISDN = MSISDN, ProductCode = 10 }, PackCode = PostPaidCurrent.PricePlanCode },true, out _resultCode);
+
+                    }
+                    else
+                        nextRenewalPrice = client1.GetNextRenewablePlansPriceWithOptions(MSISDN, IncludeExpiredPromo, isIncludePromotion, out resultCode);
 
                     LP.WSC.Core.POPlanServices.PlanPrice freePlansServicesWithExpiredPromo = new LP.WSC.Core.POPlanServices.PlanPrice();
+
                     /* if (IncludeExpiredPromo)*/
                     freePlansServicesWithExpiredPromo = nextRenewalPrice;//client1.GetNextRenewablePlansPriceWithOptions(MSISDN, IncludeExpiredPromo, isIncludePromotion, out ResultCode);
                                                                          //else freePlansServices = client1.GetServices(new ServiceRequest() { ServiceIds = objFreePlanPromos.Select(p => p.FreeServiceId).ToList(), MSISDN = MSISDN }, out ResultCode);

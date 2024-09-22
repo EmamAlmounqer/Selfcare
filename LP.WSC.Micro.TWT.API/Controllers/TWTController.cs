@@ -19,7 +19,7 @@ namespace LP.WSC.Micro.TWT.API.Controllers
         [APIResponse(-29, "General error.")]
         [APIResponse(-3, "RewardTypeNotExist.")]
         [Route("GetWPUrl")]
-        [HttpPost]
+        [HttpGet]
         public GetWPUrlResponse TWTWebUrl(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
