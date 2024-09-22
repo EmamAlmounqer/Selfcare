@@ -2034,10 +2034,12 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     }
                                     if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || planType.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
                                     {
-                                        Remaining = bundle.Remaining == "Unlimited" ? -1 : Convert.ToInt64(bundle.Remaining) * 1048576;
-                                        Used = bundle.Used == "Unlimited" ? -1 : Convert.ToInt64(bundle.Used) * 1048576;
-                                        RemainingUnit = GetSizeType(bundle.Remaining == "Unlimited" ? -1 : Convert.ToDouble(bundle.Remaining)).Type;
-                                        orignalSize = bundle.Value == "Unlimited" ? -1 : Convert.ToInt64(bundle.Value) * 1048576;
+                                       // double remaining =  Convert.ToDouble(bundle.Remaining);
+                                        Remaining = bundle.Remaining == "Unlimited" ? -1 :  Convert.ToInt64(Convert.ToDouble(bundle.Remaining)) * 1048576;
+                                       // double used = Convert.ToDouble(bundle.Used);
+                                        Used = bundle.Used == "Unlimited" ? -1 : Convert.ToInt64(Convert.ToDouble(bundle.Used)) * 1048576;
+                                        RemainingUnit = GetSizeType(bundle.Remaining == "Unlimited" ? -1 : Convert.ToDouble(Convert.ToDouble(bundle.Used))).Type;
+                                        orignalSize = bundle.Value == "Unlimited" ? -1 : Convert.ToInt64(Convert.ToDouble(bundle.Value)) * 1048576;
                                         orignalUnit = GetSizeType(bundle.Value == "Unlimited" ? -1 : Convert.ToDouble(bundle.Value)).Type;
 
                                         if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA)

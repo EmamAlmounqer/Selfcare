@@ -3240,14 +3240,14 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     packs.packagestatus = group.OrderBy(p => p.ServiceChargingType).Select(x => x.ServiceStatus).FirstOrDefault().ToString();
                     //packs.ValidityInDays = ((group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault()).Day - (group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.CreationDate).FirstOrDefault().Day));
-                    if (group.Select(x => x.PackCode).FirstOrDefault() != null)
+                    if (group.Where(x => !string.IsNullOrEmpty(x.PackCode)).Select(t => t.PackCode).FirstOrDefault() != null)
                     {
                         //    if (PredefinedPlanService.Any(x => x.PredefinedPlanNameEn == group.Select(t => t.PackCode).FirstOrDefault()))
                         //{
                         packs.ValidityInDays = group.Select(t => t.AccurateDurationInDays).FirstOrDefault();
                         //}
                         packs.Price = prices;//PredefinedPlanService.Select(x => x.PlanPrice).FirstOrDefault().NetCost;
-                        packs.packCode = "Pack" + "_" + group.Select(t => t.PackCode).FirstOrDefault(); //PredefinedPlanService.Where(o => o.PredefinedPlanNameEn == group.Select(t => t.PackCode).FirstOrDefault()).FirstOrDefault().PredefinedPlanNameEn;
+                        packs.packCode = "Pack" + "_" + group.Where(x => !string.IsNullOrEmpty(x.PackCode)).Select(t => t.PackCode).FirstOrDefault(); //PredefinedPlanService.Where(o => o.PredefinedPlanNameEn == group.Select(t => t.PackCode).FirstOrDefault()).FirstOrDefault().PredefinedPlanNameEn;
                     }
                     else
                     {
