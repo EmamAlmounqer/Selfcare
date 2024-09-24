@@ -2744,50 +2744,59 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.IsFamilyPlanSelected:
                                 if (AgeRange != null)
                                 {
-                                    if (AgeRange.MainRegId != AgeRange.SubRegId)
+                                    if (existAgeRange?.Booked_Numbers?.ReservationStatus ==3 && existAgeRange?.Booked_Numbers?.BookingStatus == 1) 
                                     {
-                                        if (db.UserSelectedPlan.Any(x => x.RegId == AgeRange.SubRegId))
-                                        {
-                                            flowStatusFlags.Add(item.FlagsName, true);
-                                        }
-                                        else
-                                        {
-                                            flowStatusFlags.Add(item.FlagsName, false);
-                                        }
+                                        flowStatusFlags.Add(item.FlagsName, false);
                                     }
                                     else
-                                    {
-                                        UserSelectedPlan userPlanDetails = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AgeRange.MainRegId);
-                                        if (userPlanDetails != null)
+                                    { if (AgeRange.MainRegId != AgeRange.SubRegId)
                                         {
-                                            if (userPlanDetails.BookedNumberId == null)
+                                            if (db.UserSelectedPlan.Any(x => x.RegId == AgeRange.SubRegId))
                                             {
                                                 flowStatusFlags.Add(item.FlagsName, true);
                                             }
                                             else
                                             {
-                                                Booked_Numbers SubNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == userPlanDetails.BookedNumberId && x.BookingStatus == 0);
-                                                if (SubNumberDetails != null)
+                                                flowStatusFlags.Add(item.FlagsName, false);
+                                            }
+                                        }
+                                        else
+                                        {
+                                            UserSelectedPlan userPlanDetails = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AgeRange.MainRegId);
+                                            if (userPlanDetails != null)
+                                            {
+                                                if (userPlanDetails.BookedNumberId == null)
                                                 {
                                                     flowStatusFlags.Add(item.FlagsName, true);
                                                 }
                                                 else
                                                 {
-                                                    flowStatusFlags.Add(item.FlagsName, false);
+                                                    Booked_Numbers SubNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == userPlanDetails.BookedNumberId && x.BookingStatus == 0);
+                                                    if (SubNumberDetails != null)
+                                                    {
+                                                        flowStatusFlags.Add(item.FlagsName, true);
+                                                    }
+                                                    else
+                                                    {
+                                                        flowStatusFlags.Add(item.FlagsName, false);
+                                                    }
                                                 }
                                             }
+                                            else
+                                            {
+                                                flowStatusFlags.Add(item.FlagsName, false);
+                                            }
                                         }
-                                        else
-                                        {
-                                            flowStatusFlags.Add(item.FlagsName, false);
-                                        }
-                                    }
-                                }
+                                    } }
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsAgeRangeSelected:
-                                if (existAgeRange != null && existAgeRange.TagName == _customerTagName /*&& existAgeRange.BookedNumberId == null*/)
+                                if (existAgeRange != null && (existAgeRange?.Booked_Numbers?.ReservationStatus == 3 && existAgeRange?.Booked_Numbers?.BookingStatus == 1))
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else if (existAgeRange != null && existAgeRange.TagName == _customerTagName /*&& existAgeRange.BookedNumberId == null*/)
                                 {
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 }
@@ -2796,7 +2805,7 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 }
                                 else
-                                if (existAgeRange != null && existAgeRange.TagName != _customerTagName &&( existAgeRange?.Booked_Numbers?.ServicePaymentId != null) && (existAgeRange.Booked_Numbers != null &&existAgeRange.Booked_Numbers?.ReservationStatus != 3 && existAgeRange?.Booked_Numbers?.BookingStatus != 1))
+                                if (existAgeRange != null && existAgeRange.TagName != _customerTagName && (existAgeRange?.Booked_Numbers?.ServicePaymentId != null) && (existAgeRange.Booked_Numbers != null && existAgeRange.Booked_Numbers?.ReservationStatus != 3 && existAgeRange?.Booked_Numbers?.BookingStatus != 1))
                                 {
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 }
@@ -4530,7 +4539,7 @@ namespace LP.WSC.Core.Utilites
         Discovery = 27,
         BluTV = 28,
         STC = 35,
-      
+
     }
 
     [Serializable]

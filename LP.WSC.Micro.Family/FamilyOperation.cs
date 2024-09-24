@@ -296,7 +296,7 @@ namespace LP.WSC.Micro.Family
                             }
                             db.SaveChanges();
 
-                            Booked_Numbers booked_Number = db.Booked_Numbers.Where(x => x.ReservationStatus.Value == 1 && x.RegId == FatherRegidInt).OrderByDescending(x => x.ID).FirstOrDefault();
+                            Booked_Numbers booked_Number = db.Booked_Numbers.Where(x => (x.ReservationStatus.Value == 1 )&& x.RegId == FatherRegidInt).OrderByDescending(x => x.ID).FirstOrDefault();
 
                             if (oCustomerAgeRange != null && booked_Number != null)
                             {
@@ -2528,6 +2528,21 @@ namespace LP.WSC.Micro.Family
 
                 //exist active(not dummy) age range with no bookednumber will not insert, will effect on flow, means not reacg SF yet
                 //// if customer cancel the plan and number, will not insert dummy will use the active
+                if (existAgeRange != null && existAgeRange.TagName != _customerTagName && (existAgeRange.Booked_Numbers.ReservationStatus == 3 && existAgeRange.Booked_Numbers.BookingStatus == 1))
+                {
+                    List<AgeRangeLookup> ageRangeList = db.AgeRangeLookup.ToList();
+
+                    CustomerAgeRange oCustomerAgeRange = new CustomerAgeRange();
+                    oCustomerAgeRange.SubRegId = regId;
+                    oCustomerAgeRange.MainRegId = regId;
+                    oCustomerAgeRange.AgeRangeId = ageRangeList != null && ageRangeList.Count() > 0 ? ageRangeList.FirstOrDefault().AgeRangeId : 1;
+                    oCustomerAgeRange.TagName = _customerTagName;
+                    oCustomerAgeRange.CreationDate = DateTime.Now;
+                    db.CustomerAgeRange.Add(oCustomerAgeRange);
+                    db.SaveChanges();
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
+                }
                 if (existAgeRange != null && existAgeRange.TagName != _customerTagName && existAgeRange.BookedNumberId == null)
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
