@@ -3,6 +3,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -628,7 +629,7 @@ namespace LP.WSC.Core.CRMIntegration
 
 
         public decimal AdditionalPaidAmount { get; set; }
-        
+
 
         public decimal AdditionalNonPaidAmount { get; set; }
 
@@ -646,19 +647,49 @@ namespace LP.WSC.Core.CRMIntegration
         public string InvoiceNo { get; set; }
     }
 
+    [DataContract]
     public class GetPendingInvoiceDetailsResponse
     {
-        public string InvoiceNo { get; set; }
-        public DateTime DueDate { get; set; }
+        [DataMember]
+        public long InvoiceNo { get; set; }
+
+        [DataMember]
+        public string DueDate { get; set; }
+
+        [DataMember]
         public string PricePlanName { get; set; }
+
+        [DataMember]
         public string PricePlanCode { get; set; }
-        public decimal OutOfBundleUsage { get; set; }
+
+        [DataMember]
+        public List<OutOfBundleUsage> OutOfBundleUsages { get; set; }
+
+        [DataMember]
         public decimal MonthlySubFees { get; set; }
-        public decimal UsageBasedSubFees { get; set; }
+
+        [DataMember]
         public decimal TaxAmount { get; set; }
+
+        [DataMember]
         public decimal TotalInvoiceAmount { get; set; }
+
+        [DataMember]
+        public string BillDate { get; set; }
+
+        [DataMember]
+        public decimal UsageSubFee { get; set; }
     }
 
+    [DataContract]
+    public class OutOfBundleUsage
+    {
+        [DataMember]
+        public string Type { get; set; }
+
+        [DataMember]
+        public decimal UsageBasedSubFees { get; set; }
+    }
 
     public class PaymentAPIRequest
     {
@@ -934,7 +965,7 @@ namespace LP.WSC.Core.CRMIntegration
         public WarnReason Reason { get; set; }
     }
 
-    
+
 
     public enum WarnReason
     {
@@ -993,7 +1024,7 @@ namespace LP.WSC.Core.CRMIntegration
         public string ReceiptNumber { get; set; }
     }
 
-   
+
 }
 
 

@@ -50,6 +50,7 @@ namespace LP.WSC.Micro.Family
         private static string TestOTP = ConfigurationManager.AppSettings["TestOTP"];
         private static bool AllowedTestOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedTestOTP"]);
         private static string _customerTagName = ConfigurationManager.AppSettings["CustomerTagName"];
+        private static bool IsKSA = bool.Parse(ConfigurationManager.AppSettings["IsKSA"]??"false");
 
         public CommitResult commitReservation(List<string> bookingCode)
         {
@@ -296,7 +297,7 @@ namespace LP.WSC.Micro.Family
                             }
                             db.SaveChanges();
 
-                            Booked_Numbers booked_Number = db.Booked_Numbers.Where(x => (x.ReservationStatus.Value == 1 )&& x.RegId == FatherRegidInt).OrderByDescending(x => x.ID).FirstOrDefault();
+                            Booked_Numbers booked_Number = db.Booked_Numbers.Where(x => (x.ReservationStatus.Value == 1 || x.ReservationStatus.Value == 3) && x.RegId == FatherRegidInt).OrderByDescending(x => x.ID).FirstOrDefault();
 
                             if (oCustomerAgeRange != null && booked_Number != null)
                             {
@@ -1392,25 +1393,37 @@ namespace LP.WSC.Micro.Family
                             POPlanServices POClient = new POPlanServices();
                             var POproduct = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
                             var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
-                            int CurrentCommitment = Convert.ToInt32(POproduct.FirstOrDefault(x => x.ProductCode == Convert.ToInt32(bookedNumberDetails.ProductCode))?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value);
-                            int productcode = 0;
-                            foreach (Core.ExternalProductAPIs.Product item in POFamilyProdact)
+                            if (!IsKSA)
                             {
-                                if (item.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value == CurrentCommitment.ToString())
+                                int CurrentCommitment = Convert.ToInt32(POproduct.FirstOrDefault(x => x.ProductCode == Convert.ToInt32(bookedNumberDetails.ProductCode))?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value);
+                                int productcode = 0;
+                                foreach (Core.ExternalProductAPIs.Product item in POFamilyProdact)
                                 {
-                                    productcode = item.ProductCode;
-                                    break;
+                                    if (item.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value == CurrentCommitment.ToString())
+                                    {
+                                        productcode = item.ProductCode;
+                                        break;
+                                    }
                                 }
+
+
+
+                                bookedNumberDetails.RegId = NewRegistrationDetails.ID;
+                                bookedNumberDetails.ProductCode = productcode.ToString();
+                                bookedNumberDetails.IsPrimary = true;
+                                bookedNumberDetails.Email = NewRegistrationDetails.Email;
+                                NewRegistrationDetails.ProductCode = productcode.ToString();
                             }
+                            else
+                            {
 
-
-                            bookedNumberDetails.RegId = NewRegistrationDetails.ID;
-                            bookedNumberDetails.ProductCode = productcode.ToString();
-                            bookedNumberDetails.IsPrimary = true;
-                            bookedNumberDetails.Email = NewRegistrationDetails.Email;
-                            NewRegistrationDetails.ProductCode = productcode.ToString();
-
-                            //------------------------Create Access Record--------------------------------------------
+                                var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus==1 );
+                                bookedNumberDetails.RegId = NewRegistrationDetails.ID;
+                                bookedNumberDetails.IsPrimary = true;
+                                bookedNumberDetails.Email = NewRegistrationDetails.Email;
+                                NewRegistrationDetails.ProductCode = bookedNumber.ProductCode;
+                            }
+                                //------------------------Create Access Record--------------------------------------------
                             Access acces = new Access();
                             acces.RegID = MainAccountRegId;
                             acces.BookedNumberID = bookedNumberDetails.ID;
@@ -1494,20 +1507,29 @@ namespace LP.WSC.Micro.Family
                             //dicSelectorConfig["OnBoardingSubflowName"] = process;
                             //product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
                             //bookedNumberDetails.ProductCode = product.ProductCode.ToString();
-                            POPlanServices POClient = new POPlanServices();
-                            var POproduct = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
-                            var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
-                            int CurrentCommitment = Convert.ToInt32(POFamilyProdact.FirstOrDefault(x => x.ProductCode == Convert.ToInt32(bookedNumberDetails.ProductCode))?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value);
-                            int productcode = 0;
-                            foreach (Core.ExternalProductAPIs.Product item in POproduct)
+                            if (!IsKSA)
                             {
-                                if (item.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower()).Value == CurrentCommitment.ToString())
+                                POPlanServices POClient = new POPlanServices();
+                                var POproduct = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"]);
+                                var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                                int CurrentCommitment = Convert.ToInt32(POFamilyProdact.FirstOrDefault(x => x.ProductCode == Convert.ToInt32(bookedNumberDetails.ProductCode))?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value);
+                                int productcode = 0;
+                                foreach (Core.ExternalProductAPIs.Product item in POproduct)
                                 {
-                                    productcode = item.ProductCode;
-                                    break;
+                                    if (item.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value == CurrentCommitment.ToString())
+                                    {
+                                        productcode = item.ProductCode;
+                                        break;
+                                    }
                                 }
+                                bookedNumberDetails.ProductCode = productcode.ToString();
                             }
-                            bookedNumberDetails.ProductCode = productcode.ToString();
+                            else
+                            {
+                                string value = "";
+                                NobillCustomerDetails.GetPropertyValue(MSISDN, "ProductCode", out  value);
+                                bookedNumberDetails.ProductCode = (!string.IsNullOrEmpty(value)? value : "1") ;
+                            }
                             //-------------------------modify CRM Account Number -------------------
                             if (bookedNumberDetails.ReservationStatus == (int)ReservationType.commit)
                             {

@@ -112,6 +112,17 @@ namespace LP.WSC.Micro.DataContract.PostPaidPlan
         [DataMember]
         public string OrderID { get; set; }
     }
+    public class UpgradePlanDetailsResult : ReturnResponse
+    {
+        [DataMember]
+        public long DataDifference { get; set; }
+
+        [DataMember]
+        public decimal priceDifference { get; set; }
+        
+        [DataMember]
+        public string unit{ get; set; }
+    }
     public enum Services
     {
         BookingNumber = 1,

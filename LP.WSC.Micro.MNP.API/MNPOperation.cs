@@ -195,32 +195,36 @@ namespace LP.WSC.Micro.MNP.API
                 if (MNPStatus != null)
                 {
                     Result.MNPStatus = MNPStatus.MNPStatusID;
-                    if (MNPStatus.MNP_Details != null)
+                    if (!IsKSA)
                     {
-                        Result.Code = MNPStatus.MNP_Details?.MNPErrorCode ?? 0;
-                        Result.Message = MNPStatus?.MNP_Details.MNPErrorMessage;
+
+
+                        if (MNPStatus.MNP_Details != null)
+                        {
+                            Result.Code = MNPStatus.MNP_Details?.MNPErrorCode ?? 0;
+                            Result.Message = MNPStatus?.MNP_Details.MNPErrorMessage;
+                        }
+
+                        if (MNPStatus.MNP_Details.MNPRetryCounter <= MNPNumberOfRetries && (MNPStatus.MNPStatusID == (int)eMNPStatus.SMSNotReceived || MNPStatus.MNPStatusID == (int)eMNPStatus.MNPSubmissionFailed))
+                            Result.CanRetry = true;
+                        else
+                            Result.CanRetry = false;
+
+
+                        MNPService.MNPServiceClient client = new MNPService.MNPServiceClient();
+                        // var MNPResults = client.GetMNPRequests(MNPStatus.BookedNumber);
+                        //if (MNPResults.FirstOrDefault() != null)
+                        //{
+                        Result.SubmitDate = MNPStatus?.MNP_Details.SubmitDate.ToWSCFormat();
+                        Result.Operator = MNPStatus?.MNP_Details.Operator;
+                        //}
+                        //else
+                        //{
+                        //    Result.SubmitDate = MNPStatus.ReservationTime.ToWSCFormat();
+                        //    Result.Operator = "";
+                        //}
+
                     }
-
-                    if (MNPStatus.MNP_Details.MNPRetryCounter <= MNPNumberOfRetries && (MNPStatus.MNPStatusID == (int)eMNPStatus.SMSNotReceived || MNPStatus.MNPStatusID == (int)eMNPStatus.MNPSubmissionFailed))
-                        Result.CanRetry = true;
-                    else
-                        Result.CanRetry = false;
-
-
-                    MNPService.MNPServiceClient client = new MNPService.MNPServiceClient();
-                    // var MNPResults = client.GetMNPRequests(MNPStatus.BookedNumber);
-                    //if (MNPResults.FirstOrDefault() != null)
-                    //{
-                    Result.SubmitDate = MNPStatus?.MNP_Details.SubmitDate.ToWSCFormat();
-                    Result.Operator = MNPStatus?.MNP_Details.Operator;
-                    //}
-                    //else
-                    //{
-                    //    Result.SubmitDate = MNPStatus.ReservationTime.ToWSCFormat();
-                    //    Result.Operator = "";
-                    //}
-
-
 
 
 
