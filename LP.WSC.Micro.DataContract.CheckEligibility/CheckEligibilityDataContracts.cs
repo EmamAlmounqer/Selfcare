@@ -105,7 +105,7 @@ namespace LP.WSC.Micro.DataContract.CheckEligibility
         public bool IsEligible { set; get; }
 
         [DataMember]
-        public bool NeedToUpdateCRMRecord { set; get; }
+        public bool CRMINFOMissing { set; get; }
 
 
         [DataMember]
@@ -123,11 +123,15 @@ namespace LP.WSC.Micro.DataContract.CheckEligibility
         [DataMember]
         public string DateOfBirth { set; get; }
         [DataMember]
-        public string MaritalStatus { set; get; }
+        public int? MaritalStatus { set; get; }
         [DataMember]
-        public string Gender { set; get; }
+        public int? Gender { set; get; }
         [DataMember]
         public string Residence { set; get; }
+        [DataMember]
+        public string Nationality { set; get; }
+        [DataMember]
+        public string PhoneNumber { set; get; }
     }
 
 

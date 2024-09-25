@@ -417,7 +417,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
         #endregion
         [Route("IsEligibleForPostpaid")]
         [HttpPost]
-        public IsEligibleForPostpaidResponse IsEligibleForPostpaid(string MSISDN = "", string PPLCode = "", string FirstName = null, string LastName = null, string DateOfBirth = null, int? MaritalStatus = null, int? Gender = null, string Residence = null,  string Nationality = null , string PhoneNumber = null )
+        public IsEligibleForPostpaidResponse IsEligibleForPostpaid(string MSISDN = "", string PPLCode = "", string FirstName = null, string LastName = null, DateTime? DateOfBirth = null, int? MaritalStatus = null, int? Gender = null, string Residence = null,  string Nationality = null , string PhoneNumber = null )
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN" , MSISDN },{ "PPLCode" , PPLCode },{ "FirstName" , FirstName } ,{ "LastName", LastName }, { "DateOfBirth", DateOfBirth },{ "MaritalStatus", MaritalStatus }, { "Gender", Gender }, { "Residence", Residence }, { "Nationality", Nationality }, { "PhoneNumber", PhoneNumber } };
@@ -429,7 +429,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
                 {
                     using (CheckEligibilitOperation activationOperation = new CheckEligibilitOperation())
                     {
-                        returnParam = activationOperation.IsEligibleForPostPaid(MSISDN, PPLCode);
+                        returnParam = activationOperation.IsEligibleForPostPaid(MSISDN, PPLCode, FirstName, LastName, DateOfBirth?? DateTime.Now, MaritalStatus, Gender, Residence, Nationality, PhoneNumber);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "IsEligibleForPostpaid");
 

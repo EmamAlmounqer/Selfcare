@@ -144,4 +144,43 @@ namespace LP.WSC.Micro.DataContract.FamilyCheckEligibility
 
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class IsEligibleForPostpaidResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsEligible { set; get; }
+
+        [DataMember]
+        public bool CRMINFOMissing { set; get; }
+
+
+        [DataMember]
+        public CRMINFO CRMINFO { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CRMINFO
+    {
+        [DataMember]
+        public string FirstName { set; get; }
+        [DataMember]
+        public string LastName { set; get; }
+        [DataMember]
+        public string DateOfBirth { set; get; }
+        [DataMember]
+        public int? MaritalStatus { set; get; }
+        [DataMember]
+        public int? Gender { set; get; }
+        [DataMember]
+        public string Residence { set; get; }
+        [DataMember]
+        public string Nationality { set; get; }
+        [DataMember]
+        public string PhoneNumber { set; get; }
+    }
+
+
 }

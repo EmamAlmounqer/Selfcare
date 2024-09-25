@@ -618,7 +618,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
         }
 
 
-        public IsEligibleForPostpaidResponse IsEligibleForPostPaid(string MSISDN, string PPLCode, string FirstName, string LastName, string DateOfBirth, int MaritalStatus , int Gender, string Residence , string Nationality , string PhoneNumber)
+        public IsEligibleForPostpaidResponse IsEligibleForPostPaid(string MSISDN, string PPLCode, string FirstName, string LastName, DateTime DateOfBirth, int? MaritalStatus , int? Gender, string Residence , string Nationality , string PhoneNumber)
         {
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             IsEligibleForPostpaidResponse Result = new IsEligibleForPostpaidResponse();
@@ -632,6 +632,25 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                     Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
                     if (UserDetails.CustomerEligibililty != null)
                     {
+                        if(string.IsNullOrEmpty(FirstName) && string.IsNullOrEmpty(LastName) /*&& string.IsNullOrEmpty(DateOfBirth)*/ && MaritalStatus!=0 && Gender!=0 && string.IsNullOrEmpty(Residence) && string.IsNullOrEmpty(Nationality) && string.IsNullOrEmpty(PhoneNumber) )
+                        {
+                            Result.IsEligible = false;
+                            Result.CRMINFOMissing = true;
+                            Result.CRMINFO = new CRMINFO()
+                            {
+                                DateOfBirth = null,
+                                FirstName = null,
+                                LastName = null,
+                                Gender = 0,
+                                MaritalStatus = 0,
+                                Nationality = null,
+                                PhoneNumber = null,
+                                Residence = null
+
+                            };
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
                         try
                         {
                             if (!string.IsNullOrEmpty(MSISDN) && !string.IsNullOrEmpty(PPLCode))
@@ -642,11 +661,11 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                     CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { });
                                 }
 
-                                evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = MSISDN, PPLCode = PPLCode, TransactionType = 3 });
+                                evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = MSISDN, PPLCode = PPLCode, TransactionType = "3",DateOfBirth=DateOfBirth,FirstName=FirstName,FamilyName=LastName,Gender=Gender??0,MaritalStatus=MaritalStatus??0,IdType= Convert.ToInt16( UserDetails.CustomerEligibililty.IDType),Nationality= Convert.ToInt16(UserDetails.CustomerEligibililty.NationalityID) });
                                 if (evaluateCustomerResponse == null || evaluateCustomerResponse.AllowPreToPostMigration == false)
                                 {
                                     Result.IsEligible = false;
-                                    Result.NeedToUpdateCRMRecord = false;
+                                    Result.CRMINFOMissing = false;
                                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
                                     return Result;
@@ -655,23 +674,24 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                 {
 
                                     Result.IsEligible = true;
-                                    if (Result.NeedToUpdateCRMRecord)
-                                    {
-                                        ReadCustomerResponse result = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = UserDetails.CustomerID });
+                                    Result.CRMINFOMissing = false;
+                                    //if (Result.CRMINFOMissing)
+                                    //{
+                                    //    ReadCustomerResponse result = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = UserDetails.CustomerID });
 
-                                        if (result.Data != null)
-                                        {
-                                            Result.CRMINFO = new CRMINFO();
-                                            Result.CRMINFO.FirstName = result.Data.firstname;
-                                            Result.CRMINFO.LastName = result.Data.lastname;
-                                            Result.CRMINFO.DateOfBirth = result.Data.birthdate;
-                                            Result.CRMINFO.Residence = result.Data.address;
-                                            Result.CRMINFO.Gender = result.Data.gender;
-                                            Result.CRMINFO.MaritalStatus = null;
+                                    //    if (result.Data != null)
+                                    //    {
+                                    //        Result.CRMINFO = new CRMINFO();
+                                    //        Result.CRMINFO.FirstName = result.Data.firstname;
+                                    //        Result.CRMINFO.LastName = result.Data.lastname;
+                                    //        Result.CRMINFO.DateOfBirth = result.Data.birthdate;
+                                    //        Result.CRMINFO.Residence = result.Data.address;
+                                    //        Result.CRMINFO.Gender = result.Data.gender;
+                                    //        Result.CRMINFO.MaritalStatus = null;
 
-                                        }
+                                    //    }
 
-                                    }
+                                    //}
                                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                     return Result;
                                 }
@@ -687,7 +707,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                 if (resultCode.ErrorCode == "000" && predefinedPlan != null && predefinedPlan.Count > 0)
                                 {
 
-                                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().Code, TransactionType = 1 });
+                                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().Code, TransactionType = "1", DateOfBirth = DateOfBirth, FirstName = FirstName, FamilyName = LastName, Gender = Gender ?? 0, MaritalStatus = MaritalStatus ?? 0, IdType = Convert.ToInt16(UserDetails.CustomerEligibililty.IDType), Nationality = Convert.ToInt16(UserDetails.CustomerEligibililty.NationalityID) });
 
                                     if (evaluateCustomerResponse == null || evaluateCustomerResponse.AllowPostpaidActivation == false)
                                     {
@@ -711,23 +731,24 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                     else
                                     {
                                         Result.IsEligible = true;
-                                        if (Result.NeedToUpdateCRMRecord)
-                                        {
-                                            ReadCustomerResponse result = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = UserDetails.CustomerID });
+                                        Result.CRMINFOMissing = false;
+                                        //if (Result.CRMINFOMissing)
+                                        //{
+                                        //    ReadCustomerResponse result = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = UserDetails.CustomerID });
 
-                                            if (result.Data != null)
-                                            {
-                                                Result.CRMINFO = new CRMINFO();
-                                                Result.CRMINFO.FirstName = result.Data.firstname;
-                                                Result.CRMINFO.LastName = result.Data.lastname;
-                                                Result.CRMINFO.DateOfBirth = result.Data.birthdate;
-                                                Result.CRMINFO.Residence = result.Data.address;
-                                                Result.CRMINFO.Gender = result.Data.gender;
-                                                Result.CRMINFO.MaritalStatus = null;
+                                        //    if (result.Data != null)
+                                        //    {
+                                        //        Result.CRMINFO = new CRMINFO();
+                                        //        Result.CRMINFO.FirstName = result.Data.firstname;
+                                        //        Result.CRMINFO.LastName = result.Data.lastname;
+                                        //        Result.CRMINFO.DateOfBirth = result.Data.birthdate;
+                                        //        Result.CRMINFO.Residence = result.Data.address;
+                                        //        Result.CRMINFO.Gender = result.Data.gender;
+                                        //        Result.CRMINFO.MaritalStatus = null;
 
-                                            }
+                                        //    }
 
-                                        }
+                                        //}
                                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         return Result;
                                     }

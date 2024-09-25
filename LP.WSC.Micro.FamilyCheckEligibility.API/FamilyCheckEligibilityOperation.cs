@@ -92,7 +92,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                         CityID = CheckEligibilityResponse.CityID
 
                                     };
-                                   
+
 
                                     MainAccountMSISD.Registration.CustomerEligibililty.IsEligibleForAbsher = client.IsIdTypeEligibleForAbsher(CheckEligibilityResponse.IDType);
                                     db.SaveChanges();
@@ -199,10 +199,10 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
 
         }
 
-        public IsEligibleForAbsherResponse IsEligibleForPostPaid(string MSISDN, string PPLCode)
+        public IsEligibleForPostpaidResponse IsEligibleForPostPaid(string MSISDN, string PPLCode, string FirstName, string LastName, DateTime DateOfBirth, int? MaritalStatus, int? Gender, string Residence, string Nationality, string PhoneNumber)
         {
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            IsEligibleForAbsherResponse Result = new IsEligibleForAbsherResponse();
+            IsEligibleForPostpaidResponse Result = new IsEligibleForPostpaidResponse();
             Core.CRMIntegration.EvaluateCustomerResponse evaluateCustomerResponse = null;
 
             if (regId != 0)
@@ -215,6 +215,26 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                     {
                         try
                         {
+
+                            if (string.IsNullOrEmpty(FirstName) && string.IsNullOrEmpty(LastName) && /*string.IsNullOrEmpty(DateOfBirth) &&*/ MaritalStatus != 0 && Gender != 0 && string.IsNullOrEmpty(Residence) && string.IsNullOrEmpty(Nationality) && string.IsNullOrEmpty(PhoneNumber))
+                            {
+                                Result.IsEligible = false;
+                                Result.CRMINFOMissing = true;
+                                Result.CRMINFO = new CRMINFO()
+                                {
+                                    DateOfBirth = null,
+                                    FirstName = null,
+                                    LastName = null,
+                                    Gender = 0,
+                                    MaritalStatus = 0,
+                                    Nationality = null,
+                                    PhoneNumber = null,
+                                    Residence = null
+
+                                };
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+                            }
                             if (userplan != null && postpaidproducts.Contains(userplan.ProductCode))
                             {
                                 ResultCode resultCode;
@@ -225,7 +245,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                 if (resultCode.ErrorCode == "000" && predefinedPlan != null && predefinedPlan.Count > 0)
                                 {
 
-                                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().Code, TransactionType = 1 });
+                                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().Code, TransactionType = " 1", DateOfBirth = DateOfBirth, FirstName = FirstName, FamilyName = LastName, Gender = Gender ?? 0, MaritalStatus = MaritalStatus ?? 0, IdType = Convert.ToInt16(UserDetails.CustomerEligibililty.IDType), Nationality = Convert.ToInt16(UserDetails.CustomerEligibililty.NationalityID) });
 
                                     if (evaluateCustomerResponse == null || evaluateCustomerResponse.AllowPostpaidActivation == false)
                                     {
@@ -233,6 +253,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                         db.UserSelectedPlan.Remove(userplan);
                                         db.SaveChanges();
                                         Result.IsEligible = false;
+                                        Result.CRMINFOMissing = false;
                                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
                                         return Result;
@@ -240,6 +261,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                     else
                                     {
                                         Result.IsEligible = true;
+                                        Result.CRMINFOMissing = false;
                                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         return Result;
                                     }
@@ -266,6 +288,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                     else
                     {
                         Result.IsEligible = false;
+                        Result.CRMINFOMissing = false;
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Result;
                     }

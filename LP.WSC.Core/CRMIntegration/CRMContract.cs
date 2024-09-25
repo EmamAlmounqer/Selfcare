@@ -596,10 +596,38 @@ namespace LP.WSC.Core.CRMIntegration
 
     public class EvaluateCustomerRequest
     {
+        [DataMember]
         public string CustomerIDNumber { get; set; }
+
+        [DataMember]
         public string PPLCode { get; set; }
+
+        [DataMember]
         public string MSISDN { get; set; }
-        public int TransactionType { get; set; }
+
+        [DataMember]
+        public string TransactionType { get; set; }
+
+        [DataMember]
+        public int IdType { get; set; }
+
+        [DataMember]
+        public string FirstName { get; set; }
+
+        [DataMember]
+        public string FamilyName { get; set; }
+
+        [DataMember]
+        public int Gender { get; set; }
+
+        [DataMember]
+        public DateTime DateOfBirth { get; set; }
+
+        [DataMember]
+        public int Nationality { get; set; }
+
+        [DataMember]
+        public int MaritalStatus { get; set; }
     }
 
     public class EvaluateCustomerResponse

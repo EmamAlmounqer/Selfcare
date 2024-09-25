@@ -250,7 +250,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(prodCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
                         if (customerEligibililtyInfo != null)
                         {
-                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
+                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = "1" });
                         }
                         if (evaluateCustomerResponse != null)
                         {

@@ -1595,6 +1595,13 @@ namespace LP.WSC.Micro.Family
                             {
                                 UserSim.RegID = MainAccountRegId;
                             }
+                            //-----------------Modify UserSelectedPlan Table ------------------------------------------
+                            UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == SubAccountRegid && x.BookedNumberId == bookedNumberDetails.ID);
+                            if (UserPlan != null)
+                            {
+                                UserPlan.RegId = MainAccountRegId;
+                            }
+
                             //--------------------------Notify notification Engine for the change ------------------------------------------------------------
                             NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                             bool callNotification = UpdateCustomerPreferences.MergeAccount(bookedNumberDetails.Email, NewEmail, MSISDN, true, false);
