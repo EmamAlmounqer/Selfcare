@@ -674,6 +674,9 @@
     <Compile Include="OperationType.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="OTPMonitoredProcess.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="PACIRequests.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

@@ -269,5 +269,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<UsersAppRate> UsersAppRate { get; set; }
         public virtual DbSet<UsersAppRatingTransactions> UsersAppRatingTransactions { get; set; }
         public virtual DbSet<OffersDetail_preprod> OffersDetail_preprod { get; set; }
+        public virtual DbSet<OTPMonitoredProcess> OTPMonitoredProcess { get; set; }
     }
 }
