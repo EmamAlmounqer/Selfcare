@@ -9,6 +9,8 @@ using LP.WSC.Core.SessionsManagement;
 using System.Configuration;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
+using LP.WSC.Micro.ExternalApis.ActivationService;
+using System.Security.Cryptography;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -868,7 +870,7 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public TerminationAccounts TerminationAccounts(List<AccountDetails> accounts)
+        public TerminationAccounts TerminationAccounts(List<DataContact.ExternalApis.AccountDetails> accounts)
         {
             var externalApi = new ExternalApis();
             TerminationAccounts response = new TerminationAccounts();
@@ -982,7 +984,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         int regId = registration.ID;
 
-                        var bookednumbers = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial).ToList();
+                        var bookednumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
                         if (bookednumbers.All(x => x.RegId == regId && x.BookingStatus == 1))
                         {
                             throw new Exception("NUmber is Active or in use");
@@ -1237,6 +1239,7 @@ namespace LP.WSC.Micro.ExternalApis
                             HttpClientContext.Add("ResponseCode", "Activated");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             UpdateBookedNumberStatus.BookingStatus = 1;
+                            UpdateBookedNumberStatus.ReservationStatus = 3;
                             break;
                         case 4:
                             HttpClientContext.Add("ResponseCode", "Cancelled");
@@ -1249,6 +1252,7 @@ namespace LP.WSC.Micro.ExternalApis
                             HttpClientContext.Add("ResponseCode", "Accepted");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             UpdateBookedNumberStatus.BookingStatus = 1;
+                            UpdateBookedNumberStatus.ReservationStatus = 3;
                             break;
                         case 7:
                             HttpClientContext.Add("ResponseCode", "SendSMS");
@@ -1510,7 +1514,7 @@ namespace LP.WSC.Micro.ExternalApis
             payids = PaymentTransactionid.ToIntegerList();
             WSCEntities context = new WSCEntities();
             PaymentEntities db = new PaymentEntities();
-            List<PaymentTransaction> paymentT = db.PaymentTransaction.Where(x => payids.Contains(x.ID)).ToList();
+            List<PaymentTransaction> paymentT = db.PaymentTransactions.Where(x => payids.Contains(x.ID)).ToList();
             List<ServicePayment> userSerPayRecords = context.ServicePayment.Where(x => payids.Contains(x.PaymentTransactionId ?? 0)).ToList();
             foreach (int payid in payids)
             {
@@ -1970,6 +1974,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         public booleanResult NotifyChangeProductCode(string MSISDN, string ProductCode)
         {
+            NobillCommunicator.VMNobillAPIs.AccountData accountDetails = null;
             booleanResult Result = new booleanResult();
             using (WSCEntities db = new WSCEntities())
             {
@@ -1977,7 +1982,32 @@ namespace LP.WSC.Micro.ExternalApis
 
                 if (BookedNumberDetails != null)
                 {
+                    int Code = CreditManagementAPIs.GetAccountData(MSISDN, out accountDetails);
+                    if (Code == CreditManagementAPIs.NobillSuccessCode)
+                    {
+
+                        Core.CRMIntegration.ActivationDetailsResponse crmresponse = Core.CRMIntegration.CRMWrapper.GetActivationDetails(accountDetails.AccountNum);
+                        if (crmresponse != null && !string.IsNullOrWhiteSpace(crmresponse.AccountNo))
+                        {
+                            if (BookedNumberDetails.CRMAccountID != null)
+                                BookedNumberDetails.CRMAccountID = crmresponse.AccountNo;
+                            else
+                                BookedNumberDetails.Registration.AccountNumber = crmresponse.AccountNo;
+                        }
+                       
+                       
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetAccountData", "MSISDN=" + MSISDN + ",responseCode=" + Code);
+                    }
+
+
+
+                  
+                        
                     BookedNumberDetails.ProductCode = ProductCode;
+                   
                     db.SaveChanges();
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;
@@ -2270,7 +2300,7 @@ namespace LP.WSC.Micro.ExternalApis
             using (WSCEntities db = new WSCEntities())
             {
 
-                bool? isprimary = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.IsPrimary??null;
+                bool? isprimary = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.IsPrimary ?? null;
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
@@ -2282,11 +2312,11 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 response.List = db.PromotionDenominations.Where(y => y.Brand == brand)
                     .Select(x => new DataContact.ExternalApis.Denomination()
-                {
-                    Id = x.id,
-                    Value = x.Value.Value,
-                    Brand = x.Brand
-                }).ToList();
+                    {
+                        Id = x.id,
+                        Value = x.Value.Value,
+                        Brand = x.Brand
+                    }).ToList();
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;

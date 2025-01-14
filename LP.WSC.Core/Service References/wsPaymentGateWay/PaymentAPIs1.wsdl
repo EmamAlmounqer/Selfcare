@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="PaymentAPIs" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="PaymentAPIs" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsp:Policy wsu:Id="BasicHttpBinding_IPaymentAPIs_policy">
     <wsp:ExactlyOne>
       <wsp:All>
@@ -7,12 +7,38 @@
       </wsp:All>
     </wsp:ExactlyOne>
   </wsp:Policy>
+  <wsp:Policy wsu:Id="BasicHttpBinding_IPaymentAPIs1_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <http:BasicAuthentication xmlns:http="http://schemas.microsoft.com/ws/06/2004/policy/http" />
+        <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:TransportToken>
+              <wsp:Policy>
+                <sp:HttpsToken RequireClientCertificate="false" />
+              </wsp:Policy>
+            </sp:TransportToken>
+            <sp:AlgorithmSuite>
+              <wsp:Policy>
+                <sp:Basic256 />
+              </wsp:Policy>
+            </sp:AlgorithmSuite>
+            <sp:Layout>
+              <wsp:Policy>
+                <sp:Strict />
+              </wsp:Policy>
+            </sp:Layout>
+          </wsp:Policy>
+        </sp:TransportBinding>
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://10.7.224.53/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://10.7.224.53/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.7.224.53/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
-      <xsd:import schemaLocation="http://10.7.224.53/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.4.25.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.4.25.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.4.25.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
+      <xsd:import schemaLocation="http://10.4.25.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPaymentAPIs_GetSavedCardById_InputMessage">
@@ -411,6 +437,18 @@
   <wsdl:message name="IPaymentAPIs_Pay_OutputMessage">
     <wsdl:part name="parameters" element="tns:PayResponse" />
   </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_Authorize_InputMessage">
+    <wsdl:part name="parameters" element="tns:Authorize" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_Authorize_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AuthorizeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_UpdateAuthorizeTransactions_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateAuthorizeTransactions" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_UpdateAuthorizeTransactions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateAuthorizeTransactionsResponse" />
+  </wsdl:message>
   <wsdl:message name="IPaymentAPIs_GeneratePublicKeyRequest_InputMessage">
     <wsdl:part name="parameters" element="tns:GeneratePublicKeyRequest" />
   </wsdl:message>
@@ -705,6 +743,14 @@
     <wsdl:operation name="Pay">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/Pay" message="tns:IPaymentAPIs_Pay_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/PayResponse" message="tns:IPaymentAPIs_Pay_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Authorize">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/Authorize" message="tns:IPaymentAPIs_Authorize_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/AuthorizeResponse" message="tns:IPaymentAPIs_Authorize_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAuthorizeTransactions">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/UpdateAuthorizeTransactions" message="tns:IPaymentAPIs_UpdateAuthorizeTransactions_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/UpdateAuthorizeTransactionsResponse" message="tns:IPaymentAPIs_UpdateAuthorizeTransactions_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="GeneratePublicKeyRequest">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GeneratePublicKeyRequest" message="tns:IPaymentAPIs_GeneratePublicKeyRequest_InputMessage" />
@@ -1324,6 +1370,685 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="Authorize">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/Authorize" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAuthorizeTransactions">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/UpdateAuthorizeTransactions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GeneratePublicKeyRequest">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GeneratePublicKeyRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmPayment">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ConfirmPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenerateJWT">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GenerateJWT" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePayment">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/UpdatePayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePendingTransactionsStatuses">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/UpdatePendingTransactionsStatuses" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="BasicHttpBinding_IPaymentAPIs1" type="tns:IPaymentAPIs">
+    <wsp:PolicyReference URI="#BasicHttpBinding_IPaymentAPIs1_policy" />
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetSavedCardById">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetSavedCardById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmPaymentByOrderID">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ConfirmPaymentByOrderID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PayByCreditCard">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByCreditCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PayByCreditCardV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardV2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PayByCreditCardOnLine">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PayByCreditCardOnLineV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLineV2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PayByCreditCardOffline">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOffline" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PayByCreditCardOfflineV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOfflineV2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterCreditCard">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSavedCardByAlias">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetSavedCardByAlias" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSavedCardByPaymentTransactionId">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetSavedCardByPaymentTransactionId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterCreditCardWithVerification">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithVerification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterCreditCardWithVerificationV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithVerificationV2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UnRegisterOldCreditCard">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/UnRegisterOldCreditCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelVoucherReservation">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/CancelVoucherReservation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReserveVoucher">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ReserveVoucher" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVoucher">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetVoucher" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PayByVoucher">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByVoucher" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAndDeleteExpiredCreditCard">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/CheckAndDeleteExpiredCreditCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessPaymentResponseFromExternalParty">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromExternalParty" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessPaymentResponseFromExternalPartySync">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromExternalPartySync" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RefundByCreditCard">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RefundByCreditCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionById">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelVoucherPayment">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/CancelVoucherPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PayByPal">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByPal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CompletePayByPalPayment">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/CompletePayByPalPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCardLimit">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/UpdateCardLimit" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCardLimit">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetCardLimit" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCardLimitV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetCardLimitV2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReplaceCreditCard">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ReplaceCreditCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CloneCreditCard">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/CloneCreditCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactions">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCardIDByCardProperties">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetCardIDByCardProperties" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsAllStatuses">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatuses" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsAllStatusesWithDetails">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesWithDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsAllStatusesEx">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesEx" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsAllStatusesByUID">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesByUID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsAllStatusesWithDetailsByUID">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesWithDetailsByUID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsByOrderIDs">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsByOrderIDs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllPaymentTransactions">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetAllPaymentTransactions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessPaymentResponseFromDirectFeedback">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedback" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessPaymentResponseFromDirectFeedbackV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackV2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessPaymentResponseFromDirectFeedbackTap">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackTap" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransaction">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransaction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionByOrderID">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionByOrderID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPending3DSecurePaymentTransaction">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPending3DSecurePaymentTransaction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterCreditCardWithPayment">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterCreditCardWithPaymentV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentV2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterCreditCardWithPaymentV3">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentV3" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RefundPayment">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RefundPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PayByDebitCardOnLine">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByDebitCardOnLine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessDebitCardPaymentResponse">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ProcessDebitCardPaymentResponse" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCardBlockingByPin">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetCardBlockingByPin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCardBlockingByID">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetCardBlockingByID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LogVoucherRecharge">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/LogVoucherRecharge" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LogVoucherRechargeV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/LogVoucherRechargeV2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVoucherTransactions">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetVoucherTransactions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LogPayment">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/LogPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePaymentStatus">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/UpdatePaymentStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckPaymentStatus">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/CheckPaymentStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelToken">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/CancelToken" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInstalmentDetailsByCardPin">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetInstalmentDetailsByCardPin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRequestor">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetRequestor" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterWithPayment">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RegisterWithPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterWithVerification">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RegisterWithVerification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Pay">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/Pay" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authorize">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/Authorize" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAuthorizeTransactions">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/UpdateAuthorizeTransactions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GeneratePublicKeyRequest">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GeneratePublicKeyRequest" style="document" />
       <wsdl:input>
@@ -1372,7 +2097,10 @@
   </wsdl:binding>
   <wsdl:service name="PaymentAPIs">
     <wsdl:port name="BasicHttpBinding_IPaymentAPIs" binding="tns:BasicHttpBinding_IPaymentAPIs">
-      <soap:address location="http://10.7.224.53/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc" />
+      <soap:address location="http://10.4.25.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc" />
+    </wsdl:port>
+    <wsdl:port name="BasicHttpBinding_IPaymentAPIs1" binding="tns:BasicHttpBinding_IPaymentAPIs1">
+      <soap:address location="https://uat-proxy.friendisaudi.internal/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

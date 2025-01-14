@@ -152,7 +152,7 @@ namespace LP.WSC.Micro.Activation.API.v3
                     else { isfulfilledForAbsher = true; }
 
                     //-------------------------------------check Absher Status ------------------------------------------------------
-                    IsEligibleForAbsher = user.CustomerEligibililty.IsEligibleForAbsher ?? false;
+                    IsEligibleForAbsher = user.CustomerEligibililty?.IsEligibleForAbsher ?? false;
                     if (!IsEligibleForAbsher && EligibleForAbsher)
                     {
                         ActivationModules ModuleToHide = _activationModules.FirstOrDefault(x => x.Code == "FullD");
@@ -922,7 +922,7 @@ namespace LP.WSC.Micro.Activation.API.v3
                 HttpClientContext.Add("ResponseCode", "OTP");
                 HttpClientContext.Add("uniqueDeviceId", MSISDN);
                 HttpClientContext.Add("VerficationCode", verficationCode);
-
+                HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
                 HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
 
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

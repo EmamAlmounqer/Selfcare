@@ -577,8 +577,9 @@ namespace LP.WSC.Micro.Family
                 acces.TagName = "";
                 db.Access.Add(acces);
 
+                // new fix
                 //add booked Number Id in user selected plan table 
-                UserSelectedPlan UserPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == registration.ID);
+                UserSelectedPlan UserPlan = db.UserSelectedPlan.Where(x => x.IsPlanPaid == false && x.ServicePayment == null && (x.BookedNumberId == null || NewNumber != null)).OrderByDescending(x => x.CreationDate).FirstOrDefault();
                 if (UserPlan != null)
                 {
                     UserPlan.BookedNumberId = NewNumber.ID;
@@ -613,7 +614,7 @@ namespace LP.WSC.Micro.Family
 
                 PromoForLater _promoforlater = db.PromoForLater.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsReserved == true);
                 if (_promoforlater != null)
-                    _promoforlater.BookedNumberID = NewNumber.ID; _promoforlater.RegID = registration.ID; 
+                    _promoforlater.BookedNumberID = NewNumber.ID; _promoforlater.RegID = registration.ID;
 
 
 

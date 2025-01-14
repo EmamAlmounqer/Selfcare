@@ -62,7 +62,7 @@
     </Reference>
     <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Documents\Dlls\RestSharp.dll</HintPath>
+      <HintPath>..\..\..\..\Downloads\Dlls\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -82,11 +82,11 @@
     <Reference Include="System.Web.Abstractions" />
     <Reference Include="System.Web.Http, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Documents\Dlls\System.Web.Http.dll</HintPath>
+      <HintPath>..\..\..\..\Downloads\Dlls\System.Web.Http.dll</HintPath>
     </Reference>
     <Reference Include="System.Web.Http.WebHost, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Documents\Dlls\System.Web.Http.WebHost.dll</HintPath>
+      <HintPath>..\..\..\..\Downloads\Dlls\System.Web.Http.WebHost.dll</HintPath>
     </Reference>
     <Reference Include="System.Web.Routing" />
     <Reference Include="System.Xml" />
@@ -184,6 +184,10 @@
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.CallMeBack\LP.WSC.Micro.DataContract.CallMeBack.csproj">
       <Project>{70655ce0-4dba-4f6a-a548-7d89c673b977}</Project>

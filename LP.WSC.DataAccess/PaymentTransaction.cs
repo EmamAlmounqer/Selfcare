@@ -44,5 +44,10 @@ namespace LP.WSC.DataAccess
         public string AcquirerResponseCode { get; set; }
         public Nullable<int> PaymentChannelID { get; set; }
         public Nullable<System.DateTime> CardExpiryDate { get; set; }
+        public bool IsServiceDelivered { get; set; }
+        public string ProcessorResponseMessage { get; set; }
+        public string AcquirerResponseMessage { get; set; }
+        public string AcquirerReference { get; set; }
+        public string Brand { get; set; }
     }
 }

@@ -651,8 +651,8 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API.Controllers
                         boolResult = opration.ConfirmOnlinBillPayment(orderId, status);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmOnlineBillPayment");
-                        boolResult.Response.Code = 8;
-                        return boolResult;
+                       // boolResult.Response.Code = 8;
+                        //return boolResult;
                     }
 
                 }

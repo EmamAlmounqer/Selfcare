@@ -212,6 +212,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                     DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
                     List<@params> param = new List<@params>();
+                    param.Add(new @params { key = "ExpiryInMin", value = VerficationCodeExpiryPeriod });
                     param.Add(new @params { key = "Amount", value = AmountRiyal.ToString() });
                     param.Add(new @params { key = "MSISDN", value = request.TransferTo.ToString() });
                     param.Add(new @params { key = "code", value = verficationCode });
@@ -220,7 +221,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     HttpClientContext.Add("URl_VerificationCode_DP", Url);
                     HttpClientContext.Add("VerficationCode", verficationCode);
                     HttpClientContext.Add("uniqueDeviceId", currentCustomerMSISDN);
-
+                    HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
 
 
 
@@ -570,10 +571,12 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     param.Add(new @params { key = "Amount", value = destinationAmount.ToString() });
                     param.Add(new @params { key = "MSISDN", value = destinationMSISDN.ToString() });
                     param.Add(new @params { key = "code", value = verficationCode });
+                    param.Add(new @params { key = "ExpiryInMin", value = VerficationCodeExpiryPeriod });
                     string Url = deepLinkingGeneration.GetDeepLinking("profile", "Credit Transfer OTP", param);
 
                     HttpClientContext.Add("URl_VerificationCode_DP", Url);
                     HttpClientContext.Add("VerficationCode", verficationCode);
+                    HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
                     HttpClientContext.Add("uniqueDeviceId", senderMSISDN);
 
                     //NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
@@ -751,8 +754,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
             LP.WSC.Micro.CreditTransfer.V2.API.IntCreditTransferService.product[] products;
             int clientResult;
-            using (IntCreditTransferService.ICTClient client = new IntCreditTransferService.ICTClient())
-            {
+           
                 // Convert from Arabic Digit to English 
                 MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
                 ///////////////////////////////////////////////////////////////////////////////////
@@ -761,8 +763,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                     using (CreditTransferService.CreditTransferServiceClient client1 = new CreditTransferService.CreditTransferServiceClient())
                     {
-                        client.ClientCredentials.Windows.ClientCredential.UserName = _creditTransferUsername;
-                        client.ClientCredentials.Windows.ClientCredential.Password = _creditTransferPassword;
+                        
 
                         /* CreditTransferService.ValidateTransferInputsRequest */
                         var result = client1.GetDenomination();
@@ -770,8 +771,10 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 }
                 else
                 {
-
-
+                using (IntCreditTransferService.ICTClient client = new IntCreditTransferService.ICTClient())
+                {
+                    client.ClientCredentials.Windows.ClientCredential.UserName = _creditTransferUsername;
+                    client.ClientCredentials.Windows.ClientCredential.Password = _creditTransferPassword;
                     clientResult = client.GetDenominations(MSISDN, out products);
                     if (clientResult == 0 && products != null)
                     {
@@ -797,8 +800,9 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     }
                 }
 
-
             }
+
+
 
             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return Results;

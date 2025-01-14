@@ -1670,7 +1670,7 @@ namespace LP.WSC.Micro.Activation.API
                             IsPortIn = true
                         } : new ActivationService.MNPPortIn()
                     });
-                    LP.WSC.Core.Logs.Logs.Information("RequestActivationV1", "RatePlan=" + ratePlan + "" + "Email=" + UserRegistrationDetails.Email, null);
+                   // LP.WSC.Core.Logs.Logs.Information("RequestActivationV1", "RatePlan=" + ratePlan + "" + "Email=" + UserRegistrationDetails.Email, null);
                     using (WSCEntities db = new WSCEntities())
                     {
                         if (Results.IsSuccess == true)

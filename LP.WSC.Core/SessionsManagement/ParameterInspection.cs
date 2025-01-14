@@ -16,6 +16,7 @@ using Newtonsoft.Json;
 using LP.WSC.DataAccess;
 using System.Web.Script.Serialization;
 using System.Text;
+using System.Configuration;
 
 namespace LP.WSC.Core.SessionsManagement
 {
@@ -40,7 +41,8 @@ namespace LP.WSC.Core.SessionsManagement
         private string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
         private string NotificationBrandKey = System.Configuration.ConfigurationManager.AppSettings["NotificationBrandKey"] ?? "Tenant";
         private string NotificationSystemKey = System.Configuration.ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
-
+        private string NotificationProductCodeKey = ConfigurationManager.AppSettings["NotificationProductCodeKey"] ?? "ProductCode";
+        private string NotificationProductCode = ConfigurationManager.AppSettings["NotificationProductCode"] ?? "1";
         public ParameterInspection(string[] inputParameterNames, string[] outputParameterNames)
         {
             this.inputParameterNames = inputParameterNames;
@@ -173,6 +175,8 @@ namespace LP.WSC.Core.SessionsManagement
                         postEventData.EventParam.Add(new EventParam() { Name = "DocumentId", Value = HttpClientContext.Get("DocumentId") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("NobilNotificationWalletAmount")))
                         postEventData.EventParam.Add(new EventParam() { Name = "NobilNotificationWalletAmount", Value = HttpClientContext.Get("NobilNotificationWalletAmount") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("ExpiryInMin")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "ExpiryInMin", Value = HttpClientContext.Get("ExpiryInMin") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                      {
                          ResponseCode = HttpClientContext.Get("ResponseCode");
@@ -239,16 +243,21 @@ namespace LP.WSC.Core.SessionsManagement
                             Brand = NotificationBrandVirgin;
                         }
                     }
+                    string ProductCode = NotificationProductCode;
+                    if (HttpClientContext.Get("ProductCode") != null && HttpClientContext.Get("ProductCode") != "")
+                    {
+                        ProductCode = HttpClientContext.Get("ProductCode");
+                    }
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULETIME")))
                     {
-                        CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode,1, Brand).GetAwaiter().GetResult();
+                        CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode,1, Brand, ProductCode).GetAwaiter().GetResult();
                         postEventData.EventParam.Add(new EventParam() { Name = "SCHEDULETIME", Value = HttpClientContext.Get("SCHEDULETIME") });
-                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode,1, Brand));
+                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode,1, Brand, ProductCode));
                     }
                     else
                     {
-                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode, 1, Brand));
+                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode, 1, Brand, ProductCode));
                     }
                 }
             }
@@ -444,7 +453,7 @@ namespace LP.WSC.Core.SessionsManagement
             return "127.0.0.1";
         }
 
-        public   async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1, string Brand = "")
+        public   async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1, string Brand = "",string ProductCode="")
         {
 
             var dateTime = DateTime.Now;
@@ -479,6 +488,7 @@ namespace LP.WSC.Core.SessionsManagement
                         }
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
                         client.DefaultRequestHeaders.Add(NotificationBrandKey, Brand);
+                        client.DefaultRequestHeaders.Add(NotificationProductCodeKey, ProductCode);
                         client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
                         neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl+"?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);

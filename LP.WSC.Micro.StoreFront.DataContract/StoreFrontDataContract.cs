@@ -83,6 +83,20 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         [DataMember]
         public string simType { get; set; }
 
+        [DataMember]
+        public decimal MonthlyDiscountedPriceVATIncl { get; set; }
+
+        [DataMember]
+        public decimal DiscountedPriceVATIncl { get; set; }
+
+        [DataMember]
+        public decimal PlanCardPrice { get; set; }
+
+        [DataMember]
+        public decimal PlanCardDiscountedPrice { get; set; }
+
+        [DataMember]
+        public decimal OriginalPriceVATIncl { get; set; }
 
     }
 

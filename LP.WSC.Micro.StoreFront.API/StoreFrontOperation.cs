@@ -44,7 +44,8 @@ namespace LP.WSC.Micro.StoreFront.API
         private readonly string _familyAttributes = ConfigurationManager.AppSettings.Get("FamilyAttributes");
         private readonly string _customerTagName = ConfigurationManager.AppSettings.Get("CustomerTagName");
         private readonly string _regularAttributes = ConfigurationManager.AppSettings.Get("RegularAttributes");
-
+        private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
+        private List<int> _excludedCodesFromVAT = System.Configuration.ConfigurationManager.AppSettings["ExcludedCodesFromVAT"].ToIntegerList();
         #endregion
 
         // 1- Getting vanity details for current customer by RegID if StoreFrontTree contains any number card
@@ -618,7 +619,14 @@ namespace LP.WSC.Micro.StoreFront.API
                             PlanCode = service.PredefinedPlanNameEn,
                             MonthlyNetCost = service.PlanPrice.MonthlyNetCost,
                             MonthlyDiscountedPrice = service.PlanPrice.NetCost / service.PlanPrice.CommitmentPeriod,
-                            simType = _simType
+                            simType = _simType,
+                            MonthlyDiscountedPriceVATIncl = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
+                            DiscountedPriceVATIncl = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
+                            PlanCardPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
+                            PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
+                            OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount)))
+
+
 
                         });
                     }
@@ -1355,7 +1363,7 @@ namespace LP.WSC.Micro.StoreFront.API
 
                 if (!string.IsNullOrEmpty(productCodeList))
                 {
-                    var idToBeDeleted = cardsResponse.Cards.SelectMany(v => v.CardList).Where(a => a.ProductCode > 0 && !productCodeList.ToIntegerList().Contains(a.ProductCode)).Select(x => x.CardId).ToList();
+                    var idToBeDeleted = cardsResponse.Cards.SelectMany(v => v.CardList).Where(a => a.ProductCode > 0 && a.ProductCode != code).Select(x => x.CardId).ToList();
                     if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
                     {
                         foreach (var card in cardsResponse.Cards)

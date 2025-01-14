@@ -1582,6 +1582,97 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 return new PaymentClientResponse();
             }
         }
+
+        public AuthorizeClientResponse Authorize(AuthorizeRequest AuthorizeRequest, string msisdn)
+        {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    //TODO:Adham to send the right values for skipcreditcard as callbackdata
+
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        //OperationContext.Current.RequestContext.RequestMessage.Headers.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.Authorize(AuthorizeRequest);
+                        if (response == null)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-Authorize", "msisdn=" + msisdn + "email=" + AuthorizeRequest.EmailAddresss);
+                        }
+                        return response;
+                        //  if (response.STATUS != "9" && response.STATUS != "2")
+                        //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RegisterCreditCardWithVerification, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new AuthorizeClientResponse();
+            }
+        }
+
+        public UpdateAuthorizeTransactionsResponse UpdateAuthorizeTransactions(UpdateAuthorizeTransactionsRequest request)
+        {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    //TODO:Adham to send the right values for skipcreditcard as callbackdata
+
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        //OperationContext.Current.RequestContext.RequestMessage.Headers.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.UpdateAuthorizeTransactions(request);
+                        if (response == null)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-Authorize", "Auth_id=" + request.AuthID);
+                            
+                        }
+                        return response;
+                        //  if (response.STATUS != "9" && response.STATUS != "2")
+                        //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RegisterCreditCardWithVerification, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                 return new UpdateAuthorizeTransactionsResponse();
+            }
+        }
         #endregion ApplePay
         #region DebitCard
         public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByDebitCardOnLine(string com, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items)
@@ -1670,6 +1761,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
         }
         #endregion DebitCard
 
+       
     }
     public enum eCardBy
     {

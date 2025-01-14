@@ -88,7 +88,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 }
                 if (!isPlanPaid)
                 {
-                    Response.TotalAmountVatExcluded += Math.Ceiling(planCost * multiplier) / multiplier;
+                   // Response.TotalAmountVatExcluded += (Math.Ceiling(((decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc))) * multiplier) / multiplier;
+                    Response.TotalAmountVatExcluded += ((planCost) * multiplier) / multiplier;
                     Response.TotalOriginalAmountVatExcluded += Math.Ceiling(OriginalplanCost * multiplier) / multiplier;
                 }
 
@@ -100,7 +101,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 Response.VATAmount = Math.Ceiling(((Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                 if (postpaidproducts.Contains(prodCode))
                 {
-                    Response.VATAmount = Math.Ceiling(Response.VATAmount - ((Math.Ceiling(planCost * multiplier) / multiplier) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])));
+                   // Response.VATAmount = Math.Ceiling(Response.VATAmount - ((Math.Ceiling(planCost * multiplier) / multiplier) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])));
+                    Response.VATAmount = Response.VATAmount - ((Math.Ceiling(planCost * multiplier) / multiplier) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]));
+
                 }
                 Response.TotalAmountVatIncluded = Math.Ceiling((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
                 Response.TotalOriginalAmountVatIncluded = Math.Ceiling((Response.TotalOriginalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
@@ -250,7 +253,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(prodCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
                         if (customerEligibililtyInfo != null)
                         {
-                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = "1" });
+                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
                         }
                         if (evaluateCustomerResponse != null)
                         {
@@ -296,8 +299,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         Response.EnablePayNow = false;
                     }
                 }
-
-
 
 
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

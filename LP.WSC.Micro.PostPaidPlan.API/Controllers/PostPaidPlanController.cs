@@ -101,7 +101,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
         public ReasoneResult SuspendReason()
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {  };
+            var param = new Dictionary<string, object> { };
             ReasoneResult returnParam = new ReasoneResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -172,7 +172,6 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
                 }
             }
         }
-
 
         [Route("Reconnect")]
         [HttpPost]
@@ -499,8 +498,6 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
             }
         }
 
-       
-
         #region API Validation MSG
         [APIResponse(-10013, "Offline Payment Failed.")]
         [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
@@ -716,7 +713,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
                     using (PostPaidPlanOperation opration = new PostPaidPlanOperation())
                     {
 
-                        boolResult = opration.ConfirmOnlineExchangePlanPayment(orderId, status, PPLCode, AdvancedPaymentAmount, DepositAmount, MSISDN, SkipPayment??false);
+                        boolResult = opration.ConfirmOnlineExchangePlanPayment(orderId, status, PPLCode, AdvancedPaymentAmount, DepositAmount, MSISDN, SkipPayment ?? false);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmOnlineExchangePlanPayment");
                         //boolResult.Response.Code = 8;
@@ -781,7 +778,6 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
             }
 
         }
-
 
         [Route("OnlineExchangePlanApplePay")]
         [HttpPost]
@@ -888,7 +884,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
         public booleanResult OfflinMigratePreToPostPayment(string MSISDN, decimal amount, decimal AdvancedPaymentAmount, decimal DepositAmount, string AbshirOTP, int PaymentMethodId, string PPLCode)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", amount }, { "AdvancedPaymentAmount", AdvancedPaymentAmount }, { "DepositAmount", DepositAmount }, { "PaymentMethodId", PaymentMethodId } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", amount }, { "AdvancedPaymentAmount", AdvancedPaymentAmount }, { "DepositAmount", DepositAmount }, { "AbshirOTP", AbshirOTP }, { "PaymentMethodId", PaymentMethodId }, { "PPLCode", PPLCode } };
 
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
@@ -903,8 +899,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "OfflineMigratePreToPostPayment");
-                        //returnParam.Response.Code = 8;
-                        //return returnParam;
+                      
                     }
                 }
                 catch (FaultException ex)
@@ -966,7 +961,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
         public OnlineExchangePlanPaymentResults OnlineMigratePreToPostPayment(string MSISDN, decimal Amount, decimal AdvancedPaymentAmount, decimal DepositAmount, string AbshirOTP, string PPLCode, string CustomerName, bool skipPendingPaymentCheck, bool SaveCard = false, string Alias = "", string CVV = "")
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", Amount }, { "AdvancedPaymentAmount", AdvancedPaymentAmount }, { "DepositAmount", DepositAmount },{ "AbshirOTP", AbshirOTP },{ "PPLCode" , PPLCode }, { "Alias", Alias }, { "CustomerName", CustomerName }, { "CVV", CVV }, { "SaveCard", SaveCard }, { "skipPendingPaymentCheck", skipPendingPaymentCheck } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", Amount }, { "AdvancedPaymentAmount", AdvancedPaymentAmount }, { "DepositAmount", DepositAmount }, { "AbshirOTP", AbshirOTP }, { "PPLCode", PPLCode }, { "Alias", Alias }, { "CustomerName", CustomerName }, { "CVV", CVV }, { "SaveCard", SaveCard }, { "skipPendingPaymentCheck", skipPendingPaymentCheck } };
 
             OnlineExchangePlanPaymentResults returnParam = new OnlineExchangePlanPaymentResults();
             WebAPIResponse faildresponse;
@@ -1082,11 +1077,10 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
                     using (PostPaidPlanOperation opration = new PostPaidPlanOperation())
                     {
 
-                        boolResult = opration.ConfirmOnlineMigratePreToPostPayment(orderId, status, PPLCode, AdvancedPaymentAmount, AbshirOTP,DepositAmount);
+                        boolResult = opration.ConfirmOnlineMigratePreToPostPayment(orderId, status, PPLCode, AdvancedPaymentAmount, AbshirOTP, DepositAmount);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmOnlineMigratePreToPostPayment");
-                        //boolResult.Response.Code = 8;
-                        //return boolResult;
+
                     }
 
                 }
@@ -1233,10 +1227,10 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
 
         [Route("UpgradePlanDetails")]
         [HttpGet]
-        public UpgradePlanDetailsResult UpgradePlanDetails(string currentCode,string nextcode)
+        public UpgradePlanDetailsResult UpgradePlanDetails(string currentCode, string nextcode)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "currentCode", currentCode }, { "nextcode", nextcode }};
+            var param = new Dictionary<string, object> { { "currentCode", currentCode }, { "nextcode", nextcode } };
 
             UpgradePlanDetailsResult returnParam = new UpgradePlanDetailsResult();
             WebAPIResponse faildresponse;
@@ -1312,6 +1306,164 @@ namespace LP.WSC.Micro.PostPaidPlan.API.Controllers
             }
         }
 
+        [Route("MigrationCheckEligibility")]
+        [HttpGet]
+        public MigrationCheckEligibilityResponse MigrationCheckEligibility()
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {};
+
+            MigrationCheckEligibilityResponse returnParam = new MigrationCheckEligibilityResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (PostPaidPlanOperation opration = new PostPaidPlanOperation())
+                    {
+
+                        returnParam = opration.MigrationCheckEligibility();
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "MigrationCheckEligibility");
+
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.IsSuccess)
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                }
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+        [Route("RetryMigrationPreToPost")]
+        [HttpPost]
+        public booleanResult RetryMigrationPreToPost(string MSISDN, decimal amount, decimal AdvancedPaymentAmount, decimal DepositAmount, string AbshirOTP, int PaymentMethodId, string PPLCode)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", amount }, { "AdvancedPaymentAmount", AdvancedPaymentAmount }, { "DepositAmount", DepositAmount }, { "AbshirOTP", AbshirOTP }, { "PaymentMethodId", PaymentMethodId }, { "PPLCode", PPLCode } };
+
+            booleanResult returnParam = new booleanResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (PostPaidPlanOperation opration = new PostPaidPlanOperation())
+                    {
+
+                        returnParam = opration.RetryMigrationPreToPost(MSISDN, amount, AdvancedPaymentAmount, DepositAmount, AbshirOTP, PaymentMethodId, PPLCode);
+
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "RetryMigrationPreToPost");
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
 
     }
 }

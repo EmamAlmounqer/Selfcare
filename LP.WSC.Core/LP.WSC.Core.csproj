@@ -22,7 +22,7 @@
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>TRACE;DEBUG;BuildForWCF</DefineConstants>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>0</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
@@ -1162,6 +1162,9 @@
     <None Include="Service References\TraccarProxy\Service2.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.AuthorizeClientResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1190,6 +1193,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.Requestor.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.UpdateAuthorizeTransactionsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.VoucherClientResponse.datasource">
@@ -1254,6 +1260,8 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.disco" />
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.disco" />
     <None Include="Service References\PromotionService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -1261,8 +1269,6 @@
     <None Include="Service References\PromotionService\configuration.svcinfo" />
     <None Include="Service References\PromotionService\configuration91.svcinfo" />
     <None Include="Service References\PromotionService\PromotionService.disco" />
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs1.disco" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.disco" />
     <None Include="Service References\PlanServices\PlanService.disco" />
     <None Include="Service References\POPlanServices\PlanService1.disco" />
     <None Include="Service References\POPlanServices\Reference.svcmap">

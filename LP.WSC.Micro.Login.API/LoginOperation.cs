@@ -186,6 +186,9 @@ namespace LP.WSC.Micro.Login.API
 
                     }
 
+                    var userNumber = user != null ? db.Booked_Numbers.Where(x => x.IsPrimary == true && x.BookingStatus == 0 && x.RegId == user.ID).FirstOrDefault() : null;
+                    Response.PassportID = userNumber != null ? user?.CustomerEligibililty.PassportID : null;
+                    Response.isoCode = userNumber != null ? user?.CustomerEligibililty.isoCode3 : null;
                     //add this code for checking, if the email  had commited or initial numbers
                     //to avoid infinte loop and prevent code to call registeration more than 1 time
 
@@ -209,6 +212,9 @@ namespace LP.WSC.Micro.Login.API
                 else
                 {
 
+                    var userNumber = user != null ? db.Booked_Numbers.Where(x => x.IsPrimary == true && x.BookingStatus == 0 && x.RegId == user.ID).FirstOrDefault() : null;
+                    Response.PassportID = userNumber != null ? user?.CustomerEligibililty.PassportID : null;
+                    Response.isoCode = userNumber != null ? user?.CustomerEligibililty.isoCode3 : null;
                     if (user.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(user.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.AccessTypeID == 1))))
                     {
 
@@ -415,7 +421,7 @@ namespace LP.WSC.Micro.Login.API
                         }
                         string Activaebookednumber = null;
                         if (user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary == true) != null)
-                            Activaebookednumber = user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber ;
+                            Activaebookednumber = user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber;
                         if (Activaebookednumber != null)
                         {
                             bool ispostpaid = false;
@@ -973,8 +979,8 @@ namespace LP.WSC.Micro.Login.API
             logindata.Profile.UID = GetRegId(Email);
             logindata.SessionID = logindata.ValidationResponse.SessionID;
             logindata.IdNumber = logindata.ValidationResponse.IdNumber;
-
-
+            logindata.Profile.PassportID = logindata.ValidationResponse.PassportID;
+            logindata.Profile.isoCode = logindata.ValidationResponse.isoCode;
 
             string channelId = (string)HttpClientContext.Get("ChannelID") ?? "Web";
             if (logindata.ValidationResponse.loginStatus == LoginStatus.EmailAddressNotVerfied)

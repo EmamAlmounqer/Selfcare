@@ -22,11 +22,11 @@ namespace LP.WSC.Micro.FraudManagement.API.Controllers
         #endregion
         [Route("CheckCustomerWithOTP")]
         [HttpPost]
-        public booleanResult CheckCustomerWithOTP(string MSISDN)
+        public booleanResult CheckCustomerWithOTP(string MSISDN, string FraudType = "")
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "FraudType", FraudType } };
 
 
             booleanResult returnParam = new booleanResult();
@@ -38,7 +38,7 @@ namespace LP.WSC.Micro.FraudManagement.API.Controllers
                 {
                     using (FraudManagmaentoperation opration = new FraudManagmaentoperation())
                     {
-                        returnParam = opration.CheckCustomerWithOTP(MSISDN);
+                        returnParam = opration.CheckCustomerWithOTP(MSISDN, FraudType);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "FMCheckCustomerWithOTP");
                         //returnParam.Response.Code = 8;
@@ -176,7 +176,7 @@ namespace LP.WSC.Micro.FraudManagement.API.Controllers
                 }
             }
         }
-        
+
         [Route("InsertFraud")]
         [APIResponse(-1001, "Data validation error.")]
         [APIResponse(-97, "The session has been logged off or has expired.")]
@@ -209,7 +209,7 @@ namespace LP.WSC.Micro.FraudManagement.API.Controllers
                 {
                     using (FraudManagmaentoperation opration = new FraudManagmaentoperation())
                     {
-                        returnParam = opration.InsertFraud(ReportingMSISDN, ReportedMSISDN, UserName, FraudRequestTypeID,  Notes, OTP);
+                        returnParam = opration.InsertFraud(ReportingMSISDN, ReportedMSISDN, UserName, FraudRequestTypeID, Notes, OTP);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "InsertFraud");
                         //returnParam.Response.Code = 8;

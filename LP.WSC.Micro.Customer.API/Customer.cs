@@ -75,6 +75,8 @@ namespace LP.WSC.Micro.Customer.API
                         {
                             if (item.MSISDN != bookedNumber)
                                 numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
+
+
                         }
                         responseCode = ResponseCode.Success;
                         return numbers;
@@ -96,6 +98,7 @@ namespace LP.WSC.Micro.Customer.API
 
 
         }
+
 
         public TerminatedAccountMSISDNResponse GetTerminatedAccountMSISDN(string email)
         {
@@ -258,6 +261,12 @@ namespace LP.WSC.Micro.Customer.API
 
                     if (registration != null && registration.ProductCode != null)
                     {
+                        var bookedNumber=db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == 3 && x.IsPrimary);
+
+                        if(bookedNumber != null && registration.ProductCode!= bookedNumber.ProductCode)
+                        {
+                            registration.ProductCode = bookedNumber.ProductCode;
+                        }
                         Core.ExternalProductAPIs.Product product = client.GetProductByCode(Convert.ToInt32(registration.ProductCode), out resultCode);
                         System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> ProductFeaturesTree = new List<Core.ExternalProductAPIs.Feature>();
                         ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));

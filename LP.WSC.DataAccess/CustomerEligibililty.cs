@@ -29,6 +29,8 @@ namespace LP.WSC.DataAccess
         public Nullable<bool> IsEligibleForAbsher { get; set; }
         public Nullable<int> MaritalStatus { get; set; }
         public Nullable<int> Gender { get; set; }
+        public string PassportID { get; set; }
+        public string isoCode3 { get; set; }
     
         public virtual CustomerEligibililty CustomerEligibililty1 { get; set; }
         public virtual CustomerEligibililty CustomerEligibililty2 { get; set; }

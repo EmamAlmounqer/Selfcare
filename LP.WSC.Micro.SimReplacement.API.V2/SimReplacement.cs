@@ -73,7 +73,13 @@ namespace LP.WSC.Micro.SimReplacement.API.V2
                 Booked_Numbers booked_numbers = new Booked_Numbers();
                 Registration userDetails = new Registration();
                 Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                VerificationOTP verificationOTP = db.VerificationOTP.FirstOrDefault(x => x.MSISDN == MSISDN && x.ExpiryDate > DateTime.Now && x.Status == 1 && x.Code == otp);
+                if(BookedNumberDetails == null)
+                {
+                    code = -1;
+                    return false;
+                }
+
+                Verification verificationOTP = db.Verification.FirstOrDefault(x => x.RegID == (int)BookedNumberDetails.RegId && x.ExpiryDate > DateTime.Now && x.Status == 1 && x.Code == otp);
 
                 bool IsValidOTP = false;
 

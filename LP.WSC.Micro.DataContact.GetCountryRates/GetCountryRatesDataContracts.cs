@@ -449,6 +449,11 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
         [DataMember]
         public List<GetCountryRatesV4Response> CountriesRates { get; set; }
     }
+    public class GetCountriesForZeroRatesResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<GetCountryForZeroRatesResponse> CountriesRates { get; set; }
+    }
 
 
     [Serializable]
@@ -495,12 +500,36 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
         [DataMember]
         public object[] Translations { set; get; }
     }
-
     [Serializable]
+    [DataContract]
+    public class GetCountryForZeroRatesResponse : ReturnResponse
+    {
+        [DataMember]
+        public string CountryCode { get; set; }
+        [DataMember]
+        public string CountryCodeISO2 { get; set; }
+        [DataMember]
+        public string DialCode { get; set; }
+        [DataMember]
+        public string CountryName { get; set; }
+        [DataMember]
+        public object[] Translations { set; get; }
+
+    }
+
+        [Serializable]
     [DataContract]
     public class CacheModelV4
     {
         public GetCountryRatesV4Response GetCountryRatesResponse { get; set; }
+        public Int32 CacheTimestamp { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CacheModelForZeroRates
+    {
+        public GetCountryForZeroRatesResponse GetCountryWithZeroRatesResponse { get; set; }
         public Int32 CacheTimestamp { get; set; }
     }
 

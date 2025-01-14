@@ -132,6 +132,16 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.PUKCode = ViewPUKcode(number.BookedNumber);
                         numberwithfamilyDetails.eSIMUrl = _eSIMUrl;
                         numberwithfamilyDetails.AvatarName = number.Avatar;
+
+                        SubscribtionData subscribtionDetails = null;
+                        int result = NobillCustomerDetails.GetSubscribtionData(number.BookedNumber, out subscribtionDetails);
+                        if (result == 0)
+                        {
+                            ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                            string accountNumber = subscribtionDetails.account_number;
+                            numberwithfamilyDetails.JoiningDate = Client.GetActivationDateByAccountNo(accountNumber);
+                        }
+                     
                         POPlanServices POClient = new POPlanServices();
                         var POMainProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
                         var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);

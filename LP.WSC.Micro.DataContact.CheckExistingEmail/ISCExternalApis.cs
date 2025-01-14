@@ -108,8 +108,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         booleanResult BlockSIM(string MSISDN, bool block);
-
-
+        [OperationContract]
+        DenominationsResponse GetDenominations(string brand);
 
         /// <summary>
         /// Get registration info
@@ -257,7 +257,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         booleanResult ReplaceNumber(string OldMSISDN, string NewMSISDN,string Email, bool IsPortIn);
         [OperationContract]
         VanityDetailListResponse GetVanityDetails();
-        [OperationContract]
-        DenominationsResponse GetDenominations(string brand);
+        
     }
 }

@@ -57,7 +57,13 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
             using (POPlanServices client = new POPlanServices())
             {
                 ResultCode resultCode;
-                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
+                var productCode = "";
+                using (WSCEntities db = new WSCEntities())
+                {
+                    productCode = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1).ProductCode;
+
+                }
+                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM,int.Parse(productCode), out resultCode);
                 // AvailableService = client.GetServices(new ServiceRequest { /*ProductCode = DefaultProduct,*/ ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RoamingPAYG, eServiceChargingType.InternationalPAYG } }, out resultCode);
             }
 

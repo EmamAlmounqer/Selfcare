@@ -46,7 +46,17 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             using (POPlanServices client = new POPlanServices())
             {
                 ResultCode resultCode;
-                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
+                int? productCode = null;
+                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                {
+                    int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                        productCode = int.Parse(db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ProductCode);
+
+                    }
+                }
+                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM,productCode, out resultCode);
                 //AvailableService = CountriesWithOperators.Select(x => x.PAYGRates).ToList();
             }
             var OutgoingintlCountry = CountriesWithOperators.FirstOrDefault(x => x.CountryCodeISO3 == iso3);
@@ -217,7 +227,17 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             using (POPlanServices client = new POPlanServices())
             {
                 ResultCode resultCode;
-                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
+                int? productCode = null;
+                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                {
+                    int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                        productCode = int.Parse(db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ProductCode);
+
+                    }
+                }
+                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM,productCode, out resultCode);
                 // AvailableService = client.GetServices(new ServiceRequest { /*ProductCode = DefaultProduct,*/ ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RoamingPAYG, eServiceChargingType.InternationalPAYG } }, out resultCode);
             }
 
@@ -491,7 +511,16 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                     using (POPlanServices client = new POPlanServices())
                     {
                         ResultCode resultCode;
-                        allCountries = client.GetCountries(lang, out resultCode);
+                        int? productCode = null;
+                        if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                        {
+                            int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                            productCode = int.Parse(db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ProductCode);
+
+                            
+                        }
+
+                        allCountries = client.GetCountries(lang,productCode, out resultCode);
                     }
                     var iso3 = allCountries.Where(x => x.IncludeInInternationalPack == true).ToList();
                     foreach (var item in iso3)
@@ -564,7 +593,13 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             {
 
                 ResultCode resultCode;
-                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
+                var productCode = "";
+                using (WSCEntities db = new WSCEntities())
+                {
+                    productCode = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1).ProductCode;
+
+                }
+                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM,int.Parse(productCode), out resultCode);
                 AvailableService = client.GetServices(new ServiceRequest { ProductCode = DefaultProduct, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RoamingPAYG } }, out resultCode);
 
             }
@@ -801,8 +836,17 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             using (POPlanServices planServicesclient = new POPlanServices())
             {
                 PredefinedPlanList = planServicesclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = _PackageTypeID, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
+                int? productCode = null;
+                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                {
+                    int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                        productCode = int.Parse(db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ProductCode);
 
-                zones = clientExternal.GetZones(null);
+                    }
+                }
+                zones = clientExternal.GetZones(null,productCode);
 
                 if (PredefinedPlanList != null)
                 {
@@ -908,7 +952,17 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             using (POPlanServices AvailablePlansclient = new POPlanServices())
             {
                 availablePlans = AvailablePlansclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = _PackageTypeID, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
-                zones = clientExternal.GetZones(null);
+                int? productCode = null;
+                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                {
+                    int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                        productCode = int.Parse(db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ProductCode);
+
+                    }
+                }
+                zones = clientExternal.GetZones(null, productCode);
                 var zoneIDsOfCountry = zones.Where(z => z.Countries.Any(y => y.CountryCodeISO3 == CountryCode)).Select(z => z.Id).ToList();
                 availablePlans = availablePlans.Where(p => p.ServiceList.Any(m => zoneIDsOfCountry.Any(z => m.ZoneIds.Contains(z)))).ToList();
                 if (availablePlans != null)
@@ -1113,6 +1167,10 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                     else if (resultCode.ErrorCode == "177")
                     {
                         Results.Response = (new ValidationMsg())[ResponseCode.CustomerhasreachedhislimitfortheinternationalPlan].Result;
+                    }
+                    else if (resultCode.ErrorCode == "098")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.ThisCountryincludedinyourpurchasedRoamingbundle].Result;
                     }
                     else
                     {

@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Runtime.Serialization;
 using LP.WSC.Core.General;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.DataContract.CheckEligibility
 {
@@ -35,6 +36,20 @@ namespace LP.WSC.Micro.DataContract.CheckEligibility
 
     }
 
+    public class Country
+    {
+        public string Name { get; set; }
+        public int Code { get; set; }
+        public string IsoCode { get; set; }
+    }
+
+    public class NationalitiesAPIResponse
+    {
+        public List<Country> CountryList { get; set; }
+        public int ResponseCode { get; set; }
+        public string Message { get; set; }
+    }
+
     [Serializable]
     [DataContract]
     public class ListOfNationalities : ReturnResponse
@@ -43,6 +58,8 @@ namespace LP.WSC.Micro.DataContract.CheckEligibility
         public string Id { set; get; }
         [DataMember]
         public string Nationality { set; get; }
+        [DataMember]
+        public string isoCode { set; get; }
     }
 
     [Serializable]
@@ -187,5 +204,19 @@ namespace LP.WSC.Micro.DataContract.CheckEligibility
 
 
     }
+    [Serializable]
+    [DataContract]
+    public class SIMDeloveryOptionsResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool esim { set; get; }
+        [DataMember]
+        public bool needs_delivery { set; get; }
 
+        [DataMember]
+        public bool visit_store { set; get; }
+        [DataMember]
+        public bool already_have_sim { set; get; }
+
+    }
 }

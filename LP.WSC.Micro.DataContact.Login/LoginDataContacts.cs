@@ -669,6 +669,7 @@ namespace LP.WSC.Micro.DataContact.Login
 
         [DataMember]
         public string IdNumber { get; set; }
+      
         public LoginData()
         {
             ValidationResponse = new RegistrationValidationResponse();
@@ -711,6 +712,10 @@ namespace LP.WSC.Micro.DataContact.Login
         public string SessionID { get; set; }
         [DataMember]
         public string IdNumber { get; set; }
+        [DataMember]
+        public string PassportID { get; set; }
+        [DataMember]
+        public string isoCode { get; set; }
 
     }
     [Serializable]
@@ -837,7 +842,10 @@ namespace LP.WSC.Micro.DataContact.Login
 
         [DataMember]
         public int AccountStatus { get; set; }
-
+        [DataMember]
+        public string PassportID { get; set; }
+        [DataMember]
+        public string isoCode { get; set; }
         public UserProfileData()
             : base()
         {

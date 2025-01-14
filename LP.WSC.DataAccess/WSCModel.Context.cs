@@ -74,7 +74,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomerAdsConsumption> CustomerAdsConsumption { get; set; }
         public virtual DbSet<CustomerAgeRange> CustomerAgeRange { get; set; }
         public virtual DbSet<CustomerDelivaryErrors> CustomerDelivaryErrors { get; set; }
-        public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
         public virtual DbSet<CustomerFlowStatusFlags> CustomerFlowStatusFlags { get; set; }
         public virtual DbSet<CustomerIdUpdate> CustomerIdUpdate { get; set; }
         public virtual DbSet<CustomerPreferencesLogs> CustomerPreferencesLogs { get; set; }
@@ -269,5 +268,10 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CNCounterOfRetry> CNCounterOfRetry { get; set; }
         public virtual DbSet<MaritalStatuses> MaritalStatuses { get; set; }
         public virtual DbSet<Genders> Genders { get; set; }
+        public virtual DbSet<OTPMonitoredProcess> OTPMonitoredProcess { get; set; }
+        public virtual DbSet<SIMDeliveryOption> SIMDeliveryOption { get; set; }
+        public virtual DbSet<SIMDeliveryOptionMapping> SIMDeliveryOptionMapping { get; set; }
+        public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
+        public virtual DbSet<CustomerMigrationDetails> CustomerMigrationDetails { get; set; }
     }
 }

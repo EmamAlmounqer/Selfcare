@@ -1063,6 +1063,13 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public string simType { get; set; }
+        [DataMember]
+        public float DiscountedPriceVATIncl { get; set; }
+
+        [DataMember]
+        public float OriginalPriceVATIncl { get; set; }
+        [DataMember]
+        public float MonthlyNetCostIncl { get; set; }
 
     }
 

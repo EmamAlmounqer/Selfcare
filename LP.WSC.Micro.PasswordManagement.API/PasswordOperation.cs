@@ -185,7 +185,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
             }
             using (var db = new WSCEntities())
             {
-                Registration registration = db.Registration.FirstOrDefault(p => p.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
+                Registration registration = db.Registration/*.OrderByDescending(x=>x.DateTime)*/.FirstOrDefault(p => p.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
                 if (registration != null)
                 {
 
@@ -439,6 +439,10 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         {
                             if ((ValidateOTP != null && ValidateOTP.ExpiryDate > DateTime.Now && ValidateOTP.Status == 1) || (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
                             {
+                                // update status to be used
+                                ValidateOTP.Status = 0;
+                                //db.SaveChanges();
+
                                 HttpClientContext.Add("ResponseCode", "8");
                                 return (new ValidationMsg())[ResponseCode.Success].Result;
                             }
@@ -493,6 +497,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         {
                             if (verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.resetPassword || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode)
                             {
+                                verficationTbl.Status = 0;
                                 verficationTbl.Registration.IsEmailVerified = true;
                                 db.SaveChanges();
                             }
@@ -520,6 +525,8 @@ namespace LP.WSC.Micro.PasswordManagement.API
                             //verficationTbl.Registration.IsEmailVerified = true;
                             //db.SaveChanges();
                             ////}
+                            verficationTblOTP.Status = 0;
+                            db.SaveChanges();
                             HttpClientContext.Add("ResponseCode", "8");
                             return (new ValidationMsg())[ResponseCode.Success].Result;
                         }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.1.132.98/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" />
-  <xs:import schemaLocation="http://10.1.132.98/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.ProductSelector" />
+  <xs:import schemaLocation="http://10.4.25.38/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" />
+  <xs:import schemaLocation="http://10.4.25.38/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.ProductSelector" />
   <xs:element name="GetActiveProducts">
     <xs:complexType>
       <xs:sequence />
@@ -165,6 +165,7 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="language" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="productCode" nillable="true" type="xs:int" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -180,6 +181,7 @@
       <xs:sequence>
         <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceType" type="q17:eServiceType" />
         <xs:element minOccurs="0" name="language" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ProductCode" nillable="true" type="xs:int" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -194,6 +196,7 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="language" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="productCode" nillable="true" type="xs:int" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

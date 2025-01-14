@@ -434,6 +434,7 @@ namespace LP.WSC.Micro.friendManagement
             string Url = deepLinkingGeneration.GetDeepLinking("profile", "Friend OTP", param);
             HttpClientContext.Add("URl_VerificationCode_DP", Url);
             HttpClientContext.Add("VerficationCode", verficationCode);
+            HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
             HttpClientContext.Add("FriendMSISD", FriendMSISDN);
             HttpClientContext.Add("uniqueDeviceId", MSISDN);
             #endregion ---------Generate Deeplink & Notification Parameters----------

@@ -641,7 +641,7 @@ namespace LP.WSC.Micro.ExternalApis
                             POPlanServices POclient = new POPlanServices();
 
                             Core.POPlanServices.PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(saveplan.ProductCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
-                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = "1" });
+                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
 
                             if (evaluateCustomerResponse != null)
                             {
@@ -1839,7 +1839,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                         if (POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(number.ProductCode)))
                         {
-                            Access AccesDetails = db.Access.First(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1);
+                            Access AccesDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1);
                             if (AccesDetails != null)
                             {
                                 var FatherDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == AccesDetails.RegID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary);

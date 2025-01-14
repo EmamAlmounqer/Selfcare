@@ -1,5 +1,7 @@
-﻿using LP.WSC.Core.SendEmailPRTGAndCriticalError;
+﻿using LP.WSC.Core.Logs;
+using LP.WSC.Core.SendEmailPRTGAndCriticalError;
 using LP.WSC.Core.SessionsManagement;
+using LP.WSC.DataContracts;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -13,6 +15,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Web.Http;
+using VMSA.Common.AuditLog;
 namespace LP.WSC.Core.CRMIntegration
 {
     public class CRMWrapper
@@ -44,6 +47,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = client.SendAsync(request).Result;
+                Log("CRM-AddCusomer", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -85,6 +89,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-UpdateCustomer", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -126,6 +131,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-UpdateNewEmail", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -165,6 +171,7 @@ namespace LP.WSC.Core.CRMIntegration
             var JsonObjDMSDocument = JsonConvert.SerializeObject(oAddAccounts);
             request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
             HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+            Log("CRM-AddAccounts", JsonObjDMSDocument, response);
             try
             {
                 if (response.IsSuccessStatusCode)
@@ -206,6 +213,7 @@ namespace LP.WSC.Core.CRMIntegration
                 //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = client.SendAsync(request).Result;
+                Log("CRM-ReadCustomer", "", response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -245,6 +253,7 @@ namespace LP.WSC.Core.CRMIntegration
             request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
             HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+            Log("CRM-DeleteCustomer", JsonObjDMSDocument, response);
             if (response.IsSuccessStatusCode)
             {
                 var result = response.Content.ReadAsStringAsync().Result;
@@ -287,6 +296,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-CreateTroubleTicket", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -328,6 +338,7 @@ namespace LP.WSC.Core.CRMIntegration
                     request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                     HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                    Log("CRM-CRMFlowStatus", JsonObjDMSDocument, response);
                     if (response.IsSuccessStatusCode)
                     {
                         var result = response.Content.ReadAsStringAsync().Result;
@@ -368,6 +379,7 @@ namespace LP.WSC.Core.CRMIntegration
                 //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-OutgoingintlPAYG", "", response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -405,6 +417,7 @@ namespace LP.WSC.Core.CRMIntegration
             //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
             HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+            Log("CRM-RoamingintlPAYG", "", response);
             if (response.IsSuccessStatusCode)
             {
                 var result = response.Content.ReadAsStringAsync().Result;
@@ -446,6 +459,7 @@ namespace LP.WSC.Core.CRMIntegration
                 //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-RoamingDataPlans", "", response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -485,6 +499,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-UpdateSubscription", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -523,6 +538,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-ReactivateCustomer", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -572,6 +588,7 @@ namespace LP.WSC.Core.CRMIntegration
                 //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-GetActivationDetails", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -610,6 +627,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-DeactivateSIM", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -648,6 +666,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-CleanupOnboardingActivation", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -656,17 +675,17 @@ namespace LP.WSC.Core.CRMIntegration
                 else
                 {
                     PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeactivateSIM", "StatusCode: " + response.StatusCode);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation", "StatusCode: " + response.StatusCode);
                 }
                 if (oCleanupOnboardingActivationResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                 {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeactivateSIM", "ErrorCode: " + oCleanupOnboardingActivationResponse.StatusCode + " message: " + oCleanupOnboardingActivationResponse.Status);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation", "ErrorCode: " + oCleanupOnboardingActivationResponse.StatusCode + " message: " + oCleanupOnboardingActivationResponse.Status);
                 }
             }
             catch (Exception ex)
             {
                 PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
-                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeactivateSIM", "ex: " + ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation", "ex: " + ex);
             }
             return oCleanupOnboardingActivationResponse;
         }
@@ -686,6 +705,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-AddTicket", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -725,6 +745,7 @@ namespace LP.WSC.Core.CRMIntegration
                 //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-GetTicketLookups", "", response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -765,6 +786,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-EvaluateCustomer", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -803,6 +825,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-GetContractCreditLimitDetails", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -841,6 +864,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-GetPendingInvoiceDetails", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -866,6 +890,7 @@ namespace LP.WSC.Core.CRMIntegration
 
         public static PaymentAPIResponse PaymentAPI(PaymentAPIRequest Payment)
         {
+            Payment.PaymentChannel = "CustomerApp";
             PaymentAPIResponse oPaymentAPIResponse = new PaymentAPIResponse();
             HttpClient client = new HttpClient(new CRMHandler());
             try
@@ -879,6 +904,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-PaymentAPIResponse", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -917,6 +943,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-UpdateOOBUA", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -955,6 +982,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-DownloadBillInvoice", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -993,6 +1021,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-GetInvoicesList", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -1031,6 +1060,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-GetLastInvoiceUsage", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -1070,6 +1100,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-Reconnect", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -1109,6 +1140,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-Suspend", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -1147,6 +1179,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-GetFullOutstandingAmount", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -1185,6 +1218,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-GetDowngradeDetails", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -1223,6 +1257,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-CancelDowngrade", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -1261,6 +1296,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-MigratePostToPre", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -1299,6 +1335,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-ExchangePricePlan", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -1337,6 +1374,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-GetSubscriptionDataByMSISDN", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -1375,6 +1413,7 @@ namespace LP.WSC.Core.CRMIntegration
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
                 HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-MigratePreToPost", JsonObjDMSDocument, response);
                 if (response.IsSuccessStatusCode)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
@@ -1396,6 +1435,55 @@ namespace LP.WSC.Core.CRMIntegration
                 LP.WSC.Core.Logs.Logs.IntegrationError("CRM-MigratePreToPost", "ex: " + ex);
             }
             return oMigrateResponse;
+        }
+        private static async void Log(string _methodName,string Request, HttpResponseMessage response)
+        {
+            try
+            {
+                string message = "";
+                if (response.Content != null)
+                {
+                    var responseMessage = new
+                    {
+                        IsSuccessStatusCode = response.IsSuccessStatusCode,
+                        StatusCode = response.StatusCode,
+                        Result = response.Content.ReadAsStringAsync().Result
+                    };
+
+                    message = JsonConvert.SerializeObject(responseMessage);
+                }
+                else
+                {
+                    var responseMessage = new
+                    {
+                        IsSuccessStatusCode = response.IsSuccessStatusCode,
+                        StatusCode = response.StatusCode,
+                        Result = response.ReasonPhrase
+                    };
+
+                    message = JsonConvert.SerializeObject(responseMessage);
+                }
+                using (LogsEntities db = new LogsEntities())
+                {
+                    Log LogObj = new Log();
+                    LogObj.Channel = (string)HttpClientContext.Get("ChannelID") ?? "";
+                    LogObj.DateTime = DateTime.Now;
+                    LogObj.Server = System.Environment.MachineName;
+                    LogObj.SessionID = (string)HttpClientContext.Get("SessionId") ?? "";
+                    LogObj.RegID = Utilites.CommonUtilites.getRegId();
+                    LogObj.Source = _methodName;
+                    LogObj.Message = "";
+                    LogObj.Details = Request;
+                    LogObj.Type = LogsType.Information.ToString();
+                    LogObj.Data = !string.IsNullOrEmpty(message) ? message : "";
+                    db.Log.Add(LogObj);
+                    db.SaveChanges();
+                }
+            }
+            catch
+            {
+
+            }
         }
     }
 

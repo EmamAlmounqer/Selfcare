@@ -213,7 +213,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
 
 
 
-                Registration registration = db.Registration.FirstOrDefault(p => p.Email.Equals(_MSISDNOrEmail, StringComparison.CurrentCultureIgnoreCase));
+                Registration registration = db.Registration.OrderByDescending(x=>x.DateTime).FirstOrDefault(p => p.Email.Equals(_MSISDNOrEmail, StringComparison.CurrentCultureIgnoreCase));
                 if (registration != null)
                 {
                     if (string.IsNullOrWhiteSpace(code))
@@ -769,6 +769,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     {
                         //NotificationEngine notification = new NotificationEngine();
                         HttpClientContext.Add("ResponseCode", "OTP");
+                        HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
                         HttpClientContext.Add("uniqueDeviceId", PrimaryNumber.BookedNumber);
                         HttpClientContext.Add("VerficationCode", verficationCode);
                         //HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));

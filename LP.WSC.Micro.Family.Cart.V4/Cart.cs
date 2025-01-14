@@ -179,6 +179,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     bool IsEsim = context.ESimDetails.Any(x => x.IsESIM == true && x.BookedNumberID == number.ID && x.IsValid == true);
                     bookedNumber.SimPrice = isPaid ? 0 : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);
                     if (IsEsim) bookedNumber.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]);
+               
                     bookedNumber.IsEsim = IsEsim;
                     bookedNumber.MSISDN = number.BookedNumber;
                     bookedNumber.BookingCode = number.NumberBookingCode;
@@ -231,21 +232,21 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         }
                         else
                         {
-                            bookedNumber.total = bookedNumber.NumberDiscountedPrice + bookedNumber.DevicePrice + 0;
-                            bookedNumber.totalWithoutDisc = bookedNumber.NumberPrice + bookedNumber.DevicePrice + 0;
+                            bookedNumber.total = bookedNumber.NumberDiscountedPrice + bookedNumber.DevicePrice + bookedNumber.SimPrice;
+                            bookedNumber.totalWithoutDisc = bookedNumber.NumberPrice + bookedNumber.DevicePrice + bookedNumber.SimPrice;
                         }
 
 
                     }
-                    DateTime ModifyBookingExpiryDate = (DateTime)number.BookingExpiryDate;
-                    ModifyBookingExpiryDate = Intervalfun(AddOnExpiryDate, (DateTime)number.BookingExpiryDate);
-                    if (number.BookingExpiryDate > DateTime.Now && ModifyBookingExpiryDate > DateTime.Now)
-                    {
-                        var dbExpiryDateFornumbers = context.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == number.BookedNumber && x.ReservationStatus == 1 && x.ID == number.ID);
+                    //DateTime ModifyBookingExpiryDate = (DateTime)number.BookingExpiryDate;
+                    //ModifyBookingExpiryDate = Intervalfun(AddOnExpiryDate, (DateTime)number.BookingExpiryDate);
+                    //if (number.BookingExpiryDate > DateTime.Now && ModifyBookingExpiryDate > DateTime.Now)
+                    //{
+                    //    var dbExpiryDateFornumbers = context.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == number.BookedNumber && x.ReservationStatus == 1 && x.ID == number.ID);
 
-                        dbExpiryDateFornumbers.BookingExpiryDate = ModifyBookingExpiryDate;
-                        context.SaveChanges();
-                    }
+                    //    dbExpiryDateFornumbers.BookingExpiryDate = ModifyBookingExpiryDate;
+                    //    context.SaveChanges();
+                    //}
                     response.Add(bookedNumber);
                 }
             }

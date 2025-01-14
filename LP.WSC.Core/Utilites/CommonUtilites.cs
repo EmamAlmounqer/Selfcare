@@ -21,6 +21,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
 using System.Data.Entity;
+using System.Data.Entity.Core.Metadata.Edm;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Globalization;
@@ -78,6 +79,8 @@ namespace LP.WSC.Core.Utilites
         private static string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
         private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
 
+        private static string NotificationProductCodeKey = ConfigurationManager.AppSettings["NotificationProductCodeKey"] ?? "ProductCode";
+        private static string NotificationProductCode = ConfigurationManager.AppSettings["NotificationProductCode"] ?? "1";
         private static string NotificationBrandKey = ConfigurationManager.AppSettings["NotificationBrandKey"] ?? "Tenant";
         private static string NotificationSystemKey = ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
         private static int NumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings["NumberOfRetries"]);
@@ -2234,7 +2237,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.IsMnp:
                                 if (SimActivated == true)
                                     break;
-                                else if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial /*&& x.BookingExpiryDate >= DateTime.Now*/ || x.ReservationStatus == (int)ReservationType.commit || (x.ReservationStatus == (int)ReservationType.cancel && !x.IsHidden)) && x.IsMNP == true))
+                                else if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial /*&& x.BookingExpiryDate >= DateTime.Now*/ || x.ReservationStatus == (int)ReservationType.commit /*|| (x.ReservationStatus == (int)ReservationType.cancel && !x.IsHidden)*/) && x.IsMNP == true))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2269,6 +2272,22 @@ namespace LP.WSC.Core.Utilites
                             //    //else
                             //    flowStatusFlags.Add(item.FlagsName, false);
                             //    break;
+
+                            case (int)FlowStatusFlags.Show_Cancel_button:
+                                if (SimActivated == true)
+                                    break;
+                                else if (db.UserSelectedPlan.Any(x => x.RegId == RegId && (x.IsPlanPaid == false && (x.ServicePaymentId == 0 || x.ServicePaymentId == null))))
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                }
+                                else if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0 && p.ServicePaymentId == null))
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, true);
+
+                                }
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
 
                             case (int)FlowStatusFlags.HasPromoCode:
                                 if (db.PromoForLater.Any(p => p.RegID == RegId))
@@ -2478,6 +2497,34 @@ namespace LP.WSC.Core.Utilites
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
+                            case (int)FlowStatusFlags.MigrationPaymentDone:
+                                var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == 3 && p.IsPrimary == true && p.BookingStatus == 1);
+                                if (bookedNumber != null)
+                                {
+                                    var ServicePayment = db.ServicePayment.Where(x => x.RegId == RegId && x.MSISDN== bookedNumber.BookedNumber && x.ServiceId == (int)Services.subscribBilling).OrderByDescending(x => x.ID).FirstOrDefault();
+                                    if (ServicePayment != null && ServicePayment.PaymentTransactionId != null)
+                                    {
+                                        PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+                                        var result = paymentGateWayAPIs.CheckPaymentStatus((int)ServicePayment.PaymentTransactionId);
+                                        if (result.PaymentStatus == wsPaymentGateWay.PaymentStatus.PaymentConfirmed)
+                                        {
+                                            flowStatusFlags.Add(item.FlagsName, true);
+                                        }
+                                        else
+                                        {
+                                            flowStatusFlags.Add(item.FlagsName, false);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                    }
                                 }
                                 else
                                 {
@@ -2744,12 +2791,13 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.IsFamilyPlanSelected:
                                 if (AgeRange != null)
                                 {
-                                    if (existAgeRange?.Booked_Numbers?.ReservationStatus ==3 && existAgeRange?.Booked_Numbers?.BookingStatus == 1) 
+                                    if (existAgeRange?.Booked_Numbers?.ReservationStatus == 3 && existAgeRange?.Booked_Numbers?.BookingStatus == 1)
                                     {
                                         flowStatusFlags.Add(item.FlagsName, false);
                                     }
                                     else
-                                    { if (AgeRange.MainRegId != AgeRange.SubRegId)
+                                    {
+                                        if (AgeRange.MainRegId != AgeRange.SubRegId)
                                         {
                                             if (db.UserSelectedPlan.Any(x => x.RegId == AgeRange.SubRegId))
                                             {
@@ -2787,7 +2835,8 @@ namespace LP.WSC.Core.Utilites
                                                 flowStatusFlags.Add(item.FlagsName, false);
                                             }
                                         }
-                                    } }
+                                    }
+                                }
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
@@ -3398,6 +3447,12 @@ namespace LP.WSC.Core.Utilites
                 Brand = HttpClientContext.Get("Virgin-Brand");
             }
             else Brand = NotificationBrandVirgin;
+            string ProductCode = string.Empty;
+            if (HttpClientContext.Get("ProductCode") != null && HttpClientContext.Get("ProductCode") != "")
+            {
+                ProductCode = HttpClientContext.Get("ProductCode");
+            }
+            else ProductCode = NotificationProductCode;
 
             var dateTime = DateTime.Now;
             string CorrelationId = "WSC-" + Guid.NewGuid().ToString();
@@ -3430,6 +3485,7 @@ namespace LP.WSC.Core.Utilites
                         }
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
                         client.DefaultRequestHeaders.Add(NotificationBrandKey, Brand);
+                        client.DefaultRequestHeaders.Add(NotificationProductCodeKey, ProductCode);
                         client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
                         neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl + "?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
@@ -4057,7 +4113,10 @@ namespace LP.WSC.Core.Utilites
         is_not_eligible_for_postpaid = 84,
         [EnumMember]
         is_SEMA_data_updated = 85,
-
+        [EnumMember]
+        Show_Cancel_button = 86,
+        [EnumMember]
+        MigrationPaymentDone=87
     }
     public enum ScannedDocumentPageID
     {
@@ -4682,7 +4741,47 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         ResetPasswordOTP = 8,
         [EnumMember]
-        ActivationOTP = 9
+        ActivationOTP = 9,
+        [EnumMember]
+        MNP = 10,
+        [EnumMember]
+        CreatePassword = 11,
+        [EnumMember]
+        SIMDeactivation = 12,
+        [EnumMember]
+        FamilyMNP = 13,
+        [EnumMember]
+        AddFriend = 14,
+        [EnumMember]
+        InternationalCreditTransfer = 15,
+        [EnumMember]
+        SIMEligibility = 16,
+        [EnumMember]
+        SimReplacement = 17,
+        [EnumMember]
+        SignupUserContact = 18,
+        [EnumMember]
+        ChangePlan = 19,
+        [EnumMember]
+        SetEmailAndPassword = 20,
+        [EnumMember]
+        TwoFactorAuthentication = 21,
+        [EnumMember]
+        NumberSwitcher = 22,
+        [EnumMember]
+        Family = 23,
+        [EnumMember]
+        Complaints = 24,
+        [EnumMember]
+        RegisterToSC = 25,
+        [EnumMember]
+        SwitchSimReplacement = 26,
+        [EnumMember]
+        CreditLimit = 27,
+        [EnumMember]
+        MigrateToPostpaid = 28,
+        [EnumMember]
+        ChangePostPaidPlan = 29,
     }
 
     [Serializable]
@@ -4806,8 +4905,8 @@ namespace LP.WSC.Core.Utilites
         IncreaseCreditLimit = 7,
         [Description("VerifyCC")]
         VerifyCC = 8,
-        [Description("INCREASE_CREDIT_LIMIT")]
-        INCREASE_CREDIT_LIMIT = 9,
+        [Description("ExchangePricePlan")]
+        ExchangePricePlan = 9,
         [Description("WalletRecharge")]
         TOPUP = 10,
         [Description("PlanSubscription")]

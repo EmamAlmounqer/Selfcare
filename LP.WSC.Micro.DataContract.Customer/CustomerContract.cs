@@ -264,6 +264,9 @@ namespace LP.WSC.Micro.DataContract.Customer
         [DataMember]
         public bool Is5G { get; set; }
 
+        [DataMember]
+        public string JoiningDate { get; set; }
+
     }
 
     [Serializable]
@@ -319,5 +322,27 @@ namespace LP.WSC.Micro.DataContract.Customer
     {
 
 
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class UpdateLangResponse : ReturnResponse
+    {
+
+
+    }
+
+
+
+    [Serializable]
+    [DataContract]
+    public class MigrationProductCodeResponse : ReturnResponse
+    {
+        [DataMember]
+        public string PreviousProductCode { get; set; }
+
+        [DataMember]
+        public string NewProductCode { get; set; }
     }
 }

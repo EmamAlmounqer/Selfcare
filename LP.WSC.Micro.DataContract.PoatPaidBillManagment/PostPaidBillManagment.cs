@@ -53,6 +53,24 @@ namespace LP.WSC.Micro.DataContract.PostPaidBillManagment
 
 
 
+        [DataMember]
+        public double PreviousBalance { get; set; }
+
+        [DataMember]
+        public string OptimaPplCode { get; set; }
+
+        [DataMember]
+        public string OptimaPplName { get; set; }
+
+        [DataMember]
+        public double ReceivedPayment { get; set; }
+
+        [DataMember]
+        public string FromDate { get; set; }
+
+        [DataMember]
+        public string ToDate { get; set; }
+
 
     }
 

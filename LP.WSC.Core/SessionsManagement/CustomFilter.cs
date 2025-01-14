@@ -39,6 +39,8 @@ namespace LP.WSC.Core.SessionsManagement
         private string NotificationBrandKey = ConfigurationManager.AppSettings["NotificationBrandKey"] ?? "Tenant";
         private string NotificationSystemKey = ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
 
+        private string NotificationProductCodeKey = ConfigurationManager.AppSettings["NotificationProductCodeKey"] ?? "ProductCode";
+        private string NotificationProductCode = ConfigurationManager.AppSettings["NotificationProductCode"] ?? "1";
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {
             CallContext.FreeNamedDataSlot("APISessionId");
@@ -358,7 +360,7 @@ namespace LP.WSC.Core.SessionsManagement
 
 
             }
-            else if (MethodName.ToLower() == "login" || MethodName.ToLower() == "sociallogin" || MethodName.ToLower() == "sendresetpasswordemail" || MethodName.ToLower() == "loginbydeviceid" || MethodName.ToLower() == "deviceid" || MethodName.ToLower() == "validatemsisdn" || MethodName.ToLower() == "onlineoneoff" || MethodName.ToLower() == "onlineoneoffconfirmation" || MethodName.ToLower() == "checkcustomerwithotp" || MethodName.ToLower() == "verifyotp" || MethodName.ToLower() == "submitticket" || MethodName.ToLower() == "getcategoires" || MethodName.ToLower() == "deactivationrequestotpforweb" || MethodName.ToLower() == "PendingInvoiceDetails"|| MethodName.ToLower() == "InvoicesList".ToLower() || MethodName.ToLower() == "LastInvoiceUsage".ToLower() || MethodName.ToLower() == "OnlineBillPaymentApplePayForWeb".ToLower() || MethodName.ToLower() == "OnlineBillPaymentForWeb".ToLower() || MethodName.ToLower() == "BillPaymentConfirmationForWeb".ToLower() ||   MethodName.ToLower() == "SuspendReasons".ToLower() ||   MethodName.ToLower() == "checkMSISDNType".ToLower() ||   MethodName.ToLower() == "UpgradePlanDetails".ToLower())
+            else if (MethodName.ToLower() == "login" || MethodName.ToLower() == "sociallogin" || MethodName.ToLower() == "sendresetpasswordemail" || MethodName.ToLower() == "loginbydeviceid" || MethodName.ToLower() == "deviceid" || MethodName.ToLower() == "validatemsisdn" || MethodName.ToLower() == "onlineoneoff" || MethodName.ToLower() == "onlineoneoffconfirmation" || MethodName.ToLower() == "checkcustomerwithotp" || MethodName.ToLower() == "verifyotp" || MethodName.ToLower() == "submitticket" || MethodName.ToLower() == "getcategoires" || MethodName.ToLower() == "deactivationrequestotpforweb" || MethodName.ToLower() == "PendingInvoiceDetails"|| MethodName.ToLower() == "InvoicesList".ToLower() || MethodName.ToLower() == "LastInvoiceUsage".ToLower() || MethodName.ToLower() == "OnlineBillPaymentApplePayForWeb".ToLower() || MethodName.ToLower() == "OnlineBillPaymentForWeb".ToLower() || MethodName.ToLower() == "BillPaymentConfirmationForWeb".ToLower() ||   MethodName.ToLower() == "SuspendReasons".ToLower() ||   MethodName.ToLower() == "checkMSISDNType".ToLower() ||   MethodName.ToLower() == "UpgradePlanDetails".ToLower() ||   MethodName.ToLower() == "PostPaidTerminationTicket".ToLower() || MethodName.ToLower() == "CountriesRates".ToLower())
             {
                 if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                     HttpClientContext.Add("APISessionId", Guid.NewGuid().ToString());
@@ -392,7 +394,11 @@ namespace LP.WSC.Core.SessionsManagement
             {
                 HttpClientContext.Add("Virgin-Brand", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Brand").Value.FirstOrDefault());
             }
-            
+
+            if (filterContext.Request.Headers.Contains("ProductCode"))
+            {
+                HttpClientContext.Add("ProductCode", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "ProductCode").Value.FirstOrDefault());
+            }
             if (filterContext.Request.Headers.Contains("Virgin-Process"))
             {
                 HttpClientContext.Add("Virgin-Process", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Process").Value.FirstOrDefault());
@@ -588,6 +594,8 @@ namespace LP.WSC.Core.SessionsManagement
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("PromoRedeem"));
 
 
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("ExpiryInMin")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "ExpiryInMin", Value = HttpClientContext.Get("ExpiryInMin") });
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("VanityLevelId")))
                         postEventData.EventParam.Add(new EventParam() { Name = "VanityLevelId", Value = HttpClientContext.Get("VanityLevelId") });
@@ -622,27 +630,32 @@ namespace LP.WSC.Core.SessionsManagement
                     {
                         Brand = HttpClientContext.Get("Virgin-Brand");
                     }
-
+                    string ProductCode = NotificationProductCode;
+                    if (HttpClientContext.Get("ProductCode") != null && HttpClientContext.Get("ProductCode") != "")
+                    {
+                        ProductCode = HttpClientContext.Get("ProductCode");
+                    }
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("iscreditcardskipped")) || operationName != "")
                     {
                         if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULETIME")))
                         {
-                            CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode, Brand).GetAwaiter().GetResult();
+                            CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode, Brand, ProductCode:ProductCode).GetAwaiter().GetResult();
                             postEventData.EventParam.Add(new EventParam() { Name = "SCHEDULETIME", Value = HttpClientContext.Get("SCHEDULETIME") });
-                            Task.Run(async () => await CallNotification(ControllerName + operationName, postEventData, uniqueDeviceId, ResponseCode, Brand));
+                            Task.Run(async () => await CallNotification(ControllerName + operationName, postEventData, uniqueDeviceId, ResponseCode, Brand, ProductCode: ProductCode));
                         }
                         else
                         {
-                            Task.Run(async () => await CallNotification(ControllerName + operationName, postEventData, uniqueDeviceId, ResponseCode, Brand));
+                            Task.Run(async () => await CallNotification(ControllerName + operationName, postEventData, uniqueDeviceId, ResponseCode, Brand, ProductCode:ProductCode));
                         }
                     }
                 }
             }
         }
 
-        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", string Brand = "", int systemCallerId = 1)
+        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", string Brand = "", int systemCallerId = 1,string ProductCode="")
         {
             if (string.IsNullOrEmpty(Brand)) { Brand = NotificationBrandVirgin; }
+            if (string.IsNullOrEmpty(ProductCode)) { ProductCode = NotificationProductCode; }
             var dateTime = DateTime.Now;
             string CorrelationId = "WSC-" + Guid.NewGuid().ToString();
             using (WSCEntities db = new WSCEntities())
@@ -687,6 +700,7 @@ namespace LP.WSC.Core.SessionsManagement
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
 
                         client.DefaultRequestHeaders.Add(NotificationBrandKey, Brand);
+                        client.DefaultRequestHeaders.Add(NotificationProductCodeKey, ProductCode);
                         client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
 
                         neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);

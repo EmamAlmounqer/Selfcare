@@ -161,6 +161,17 @@ namespace LP.WSC.NobillCommunicator
             return result;
         }
 
+        public static bool GetCustomerServicesList(string msisdn, out string[] customerServices, out int returnValue)
+        {
+            bool result = false;
+            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            {
+                serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
+                result = serviceInstance.GetCustomerServicesList(msisdn, out customerServices, out returnValue);
+            }
+            return result;
+        }
+
         public static int GetSubscribtionData(string MSISDN, out SubscribtionData subscribtionDataDetails)
         {
             int result = -1;
@@ -523,6 +534,8 @@ namespace LP.WSC.NobillCommunicator
             }
             return result;
         }
+
+      
 
         public static int CallUnBarring(string MSISDN, string csName, BarringType barringType, string numberOrGroup)
         {

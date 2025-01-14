@@ -39,6 +39,7 @@ namespace LP.WSC.Core.CRMIntegration
     public class AddCustomerResponse
     {
         public int StatusCode { get; set; }
+        public int CRMResponseCode { get; set; }
         public string Status { get; set; }
         public CustomerData Data { get; set; }
         public AddCustomerResponse()
@@ -606,10 +607,10 @@ namespace LP.WSC.Core.CRMIntegration
         public string MSISDN { get; set; }
 
         [DataMember]
-        public string TransactionType { get; set; }
+        public int TransactionType { get; set; }
 
         [DataMember]
-        public int IdType { get; set; }
+        public string IdType { get; set; }
 
         [DataMember]
         public string FirstName { get; set; }
@@ -707,6 +708,24 @@ namespace LP.WSC.Core.CRMIntegration
 
         [DataMember]
         public decimal UsageSubFee { get; set; }
+
+        [DataMember]
+        public double PreviousBalance { get; set; }
+
+        [DataMember]
+        public string OptimaPplCode { get; set; }
+
+        [DataMember]
+        public string OptimaPplName { get; set; }
+
+        [DataMember]
+        public double ReceivedPayment { get; set; }
+
+        [DataMember]
+        public string FromDate { get; set; }
+
+        [DataMember]
+        public string ToDate { get; set; }
     }
 
     [DataContract]
@@ -727,6 +746,8 @@ namespace LP.WSC.Core.CRMIntegration
         public string ContactNo { get; set; }
         public int PaymentMethod { get; set; }
         public string ReceiptNumber { get; set; }
+        public string PaymentChannel { get; set; }
+
     }
 
     public class PaymentAPIResponse

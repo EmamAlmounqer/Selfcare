@@ -25,6 +25,6 @@ namespace LP.WSC.DataAccess
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<PaymentTransaction> PaymentTransaction { get; set; }
+        public virtual DbSet<PaymentTransaction> PaymentTransactions { get; set; }
     }
 }

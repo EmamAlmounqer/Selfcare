@@ -21,6 +21,7 @@ using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using RestSharp;
+using System.Text;
 
 namespace LP.WSC.Micro.TWT.API
 {
@@ -28,7 +29,9 @@ namespace LP.WSC.Micro.TWT.API
     {
 
         private static string _baseAddress = ConfigurationManager.AppSettings["TWTBaseAddress"];
+        private static string TWTUserNameAndPassword = ConfigurationManager.AppSettings["TWTUserNameAndPassword"];
 
+        
         public GetWPUrlResponse GetTWTWebUrl(string msisdn)
         {
             GetWPUrlResponse oGetWPUrlResponse = new GetWPUrlResponse();
@@ -49,15 +52,15 @@ namespace LP.WSC.Micro.TWT.API
                 var client = new RestClient($"{_baseAddress}api/v1/twt/getWPUrl");
                 var request = new RestRequest(Method.POST);
                 request.AddHeader("Content-Type", "application/json");
-                request.AddJsonBody(oGetWPUrlRequest);
+                request.AddHeader("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(TWTUserNameAndPassword))); request.AddJsonBody(oGetWPUrlRequest);
                 //request.AddParameter(JsonConvert.SerializeObject(oGetWPUrlRequest), ParameterType.RequestBody);
                 IRestResponse response = client.Execute(request);
                 if (response.StatusCode == HttpStatusCode.OK)
                 {
-                    GetWPUrl oGetWPUrl = JsonConvert.DeserializeObject<GetWPUrl>(response.Content);
-                    if (oGetWPUrl != null && oGetWPUrl.statusCode == 0)
+                    var statusCode = JsonConvert.DeserializeObject<dynamic>(response.Content).statusCode;
+                    if(statusCode == 0)
                     {
-                        oGetWPUrlResponse.webviewUrl = oGetWPUrl.webviewUrl;
+                        oGetWPUrlResponse.webviewUrl = JsonConvert.DeserializeObject<dynamic>(response.Content).webviewUrl;
                         oGetWPUrlResponse.Response = new ValidationMsg()[ResponseCode.Success].Result;
                         return oGetWPUrlResponse;
                     }

@@ -162,6 +162,10 @@
       <Project>{7337e429-add9-4a12-832b-701517674479}</Project>
       <Name>LP.WSC.Micro.NBO.ConfirmDelivery.API</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.CreditLimitManagment.API\LP.WSC.Micro.CreditLimitManagment.API.csproj">
+      <Project>{9ec866b4-4d7b-45d0-8565-72863e3a59e1}</Project>
+      <Name>LP.WSC.Micro.CreditLimitManagment.API</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.PaymentManagement\LP.WSC.Micro.DataContract.PaymentManagement.csproj">
       <Project>{810f1d69-2065-464a-aff1-dfeda1455ae9}</Project>
       <Name>LP.WSC.Micro.DataContract.PaymentManagement</Name>
@@ -193,6 +197,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.RegisterCCWVerify.API\LP.WSC.Micro.RegisterCCWVerify.API.csproj">
       <Project>{3b0d9647-0ff7-473b-8df4-a986747c6f8d}</Project>
       <Name>LP.WSC.Micro.RegisterCCWVerify.API</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PoatPaidBillManagment\LP.WSC.Micro.PostPaidBillManagment.API.csproj">
+      <Project>{83a3944d-5bf8-4d31-9f01-1dcc1af0616b}</Project>
+      <Name>LP.WSC.Micro.PostPaidBillManagment.API</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>

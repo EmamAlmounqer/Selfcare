@@ -19,12 +19,12 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
             do
             {
                 char firstChar = GenerateRandomChar("1-9a-zA-Z");
-                string middlePart = GenerateRandomString(0, 40);
+                string middlePart = GenerateRandomString(0, 39);
                 char lastChar = GenerateRandomChar("0-9a-zA-Z");
 
                 result = firstChar + middlePart + lastChar;
             }
-            while (!regex.IsMatch(result)|| result.Length<8);
+            while (!regex.IsMatch(result)|| result.Length<8 || result.Length >40);
 
             return result;
         }

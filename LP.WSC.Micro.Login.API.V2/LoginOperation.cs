@@ -821,6 +821,11 @@ namespace LP.WSC.Micro.Login.API.V2
                             logindata.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
                             return logindata;
                         }
+                        if (registrationID == -2)
+                        {
+                            logindata.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                            return logindata;
+                        }
                     }
                     else
                     {
@@ -866,6 +871,13 @@ namespace LP.WSC.Micro.Login.API.V2
             if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || AddCusomer.Data.ContactId == null || AddCusomer.Data.AccountNo == null)
             {
                 LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in SocialRegistration  , Email=" + SocialLoginResult.email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                //========= return when Email is already used by another customer
+                if (AddCusomer.CRMResponseCode == 1)
+                {
+                    return -2;
+                }
+                //========= return when Email is already used by another customer
+
                 return -1;
             }
             if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))

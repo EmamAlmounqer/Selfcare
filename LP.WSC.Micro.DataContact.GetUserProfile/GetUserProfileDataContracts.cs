@@ -945,6 +945,10 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public string OwnerName { get; set; }
         [DataMember]
         public string OwnerEmail { get; set; }
+        [DataMember]
+        public string PassportID { get; set; }
+        [DataMember]
+        public string isoCode { get; set; }
     }
 
 

@@ -5,6 +5,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.MGM;
 using LP.WSC.NobillCommunicator;
+using LP.WSC.NobillCommunicator.NumberManagementCalls;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System;
 using System.Collections.Generic;
@@ -454,7 +455,7 @@ namespace LP.WSC.Micro.MGM.API
             int regId = 0;
             int productCode = 0;
             List<LP.WSC.DataAccess.PlanType> plantypes = null;
-
+            Booked_Numbers number = new Booked_Numbers();
             using (WSCEntities db = new WSCEntities())
             {
                 try
@@ -475,7 +476,7 @@ namespace LP.WSC.Micro.MGM.API
                     return Result;
                 }
 
-                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
+                 number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
                                                                                 && x.BookedNumber == MSISDN
                                                                                 && x.ReservationStatus == (int)ReservationType.commit);
                 if (number == null)
@@ -530,7 +531,7 @@ namespace LP.WSC.Micro.MGM.API
                         Services = POclient.GetServices(new ServiceRequest { ServiceIds = ListIDs, ProductCode = POclient.GetProductCode(regId) }, out resultCode);
 
                         ResultCode ResultCode;
-                        var CountriesWithOperators = POclient.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out ResultCode);
+                        var CountriesWithOperators = POclient.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, int.Parse(number.ProductCode), out ResultCode);
                         foreach (var availableService in Services)
                         {
                             availablePacks pack = new availablePacks();

@@ -4559,6 +4559,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
                     request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
                     request.AddHeader("Virgin-Device-Id", DeviceID);
+                    request.AddParameter("deliveryMethod", "", ParameterType.QueryString);
 
                     response = client.Execute(request);
                     var summaryResponse = JsonConvert.DeserializeObject<ConfirmationResponse>(response.Content);

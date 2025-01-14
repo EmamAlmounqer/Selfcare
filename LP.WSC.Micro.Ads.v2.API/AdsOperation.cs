@@ -15,6 +15,9 @@ using System.ServiceModel;
 using System.ServiceModel.Channels;
 using LP.WSC.Micro.Ads.v2.API.PromotionService;
 using Microsoft.Ajax.Utilities;
+using RestSharp;
+using System.Net;
+using System.Text;
 
 namespace LP.WSC.Micro.Ads.v2.API
 {
@@ -25,10 +28,13 @@ namespace LP.WSC.Micro.Ads.v2.API
         private static bool IsKuwait = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKuwait"]);
 
         private static bool AllowedPreprodEvent = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedPreprodEvent"]);
+        private static bool IsDynamicTWT = Convert.ToBoolean(ConfigurationManager.AppSettings["IsDynamicTWT"] ?? "false");
+        private static string _TWTbaseAddress = ConfigurationManager.AppSettings["TWTbaseAddress"] ?? "";
+        private static string TWTUserNameAndPassword = ConfigurationManager.AppSettings["TWTUserNameAndPassword"] ?? "";
         private List<string> productcategoryfor5G = (System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"]).ToStringList() ?? null;
-        private List<int> FiveGPromoIDs = (System.Configuration.ConfigurationManager.AppSettings["5GPromoIDs"]).ToIntegerList() ;
+        private List<int> FiveGPromoIDs = (System.Configuration.ConfigurationManager.AppSettings["5GPromoIDs"]).ToIntegerList();
         private List<string> postpaidproducts = (System.Configuration.ConfigurationManager.AppSettings["postpaidproducts"]).ToStringList() ?? null;
-        private bool AllowMultipleRedeemed = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["AllowMultipleRedeemed"]??"false");
+        private bool AllowMultipleRedeemed = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["AllowMultipleRedeemed"] ?? "false");
 
         public DismissAdSResponse Dismiss(string MSISDN, int UID)
         {
@@ -340,12 +346,14 @@ namespace LP.WSC.Micro.Ads.v2.API
                 if (ads != null && ads.Count >= 1)
                 {
 
-                    var customerAgeRangeSubRegIds = db.CustomerAgeRange.Where(x => x.MainRegId == RegId).Select(x=>x.SubRegId).ToList();
+                    var customerAgeRangeSubRegIds = db.CustomerAgeRange.Where(x => x.MainRegId == RegId).Select(x => x.SubRegId).ToList();
                     var PromoCodeIDs = db.RedeemedPromotion.Where(x => customerAgeRangeSubRegIds.Contains(x.RegID)).Select(p => p.PromoCodeID).ToList();
                     var HavePromocode = db.PromoCode.Where(x => PromoCodeIDs.Contains(x.ID)).Any(p => FiveGPromoIDs.Contains(p.PromoID));
-                    
+
                     foreach (PromotionalAds ad in ads)
                     {
+                        //if (ad.Action == "TWT" && IsDynamicTWT)
+                        //    continue;
                         promotion = null;
                         if (ad.PromotionId != null)
                         {
@@ -357,7 +365,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                             }
                             try
                             {
-                                if (ad.PromoNature == "CVM" || ((AllowMultipleRedeemed ||!HavePromocode )&& ad.PromoNature== CVM5GPromoNature))
+                                if (ad.PromoNature == "CVM" || ((AllowMultipleRedeemed || !HavePromocode) && ad.PromoNature == CVM5GPromoNature))
                                 {
                                     if (_promotionDetails != null && _promotionDetails.Count() > 0)
                                     {
@@ -405,7 +413,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                                     }
 
                                 }
-                                else if(ad.PromoNature != CVM5GPromoNature)
+                                else if (ad.PromoNature != CVM5GPromoNature)
                                 {
 
                                     using (new OperationContextScope(client.InnerChannel))
@@ -414,7 +422,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                                         promotion = client.EvaluatePromotion(productCode, ad.PromotionId.Value, ad.PluginCode, MSISDN, serviceId.ToArray(), promotionDetails);
                                     }
                                 }
-                                
+
                                 if (promotion == null || (promotion != null && !promotion.IsAllowed))
                                     continue;
 
@@ -464,22 +472,35 @@ namespace LP.WSC.Micro.Ads.v2.API
                                 continue;
                             }
 
-                            if ((ad.Action == "DataShare" && CurrentsServices !=null && CurrentsServices.CustomerServices.Any(x => x.ServiceChargingType == eServiceChargingType.PAYG)))
+                            if ((ad.Action == "DataShare" && CurrentsServices != null && CurrentsServices.CustomerServices.Any(x => x.ServiceChargingType == eServiceChargingType.PAYG)))
                             {
                                 continue;
                             }
-
+                            string TwtDTO = "";
+                            //if ((ad.Action == "DynamicTWT" || ad.Action == "DynamicTWT") && !IsDynamicTWT)
+                            //    continue;
+                            if ((ad.Action == "DynamicTWT" || ad.Action == "DynamicTWTAction") /*&& IsDynamicTWT*/)
+                            {
+                                string DTO = GetTWTDTO(MSISDN);
+                                if (DTO == "")
+                                    continue;
+                                else
+                                    TwtDTO = DTO;
+                            }
 
                             Params = new Dictionary<string, string>();
                             foreach (ProAdsParams Param in ad.ProAdsParams)
                             {
                                 Params.Add(Param.ParamKey, Param.ParamValue);
                             }
+
                             GetAdS _listOfAds = new GetAdS();
 
                             _listOfAds.UID = ad.ID;
                             _listOfAds.Action = ad.Action;
                             _listOfAds.Extras = Params;
+                            if ((ad.Action == "DynamicTWT" || ad.Action == "DynamicTWTAction") && IsDynamicTWT)
+                                _listOfAds.DTO = TwtDTO;
                             if (promotion != null && promotion.PromotionDTO != null)
                             {
                                 if (!string.IsNullOrEmpty(ad.PromoNature) && ad.PromoNature.Replace(" ", "") == "Warba" && (promotion.PromotionDTO.Type == "VanityPercentDiscount" || promotion.PromotionDTO.Type == "PercentDiscount"))
@@ -516,6 +537,47 @@ namespace LP.WSC.Micro.Ads.v2.API
                 else
                     return 1;
             }
+        }
+
+
+        string GetTWTDTO(string msisdn)
+        {
+            GetTWTBannerRequest oGetTWTBannerRequest = new GetTWTBannerRequest()
+            {
+                msisdn = msisdn,
+                transactionID = Guid.NewGuid().ToString(),
+                transactionTimestamp = GetTimestamp(DateTime.Now)
+            };
+            var client = new RestClient($"{_TWTbaseAddress}api/v1/twt/getBanner");
+            var request = new RestRequest(Method.POST);
+            request.AddHeader("Content-Type", "application/json");
+            request.AddHeader("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(TWTUserNameAndPassword)));
+            request.AddJsonBody(oGetTWTBannerRequest);
+            //request.AddParameter(JsonConvert.SerializeObject(oGetWPUrlRequest), ParameterType.RequestBody);
+            IRestResponse response = client.Execute(request);
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                if (!string.IsNullOrEmpty(response.Content))
+                {
+                    return response.Content;
+
+                }
+                else
+                {
+                    Core.Logs.Logs.IntegrationError("TWTgetBanner", "TWT Response: " + response.StatusCode);
+                    return "";
+                }
+            }
+            else
+            {
+                Core.Logs.Logs.IntegrationError("TWTgetBanner", "TWT Response: " + response.StatusCode);
+                return "";
+            }
+        }
+
+        public static String GetTimestamp(DateTime value)
+        {
+            return value.ToString("yyyyMMddHHmmssffff");
         }
     }
 }

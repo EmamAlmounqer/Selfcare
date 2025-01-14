@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.7.224.53/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
-  <xs:import schemaLocation="http://10.7.224.53/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.4.25.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
+  <xs:import schemaLocation="http://10.4.25.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:element name="GetSavedCardById">
     <xs:complexType>
       <xs:sequence>
@@ -1162,6 +1162,34 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="Authorize">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q78="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="authorizeRequest" nillable="true" type="q78:AuthorizeRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AuthorizeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q79="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="AuthorizeResult" nillable="true" type="q79:AuthorizeClientResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateAuthorizeTransactions">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q80="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="request" nillable="true" type="q80:UpdateAuthorizeTransactionsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateAuthorizeTransactionsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q81="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="UpdateAuthorizeTransactionsResult" nillable="true" type="q81:UpdateAuthorizeTransactionsResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="GeneratePublicKeyRequest">
     <xs:complexType>
       <xs:sequence />
@@ -1170,28 +1198,28 @@
   <xs:element name="GeneratePublicKeyRequestResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q78="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GeneratePublicKeyRequestResult" nillable="true" type="q78:PublicKeyDetails" />
+        <xs:element xmlns:q82="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GeneratePublicKeyRequestResult" nillable="true" type="q82:PublicKeyDetails" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="ConfirmPayment">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q79="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="confirmPaymentRequest" nillable="true" type="q79:ConfirmPaymentRequest" />
+        <xs:element xmlns:q83="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="confirmPaymentRequest" nillable="true" type="q83:ConfirmPaymentRequest" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="ConfirmPaymentResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q80="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="ConfirmPaymentResult" nillable="true" type="q80:PaymentClientResponse" />
+        <xs:element xmlns:q84="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="ConfirmPaymentResult" nillable="true" type="q84:PaymentClientResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="GenerateJWT">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q81="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="payLoadDic" nillable="true" type="q81:ArrayOfKeyValueOfstringanyType" />
+        <xs:element xmlns:q85="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="payLoadDic" nillable="true" type="q85:ArrayOfKeyValueOfstringanyType" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1205,7 +1233,7 @@
   <xs:element name="UpdatePayment">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q82="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="paymentTransactionDetails" nillable="true" type="q82:PaymentTransactionDetails" />
+        <xs:element xmlns:q86="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="paymentTransactionDetails" nillable="true" type="q86:PaymentTransactionDetails" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

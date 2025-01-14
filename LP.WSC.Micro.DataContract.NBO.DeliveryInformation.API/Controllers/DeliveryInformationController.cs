@@ -147,6 +147,8 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                     using (DeliveryInformationOpreation opration = new DeliveryInformationOpreation())
                     {
                         returnParam = opration.GetDeliverSIMTripTracking(deliveryBookingID);
+                        if (returnParam.Status == "TRIP_ENDED")
+                            returnParam.Status = "DriverArrived";
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetDeliverSIMTripTracking");
                         //if()

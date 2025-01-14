@@ -197,8 +197,6 @@ namespace LP.WSC.Micro.MNP.API
                     Result.MNPStatus = MNPStatus.MNPStatusID;
                     if (!IsKSA)
                     {
-
-
                         if (MNPStatus.MNP_Details != null)
                         {
                             Result.Code = MNPStatus.MNP_Details?.MNPErrorCode ?? 0;

@@ -24,6 +24,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
         string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+        private static bool _enableVPPRFields = Convert.ToBoolean(ConfigurationManager.AppSettings["EnableVPPRFields"]);
 
         public FamilyCheckEligibilityResponse FamilyCheckEligibility()
         {
@@ -88,8 +89,9 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                     {
                                         IDNumber = CheckEligibilityResponse.IDNumber,
                                         IDType = CheckEligibilityResponse.IDType,
-                                        NationalityID = CheckEligibilityResponse.Nationality,
-                                        CityID = CheckEligibilityResponse.CityID
+                                        NationalityID = CheckEligibilityResponse.NationalityCode,
+                                        CityID = CheckEligibilityResponse.CityID,
+                                        IsEligibile= CheckEligibilityResponse.IsEligible
 
                                     };
 
@@ -160,8 +162,9 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                     {
                                         IDNumber = CheckEligibilityResponse.IDNumber,
                                         IDType = CheckEligibilityResponse.IDType,
-                                        NationalityID = CheckEligibilityResponse.Nationality,
-                                        CityID = CheckEligibilityResponse.CityID
+                                        NationalityID = CheckEligibilityResponse.NationalityCode,
+                                        CityID = CheckEligibilityResponse.CityID,
+                                        IsEligibile= CheckEligibilityResponse.IsEligible
 
                                     };
 
@@ -204,17 +207,18 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             IsEligibleForPostpaidResponse Result = new IsEligibleForPostpaidResponse();
             Core.CRMIntegration.EvaluateCustomerResponse evaluateCustomerResponse = null;
-
             if (regId != 0)
             {
                 using (WSCEntities db = new WSCEntities())
                 {
                     UserSelectedPlan userplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == regId && x.ServicePaymentId == null);
                     Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
+
                     if (UserDetails.CustomerEligibililty != null)
                     {
                         try
                         {
+                            if (!_enableVPPRFields) goto EnableVPPRFields;
 
                             if (string.IsNullOrEmpty(FirstName) && string.IsNullOrEmpty(LastName) && /*string.IsNullOrEmpty(DateOfBirth) &&*/ MaritalStatus != 0 && Gender != 0 && string.IsNullOrEmpty(Residence) && string.IsNullOrEmpty(Nationality) && string.IsNullOrEmpty(PhoneNumber))
                             {
@@ -235,6 +239,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Result;
                             }
+                        EnableVPPRFields:
                             if (userplan != null && postpaidproducts.Contains(userplan.ProductCode))
                             {
                                 ResultCode resultCode;
@@ -245,7 +250,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                 if (resultCode.ErrorCode == "000" && predefinedPlan != null && predefinedPlan.Count > 0)
                                 {
 
-                                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().Code, TransactionType = " 1", DateOfBirth = DateOfBirth, FirstName = FirstName, FamilyName = LastName, Gender = Gender ?? 0, MaritalStatus = MaritalStatus ?? 0, IdType = Convert.ToInt16(UserDetails.CustomerEligibililty.IDType), Nationality = Convert.ToInt16(UserDetails.CustomerEligibililty.NationalityID) });
+                                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().Code, TransactionType = 1, DateOfBirth = DateOfBirth, FirstName = FirstName, FamilyName = LastName, Gender = Gender ?? 0, MaritalStatus = MaritalStatus ?? 0, IdType = UserDetails.CustomerEligibililty.IDType, Nationality = Convert.ToInt16(UserDetails.CustomerEligibililty.NationalityID) });
 
                                     if (evaluateCustomerResponse == null || evaluateCustomerResponse.AllowPostpaidActivation == false)
                                     {

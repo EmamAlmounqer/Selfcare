@@ -9,6 +9,8 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
+using LP.WSC.Core.CRMIntegration;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.Customer.API
 {
@@ -138,7 +140,7 @@ namespace LP.WSC.Micro.Customer.API
 
         public ValidateMSISDNResponse ValidateMSISDN(string MSISDN)
         {
-            CustomerData customerDataDetails;
+            NobillCommunicator.VMNobillAPIs.CustomerData customerDataDetails = new NobillCommunicator.VMNobillAPIs.CustomerData();
             ValidateMSISDNResponse Response = new ValidateMSISDNResponse();
             if (!MSISDN.StartsWith(COUNTRY_CODE))
             {
@@ -191,8 +193,96 @@ namespace LP.WSC.Micro.Customer.API
 
                 }
             }
-         
+
 
         }
+
+
+        public UpdateLangResponse UpdateLang(string Lang)
+        {
+            UpdateLangResponse Response = new UpdateLangResponse();
+            string Email = string.Empty;
+            ResponseCode responseCode;
+            int regId = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null && ClientContext.Instance["RegId"] != null)
+            {
+                try
+                {
+                    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                        Booked_Numbers primaryNumber = db.Booked_Numbers.FirstOrDefault(y => y.RegId == regId && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1);
+                        Registration oRegistration = db.Registration.FirstOrDefault(y => y.ID == regId && y.IsActive == true);
+
+                        if (primaryNumber != null)
+                        {
+                            if (Lang.ToLower() == "ar")
+                                Task.Run(() => NobillCustomerDetails.ModifySubscription(primaryNumber.BookedNumber, SubscribtionPropertyName.locale, SubscibtionPropertyValue.ar));
+                            else
+                                Task.Run(() => NobillCustomerDetails.ModifySubscription(primaryNumber.BookedNumber, SubscribtionPropertyName.locale, SubscibtionPropertyValue.en_GB));
+
+                            string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
+
+                            new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(regId, deviceId, "Login", lang: Lang)).Start();
+                            Task.Run(() => CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { contactid = oRegistration.CustomerID, LanguagePreference = Lang }));
+
+                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Response;
+                        }
+                        else
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                            return Response;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("UpdateLang", ex.Message);
+
+                    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return Response;
+                }
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
+
+
+        public MigrationProductCodeResponse MigrationProductCode(string MSISDN)
+        {
+            MigrationProductCodeResponse response = new MigrationProductCodeResponse();
+            int regId = -1;
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            }
+
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    CustomerMigrationDetails details = db.CustomerMigrationDetails.Where(y => y.RegId == regId).OrderByDescending(x => x.ID).FirstOrDefault();
+                    if (details != null)
+                    {
+                        response.PreviousProductCode = details.PreviousProductCode;
+                        response.NewProductCode = details.NewProductCode;
+                    }
+                }
+            }
+            else
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return response;
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+
     }
 }

@@ -19,13 +19,15 @@ namespace _CheckDeliveryStatus
         private string NotificationBrandKey = ConfigurationManager.AppSettings["NotificationBrandKey"] ?? "Tenant";
         private string NotificationSystemKey = ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
 
-        public void CallNotification(string operationName,string uniqueDeviceId, string brand="")
+        private string NotificationProductCodeKey = ConfigurationManager.AppSettings["NotificationProductCodeKey"] ?? "ProductCode";
+        private string NotificationProductCode = ConfigurationManager.AppSettings["NotificationProductCode"] ?? "1";
+        public void CallNotification(string operationName,string uniqueDeviceId, string brand="", string ProductCode = "")
         {
             PostEventData postEventData = new PostEventData();
             Task.Run(async () =>
-             await CallNotification(operationName, postEventData, uniqueDeviceId, brand));
+             await CallNotification(operationName, postEventData, uniqueDeviceId, brand, ProductCode: ProductCode));
         }
-        public   async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1, string brand = "")
+        public   async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1, string brand = "", string ProductCode = "")
         {
 
             var dateTime = DateTime.Now;
@@ -52,6 +54,7 @@ namespace _CheckDeliveryStatus
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
                         client.DefaultRequestHeaders.Add(NotificationBrandKey, string.IsNullOrEmpty(brand) ? NotificationBrandVirgin : brand);
+                        client.DefaultRequestHeaders.Add(NotificationProductCodeKey, string.IsNullOrEmpty(ProductCode) ? NotificationProductCode : ProductCode);
                         client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/SendNotificationByApiName?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
                         response.EnsureSuccessStatusCode();

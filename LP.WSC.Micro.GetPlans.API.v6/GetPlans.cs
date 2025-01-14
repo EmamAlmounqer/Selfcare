@@ -53,7 +53,8 @@ namespace LP.WSC.Micro.GetPlans.API
         private string SRE_ChargingType = ConfigurationManager.AppSettings["SRE_ChargingType"];
         private bool IncludeZonesInPack = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IncludeZonesInPack") ?? "true");
         private string LineValidityStatus = ConfigurationManager.AppSettings["LineValidityStatus"];
-
+        private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
+        private List<int> _excludedCodesFromVAT = System.Configuration.ConfigurationManager.AppSettings["ExcludedCodesFromVAT"].ToIntegerList();
 
         /// <summary>
         /// Get Package Price
@@ -1847,9 +1848,12 @@ namespace LP.WSC.Micro.GetPlans.API
                     //WSCEntities context = new WSCEntities();
                     RomingandInternationalplantypes = context.PlanType.ToList();
                 }
+                using (WSCEntities db = new WSCEntities())
+                {
+                    string ProductCode = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId).ProductCode;
 
-                zones = clientExternal.GetZones(null);
-
+                    zones = clientExternal.GetZones(null, int.Parse(ProductCode));
+                }
                 if (ListOfRomingCustomerServices.Count != 0)
                 {
                     string _ServiceStatus = null;
@@ -2618,7 +2622,12 @@ namespace LP.WSC.Micro.GetPlans.API
                             {
                                 item.ServiceIds.Remove(service.Id);
                             }
-                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost, simType = _simType };
+                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost, simType = _simType,
+                                DiscountedPriceVATIncl = (float)item.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : ((float)item.NetCost * (float)_vATPercent)),
+                                OriginalPriceVATIncl = (float)(item.TotalCost - item.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : ((float)(item.TotalCost - item.DiscountAmount) * (float)_vATPercent)),
+                                MonthlyNetCostIncl = (float)item.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : ((float)item.NetCost * (float)_vATPercent))
+
+                            };
 
                             //Ala'aldin : fill promotions from PO response.
                             #region Fill Promotions 
@@ -2776,7 +2785,13 @@ namespace LP.WSC.Micro.GetPlans.API
                     },
                     () =>
                     {
-                        CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
+                        
+                        using (WSCEntities db = new WSCEntities())
+                        {
+                            var productcode= db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId).ProductCode;
+
+                            CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, int.Parse(productcode), out resultCode);
+                        }
                     });
 
                     responseCode = resultCode.ErrorCode;
@@ -3388,8 +3403,13 @@ namespace LP.WSC.Micro.GetPlans.API
                     var mappingList = SRE_PromotionClass.Split(new[] { ',' }).Select(s => s.Split(new[] { '|' }));
                     ResultCode ResultCode;
                     ResultCode AvailableServiceResultCode;
-                    var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out ResultCode);
-
+                    var productcode = "";
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                         productcode = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId).ProductCode;
+                    }
+                        var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, int.Parse(productcode), out ResultCode);
+                    
                     if (SeviceIds.Contains(','))
                     {
                         List<int> ServicesIDs = SeviceIds.ToIntegerList();

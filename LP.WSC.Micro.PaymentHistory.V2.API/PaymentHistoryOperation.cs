@@ -26,7 +26,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
     {
         private const string DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
         private static string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
-
+        private int GetFromDateBefore = int.Parse(System.Configuration.ConfigurationManager.AppSettings["GetFromDateBefore"] ?? "0");
         public GetSpendingTransactionResponse GetSpendingTransactions(string fromDate, string toDate, string MSISDN)
         {
             GetSpendingTransactionResponse Response = new GetSpendingTransactionResponse();
@@ -192,8 +192,16 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             if (FromDate < UserActivationDateTime)
             {
                 FromDate = UserActivationDateTime;
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var servicePayment = db.ServicePayment.Where(x => x.RegId == regId && x.IsConfirmed == true).OrderBy(x => x.ID).FirstOrDefault();
+                    if (servicePayment != null && servicePayment.CreationDate < UserActivationDateTime)
+                    {
+                        FromDate = servicePayment.CreationDate.AddMinutes(GetFromDateBefore != 0 ? (GetFromDateBefore * -1) : 0); 
+                    }
+                }
             }
-
+           // FromDate = DateTime.Now.AddDays(-1);
             double TotalAmount = 0;
             List<int> creditCardIDs = new List<int>();
             List<int> parentcreditCardIDs = new List<int>();
@@ -230,9 +238,11 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             ////}
             //#endregion Recharges History
 
+
+
             #region Payment History
 
-            foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistoryWithDetails(creditCardIDs, number.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
+            foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(/*creditCardIDs, */number.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
             {
                 LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(item.CardID);
                 if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
@@ -240,6 +250,8 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
                 if (item.CardType.ToLower() == "knet")
                     _method = "KNET";
+                if (item.CardType.ToLower() == "shop_payment")
+                    _method = "Cash";
                 if (Convert.ToDouble(item.Amount) > 0)
                 {
                     //if (number.IsPrimary || (item.PaymentService != Core.wsPaymentGateWay.Services.OneTimeRecharge && item.PaymentService != Core.wsPaymentGateWay.Services.TOPUP && item.PaymentService != Core.wsPaymentGateWay.Services.RecurrentRecharge))
@@ -303,7 +315,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                     transaction.ServiceType = "QUICK_RECHARGE";
                                 else
                                     transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
-                                TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                TotalAmount += Convert.ToDouble(decimalAmount);
                                 transaction.ServiceTypeDetails = null;
                                 transaction.CardType = item.CardType;
                                 transaction.CardNumber = item.CardNumber;
@@ -333,7 +345,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                         transaction.CardType = item.CardType;
                                     transaction.CardNumber = "4111111111111111";
                                     transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
-                                    TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                    TotalAmount += Convert.ToDouble(decimalAmount);
                                     transaction.ServiceTypeDetails = null;
                                     transaction.CardType = item.CardType;
                                     transaction.CardNumber = item.CardNumber;
@@ -351,7 +363,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
             if (parentNumber != null)
             {
-                foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistoryWithDetails(parentcreditCardIDs, parentNumber.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
+                foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(/*parentcreditCardIDs, */parentNumber.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
                 {
                     //LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(item.CardID);
                     //if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
@@ -379,7 +391,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                     transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)ePaymentGatewayMethodServiceType.FAMILY_ALLOWANCE);
                                     transaction.CardType = "VISA";
                                     transaction.CardNumber = "4111111111111111";
-                                    TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                    TotalAmount += Convert.ToDouble(decimalAmount);
                                     transaction.ServiceTypeDetails = null;
 
                                     if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
@@ -415,7 +427,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                                                                                 eServiceChargingType.RoamingPAYG, eServiceChargingType.SharedData,
                                                                                                 eServiceChargingType.StandaloneRenewable }
                     }, out resultCode);
-                    var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
+                    var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, int.Parse(number.ProductCode), out resultCode);
                     SubscriptionsActionHistory = SubscriptionsActionHistory.OrderByDescending(p => p.ActionDateTime).Where(p => p.PaymentHistory.Count > 0).ToList();
                     foreach (SubscriptionActionHistory item in SubscriptionsActionHistory)
                     {
@@ -433,7 +445,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             Service plan = item.Services.FirstOrDefault();
                             if (plan.ChargingType == eServiceChargingType.Booster)
                             {
-                                transaction.ServiceType = ePaymentMethodServiceType.Booster.ToString();
+                                transaction.ServiceType = eServiceTypes.BOOSTER.ToString();
                             }
                             else if (plan.ChargingType == eServiceChargingType.NonRenewableBundle && plan.ServiceCategory == eServiceCategory.Roaming)
                             {
@@ -539,7 +551,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             {
                                 if (plan.ChargingType == eServiceChargingType.Booster)
                                 {
-                                    transaction.ServiceType = ePaymentMethodServiceType.Booster.ToString();
+                                    transaction.ServiceType = eServiceTypes.BOOSTER.ToString();
                                 }
 
                                 else if (plan.ChargingType == eServiceChargingType.NonRenewableBundle && plan.ServiceCategory == eServiceCategory.Roaming)
@@ -647,7 +659,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             Service plan = item.Services.FirstOrDefault();
                             if (plan.ChargingType == eServiceChargingType.Booster)
                             {
-                                transaction.ServiceType = ePaymentMethodServiceType.Booster.ToString();
+                                transaction.ServiceType = eServiceTypes.BOOSTER.ToString();
                             }
                             else if (plan.ChargingType == eServiceChargingType.NonRenewableBundle && plan.ServiceCategory == eServiceCategory.Roaming)
                             {

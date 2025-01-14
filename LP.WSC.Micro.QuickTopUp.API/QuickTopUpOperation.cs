@@ -26,7 +26,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
         private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
         private static List<string> _DigitalSubsriptionFor5GTypes = ConfigurationManager.AppSettings["DigitalSubsriptionFor5GTypes"]?.Split(',').ToList();
         private static bool _isAllowedBonus = Convert.ToBoolean(ConfigurationManager.AppSettings["IsAllowedBonas"]);
-
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
         public PaymentOneTimeResults OnlineOneOff(string alias, LRechargeData RechargeData)
         {
             PaymentOneTimeResults result = new PaymentOneTimeResults();
@@ -515,7 +515,19 @@ namespace LP.WSC.Micro.QuickTopUp.API
             //}
             // get the customer balance
             double balance = 0;
+            string value = "";
+            int PropertyValue = NobillCustomerDetails.GetPropertyValue(msisdn, "ProductCode", out value);
+            if (value != null)
+            {
+                var ProductCode = value;
+                if (postpaidproducts.Contains(ProductCode))
+                {
+                    response.IsEligible = false;
+                    response.Response = (new ValidationMsg())[ResponseCode.Thisserviceonlyforprepaid].Result;
+                    return response;
 
+                }
+            }
             int aggCounterID = int.Parse(_aggWalletCounter);
             bool checkRegularWallet = false;
             if (aggCounterID > 0)

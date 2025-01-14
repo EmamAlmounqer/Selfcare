@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.CheckEmail.API
         private static List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
         private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
         private static List<string> _DigitalSubsriptionFor5GTypes = ConfigurationManager.AppSettings["DigitalSubsriptionFor5GTypes"]?.Split(',').ToList();
-        
+
         private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
         private static bool IsOmanOperation = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOmanOperation"]);
 
@@ -57,7 +57,7 @@ namespace LP.WSC.Micro.CheckEmail.API
 
             using (WSCEntities db = new WSCEntities())
             {
-                var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
+                var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).OrderByDescending(x => x.DateTime).FirstOrDefault();
                 if (user != null)
                 {
                     IfHaveBookedNumber = db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.BookingStatus == 1));
@@ -124,6 +124,23 @@ namespace LP.WSC.Micro.CheckEmail.API
                                     {
                                         status = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
 
+                                    }
+                                    else if (subscriptionType == "Virgin_Postpaid_Voice_Cust")
+                                    {
+                                        string[] customerServices;
+                                        int returnValue = 0;
+                                        bool NobillCustomerService = NobillCustomerDetails.GetCustomerServicesList(UserActiveNumber.BookedNumber, out customerServices, out returnValue);
+
+                                        if (NobillCustomerService)
+                                        {
+                                            List<string> customerServicesList = customerServices.ToList();
+
+                                            if (customerServicesList.Any(y => y == "CS_VM_Postpaid_Standard" || y == "CS_VM_Postpaid_Premium"))
+                                            {
+                                                status = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
+                                              
+                                            }
+                                        }
                                     }
                                     else
                                     {
@@ -384,6 +401,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                                 HttpClientContext.Add("ResponseCode", "OTP");
                                 HttpClientContext.Add("uniqueDeviceId", MSISDN);
                                 HttpClientContext.Add("VerficationCode", verficationCode);
+                                HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
 
                                 status = (new ValidationMsg())[ResponseCode.Success].Result;
                             }
@@ -413,16 +431,26 @@ namespace LP.WSC.Micro.CheckEmail.API
                                             checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
                                             return checkmsisdnresp;
                                         }
-                                        //else
-                                        //{
-                                        //    if(_DigitalSubsriptionFor5GTypes != null && _DigitalSubsriptionFor5GTypes.Count > 0 && _DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
-                                        //    {
-                                        //        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.Cannotlogingwith5GNumber].Result;
-                                        //        return checkmsisdnresp;
-                                        //    }
-                                        //}
+                                        else if (subscriptionType == "Virgin_Postpaid_Voice_Cust")
+                                        {
+                                            string[] customerServices;
+                                            int returnValue = 0;
+                                            bool NobillCustomerService = NobillCustomerDetails.GetCustomerServicesList(MSISDN, out customerServices, out returnValue);
 
-                                        
+                                            if(NobillCustomerService)
+                                            {
+                                                List<string> customerServicesList = customerServices.ToList();
+
+                                                if(customerServicesList.Any(y=>y == "CS_VM_Postpaid_Standard" ||  y == "CS_VM_Postpaid_Premium"))
+                                                {
+                                                    checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
+                                                    return checkmsisdnresp;
+                                                }
+                                            }
+                                        }
+
+
+
                                     }
                                 }
                             }
@@ -471,14 +499,28 @@ namespace LP.WSC.Micro.CheckEmail.API
                                                 checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
                                                 return checkmsisdnresp;
                                             }
-                                            //else
-                                            //{
-                                            //    if (_DigitalSubsriptionFor5GTypes!=null && _DigitalSubsriptionFor5GTypes.Count>0 && _DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
-                                            //    {
-                                            //        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.Cannotlogingwith5GNumber].Result;
-                                            //        return checkmsisdnresp;
-                                            //    }
-                                            //}
+                                            else if (subscriptionType == "Virgin_Postpaid_Voice_Cust")
+                                            {
+                                                string[] customerServices;
+                                                int returnValue = 0;
+                                                bool NobillCustomerService = NobillCustomerDetails.GetCustomerServicesList(MSISDN, out customerServices, out returnValue);
+
+                                                if (NobillCustomerService)
+                                                {
+                                                    List<string> customerServicesList = customerServices.ToList();
+
+                                                    if (customerServicesList.Any(y => y == "CS_VM_Postpaid_Standard" || y == "CS_VM_Postpaid_Premium"))
+                                                    {
+                                                        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
+                                                        return checkmsisdnresp;
+
+                                                    }
+                                                }
+                                            }
+
+
+
+
                                         }
 
                                     }
@@ -515,14 +557,25 @@ namespace LP.WSC.Micro.CheckEmail.API
                                 checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
                                 return checkmsisdnresp;
                             }
-                            //else
-                            //{
-                            //    if (_DigitalSubsriptionFor5GTypes != null && _DigitalSubsriptionFor5GTypes.Count > 0 && _DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
-                            //    {
-                            //        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.Cannotlogingwith5GNumber].Result;
-                            //        return checkmsisdnresp;
-                            //    }
-                            //}
+
+                            else if (subscriptionType == "Virgin_Postpaid_Voice_Cust")
+                            {
+                                string[] customerServices;
+                                int returnValue = 0;
+                                bool NobillCustomerService = NobillCustomerDetails.GetCustomerServicesList(MSISDN, out customerServices, out returnValue);
+
+                                if (NobillCustomerService)
+                                {
+                                    List<string> customerServicesList = customerServices.ToList();
+
+                                    if (customerServicesList.Any(y => y == "CS_VM_Postpaid_Standard" || y == "CS_VM_Postpaid_Premium"))
+                                    {
+                                        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
+                                        return checkmsisdnresp;
+
+                                    }
+                                }
+                            }
                         }
 
                         Core.CRMIntegration.ActivationDetailsResponse CRMResp = Core.CRMIntegration.CRMWrapper.GetActivationDetails(NobillAccountNo);
@@ -554,6 +607,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                                 HttpClientContext.Add("ResponseCode", "OTP");
                                 HttpClientContext.Add("uniqueDeviceId", MSISDN);
                                 HttpClientContext.Add("VerficationCode", verficationCode);
+                                HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
 
                                 status = (new ValidationMsg())[ResponseCode.Success].Result;
                             }

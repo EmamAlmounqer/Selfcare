@@ -3082,6 +3082,17 @@ namespace LP.WSC.Core.General
         [Description("User Has Scheduled Downgrade")]
         [WSCEnumAttribute("-7307")]
         UserHasScheduledDowngrade,
+
+        [Description("This Country included in your purchased Roaming bundle")]
+        [WSCEnumAttribute("-7308")]
+        ThisCountryincludedinyourpurchasedRoamingbundle,
+
+
+        [Description("Migration failed, payment refunded to the customer.")]
+        [WSCEnumAttribute("-7309")]
+        MigrationFailed,
+
+
     }
 
 

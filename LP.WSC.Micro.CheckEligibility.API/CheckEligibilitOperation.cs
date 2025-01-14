@@ -11,47 +11,92 @@ using LP.WSC.Micro.DataContract.CheckEligibility;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using System.Configuration;
+using LP.WSC.Core.Utilites;
+using Newtonsoft.Json;
+using System.Net.Http.Headers;
+using System.Threading.Tasks;
+using System.Text;
 
 namespace LP.WSC.Micro.CheckEligibility.API
 {
     public class CheckEligibilitOperation : OperationBase
     {
+
         //string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
         //string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
+        private static string _VISATypeId = ConfigurationManager.AppSettings["VISATypeId"];
+
+        private static string _baseAddressForActivation = ConfigurationManager.AppSettings["BaseAddressForActivation"];
+        private static List<int> _eligibleCodesForVISAType = ConfigurationManager.AppSettings["EligibleCodesForVISAType"].ToIntegerList();
         public NationalitiesResponse GetNationalities(string IdType)
         {
             LP.WSC.Micro.CheckEligibility.API.ActivationService.EngineLanguage language;
             NationalitiesResponse Result = new NationalitiesResponse();
             List<ListOfNationalities> ListOfNationalities = new List<ListOfNationalities>();
             string lang = HttpClientContext.Get("Lang").ToLower();
-            using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+
+            if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
+            else language = ActivationService.EngineLanguage.Local;
+
+
+            HttpClient client = new HttpClient();
+            try
             {
-                if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
-                {
-                    string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                    string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-                    client.ClientCredentials.UserName.UserName = _activationUsername;
-                    client.ClientCredentials.UserName.Password = _activationPassword;
-                }
-                if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
-                else language = ActivationService.EngineLanguage.Local;
+                string url = string.Format("{0}/getNationalityListByIdType?idType={1}&language={2}", _baseAddressForActivation, IdType, language.ToString().ToUpper());
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
 
-                var Results = client.GetNationalityListByIDType(language, IdType);
-                foreach (var result in Results)
+                HttpResponseMessage response = Task.Run(() => client.GetAsync(url)).Result;
+                if (response.IsSuccessStatusCode)
                 {
-
-                    ListOfNationalities ListOfNationalitie = new ListOfNationalities()
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    NationalitiesAPIResponse data = JsonConvert.DeserializeObject<NationalitiesAPIResponse>(result);
+                    ListOfNationalities = data.CountryList.Select(x => new DataContract.CheckEligibility.ListOfNationalities()
                     {
-                        Id = result.Code,
-                        Nationality = result.Name
-                    };
-                    ListOfNationalities.Add(ListOfNationalitie);
-
-
+                        Id = x.Code.ToString(),
+                        Nationality = x.Name,
+                        isoCode = x.IsoCode,
+                    }).ToList();
                 }
-
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("getNationalityListByIdType", "StatusCode: " + response.StatusCode);
+                    HttpClientContext.Add("ResponseCode", "FAILED");
+                }
             }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("getNationalityListByIdType", "ex: " + ex);
+                HttpClientContext.Add("ResponseCode", "FAILED");
+            }
+            //using (ActivationService.ActivationServiceClient client2 = new ActivationService.ActivationServiceClient())
+            //{
+            //    if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
+            //    {
+            //        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+            //        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+            //        client2.ClientCredentials.UserName.UserName = _activationUsername;
+            //        client2.ClientCredentials.UserName.Password = _activationPassword;
+            //    }
+            //    if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
+            //    else language = ActivationService.EngineLanguage.Local;
+
+            //    var Results = client2.GetNationalityListByIDType(language, IdType);
+            //    foreach (var result in Results)
+            //    {
+
+            //        ListOfNationalities ListOfNationalitie = new ListOfNationalities()
+            //        {
+            //            Id = result.Code,
+            //            Nationality = result.Name
+            //        };
+            //        ListOfNationalities.Add(ListOfNationalitie);
+
+
+            //    }
+
+            //}
             Result.Nationalities = ListOfNationalities;
             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return Result;
@@ -113,40 +158,54 @@ namespace LP.WSC.Micro.CheckEligibility.API
 
         public GetTypeResponse GetType()
         {
+
             GetTypeResponse Result = new GetTypeResponse();
             List<ListOfTypes> ListOfTypes = new List<ListOfTypes>();
             LP.WSC.Micro.CheckEligibility.API.ActivationService.EngineLanguage language;
             string lang = HttpClientContext.Get("Lang").ToLower();
             if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
             else language = ActivationService.EngineLanguage.Local;
-            using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+
+            using (WSCEntities db = new WSCEntities())
             {
-                if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
-                {
-                    string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
-                    string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
-                    client.ClientCredentials.UserName.UserName = _activationUsername;
-                    client.ClientCredentials.UserName.Password = _activationPassword;
-                }
-                var Results = client.GetIdTypeList(language);
+                int customerCode = 0;
+                int registrationId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                // checking customer product code
+                Booked_Numbers booked = db.Booked_Numbers.Where(x => x.RegId == registrationId).FirstOrDefault();
+                if (booked != null) customerCode = Convert.ToInt16(booked.ProductCode);
 
-                foreach (var result in Results)
+                using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                 {
-                    ListOfTypes Type = new ListOfTypes()
+                    if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
                     {
-                        Id = result.Code,
-                        Type = result.Name
-                    };
-                    ListOfTypes.Add(Type);
+                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                        client.ClientCredentials.UserName.UserName = _activationUsername;
+                        client.ClientCredentials.UserName.Password = _activationPassword;
+                    }
+                    var Results = client.GetIdTypeList(language);
 
+                    foreach (var result in Results)
+                    {
+                        ListOfTypes Type = new ListOfTypes()
+                        {
+                            Id = result.Code,
+                            Type = result.Name
+                        };
+
+                        if (Type.Id == _VISATypeId && !_eligibleCodesForVISAType.Any(code => code == customerCode))
+                            continue;
+
+                        ListOfTypes.Add(Type);
+
+
+                    }
 
                 }
-
+                Result.Types = ListOfTypes;
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
             }
-
-            Result.Types = ListOfTypes;
-            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return Result;
         }
 
         public CheckEligibilityResponse CheckEligibility(string IDNumber, string IDType, string NationalityID, string CityId)

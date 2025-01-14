@@ -760,7 +760,7 @@ namespace LP.WSC.Core.POPlanServices
             return lPromotionBenefit;
         }
 
-        public List<ExternalProductAPIs.Country> GetCountries(string lang, out ResultCode resultCode)
+        public List<ExternalProductAPIs.Country> GetCountries(string lang,int? productCode, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             List<ExternalProductAPIs.Country> countriesList = new List<ExternalProductAPIs.Country>();
@@ -771,7 +771,7 @@ namespace LP.WSC.Core.POPlanServices
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        countriesList = client.GetCountries(lang);
+                        countriesList = client.GetCountries(lang, productCode);
                     }
                 }
             }
@@ -789,7 +789,7 @@ namespace LP.WSC.Core.POPlanServices
             return countriesList;
         }
 
-        public List<ExternalProductAPIs.Country> GetCountriesWithOperators(ExternalProductAPIs.eServiceType serviceType, out ResultCode resultCode, string lang = "en")
+        public List<ExternalProductAPIs.Country> GetCountriesWithOperators(ExternalProductAPIs.eServiceType serviceType,int? productCode, out ResultCode resultCode,  string lang = "en")
         {
             resultCode = _resultCode;
             List<ExternalProductAPIs.Country> countriesList = new List<ExternalProductAPIs.Country>();
@@ -800,7 +800,7 @@ namespace LP.WSC.Core.POPlanServices
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        countriesList = client.GetCountriesWithOperators(serviceType, lang);
+                        countriesList = client.GetCountriesWithOperators(serviceType, lang, productCode);
                     }
                 }
             }

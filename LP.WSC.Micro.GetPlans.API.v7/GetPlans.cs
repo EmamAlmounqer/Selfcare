@@ -66,7 +66,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
         private int _DowngeplanPercentage = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DowngeplanPercentage"));
 
         private static List<string> SocialChannelsForPostpaid = ConfigurationManager.AppSettings["SocialChannelsForPostpaid"]?.Split(',').ToList();
-
+        private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
+        private List<int> _excludedCodesFromVAT = System.Configuration.ConfigurationManager.AppSettings["ExcludedCodesFromVAT"].ToIntegerList();
 
 
         /// <summary>
@@ -220,7 +221,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                     int productCodes = Convert.ToInt16(producCodes);
 
                     ResultCode ResultCode;
-                    var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out ResultCode);
+                    Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
+                    var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, int.Parse(NumberDetails.ProductCode), out ResultCode);
                     var ProdcutCodes = client.GetProductsByCategory(FriendiCommitment);
                     if (filter != null)
                     {
@@ -1152,7 +1154,14 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             {
                                 item.ServiceIds.Remove(service.Id);
                             }
-                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost, simType = _simType };
+                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost, simType = _simType
+                              ,
+                                DiscountedPriceVATIncl = (float)item.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : ((float)item.NetCost * (float)_vATPercent)),
+                                OriginalPriceVATIncl = (float)(item.TotalCost - item.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : ((float)(item.TotalCost - item.DiscountAmount) * (float)_vATPercent)),
+                                MonthlyNetCostIncl = (float)item.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : ((float)item.NetCost * (float)_vATPercent))
+
+
+                        };
 
                             //Ala'aldin : fill promotions from PO response.
                             #region Fill Promotions 
@@ -3266,9 +3275,11 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                     //WSCEntities context = new WSCEntities();
                     RomingandInternationalplantypes = context.PlanType.ToList();
                 }
-
-                zones = clientExternal.GetZones(null);
-
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
+                    zones = clientExternal.GetZones(null, int.Parse(NumberDetails.ProductCode));
+                }
                 if (ListOfRomingCustomerServices.Count != 0)
                 {
                     string _ServiceStatus = null;

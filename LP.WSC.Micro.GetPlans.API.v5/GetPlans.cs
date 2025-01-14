@@ -1298,8 +1298,12 @@ namespace LP.WSC.Micro.GetPlans.API
                     //WSCEntities context = new WSCEntities();
                     RomingandInternationalplantypes = context.PlanType.ToList();
                 }
-
-                zones = clientExternal.GetZones(null);
+                var productCode = "";
+                using (WSCEntities db = new WSCEntities())
+                {
+                    productCode = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId).ProductCode;
+                }
+                zones = clientExternal.GetZones(null,int.Parse(productCode));
 
                 if (ListOfRomingCustomerServices.Count != 0)
                 {

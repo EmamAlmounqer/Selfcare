@@ -28,6 +28,7 @@ using Services = LP.WSC.Micro.DataContract.PostPaidBillManagment.Services;
 using System.IO;
 using System.Net.Mail;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace LP.WSC.Micro.PostPaidBillManagment.API
 {
@@ -45,6 +46,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
         private string customerjourneystatus = System.Configuration.ConfigurationManager.AppSettings["customerjourneystatus"];
         public ListofPendingInvoiceDetailsResponse PendingInvoiceDetails(string InvoiceNo)
         {
+            string Language = HttpClientContext.Get("Lang");
             GetPendingInvoiceDetailsResponse PendingInvoiceDetailsResponse = new GetPendingInvoiceDetailsResponse();
             ListofPendingInvoiceDetailsResponse Result = new ListofPendingInvoiceDetailsResponse();
             // int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -84,7 +86,30 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                             {
                                 DataContract.PostPaidBillManagment.OutOfBundleUsages _outOfBundle = new DataContract.PostPaidBillManagment.OutOfBundleUsages();
                                 _outOfBundle.UsageBasedSubFees = OutOfBundle.UsageBasedSubFees;
-                                _outOfBundle.Type = OutOfBundle.Type.Replace(" ","");
+                                string[] delimiters = { "##@##@" }; // Define string delimiters
+                                string[] result = OutOfBundle.Type.Split(delimiters, StringSplitOptions.None);
+
+                                if (result.Length > 1) // Ensure the split produced at least two parts
+                                {
+                                    if (!string.IsNullOrEmpty(Language))
+                                    {
+                                        if (Language.ToLower() == "en")
+                                            _outOfBundle.Type = result[0];
+                                        else
+                                            _outOfBundle.Type = result[1];
+                                    }
+                                    else
+                                    {
+                                        _outOfBundle.Type = result[0];
+                                    }
+                                }
+                                else
+                                {
+                                    // Fallback if the split result doesn't meet expectations
+                                    _outOfBundle.Type = OutOfBundle.Type;
+                                }
+
+                                //_outOfBundle.Type = OutOfBundle.Type.Replace(" ","");
                                 totaloutofbundelamount = totaloutofbundelamount + OutOfBundle.UsageBasedSubFees;
                                 InvoiceDetails.OutOfBundleUsage.Add(_outOfBundle);
                             }
@@ -94,12 +119,39 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                         InvoiceDetails.UsageSubFee = PendingInvoiceDetailsResponse.UsageSubFee;
 
                         //InvoiceDetails.TotalInvoiceAmount = PendingInvoiceDetailsResponse.TotalInvoiceAmount + PendingInvoiceDetailsResponse.TaxAmount;
-                        InvoiceDetails.OptimaSavings = Math.Round((PendingInvoiceDetailsResponse.MonthlySubFees - PendingInvoiceDetailsResponse.UsageSubFee),2);
-                        InvoiceDetails.TotalMonthlyCharges = Math.Round((PendingInvoiceDetailsResponse.MonthlySubFees + totaloutofbundelamount),2);
-                        InvoiceDetails.TaxableAmount = Math.Round((InvoiceDetails.TotalMonthlyCharges - InvoiceDetails.OptimaSavings), 2); 
+                        InvoiceDetails.OptimaSavings = Math.Round((PendingInvoiceDetailsResponse.MonthlySubFees - PendingInvoiceDetailsResponse.UsageSubFee), 2);
+                        InvoiceDetails.TotalMonthlyCharges = Math.Round((PendingInvoiceDetailsResponse.MonthlySubFees + totaloutofbundelamount), 2);
+                        InvoiceDetails.TaxableAmount = PendingInvoiceDetailsResponse.TotalInvoiceAmount;//Math.Round((InvoiceDetails.TotalMonthlyCharges - InvoiceDetails.OptimaSavings), 2);
                         InvoiceDetails.TaxAmount = Math.Round((InvoiceDetails.TaxableAmount * FullOutstandingVATAmount), 2);
-                        InvoiceDetails.TotalDueAmount = Math.Round((InvoiceDetails.TaxableAmount + InvoiceDetails.TaxAmount),2);
+                        InvoiceDetails.TotalDueAmount = Math.Round((InvoiceDetails.TaxableAmount + InvoiceDetails.TaxAmount
+                            + Convert.ToDecimal(PendingInvoiceDetailsResponse.PreviousBalance) - Convert.ToDecimal(PendingInvoiceDetailsResponse.ReceivedPayment)), 2);
+                        InvoiceDetails.PreviousBalance = PendingInvoiceDetailsResponse.PreviousBalance;
+                        InvoiceDetails.OptimaPplCode = PendingInvoiceDetailsResponse.OptimaPplCode;
+                        InvoiceDetails.OptimaPplName = PendingInvoiceDetailsResponse.OptimaPplName;
+                        InvoiceDetails.ReceivedPayment = PendingInvoiceDetailsResponse.ReceivedPayment;
 
+
+
+
+
+                        DateTime? FromDate = null;
+                        DateTime? ToDate = null;
+
+                        if (PendingInvoiceDetailsResponse.FromDate != null)
+                        {
+                            //string SDueDate = PendingInvoiceDetailsResponse.DueDate.ToString(dateFormat);
+                            FromDate = DateTime.ParseExact(PendingInvoiceDetailsResponse.FromDate, dateFormat, CultureInfo.InvariantCulture);
+                        }
+
+                        if (PendingInvoiceDetailsResponse.ToDate != null)
+                        {
+                            //string SDueDate = PendingInvoiceDetailsResponse.DueDate.ToString(dateFormat);
+                            ToDate = DateTime.ParseExact(PendingInvoiceDetailsResponse.ToDate, dateFormat, CultureInfo.InvariantCulture);
+                        }
+
+
+                        InvoiceDetails.FromDate = FromDate.ToWSCFormat();
+                        InvoiceDetails.ToDate = ToDate.ToWSCFormat();
 
                         Result.PendingInvoiceDetails.Add(InvoiceDetails);
 
@@ -128,13 +180,6 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
             //    return Result;
             //}
         }
-
-
-
-
-
-
-
 
         public InvoicesListResponse InvoicesList(string MSISDN, int NumberOfRecords)
         {
@@ -1521,8 +1566,8 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                             var UnVatedUnbilledAmount = (OFullOutstandingAmountResponse.UnbilledAmounts * FullOutstandingVATAmount) / (1 + FullOutstandingVATAmount);//Get UnvatedAmount
                             Result.UnbilledAmounts = OFullOutstandingAmountResponse.UnbilledAmounts - UnVatedUnbilledAmount;
                             Result.VatAmount = UnVatedUnbilledAmount;
-                            Result.FullOutstandingAmount = Result.BilledAmount + Result.UnbilledAmounts;
-                            Result.FullOutstandingAmountVated = OFullOutstandingAmountResponse.BilledAmount + OFullOutstandingAmountResponse.UnbilledAmounts;
+                            Result.FullOutstandingAmount = OFullOutstandingAmountResponse.FullOutstandingAmount == 0 ? 0 : Result.BilledAmount + Result.UnbilledAmounts;
+                            Result.FullOutstandingAmountVated = OFullOutstandingAmountResponse.FullOutstandingAmount == 0 ? 0 : OFullOutstandingAmountResponse.BilledAmount + OFullOutstandingAmountResponse.UnbilledAmounts;
 
                             Result.BillStartDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1).ToWSCFormat();
                             Result.BillEndtDate = DateTime.Now.ToWSCFormat();
@@ -1658,7 +1703,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                                 db.SaveChanges();
                             }
                         }
-                        paymentsManagement.UpdateserviceDelivery(paymentTransactionId, db);
+                        //paymentsManagement.UpdateserviceDelivery(paymentTransactionId, db);
                         result = true;
                     }
                     catch (Exception ex)

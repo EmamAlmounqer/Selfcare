@@ -1125,10 +1125,8 @@ C:\Users\pam_lp_3\Source\Repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryIn
 C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CoreCompileInputs.cache
 C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
 C:\Users\pam_lp_3\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.pdb
-C:\Users\pam_lp_3\source\repos\selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Net.Http.Formatting.dll
 C:\Users\pam_lp_3\source\repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.AssemblyReference.cache
 C:\Users\pam_lp_3\Source\Repos\Selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.xml
-C:\Users\pam_lp_3\Source\Repos\Selfcare\Temp\LP.WSC.M.5BE22415.Up2Date
 C:\Users\AQADRI\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.AssemblyReference.cache
 C:\Users\AQADRI\Source\Repos\selfcare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CoreCompileInputs.cache
 C:\Users\pam_lp_3\Source\Repos\Selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\jose-jwt.dll
@@ -1239,3 +1237,9 @@ C:\Users\pam_lp_6\source\repos\SelfCare\Temp\LP.WSC.Micro.NBO.DeliveryInformatio
 C:\Users\pam_lp_6\source\repos\SelfCare\Temp\LP.WSC.M.5BE22415.Up2Date
 C:\Users\pam_lp_6\source\repos\SelfCare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
 C:\Users\pam_lp_6\source\repos\SelfCare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.pdb
+C:\Users\pam_lp_3\source\repos\Selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Net.Http.Formatting.dll
+C:\Users\pam_lp_3\source\repos\Selfcare\Temp\LP.WSC.M.5BE22415.Up2Date
+C:\Users\pam_lp_3\source\repos\Selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Common.dll
+C:\Users\pam_lp_3\source\repos\Selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll
+C:\Users\pam_lp_3\source\repos\Selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll
+C:\Users\pam_lp_3\source\repos\Selfcare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.Unity.dll

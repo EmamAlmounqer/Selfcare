@@ -65,16 +65,16 @@
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="ServiceStack.Common">
-      <HintPath>..\..\..\..\Documents\New folder\ServiceStack.Common.dll</HintPath>
+      <HintPath>..\..\..\..\Downloads\Dlls\ServiceStack.Common.dll</HintPath>
     </Reference>
     <Reference Include="ServiceStack.Interfaces">
-      <HintPath>..\..\..\..\Documents\New folder\ServiceStack.Interfaces.dll</HintPath>
+      <HintPath>..\..\..\..\Downloads\Dlls\ServiceStack.Interfaces.dll</HintPath>
     </Reference>
     <Reference Include="ServiceStack.Redis">
-      <HintPath>..\..\..\..\Documents\New folder\ServiceStack.Redis.dll</HintPath>
+      <HintPath>..\..\..\..\Downloads\Dlls\ServiceStack.Redis.dll</HintPath>
     </Reference>
     <Reference Include="ServiceStack.Text">
-      <HintPath>..\..\..\..\Documents\New folder\ServiceStack.Text.dll</HintPath>
+      <HintPath>..\..\..\..\Downloads\Dlls\ServiceStack.Text.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
       <HintPath>..\packages\Swashbuckle.Core.5.6.0\lib\net40\Swashbuckle.Core.dll</HintPath>

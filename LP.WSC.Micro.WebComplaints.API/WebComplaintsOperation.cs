@@ -95,9 +95,11 @@ namespace LP.WSC.Micro.WebComplaints.API
 
             parameterList = new List<EventParam>();
             parameterList.Add(new EventParam() { Name = "VerficationCode", Value = verficationCode });
+            parameterList.Add(new EventParam() { Name = "ExpiryInMin", Value = VerficationCodeExpiryPeriod });
+            parameterList.Add(new EventParam() { Name = "Lang", Value = "en" });
             //parameterList.Add(new EventParam() { Name = "MSISDN", Value = MSISDN });
 
-            notification.CallNotification("Check/SendOTP", MSISDN, new PostEventData() { EventParam = parameterList }, "OTP").GetAwaiter().GetResult();
+            notification.CallNotification("Complaints/OTP", MSISDN, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
 
             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 

@@ -6062,7 +6062,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     CustomerDetailsResponseobj.IsAccountRecovery = UserReg.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || UserReg.AccountStatus == (int)AccountStatus.AccountRecovery ? true : false;
                     CustomerDetailsResponseobj.ChannelId = GetCustomerChannel(Email);
                     CustomerDetailsResponseobj.CustomerHasSIM = IsCustomerHasSIM(UserReg);
-                    CustomerDetailsResponseobj.IsActive = UserReg.IsActive;
+                    CustomerDetailsResponseobj.IsActive = userbookingNumber?.BookingStatus==1? true : false;
                     CustomerDetailsResponseobj.TerminationDate = UserReg.TerminationDate.ToString();
                     CustomerDetailsResponseobj.Relatives = new List<Relative>();
                     int result = 0;

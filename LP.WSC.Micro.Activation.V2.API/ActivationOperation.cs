@@ -1931,10 +1931,10 @@ namespace LP.WSC.Micro.Activation.V2.API
                     else { isfulfilledForSim = true; }
                     if (AbsherDetail == null) { AbsherDetail = new AbsherDetails(); }
                     else { isfulfilledForAbsher = true; }
-                    if (ConfirmationResult.isPlanPaid && (ConfirmationResult.NumberDetails.IsMNP == true || ConfirmationResult.NumberDetails.Price == 0)) isPlansPaid = ConfirmationResult.isPlanPaid;
+                    if (IncludeCustomerData && ConfirmationResult.isPlanPaid && (ConfirmationResult.NumberDetails.IsMNP == true || ConfirmationResult.NumberDetails.Price == 0)) isPlansPaid = ConfirmationResult.isPlanPaid;
 
                     //-------------------------------------check Absher Status ------------------------------------------------------
-                    IsEligibleForAbsher = user.CustomerEligibililty.IsEligibleForAbsher ?? true;
+                    IsEligibleForAbsher = user.CustomerEligibililty?.IsEligibleForAbsher ?? true;
                     if (!IsEligibleForAbsher)
                     {
                         ActivationModules ModuleToHide = _activationModules.FirstOrDefault(x => x.Code == "FullD");

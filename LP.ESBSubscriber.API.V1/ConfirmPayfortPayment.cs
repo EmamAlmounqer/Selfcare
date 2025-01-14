@@ -11,6 +11,8 @@ using LP.WSC.Micro.RechargeAccountBalance;
 using LP.WSC.Micro.NBO.ConfirmDelivery.API;
 using LP.WSC.Micro.RegisterCCWVerify.API;
 using LP.WSC.Micro.QuickTopUp.API;
+using LP.WSC.Micro.PostPaidBillManagment.API;
+using LP.WSC.Micro.CreditLimitManagment.API;
 
 namespace LP.ESBSubscriber
 {
@@ -25,11 +27,13 @@ namespace LP.ESBSubscriber
             NumberBooking numberBookingObj = new NumberBooking();
             RegisterCCWVerify registerCCWVerify = new RegisterCCWVerify();
             RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance();
+            PostPaidBillManagmentOperation PostPaidBillManagmentOperation = new PostPaidBillManagmentOperation();
             QuickTopUp quickTopupaccountbalance = new QuickTopUp();
+
             LP.WSC.Micro.PaymentManagement.API.PaymentManagement _paymentManagement = new LP.WSC.Micro.PaymentManagement.API.PaymentManagement();
             // ChangeNumber changenumber = new ChangeNumber();
             ConfirmDelivery confirmdelivery = new ConfirmDelivery();
-
+            CreditLimitManagmentOperation creditLimitManagmentOperation = new CreditLimitManagmentOperation();
             var paymentTransaction = GetPaymentById(paymentTransactionID);
             switch (paymentTransaction.ServiceId)
             {
@@ -91,7 +95,18 @@ namespace LP.ESBSubscriber
                     if (responseCode == 0)
                         result = numberBookingObj.commitReservationForCallBack(paymentTransactionID, orderId, status, out responseCode);
                     break;
+                case (int)LP.WSC.Core.Utilites.Services.IncreaseCreditLimit:
 
+                    result = creditLimitManagmentOperation.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);
+                    break;
+                //case (int)LP.WSC.Core.Utilites.Services.subscribBilling:
+
+
+                //    break;
+                case (int)LP.WSC.Core.Utilites.Services.PayPostPaidBill:
+
+                    result=PostPaidBillManagmentOperation.ConfirmBillPayment(paymentTransactionID, orderId, status, out responseCode);
+                    break;
 
             }
             return result;

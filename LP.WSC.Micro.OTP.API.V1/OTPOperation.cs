@@ -20,6 +20,7 @@ namespace LP.WSC.Micro.OTP.API.V1
     public class OTPOperation : IDisposable
     {
         private readonly string _expiryPeriodForOTP = System.Configuration.ConfigurationManager.AppSettings["ExpiryPeriodForOTP"];
+        private readonly string _expiryPeriodForOTPinMin = System.Configuration.ConfigurationManager.AppSettings["ExpiryPeriodForOTPinMin"];
         private readonly bool _enableTestOTP = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableTestOTP"]);
         private readonly string _testOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
         string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
@@ -79,7 +80,7 @@ namespace LP.WSC.Micro.OTP.API.V1
 
                         parameterList = new List<EventParam>();
                         parameterList.Add(new EventParam() { Name = "VerficationCode", Value = newOTP.Code });
-                        parameterList.Add(new EventParam() { Name = "Lang", Value = "En" });
+                        parameterList.Add(new EventParam() { Name = "ExpiryInMin", Value = _expiryPeriodForOTPinMin });
 
                         notification.CallNotification("Auction/OTP", request.MSISDN, new PostEventData() { EventParam = parameterList }, "OTP").GetAwaiter().GetResult();
                     }
@@ -90,7 +91,7 @@ namespace LP.WSC.Micro.OTP.API.V1
 
                         parameterList = new List<EventParam>();
                         parameterList.Add(new EventParam() { Name = "VerficationCode", Value = newOTP.Code });
-                        parameterList.Add(new EventParam() { Name = "Lang", Value = "En" });
+                        parameterList.Add(new EventParam() { Name = "ExpiryInMin", Value = _expiryPeriodForOTPinMin });
 
                         notification.CallNotification("Auction/OTP", request.Email, new PostEventData() { EventParam = parameterList }, "OTP").GetAwaiter().GetResult();
 

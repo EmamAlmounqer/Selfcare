@@ -121,10 +121,22 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
                             scoreRequest.identityInfo.idType = idType;
                             scoreRequest.identityInfo.idNumber = CustomerID;
                             scoreRequest.demographicInfo = new DemographicInfo();
-                            scoreRequest.demographicInfo.dateOfBirth = dateOfBirth;
-                            DateTime dtDateOfBirth = DateTime.ParseExact(dateOfBirth, "dd/MM/yyyy", CultureInfo.InvariantCulture);
+                            
+                            string[] formats = { "MM-dd-yyyy", "yyyy-MM-dd", "dd/MM/yyyy", "dd-MM-yyyy","yyyy/MM/dd", "yyyy/dd/MM" }; // Potential formats
+                            DateTime parsedDate;
+                            string formattedDate = "";
+                            if (DateTime.TryParseExact(dateOfBirth, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out parsedDate))
+                            {
+                                formattedDate = parsedDate.ToString("dd/MM/yyyy");
+                            }
+                            else
+                            {
+                                formattedDate = dateOfBirth;
+                            }
+                            scoreRequest.demographicInfo.dateOfBirth = formattedDate;
+
                             scoreRequest.demographicInfo.idExpiryDate = "";
-                            scoreRequest.demographicInfo.isHijriDateOfBirth = dtDateOfBirth.Year < 1900 ? true : false;
+                            scoreRequest.demographicInfo.isHijriDateOfBirth = /*dtDateOfBirth.Year < 1900 ? true : */false;
                             scoreRequest.demographicInfo.isHijriIDExpiryDate = false;
                             scoreRequest.demographicInfo.firstName = firstName;
                             scoreRequest.demographicInfo.secondName = "";
@@ -138,7 +150,7 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
                             var ScoringRequest = new RestRequest(SEMAApiScoreUrl, Method.POST);
                             ScoringRequest.AddHeader("Authorization", $"Bearer {loginResponse.data.token}");
 
-                            if (!firstName.All(c => c >= 'A' && c <= 'z') || !familyName.All(c => c >= 'A' && c <= 'z'))
+                            if ((!string.IsNullOrEmpty(firstName) && !firstName.All(c => c >= 'A' && c <= 'z')) || (!string.IsNullOrEmpty(familyName) && !familyName.All(c => c >= 'A' && c <= 'z')))
                             {
                                 ScoringRequest.AddHeader("language", "ar");
                             }
@@ -267,10 +279,17 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
         {
             using (CreditScoringEntities db = new CreditScoringEntities())
             {
-                var Nationalities=db.Nationalities.FirstOrDefault(x => x.Id == NationalityID);
-                var linkedValue= db.SemahNationalities.FirstOrDefault(x =>x.MapingNationalitiesName.ToLower()==Nationalities.Name.ToLower()) 
-                    ?? db.SemahNationalities.FirstOrDefault(x => x.MapingNationalitiesName.ToLower() == "other");
-                return linkedValue.ID;
+                try
+                {
+                    var Nationalities = db.Nationalities.FirstOrDefault(x => x.Id == NationalityID);
+                    var linkedValue = db.SemahNationalities.FirstOrDefault(x => x.MapingNationalitiesName.ToLower() == Nationalities.Name.ToLower())
+                        ?? db.SemahNationalities.FirstOrDefault(x => x.MapingNationalitiesName.ToLower() == "other");
+                    return linkedValue.ID;
+                }
+                catch
+                {
+                   return db.SemahNationalities.FirstOrDefault(x => x.MapingNationalitiesName.ToLower() == "other").ID;
+                }
             }
         }
     }

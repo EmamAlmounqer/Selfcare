@@ -23,6 +23,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
         private int PromoDiscountID = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["PromoDiscountID"]);
         private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
+        private List<string> postpaidproducts = System.Configuration.ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
 
         private ValidationMsg validationMsg;
         public LoginDatav2 GetUserProfile()
@@ -139,6 +140,10 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                 userdata.FirstName = customerData.Data.firstname;
                                 userdata.LastName = IsCRM_Name ? "" : customerData.Data.lastname;
                                 userdata.gender = customerData.Data.gender;
+
+                                var theNumber = user != null ? db.Booked_Numbers.FirstOrDefault(z => z.RegId == user.ID && z.IsPrimary == true && z.BookingStatus == 0) : null;
+                                userdata.PassportID = theNumber != null ? user?.CustomerEligibililty.PassportID : null;
+                                userdata.isoCode = theNumber != null ? user?.CustomerEligibililty.isoCode3 : null;
                                 if (customerData?.Data?.VATDetails?.TRN != null)
                                 {
                                     userdata.VATDetails = new DataContract.GetUserProfile.VATDetails { CompanyAddress = customerData?.Data?.VATDetails?.Address1, CompanyName = customerData?.Data?.VATDetails?.CompanyName, TaxRegistrationNumber = customerData?.Data?.VATDetails?.TRN };
@@ -210,14 +215,35 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                             //logindata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
                             //return logindata;
                         }
+                        string Activaebookednumber = null;
+                        if (user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary == true) != null)
+                            Activaebookednumber = user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber;
+                        if (Activaebookednumber != null)
+                        {
+                            bool ispostpaid = false;
+                            string subscriptionType = null;
+                            string value;
+                            string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(Activaebookednumber, out subscriptionType);
 
-                        if (user.CustomerEligibililtyID != null && user.CustomerEligibililtyID != 0 && user.CustomerEligibililty != null)
-                            logindata.IdNumber = user.CustomerEligibililty.IDNumber;
+                            int PropertyValue = NobillCustomerDetails.GetPropertyValue(Activaebookednumber, "ProductCode", out value);
+                            if (value != null)
+                                if (postpaidproducts.Contains(value))
+                                    ispostpaid = true;
+
+
+                            logindata.IdNumber = getUserIdNumber(Activaebookednumber, ispostpaid, HttpClientContext.Get("Lang").ToLower());
+                        }
                         else
-                            logindata.IdNumber = null;
+                        {
+                            if (user.CustomerEligibililtyID != null && user.CustomerEligibililtyID != 0 && user.CustomerEligibililty != null)
+                                logindata.IdNumber = user.CustomerEligibililty.IDNumber;
+                            else
+                                logindata.IdNumber = null;
+                        }
                     }
                 }
                 logindata.Profile = userdata;
+
                 logindata.SessionID = HttpClientContext.Get("APISessionId");
                 validationMsg = new ValidationMsg();
                 logindata.Response = validationMsg[ResponseCode.Success].Result;
@@ -487,6 +513,61 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                 return oResponse;
             }
 
+        }
+
+        public string getUserIdNumber(string MSISDN, bool ispostpaid, string lang)
+        {
+            LP.WSC.Micro.GetUserProfile.API.V3.ActivationService.EngineLanguage language;
+            SubscribtionData subscribtionDetails = null;
+            int result = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+
+            if (result == 0)
+            {
+                string accountNumber = subscribtionDetails.account_number;
+                using (LP.WSC.Micro.GetUserProfile.API.V3.ActivationService.ActivationServiceClient client = new LP.WSC.Micro.GetUserProfile.API.V3.ActivationService.ActivationServiceClient())
+                {
+                    try
+                    {
+                        LP.WSC.Micro.GetUserProfile.API.V3.ActivationService.ActivationSubscriptionType _SubscriptionType;
+
+                        if (ispostpaid)
+                            _SubscriptionType = LP.WSC.Micro.GetUserProfile.API.V3.ActivationService.ActivationSubscriptionType.Postpaid;
+                        else
+                            _SubscriptionType = LP.WSC.Micro.GetUserProfile.API.V3.ActivationService.ActivationSubscriptionType.Prepaid;
+
+                        string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                        string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                        client.ClientCredentials.UserName.UserName = _activationUsername;
+                        client.ClientCredentials.UserName.Password = _activationPassword;
+
+                        if (lang == "ar") language = LP.WSC.Micro.GetUserProfile.API.V3.ActivationService.EngineLanguage.Foreign;
+                        else language = LP.WSC.Micro.GetUserProfile.API.V3.ActivationService.EngineLanguage.Local;
+                        var checkEligibilityServiceRequest = new LP.WSC.Micro.GetUserProfile.API.V3.ActivationService.CheckEligibilityServiceByMSISDNRequest
+                        {
+                            MSISDN = MSISDN,
+                            NobillAccountNumber = accountNumber,
+                            SubscriptionType = _SubscriptionType,
+                            Language = language
+                        };
+                        LP.WSC.Micro.GetUserProfile.API.V3.ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityResponse = client.CheckEligibilityServiceByMSISDN(checkEligibilityServiceRequest);
+
+                        if (CheckEligibilityResponse != null && CheckEligibilityResponse.IsEligible)
+                            return CheckEligibilityResponse.IDNumber;
+                        else
+                            return null;
+
+                    }
+                    catch (Exception ex)
+                    {
+                        return null;
+                    }
+
+
+                }
+
+            }
+            else
+                return null;
         }
 
     }

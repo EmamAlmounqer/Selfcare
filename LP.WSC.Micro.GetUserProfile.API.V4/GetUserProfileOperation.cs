@@ -118,6 +118,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                         userdata.IsEmailVerified = user.IsEmailVerified;
                         userdata.isPasswordSet = isPasswordSet;
                         userdata.UID = user.ID;
+                      
                         if (GetActivationDate)
                         {
                             SubscribtionData subscribtionDetails = null;

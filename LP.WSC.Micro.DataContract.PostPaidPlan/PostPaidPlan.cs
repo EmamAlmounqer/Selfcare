@@ -123,6 +123,35 @@ namespace LP.WSC.Micro.DataContract.PostPaidPlan
         [DataMember]
         public string unit{ get; set; }
     }
+    [Serializable]
+    [DataContract]
+    public class MigrationCheckEligibilityResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsEligible { set; get; }
+
+        [DataMember]
+        public string IDType { set; get; }
+
+        [DataMember]
+        public string CityId { set; get; }
+
+        [DataMember]
+        public string CityDescription { set; get; }
+
+        [DataMember]
+        public string NationalityId { set; get; }
+
+        [DataMember]
+        public string NationalityDescription { set; get; }
+
+        [DataMember]
+        public string IDNumber { set; get; }
+
+
+
+
+    }
     public enum Services
     {
         BookingNumber = 1,

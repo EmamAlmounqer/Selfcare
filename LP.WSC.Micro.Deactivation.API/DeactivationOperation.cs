@@ -5,6 +5,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.Deactivation;
 using LP.WSC.NobillCommunicator;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using Newtonsoft.Json;
 using RestSharp;
 using System;
@@ -619,6 +620,23 @@ namespace LP.WSC.Micro.Deactivation.API
 
                     string value;
                     string subscriptionType = "";
+                    //SubscribtionData subscribtionDetails = null;
+                    //int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                    //if (NumberDetails == 0)
+                    //{
+                    //    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked)
+                    //    {
+                    //        response.Response = (new ValidationMsg())[ResponseCode.Blocked].Result;
+                    //        return response;
+
+                    //    }
+
+                    //}
+                    //else
+                    //{
+                    //    response.Response = (new ValidationMsg())[ResponseCode.NumberIsTerminatedOrIncorrect].Result;
+                    //    return response;
+                    //}
                     string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
                     if (!string.IsNullOrEmpty(subscriptionType))
                     {
@@ -641,7 +659,7 @@ namespace LP.WSC.Micro.Deactivation.API
                             }
                             else
                             {
-                                response.MSISDNType = MSISDNType.Prepaid.ToString();
+                                response.MSISDNType = "";
                             }
                             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return response;

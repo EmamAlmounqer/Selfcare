@@ -26,20 +26,20 @@ namespace LP.WSC.Micro.TWT.API.Controllers
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
             GetWPUrlResponse returnParam = new GetWPUrlResponse();
             WebAPIResponse faildresponse;
-            //using (Audit audit = new Audit(param, () => returnParam))
-            //{
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
                 try
                 {
-                    //using (TWTOperation Operation = new TWTOperation())
-                    //{
-                        returnParam.webviewUrl = "https://to-be-defined-com/webview?to=ATZERERE234234234";
-                        returnParam.Response.IsSuccess = true;
-                        returnParam.Response = new ValidationMsg()[ResponseCode.Success].Result;
-                        //returnParam = Operation.GetTWTWebUrl(MSISDN);
-                        //outParam.Add("returnParam", returnParam);
-                        //audit.NotifyOutputParameters(outParam, "", "GetWPUrl");
-                        return returnParam;
-                    //}
+                    using (TWTOperation Operation = new TWTOperation())
+                    {
+                        //returnParam.webviewUrl = "https://eadaps-apigw.timwe.com/";
+                        //returnParam.Response.IsSuccess = true;
+                        //returnParam.Response = new ValidationMsg()[ResponseCode.Success].Result;
+                        returnParam = Operation.GetTWTWebUrl(MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "GetWPUrl");
+                        //return returnParam;
+                    }
                 }
                 catch (FaultException ex)
                 {
@@ -74,16 +74,16 @@ namespace LP.WSC.Micro.TWT.API.Controllers
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
-
-                if (returnParam.Response.Code == 8)
-                    return SendResponse(returnParam, HttpStatusCode.OK);
-                else
-                {
-                    faildresponse = new WebAPIResponse() { ErrorCode = returnParam.Response.Code, ErrorMessage = returnParam.Response.ErrorMessage };
-                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                    return returnParam;
-                }
-            //}
+            
+            if (returnParam.Response.Code == 8)
+                return SendResponse(returnParam, HttpStatusCode.OK);
+            else
+            {
+                faildresponse = new WebAPIResponse() { ErrorCode = returnParam.Response.Code, ErrorMessage = returnParam.Response.ErrorMessage };
+                SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                return returnParam;
+            }
+            }
         }
     }
 }
