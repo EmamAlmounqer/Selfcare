@@ -3484,9 +3484,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             if (SIMCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
 
-                            if (summaryResponse.NumberDetails.IsMNP && summaryResponse.OutstandingAmount > 0)
+                            if (summaryResponse.NumberDetails.IsMNP && summaryResponse.OutstandingAmount > 0 || summaryResponse.NumberDetails.IsMNP && summaryResponse.MNPServiceCharge > 0)
                             {
-                                lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
+                                lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount + (decimal)summaryResponse.MNPServiceCharge, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
                             }
                         }
 

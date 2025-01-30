@@ -196,7 +196,9 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public bool isPlanPaid { set; get; }
         [DataMember]
-        public double OutstandingAmount { set; get; }
+        public double OutstandingAmount { set; get; }    
+        [DataMember]
+        public double MNPServiceCharge { set; get; }
         [DataMember]
         public int PlanCommitmentPeriod { set; get; }
         

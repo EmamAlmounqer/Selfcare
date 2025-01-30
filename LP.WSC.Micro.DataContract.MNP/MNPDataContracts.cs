@@ -152,7 +152,9 @@ namespace LP.WSC.Micro.DataContract.MNP
     public class NumberDetailsResponse : ReturnResponse
     {
         [DataMember]
-        public double Amount { set; get; }
+        public double Amount { set; get; }   
+        [DataMember]
+        public double ServiceCharge { set; get; }
 
         [DataMember]
         public string OperatorName { set; get; }

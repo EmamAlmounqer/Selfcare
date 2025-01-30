@@ -33,8 +33,10 @@ namespace LP.WSC.Micro.MNP.V2.API
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
         private static bool IgnoreOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["IgnoreOTP"]);
+        private static bool IsOutStandingOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["IsOutStandingOTP"] ?? "false");
         private static string MNPBaseAddress = ConfigurationManager.AppSettings["MNPBaseAddress"].ToString();
         private int MNPExpiryDateInMin = Convert.ToInt32(ConfigurationManager.AppSettings["MNPExpiryDateInMin"] ?? "0");
+        private int NoOutStandingMNPExpiryDateInMin = Convert.ToInt32(ConfigurationManager.AppSettings["NoOutStandingMNPExpiryDateInMin"] ?? "0");
 
         //public MNPResponse GetMNPOTP(string MSISDN)
         //{
@@ -834,12 +836,30 @@ namespace LP.WSC.Micro.MNP.V2.API
                     }
 
                     eNETAccountVerificationResponse OutStandingtVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donorID, OTP = OTP });
-
-                    if (OutStandingtVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
-                        OutStandingtVerification.CurrentBalance = 0;
-                    Result.Amount = OutStandingtVerification.CurrentBalance;
-                    Result.OperatorName = donor.CompanyName;
-                    Result.OperatorId = donor.CompanyID.ToString();
+                    if (OutStandingtVerification != null && OutStandingtVerification.Company != null)
+                    {
+                        Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                        if (ExistVerification != null)
+                        {
+                            ExistVerification.Code = OTP;
+                            db.SaveChanges();
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.PinExpired].Result;
+                            return Result;
+                        }
+                        if (OutStandingtVerification.CurrentBalance == Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                        {
+                            ExistVerification.ExpiryDate = DateTime.Now.AddMinutes(NoOutStandingMNPExpiryDateInMin);
+                            db.SaveChanges();
+                        }
+                        if (Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]) > OutStandingtVerification.CurrentBalance)
+                            OutStandingtVerification.CurrentBalance = 0;
+                        Result.Amount = OutStandingtVerification.CurrentBalance;
+                        Result.ServiceCharge = OutStandingtVerification.ServiceCharge;
+                        Result.OperatorName = donor.CompanyName;
+                        Result.OperatorId = donor.CompanyID.ToString();
 
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;

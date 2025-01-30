@@ -24,6 +24,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
     {
         private static string _summaryAPIURL = ConfigurationManager.AppSettings["SummaryAPIURL"];
         private bool IsITGMAConnection = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsITGMAConnection") ?? "false");
+        private static bool IsOutStandingOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["IsOutStandingOTP"] ?? "false");
 
         public SaveSelectedPlanResponse SaveSelectedPlans(string selectedSubscriptionTypeIDs, string PromotionCodes)
         {
@@ -318,14 +319,33 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
 
 
-
-                                eNETAccountVerificationResponse accountVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString(), OTP = OTP });
-
-                                if (accountVerification.MobileType == "PostPaid")
+                                if (!string.IsNullOrEmpty(OTP) && IsOutStandingOTP)
                                 {
-                                    Response.OutstandingAmount = accountVerification.CurrentBalance;
-                                    if (Response.OutstandingAmount < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
-                                        Response.OutstandingAmount = 0;
+                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString(), OTP = OTP });
+                                    if (accountVerification.MobileType == "PostPaid")
+                                    {
+                                        Response.OutstandingAmount = accountVerification.CurrentBalance;
+                                        Response.MNPServiceCharge = accountVerification.ServiceCharge;
+                                        if (Response.OutstandingAmount < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                            Response.OutstandingAmount = 0;
+
+                                        if (!Response.IsNumberPaid)
+                                        {
+                                            Response.TotalAmountVatExcluded += (decimal)Response.OutstandingAmount;
+                                            Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                            Response.TotalAmountVatIncluded += Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
+                                        }
+                                    }
+                                }
+                                else if (!IsOutStandingOTP)
+                                {
+                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+                                    if (accountVerification.MobileType == "PostPaid")
+                                    {
+                                        Response.OutstandingAmount = accountVerification.CurrentBalance;
+                                        Response.MNPServiceCharge = accountVerification.ServiceCharge;
+                                        if (Response.OutstandingAmount < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                            Response.OutstandingAmount = 0;
 
                                     if (!Response.IsNumberPaid)
                                     {
