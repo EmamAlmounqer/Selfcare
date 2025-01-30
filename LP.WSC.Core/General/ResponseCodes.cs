@@ -3048,7 +3048,6 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7299")]
         BalanceNotEnough,
 
-
         [Description("MN POTP Expired")]
         [WSCEnumAttribute("-7300")]
         MNPOTPExpired,

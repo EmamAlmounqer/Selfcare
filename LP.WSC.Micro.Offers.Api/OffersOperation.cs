@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                 using (WSCEntities db = new WSCEntities())
                 {
-                    if (MSISDN != null)
+                    if (!string.IsNullOrEmpty(MSISDN))
                     {
                         if (!MSISDN.StartsWith(COUNTRY_CODE))
                         {
@@ -202,7 +202,7 @@ namespace LP.WSC.Micro.Offers.Api
 
 
 
-                        if (UserPlan != null)
+                        if (UserPlan != null && !string.IsNullOrEmpty(MSISDN))
                         {
                             serviceIds = Array.ConvertAll<string, int>(UserPlan.SubscriptionTypeIDs.Split(',').ToArray(), int.Parse);
 
@@ -251,7 +251,7 @@ namespace LP.WSC.Micro.Offers.Api
                             {
                                 _IsApplied = false;
                             }
-                            if (AccountDetails != null && AccountDetails.Email != null && !string.IsNullOrEmpty(AccountDetails.Email))
+                            if (AccountDetails != null && AccountDetails.Email != null && !string.IsNullOrEmpty(AccountDetails.Email) && !string.IsNullOrEmpty(MSISDN))
                             {
                                 if (NumbersDetails != null && NumbersDetails.BookingStatus == 0)
                                     MSISDN = null;
@@ -469,7 +469,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 using (new OperationContextScope(client.InnerChannel))
                                 {
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, new int[0], promotionDetails);
+                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, null, promotionDetails);
                                 }
                             }
                             else
@@ -487,7 +487,10 @@ namespace LP.WSC.Micro.Offers.Api
                                         MSISDN = null;
 
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, new int[0], promotionDetails);
+                                    bool PassIDs = false;
+                                    if (serviceIds.Length > 0)
+                                        PassIDs = true;
+                                    oPromotionDetails = client.EvaluatePromotion(ProductCode, Offer.PromotionId, Offer.PluginCode, MSISDN, PassIDs ? serviceIds : null, promotionDetails);
                                 }
                             }
 
@@ -495,7 +498,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                             //oPromotionDetails.PromotionBenefit.FreePlan.Unit
 
-                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || (MSISDN == null && Offer.OfferType != "Amount_Discount")))
+                            if (oPromotionDetails != null && ((oPromotionDetails.IsApplicable == true && oPromotionDetails.IsAllowed == true) ||  ((NumbersDetails==null || NumbersDetails.BookingStatus!=1) && serviceIds.Length == 0 && Offer.OfferType != "Amount_Discount")))
                             {
                                 if (Response.Offers == null)
                                 {
@@ -526,7 +529,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.GroupName = Offer.GroupName;
                                 oNewOffer.PromoCode = null;
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
-                                if (Offer.OfferType == "DOUBLE_DATA" || Offer.OfferType == "Multi3M50Discount215" || Offer.OfferType == "Multi3M50Discount150" || Offer.OfferType == "ESIMDoubleBenefits")
+                                if (Offer.OfferType == "DOUBLE_DATA")
                                     oNewOffer.PromotionDuration = oPromotionDetails?.FreePlan?.PromotionDuration ?? 90;
                                 else
 
@@ -616,10 +619,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.GroupName = Offer.GroupName;
                                 oNewOffer.PromoCode = promoDetails.Code;
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
-                                if (Offer!=null&&( Offer.OfferType == "DOUBLE_DATA" || Offer.OfferType == "Multi3M50Discount215" || Offer.OfferType == "Multi3M50Discount150"))
-                                    oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 90;
-                                else
-                                    oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;
+                                oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;
 
                                 if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == DefaultPromo)
                                     oNewOffer.IsApplied = true;
@@ -653,7 +653,8 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.IsEligible = true;
                                 if (oPromotionDetails?.PromotionBenefit != null)
                                     oNewOffer.OfferType = oPromotionDetails.PromotionBenefit.PromotionDTO.Type;//promoDetails.PromoType.TypeDescription;
-                                oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
+                                oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ? false : true;
+                             //****************
                                 oNewOffer.GroupName = null;
                                 if (promoDetails.PromoID == 29)
                                 {
@@ -667,8 +668,8 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.IsAdvertising = false;
                                 if (oPromotionDetails != null)
                                     oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;
-                                else if (Offer!=null &&( Offer.OfferType == "DOUBLE_DATA" || Offer.OfferType == "Multi3M50Discount215" || Offer.OfferType == "Multi3M50Discount150")) oNewOffer.PromotionDuration = 90;
                                 else oNewOffer.PromotionDuration = 30;
+
                                 if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == DefaultPromo)
                                     oNewOffer.IsApplied = true;
 
@@ -760,7 +761,8 @@ namespace LP.WSC.Micro.Offers.Api
                                     oNewOffer.IsEligible = true;
                                     if (oPromotionDetails != null)
                                         oNewOffer.OfferType = oPromotionDetails.PromotionBenefit.PromotionDTO.Type;//promoDetails.PromoType.TypeDescription;
-                                    oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
+                                    oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ? false : true;
+                                    //oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
                                     oNewOffer.GroupName = null;
                                     if (extraprom.PromoID == 29)
                                     {
@@ -915,6 +917,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     if (SelectedOffers.GroupName == offer.GroupName)
                                     {
                                         SelectedOffers.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        SelectedOffers.PluginCode =PromoDetailsList[1];
                                         db.SaveChanges();
                                     }
                                     else
@@ -1083,6 +1086,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     if (SelectedOffer != null)
                                     {
                                         SelectedOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        SelectedOffer.PluginCode = PromoDetailsList[1];
                                         db.SaveChanges();
                                     }
 
@@ -1412,7 +1416,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 //            //db.PromoForLater.Remove(BTLPromo);
                                 //    }
                                 //}
-                                db.CustomersOffers.Remove(OffersDetails);
+                                //db.CustomersOffers.Remove(OffersDetails);
                                 db.SaveChanges();
                             }
 

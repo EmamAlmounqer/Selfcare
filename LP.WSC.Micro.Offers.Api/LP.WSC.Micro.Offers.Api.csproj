@@ -48,10 +48,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\EntityFramework.dll</HintPath>
+      <HintPath>..\External\Dlls\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework.SqlServer">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\EntityFramework.SqlServer.dll</HintPath>
+      <HintPath>..\External\Dlls\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.3\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
@@ -89,10 +89,10 @@
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web.Http">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\System.Web.Http.dll</HintPath>
+      <HintPath>..\External\Dlls\System.Web.Http.dll</HintPath>
     </Reference>
     <Reference Include="System.Web.Http.WebHost">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\System.Web.Http.WebHost.dll</HintPath>
+      <HintPath>..\External\Dlls\System.Web.Http.WebHost.dll</HintPath>
     </Reference>
     <Reference Include="System.Xml" />
     <Reference Include="System.Configuration" />
@@ -186,6 +186,10 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.Offers\LP.WSC.Micro.DataContract.Offers.csproj">
       <Project>{df9a4385-4cce-446b-b533-b0338008c09e}</Project>
       <Name>LP.WSC.Micro.DataContract.Offers</Name>
@@ -240,8 +244,6 @@
           <DevelopmentServerPort>56413</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost/LP.WSC.Micro.Offers.Api</IISUrl>
-          <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
-          <IISAppRootUrl>http://localhost/LP.WSC.Micro.Offers.Api</IISAppRootUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

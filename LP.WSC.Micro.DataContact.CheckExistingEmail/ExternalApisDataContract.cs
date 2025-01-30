@@ -7,6 +7,38 @@ using System.Runtime.Serialization;
 
 namespace LP.WSC.Micro.DataContact.ExternalApis
 {
+
+    [Serializable]
+    [DataContract]
+    public class IsprimaryResult : ReturnResponse
+    {
+        [DataMember]
+        public bool IsPrimary { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class VanityDetail
+    {
+        [DataMember]
+        public int ID { get; set; }
+
+        [DataMember]
+        public string Name { get; set; }
+
+        [DataMember]
+        public decimal Price { get; set; }
+
+        [DataMember]
+        public decimal Discount { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class VanityDetailListResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<VanityDetail> List { set; get; }
+
+    }
     [Serializable]
     [DataContract]
     public enum PromoStausEnum
@@ -255,14 +287,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string AccountNo { set; get; }
     }
-    [Serializable]
-    [DataContract]
-    public class VanityDetailListResponse : ReturnResponse
-    {
-        [DataMember]
-        public List<VanityDetail> List { set; get; }
 
-    }
 
     [Serializable]
     [DataContract]
@@ -1420,7 +1445,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public int Age { get; set; }
     }
-    
+
     [Serializable]
     [DataContract]
     public class CustomerPromoCodes
@@ -1710,22 +1735,22 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string Balance { set; get; }
     }
 
-    [Serializable]
-    [DataContract]
-    public class VanityDetail
-    {
-        [DataMember]
-        public int ID { get; set; }
+    //[Serializable]
+    //[DataContract]
+    //public class VanityDetail
+    //{
+    //    [DataMember]
+    //    public int ID { get; set; }
 
-        [DataMember]
-        public string Name { get; set; }
+    //    [DataMember]
+    //    public string Name { get; set; }
 
-        [DataMember]
-        public decimal Price { get; set; }
+    //    [DataMember]
+    //    public decimal Price { get; set; }
 
-        [DataMember]
-        public decimal Discount { get; set; }
-    }
+    //    [DataMember]
+    //    public decimal Discount { get; set; }
+    //}
 
     [Serializable]
     [DataContract]

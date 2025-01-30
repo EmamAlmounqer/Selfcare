@@ -89,6 +89,6 @@ namespace LP.StoreFront.Core.DataContract
         GetAttachedListByIdResponse GetAttachedMainBySubId(int id);
         [OperationContract]
         GetChannelsResponse GetChannels(int brandId);
-
+      
     }
 }

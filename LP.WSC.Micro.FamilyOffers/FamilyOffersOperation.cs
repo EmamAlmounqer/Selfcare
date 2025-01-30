@@ -194,14 +194,14 @@ namespace LP.WSC.Micro.FamilyOffers
                         {
                             if (pendingNumber.BookedNumberId != null && pendingNumber.Booked_Numbers != null && (pendingNumber.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || pendingNumber.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && pendingNumber.Booked_Numbers.BookingStatus == 0)
                             {
-                                ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == pendingNumber.MainRegId && (x.BookedNumberId == pendingNumber.BookedNumberId || x.BookedNumberId == null)).ToList();
+                                ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == pendingNumber.SubRegId && (x.BookedNumberId == pendingNumber.BookedNumberId || x.BookedNumberId == null)).ToList();
                                 SimType = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == pendingNumber.BookedNumberId && x.IsValid == true);
 
                                 UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == pendingNumber.BookedNumberId);
                             }
                             else
                             {
-                                ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == pendingNumber.MainRegId && x.BookedNumberId == null).ToList();
+                                ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == pendingNumber.SubRegId && x.BookedNumberId == null).ToList();
                                 SimType = db.ESimDetails.FirstOrDefault(x => x.RegID == RegID && x.IsValid == true && x.BookedNumberID == null);
 
                                 UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == RegID && x.BookedNumberId == null);
@@ -574,7 +574,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 oNewOffer.IsApplied = _IsApplied;
                                 oNewOffer.IsEligible = true;
                                 oNewOffer.OfferType = Offer.OfferType;
-                                oNewOffer.IsOfferRemovable = promoDetails.IsRemovable;
+                                oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
                                 oNewOffer.GroupName = Offer.GroupName;
                                 oNewOffer.PromoCode = promoDetails.Code;
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
@@ -596,10 +596,10 @@ namespace LP.WSC.Micro.FamilyOffers
                                 oNewOffer.Value = 0;
                                 oNewOffer.NavigationKey = "";
                                 oNewOffer.IsApplied = _IsApplied;
-
+                                oNewOffer.IsOfferRemovable = true;
                                 oNewOffer.IsEligible = true;
                                 oNewOffer.OfferType = null;//promoDetails.PromoType.TypeDescription;
-                                oNewOffer.IsOfferRemovable = promoDetails.IsRemovable;
+                                oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
                                 oNewOffer.GroupName = null;
                                 oNewOffer.PromoCode = promoDetails.Code ?? null;
                                 oNewOffer.IsAdvertising = false;
@@ -922,7 +922,7 @@ namespace LP.WSC.Micro.FamilyOffers
                             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                         }
                         Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN/* && x.RegId == MainRegId*/ && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus != 0) || x.ReservationStatus == (int)ReservationType.initial));
-
+                      
                         if (oBooked_Numbers != null)
                         {
                             List<OfferListOb> OffersList = new List<OfferListOb>();
@@ -931,100 +931,100 @@ namespace LP.WSC.Micro.FamilyOffers
                                 List<OffersDetail> DBOffer = db.OffersDetail.ToList();
                                 List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
 
-                                foreach (var Offer in DBOffer)
-                                {
-                                    OfferListOb ObOffer = new OfferListOb()
+                                    foreach (var Offer in DBOffer)
                                     {
-                                        Id = Offer.Id,
-                                        PromotionId = Offer.PromotionId,
-                                        PluginCode = Offer.PluginCode,
-                                        OfferType = Offer.OfferType,
-                                        NavigationKey = Offer.NavigationKey,
-                                        PreRequisite = Offer.PreRequisite,
-                                        GroupName = Offer.GroupName,
-                                        IsAdvertising = Offer.IsAdvertising
-                                    };
-                                    OffersList.Add(ObOffer);
-                                }
-
-                                foreach (var Offer in DBOffer_preprod)
-                                {
-                                    OfferListOb ObOffer = new OfferListOb()
-                                    {
-                                        Id = Offer.Id,
-                                        PromotionId = Offer.PromotionId,
-                                        PluginCode = Offer.PluginCode,
-                                        OfferType = Offer.OfferType,
-                                        NavigationKey = Offer.NavigationKey,
-                                        PreRequisite = Offer.PreRequisite,
-                                        GroupName = Offer.GroupName,
-                                        IsAdvertising = Offer.IsAdvertising
-                                    };
-                                    OffersList.Add(ObOffer);
-                                }
-
-                            }
-                            else
-                            {
-                                List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                                foreach (var Offer in DBOffer)
-                                {
-                                    OfferListOb ObOffer = new OfferListOb()
-                                    {
-                                        Id = Offer.Id,
-                                        PromotionId = Offer.PromotionId,
-                                        PluginCode = Offer.PluginCode,
-                                        OfferType = Offer.OfferType,
-                                        NavigationKey = Offer.NavigationKey,
-                                        PreRequisite = Offer.PreRequisite,
-                                        GroupName = Offer.GroupName,
-                                        IsAdvertising = Offer.IsAdvertising
-                                    };
-                                    OffersList.Add(ObOffer);
-                                }
-                            }
-                            SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == MainRegId && (x.BookedNumberId == oBooked_Numbers.ID || x.BookedNumberId == null));
-                            foreach (string promo in PromosList)
-                            {
-                                string[] strPromo = promo.Split('_');
-
-                                List<string> PromoDetailsList = new List<string>();
-                                for (int i = 0; i < strPromo.Length; i++)
-                                {
-                                    PromoDetailsList.Add(strPromo[i].Trim());
-                                }
-
-                                OfferListOb offer = OffersList.FirstOrDefault(x => x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
-                                if (SelectedOffers != null && offer != null)
-                                {
-
-                                    if (SelectedOffers.GroupName == offer.GroupName)
-                                    {
-                                        SelectedOffers.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                                        db.SaveChanges();
+                                        OfferListOb ObOffer = new OfferListOb()
+                                        {
+                                            Id = Offer.Id,
+                                            PromotionId = Offer.PromotionId,
+                                            PluginCode = Offer.PluginCode,
+                                            OfferType = Offer.OfferType,
+                                            NavigationKey = Offer.NavigationKey,
+                                            PreRequisite = Offer.PreRequisite,
+                                            GroupName = Offer.GroupName,
+                                            IsAdvertising = Offer.IsAdvertising
+                                        };
+                                        OffersList.Add(ObOffer);
                                     }
-                                    else
+
+                                    foreach (var Offer in DBOffer_preprod)
                                     {
-                                        CustomersOffers AddCustomerOffer = new CustomersOffers();
-                                        AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
-                                        AddCustomerOffer.RegId = MainRegId;
-                                        AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                                        AddCustomerOffer.GroupName = offer.GroupName;
-                                        AddCustomerOffer.PluginCode = offer.PluginCode;
-                                        db.CustomersOffers.Add(AddCustomerOffer);
-                                        db.SaveChanges();
+                                        OfferListOb ObOffer = new OfferListOb()
+                                        {
+                                            Id = Offer.Id,
+                                            PromotionId = Offer.PromotionId,
+                                            PluginCode = Offer.PluginCode,
+                                            OfferType = Offer.OfferType,
+                                            NavigationKey = Offer.NavigationKey,
+                                            PreRequisite = Offer.PreRequisite,
+                                            GroupName = Offer.GroupName,
+                                            IsAdvertising = Offer.IsAdvertising
+                                        };
+                                        OffersList.Add(ObOffer);
+                                    }
+
+                                }
+                                else
+                                {
+                                    List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                                    foreach (var Offer in DBOffer)
+                                    {
+                                        OfferListOb ObOffer = new OfferListOb()
+                                        {
+                                            Id = Offer.Id,
+                                            PromotionId = Offer.PromotionId,
+                                            PluginCode = Offer.PluginCode,
+                                            OfferType = Offer.OfferType,
+                                            NavigationKey = Offer.NavigationKey,
+                                            PreRequisite = Offer.PreRequisite,
+                                            GroupName = Offer.GroupName,
+                                            IsAdvertising = Offer.IsAdvertising
+                                        };
+                                        OffersList.Add(ObOffer);
                                     }
                                 }
-
-                                else if (offer != null)
+                                SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == oBooked_Numbers.RegId && (x.BookedNumberId == oBooked_Numbers.ID || x.BookedNumberId == null));
+                                foreach (string promo in PromosList)
                                 {
+                                    string[] strPromo = promo.Split('_');
+
+                                    List<string> PromoDetailsList = new List<string>();
+                                    for (int i = 0; i < strPromo.Length; i++)
+                                    {
+                                        PromoDetailsList.Add(strPromo[i].Trim());
+                                    }
+
+                                    OfferListOb offer = OffersList.FirstOrDefault(x => x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
+                                    if (SelectedOffers != null && offer != null)
+                                    {
+
+                                        if (SelectedOffers.GroupName == offer.GroupName)
+                                        {
+                                            SelectedOffers.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                            db.SaveChanges();
+                                        }
+                                        else
+                                        {
+                                            CustomersOffers AddCustomerOffer = new CustomersOffers();
+                                            AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
+                                            AddCustomerOffer.RegId =(int)oBooked_Numbers.RegId;
+                                            AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                            AddCustomerOffer.GroupName = offer.GroupName;
+                                            AddCustomerOffer.PluginCode = offer.PluginCode;
+                                            db.CustomersOffers.Add(AddCustomerOffer);
+                                            db.SaveChanges();
+                                        }
+                                    }
+
+                                    else if (offer != null)
+                                    {
 
                                     CustomersOffers AddCustomerOffer = new CustomersOffers();
                                     AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
                                     AddCustomerOffer.RegId = MainRegId;
                                     AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
                                     AddCustomerOffer.GroupName = offer.GroupName;
-                                    AddCustomerOffer.PluginCode = offer.PluginCode;
+                                    AddCustomerOffer.PluginCode= offer.PluginCode;
                                     db.CustomersOffers.Add(AddCustomerOffer);
                                     db.SaveChanges();
                                 }
@@ -1034,7 +1034,6 @@ namespace LP.WSC.Micro.FamilyOffers
                                     AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
                                     AddCustomerOffer.RegId = MainRegId;
                                     AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                                    AddCustomerOffer.PluginCode = Convert.ToString(PromoDetailsList[1]);
                                     AddCustomerOffer.GroupName = null;
                                     db.CustomersOffers.Add(AddCustomerOffer);
                                     db.SaveChanges();
@@ -1090,6 +1089,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 }
                             }
 
+                            }
                         }
                     }
                     else

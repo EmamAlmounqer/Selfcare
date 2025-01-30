@@ -160,7 +160,6 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         {
                             Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
                             string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
-
                             if (IseNET)
                             {
                                 if (Response.SimCards.FirstOrDefault().MSISDN != null)
@@ -232,6 +231,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                     }
                                 }
                             }
+
                         }
                     }
 

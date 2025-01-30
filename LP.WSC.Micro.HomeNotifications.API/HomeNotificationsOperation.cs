@@ -7,6 +7,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Micro.DataContract.HomeNotifications;
+using System.Configuration;
 
 namespace LP.WSC.Micro.HomeNotifications.API
 {
@@ -14,7 +15,9 @@ namespace LP.WSC.Micro.HomeNotifications.API
     {
 
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
-
+        private string OTPExpiryInMin = System.Configuration.ConfigurationManager.AppSettings["OTPExpiryInMin"];
+        private string TestOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
+        private static bool AllowTestEnviromentOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentOTP"]);
         public GetHomeNotificationsList GetHomeNotifications()
         {
             GetHomeNotificationsList Result = new GetHomeNotificationsList();
@@ -256,7 +259,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
             }
         }
 
-         public booleanResult InvalidateEmail(string Email)
+        public booleanResult InvalidateEmail(string Email)
         {
 
             booleanResult Result = new booleanResult();
@@ -293,5 +296,204 @@ namespace LP.WSC.Micro.HomeNotifications.API
 
             }
         }
+        public booleanResult PushOTP(string MSISDN, int MonitoredProcessID)
+        {
+
+            booleanResult Result = new booleanResult();
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                int regID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var MonitoredProcess = db.OTPMonitoredProcess.FirstOrDefault(x => x.ID == MonitoredProcessID);
+                    if (MonitoredProcess == null)
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.InvalidReasonId].Result;
+                        return Result;
+
+                    }
+
+
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    NotificationEngine notification = new NotificationEngine();
+                    var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3);
+                    string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
+                    string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+                    string subscriptionType = NotificationBrandVirgin;
+                    string Brand = "Virgin";
+                    if (HttpClientContext.Get("Virgin-Brand") != null && HttpClientContext.Get("Virgin-Brand") != "")
+                        Brand = HttpClientContext.Get("Virgin-Brand");
+
+                    #region subscriptionType
+                    if (oBooked_Numbers != null)
+                    {
+                        string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(oBooked_Numbers.BookedNumber, out subscriptionType);
+                        if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                        {
+                            List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+                            if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            {
+                                subscriptionType = NotificationBrandFriendi;
+                            }
+                            else
+                            {
+                                subscriptionType = NotificationBrandVirgin;
+                            }
+                        }
+                    }
+                    else
+                        subscriptionType = Brand;
+
+                    #endregion
+                    string verficationCode = string.Empty;
+                    if (MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ActivationOTP || oBooked_Numbers == null || (oBooked_Numbers != null && Brand.ToLower() == "friendi" && MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.login))
+                    {
+                        VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1);
+                        if (ExistVerification != null)
+                            verficationCode = ExistVerification.Code;
+                        else
+                        {
+                            verficationCode = CommonUtilites.GeneratePin();
+                            //ADD RECORD TO VERFICATION TABLE
+                            VerificationOTP verficationOTPTbl = (new VerificationOTP
+                            {
+                                MSISDN = MSISDN,
+                                Code = verficationCode,
+                                CodeDateTime = DateTime.Now,
+                                ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(OTPExpiryInMin)),
+                                Status = 1
+                            });
+                            db.VerificationOTP.Add(verficationOTPTbl);
+                            db.SaveChanges();
+                        }
+                    }
+                    else
+                    {
+                        Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == oBooked_Numbers.RegId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == MonitoredProcessID);
+                        if (ExistVerification != null)
+                            verficationCode = ExistVerification.Code;
+                        else
+                        {
+                            verficationCode = CommonUtilites.GeneratePin();
+                            Verification verficationTbl = (new Verification
+                            {
+                                RegID = oBooked_Numbers.RegId,
+                                Code = verficationCode,
+                                CodeDateTime = DateTime.Now,
+                                MonitoredProcessID = MonitoredProcess.ID,
+                                ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(OTPExpiryInMin)),
+                                Status = 1
+                            });
+                            db.Verification.Add(verficationTbl);
+                            db.SaveChanges();
+                        }
+                    }
+
+                    List<EventParam> parameterList = new List<EventParam>
+                                       {
+                                           new EventParam() { Name = "Lang", Value = !string.IsNullOrEmpty(HttpClientContext.Get("Lang")) ? HttpClientContext.Get("Lang") : "en"},
+                                           new EventParam() { Name = "ExpiryInMin", Value =OTPExpiryInMin},
+                                           new EventParam() { Name = "Code", Value =verficationCode},
+                                       };
+                    notification.CallNotification(MonitoredProcess.ProcessDescription + "/OTP", MSISDN, new PostEventData() { EventParam = parameterList }, "8", subscriptionType, "").GetAwaiter().GetResult();
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
+                }
+
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
+        }
+
+        public booleanResult VerifyOTP(string MSISDN, int MonitoredProcessID, string OTP)
+        {
+            booleanResult Results = new booleanResult();
+            WSCEntities db = new WSCEntities();
+            if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            string Brand = string.Empty;
+            if (HttpClientContext.Get("Virgin-Brand") != null && HttpClientContext.Get("Virgin-Brand") != "")
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+                Brand = "Virgin";
+            var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3);
+            if (oBooked_Numbers == null || MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ActivationOTP || (oBooked_Numbers != null && Brand.ToLower() == "friendi" && MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.login))
+            {
+                VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.Code == OTP && p.Status == 1);
+                if (ExistVerification != null || OTP == TestOTP)
+                {
+                    if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now)
+                    {
+                        ExistVerification.Status = MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.RegisterToSC ? 1 : 0;
+                        ExistVerification.UpdateTime = DateTime.Now;
+                        db.SaveChanges();
+                        Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Results;
+                    }
+                    else if (AllowTestEnviromentOTP && OTP == TestOTP)
+                    {
+                        VerificationOTP TestVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.Status == 1);
+                        if (TestVerification != null && TestVerification.ExpiryDate > DateTime.Now)
+                        {
+                            TestVerification.Status = 0;
+                            TestVerification.UpdateTime = DateTime.Now;
+                            db.SaveChanges();
+                        }
+                        Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Results;
+                    }
+                    else
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                        return Results;
+                    }
+                }
+                else
+                {
+                    Results.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                    return Results;
+                }
+            }
+            else
+            {
+                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == oBooked_Numbers.RegId && p.Status == 1 && p.Code == OTP && p.MonitoredProcessID == MonitoredProcessID);
+                if (ExistVerification != null || (AllowTestEnviromentOTP && OTP == TestOTP))
+                {
+                    if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now)
+                    {
+                        ExistVerification.Status = 0;
+                        ExistVerification.UpdateTime = DateTime.Now;
+                        db.SaveChanges();
+                        Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Results;
+                    }
+                    else if (AllowTestEnviromentOTP && OTP == TestOTP)
+                    {
+                        Verification TestVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == oBooked_Numbers.RegId && p.Status == 1 && p.Code == OTP && p.MonitoredProcessID == MonitoredProcessID);
+                        if (TestVerification != null && TestVerification.ExpiryDate > DateTime.Now)
+                        {
+                            TestVerification.Status = 0;
+                            TestVerification.UpdateTime = DateTime.Now;
+                            db.SaveChanges();
+                        }
+                        Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Results;
+                    }
+                    else
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                        return Results;
+                    }
+                }
+                else
+                {
+                    Results.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                    return Results;
+                }
+            }
+        }
+
     }
 }

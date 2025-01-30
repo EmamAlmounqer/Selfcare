@@ -211,6 +211,11 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                             //logindata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
                             //return logindata;
                         }
+
+                        if (user.CustomerEligibililtyID != null && user.CustomerEligibililtyID != 0 && user.CustomerEligibililty != null)
+                            logindata.IdNumber = user.CustomerEligibililty.IDNumber;
+                        else
+                            logindata.IdNumber = null;
                     }
                 }
                 logindata.Profile = userdata;

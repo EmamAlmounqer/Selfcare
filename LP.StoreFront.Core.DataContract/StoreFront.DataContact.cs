@@ -370,7 +370,7 @@ namespace LP.StoreFront.Core.DataContract
         [DataMember(EmitDefaultValue = false)]
         public string CardType { get; set; }
 
-        
+
         [DataMember(EmitDefaultValue = false)]//used for only getsubbyid
         public string Type { get; set; }
 
@@ -455,9 +455,9 @@ namespace LP.StoreFront.Core.DataContract
         public DateTime? DeletionDate { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
-        public List<string> NameListForDigitalServices { get; set; }//PackagePromotion
+        public List<string> NameListForDigitalServices { get; set; }
 
-    }
+        }
     [DataContract]
     [Serializable]
     public class Mesurment
@@ -597,7 +597,7 @@ namespace LP.StoreFront.Core.DataContract
         [DataMember(EmitDefaultValue = false)]
         public List<Card> Cards { get; set; }
     }
-    
+
 
     [Serializable]
     [DataContract]
@@ -672,6 +672,7 @@ namespace LP.StoreFront.Core.DataContract
         [DataMember(EmitDefaultValue = false)]
         public List<Channel> Channels { get; set; }
     }
+ 
     public class Channel
     {
         [DataMember(EmitDefaultValue = false)]
@@ -913,111 +914,70 @@ namespace LP.StoreFront.Core.DataContract
 
             [DataMember(EmitDefaultValue = false)]
             public int Id { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public string ImageKey { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public string BannerBackgroundColor { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public string BackgroundColor { get; set; }// for customized card
-
             [DataMember(EmitDefaultValue = false)]
             public int Order { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public string PlanName { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public string Description1 { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public string Description1Key { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public string Description2 { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public string Description2Key { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public bool? eSIM { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public int? ImageSizeId { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public string ImageSize { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public string SimType { get; set; }
-
-
             [DataMember(EmitDefaultValue = false)]
             public bool IsWebImage { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public int CardTypeId { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public string Type { get; set; }
-
-
             [DataMember(EmitDefaultValue = false)]
             public int ProductCode { get; set; }
-
-
             [DataMember(EmitDefaultValue = false)]
             public string ServiceIds { get; set; }
-
-
             [DataMember(EmitDefaultValue = false)]
             public string PlanType { get; set; }
             [DataMember(EmitDefaultValue = false)]
-            public List<string> DigitalServices { get; set; }//PackagePromotion
+            public List<string> DigitalServices { get; set; }
             [DataMember(EmitDefaultValue = false)]
-            public List<string> Offers { get; set; }//PackagePromotion
+            public List<string> Offers { get; set; }
             [DataMember(EmitDefaultValue = false)]
-
-            public List<int> DigitalServicesIdList { get; set; }//PackagePromotion
-
+            public List<int> DigitalServicesIdList { get; set; }
             [DataMember(EmitDefaultValue = false)]
             public bool? WebImage { get; set; }//???
-
-
             [DataMember(EmitDefaultValue = false)]
             public int? SubscriptionPerid { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public int Vanity { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public bool IsHidden { get; set; }
-
-
             [DataMember(EmitDefaultValue = false)]
             public bool IsDeleted { get; set; }
-
-
             [DataMember(EmitDefaultValue = false)]
             public string CTA { get; set; }
-
-
             [DataMember(EmitDefaultValue = false)]
             public decimal? Price { get; set; }
-
-
             [DataMember(EmitDefaultValue = false)]
             public double? GBs { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public double? Minutes { get; set; }
-
-
             [DataMember(EmitDefaultValue = false)]
             public string Number { get; set; }
-
             [DataMember(EmitDefaultValue = false)]
             public string PackCode { get; set; }
             [DataMember(EmitDefaultValue = false)]
@@ -1030,7 +990,6 @@ namespace LP.StoreFront.Core.DataContract
             public decimal DiscountedPercent { get; set; }
             [DataMember(EmitDefaultValue = false)]
             public decimal DiscountedAmount { get; set; }
-
         }
 
     }

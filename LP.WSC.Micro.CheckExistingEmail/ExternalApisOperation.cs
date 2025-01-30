@@ -980,6 +980,34 @@ namespace LP.WSC.Micro.ExternalApis
                     var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == 3 && p.BookingStatus == 1);
                     if (bookedNumber != null)
                     {
+
+                        if (!string.IsNullOrEmpty(MSISDN))
+                        {
+                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                            try
+                            {
+                                string Brand;
+                                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out Brand);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("GetNobillAccountNumber", " NobillAccountNo: " + NobillAccountNo + " MSISDN: " + MSISDN + " Brand: " + Brand);
+                                if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                                {
+                                    if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == Brand))
+                                    {
+                                        NotificationBrand = NotificationBrandFriendi;
+                                    }
+                                    else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == Brand))
+                                    {
+                                        NotificationBrand = NotificationBrandVirgin;
+                                    }
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("GetNobillAccountNumber", ex.Message);
+                                throw;
+                            }
+                        }
+
                         regId = (int)bookedNumber.RegId;
                         var threshold = db.Threshold.FirstOrDefault(p => p.RegId == regId);
 
@@ -999,6 +1027,7 @@ namespace LP.WSC.Micro.ExternalApis
                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", bookedNumber.BookedNumber);
                         return Result;
                     }
+
                 }
             }
             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "0");
@@ -2281,7 +2310,8 @@ namespace LP.WSC.Micro.ExternalApis
         {
             booleanResult Response = new booleanResult();
             ExternalApis CheckExistingEmailObj = new ExternalApis();
-            bool result = CheckExistingEmailObj.ReplaceNumberForMNP(OldMSISDN, NewMSISDN, Email, IsPortIn);
+            bool result = false;
+            result = CheckExistingEmailObj.ReplaceNumberForMNP(OldMSISDN, NewMSISDN, Email, IsPortIn);
             Response.Response = result ? (new ValidationMsg())[ResponseCode.Success].Result : (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
@@ -2301,6 +2331,24 @@ namespace LP.WSC.Micro.ExternalApis
                 }).ToList();
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+
+
+        public IsprimaryResult IsPrimary(string MSISDN)
+        {
+            IsprimaryResult response = new IsprimaryResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                if (number != null)
+                {
+                    response.IsPrimary = number.IsPrimary;
+                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                else
+                    response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+            }
             return response;
         }
     }

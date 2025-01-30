@@ -393,9 +393,9 @@ namespace LP.WSC.Core.SessionsManagement
                 HttpClientContext.Add("Virgin-Brand", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Brand").Value.FirstOrDefault());
             }
             
-            if (filterContext.Request.Headers.Contains("Process"))
+            if (filterContext.Request.Headers.Contains("Virgin-Process"))
             {
-                HttpClientContext.Add("Process", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Process").Value.FirstOrDefault());
+                HttpClientContext.Add("Virgin-Process", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Process").Value.FirstOrDefault());
             }
 
 

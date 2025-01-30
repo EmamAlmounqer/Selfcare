@@ -666,6 +666,9 @@ namespace LP.WSC.Micro.DataContact.Login
         //public string MSISDN { get; set; }
         [DataMember]
         public string ReleaseBlockedTime { get; set; }
+
+        [DataMember]
+        public string IdNumber { get; set; }
         public LoginData()
         {
             ValidationResponse = new RegistrationValidationResponse();
@@ -706,6 +709,9 @@ namespace LP.WSC.Micro.DataContact.Login
         public string ReleaseBlockedTime { get; set; }
         [DataMember]
         public string SessionID { get; set; }
+        [DataMember]
+        public string IdNumber { get; set; }
+
     }
     [Serializable]
     [DataContract]

@@ -4603,7 +4603,45 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         ActivationOTP = 9,
         [EnumMember]
-        MNP_OTP = 10
+        MNP_OTP = 10,
+        [EnumMember]
+        CreatePassword = 11,
+        [EnumMember]
+        SIMDeactivation = 12,
+        [EnumMember]
+        FamilyMNP = 13,
+        [EnumMember]
+        AddFriend = 14,
+        [EnumMember]
+        InternationalCreditTransfer = 15,
+        [EnumMember]
+        SIMEligibility = 16,
+        [EnumMember]
+        SimReplacement = 17,
+        [EnumMember]
+        SignupUserContact = 18,
+        [EnumMember]
+        ChangePlan = 19,
+        [EnumMember]
+        SetEmailAndPassword = 20,
+        [EnumMember]
+        TwoFactorAuthentication = 21,
+        [EnumMember]
+        NumberSwitcher = 22,
+        [EnumMember]
+        Family = 23,
+        [EnumMember]
+        Complaints = 24,
+        [EnumMember]
+        RegisterToSC = 25,
+        [EnumMember]
+        SwitchSimReplacement = 26,
+        [EnumMember]
+        CreditLimit = 27,
+        [EnumMember]
+        MigrateToPostpaid = 28,
+        [EnumMember]
+        ChangePostPaidPlan = 29,
     }
 
     [Serializable]
