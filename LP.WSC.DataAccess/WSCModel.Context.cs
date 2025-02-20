@@ -86,7 +86,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<DeepLinkingParams> DeepLinkingParams { get; set; }
         public virtual DbSet<DeliveryCancellationReason> DeliveryCancellationReason { get; set; }
         public virtual DbSet<DeliveryLookUPs> DeliveryLookUPs { get; set; }
-        public virtual DbSet<DeliveryRequest> DeliveryRequest { get; set; }
         public virtual DbSet<DeliveryRequestStatus> DeliveryRequestStatus { get; set; }
         public virtual DbSet<DeliveryRequestTracking> DeliveryRequestTracking { get; set; }
         public virtual DbSet<DeliveryServiceTransactionLog> DeliveryServiceTransactionLog { get; set; }
@@ -273,5 +272,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<SIMDeliveryOptionMapping> SIMDeliveryOptionMapping { get; set; }
         public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
         public virtual DbSet<CustomerMigrationDetails> CustomerMigrationDetails { get; set; }
+        public virtual DbSet<DeliveryRequest> DeliveryRequest { get; set; }
+        public virtual DbSet<AbsherCategory> AbsherCategory { get; set; }
     }
 }

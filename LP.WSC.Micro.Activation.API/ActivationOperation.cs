@@ -1013,7 +1013,8 @@ namespace LP.WSC.Micro.Activation.API
                                                 {
                                                     if (absherToken != null)
                                                     {
-                                                        db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
+                                                        var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "activation");
+                                                        db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken && (x.Category == AbsherCategory.ID || x.Category == null)).IsValid = false;
                                                         db.SaveChanges();
                                                     }
                                                 }
@@ -1691,7 +1692,11 @@ namespace LP.WSC.Micro.Activation.API
                                 //    BookedNumber.MNPStatusID = (int)MNPStatus.Pending;
                                 //}
                                 if (absherToken != null)
-                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
+                                {
+                                    var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "activation");
+                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken && (x.Category == AbsherCategory.ID || x.Category == null)).IsValid = false;
+
+                                }
                                 db.SaveChanges();
                             }
                         }
@@ -1702,7 +1707,10 @@ namespace LP.WSC.Micro.Activation.API
                             {
                                 BookedNumber.ActivationState = 3;
                                 if (absherToken != null)
-                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
+                                {
+                                    var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "activation");
+                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken && (x.Category == AbsherCategory.ID || x.Category == null)).IsValid = false;
+                                }
                                 db.SaveChanges();
                                 requestActivation.Response = ActivationMapedResponseError(Convert.ToInt16(Results.ResponseCode));
                                 LP.WSC.Core.Logs.Logs.IntegrationError("RequestActivationV1", "ErrorMessage=" + requestActivation.Response.ErrorMessage + "" + "ResponseCode=" + requestActivation.Response.Code, null);
@@ -1773,7 +1781,8 @@ namespace LP.WSC.Micro.Activation.API
             DataContract.Activations.UserIdentity _userIdentity = new DataContract.Activations.UserIdentity();
             using (WSCEntities db = new WSCEntities())
             {
-                AbsherDetails AbsherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.IsValid == true && x.ExpiryTime >= DateTime.Now);
+                var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "activation");
+                AbsherDetails AbsherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.IsValid == true && x.ExpiryTime >= DateTime.Now && (x.Category == AbsherCategory.ID || x.Category == null));
                 if (AbsherToken != null)
                 {
                     _userIdentity.AbsherToken = AbsherToken.Token;

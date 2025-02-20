@@ -95,6 +95,11 @@ namespace LP.WSC.Micro.DataContract.PostPaidBillManagment
     {
         [DataMember]
         public List<InvoiceDetails> InvoicesList { get; set; }
+
+        [DataMember]
+        public decimal DueAmount { get; set; }
+
+        
     }
 
     [Serializable]

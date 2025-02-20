@@ -668,7 +668,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>52016</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.Activation.V2.API</IISUrl>
+          <IISUrl>http://localhost:50248/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

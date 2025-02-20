@@ -723,8 +723,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     int AuthPaymentTransactionsId = paymentresponse.PaymentTransactionsId;
 
                                     paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
-                                    DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
-                                    comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
+                                    //DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
+                                    //comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                     bool isvanity = false;
 
                                     ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
@@ -908,8 +908,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     int AuthPaymentTransactionsId = paymentresponse.PaymentTransactionsId;
                                     paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
                                     //var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
-                                    DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
-                                    comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
+                                    //DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
+                                    //comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                     bool isvanity = false;
 
 
@@ -1582,38 +1582,38 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 var payment = paymentgateway.GetPaymentTransactionById(paymentTransactionId);
                                 Registration userReg = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId && x.IsActive);
                                 //paymentgateway.ConfirmPaymentByOrderId(payment.OrderID);
-                                if (!string.IsNullOrWhiteSpace(payment.CardALIAS))
-                                {
-                                    if (payment.CardALIAS != "DEBITCARD")
-                                    {
-                                        var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
-                                        if (cardInfo.CARDNO != null)
-                                        {
-                                            if (!string.IsNullOrEmpty(cardInfo.ExpiryDate))
-                                            {
-                                                DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
-                                                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
-                                            }
-                                            else
-                                            {
-                                                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";;" + servicepayment.PAYID;
-                                            }
+                                //if (!string.IsNullOrWhiteSpace(payment.CardALIAS))
+                                //{
+                                //    if (payment.CardALIAS != "DEBITCARD")
+                                //    {
+                                //        var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
+                                //        if (cardInfo.CARDNO != null)
+                                //        {
+                                //            if (!string.IsNullOrEmpty(cardInfo.ExpiryDate))
+                                //            {
+                                //                DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
+                                //                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
+                                //            }
+                                //            else
+                                //            {
+                                //                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";;" + servicepayment.PAYID;
+                                //            }
 
-                                        }
-                                        else
-                                        {
-                                            comment = "ApplePay;" + servicepayment.PAYID;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        comment = "DEBITCARD;" + servicepayment.PAYID;
-                                    }
-                                }
-                                else
-                                {
-                                    comment = "ApplePay;" + servicepayment.PAYID;
-                                }
+                                //        }
+                                //        else
+                                //        {
+                                //            comment = "ApplePay;" + servicepayment.PAYID;
+                                //        }
+                                //    }
+                                //    else
+                                //    {
+                                //        comment = "DEBITCARD;" + servicepayment.PAYID;
+                                //    }
+                                //}
+                                //else
+                                //{
+                                //    comment = "ApplePay;" + servicepayment.PAYID;
+                                //}
 
                                 ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
 
@@ -1640,7 +1640,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     UpdateAuthorizeRequest.Subscribername = null;
                                     UpdateAuthorizeRequest.UserIp = "10.10.10.10";
                                     UpdateAuthorizeRequest.Channel = null;
-                                    UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "PPLCode_" + PPLCode + "_Charge";
+                                    UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "PPLCode_" + PPLCode + "_Charge";
                                     UpdateAuthorizeRequest.Ownertelno = null;
                                     UpdateAuthorizeRequest.Ownertown = null;
                                     UpdateAuthorizeRequest.Device = null;
@@ -1672,7 +1672,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     UpdateAuthorizeRequest.Subscribername = null;
                                     UpdateAuthorizeRequest.UserIp = "10.10.10.10";
                                     UpdateAuthorizeRequest.Channel = null;
-                                    UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "PPLCode_" + PPLCode + "_Void";
+                                    UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "PPLCode_" + PPLCode + "_Void";
                                     UpdateAuthorizeRequest.Ownertelno = null;
                                     UpdateAuthorizeRequest.Ownertown = null;
                                     UpdateAuthorizeRequest.Device = null;
@@ -1835,6 +1835,12 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
                                     return Result;
                                 }
+                                else if ((paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == 5) || paymentresponse.Status.ToLower() == "paymenterror")
+                                {
+                                    HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                                    return Result;
+                                }
                                 else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
                                 {
                                     HttpClientContext.Add("ResponseCode", "InsufficientFunds");
@@ -1973,6 +1979,12 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
                                 {
                                     Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                                    return Result;
+                                }
+                                else if ((paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == 5) || paymentresponse.Status.ToLower() == "paymenterror")
+                                {
+                                    HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
                                     return Result;
                                 }
                                 else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
@@ -3625,102 +3637,6 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                 return migrationCheckEligibilityResponse;
             }
         }
-        public booleanResult RetryMigrationPreToPost(string MSISDN, decimal amount, decimal AdvancedPaymentAmount, decimal DepositAmount, string AbshirOTP, int PaymentMethodId, string PPLCode)
-        {
-            string ChannelID = "Web";
-            string comment = null;
-            booleanResult Result = new booleanResult();
-            string userIp = "10.10.10.10";
-            MigrateResponse MigratePlanRequest = new MigrateResponse();
-            if (HttpContext.Current != null)
-            {
-                userIp = HttpContext.Current.Items["UserIP"].ToString();
-            }
-
-            SubscribtionData subscribtionDetails;
-            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
-            {
-                ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
-            }
-
-            if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-
-
-            using (WSCEntities db = new WSCEntities())
-            {
-                var paymentTransaction = db.ServicePayment.Where(x => x.MSISDN == MSISDN && x.ServiceId == (int)Services.subscribBilling).OrderByDescending(x => x.ID).FirstOrDefault();
-                if (paymentTransaction != null && paymentTransaction.PaymentTransactionId != null)
-                {
-                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == paymentTransaction.RegId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Token == AbshirOTP);
-                    if (AbsherDetails == null)
-                    {
-                        Result.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
-                        return Result;
-                    }
-                    string subscriptionType = null;
-                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(paymentTransaction.MSISDN, out subscriptionType);
-
-                    if (subscriptionType != null && subscriptionType == "Virgin_Postpaid_Basic_Voice_Digital_Cust")
-                    {
-                        MigrateResponse ExchangePricePlanRequest = new MigrateResponse();
-                        ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = true, PaymentMethod = 3, PhoneNo = MSISDN, ReceiptNumber = paymentTransaction.PaymentTransactionId.ToString() });
-                        if (MigratePlanRequest.ErrorCode == "0")//  "0" Success reponce from nobil
-                        {
-
-                            paymentTransaction.IsServiceDelivered = true;
-                            paymentTransaction.Status = (int)ServiceStatus.Success;
-                            paymentTransaction.UpdateStatusDate = DateTime.Now;
-                            paymentTransaction.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
-                            paymentTransaction.IsConfirmed = true;
-
-                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                            return Result;
-                        }
-                        else
-                        {
-                            HttpClientContext.Add("ResponseCode", "TechnicalError");
-                            Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
-                            return Result;
-
-                        }
-                    }
-                    else
-                    {
-                        MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = MSISDN, PPLCode = PPLCode, IsVanity = true, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(AdvancedPaymentAmount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = paymentTransaction.PaymentTransactionId.ToString() });
-                        if (MigratePlanRequest.ErrorCode == "0")//  "0" Success reponce from nobil
-                        {
-
-                            paymentTransaction.IsServiceDelivered = true;
-                            paymentTransaction.Status = (int)ServiceStatus.Success;
-                            paymentTransaction.UpdateStatusDate = DateTime.Now;
-                            paymentTransaction.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
-                            paymentTransaction.IsConfirmed = true;
-
-                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                            return Result;
-                        }
-                        else
-                        {
-                            HttpClientContext.Add("ResponseCode", "TechnicalError");
-                            Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
-                            return Result;
-
-                        }
-
-                    }
-                }
-                else
-                {
-                    Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
-                    return Result;
-                }
-            }
-
-
-        }
-
-
 
         //--------------------------------------------------
 
@@ -3751,7 +3667,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             {
                 using (var db = new WSCEntities())
                 {
-                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Token == AbshirOTP);
+                    var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "postpaidplan");
+                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Token == AbshirOTP &&( x.Category== AbsherCategory.ID || x.Category==null));
                     if (AbsherDetails == null)
                     {
                         Result.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
@@ -4214,7 +4131,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             {
                 using (var db = new WSCEntities())
                 {
-                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Token == AbshirOTP);
+                    var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "postpaidplan");
+                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Token == AbshirOTP  &&( x.Category== AbsherCategory.ID || x.Category==null));
                     if (AbsherDetails == null)
                     {
                         paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
@@ -4572,7 +4490,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                 using (WSCEntities db = new WSCEntities())
                 {
                     ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.OrderID == orderId);
-                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == servicepayment.RegId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Token == AbshirOTP);
+                    var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "postpaidplan");
+                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == servicepayment.RegId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Token == AbshirOTP &&(x.Category == AbsherCategory.ID || x.Category == null));
                     if (AbsherDetails == null)
                     {
                         Result.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
@@ -4661,38 +4580,38 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 var payment = paymentgateway.GetPaymentTransactionById(paymentTransactionId);
                                 Registration userReg = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId && x.IsActive);
 
-                                if (!string.IsNullOrWhiteSpace(payment.CardALIAS))
-                                {
-                                    if (payment.CardALIAS != "DEBITCARD")
-                                    {
-                                        var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
-                                        if (cardInfo.CARDNO != null)
-                                        {
-                                            if (!string.IsNullOrEmpty(cardInfo.ExpiryDate))
-                                            {
-                                                DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
-                                                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
-                                            }
-                                            else
-                                            {
-                                                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";;" + servicepayment.PAYID;
-                                            }
+                                //if (!string.IsNullOrWhiteSpace(payment.CardALIAS))
+                                //{
+                                //    if (payment.CardALIAS != "DEBITCARD")
+                                //    {
+                                //        var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
+                                //        if (cardInfo.CARDNO != null)
+                                //        {
+                                //            if (!string.IsNullOrEmpty(cardInfo.ExpiryDate))
+                                //            {
+                                //                DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
+                                //                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
+                                //            }
+                                //            else
+                                //            {
+                                //                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";;" + servicepayment.PAYID;
+                                //            }
 
-                                        }
-                                        else
-                                        {
-                                            comment = "ApplePay;" + servicepayment.PAYID;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        comment = "DEBITCARD;" + servicepayment.PAYID;
-                                    }
-                                }
-                                else
-                                {
-                                    comment = "ApplePay;" + servicepayment.PAYID;
-                                }
+                                //        }
+                                //        else
+                                //        {
+                                //            comment = "ApplePay;" + servicepayment.PAYID;
+                                //        }
+                                //    }
+                                //    else
+                                //    {
+                                //        comment = "DEBITCARD;" + servicepayment.PAYID;
+                                //    }
+                                //}
+                                //else
+                                //{
+                                //    comment = "ApplePay;" + servicepayment.PAYID;
+                                //}
 
                                 string subscriptionType = null;
                                 string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(servicepayment.MSISDN, out subscriptionType);
@@ -4891,7 +4810,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             {
                 using (var db = new WSCEntities())
                 {
-                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Token == AbshirOTP);
+                    var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "postpaidplan");
+                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Token == AbshirOTP  &&( x.Category== AbsherCategory.ID || x.Category==null));
                     if (AbsherDetails == null)
                     {
                         Result.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
@@ -4980,6 +4900,12 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
                                 {
                                     Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                                    return Result;
+                                }
+                                else if ((paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == 5) || paymentresponse.Status.ToLower() == "paymenterror")
+                                {
+                                    HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
                                     return Result;
                                 }
                                 else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)

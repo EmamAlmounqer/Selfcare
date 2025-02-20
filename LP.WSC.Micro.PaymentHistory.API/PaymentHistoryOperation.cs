@@ -223,8 +223,40 @@ namespace LP.WSC.Micro.PaymentHistory.API
             //#endregion Recharges History
 
             #region Payment History
+            List<Core.wsPaymentGateWay.PaymentTransaction> paymentTransactions = new List<Core.wsPaymentGateWay.PaymentTransaction>();
+            CustomerMigrationDetails customerMigrationDetails = new CustomerMigrationDetails();
+            using (WSCEntities db = new WSCEntities())
+            {
+                customerMigrationDetails = db.CustomerMigrationDetails.FirstOrDefault(x => x.RegId == number.RegId && x.MSISDN == number.BookedNumber);
+            }
+            if (customerMigrationDetails != null)
+            {
+                string AccountID = number.CRMAccountID ?? user.AccountNumber;
+                if (!string.IsNullOrEmpty(customerMigrationDetails.PreviousCRMAccountID))
+                {
+                    AccountID = customerMigrationDetails.PreviousCRMAccountID;
+                }
 
-            foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(/*creditCardIDs,*/ number.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
+                var oldAccount = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(AccountID, FromDate, ToDate).ToList();
+                if (oldAccount != null && oldAccount.Count > 0)
+                {
+                    paymentTransactions.AddRange(oldAccount);
+                }
+                if (!string.IsNullOrEmpty(customerMigrationDetails.NewCRMAccountID) && customerMigrationDetails.NewCRMAccountID != AccountID)
+                {
+                    var newAccount = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(customerMigrationDetails.NewCRMAccountID, FromDate, ToDate).ToList();
+                    if (newAccount != null && newAccount.Count > 0)
+                    {
+                        paymentTransactions.AddRange(newAccount);
+                    }
+                }
+
+            }
+            else
+            {
+                paymentTransactions = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(/*creditCardIDs, */number.CRMAccountID ?? user.AccountNumber, FromDate, ToDate).ToList();
+            }
+            foreach (Core.wsPaymentGateWay.PaymentTransaction item in paymentTransactions)
             {
 
                 if (Convert.ToDouble(item.Amount) > 0)
@@ -316,7 +348,40 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
             if (parentNumber != null)
             {
-                foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(/*parentcreditCardIDs, */parentNumber.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
+                List<Core.wsPaymentGateWay.PaymentTransaction> parentPaymentTransactions = new List<Core.wsPaymentGateWay.PaymentTransaction>();
+                CustomerMigrationDetails ParentcustomerMigrationDetails = new CustomerMigrationDetails();
+                using (WSCEntities db = new WSCEntities())
+                {
+                    ParentcustomerMigrationDetails = db.CustomerMigrationDetails.FirstOrDefault(x => x.MSISDN == parentNumber.BookedNumber);
+                }
+                if (ParentcustomerMigrationDetails != null)
+                {
+                    string AccountID = parentNumber.CRMAccountID ?? user.AccountNumber;
+                    if (!string.IsNullOrEmpty(ParentcustomerMigrationDetails.PreviousCRMAccountID))
+                    {
+                        AccountID = ParentcustomerMigrationDetails.PreviousCRMAccountID;
+                    }
+
+                    var oldAccount = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(AccountID, FromDate, ToDate).ToList();
+                    if (oldAccount != null && oldAccount.Count > 0)
+                    {
+                        parentPaymentTransactions.AddRange(oldAccount);
+                    }
+                    if (!string.IsNullOrEmpty(ParentcustomerMigrationDetails.NewCRMAccountID) && ParentcustomerMigrationDetails.NewCRMAccountID != AccountID)
+                    {
+                        var newAccount = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(ParentcustomerMigrationDetails.NewCRMAccountID, FromDate, ToDate).ToList();
+                        if (newAccount != null && newAccount.Count > 0)
+                        {
+                            parentPaymentTransactions.AddRange(newAccount);
+                        }
+                    }
+
+                }
+                else
+                {
+                    parentPaymentTransactions = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(/*creditCardIDs, */parentNumber.CRMAccountID ?? user.AccountNumber, FromDate, ToDate).ToList();
+                }
+                foreach (Core.wsPaymentGateWay.PaymentTransaction item in parentPaymentTransactions)
                 {
 
 

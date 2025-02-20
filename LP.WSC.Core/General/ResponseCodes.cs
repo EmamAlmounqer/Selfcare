@@ -3093,6 +3093,11 @@ namespace LP.WSC.Core.General
         MigrationFailed,
 
 
+        [Description("Reporting and reported numbers must be different. ")]
+        [WSCEnumAttribute("-7310")]
+        Reportingandreportednumbersmustbedifferent,
+
+
     }
 
 

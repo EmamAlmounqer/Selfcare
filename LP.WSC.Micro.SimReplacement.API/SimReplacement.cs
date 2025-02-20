@@ -1043,7 +1043,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                             });
 
 
-
+                            var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "simreplacement");
 
 
                             if (ActivationResults.IsPassed == true)
@@ -1062,7 +1062,11 @@ namespace LP.WSC.Micro.SimReplacement.API
                                 }
                                 bool ISKSA = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ISKSA"]);
                                 if (ISKSA)
-                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == CheckIdentity.AbsherToken).IsValid = false;
+                                {
+                                    
+
+                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == CheckIdentity.AbsherToken && (x.Category == AbsherCategory.ID || x.Category == null)).IsValid = false;
+                                }
                                 db.SaveChanges();
                                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Results;
@@ -1075,7 +1079,8 @@ namespace LP.WSC.Micro.SimReplacement.API
 
                                 if (ActivationResults.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                 {
-                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == CheckIdentity.AbsherToken).IsValid = false;
+
+                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == CheckIdentity.AbsherToken && (x.Category == AbsherCategory.ID || x.Category == null)).IsValid = false;
 
                                 }
                                 db.SaveChanges();
@@ -1109,6 +1114,8 @@ namespace LP.WSC.Micro.SimReplacement.API
                                     SimPrice = simPrice
 
                                 });
+                                var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "simreplacement");
+
                                 if (ActivationResults.IsPassed == true)
                                 {
                                     if (NumberDetails.SimReplacement.ReplacementOperation == ereplacementOperation.eSIM.ToString())
@@ -1124,7 +1131,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                                         NumberDetails.SimReplacement.IsBlocked = false;
                                     }
 
-                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == CheckIdentity.AbsherToken).IsValid = false;
+                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == CheckIdentity.AbsherToken && (x.Category == AbsherCategory.ID || x.Category == null)).IsValid = false;
                                     db.SaveChanges();
 
                                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1138,7 +1145,7 @@ namespace LP.WSC.Micro.SimReplacement.API
 
                                     if (ActivationResults.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                     {
-                                        db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == CheckIdentity.AbsherToken).IsValid = false;
+                                        db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == CheckIdentity.AbsherToken && (x.Category == AbsherCategory.ID || x.Category == null)).IsValid = false;
 
                                     }
                                     db.SaveChanges();
@@ -1337,7 +1344,8 @@ namespace LP.WSC.Micro.SimReplacement.API
             DataContact.SimReplacement.UserIdentity _userIdentity = new DataContact.SimReplacement.UserIdentity();
             using (WSCEntities db = new WSCEntities())
             {
-                AbsherDetails AbsherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.IsValid == true && x.ExpiryTime >= DateTime.Now);
+                var AbsherCategory=db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "simreplacement");
+                AbsherDetails AbsherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.IsValid == true && x.ExpiryTime >= DateTime.Now && (x.Category == AbsherCategory.ID || x.Category == null));
                 if (AbsherToken != null)
                 {
                     _userIdentity.AbsherToken = AbsherToken.Token;

@@ -16,6 +16,10 @@ using System.ServiceModel.Web;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System.Configuration;
+using Newtonsoft.Json;
+using System.Net;
+using System.Text;
+using RestSharp;
 
 namespace LP.WSC.Micro.Customer.API
 {
@@ -24,7 +28,10 @@ namespace LP.WSC.Micro.Customer.API
     {
         private decimal MGMInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"]);
         private decimal RecurringInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["RecurringInitialValue"]);
-        private List<string> productcategoryfor5G = (System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"]).ToStringList()??null;
+        private List<string> productcategoryfor5G = (System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"]).ToStringList() ?? null;
+        private List<string> TWTEligibleProductsCode = (System.Configuration.ConfigurationManager.AppSettings["TWTEligibleProductsCode"]).ToStringList() ?? null;
+        private string TWTUserNameAndPassword = System.Configuration.ConfigurationManager.AppSettings["TWTUserNameAndPassword"] ?? "";
+        private string TWTeligibilityService = System.Configuration.ConfigurationManager.AppSettings["TWTeligibilityServiceURL"] ?? "";
 
         public void SaveVATDetails(string companyName, string companyAddress, string taxRegistrationNumber, int regId, out ResponseCode responseCode)
         {
@@ -141,7 +148,7 @@ namespace LP.WSC.Micro.Customer.API
                             string accountNumber = subscribtionDetails.account_number;
                             numberwithfamilyDetails.JoiningDate = Client.GetActivationDateByAccountNo(accountNumber);
                         }
-                     
+
                         POPlanServices POClient = new POPlanServices();
                         var POMainProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
                         var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
@@ -222,6 +229,8 @@ namespace LP.WSC.Micro.Customer.API
                                 numberwithfamilyDetails.Token = null;
                             }
                         }
+                        if (TWTEligibleProductsCode.Contains(number.ProductCode))
+                            numberwithfamilyDetails.IsEligibleForTWT = GetTWTeligibility(number.BookedNumber);
 
                         numberwithfamilyDetails.Status = GetStatus(number);
                         Numbers.Add(numberwithfamilyDetails);
@@ -491,5 +500,35 @@ namespace LP.WSC.Micro.Customer.API
             }
             return ViewPUKcode;
         }
+
+        public bool GetTWTeligibility(string msisdn)
+        {
+            var client = new RestClient(string.Format(TWTeligibilityService, msisdn));
+            var request = new RestRequest(Method.POST);
+            request.AddHeader("Content-Type", "application/json");
+            request.AddHeader("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(TWTUserNameAndPassword)));
+            IRestResponse response = client.Execute(request);
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                var statusCode = JsonConvert.DeserializeObject<dynamic>(response.Content).statusCode;
+                if (statusCode == 0)
+                {
+                    Core.Logs.Logs.IntegrationError("GetTWTeligibility", "TWT Response: " + response.Content);
+                    return JsonConvert.DeserializeObject<dynamic>(response.Content).eligibleForGame;
+                }
+                else
+                {
+                    Core.Logs.Logs.IntegrationError("GetTWTeligibility", "TWT Response: " + response.Content);
+                    return false;
+                }
+            }
+            else
+            {
+                Core.Logs.Logs.IntegrationError("GetTWTeligibility", "TWT Response: " + response.Content);
+                return false;
+            }
+
+        }
+
     }
 }

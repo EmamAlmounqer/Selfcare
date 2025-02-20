@@ -141,6 +141,10 @@ namespace LP.WSC.Micro.CheckEmail.API
                                               
                                             }
                                         }
+                                        else
+                                        {
+                                            status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+                                        }
                                     }
                                     else
                                     {
@@ -216,10 +220,19 @@ namespace LP.WSC.Micro.CheckEmail.API
 
                 }
             }
-
-            checkemailresp.Status.Code = status.Code;
-            checkemailresp.Status.Name = status.IsSuccess ? status.SuccessMessage : status.ErrorMessage;
-            return checkemailresp;
+            try
+            {
+                checkemailresp.Status.Code = status.Code;
+                checkemailresp.Status.Name = status.IsSuccess ? status.SuccessMessage : status.ErrorMessage;
+                return checkemailresp;
+            }
+            catch
+            {
+                status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+                checkemailresp.Status.Code = status.Code;
+                checkemailresp.Status.Name = status.IsSuccess ? status.SuccessMessage : status.ErrorMessage;
+                return checkemailresp;
+            }
         }
 
         private void VerifiEmailAddress(string email)

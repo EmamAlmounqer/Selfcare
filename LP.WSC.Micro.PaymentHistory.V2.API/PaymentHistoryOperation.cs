@@ -197,11 +197,11 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                     var servicePayment = db.ServicePayment.Where(x => x.RegId == regId && x.IsConfirmed == true).OrderBy(x => x.ID).FirstOrDefault();
                     if (servicePayment != null && servicePayment.CreationDate < UserActivationDateTime)
                     {
-                        FromDate = servicePayment.CreationDate.AddMinutes(GetFromDateBefore != 0 ? (GetFromDateBefore * -1) : 0); 
+                        FromDate = servicePayment.CreationDate.AddMinutes(GetFromDateBefore != 0 ? (GetFromDateBefore * -1) : 0);
                     }
                 }
             }
-           // FromDate = DateTime.Now.AddDays(-1);
+            // FromDate = DateTime.Now.AddDays(-1);
             double TotalAmount = 0;
             List<int> creditCardIDs = new List<int>();
             List<int> parentcreditCardIDs = new List<int>();
@@ -241,8 +241,41 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
 
             #region Payment History
+            List<Core.wsPaymentGateWay.PaymentTransaction> paymentTransactions = new List<Core.wsPaymentGateWay.PaymentTransaction>();
+            CustomerMigrationDetails customerMigrationDetails = new CustomerMigrationDetails();
+            using (WSCEntities db = new WSCEntities())
+            {
+                customerMigrationDetails = db.CustomerMigrationDetails.FirstOrDefault(x => x.RegId == number.RegId && x.MSISDN == number.BookedNumber);
+            }
+            if (customerMigrationDetails != null)
+            {
+                string AccountID = number.CRMAccountID ?? user.AccountNumber;
+                if (!string.IsNullOrEmpty(customerMigrationDetails.PreviousCRMAccountID))
+                {
+                    AccountID = customerMigrationDetails.PreviousCRMAccountID;
+                }
 
-            foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(/*creditCardIDs, */number.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
+                var oldAccount = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(AccountID, FromDate, ToDate).ToList();
+                if (oldAccount != null && oldAccount.Count > 0)
+                {
+                    paymentTransactions.AddRange(oldAccount);
+                }
+                if (!string.IsNullOrEmpty(customerMigrationDetails.NewCRMAccountID) && customerMigrationDetails.NewCRMAccountID != AccountID)
+                {
+                    var newAccount = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(customerMigrationDetails.NewCRMAccountID, FromDate, ToDate).ToList();
+                    if (newAccount != null && newAccount.Count > 0)
+                    {
+                        paymentTransactions.AddRange(newAccount);
+                    }
+                }
+
+            }
+            else
+            {
+                paymentTransactions = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(/*creditCardIDs, */number.CRMAccountID ?? user.AccountNumber, FromDate, ToDate).ToList();
+            }
+
+            foreach (Core.wsPaymentGateWay.PaymentTransaction item in paymentTransactions)
             {
                 LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(item.CardID);
                 if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
@@ -311,7 +344,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
                                 if (detail.ServiceType.ToString() == "ESIM_PRICE")
                                     transaction.ServiceType = "ESIM_PRICE";
-                                else if(detail.ServiceType.ToString() == "QUICK_RECHARGE")
+                                else if (detail.ServiceType.ToString() == "QUICK_RECHARGE")
                                     transaction.ServiceType = "QUICK_RECHARGE";
                                 else
                                     transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
@@ -360,10 +393,43 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                 }
                 //}
             }
-
             if (parentNumber != null)
             {
-                foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(/*parentcreditCardIDs, */parentNumber.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
+                List<Core.wsPaymentGateWay.PaymentTransaction> parentPaymentTransactions = new List<Core.wsPaymentGateWay.PaymentTransaction>();
+                CustomerMigrationDetails ParentcustomerMigrationDetails = new CustomerMigrationDetails();
+                using (WSCEntities db = new WSCEntities())
+                {
+                    ParentcustomerMigrationDetails = db.CustomerMigrationDetails.FirstOrDefault(x => x.MSISDN == parentNumber.BookedNumber);
+                }
+                if (ParentcustomerMigrationDetails != null)
+                {
+                    string AccountID = parentNumber.CRMAccountID ?? user.AccountNumber;
+                    if (!string.IsNullOrEmpty(ParentcustomerMigrationDetails.PreviousCRMAccountID))
+                    {
+                        AccountID = ParentcustomerMigrationDetails.PreviousCRMAccountID;
+                    }
+
+                    var oldAccount = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(AccountID, FromDate, ToDate).ToList();
+                    if (oldAccount != null && oldAccount.Count > 0)
+                    {
+                        parentPaymentTransactions.AddRange(oldAccount);
+                    }
+                    if (!string.IsNullOrEmpty(ParentcustomerMigrationDetails.NewCRMAccountID) && ParentcustomerMigrationDetails.NewCRMAccountID != AccountID)
+                    {
+                        var newAccount = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(ParentcustomerMigrationDetails.NewCRMAccountID, FromDate, ToDate).ToList();
+                        if (newAccount != null && newAccount.Count > 0)
+                        {
+                            parentPaymentTransactions.AddRange(newAccount);
+                        }
+                    }
+
+                }
+                else
+                {
+                    parentPaymentTransactions = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(/*creditCardIDs, */parentNumber.CRMAccountID ?? user.AccountNumber, FromDate, ToDate).ToList();
+                }
+
+                foreach (Core.wsPaymentGateWay.PaymentTransaction item in parentPaymentTransactions)
                 {
                     //LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(item.CardID);
                     //if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";

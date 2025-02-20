@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="99">
+      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="54">
         <EntityTypeShape EntityType="WSCModel.CVMFeedsJobMoniter" Width="1.5" PointX="16.75" PointY="6.75" />
         <EntityTypeShape EntityType="WSCModel.dbo_MethodTrace" Width="1.5" PointX="16.75" PointY="9.75" />
         <EntityTypeShape EntityType="WSCModel.DeliveryRequest_202004300536Bak" Width="1.5" PointX="14.75" PointY="17.75" />
@@ -83,7 +83,6 @@
         <EntityTypeShape EntityType="WSCModel.DeepLinkingParams" Width="1.5" PointX="5.375" PointY="21" />
         <EntityTypeShape EntityType="WSCModel.DeliveryCancellationReason" Width="1.5" PointX="11.375" PointY="21" />
         <EntityTypeShape EntityType="WSCModel.DeliveryLookUPs" Width="1.5" PointX="16.375" PointY="21" />
-        <EntityTypeShape EntityType="WSCModel.DeliveryRequest" Width="1.5" PointX="17.875" PointY="67.625" />
         <EntityTypeShape EntityType="WSCModel.DeliveryRequestStatus" Width="1.5" PointX="22.375" PointY="1" />
         <EntityTypeShape EntityType="WSCModel.DeliveryRequestTracking" Width="1.5" PointX="20.125" PointY="69.5" />
         <EntityTypeShape EntityType="WSCModel.DeliveryServiceTransactionLog" Width="1.5" PointX="22.375" PointY="4" />
@@ -265,7 +264,6 @@
         <AssociationConnector Association="WSCModel.FK_ChangeOwnerHistory_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" />
         <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
         <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
@@ -285,11 +283,6 @@
         <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Registration" />
         <AssociationConnector Association="WSCModel.FK_CustomerFlowStatusFlags_Registration" />
         <AssociationConnector Association="WSCModel.FK_CustomerIdUpdate_Registration" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_DeliveryRequest" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Registration" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_ServicePayment" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" />
         <AssociationConnector Association="WSCModel.FK_DenominationLog_DenominationLog" />
         <AssociationConnector Association="WSCModel.FK_GovernorateAreas_Governorates" />
         <AssociationConnector Association="WSCModel.FK_IdentityAddresses_GovernorateAreas" />
@@ -437,6 +430,36 @@
         <AssociationConnector Association="WSCModel.FK_Registration_CustomerEligibililty" />
         <EntityTypeShape EntityType="WSCModel.CustomerMigrationDetails" Width="1.5" PointX="5.1339311288362044" PointY="11.809017291203615" />
         <AssociationConnector Association="WSCModel.FK_CustomerMigrationDetails_Registration" />
+        <EntityTypeShape EntityType="WSCModel.DeliveryRequest" Width="1.5" PointX="9.9032700275551857" PointY="2.0544096092015551" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_DeliveryRequest" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Registration" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_ServicePayment" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" />
+        <EntityTypeShape EntityType="WSCModel.AbsherCategory" Width="1.5" PointX="4.5789905882342676" PointY="9.5757075592762355" />
+        <AssociationConnector Association="WSCModel.FK_AbsherDetails_AbsherCategory" />
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         

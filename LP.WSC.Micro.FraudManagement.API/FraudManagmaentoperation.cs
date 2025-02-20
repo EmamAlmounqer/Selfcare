@@ -161,6 +161,13 @@ namespace LP.WSC.Micro.FraudManagement.API
 
             ReportedMSISDN = Regex.Replace(ReportedMSISDN, @"\s+", "");
 
+
+            if(ReportedMSISDN == ReportingMSISDN)
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.Reportingandreportednumbersmustbedifferent].Result;
+                return Results;
+            }
+
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == ReportedMSISDN && p.Code == OTP && p.Status == 1);
             if (ChannelID.ToLower() == "web")
             {

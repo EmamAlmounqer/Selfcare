@@ -1978,7 +1978,15 @@ namespace LP.WSC.Micro.ExternalApis
             booleanResult Result = new booleanResult();
             using (WSCEntities db = new WSCEntities())
             {
+
                 Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+
+                //CustomerMigrationDetails details = new CustomerMigrationDetails();
+                //details.MSISDN = MSISDN;
+                //details.PreviousProductCode = BookedNumberDetails?.ProductCode;
+                //details.NewProductCode = ProductCode;
+                //details.PreviousCRMAccountID = BookedNumberDetails.IsPrimary ? db.Registration.Where(x => x.ID == BookedNumberDetails.RegId).FirstOrDefault()?.CustomerID : BookedNumberDetails?.CRMAccountID;
+                //details.RegId = BookedNumberDetails.RegId.Value;
 
                 if (BookedNumberDetails != null)
                 {
@@ -1993,9 +2001,11 @@ namespace LP.WSC.Micro.ExternalApis
                                 BookedNumberDetails.CRMAccountID = crmresponse.AccountNo;
                             else
                                 BookedNumberDetails.Registration.AccountNumber = crmresponse.AccountNo;
+
+                          //  details.NewCRMAccountID = crmresponse.AccountNo;
                         }
-                       
-                       
+
+
                     }
                     else
                     {
@@ -2004,10 +2014,10 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-                  
-                        
+
+
                     BookedNumberDetails.ProductCode = ProductCode;
-                   
+                 //   db.CustomerMigrationDetails.Add(details);
                     db.SaveChanges();
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;

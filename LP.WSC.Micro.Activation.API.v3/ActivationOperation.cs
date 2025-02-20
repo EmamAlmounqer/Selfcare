@@ -931,6 +931,76 @@ namespace LP.WSC.Micro.Activation.API.v3
             }
         }
 
+        public DataContract.Activations.booleanResult token(string Token, string CreationDate,int Category)
+        {
+            DateTime ExpiryDate = Convert.ToDateTime(CreationDate).ToUniversalTime();
+            ExpiryDate = ExpiryDate.AddSeconds(ExpectedExpiryTimeOfAbsherInMin);
+            DataContract.Activations.booleanResult tokenResult = new DataContract.Activations.booleanResult();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+
+                    AbsherDetails AbsherDetail = (new AbsherDetails
+                    {
+                        RegID = regId,
+                        Token = Token,
+                        ExpiryTime = ExpiryDate,
+                        IsValid = true,
+                        Category= Category
+                    });
+                    db.AbsherDetails.Add(AbsherDetail);
+                    db.SaveChanges();
+                    tokenResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                }
+
+                return tokenResult;
+
+            }
+
+            else
+            {
+                tokenResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return tokenResult;
+            }
+        }
+
+        public TokenResponse GetToken(int Category)
+        {
+            TokenResponse GettokenResult = new TokenResponse();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Category == Category);
+                    if (AbsherDetails != null)
+                    {
+                        GettokenResult.Token = AbsherDetails.Token;
+                        GettokenResult.ExpiryDate = AbsherDetails.ExpiryTime.ToWSCFormat();
+
+                        GettokenResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return GettokenResult;
+                    }
+                    else
+                    {
+                        GettokenResult.Token = null;
+                        GettokenResult.ExpiryDate = null;
+
+                        GettokenResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return GettokenResult;
+                    }
+                }
+            }
+            else
+            {
+                GettokenResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return GettokenResult;
+            }
+
+        }
 
 
     }

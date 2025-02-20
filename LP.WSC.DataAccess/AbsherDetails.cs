@@ -19,5 +19,8 @@ namespace LP.WSC.DataAccess
         public string Token { get; set; }
         public System.DateTime ExpiryTime { get; set; }
         public bool IsValid { get; set; }
+        public Nullable<int> Category { get; set; }
+    
+        public virtual AbsherCategory AbsherCategory { get; set; }
     }
 }

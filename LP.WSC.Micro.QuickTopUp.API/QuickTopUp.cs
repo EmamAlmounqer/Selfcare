@@ -876,7 +876,10 @@ namespace LP.WSC.Micro.QuickTopUp.API
                                             //HttpClientContext.Add("uniqueDeviceId", payment.MSISDN.ToString());
                                             //HttpClientContext.Add("Amount", payment.Amount.ToString());
                                             //HttpClientContext.Add("Balance", balanceData.balance.ToString());
+                                            string language = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
+
                                             List<LP.WSC.Core.Utilites.EventParam> param = new List<LP.WSC.Core.Utilites.EventParam>();
+                                            param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "language", Value = language });
                                             param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "Amount", Value = AmountWithoutVAT.ToString() });
                                             param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "uniqueDeviceId", Value = payment.MSISDN.ToString() });
                                             param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "Balance", Value = balanceData.balance.ToString() });

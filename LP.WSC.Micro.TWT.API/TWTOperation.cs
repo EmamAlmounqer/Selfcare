@@ -43,11 +43,13 @@ namespace LP.WSC.Micro.TWT.API
                     oGetWPUrlResponse.Response = new ValidationMsg()[ResponseCode.InvalidMSISDN].Result;
                     return oGetWPUrlResponse;
                 }
+                string language = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
                 GetWPUrlRequest oGetWPUrlRequest = new GetWPUrlRequest()
                 {
                     msisdn = msisdn,
                     transactionID = Guid.NewGuid().ToString(),
-                    transactionTimestamp = GetTimestamp(DateTime.Now)
+                    transactionTimestamp = GetTimestamp(DateTime.Now),
+                    language = language
                 };
                 var client = new RestClient($"{_baseAddress}api/v1/twt/getWPUrl");
                 var request = new RestRequest(Method.POST);
@@ -59,6 +61,58 @@ namespace LP.WSC.Micro.TWT.API
                 {
                     var statusCode = JsonConvert.DeserializeObject<dynamic>(response.Content).statusCode;
                     if(statusCode == 0)
+                    {
+                        oGetWPUrlResponse.webviewUrl = JsonConvert.DeserializeObject<dynamic>(response.Content).webviewUrl;
+                        oGetWPUrlResponse.Response = new ValidationMsg()[ResponseCode.Success].Result;
+                        return oGetWPUrlResponse;
+                    }
+                    else
+                    {
+                        Core.Logs.Logs.IntegrationError("GetWPUrl", "TWT Response: " + response.Content);
+                        oGetWPUrlResponse.Response = new ValidationMsg()[ResponseCode.FAILED].Result;
+                        return oGetWPUrlResponse;
+                    }
+                }
+                else
+                {
+                    Core.Logs.Logs.IntegrationError("GetWPUrl", "TWT Response: " + response.Content);
+                    oGetWPUrlResponse.Response = new ValidationMsg()[ResponseCode.FAILED].Result;
+                    return oGetWPUrlResponse;
+                }
+            }
+        }
+
+
+        public GetWPUrlResponse getWPUrlPrizeHistory(string msisdn)
+        {
+            GetWPUrlResponse oGetWPUrlResponse = new GetWPUrlResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                var booked_Number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == msisdn && p.ReservationStatus == 3 && p.BookingStatus == 1);
+                if (booked_Number == null)
+                {
+                    oGetWPUrlResponse.Response = new ValidationMsg()[ResponseCode.InvalidMSISDN].Result;
+                    return oGetWPUrlResponse;
+                }
+
+                string language= !string.IsNullOrEmpty(ClientContext.Instance["Virgin-Lang"]) ? ClientContext.Instance["Virgin-Lang"] : "en";
+                GetWPUrlRequest oGetWPUrlRequest = new GetWPUrlRequest()
+                {
+                    msisdn = msisdn,
+                    transactionID = Guid.NewGuid().ToString(),
+                    transactionTimestamp = GetTimestamp(DateTime.Now),
+                    language = language
+                };
+                var client = new RestClient($"{_baseAddress}api/v1/twt/getWPUrlPrizeHistory");
+                var request = new RestRequest(Method.POST);
+                request.AddHeader("Content-Type", "application/json");
+                request.AddHeader("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(TWTUserNameAndPassword))); request.AddJsonBody(oGetWPUrlRequest);
+                //request.AddParameter(JsonConvert.SerializeObject(oGetWPUrlRequest), ParameterType.RequestBody);
+                IRestResponse response = client.Execute(request);
+                if (response.StatusCode == HttpStatusCode.OK)
+                {
+                    var statusCode = JsonConvert.DeserializeObject<dynamic>(response.Content).statusCode;
+                    if (statusCode == 0)
                     {
                         oGetWPUrlResponse.webviewUrl = JsonConvert.DeserializeObject<dynamic>(response.Content).webviewUrl;
                         oGetWPUrlResponse.Response = new ValidationMsg()[ResponseCode.Success].Result;

@@ -313,11 +313,11 @@ namespace LP.WSC.Micro.Customer.API.Controllers
         #endregion
         [Route("MigrationProductCode")]
         [HttpGet]
-        public GetProductCodeResponse MigrationProductCode(string MSISDN)
+        public MigrationProductCodeResponse MigrationProductCode(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
-            GetProductCodeResponse returnParam = new GetProductCodeResponse();
+            MigrationProductCodeResponse returnParam = new MigrationProductCodeResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {

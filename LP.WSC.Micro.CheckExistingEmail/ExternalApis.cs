@@ -82,7 +82,7 @@ namespace LP.WSC.Micro.ExternalApis
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
         private string ListOfDigitalPlan = ConfigurationManager.AppSettings["ListOfDigitalPlan"];
 
-
+        private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
 
 
         APIResponse APIResultResponse = null;
@@ -5476,7 +5476,8 @@ namespace LP.WSC.Micro.ExternalApis
                 }
                 else
                 {
-                    VerifiEmailAddress(NewEmail);
+                    // VerifiEmailAddress(NewEmail);
+                    VerifyNewEmail(NewEmail);
                 }
                 if (!AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
                 {
@@ -5673,6 +5674,47 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
+        private void VerifyNewEmail(string email)
+        {
+            if (bool.Parse(ConfigurationManager.AppSettings["UseCheckInternalService"]))
+            {
+
+
+                var requestUrl = string.Format("{0}?email={1}", Internal_APIURl, email);
+                var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+                String username = ConfigurationManager.AppSettings["InternalEmailCheck_UserName"];
+                String password = ConfigurationManager.AppSettings["InternalEmailCheck_Password"];
+                String encoded = System.Convert.ToBase64String(System.Text.Encoding.GetEncoding("ISO-8859-1").GetBytes(username + ":" + password));
+                myRequest.Headers.Add("Authorization", "Basic " + encoded);
+
+                APIResultResponse = new APIResponse();
+                HttpWebResponse webResponse = null;
+
+                try
+                {
+                    webResponse = (HttpWebResponse)myRequest.GetResponse();
+
+                    if (webResponse.StatusCode == HttpStatusCode.OK)
+                    {
+                        APIResultResponse.result = "success";
+                    }
+                }
+                catch (Exception exception)
+                {
+                    APIResultResponse.result = "failed";
+                    LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + Internal_APIURl, "Email : " + email);
+                }
+                finally
+                {
+                    if (webResponse != null)
+                    {
+                        webResponse.Dispose();
+                    }
+                }
+            }
+        }
         public CreditCardDetailsResponse GetCreditCardDetails(string CRMAccountNumber, out int responseCode)
         {
             int RegId;

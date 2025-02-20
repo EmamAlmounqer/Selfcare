@@ -477,12 +477,11 @@ namespace LP.WSC.Micro.Ads.v2.API
                                 continue;
                             }
                             string TwtDTO = "";
-                            //if ((ad.Action == "DynamicTWT" || ad.Action == "DynamicTWT") && !IsDynamicTWT)
-                            //    continue;
-                            if ((ad.Action == "DynamicTWT" || ad.Action == "DynamicTWTAction") /*&& IsDynamicTWT*/)
+                           
+                            if (ad.Action == "TWT" || ad.Action == "DynamicTWT" || ad.Action == "DynamicTWTAction")
                             {
                                 string DTO = GetTWTDTO(MSISDN);
-                                if (DTO == "")
+                                if (string.IsNullOrEmpty(DTO))
                                     continue;
                                 else
                                     TwtDTO = DTO;
