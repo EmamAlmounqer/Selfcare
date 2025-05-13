@@ -1414,7 +1414,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Services.IncreaseCreditLimit.ToString();
+                            paymentRequest.COM = Services.IncreaseCreditLimit.ToString() + "_Auth";
                             paymentRequest.IsOnlinePayment = false;
                             paymentRequest.Benefited_UID = BenefitedUID;
 
@@ -1425,6 +1425,12 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                                 if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
                                 {
                                     Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                                    return Result;
+                                }
+                                else if ((paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == 5)|| paymentresponse.Status.ToLower()== "paymenterror")
+                                {
+                                    HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
                                     return Result;
                                 }
                                 else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
@@ -1539,7 +1545,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             paymentRequest.UID = UserRegistration.AccountNumber; // Father CrmAccount
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString() + "_Family_Numbe_" + MSISDN;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString() + "_Family_Numbe_" + MSISDN + "_Auth";
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
                             paymentRequest.Benefited_UID = CRMAccountNumber; // Sub Account CrmAccount 
@@ -1552,6 +1558,12 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                                 if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
                                 {
                                     Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                                    return Result;
+                                }
+                                else if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == 5)
+                                {
+                                    HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                    Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
                                     return Result;
                                 }
                                 else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)

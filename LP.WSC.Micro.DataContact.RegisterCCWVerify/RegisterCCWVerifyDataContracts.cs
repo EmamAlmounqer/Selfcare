@@ -240,4 +240,12 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
     public class CommitResult : ReturnResponse
     {
     }
+
+    [DataContract]
+    [Serializable]
+    public class checkAuthorizeStatusResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsExpired{ set; get; }
+    }
 }

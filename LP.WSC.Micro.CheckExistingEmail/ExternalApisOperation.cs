@@ -11,6 +11,8 @@ using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Micro.ExternalApis.ActivationService;
 using System.Security.Cryptography;
+using System.Web.UI;
+using LP.WSC.Core.wsPaymentGateWay;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -184,7 +186,7 @@ namespace LP.WSC.Micro.ExternalApis
                 CustomerDetailsResponse Response = new CustomerDetailsResponse();
                 ExternalApis ExternalApisObj = new ExternalApis();
                 int responseCode = -1;
-                Response = ExternalApisObj.GetCustomerDetails(Email, out responseCode); ;
+                Response = ExternalApisObj.GetCustomerDetails(Email, out responseCode);
 
                 if (responseCode == 0)
                 {
@@ -1294,7 +1296,7 @@ namespace LP.WSC.Micro.ExternalApis
                         UpdateBookedNumberStatus.MNP_Details.MNPErrorCode = code;
                         UpdateBookedNumberStatus.MNP_Details.MNPErrorMessage = message;
                     }
-
+                    bool ProccessRefund = false;
                     switch (statusId)
                     {
                         case 2:
@@ -1303,6 +1305,7 @@ namespace LP.WSC.Micro.ExternalApis
                             UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
                             UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
                             UpdateBookedNumberStatus.BookingStatus = 0;
+                            ProccessRefund = true;
                             break;
                         case 3:
                             HttpClientContext.Add("ResponseCode", "Activated");
@@ -1316,6 +1319,7 @@ namespace LP.WSC.Micro.ExternalApis
                             UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
                             UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
                             UpdateBookedNumberStatus.BookingStatus = 0;
+                            ProccessRefund = true;
                             break;
                         case 5:
                             HttpClientContext.Add("ResponseCode", "Accepted");
@@ -1426,6 +1430,7 @@ namespace LP.WSC.Micro.ExternalApis
                         case 13:
                             HttpClientContext.Add("ResponseCode", "MNPSubmissionFailed");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            ProccessRefund = true;
                             if (IsKuwait)
                             {
                                 if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
@@ -1457,10 +1462,36 @@ namespace LP.WSC.Micro.ExternalApis
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             break;
                     }
+                    if (ProccessRefund)
+                    {
+                        var servicePayment = db.ServicePayment.Where(x => x.RegId == UpdateBookedNumberStatus.RegId).OrderByDescending(x => x.ID).FirstOrDefault();
+                        if (servicePayment != null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding|| servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard))
+                        {
+                            PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+                            UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
 
+                            UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                            UpdateAuthorizeRequest.AuthID = servicePayment.PAYID;
+                            UpdateAuthorizeRequest.Subscribername = null;
+                            UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                            UpdateAuthorizeRequest.Channel = null;
+                            UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_Void";
+                            UpdateAuthorizeRequest.Ownertelno = null;
+                            UpdateAuthorizeRequest.Ownertown = null;
+                            UpdateAuthorizeRequest.Device = null;
+                            UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                            UpdateAuthorizeRequest.IsSuccess = false;
+                            UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+
+                            if(UpdateAuthorizeResponse.response.IsSuccess)
+                            servicePayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.Void;
+                        }
+
+                    }
 
 
                     db.SaveChanges();
+                   
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
                 }
@@ -1583,7 +1614,7 @@ namespace LP.WSC.Micro.ExternalApis
             payids = PaymentTransactionid.ToIntegerList();
             WSCEntities context = new WSCEntities();
             PaymentEntities db = new PaymentEntities();
-            List<PaymentTransaction> paymentT = db.PaymentTransactions.Where(x => payids.Contains(x.ID)).ToList();
+            List<DataAccess.PaymentTransaction> paymentT = db.PaymentTransactions.Where(x => payids.Contains(x.ID)).ToList();
             List<ServicePayment> userSerPayRecords = context.ServicePayment.Where(x => payids.Contains(x.PaymentTransactionId ?? 0)).ToList();
             foreach (int payid in payids)
             {
@@ -2047,7 +2078,15 @@ namespace LP.WSC.Micro.ExternalApis
             booleanResult Result = new booleanResult();
             using (WSCEntities db = new WSCEntities())
             {
+
                 Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+
+                //CustomerMigrationDetails details = new CustomerMigrationDetails();
+                //details.MSISDN = MSISDN;
+                //details.PreviousProductCode = BookedNumberDetails?.ProductCode;
+                //details.NewProductCode = ProductCode;
+                //details.PreviousCRMAccountID = BookedNumberDetails.IsPrimary ? db.Registration.Where(x => x.ID == BookedNumberDetails.RegId).FirstOrDefault()?.CustomerID : BookedNumberDetails?.CRMAccountID;
+                //details.RegId = BookedNumberDetails.RegId.Value;
 
                 if (BookedNumberDetails != null)
                 {
@@ -2062,6 +2101,8 @@ namespace LP.WSC.Micro.ExternalApis
                                 BookedNumberDetails.CRMAccountID = crmresponse.AccountNo;
                             else
                                 BookedNumberDetails.Registration.AccountNumber = crmresponse.AccountNo;
+
+                          //  details.NewCRMAccountID = crmresponse.AccountNo;
                         }
 
 
@@ -2076,7 +2117,7 @@ namespace LP.WSC.Micro.ExternalApis
 
 
                     BookedNumberDetails.ProductCode = ProductCode;
-
+                 //   db.CustomerMigrationDetails.Add(details);
                     db.SaveChanges();
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;

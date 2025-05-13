@@ -571,9 +571,10 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
         [Route("PushOTP")]
         [HttpPost]
         public booleanResult PushOTP(string MSISDN, int FlowType, string ServicesIDs="")
+        public booleanResult PushOTP(string MSISDN, int FlowType, string ServicesIDs="", bool AutoRenew=false)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "FlowType", FlowType }, { "ServicesIDs", ServicesIDs } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "FlowType", FlowType }, { "ServicesIDs", ServicesIDs }, { "AutoRenew", AutoRenew } };
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -583,7 +584,7 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
                     using (HomeNotificationOperation opration = new HomeNotificationOperation())
                     {
 
-                        returnParam = opration.PushOTP(MSISDN, FlowType, ServicesIDs);
+                        returnParam = opration.PushOTP(MSISDN, FlowType, ServicesIDs,  AutoRenew);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PushOTP");
                         //return returnParam;

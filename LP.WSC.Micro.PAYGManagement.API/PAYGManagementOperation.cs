@@ -112,6 +112,7 @@ namespace LP.WSC.Micro.PAYGManagement.API
                             if (IsFM)
                                 INServiceName = FM_INServiceName;
                             bool serviceStatus = NobillCustomerDetails.GetListCustomerServicesData(BookedNumber, INServiceName, out returnValue);
+                            LP.WSC.Core.Logs.Logs.IntegrationError("GetListCustomerServicesData", "BookedNumber=" + BookedNumber + "" + "serviceStatus=" + serviceStatus, null);
 
                             if (returnValue == 0)
                             {
@@ -119,15 +120,19 @@ namespace LP.WSC.Micro.PAYGManagement.API
                                 {
                                     if (!serviceStatus && !IsFM)
                                     {
+                                        LP.WSC.Core.Logs.Logs.IntegrationError("AddCustomerService", "BookedNumber=" + BookedNumber + "" + "INServiceName=" + INServiceName, null);
+
                                         int AddServiceResults = NobillCustomerDetails.AddCustomerService(BookedNumber, INServiceName);
                                         if (AddServiceResults == 0)
                                         {
+                                            LP.WSC.Core.Logs.Logs.IntegrationError("AddCustomerService", "BookedNumber=" + BookedNumber + "" + "AddServiceResults=" + AddServiceResults, null);
+
                                             boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                             HttpClientContext.Add("ResponseCode", "Enabled");
                                         }
                                         else
                                         {
-
+                                            LP.WSC.Core.Logs.Logs.IntegrationError("AddCustomerService", "BookedNumber=" + BookedNumber + "" + "AddServiceResults=" + AddServiceResults, null);
                                             boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                                             HttpClientContext.Add("ResponseCode", "FAILED");
                                             LP.WSC.Core.Logs.Logs.IntegrationError("PAYGData", "ErrorMessage=" + AddServiceResults + "" + "ResponseCode=" + AddServiceResults, null);
@@ -158,6 +163,8 @@ namespace LP.WSC.Micro.PAYGManagement.API
                                 {
                                     if (serviceStatus && !IsFM)
                                     {
+                                        LP.WSC.Core.Logs.Logs.IntegrationError("RemoveCustomerService", "BookedNumber=" + BookedNumber + "" + "INServiceName=" + INServiceName, null);
+
                                         int DeleteServiceResults = NobillCustomerDetails.RemoveCustomerService(BookedNumber, INServiceName);
                                         if (DeleteServiceResults == 0)
                                         {

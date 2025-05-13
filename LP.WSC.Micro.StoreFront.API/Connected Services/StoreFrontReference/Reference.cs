@@ -350,6 +350,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private bool IsHiddenField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsSuggestedPostpaidPlanField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<bool> IsSuggestedPrepaidPlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -495,6 +498,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<bool> IsSuggestedPostpaidPlan {
+            get {
+                return this.IsSuggestedPostpaidPlanField;
+            }
+            set {
+                if ((this.IsSuggestedPostpaidPlanField.Equals(value) != true)) {
+                    this.IsSuggestedPostpaidPlanField = value;
+                    this.RaisePropertyChanged("IsSuggestedPostpaidPlan");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public System.Nullable<bool> IsSuggestedPrepaidPlan {
             get {
                 return this.IsSuggestedPrepaidPlanField;
@@ -586,6 +602,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsHiddenField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsSuggestedPostpaidPlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<bool> IsSuggestedPrepaidPlanField;
@@ -686,6 +705,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.IsHiddenField.Equals(value) != true)) {
                     this.IsHiddenField = value;
                     this.RaisePropertyChanged("IsHidden");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<bool> IsSuggestedPostpaidPlan {
+            get {
+                return this.IsSuggestedPostpaidPlanField;
+            }
+            set {
+                if ((this.IsSuggestedPostpaidPlanField.Equals(value) != true)) {
+                    this.IsSuggestedPostpaidPlanField = value;
+                    this.RaisePropertyChanged("IsSuggestedPostpaidPlan");
                 }
             }
         }
@@ -5320,10 +5352,10 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.LookupsReponse> GetLookupsAsync(int brandId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetStoreFrontTree", ReplyAction="http://tempuri.org/IStoreFrontServices/GetStoreFrontTreeResponse")]
-        LP.WSC.Micro.StoreFront.API.StoreFrontReference.StoreFrontTreeResponse GetStoreFrontTree(int brandId, string codes, System.Nullable<int> visibilityType, bool displayToNonLoggedInUsers);
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.StoreFrontTreeResponse GetStoreFrontTree(int brandId, string codes, System.Nullable<int> visibilityType, string TypeCodes, bool displayToNonLoggedInUsers);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetStoreFrontTree", ReplyAction="http://tempuri.org/IStoreFrontServices/GetStoreFrontTreeResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.StoreFrontTreeResponse> GetStoreFrontTreeAsync(int brandId, string codes, System.Nullable<int> visibilityType, bool displayToNonLoggedInUsers);
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.StoreFrontTreeResponse> GetStoreFrontTreeAsync(int brandId, string codes, System.Nullable<int> visibilityType, string TypeCodes, bool displayToNonLoggedInUsers);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetChangePlanCards", ReplyAction="http://tempuri.org/IStoreFrontServices/GetChangePlanCardsResponse")]
         LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChangePlanCardsResponse GetChangePlanCards(int brandId);
@@ -5645,12 +5677,12 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             return base.Channel.GetLookupsAsync(brandId);
         }
         
-        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.StoreFrontTreeResponse GetStoreFrontTree(int brandId, string codes, System.Nullable<int> visibilityType, bool displayToNonLoggedInUsers) {
-            return base.Channel.GetStoreFrontTree(brandId, codes, visibilityType, displayToNonLoggedInUsers);
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.StoreFrontTreeResponse GetStoreFrontTree(int brandId, string codes, System.Nullable<int> visibilityType, string TypeCodes, bool displayToNonLoggedInUsers) {
+            return base.Channel.GetStoreFrontTree(brandId, codes, visibilityType, TypeCodes, displayToNonLoggedInUsers);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.StoreFrontTreeResponse> GetStoreFrontTreeAsync(int brandId, string codes, System.Nullable<int> visibilityType, bool displayToNonLoggedInUsers) {
-            return base.Channel.GetStoreFrontTreeAsync(brandId, codes, visibilityType, displayToNonLoggedInUsers);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.StoreFrontTreeResponse> GetStoreFrontTreeAsync(int brandId, string codes, System.Nullable<int> visibilityType, string TypeCodes, bool displayToNonLoggedInUsers) {
+            return base.Channel.GetStoreFrontTreeAsync(brandId, codes, visibilityType, TypeCodes, displayToNonLoggedInUsers);
         }
         
         public LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChangePlanCardsResponse GetChangePlanCards(int brandId) {

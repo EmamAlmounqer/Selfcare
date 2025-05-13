@@ -20,7 +20,6 @@ namespace LP.WSC.Micro.ExternalApis
     {
         private static string _autoRechargeServiceURL = ConfigurationManager.AppSettings["AutoRechargeServiceURL"];
 
-
         /// <summary>
         /// if the email already registered
         /// </summary>
@@ -4956,8 +4955,6 @@ namespace LP.WSC.Micro.ExternalApis
 
             }
         }
-
-
 
         public IsprimaryResult IsPrimary(string MSISDN)
         {

@@ -25,6 +25,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
         private static bool _enableVPPRFields = Convert.ToBoolean(ConfigurationManager.AppSettings["EnableVPPRFields"]);
+        private static List<string> _typeIdsForNonEligibleError = ConfigurationManager.AppSettings["TypeIdsForNonEligibleError"].ToStringList();
 
         public FamilyCheckEligibilityResponse FamilyCheckEligibility()
         {
@@ -75,13 +76,24 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                 };
                                 ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityResponse = client.CheckEligibilityServiceByMSISDN(checkEligibilityServiceRequest);
 
-                                familyCheckEligibilityResponse.IsEligible = CheckEligibilityResponse.IsEligible;
-                                familyCheckEligibilityResponse.NationalityId = CheckEligibilityResponse.NationalityCode;
-                                familyCheckEligibilityResponse.IDType = CheckEligibilityResponse.IDType;
-                                familyCheckEligibilityResponse.IDNumber = CheckEligibilityResponse.IDNumber;
-                                familyCheckEligibilityResponse.CityId = CheckEligibilityResponse.CityID;
-                                familyCheckEligibilityResponse.CityDescription = CheckEligibilityResponse.City;
-                                familyCheckEligibilityResponse.NationalityDescription = CheckEligibilityResponse.Nationality;
+                                //if (CheckEligibilityResponse != null &&
+                                //     CheckEligibilityResponse.IsEligible == false &&
+                                //    (
+                                //    _typeIdsForNonEligibleError.Any(value => value == CheckEligibilityResponse.IDType) &&
+                                //    (MainAccountMSISD.IsMNP || postpaidproducts.Any(value => value == MainAccountMSISD.ProductCode))))
+                                //{
+
+                                //}
+                                else
+                                {
+                                    familyCheckEligibilityResponse.IsEligible = CheckEligibilityResponse.IsEligible;
+                                    familyCheckEligibilityResponse.NationalityId = CheckEligibilityResponse.NationalityCode;
+                                    familyCheckEligibilityResponse.IDType = CheckEligibilityResponse.IDType;
+                                    familyCheckEligibilityResponse.IDNumber = CheckEligibilityResponse.IDNumber;
+                                    familyCheckEligibilityResponse.CityId = CheckEligibilityResponse.CityID;
+                                    familyCheckEligibilityResponse.CityDescription = CheckEligibilityResponse.City;
+                                    familyCheckEligibilityResponse.NationalityDescription = CheckEligibilityResponse.Nationality;
+                                }
 
                                 if (MainAccountMSISD.Registration.CustomerEligibililtyID == null)
                                 {
@@ -91,7 +103,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                         IDType = CheckEligibilityResponse.IDType,
                                         NationalityID = CheckEligibilityResponse.NationalityCode,
                                         CityID = CheckEligibilityResponse.CityID,
-                                        IsEligibile= CheckEligibilityResponse.IsEligible
+                                        IsEligibile = CheckEligibilityResponse.IsEligible
 
                                     };
 
@@ -164,7 +176,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                         IDType = CheckEligibilityResponse.IDType,
                                         NationalityID = CheckEligibilityResponse.NationalityCode,
                                         CityID = CheckEligibilityResponse.CityID,
-                                        IsEligibile= CheckEligibilityResponse.IsEligible
+                                        IsEligibile = CheckEligibilityResponse.IsEligible
 
                                     };
 

@@ -466,6 +466,7 @@ namespace LP.WSC.Micro.Family.V2
             DateTime InitialexpiryDate;
             try
             {
+                lang = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
                 string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
                 NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
                 List<Core.POPlanServices.Service> AvailableService = null;

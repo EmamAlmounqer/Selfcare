@@ -18,7 +18,8 @@ namespace LP.WSC.Micro.HomeNotifications.API
         private string OTPExpiryInMin = System.Configuration.ConfigurationManager.AppSettings["OTPExpiryInMin"];
         private string TestOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
         private static bool AllowTestEnviromentOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentOTP"]);
-
+        private static int RetryRequestOTPCount = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPCount"] ?? "5");
+        private static int RetryRequestOTPBlockTime = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPBlockTime"] ?? "30");
         public GetHomeNotificationsList GetHomeNotifications()
         {
             GetHomeNotificationsList Result = new GetHomeNotificationsList();
@@ -298,7 +299,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
             }
         }
 
-        public booleanResult PushOTP(string MSISDN, int MonitoredProcessID, string ServicesIDs)
+        public booleanResult PushOTP(string MSISDN, int MonitoredProcessID, string ServicesIDs, bool AutoRenew)
         {
 
             booleanResult Result = new booleanResult();
@@ -314,6 +315,8 @@ namespace LP.WSC.Micro.HomeNotifications.API
                         return Result;
 
                     }
+
+
                     MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                     NotificationEngine notification = new NotificationEngine();
                     var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3);
@@ -343,15 +346,48 @@ namespace LP.WSC.Micro.HomeNotifications.API
                     }
                     else
                         subscriptionType = Brand;
+
                     #endregion
                     string verficationCode = string.Empty;
                     if (MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ActivationOTP || oBooked_Numbers == null || (oBooked_Numbers != null && Brand.ToLower() == "friendi" && MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.login))
                     {
                         VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1);
                         if (ExistVerification != null)
+                        {
+                            if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                                return Result;
+                            }
+                            ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
+                            if (ExistVerification.RetryCount > RetryRequestOTPCount)
+                            {
+                                ExistVerification.RetryCount = 1;
+                            }
+                            ExistVerification.LastRetryDatetime = DateTime.Now;
                             verficationCode = ExistVerification.Code;
+                            db.SaveChanges();
+
+                        }
+
                         else
                         {
+                            int retryCount = 1;
+                            VerificationOTP oldVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.Status == 1);
+                            if (oldVerification != null)
+                            {
+                                if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                                    return Result;
+                                }
+                                retryCount = (oldVerification.RetryCount ?? 1) + 1;
+                                if (retryCount > RetryRequestOTPCount)
+                                {
+                                    retryCount = 1;
+                                }
+                            }
+
                             verficationCode = CommonUtilites.GeneratePin();
                             //ADD RECORD TO VERFICATION TABLE
                             VerificationOTP verficationOTPTbl = (new VerificationOTP
@@ -360,7 +396,10 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                 Code = verficationCode,
                                 CodeDateTime = DateTime.Now,
                                 ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(OTPExpiryInMin)),
-                                Status = 1
+                                Status = 1,
+                                RetryCount = retryCount,
+                                LastRetryDatetime = DateTime.Now
+
                             });
                             db.VerificationOTP.Add(verficationOTPTbl);
                             db.SaveChanges();
@@ -370,9 +409,39 @@ namespace LP.WSC.Micro.HomeNotifications.API
                     {
                         Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == oBooked_Numbers.RegId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == MonitoredProcessID);
                         if (ExistVerification != null)
+                        {
+                            if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                                return Result;
+                            }
+                            ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
+                            if (ExistVerification.RetryCount > RetryRequestOTPCount)
+                            {
+                                ExistVerification.RetryCount = 1;
+                            }
+                            ExistVerification.LastRetryDatetime = DateTime.Now;
                             verficationCode = ExistVerification.Code;
+                            db.SaveChanges();
+
+                        }
                         else
                         {
+                            int retryCount = 1;
+                            Verification oldVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == oBooked_Numbers.RegId && p.Status == 1 && p.MonitoredProcessID == MonitoredProcessID);
+                            if (oldVerification != null)
+                            {
+                                if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                                    return Result;
+                                }
+                                retryCount = (oldVerification.RetryCount ?? 1) + 1;
+                                if (retryCount > RetryRequestOTPCount)
+                                {
+                                    retryCount = 1;
+                                }
+                            }
                             verficationCode = CommonUtilites.GeneratePin();
                             Verification verficationTbl = (new Verification
                             {
@@ -381,7 +450,10 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                 CodeDateTime = DateTime.Now,
                                 MonitoredProcessID = MonitoredProcess.ID,
                                 ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(OTPExpiryInMin)),
-                                Status = 1
+                                Status = 1,
+                                RetryCount = retryCount,
+                                LastRetryDatetime = DateTime.Now
+
                             });
                             db.Verification.Add(verficationTbl);
                             db.SaveChanges();
@@ -395,11 +467,13 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                                 new EventParam() { Name = "Code", Value =verficationCode},
                                             };
 
+
                     if (!string.IsNullOrEmpty(ServicesIDs))
                     {
 
                         using (POPlanServices client = new POPlanServices())
                         {
+                            ResultCode ResultCode;
                             List<int> ListIDs = ServicesIDs.ToIntegerList();
                             if (MonitoredProcess.ValidateSubscription)
                             {
@@ -414,11 +488,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                     return Result;
                                 }
                             }
-
-
-                            ResultCode ResultCode;
                             var AvailableService = client.GetServices(new ServiceRequest { ServiceIds = ListIDs, ProductCode = 0 }, out ResultCode);
-                            //string service_name = "";
                             string Services = "";
                             decimal Price = 0;
                             int Validity = 0;
@@ -434,13 +504,14 @@ namespace LP.WSC.Micro.HomeNotifications.API
                             }
                             if (AvailableService != null && AvailableService.Count > 0)
                             {
-                                //parameterList.Add(new EventParam() { Name = "service_name", Value = service_name });
                                 parameterList.Add(new EventParam() { Name = "Services", Value = Services.TrimEnd(',') });
                                 parameterList.Add(new EventParam() { Name = "Price", Value = Price.ToString() });
                                 parameterList.Add(new EventParam() { Name = "Validity", Value = Validity.ToString() });
+                                parameterList.Add(new EventParam() { Name = "AutoRenew", Value = AutoRenew.ToString() });
                             }
                         }
                     }
+
                     notification.CallNotification(MonitoredProcess.ProcessDescription + "/OTP", MSISDN, new PostEventData() { EventParam = parameterList }, "8", subscriptionType, "").GetAwaiter().GetResult();
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;

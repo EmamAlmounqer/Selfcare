@@ -71,6 +71,9 @@
     <Compile Include="CardVisibility.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CardVisibilityByType.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Channels.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
@@ -99,6 +102,9 @@
       <DependentUpon>SCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="MainCategories.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MainCategoryVisibilityByType.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
     <Compile Include="MethodTrace.cs">
@@ -154,6 +160,9 @@
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
     <Compile Include="TreeItems.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Types.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
     <Compile Include="VanityDetails.cs">

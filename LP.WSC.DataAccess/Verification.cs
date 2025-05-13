@@ -22,6 +22,8 @@ namespace LP.WSC.DataAccess
         public Nullable<int> MonitoredProcessID { get; set; }
         public Nullable<int> Status { get; set; }
         public Nullable<System.DateTime> UpdateTime { get; set; }
+        public Nullable<int> RetryCount { get; set; }
+        public Nullable<System.DateTime> LastRetryDatetime { get; set; }
     
         public virtual Registration Registration { get; set; }
     }

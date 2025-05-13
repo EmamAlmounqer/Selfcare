@@ -119,6 +119,12 @@ namespace LP.WSC.Micro.DataContract.Activations
 
 
     }
+    [Serializable]
+    [DataContract]
+    public class ManualRetryResponse : ReturnResponse
+    {
+       
+    }
 
     [Serializable]
     [DataContract]
@@ -286,6 +292,7 @@ namespace LP.WSC.Micro.DataContract.Activations
 
         [DataMember]
         public string AbsherToken { get; set; }
+        public string transactionId { get; set; }
     }
 
 
@@ -312,5 +319,28 @@ namespace LP.WSC.Micro.DataContract.Activations
         public string Name { get; set; }
         [DataMember]
         public string Value { get; set; }
+    }
+
+
+
+
+    [Serializable]
+    [DataContract]
+    public class RequestAbsherResponse : ReturnResponse
+    {
+
+        [DataMember]
+        public string TransactionId { get; set; }
+        [DataMember]
+        public string AbsherIndividualAppDeepLink { get; set; }
+        
+    }
+
+    [Serializable]
+    [DataContract]
+    public class AbsherCheckStatusResponse : ReturnResponse
+    {
+        [DataMember]
+        public string Status { get; set; }
     }
 }

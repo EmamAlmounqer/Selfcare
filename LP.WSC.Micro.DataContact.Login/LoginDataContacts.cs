@@ -716,6 +716,8 @@ namespace LP.WSC.Micro.DataContact.Login
         public string PassportID { get; set; }
         [DataMember]
         public string isoCode { get; set; }
+        [DataMember]
+        public string TypeId { get; set; }
 
     }
     [Serializable]
@@ -846,6 +848,8 @@ namespace LP.WSC.Micro.DataContact.Login
         public string PassportID { get; set; }
         [DataMember]
         public string isoCode { get; set; }
+        [DataMember]
+        public string TypeId { get; set; }
         public UserProfileData()
             : base()
         {

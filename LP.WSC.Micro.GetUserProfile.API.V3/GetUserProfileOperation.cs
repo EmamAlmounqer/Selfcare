@@ -489,12 +489,22 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
         {
             LineValidityStatusResponse oResponse = new LineValidityStatusResponse();
             oResponse.Response = new ResponseResult();
+            int regId = 0;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                oResponse.Response = validationMsg[ResponseCode.CallloginFirst].Result;
+                return oResponse;
+            }
             if (!string.IsNullOrEmpty(Msisdn))
             {
                 using (WSCEntities db = new WSCEntities())
                 {
                     Msisdn = CommonUtilites.AddCountryCodeToMSISDN(Msisdn);
-                    var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == Msisdn && p.ReservationStatus == 3 && p.BookingStatus == 1);
+                    var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == Msisdn && p.RegId == regId && p.ReservationStatus == 3 && p.BookingStatus == 1);
                     if (bookedNumber != null)
                     {
                         SubscribtionData subscribtionDetails = null;

@@ -606,7 +606,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 Booked_Numbers unreservednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                 if (unreservednumber == null)
                     NumbermangmentResponse = NumberBookingAPIs.UnReserveNumber(MSISDN);
-                LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers", "DeviceID =" + (string)HttpClientContext.Get("Virgin-Device-Id"), ex+"Numbermangmentresponse"+'='+ NumbermangmentResponse);
+                LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers", "DeviceID =" + (string)HttpClientContext.Get("Virgin-Device-Id"), ex + "Numbermangmentresponse" + '=' + NumbermangmentResponse);
                 return 0;
             }
 

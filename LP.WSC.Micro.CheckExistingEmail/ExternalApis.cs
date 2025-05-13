@@ -29,6 +29,8 @@ using LP.WSC.Core.eNETIntegration;
 using System.Threading.Tasks;
 using LP.WSC.Micro.ExternalApis.PromotionService;
 using LP.Utilities;
+using Newtonsoft.Json;
+using System.Web.UI;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -82,6 +84,7 @@ namespace LP.WSC.Micro.ExternalApis
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
         private string ListOfDigitalPlan = ConfigurationManager.AppSettings["ListOfDigitalPlan"];
 
+        private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
 
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
@@ -1267,7 +1270,23 @@ namespace LP.WSC.Micro.ExternalApis
 
                     }
 
-
+                    var AuthPayment = db.ServicePayment.Where(x => x.RegId == UserReg.ID).OrderByDescending(x => x.ID).FirstOrDefault();
+                    if (AuthPayment != null && (AuthPayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding|| AuthPayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard))
+                    {
+                        var PaymentStatus = paymentgateway.CheckPaymentStatusV3(AuthPayment.PaymentTransactionId ?? 0);
+                        if (PaymentStatus.Status == (int)Core.Utilites.PaymentStatus.Authorised)
+                        {
+                            CustomerDetailsResponseobj.HasValidPaymentAuthorization = true;
+                        }
+                        else
+                        {
+                            CustomerDetailsResponseobj.HasValidPaymentAuthorization = false;
+                        }
+                    }
+                    else
+                    {
+                        CustomerDetailsResponseobj.HasValidPaymentAuthorization = false;
+                    }
                     var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == UserReg.ID && x.IsActive && x.PaymentType == 1);
                     if (usercredit != null)
                     {
@@ -1996,7 +2015,80 @@ namespace LP.WSC.Micro.ExternalApis
                         }
                     }
 
-                    return true;
+                    //-------------------------------chargeAuthorizedAmount
+                    try
+                    {
+                        var AuthPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == number.RegId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding|| x.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard));
+                        if (AuthPayment != null)
+                        {
+                            UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                            UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                            UpdateAuthorizeRequest.AuthID = AuthPayment.PAYID;
+                            UpdateAuthorizeRequest.Subscribername = null;
+                            UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                            UpdateAuthorizeRequest.Channel = null;
+                            UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_Charge";
+                            UpdateAuthorizeRequest.Ownertelno = null;
+                            UpdateAuthorizeRequest.Ownertown = null;
+                            UpdateAuthorizeRequest.Device = null;
+                            UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                            UpdateAuthorizeRequest.IsSuccess = true;
+
+
+                            UpdateAuthorizeResponse = paymentGateWayAPIs.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+                            if (UpdateAuthorizeResponse.response.IsSuccess)
+                            {
+                                var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.SuccessMessage);
+                                var servicePayment = new ServicePayment
+                                {
+                                    PaymentTransactionId = strData.PaymentTransactionsId,
+                                    ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
+                                    MSISDN = AuthPayment.MSISDN,
+                                    CreationDate = DateTime.Now,
+                                    RegId = number.RegId,
+                                    PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                                    Amount = AuthPayment.Amount,
+                                    PAYID = AuthPayment.PAYID,
+                                    OrderID = strData.OrderId,
+                                    IsConfirmed = true,
+                                    IsServiceDelivered = true,
+                                    PaymentStatus = (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed,
+                                };
+                                db.ServicePayment.Add(servicePayment);
+                                db.SaveChanges();
+                                //service payment
+                            }
+                            else
+                            {
+
+                                var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.ErrorMessage);
+                                var servicePayment = new ServicePayment
+                                {
+                                    PaymentTransactionId = strData.PaymentTransactionsId,
+                                    ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
+                                    MSISDN = AuthPayment.MSISDN,
+                                    CreationDate = DateTime.Now,
+                                    RegId = number.RegId,
+                                    PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                                    Amount = AuthPayment.Amount,
+                                    PAYID = AuthPayment.PAYID,
+                                    OrderID = strData.OrderId,
+                                    PaymentStatus = (int)Core.wsPaymentGateWay.PaymentStatus.PaymentError
+                                };
+                                db.ServicePayment.Add(servicePayment);
+                                db.SaveChanges();
+
+                                //-------------------------------chargeAuthorizedAmount
+
+                            }
+                        }
+                    }
+                    catch
+                    {
+
+                    }
+                        return true;
                 }
 
                 else
@@ -5424,7 +5516,8 @@ namespace LP.WSC.Micro.ExternalApis
                 }
                 else
                 {
-                    VerifiEmailAddress(NewEmail);
+                    // VerifiEmailAddress(NewEmail);
+                    VerifyNewEmail(NewEmail);
                 }
                 if (!AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
                 {
@@ -5621,6 +5714,47 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
+        private void VerifyNewEmail(string email)
+        {
+            if (bool.Parse(ConfigurationManager.AppSettings["UseCheckInternalService"]))
+            {
+
+
+                var requestUrl = string.Format("{0}?email={1}", Internal_APIURl, email);
+                var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+                String username = ConfigurationManager.AppSettings["InternalEmailCheck_UserName"];
+                String password = ConfigurationManager.AppSettings["InternalEmailCheck_Password"];
+                String encoded = System.Convert.ToBase64String(System.Text.Encoding.GetEncoding("ISO-8859-1").GetBytes(username + ":" + password));
+                myRequest.Headers.Add("Authorization", "Basic " + encoded);
+
+                APIResultResponse = new APIResponse();
+                HttpWebResponse webResponse = null;
+
+                try
+                {
+                    webResponse = (HttpWebResponse)myRequest.GetResponse();
+
+                    if (webResponse.StatusCode == HttpStatusCode.OK)
+                    {
+                        APIResultResponse.result = "success";
+                    }
+                }
+                catch (Exception exception)
+                {
+                    APIResultResponse.result = "failed";
+                    LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + Internal_APIURl, "Email : " + email);
+                }
+                finally
+                {
+                    if (webResponse != null)
+                    {
+                        webResponse.Dispose();
+                    }
+                }
+            }
+        }
         public CreditCardDetailsResponse GetCreditCardDetails(string CRMAccountNumber, out int responseCode)
         {
             int RegId;

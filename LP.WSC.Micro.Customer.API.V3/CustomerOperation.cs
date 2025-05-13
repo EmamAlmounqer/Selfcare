@@ -286,6 +286,12 @@ namespace LP.WSC.Micro.Customer.API
                         response.PreviousProductCode = details.PreviousProductCode;
                         response.NewProductCode = details.NewProductCode;
                     }
+                    else
+                    {
+                        Booked_Numbers number = db.Booked_Numbers.Where(x => x.RegId == regId && x.BookedNumber == MSISDN).FirstOrDefault();
+                        response.PreviousProductCode = number?.ProductCode;
+                        response.NewProductCode = number?.ProductCode;
+                    }
                 }
             }
             else

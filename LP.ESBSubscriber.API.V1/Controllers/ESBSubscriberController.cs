@@ -71,6 +71,7 @@ namespace LP.ESBSubscriber.API.V1.Controllers
             confirmPayfortPayment.UpdatePaymentNotification(orderNumber);
         }
 
+
         //[Route("PaymentHotFix")]
         //[HttpPost]
         //public void PaymentHotFix()
@@ -84,7 +85,7 @@ namespace LP.ESBSubscriber.API.V1.Controllers
         //    WSCEntities SCdb = new WSCEntities();
 
         //    List<ServicePayment> Query2 = SCdb.ServicePayment.SqlQuery("select   A.*  FROM ServicePayment A inner join [10.4.95.34].[Payment].[dbo].[PaymentTransactions] B on A.PaymentTransactionId = B.id where[IsServiceDelivered] = 0 and B.[StatusID] = 4 and([IsConfirmed] is null or[IsConfirmed] = 0) and B.[amount] !=0 and b.[CreationDate]>'2022-05-08 00:00' and (ServiceId = 20 or ServiceId = 26)  order by 1 desc").ToList();
-             
+
 
         //    foreach (var Query in Query2)
         //    {
@@ -98,6 +99,6 @@ namespace LP.ESBSubscriber.API.V1.Controllers
         //    eventLog.WriteEntry("Onbordeing Payment Fix End ", EventLogEntryType.Information);
         //}
 
-        
+
     }
 }

@@ -58,10 +58,11 @@ namespace LP.WSC.Micro.Family
             {
                 MSISDN = MSISDN.Remove(0, 1);
             }
-            if (string.IsNullOrEmpty(lang) || lang.ToLower() != "ar")
-            {
-                lang = "en";
-            }
+            lang = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
+            //if (string.IsNullOrEmpty(lang) || lang.ToLower() != "ar")
+            //{
+            //    lang = "en";
+            //}
 
             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             //string MSISDN_returnFromNobill = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN.Remove(0, 3) : MSISDN;
@@ -508,6 +509,7 @@ namespace LP.WSC.Micro.Family
                 HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
 
             }
+            lang = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
             VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
             HttpClientContext.Add("BookedNumber", MSISDN);
             POPlanServices client = new POPlanServices();
@@ -707,6 +709,7 @@ namespace LP.WSC.Micro.Family
 
             }
 
+                
 
 
 

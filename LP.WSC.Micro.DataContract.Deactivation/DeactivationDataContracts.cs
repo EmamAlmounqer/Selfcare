@@ -62,4 +62,13 @@ namespace LP.WSC.Micro.DataContract.Deactivation
         Postpaid = 1,
         _5G = 2,
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class ConfirmResponseV2 : ReturnResponse
+    {
+        [DataMember]
+        public string TicketId { get; set; }
+    }
 }

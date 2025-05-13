@@ -9,6 +9,8 @@ using LP.WSC.Core.SendEmailPRTGAndCriticalError;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
 using LP.WSC.Core.SessionsManagement;
+using System.ComponentModel;
+using LP.WSC.DataContracts;
 
 namespace LP.WSC.Core.General
 {
@@ -1072,6 +1074,40 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 return new PaymentTransaction();
             }
         }
+        public OResult CheckPaymentStatusV3(int paymentTransactionID)
+        {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.CheckPaymentStatusV3(paymentTransactionID);
+                        return response;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.UpdatePaymentStatus, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new OResult();
+            }
+        }
 
         public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatuses(int[] creditCardIDs, string uid, DateTime fromDate, System.DateTime toDate)
         {
@@ -1459,7 +1495,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
             };
         }
 
-        #region ApplePay
+        #region ApplePay0
         public PaymentClientResponse RegisterWithPayment(RegisterPaymentRequest request)
         {
 
@@ -1761,7 +1797,40 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
         }
         #endregion DebitCard
 
-       
+       public ResponseCode ErrorMapping(int Response_Code)
+        {
+            
+                PaymentResponseCode code = (PaymentResponseCode)Enum.ToObject(typeof(PaymentResponseCode), Response_Code);
+
+                if (Enum.TryParse<ResponseCode>(code.ToString(), out var Paymentresult))
+                {
+                    return Paymentresult;
+                }
+                else
+                {
+                    return ResponseCode.PaymentError;
+                }
+        }
+        public PaymentResponseCode? PaymentResponseErrorMapping(int Response_Code)
+        {
+            try
+            {
+                ResponseCode code = (ResponseCode)Enum.ToObject(typeof(ResponseCode), Response_Code);
+
+                if (Enum.TryParse<PaymentResponseCode>(code.ToString(), out var Paymentresult))
+                {
+                    return Paymentresult;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
     }
     public enum eCardBy
     {
@@ -1777,5 +1846,47 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
         InsufficientFunds = 13029,
         CardExpired = 13012,
         TransactionBlockedByFraud = 10785,
+    }
+    public enum PaymentResponseCode
+    {
+        Captured=0,
+        Authorized=1,
+        Initiated=100,
+        InProgress=200,
+        Abandoned=301,
+        Canceled=302,
+        Deferred=303,
+        Expired=304,
+        Failed=401,
+        FailedInvalidParameter=402,
+        FailedDuplicate=403,
+        FailedLocked=404,
+        FailedInvalidCardNo=405,
+        FailedInvalidExpiry=506,
+        FailedExpiredCard=407,
+        FailedUnspecifiedFailure=408,
+        Declined=501,
+        DeclinedIncorrectCSCorCVV=502,
+        Declined3DSecurityIncorrect=503,
+        Declined3DSecurityCardnotEnrolled=504,
+        DeclinedInsufficientFunds=505,
+        DeclinedTransactionTypeNotSupported=506,
+        DeclinedCardIssuer=507,
+        DeclinedCardIssuerNoReply=508,
+        DeclinedCardIssuerDonotContact=509,
+        DeclinedCardIssuerReferralResponse=510,
+        DeclinedCardIssuerError=511,
+        DeclinedNotAuthenticated=512,
+        DeclinedCardAcquirerError=513,
+        DeclinedCardIssuerRiskCheck=514,
+        DeclinedTap=515,
+        DeclinedAuthenticationFailed=516,
+        Void=601,
+        Restricted=701,
+        RestrictedRetryLimitExceeded=702,
+        RestrictedBank=703,
+        RestrictedTap=704,
+        TimedOut=801,
+        Unknown=901
     }
 }

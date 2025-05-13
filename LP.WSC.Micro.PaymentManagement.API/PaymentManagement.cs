@@ -320,7 +320,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                             notification.CallNotification("CreditCard/PayForEsim", userRegistration.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
 
                         }
-                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment)
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment|| servicepayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPayment|| servicepayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)
                         {
                             servicepayment.IsConfirmed = true;
                             servicepayment.IsServiceDelivered = true;
@@ -461,6 +461,20 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         responseCode = -10;
                     else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
                         responseCode = -8;
+                    else if (!string.IsNullOrEmpty(result?.Processor_Response_Code) || result.response?.Code != null)
+                    {
+                        int Response_Code = 0;
+                        if (!string.IsNullOrEmpty(result?.Processor_Response_Code))
+                        {
+                            Response_Code = int.Parse(result.Processor_Response_Code);
+                        }
+                        else
+                        {
+                            Response_Code = result.response.Code;
+
+                        }
+                        responseCode = (int)paymentGateWayAPIs.ErrorMapping(Response_Code);
+                    }
                     else
                         responseCode = -70;
                     return false;

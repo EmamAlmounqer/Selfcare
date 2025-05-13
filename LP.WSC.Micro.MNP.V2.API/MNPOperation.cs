@@ -552,6 +552,8 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                     db.SaveChanges();
                                                 }
                                                 List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == UserRegistration.ID).ToList();
+
+                                                List<ESimDetails> SimDetails = db.ESimDetails.Where(x => x.RegID == UserRegistration.ID && x.IsValid == true).ToList();
                                                 if (Customeroffer != null && Customeroffer.Count > 0)
                                                 {
                                                     foreach (var offer in Customeroffer)
@@ -575,6 +577,25 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                         db.SaveChanges();
                                                     }
                                                 }
+                                                if (SimDetails != null && SimDetails.Count > 0)
+                                                {
+                                                    foreach (var sim in SimDetails)
+                                                    {
+                                                        if (sim.BookedNumberID == null)
+                                                            sim.BookedNumberID = MNPBookedNumber.ID;
+                                                        else
+                                                        {
+                                                            Booked_Numbers bookedNumberDetais = db.Booked_Numbers.FirstOrDefault(x => x.ID == sim.BookedNumberID && x.BookingStatus != 1);
+                                                            if (bookedNumberDetais != null)
+                                                            {
+                                                                sim.BookedNumberID = MNPBookedNumber.ID;
+                                                            }
+                                                        }
+                                                    }
+
+                                                }
+
+                                                db.SaveChanges();
                                             }
 
                                         }

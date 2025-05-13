@@ -286,15 +286,24 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                             //}
                             if (Response.AdvancePayment != 0)
                             {
-                                Response.TotalAmountVatExcluded += (decimal)Response.AdvancePayment;
+
+                              
+                                Response.TotalAmountVatExcluded = (decimal)Response.AdvancePayment;
                                 //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                Response.TotalAmountVatIncluded += (decimal)Response.AdvancePayment;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
+                                Response.TotalAmountVatIncluded = (decimal)Response.AdvancePayment;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
 
 
-                                Response.TotalOriginalAmountVatExcluded += (decimal)Response.AdvancePayment;
+                                Response.TotalOriginalAmountVatExcluded = (decimal)Response.AdvancePayment;
                                 //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                Response.TotalOriginalAmountVatIncluded += (decimal)Response.AdvancePayment;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
+                                Response.TotalOriginalAmountVatIncluded = (decimal)Response.AdvancePayment;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
+
+                                if (!Response.NumberDetails.IsNumberPaid)
+                                {
+                                    Response.TotalAmountVatExcluded += Math.Ceiling(Response.NumberDetails.DiscountedPrice * multiplier) / multiplier;
+                                    Response.TotalOriginalAmountVatExcluded += Math.Ceiling(((planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier) / multiplier;
+                                }
                             }
+
 
                         }
                     }

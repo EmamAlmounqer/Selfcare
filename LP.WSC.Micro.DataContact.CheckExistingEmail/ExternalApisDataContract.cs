@@ -4,6 +4,7 @@ using LP.WSC.Micro.DataContract.Extras;
 using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
+using System.Security.Policy;
 
 namespace LP.WSC.Micro.DataContact.ExternalApis
 {
@@ -416,6 +417,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public int MaritalStatus { set; get; }
         [DataMember]
         public int Gender { set; get; }
+        [DataMember]
+        public bool HasValidPaymentAuthorization { set; get; }
     }
     [Serializable]
     [DataContract]

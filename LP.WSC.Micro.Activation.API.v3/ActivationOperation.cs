@@ -23,6 +23,9 @@ using System.Threading.Tasks;
 using LP.WSC.Core.CRMIntegration;
 using System.Web.Script.Serialization;
 using System.Net.Http.Headers;
+using LP.WSC.Core.AbsherIntegration;
+using System.Threading;
+using System.Web.Util;
 
 namespace LP.WSC.Micro.Activation.API.v3
 {
@@ -40,6 +43,9 @@ namespace LP.WSC.Micro.Activation.API.v3
         private static string TestOTP = ConfigurationManager.AppSettings["TestOTP"];
 
         private static bool AllowedTestOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedTestOTP"]);
+
+        private static string AbsherAuthorizeService_VirginActivation = ConfigurationManager.AppSettings["AbsherAuthorizeService_VirginActivation"];
+        private static string AbsherAuthorizeService_ReplaceSIM = ConfigurationManager.AppSettings["AbsherAuthorizeService_ReplaceSIM"];
 
 
 
@@ -928,6 +934,294 @@ namespace LP.WSC.Micro.Activation.API.v3
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Result;
 
+            }
+        }
+
+        public DataContract.Activations.booleanResult token(string Token, string CreationDate, int Category)
+        {
+            DateTime ExpiryDate = Convert.ToDateTime(CreationDate).ToUniversalTime();
+            ExpiryDate = ExpiryDate.AddSeconds(ExpectedExpiryTimeOfAbsherInMin);
+            DataContract.Activations.booleanResult tokenResult = new DataContract.Activations.booleanResult();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+
+                    AbsherDetails AbsherDetail = (new AbsherDetails
+                    {
+                        RegID = regId,
+                        Token = Token,
+                        ExpiryTime = ExpiryDate,
+                        IsValid = true,
+                        Category = Category
+                    });
+                    db.AbsherDetails.Add(AbsherDetail);
+                    db.SaveChanges();
+                    tokenResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                }
+
+                return tokenResult;
+
+            }
+
+            else
+            {
+                tokenResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return tokenResult;
+            }
+        }
+
+        public TokenResponse GetToken(int Category)
+        {
+            TokenResponse GettokenResult = new TokenResponse();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Category == Category);
+                    if (AbsherDetails != null)
+                    {
+                        GettokenResult.Token = AbsherDetails.Token;
+                        GettokenResult.ExpiryDate = AbsherDetails.ExpiryTime.ToWSCFormat();
+
+                        GettokenResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return GettokenResult;
+                    }
+                    else
+                    {
+                        GettokenResult.Token = null;
+                        GettokenResult.ExpiryDate = null;
+
+                        GettokenResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return GettokenResult;
+                    }
+                }
+            }
+            else
+            {
+                GettokenResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return GettokenResult;
+            }
+
+        }
+
+        public ManualRetryResponse ManualRetryActivation()
+        {
+            ManualRetryResponse tokenResult = new ManualRetryResponse();
+            RequestActivation requestActivation = new RequestActivation();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration UserRegistrationDetails = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
+                Booked_Numbers UserCommitNumber = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) && x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
+                var Brand = 2;// for VM 
+                string ContactPhone = UserCommitNumber.BookedNumber;
+                var servicePayment = db.ServicePayment.Where(x => x.RegId == regId).OrderByDescending(x => x.ID).FirstOrDefault(pt => pt.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || pt.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard);
+
+                string Summary = "MSISDN" + " " + ":" + " " + ContactPhone + "," + "Email" + " " + ":" + " " + UserCommitNumber?.Email + "," + "PaymentAuthorizationCode" + " " + ":" + " " + servicePayment.PAYID;
+                AddTicketResponse AddTicket = CRMWrapper.AddTicket(new AddTicketRequest()
+                {
+                    PhoneNo = ContactPhone,
+                    Summary = Summary,
+                    Description = Summary,
+                    Group_ID = "",
+                    Priorty = "",
+                    Status = "",
+                    TicketType = "",
+                    TicketCategory = "11",//"End service",
+                    SubTicketCategory = "28",// "Final prepaid Deactivation",
+                    Attachment = "",
+                    ContactPhone = ContactPhone,
+                    PendingFor = "",
+                    Source = "",
+                    numberLimit = "",
+                    FileName = "",
+                    Brand = Brand,
+                    Email = UserCommitNumber?.Email
+
+
+
+                });
+                tokenResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return tokenResult;
+            }
+        }
+
+
+        public RequestAbsherResponse RequestAbsher(int Category)
+        {
+            string TransactionId;
+            string AbsherIndividualAppDeepLink;
+
+            AbsherCreateJWTTokenResponse _AbsherCreateJWTTokenResponse = new AbsherCreateJWTTokenResponse();
+            DateTime ExpiryDate = DateTime.Now;
+            ExpiryDate = ExpiryDate.AddSeconds(ExpectedExpiryTimeOfAbsherInMin);
+            DataContract.Activations.RequestAbsherResponse AbsherResult = new DataContract.Activations.RequestAbsherResponse();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Registration UserRegistrationDetails = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
+
+                    CustomerEligibililty customerEligibililtyDetails = UserRegistrationDetails.CustomerEligibililty;
+
+
+
+                    if (customerEligibililtyDetails != null && customerEligibililtyDetails.IsEligibile == true)
+                    {
+                        string _serviceName = null;
+                        string _personIdType = null;
+                        if (Category == 1) _serviceName = AbsherAuthorizeService_VirginActivation;
+                        else if (Category == 2) _serviceName = AbsherAuthorizeService_ReplaceSIM;
+                        else
+                        {
+                            AbsherResult.Response = (new ValidationMsg())[ResponseCode.InvalidCategory].Result;
+                            return AbsherResult;
+                        }
+
+                        _personIdType = AbsherProxy.GetAbsherFullIdType(customerEligibililtyDetails.IDType);
+
+
+                        _AbsherCreateJWTTokenResponse = AbsherProxy.CreateJWTToken(new AbsherCreateJWTTokenRequest() { isDealerApp = false, nationalityCode = customerEligibililtyDetails.NationalityID, personId = customerEligibililtyDetails.IDNumber, personIdType = _personIdType, serviceName = _serviceName });
+
+                        if (_AbsherCreateJWTTokenResponse.isSuccess && !string.IsNullOrEmpty(_AbsherCreateJWTTokenResponse.jwttoken))
+                        {
+                            TransactionId = AbsherProxy.GetJwtClaim(_AbsherCreateJWTTokenResponse.jwttoken, "transactionId");
+                            AbsherIndividualAppDeepLink = AbsherProxy.GetJwtClaim(_AbsherCreateJWTTokenResponse.jwttoken, "absherIndividualAppDeepLink");
+                        }
+                        else
+                        {
+                            AbsherResult.Response = (new ValidationMsg())[ResponseCode.AbsherRequestFaild].Result;
+                            return AbsherResult;
+                        }
+                    }
+
+                    else
+                    {
+                        AbsherResult.Response = (new ValidationMsg())[ResponseCode.ValidateMSISDNFirst].Result;
+                        return AbsherResult;
+                    }
+
+                }
+
+                using (WSCEntities db = new WSCEntities())
+                {
+
+                    AbsherDetails AbsherDetail = (new AbsherDetails
+                    {
+                        RegID = regId,
+                        Token = null,
+                        ExpiryTime = ExpiryDate,
+                        IsValid = true,
+                        Category = Category,
+                        transactionId = TransactionId,
+                        AbsherToken = null
+
+                    });
+                    db.AbsherDetails.Add(AbsherDetail);
+                    db.SaveChanges();
+
+                    AbsherResult.AbsherIndividualAppDeepLink = AbsherIndividualAppDeepLink;
+                    AbsherResult.TransactionId = TransactionId;
+                    AbsherResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                }
+
+                return AbsherResult;
+
+            }
+
+            else
+            {
+                AbsherResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return AbsherResult;
+            }
+
+        }
+
+        public AbsherCheckStatusResponse AbsherCheckStatus(int Category)
+        {
+            AbsherCheckStatusResponse Response = new AbsherCheckStatusResponse();
+            AbsherGetStatusJwtTokenResponse GetStatusResonse = new AbsherGetStatusJwtTokenResponse();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Category == Category);
+                    if (AbsherDetails != null)
+                    {
+                        GetStatusResonse = AbsherProxy.GetStatusJwtToken(new AbsherGetStatusJwtTokenRequest() { transactionId = AbsherDetails.transactionId, isDealerApp = false });
+
+                        if (GetStatusResonse.requestStatus == "COMPLETED")
+
+                        {
+
+                            AbsherDetails.AbsherToken = GetStatusResonse.jwttoken;
+                            db.SaveChanges();
+
+
+                            Response.Status = "COMPLETED";
+                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Response;
+
+                        }
+
+                        else if (GetStatusResonse.requestStatus == "PENDING")
+
+                        {
+
+                            Response.Status = "PENDING";
+
+                        }
+
+                        else if (GetStatusResonse.requestStatus == "FAILED")
+                        {
+
+                            Response.Response = (new ValidationMsg())[ResponseCode.AbsherRequestFaild].Result;
+                            return Response;
+
+                        }
+                        else if (GetStatusResonse.requestStatus == "EXPIRED")
+                        {
+
+                            Response.Response = (new ValidationMsg())[ResponseCode.AbsherEXPIRED].Result;
+                            return Response;
+
+                        }
+                        else if (GetStatusResonse.requestStatus == "UNMATCHED")
+                        {
+
+                            Response.Response = (new ValidationMsg())[ResponseCode.AbsherUNMATCHED].Result;
+                            return Response;
+
+                        }
+                        else 
+                        {
+
+                            Response.Response = (new ValidationMsg())[ResponseCode.AbsherRequestFaild].Result;
+                            return Response;
+
+                        }
+
+                    }
+                    else
+                    {
+
+                        Response.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                        return Response;
+                    }
+                    return Response;
+                }
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
             }
         }
 

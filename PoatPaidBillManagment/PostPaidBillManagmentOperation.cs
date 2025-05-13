@@ -184,6 +184,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
         public InvoicesListResponse InvoicesList(string MSISDN, int NumberOfRecords)
         {
             GetInvoicesListResponse InvoicesListResponse = new GetInvoicesListResponse();
+            GetSubscriptionDataResponse getSubscriptionDataResponse = new GetSubscriptionDataResponse();
             InvoicesListResponse Result = new InvoicesListResponse();
 
             String lang = (string)HttpClientContext.Get("Lang");
@@ -207,6 +208,8 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                 Result.InvoicesList = new List<DataContract.PostPaidBillManagment.InvoiceDetails>();
                 InvoicesListResponse.InvoicesList = new List<Core.CRMIntegration.InvoiceDetails>();
                 InvoicesListResponse = CRMWrapper.GetInvoicesList(new GetInvoicesListRequest() { MSISDN = MSISDN, Language = lang == "AR" ? Language.AR : Language.EN, NumberOfRecords = (short)NumberOfRecords });
+
+                getSubscriptionDataResponse = CRMWrapper.GetSubscriptionDataByMSISDN(new GetSubscriptionDataRequest() { MSISDN = MSISDN });
 
                 if (InvoicesListResponse.InvoicesList != null && InvoicesListResponse.InvoicesList.Count > 0)
                 {
@@ -234,6 +237,9 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
 
                     }
 
+
+                    if (getSubscriptionDataResponse != null && getSubscriptionDataResponse.BilledDues != 0)
+                        Result.DueAmount = getSubscriptionDataResponse.BilledDues;
 
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;

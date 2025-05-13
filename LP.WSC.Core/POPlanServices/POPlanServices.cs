@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using LP.WSC.Core.PlanServices;
 using LP.WSC.Core.SessionsManagement;
 using System.ServiceModel.Channels;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Core.POPlanServices
 {
