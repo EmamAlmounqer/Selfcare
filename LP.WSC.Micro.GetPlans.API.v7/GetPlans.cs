@@ -50,6 +50,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
         private string FriendiCommitment = ConfigurationManager.AppSettings["FriendiCommitment"];
         private bool EnableRenewableBundle = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableRenewableBundle"));
 
+        private bool DisableAllowChangePlan = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["DisableAllowChangePlan"]);
         private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
         private bool EnableNewPoService = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableNewPoService"]);
         private bool IsKuwait = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsKuwait"]);
@@ -1154,14 +1155,22 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             {
                                 item.ServiceIds.Remove(service.Id);
                             }
-                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCost, OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount), MonthlyNetCost = item.MonthlyNetCost, simType = _simType
+                            var packPriceTable = new PackagesPricingTable()
+                            {
+                                Plans = item.ServiceIds,
+                                Price = item.NetCost,
+                                VATPercentage = item.VATPercentage,
+                                DiscountedPriceVATExc = item.NetCost,
+                                OriginalPriceVATExc = (item.TotalCost - item.DiscountAmount),
+                                MonthlyNetCost = item.MonthlyNetCost,
+                                simType = _simType
                               ,
                                 DiscountedPriceVATIncl = (float)item.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : ((float)item.NetCost * (float)_vATPercent)),
                                 OriginalPriceVATIncl = (float)(item.TotalCost - item.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : ((float)(item.TotalCost - item.DiscountAmount) * (float)_vATPercent)),
                                 MonthlyNetCostIncl = (float)item.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : ((float)item.NetCost * (float)_vATPercent))
 
 
-                        };
+                            };
 
                             //Ala'aldin : fill promotions from PO response.
                             #region Fill Promotions 
@@ -1255,8 +1264,6 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                     Freeservices.ChargingType = item[1];
                 }
             }
-
-            pack.Services.Add(Freeservices);
 
         }
 
@@ -1412,8 +1419,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PaymentDate = currents.NextRenewalDetails.NextPaymentDate.ToWSCFormat();
                             CurrentPlansResponseobj.Local.PackName = currents.CustomerServices.Where(y => y.ServiceChargingType == eServiceChargingType.RenewableBundle).Select(x => x.PackCode).FirstOrDefault();
                             CurrentPlansResponseobj.Local.AllowChangePlan = currents.NextRenewalDetails.AllowChangePlan;
-                            //CurrentPlansResponseobj.Local.AllowRenewNow = currents.NextRenewalDetails.AllowChangePlan;
-
+                            CurrentPlansResponseobj.Local.AllowChangePlan = DisableAllowChangePlan == true ? true : currents.NextRenewalDetails.AllowChangePlan;
 
                             foreach (var current in currents.CustomerServices)
                             {
@@ -1983,7 +1989,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                         POPlanServices client = new POPlanServices();
                         Parallel.Invoke(() =>
                         {
-                            PostPaidCurrent = CRMWrapper.GetSubscriptionDataByMSISDN(new GetSubscriptionDataRequest() { MSISDN = MSISDN });
+                            if (_PostPaidProductCode.Contains(ProductCode))
+                                PostPaidCurrent = CRMWrapper.GetSubscriptionDataByMSISDN(new GetSubscriptionDataRequest() { MSISDN = MSISDN });
 
                         },
                         () =>
@@ -2043,9 +2050,9 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     }
                                     if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || planType.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
                                     {
-                                       // double remaining =  Convert.ToDouble(bundle.Remaining);
-                                        Remaining = bundle.Remaining == "Unlimited" ? -1 :  Convert.ToInt64(Convert.ToDouble(bundle.Remaining)) * 1048576;
-                                       // double used = Convert.ToDouble(bundle.Used);
+                                        // double remaining =  Convert.ToDouble(bundle.Remaining);
+                                        Remaining = bundle.Remaining == "Unlimited" ? -1 : Convert.ToInt64(Convert.ToDouble(bundle.Remaining)) * 1048576;
+                                        // double used = Convert.ToDouble(bundle.Used);
                                         Used = bundle.Used == "Unlimited" ? -1 : Convert.ToInt64(Convert.ToDouble(bundle.Used)) * 1048576;
                                         RemainingUnit = GetSizeType(bundle.Remaining == "Unlimited" ? -1 : Convert.ToDouble(Convert.ToDouble(bundle.Used))).Type;
                                         orignalSize = bundle.Value == "Unlimited" ? -1 : Convert.ToInt64(Convert.ToDouble(bundle.Value)) * 1048576;
@@ -2658,7 +2665,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                     {
                         var PostPaidCurrent = CRMWrapper.GetSubscriptionDataByMSISDN(new GetSubscriptionDataRequest() { MSISDN = MSISDN });
 
-                        nextRenewalPrice = client1.GetPackagePrice(new SubscribeRequest() { CustomerInfo = new SRECustomerInfo() { MSISDN = MSISDN, ProductCode = 10 }, PackCode = PostPaidCurrent.PricePlanCode },true, out _resultCode);
+                        nextRenewalPrice = client1.GetPackagePrice(new SubscribeRequest() { CustomerInfo = new SRECustomerInfo() { MSISDN = MSISDN, ProductCode = 10 }, PackCode = PostPaidCurrent.PricePlanCode }, true, out _resultCode);
 
                     }
                     else

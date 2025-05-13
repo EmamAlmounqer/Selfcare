@@ -358,6 +358,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
         private int Reserve(string MSISDN, Registration registration, string Email, string lang, string IsRandomOrResserveWitheNumber, WSCEntities db, bool isUserHaveEmail, out string _bookingCode, out string ReservationDate, bool IsRandomNumber = false)
         {
+            lang = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
 
             int responseCode = -1;
             _bookingCode = string.Empty;

@@ -41,6 +41,7 @@ namespace LP.WSC.Micro.Login.API
         private string testOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
         private bool GetActivationDate = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["GetActivationDate"]);
+        private bool _GetUserIdNumber = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["getUserIdNumber"]);
         private string AllowedChannel = ConfigurationManager.AppSettings["AllowedChannel"];
         private bool UpdateCRMLANG = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UpdateCRMLANG"]);
         private bool UpdateNobillLANG = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UpdateNobillLANG"]);
@@ -187,8 +188,8 @@ namespace LP.WSC.Micro.Login.API
                     }
 
                     var userNumber = user != null ? db.Booked_Numbers.Where(x => x.IsPrimary == true && x.BookingStatus == 0 && x.RegId == user.ID).FirstOrDefault() : null;
-                    Response.PassportID = userNumber != null ? user?.CustomerEligibililty.PassportID : null;
-                    Response.isoCode = userNumber != null ? user?.CustomerEligibililty.isoCode3 : null;
+                    //Response.PassportID = userNumber != null ? user?.CustomerEligibililty.PassportID : null;
+                    //Response.isoCode = userNumber != null ? user?.CustomerEligibililty.isoCode3 : null;
                     //add this code for checking, if the email  had commited or initial numbers
                     //to avoid infinte loop and prevent code to call registeration more than 1 time
 
@@ -213,8 +214,8 @@ namespace LP.WSC.Micro.Login.API
                 {
 
                     var userNumber = user != null ? db.Booked_Numbers.Where(x => x.IsPrimary == true && x.BookingStatus == 0 && x.RegId == user.ID).FirstOrDefault() : null;
-                    Response.PassportID = userNumber != null ? user?.CustomerEligibililty.PassportID : null;
-                    Response.isoCode = userNumber != null ? user?.CustomerEligibililty.isoCode3 : null;
+                    //Response.PassportID = userNumber != null ? user?.CustomerEligibililty.PassportID : null;
+                    //Response.isoCode = userNumber != null ? user?.CustomerEligibililty.isoCode3 : null;
                     if (user.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(user.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.AccessTypeID == 1))))
                     {
 
@@ -419,29 +420,32 @@ namespace LP.WSC.Micro.Login.API
                         {
                             UserProfileData.RefererCode = null;//user?.PromoCode?.Code;
                         }
-                        string Activaebookednumber = null;
-                        if (user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary == true) != null)
-                            Activaebookednumber = user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber;
-                        if (Activaebookednumber != null)
+
+                        if (_GetUserIdNumber)
                         {
-                            bool ispostpaid = false;
-                            string subscriptionType = null;
-                            string value;
-                            string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(Activaebookednumber, out subscriptionType);
+                            string Activaebookednumber = null;
+                            if (user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary == true) != null)
+                                Activaebookednumber = user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber;
+                            if (Activaebookednumber != null)
+                            {
+                                bool ispostpaid = false;
+                                string subscriptionType = null;
+                                string value;
+                                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(Activaebookednumber, out subscriptionType);
 
-                            int PropertyValue = NobillCustomerDetails.GetPropertyValue(Activaebookednumber, "ProductCode", out value);
-                            if (value != null)
-                                if (postpaidproducts.Contains(value))
-                                    ispostpaid = true;
+                                int PropertyValue = NobillCustomerDetails.GetPropertyValue(Activaebookednumber, "ProductCode", out value);
+                                if (value != null)
+                                    if (postpaidproducts.Contains(value))
+                                        ispostpaid = true;
 
 
-                            Response.IdNumber = getUserIdNumber(Activaebookednumber, ispostpaid, HttpClientContext.Get("Lang").ToLower());
+                                Response.IdNumber = getUserIdNumber(Activaebookednumber, ispostpaid, HttpClientContext.Get("Lang").ToLower());
+                            }
+                            else if (user.CustomerEligibililtyID != null && user.CustomerEligibililty.IDNumber != null)
+                                Response.IdNumber = user.CustomerEligibililty.IDNumber;
+                            else
+                                Response.IdNumber = null;
                         }
-                        else if (user.CustomerEligibililtyID != null && user.CustomerEligibililty.IDNumber != null)
-                            Response.IdNumber = user.CustomerEligibililty.IDNumber;
-                        else
-                            Response.IdNumber = null;
-
                         Response.SessionID = NewSessionId;
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
@@ -765,29 +769,30 @@ namespace LP.WSC.Micro.Login.API
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
                             ClientContext.Instance = new APISession();
-
-                        string Activaebookednumber = user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber ?? null;
-                        if (Activaebookednumber != null)
+                        if (_GetUserIdNumber)
                         {
-                            bool ispostpaid = false;
-                            string subscriptionType = null;
-                            string value;
-                            string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(Activaebookednumber, out subscriptionType);
+                            string Activaebookednumber = user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber ?? null;
+                            if (Activaebookednumber != null)
+                            {
+                                bool ispostpaid = false;
+                                string subscriptionType = null;
+                                string value;
+                                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(Activaebookednumber, out subscriptionType);
 
-                            int PropertyValue = NobillCustomerDetails.GetPropertyValue(Activaebookednumber, "ProductCode", out value);
-                            if (value != null)
-                                if (postpaidproducts.Contains(value))
-                                    ispostpaid = true;
+                                int PropertyValue = NobillCustomerDetails.GetPropertyValue(Activaebookednumber, "ProductCode", out value);
+                                if (value != null)
+                                    if (postpaidproducts.Contains(value))
+                                        ispostpaid = true;
 
 
-                            Response.IdNumber = getUserIdNumber(Activaebookednumber, ispostpaid, HttpClientContext.Get("Lang").ToLower());
+                                Response.IdNumber = getUserIdNumber(Activaebookednumber, ispostpaid, HttpClientContext.Get("Lang").ToLower());
+                            }
+                            else if (user.CustomerEligibililtyID != null && user.CustomerEligibililty.IDNumber != null)
+                                Response.IdNumber = user.CustomerEligibililty.IDNumber;
+                            else
+                                Response.IdNumber = null;
+
                         }
-                        else if (user.CustomerEligibililtyID != null && user.CustomerEligibililty.IDNumber != null)
-                            Response.IdNumber = user.CustomerEligibililty.IDNumber;
-                        else
-                            Response.IdNumber = null;
-
-
                         //-------------------ADD New Changes for to check if it is a app login -----------------------------
 
                         if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
@@ -931,7 +936,7 @@ namespace LP.WSC.Micro.Login.API
             return Response;
         }
 
-        internal LoginData Login(string Email, string Password, string Lang, bool SkipPassword = false, bool isSocial = false)
+        internal LoginData Login(string Email, string Password, string Lang, bool SkipPassword = false, bool isSocial = false, string MSISDN = "")
         {
             string parentNumber = null;
             UserProfileData userdata = new UserProfileData();
@@ -1069,6 +1074,23 @@ namespace LP.WSC.Micro.Login.API
                         }
                     }
                 ));
+                    if (!string.IsNullOrEmpty(MSISDN))
+                    {
+
+
+                        if (!MSISDN.StartsWith(COUNTRY_CODE))
+                        {
+                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                        }
+                        Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                        if (oBooked_Numbers != null)
+                        {
+                            oBooked_Numbers.Language = (string)HttpClientContext.Get("Virgin-Lang");
+                            db.SaveChanges();
+                        }
+                    }
+
+
                 }
                 catch
                 {

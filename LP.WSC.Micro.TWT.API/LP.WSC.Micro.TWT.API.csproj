@@ -69,7 +69,7 @@
       <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="RestSharp">
-      <HintPath>..\..\..\..\Downloads\Dlls\RestSharp.dll</HintPath>
+      <HintPath>..\CallDeliveryAPIs\bin\Debug\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -175,10 +175,6 @@
     <Folder Include="Models\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\..\..\TWT\LP.WSC.Micro.DataContract.TWT\LP.WSC.Micro.DataContract.TWT.csproj">
-      <Project>{409da692-69ec-457c-a92d-ab06d01ed672}</Project>
-      <Name>LP.WSC.Micro.DataContract.TWT</Name>
-    </ProjectReference>
     <ProjectReference Include="..\3.Common\VMSA.Common\VMSA.Common.csproj">
       <Project>{7409e0bf-8328-41e6-977d-e2e9d87ec980}</Project>
       <Name>VMSA.Common</Name>

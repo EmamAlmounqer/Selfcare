@@ -8,6 +8,7 @@ using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Diagnostics;
 using System.Linq;
 using System.Web;
 
@@ -27,6 +28,10 @@ namespace LP.WSC.Micro.QuickTopUp.API
         private static List<string> _DigitalSubsriptionFor5GTypes = ConfigurationManager.AppSettings["DigitalSubsriptionFor5GTypes"]?.Split(',').ToList();
         private static bool _isAllowedBonus = Convert.ToBoolean(ConfigurationManager.AppSettings["IsAllowedBonas"]);
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+        private bool VirginIsAllowedBonus = Convert.ToBoolean(ConfigurationManager.AppSettings["VirginIsAllowedBonus"] ?? "false");
+        private bool FRiENDiIsAllowedBonus = Convert.ToBoolean(ConfigurationManager.AppSettings["FRiENDiIsAllowedBonus"] ?? "false");
+        private double _maxRechargeAmount = Convert.ToDouble(ConfigurationManager.AppSettings["MaxRechargeAmount"] ?? "0");
+        private double _vatPercentage = Convert.ToDouble(ConfigurationManager.AppSettings["VATAmount"]);
         public PaymentOneTimeResults OnlineOneOff(string alias, LRechargeData RechargeData)
         {
             PaymentOneTimeResults result = new PaymentOneTimeResults();
@@ -356,7 +361,12 @@ namespace LP.WSC.Micro.QuickTopUp.API
             {
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
+            string process = "Virgin";
+            if (brand != null && brand.ToLower() == "friendi")
+                process = "Friendi";
 
+            else
+                process = "Virgin";
             SummaryResponse response = new SummaryResponse();
             response.VatPercentage = _vatPercentageValue;
             response.WithoutVatAmount = Convert.ToDouble(rechargeData.RechargesData.Sum(x => x.Amount));
@@ -393,7 +403,20 @@ namespace LP.WSC.Micro.QuickTopUp.API
 
                         PromotionDenominations denomination = db.PromotionDenominations.Where(x => x.Value == numberData.amount && x.Brand.ToLower() == brand).FirstOrDefault();
                         if (denomination != null)
+                        {
                             numberData.cashback = (Convert.ToDouble(denomination.Value) * Convert.ToDouble(denomination.OneOffTopUpInPeriodPromotion ?? 0));
+                        }
+                        else if(_isAllowedBonus)
+                        {
+                            if (process.ToLower() == "friendi" && FRiENDiIsAllowedBonus)
+                            {
+                                numberData.cashback = (numberData.amount * cashbackPercent);
+                            }
+                            else if (process.ToLower() == "virgin" && VirginIsAllowedBonus)
+                            {
+                                numberData.cashback = (numberData.amount * cashbackPercent);
+                            }
+                        }
                     }
                     else
                     {
@@ -507,6 +530,27 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return response;
             }
+            else
+            {
+                if (brand != null && brand.ToLower() == "friendi")
+                {
+                    if (!_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                    {
+                        response.IsEligible = false;
+                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return response;
+                    }
+                }
+                else
+                {
+                    if (!_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                    {
+                        response.IsEligible = false;
+                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return response;
+                    }
+                }
+            }
             //else
             //{
             //    response.IsEligible = false;
@@ -563,6 +607,10 @@ namespace LP.WSC.Micro.QuickTopUp.API
                     LP.WSC.Core.Logs.Logs.IntegrationError("APIProxy-GetAccountData", "MSISDN =" + msisdn + ", responseCode = " + responseCode);
             }
             double maxAllowedAmount = _maximumAllowedWalletAmount - balance;
+            if (_maxRechargeAmount > 0 && maxAllowedAmount > _maxRechargeAmount)
+            {
+                maxAllowedAmount = _maxRechargeAmount;
+            }
             if (maxAllowedAmount > 0)
             {
                 response.MaximumRechargeAmount = maxAllowedAmount;
@@ -576,6 +624,67 @@ namespace LP.WSC.Micro.QuickTopUp.API
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
             return response;
+        }
+        public PaymentOneTimeResults DebitOnlineOneOff(LRechargeData RechargeData)
+        {
+            PaymentOneTimeResults result = new PaymentOneTimeResults();
+            int responseCode;
+            QuickTopUp QuickTopUpobj = new QuickTopUp();
+
+
+
+            foreach (var data in RechargeData.RechargesData)
+            {
+                if (data.Number.StartsWith("0"))
+                {
+                    data.Number = data.Number.Remove(0, 1);
+                    if (!data.Number.StartsWith(COUNTRY_CODE)) data.Number = COUNTRY_CODE + data.Number;
+                }
+                else
+                    data.Number = data.Number.StartsWith(COUNTRY_CODE) ? data.Number : COUNTRY_CODE + data.Number;
+            }
+
+
+
+            result = QuickTopUpobj.DebitOnlineOneOff(RechargeData, out responseCode);
+
+            if (responseCode == 0)
+                result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            if (responseCode == 1)
+                result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+            else if (responseCode == 5)
+                result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+            else if (responseCode == 6)
+                result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+            else if (responseCode == -7)
+                result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+            else if (responseCode == -8)
+                result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+            else if (responseCode == 16)
+                result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
+            else if (responseCode == 17)
+                result.Response = (new ValidationMsg())[ResponseCode.Invalidamount].Result;
+            else if (responseCode == 25)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+            }
+            else if (responseCode == 26)
+                result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
+            else if (responseCode == 27)
+                result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+            else if (responseCode == 28)
+                result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+            else if (responseCode == 29)
+                result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+            else if (responseCode == 30)
+                result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            else if (responseCode == 31)
+                result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
+            else if (responseCode == 32)
+                result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
+            else
+                result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return result;
         }
     }
 }

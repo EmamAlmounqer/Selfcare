@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.Customer.API
     {
         private decimal MGMInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"]);
         private decimal RecurringInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["RecurringInitialValue"]);
-        private List<string> productcategoryfor5G = (System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"]).ToStringList()??null;
+        private List<string> productcategoryfor5G = (System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"]).ToStringList() ?? null;
 
         public void SaveVATDetails(string companyName, string companyAddress, string taxRegistrationNumber, int regId, out ResponseCode responseCode)
         {
@@ -132,16 +132,22 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.PUKCode = ViewPUKcode(number.BookedNumber);
                         numberwithfamilyDetails.eSIMUrl = _eSIMUrl;
                         numberwithfamilyDetails.AvatarName = number.Avatar;
-
+                        numberwithfamilyDetails.Language = number.Language;
                         SubscribtionData subscribtionDetails = null;
                         int result = NobillCustomerDetails.GetSubscribtionData(number.BookedNumber, out subscribtionDetails);
                         if (result == 0)
                         {
-                            ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
-                            string accountNumber = subscribtionDetails.account_number;
-                            numberwithfamilyDetails.JoiningDate = Client.GetActivationDateByAccountNo(accountNumber);
+                            using (ActivationService.ActivationServiceClient Activationclient = new ActivationService.ActivationServiceClient())
+                            {
+                                string _activationUsername = ConfigurationManager.AppSettings.Get("ActivationUsername");
+                                string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
+                                Activationclient.ClientCredentials.UserName.UserName = _activationUsername;
+                                Activationclient.ClientCredentials.UserName.Password = _activationPassword;
+                                string accountNumber = subscribtionDetails.account_number;
+                                numberwithfamilyDetails.JoiningDate = Activationclient.GetActivationDateByAccountNo(accountNumber);
+                            }
                         }
-                     
+
                         POPlanServices POClient = new POPlanServices();
                         var POMainProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null);
                         var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);

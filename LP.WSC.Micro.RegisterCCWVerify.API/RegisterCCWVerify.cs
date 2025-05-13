@@ -15,27 +15,16 @@ using LP.WSC.Core.Integration;
 using LP.Core.Utilities.Logging;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.PlanServices;
-using System.Runtime.Remoting.Messaging;
+using System.Runtime.Reoting.Messaging;
 using RestSharp;
 using Newtonsoft.Json;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
-using LP.WSC.Micro.DataContract.Extras;
 using System.Threading.Tasks;
-//using Gma.QrCodeNet.Encoding;
-//using Gma.QrCodeNet.Encoding.Windows.Render;
-using System.IO;
-using System.Drawing;
-using System.Drawing.Imaging;
-
-using LP.WSC.Micro.DataContact.RegisterCCWVerify;
-using LP.WSC.Micro.NBO.DeliveryInformation.API;
-using LP.WSC.Micro.RechargeAccountBalance;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.eNETIntegration;
 using LP.WSC.Micro.Family.DataContract.PaymentManagement;
 using LP.WSC.Micro.DataContract.Cart;
-using LP.WSC.Micro.DataContact.NBO.ReserveNumbers;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
@@ -910,22 +899,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                                         }
 
                                                         List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
-
-                                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
-                                                        if (accountVerification.MobileType == "PostPaid")
-                                                        {
-                                                            if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
-                                                                accountVerification.CurrentBalance = 0;
-
-                                                            if (accountVerification.CurrentBalance > 0)
-                                                            {
-                                                                string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
-                                                                if (!string.IsNullOrEmpty(transactionId))
-                                                                    eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
-                                                            }
-                                                        }
-
+                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
+                                                        string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                        if (!string.IsNullOrEmpty(transactionId))
+                                                            eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
                                                     }
 
                                                 }
@@ -1049,19 +1026,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                                                         List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
                                                         var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
-                                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
-                                                        if (accountVerification.MobileType == "PostPaid")
-                                                        {
-                                                            if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
-                                                                accountVerification.CurrentBalance = 0;
 
-                                                            if (accountVerification.CurrentBalance > 0)
-                                                            {
-                                                                string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
-                                                                if (!string.IsNullOrEmpty(transactionId))
-                                                                    eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
-                                                            }
-                                                        }
+                                                        string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                        if (!string.IsNullOrEmpty(transactionId))
+                                                            eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+
 
                                                     }
 
@@ -3549,9 +3518,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             if (SIMCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
 
-                            if (summaryResponse.NumberDetails.IsMNP && summaryResponse.OutstandingAmount > 0)
+                            if ((summaryResponse.NumberDetails.IsMNP && summaryResponse.OutstandingAmount > 0) || (summaryResponse.NumberDetails.IsMNP && summaryResponse.MNPServiceCharge > 0))
                             {
-                                lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
+                                lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount + (decimal)summaryResponse.MNPServiceCharge, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
                             }
 
 
@@ -3931,9 +3900,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             if (SIMCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
 
-                            if (summaryResponse.NumberDetails.IsMNP && summaryResponse.OutstandingAmount > 0)
+                            if (summaryResponse.NumberDetails.IsMNP && (summaryResponse.OutstandingAmount > 0 || summaryResponse.MNPServiceCharge > 0))
                             {
-                                lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
+                                lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount+ (decimal)summaryResponse.MNPServiceCharge, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
                             }
                         }
 

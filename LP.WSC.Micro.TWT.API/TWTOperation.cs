@@ -49,10 +49,11 @@ namespace LP.WSC.Micro.TWT.API
                     transactionID = Guid.NewGuid().ToString(),
                     transactionTimestamp = GetTimestamp(DateTime.Now)
                 };
-                var client = new RestClient($"{_baseAddress}api/v1/twt/getWPUrl");
+                var client = new RestClient($"{_baseAddress}");
                 var request = new RestRequest(Method.POST);
                 request.AddHeader("Content-Type", "application/json");
-                request.AddHeader("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(TWTUserNameAndPassword))); request.AddJsonBody(oGetWPUrlRequest);
+                request.AddHeader("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(TWTUserNameAndPassword)));
+                request.AddJsonBody(oGetWPUrlRequest);
                 //request.AddParameter(JsonConvert.SerializeObject(oGetWPUrlRequest), ParameterType.RequestBody);
                 IRestResponse response = client.Execute(request);
                 if (response.StatusCode == HttpStatusCode.OK)

@@ -548,14 +548,6 @@
       <Project>{454e8603-5f56-4295-88e4-a2f6c06fe593}</Project>
       <Name>LP.WSC.Micro.DataContract.Activations</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj">
-      <Project>{2d00854d-d6bb-4bc6-bbee-4760b9c6f6e8}</Project>
-      <Name>LP.WSC.Micro.NBO.DeliveryInformation.API</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.DataContract.NBO.DeliveryInformation\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.csproj">
-      <Project>{f0d471b9-2d0f-4842-8694-94f41819c603}</Project>
-      <Name>LP.WSC.Micro.DataContract.NBO.DeliveryInformation</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.SaveSelectedPlansV3\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.csproj">
       <Project>{87544bd9-094b-429b-9871-47e682dc4494}</Project>
       <Name>LP.WSC.Micro.DataContract.SaveSelectedPlansV3</Name>

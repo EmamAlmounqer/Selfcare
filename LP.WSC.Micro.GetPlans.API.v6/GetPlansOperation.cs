@@ -797,9 +797,9 @@ namespace LP.WSC.Micro.GetPlans.API
                     return Results;
                 }
 
-                 number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
-                                                                                && x.BookedNumber == MSISDN
-                                                                                && x.ReservationStatus == (int)ReservationType.commit);
+                number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
+                                                                               && x.BookedNumber == MSISDN
+                                                                               && x.ReservationStatus == (int)ReservationType.commit);
                 if (number == null)
                 {
                     Results.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
@@ -810,7 +810,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Results = getPlansObj.GetPackDetails(MSISDN, SeviceIds, regId,number.ProductCode, out responseCode);
+            Results = getPlansObj.GetPackDetails(MSISDN, SeviceIds, regId, number.ProductCode, out responseCode);
             if (Results != null && responseCode == "000")
                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             if (responseCode == "-1")

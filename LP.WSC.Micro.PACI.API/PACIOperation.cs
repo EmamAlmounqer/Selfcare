@@ -15,12 +15,21 @@ using LP.WSC.Core.PACIIntegration;
 using System.Web;
 using System.Threading.Tasks;
 using System.Diagnostics;
+using LP.WSC.Core.Utilites;
+using System.Net.Http;
+using System.Text;
+using System.Net.Http.Headers;
 
 namespace LP.WSC.Micro.PACI.API
 {
     public class PACIOperation : OperationBase
     {
-        public CheckAndSubmitPACIResponse CheckAndSubmitPACI(string CivilID)
+        private int DaysToCheck = Convert.ToInt16(ConfigurationManager.AppSettings["DaysToCheck"]);
+        private int AcceptedIDsExpirationinDayes = Convert.ToInt16(ConfigurationManager.AppSettings["AcceptedIDsExpirationinDayes"]);
+        private string CustomerIdUpdateNotificaitonBaseURL = ConfigurationManager.AppSettings["CustomerIdUpdateNotificaitonBaseURL"] ?? "";
+        private string customerIdUpdateNotificaitonAPI = ConfigurationManager.AppSettings["customerIdUpdateNotificaitonAPI"] ?? "";
+
+        public CheckAndSubmitPACIResponse CheckAndSubmitPACI(string CivilID, bool IsUpdate)
         {
             CheckAndSubmitPACIResponse Result = new CheckAndSubmitPACIResponse();
             Stopwatch processStopwatch = null;
@@ -38,6 +47,23 @@ namespace LP.WSC.Micro.PACI.API
                     return Result;
                 }
 
+
+                if (IsUpdate)
+                {
+                    var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
+                    var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && x.IsPrimary);
+                    bool NeedUpdate = identity != null && (oBooked_Numbers != null && ((DateTime)identity.ExpiryDate - DateTime.Now).TotalDays <= AcceptedIDsExpirationinDayes);
+                    if (!NeedUpdate && IsUpdate)
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.InvalidParameter].Result;
+                        return Result;
+                    }
+                    if (NeedUpdate && (DataContract.PACI.IdType)identity.IDType == DataContract.PACI.IdType.CivilID && CivilID != identity.IDNumber)
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.IdMismatch].Result;
+                        return Result;
+                    }
+                }
 
                 string referenceId = Guid.NewGuid().ToString();
                 string ChannelID = "Web";
@@ -86,6 +112,7 @@ namespace LP.WSC.Micro.PACI.API
                         VerificationLevel = VerificationLevel,
                         Response = string.Empty,
                         IsActive = true,
+                        IsMatch = true,
                     });
                     db.SaveChanges();
 
@@ -168,7 +195,6 @@ namespace LP.WSC.Micro.PACI.API
             return Result;
         }
 
-
         public bool ClientCallBackPACI(int regId, InitiateAuthRequestPNResponseCallBack request)
         {
             if (request != null)
@@ -192,23 +218,36 @@ namespace LP.WSC.Micro.PACI.API
                         PACIRequest.CallBackTime = DateTime.Now;
                         db.SaveChanges();
 
-                        if (!db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit))
+                        var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
+                        var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && x.IsPrimary);
+                        bool IsUpdate = identity != null && oBooked_Numbers != null;
+                        if (oBooked_Numbers == null || IsUpdate)
                         {
                             if (request.PACIData.MIDAuthSignResponse.PersonalData != null)
                             {
                                 #region "UserIdentity"
-                                var identity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
                                 var personalData = request.PACIData.MIDAuthSignResponse.PersonalData;
                                 //string fullName = personalData.FullNameEn;
                                 int identityID = 0;
                                 string closest = string.Empty;
                                 string customerAddress = string.Empty;
-
-                                if (identity != null)
+                                bool IsMatch = true;
+                                if (identity != null && (DataContract.PACI.IdType)identity.IDType != DataContract.PACI.IdType.CivilID)
+                                {
+                                    IsMatch = identity.IDNumber == personalData.CivilID || identity.IDNumber == personalData.PassportNumber;
+                                    //IsMatch = (identity.NationalityID == personalData.NationalityEn && identity.DateOfBirth == Convert.ToDateTime(personalData.BirthDate)) && (identity.FirstName == personalData.FullNameEn || identity.LastName == personalData.FullNameAr);
+                                }
+                                if (IsUpdate && !IsMatch)
+                                {
+                                    PACIRequest.IsMatch = false;
+                                    db.SaveChanges();
+                                    return false;
+                                }
+                                if ((identity != null && !IsUpdate) || (identity != null && IsUpdate && IsMatch))
                                 {
                                     identityID = identity.ID;
                                     identity.IDNumber = personalData.CivilID;
-                                    identity.IDType = (int)IdType.CivilID;
+                                    identity.IDType = (int)DataContract.PACI.IdType.CivilID;
                                     identity.FirstName = personalData.FullNameEn;
                                     identity.SecondName = string.Empty;
                                     identity.ThirdName = string.Empty;
@@ -220,8 +259,53 @@ namespace LP.WSC.Micro.PACI.API
                                     identity.Gender = (personalData.Gender == "M" ? (int)Gender.Male : (int)Gender.Female);
                                     identity.PACINumber = personalData?.Address?.PaciBuildingNumber;
                                     identity.ContactNumber = personalData.MobileNumber;
-                                    identity.Provider = (int)IdentityProvider.PACI;
+                                    identity.Provider = (int)DataContract.PACI.IdentityProvider.PACI;
                                     db.SaveChanges();
+                                    if (IsUpdate)
+                                    {
+                                        identity.UpdateDate = DateTime.Now;
+                                        db.SaveChanges();
+                                        string subscriptionType = String.Empty;
+                                        string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(oBooked_Numbers.BookedNumber, out subscriptionType);
+                                        string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+                                        if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                                        {
+                                            List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+                                            List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+                                            string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
+                                            if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                            {
+                                                subscriptionType = NotificationBrandFriendi;
+                                            }
+                                            else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                            {
+                                                subscriptionType = NotificationBrandVirgin;
+                                            }
+
+                                        }
+                                        else
+                                        {
+                                            subscriptionType = NotificationBrandVirgin;
+                                        }
+                                        var SendInDayes = ConfigurationManager.AppSettings["SendInDayes"]?.Split(',').ToList();
+                                        NotificationEngine notification = new NotificationEngine();
+                                        notification.CallNotification("Cancel/Identity/Update", oBooked_Numbers.BookedNumber, new PostEventData() { EventParam = new List<EventParam>() }, "8", subscriptionType).GetAwaiter().GetResult();
+                                        System.Threading.Thread.Sleep(500);
+                                        foreach (string Days in SendInDayes)
+                                        {
+                                            int NoOfDays = Convert.ToInt16(Days);
+                                            string date = Convert.ToDateTime(personalData.CardExpiryDate).AddDays(-NoOfDays).AddHours(DateTime.Now.Hour).AddMinutes(DateTime.Now.Minute).ToWSCFormat();
+                                            date = date.Remove(date.Length - 1);
+                                            List<EventParam> parameterList = new List<EventParam>
+                                            {
+                                                new EventParam() { Name = "scheduledDate", Value =date },
+                                                new EventParam() { Name = "ExpiryDate", Value =Convert.ToDateTime(personalData.CardExpiryDate).ToString("dd-MM-yyyy") },
+                                                new EventParam() { Name = "IDNumber", Value =personalData.CivilID},
+                                                new EventParam() { Name = "MSISDN", Value = oBooked_Numbers.BookedNumber}
+                                            };
+                                            notification.CallNotification("Identity/Update", oBooked_Numbers.BookedNumber, new PostEventData() { EventParam = parameterList }, Days, subscriptionType).GetAwaiter().GetResult();
+                                        }
+                                    }
                                 }
                                 else
                                 {
@@ -230,7 +314,7 @@ namespace LP.WSC.Micro.PACI.API
                                         RegId = regId,
                                         CreationDate = DateTime.Now,
                                         IDNumber = personalData.CivilID,
-                                        IDType = (int)IdType.CivilID,
+                                        IDType = (int)DataContract.PACI.IdType.CivilID,
                                         FirstName = personalData.FullNameEn,
                                         SecondName = string.Empty,
                                         ThirdName = string.Empty,
@@ -242,7 +326,7 @@ namespace LP.WSC.Micro.PACI.API
                                         Gender = (personalData.Gender == "M" ? (int)Gender.Male : (int)Gender.Female),
                                         PACINumber = personalData?.Address?.PaciBuildingNumber,
                                         ContactNumber = personalData.MobileNumber,
-                                        Provider = (int)IdentityProvider.PACI,
+                                        Provider = (int)DataContract.PACI.IdentityProvider.PACI,
                                     };
                                     db.UserIdentity.Add(userIdentityObj);
                                     db.SaveChanges();
@@ -375,7 +459,7 @@ namespace LP.WSC.Micro.PACI.API
                                         firstname = personalData.FullNameEn,
                                         lastname = string.Empty,
                                         idnumber = request.PACIData.MIDAuthSignResponse.PersonalData.CivilID,
-                                        idtype = ((int)IdType.CivilID).ToString(),
+                                        idtype = ((int)DataContract.PACI.IdType.CivilID).ToString(),
                                         nationality = personalData.NationalityEn,
                                         GenderCode = (personalData.Gender == "M" ? ((int)Gender.Male).ToString() : ((int)Gender.Female).ToString()),
                                         birthdate = Convert.ToDateTime(personalData.BirthDate),
@@ -383,7 +467,7 @@ namespace LP.WSC.Micro.PACI.API
                                         issueddate = Convert.ToDateTime(personalData.BirthDate),
                                         verificationdate = DateTime.Now,
                                         verificationstatus = "Verified",
-                                        verificationchannel ="SC-PACI-"+_verificationchannel,
+                                        verificationchannel = "SC-PACI-" + _verificationchannel,
                                         //LanguagePreference = HttpClientContext.Get("Virgin-Lang") ?? "EN"
 
 
@@ -406,8 +490,21 @@ namespace LP.WSC.Micro.PACI.API
                                     }
 
                                     CRMWrapper.UpdateCustomer(updateCustomerRequest);
+
+                                    if (IsUpdate)
+                                    {
+                                        CustomerIdUpdateNotificaitonRequest oCustomerIdUpdateNotificaitonRequest = new CustomerIdUpdateNotificaitonRequest()
+                                        {
+                                            crmContactId = Convert.ToInt32(user.CustomerID),
+                                            dealerInfo = new DealerInfo() { channel = "Online", dealerCode = "Online" },
+                                            msisdn = oBooked_Numbers.BookedNumber
+                                        };
+                                        CustomerIdUpdateNotificaiton(oCustomerIdUpdateNotificaitonRequest);
+                                    }
                                 }
                                 #endregion
+
+
                             }
                             else
                             {
@@ -456,17 +553,24 @@ namespace LP.WSC.Micro.PACI.API
                     }
                     else
                     {
-                        InitiateAuthRequestPNResponseCallBack responseObj = JsonConvert.DeserializeObject<InitiateAuthRequestPNResponseCallBack>(PACIRequest.Response);
-                        if (responseObj.errorObj.errorNumber == 0)
+                        if (PACIRequest.IsMatch == false)
                         {
-                            if (responseObj.PACIData.MIDAuthSignResponse.ResultDetails.ResultCode == "1")
-                                Result.Status = (int)PACIStatus.Success;
-                            else
-                                Result.Status = (int)PACIStatus.Failed;
+                            Result.Status = (int)PACIStatus.Mismatch;
                         }
                         else
                         {
-                            Result.Status = (int)PACIStatus.Failed;
+                            InitiateAuthRequestPNResponseCallBack responseObj = JsonConvert.DeserializeObject<InitiateAuthRequestPNResponseCallBack>(PACIRequest.Response);
+                            if (responseObj.errorObj.errorNumber == 0)
+                            {
+                                if (responseObj.PACIData.MIDAuthSignResponse.ResultDetails.ResultCode == "1")
+                                    Result.Status = (int)PACIStatus.Success;
+                                else
+                                    Result.Status = (int)PACIStatus.Failed;
+                            }
+                            else
+                            {
+                                Result.Status = (int)PACIStatus.Failed;
+                            }
                         }
                     }
                 }
@@ -481,6 +585,47 @@ namespace LP.WSC.Micro.PACI.API
             return Result;
         }
 
+        public CheckExpiryDateResponse CheckExpiryDate()
+        {
+            CheckExpiryDateResponse Result = new CheckExpiryDateResponse();
+            int regId = 0;
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                }
+                catch
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return Result;
+                }
+
+                var oUserIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == regId);
+
+                if (oUserIdentity != null)
+                {
+                    if (((DateTime)oUserIdentity.ExpiryDate - DateTime.Now).TotalDays <= DaysToCheck)
+                    {
+                        Result.DisplayWidget = true;
+                        Result.ExpiryDate = oUserIdentity.ExpiryDate;
+                        Result.IdType = ((DataContract.PACI.IdType)oUserIdentity.IDType).ToString();
+                        var numberOfDays = ((DateTime)oUserIdentity.ExpiryDate - DateTime.Now).TotalDays;
+                        Result.RemainingDays = numberOfDays < 0 ? 0 : Convert.ToInt32(numberOfDays);
+                    }
+                    else
+                        Result.DisplayWidget = false;
+                }
+                else
+                {
+                    Result.DisplayWidget = false;
+                }
+            }
+
+
+            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Result;
+        }
 
         public int Compute(string s, string t)
         {
@@ -525,6 +670,35 @@ namespace LP.WSC.Micro.PACI.API
             }
             // Step 7
             return d[n, m];
+        }
+
+        public bool CustomerIdUpdateNotificaiton(CustomerIdUpdateNotificaitonRequest customerIdUpdateNotificaitonRequest)
+        {
+            HttpResponseMessage serviceResponse = new HttpResponseMessage();
+            try
+            {
+                HttpClient client = new HttpClient()
+                {
+                    BaseAddress = new Uri(CustomerIdUpdateNotificaitonBaseURL)
+                };
+                string UserNameAndPassword = ConfigurationManager.AppSettings["CustomerIdUpdateNotificaitonUserNameAndPassword"];
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, customerIdUpdateNotificaitonAPI);
+                request.Headers.Add("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(UserNameAndPassword)));
+                var json = JsonConvert.SerializeObject(customerIdUpdateNotificaitonRequest);
+                request.Content = new StringContent(json, Encoding.UTF8, "application/json");
+                serviceResponse = Task.Run(() => client.SendAsync(request)).Result;
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("PACI-ustomerIdUpdateNotificaiton", " ex: " + ex + "," + "msisdn=" + customerIdUpdateNotificaitonRequest.msisdn);
+                return false;
+            }
+            bool isSuccess = serviceResponse.StatusCode == System.Net.HttpStatusCode.OK;
+            if (!isSuccess)
+                LP.WSC.Core.Logs.Logs.IntegrationError("PACI-ustomerIdUpdateNotificaiton", "StatusCode" + serviceResponse.StatusCode + "," + "msisdn=" + customerIdUpdateNotificaitonRequest.msisdn);
+            return isSuccess;
         }
 
     }

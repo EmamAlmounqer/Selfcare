@@ -1095,7 +1095,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     return paymentonetimeresults;
                                 }
                             }
-                            catch(Exception ex)
+                            catch (Exception ex)
                             {
 
                             }
@@ -1211,7 +1211,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     return paymentonetimeresults;
                                 }
                             }
-                            catch (Exception ex )
+                            catch (Exception ex)
                             {
 
                             }
@@ -1465,6 +1465,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     //    Results.DenominationsTopUp.Add(OneOffDenomination);
                     //}
                 }
+                Results.DenominationsAutoTopUp = Results.DenominationsAutoTopUp.OrderBy(x => x.Value).ToList();
+                Results.DenominationsTopUp = Results.DenominationsTopUp.OrderBy(x => x.Value).ToList();
 
                 //Results.Add(AutoTopUpList);
                 //Results.Add(OneOffTopUp);

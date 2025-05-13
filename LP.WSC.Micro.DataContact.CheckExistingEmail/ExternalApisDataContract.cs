@@ -7,6 +7,14 @@ using System.Runtime.Serialization;
 
 namespace LP.WSC.Micro.DataContact.ExternalApis
 {
+
+    [Serializable]
+    [DataContract]
+    public class IsprimaryResult : ReturnResponse
+    {
+        [DataMember]
+        public bool IsPrimary { get; set; }
+    }
     [Serializable]
     [DataContract]
     public class VanityDetail
@@ -45,10 +53,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public int Id { set; get; }
-        
+
         [DataMember]
         public int Value { set; get; }
-        
+
         [DataMember]
         public string Brand { set; get; }
 
@@ -263,13 +271,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public int Count { get; set; }
     }
 
-    [Serializable]
-    [DataContract]
-    public class IsprimaryResult : ReturnResponse
-    {
-        [DataMember]
-        public bool? Isprimary { get; set; }
-    }
+  
 
     [Serializable]
     [DataContract]
@@ -1482,7 +1484,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public int Age { get; set; }
     }
-    
+
     [Serializable]
     [DataContract]
     public class CustomerPromoCodes
@@ -2754,5 +2756,16 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string Email { get; set; }
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class GetReservedNumberByCivilIDResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<string> reservedNumbers { set; get; }
+
+    }
+
 }
 

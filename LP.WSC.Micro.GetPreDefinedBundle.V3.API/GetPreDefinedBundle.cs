@@ -8,6 +8,7 @@ using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
 using System.Configuration;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.Utilites;
+using System.Web.Mvc;
 
 namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 {
@@ -18,6 +19,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
         private string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");
         private decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATAmount"]);
         private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
+        private readonly bool _disablePromoForLaterChecking = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["DisablePromoForLaterChecking"]);
         //private string _PlanCode = ConfigurationManager.AppSettings.Get("PlanCode");
         //private bool AllowPlanCodeChange = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("AllowPlanCodeChange"));
         private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
@@ -329,7 +331,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == NumberDetails.ID);
                                 ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == NumberDetails.ID).ToList();
                                 BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && x.BookedNumberID == NumberDetails.ID && x.IsReserved == true).ToList();
-                                if ((ApplayedOffer != null && ApplayedOffer.Count > 0) /*|| BTLPromotion != null && BTLPromotion.Count > 1*/)
+                                if ((ApplayedOffer != null && ApplayedOffer.Count > 0)/* || BTLPromotion != null && BTLPromotion.Count > 1*/ && (_disablePromoForLaterChecking || (BTLPromotion != null && BTLPromotion.Count > 1)))
                                 {
                                     if (ApplayedOffer != null && ApplayedOffer.Count > 0)
                                     {
@@ -416,6 +418,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId).ToList();
                                 BTLPromotion = db.PromoForLater.Where(x => x.RegID == regId && x.IsReserved == true).ToList();
                                 if (ApplayedOffer != null && ApplayedOffer.Count > 0 /*|| BTLPromotion != null && BTLPromotion.Count > 0*/)
+                                //if ((ApplayedOffer != null && ApplayedOffer.Count > 0)/* || BTLPromotion != null && BTLPromotion.Count > 1*/ && (_disablePromoForLaterChecking || (BTLPromotion != null && BTLPromotion.Count > 1)))
                                 {
                                     if (ApplayedOffer != null && ApplayedOffer.Count > 0)
                                     {
@@ -500,6 +503,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                         }
                         else
                         {
+                            Dictionary<string, string> Filter = new Dictionary<string, string>();
+                            Filter["IsChild"] = "true";
                             List<PromotionRequest> Promotions = new List<PromotionRequest>();
                             List<CustomersOffers> ApplayedOffer = null;
                             List<PromoForLater> BTLPromotion = null;
@@ -558,6 +563,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 }
                             }
                             if (ApplayedOffer != null && ApplayedOffer.Count > 0 /*|| (BTLPromotion != null && BTLPromotion.Count > 0)*/)
+                           // if ((ApplayedOffer != null && ApplayedOffer.Count > 0)/* || BTLPromotion != null && BTLPromotion.Count > 1*/ && (_disablePromoForLaterChecking || (BTLPromotion != null && BTLPromotion.Count > 1)))
                             {
                                 if (ApplayedOffer != null && ApplayedOffer.Count > 0)
                                 {
@@ -618,14 +624,14 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 //        }
                                 //    }
                                 //}
+        
 
-
-                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions /*Promotion = new PromotionRequest { PromotionId = OfferDetails.PromotionId, PluginCode = OfferDetails.PluginCode, PromotionDetails = _PromotionDetails }*/ }, out resultCode);
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions, Filters = Filter  /*Promotion = new PromotionRequest { PromotionId = OfferDetails.PromotionId, PluginCode = OfferDetails.PluginCode, PromotionDetails = _PromotionDetails }*/ }, out resultCode);
                                 responseCode1 = resultCode.ErrorCode;
                             }
                             else
                             {
-                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotion = null }, out resultCode);
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotion = null, Filters = Filter }, out resultCode);
                                 responseCode1 = resultCode.ErrorCode;
                             }
                         }

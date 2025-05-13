@@ -26,6 +26,20 @@ namespace LP.WSC.Micro.DataContract.PACI
 
     [Serializable]
     [DataContract]
+    public class CheckExpiryDateResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool DisplayWidget { set; get; }
+        [DataMember]
+        public DateTime? ExpiryDate { set; get; }
+        [DataMember]
+        public int? RemainingDays { set; get; }
+        [DataMember]
+        public string IdType { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
     public class StatusPACIResponse : ReturnResponse
     {
         [DataMember]
@@ -43,7 +57,9 @@ namespace LP.WSC.Micro.DataContract.PACI
         [EnumMember]
         Failed = 2,
         [EnumMember]
-        Success = 3
+        Success = 3,
+        [EnumMember]
+        Mismatch = 4
     }
 
     [DataContract]
@@ -216,6 +232,23 @@ namespace LP.WSC.Micro.DataContract.PACI
     {
         public string Method { get; set; }
         public string CardType { get; set; }
+    }
+
+
+    [DataContract]
+    public class CustomerIdUpdateNotificaitonRequest
+    {
+        [DataMember] public int crmContactId { get; set; }
+        [DataMember] public DealerInfo dealerInfo { get; set; }
+        [DataMember] public string msisdn { get; set; }
+    }
+
+    public class DealerInfo
+    {
+        public string channel { get; set; }
+        public string dealerCode { get; set; }
+        public string language { get; set; }
+        public string sessionToken { get; set; }
     }
 
 }

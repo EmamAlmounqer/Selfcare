@@ -3048,6 +3048,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7299")]
         BalanceNotEnough,
 
+        [Description("MNP OTP Expired")]
+        [WSCEnumAttribute("-7300")]
+        MNPOTPExpired,
+
         [Description("Customer ID Not Eligible for Postpaid plan.")]
         [WSCEnumAttribute("-7300")]
         CustomerIDNotEligibleforPostpaidplan,

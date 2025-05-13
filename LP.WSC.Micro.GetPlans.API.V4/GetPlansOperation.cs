@@ -8,6 +8,8 @@ using LP.WSC.Micro.DataContract.GetPlans;
 using LP.WSC.Core.PlanServices;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.DataAccess;
+using LP.WSC.Core.Utilites;
+using System.Configuration;
 
 namespace LP.WSC.Micro.GetPlans.API
 {
@@ -307,5 +309,75 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
             }
         }
+
+
+        public RetryRenewal UpdateNA()
+        {
+            RetryRenewal Response = new RetryRenewal();
+            using (WSCEntities db = new WSCEntities())
+            {
+                var bookedNumbers = db.Booked_Numbers.Where(x => x.ReservationStatus == 3 && x.BookingStatus == 1).ToList().Take(10);
+                UserIdentity userIdentity = null;
+                foreach (var book in bookedNumbers)
+                {
+                    userIdentity = new UserIdentity();
+                    userIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == book.RegId);
+                    if (userIdentity != null)
+                    {
+                        Random random = new Random();
+                        TimeSpan start = TimeSpan.FromHours(10);
+                        TimeSpan end = TimeSpan.FromHours(21);
+                        int maxMinutes = (int)((end - start).TotalMinutes);
+                        int minutes = random.Next(maxMinutes);
+                        TimeSpan oTimeSpan = start.Add(TimeSpan.FromMinutes(minutes));
+
+                        string subscriptionType = String.Empty;
+                        string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(book.BookedNumber, out subscriptionType);
+                        string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+                        if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                        {
+                            List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+                            List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+                            string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
+                            if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            {
+                                subscriptionType = NotificationBrandFriendi;
+                            }
+                            else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            {
+                                subscriptionType = NotificationBrandVirgin;
+                            }
+
+                        }
+                        else
+                        {
+                            subscriptionType = NotificationBrandVirgin;
+                        }
+                        var SendInDayes = ConfigurationManager.AppSettings["SendInDayes"]?.Split(',').ToList();
+                        NotificationEngine notification = new NotificationEngine();
+                        foreach (string Days in SendInDayes)
+                        {
+                            System.Threading.Thread.Sleep(100);
+                            int NoOfDays = Convert.ToInt16(Days);
+                            string date = Convert.ToDateTime(userIdentity.ExpiryDate).AddDays(-NoOfDays).Add(oTimeSpan).ToWSCFormat(true);
+                            date = date.Remove(date.Length - 1);
+                            List<EventParam> parameterList = new List<EventParam>
+                                            {
+                                                new EventParam() { Name = "scheduledDate", Value =date },
+                                                new EventParam() { Name = "ExpiryDate", Value =Convert.ToDateTime(userIdentity.ExpiryDate).ToString("dd-MM-yyyy") },
+                                                new EventParam() { Name = "IDNumber", Value =userIdentity.IDNumber},
+                                                new EventParam() { Name = "MSISDN", Value = book.BookedNumber}
+                                            };
+                            notification.CallNotification("Identity/Update", book.BookedNumber, new PostEventData() { EventParam = parameterList }, Days, subscriptionType).GetAwaiter().GetResult();
+                        }
+                    }
+                }
+
+            }
+
+            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Response;
+        }
+
     }
 }

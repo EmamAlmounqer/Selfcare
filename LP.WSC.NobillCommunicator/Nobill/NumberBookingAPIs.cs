@@ -144,6 +144,4 @@ namespace LP.WSC.NobillCommunicator
         }
     }
 
-
-  
 }

@@ -750,6 +750,7 @@ namespace LP.WSC.Micro.Login.API.V2
                     case SocialMediaType.Apple:
                         var Apple_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Apple);
                         SocialLoginResult = Apple.GetUserInfo(token, Apple_Provider.ApplicationId, Apple_Provider.SecretId);
+                        LP.WSC.Core.Logs.Logs.IntegrationError(SocialLoginResult != null? SocialLoginResult.name : "", "");
                         break;
                     case SocialMediaType.Twitter:
                         var Twitter_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Twitter);

@@ -86,19 +86,21 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2.Controllers
                 {
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
-                    if(returnParam.Response.ErrorMessage == "")
+                    if (returnParam.Response.ErrorMessage == "")
                     {
                         faildresponse.ErrorMessage = returnParam.Response.SuccessMessage;
                     }
-                    else {
+                    else
+                    {
                         faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     }
-                   
+
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }
             }
         }
+
         /// <summary>
         /// to get user flow status
         /// </summary>

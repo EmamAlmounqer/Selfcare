@@ -8,6 +8,7 @@ using LP.WSC.DataAccess;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Micro.DataContract.HomeNotifications;
 using System.Configuration;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.HomeNotifications.API
 {
@@ -297,7 +298,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
             }
         }
 
-        public booleanResult PushOTP(string MSISDN, int MonitoredProcessID)
+        public booleanResult PushOTP(string MSISDN, int MonitoredProcessID, string ServicesIDs)
         {
 
             booleanResult Result = new booleanResult();
@@ -313,8 +314,6 @@ namespace LP.WSC.Micro.HomeNotifications.API
                         return Result;
 
                     }
-
-
                     MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                     NotificationEngine notification = new NotificationEngine();
                     var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3);
@@ -344,7 +343,6 @@ namespace LP.WSC.Micro.HomeNotifications.API
                     }
                     else
                         subscriptionType = Brand;
-
                     #endregion
                     string verficationCode = string.Empty;
                     if (MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ActivationOTP || oBooked_Numbers == null || (oBooked_Numbers != null && Brand.ToLower() == "friendi" && MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.login))
@@ -396,6 +394,53 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                                 new EventParam() { Name = "ExpiryInMin", Value =OTPExpiryInMin},
                                                 new EventParam() { Name = "Code", Value =verficationCode},
                                             };
+
+                    if (!string.IsNullOrEmpty(ServicesIDs))
+                    {
+
+                        using (POPlanServices client = new POPlanServices())
+                        {
+                            List<int> ListIDs = ServicesIDs.ToIntegerList();
+                            if (MonitoredProcess.ValidateSubscription)
+                            {
+                                ResultCode resultCode;
+                                CustomerSubscriptionInfo _customerSubscriptionInfo = new CustomerSubscriptionInfo();
+                                List<LP.WSC.Core.POPlanServices.CustomerService> ListOfCustomerServices = new List<LP.WSC.Core.POPlanServices.CustomerService>();
+                                _customerSubscriptionInfo = client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                                ListOfCustomerServices = _customerSubscriptionInfo.CustomerServices.Where(x => ListIDs.Contains(x.CurrentServiceID)).ToList<CustomerService>();
+                                if (ListOfCustomerServices != null && ListOfCustomerServices.Count > 0)
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.CustomerPlanHasActivePlan].Result;
+                                    return Result;
+                                }
+                            }
+
+
+                            ResultCode ResultCode;
+                            var AvailableService = client.GetServices(new ServiceRequest { ServiceIds = ListIDs, ProductCode = 0 }, out ResultCode);
+                            //string service_name = "";
+                            string Services = "";
+                            decimal Price = 0;
+                            int Validity = 0;
+                            foreach (var item in AvailableService)
+                            {
+                                if (item.ChargingType != eServiceChargingType.PAYG)
+                                {
+                                    Services = !string.IsNullOrEmpty(item.NotificationName) ? item.NotificationName + "," + Services : item.Name + "," + Services;
+                                    Price = Price + item.Cost;
+                                    if (item.AccurateDurationInDays > Validity)
+                                        Validity = Convert.ToInt16(item.AccurateDurationInDays);
+                                }
+                            }
+                            if (AvailableService != null && AvailableService.Count > 0)
+                            {
+                                //parameterList.Add(new EventParam() { Name = "service_name", Value = service_name });
+                                parameterList.Add(new EventParam() { Name = "Services", Value = Services.TrimEnd(',') });
+                                parameterList.Add(new EventParam() { Name = "Price", Value = Price.ToString() });
+                                parameterList.Add(new EventParam() { Name = "Validity", Value = Validity.ToString() });
+                            }
+                        }
+                    }
                     notification.CallNotification(MonitoredProcess.ProcessDescription + "/OTP", MSISDN, new PostEventData() { EventParam = parameterList }, "8", subscriptionType, "").GetAwaiter().GetResult();
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;

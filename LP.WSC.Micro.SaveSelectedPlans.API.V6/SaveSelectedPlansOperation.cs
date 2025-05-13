@@ -201,9 +201,26 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 {
                                     donorID = donor.DonorId.ToString();
                                 }
+                                string OTP = "";
+                                using (WSCEntities db = new WSCEntities())
+                                {
+
+                                    Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == RegID && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                    if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
+                                    {
+                                        OTP = ExistVerification.Code;
+                                    }
+                                    else
+                                    {
+                                        Response.Response = (new ValidationMsg())[ResponseCode.MNPOTPExpired].Result;
+                                        return Response;
+                                    }
+                                }
 
 
-                                eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+
+
+                                eNETAccountVerificationResponse accountVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString(), OTP = OTP });
 
                                 if (accountVerification.MobileType == "PostPaid")
                                 {

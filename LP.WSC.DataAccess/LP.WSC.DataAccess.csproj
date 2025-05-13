@@ -353,6 +353,9 @@
     <Compile Include="CustomerIdUpdate.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CustomerMigrationDetails.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="CustomerPreferencesLogs.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -459,9 +462,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="FulfillmentPreRequisites.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Genders.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="GetAdjustmentDetails_Result.cs">
@@ -599,9 +599,6 @@
     <Compile Include="LostSIMsLogs.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="MaritalStatuses.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="MessagesTemplates.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -678,9 +675,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="OperationType.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="OTP.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="OTPMonitoredProcess.cs">
@@ -802,6 +796,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Province_BackUp.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="qaffa_CRM.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="RechargServicestatus.cs">

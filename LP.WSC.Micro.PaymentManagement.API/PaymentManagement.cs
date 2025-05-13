@@ -335,7 +335,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                             {
                                 var user = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId);
                                 var CustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == servicepayment.RegId);
-                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == CustomerAgeRange.SubRegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial ) && x.BookingStatus == 0);
+                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == CustomerAgeRange.SubRegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0);
 
                                 if (number != null)
                                 {
@@ -356,7 +356,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                                                     if (amount > 0)
                                                     {
 
-                                                       string MSISDNWithoutCountry = number.BookedNumber;
+                                                        string MSISDNWithoutCountry = number.BookedNumber;
 
                                                         if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
                                                         {
@@ -366,19 +366,12 @@ namespace LP.WSC.Micro.PaymentManagement.API
                                                         List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
                                                         var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
 
-                                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
-                                                        if (accountVerification.MobileType == "PostPaid")
-                                                        {
-                                                            if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
-                                                                accountVerification.CurrentBalance = 0;
 
-                                                            if (accountVerification.CurrentBalance > 0)
-                                                            {
-                                                                string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
-                                                                if (!string.IsNullOrEmpty(transactionId))
-                                                                    eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
-                                                            }
-                                                        }
+                                                        string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                        if (!string.IsNullOrEmpty(transactionId))
+                                                            eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+
+
 
                                                     }
 
@@ -439,7 +432,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                             db.SaveChanges();
                         }
 
-                     
+
                     }
                 }
                 responseCode = 0;

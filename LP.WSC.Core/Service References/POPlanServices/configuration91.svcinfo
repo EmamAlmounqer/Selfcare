@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<<<<<<< HEAD
 <SavedWcfConfigurationInformation xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Version="9.1" CheckSum="Qt5oo+LMbJ8hMg6xFXizLIo3+LzWLN6XKwkeASf5LSs=">
+=======
+<SavedWcfConfigurationInformation xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Version="9.1" CheckSum="ax/xtNvGqIktVh4Cg8TuLHnVyZD5ytNL0sUdieSM3cM=">
+>>>>>>> OldMaster
   <bindingConfigurations>
     <bindingConfiguration bindingType="wsHttpBinding" name="WSHttpBinding_IPlanService4">
       <properties>
@@ -127,10 +131,17 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
+<<<<<<< HEAD
     <endpoint name="WSHttpBinding_IPlanService4" contract="POPlanServices.IPlanService" bindingType="wsHttpBinding" address="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc" bindingConfiguration="WSHttpBinding_IPlanService4">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue>http://10.4.25.38/Virgin.SRE.Services/PlanService.svc</serializedValue>
+=======
+    <endpoint name="WSHttpBinding_IPlanService4" contract="POPlanServices.IPlanService" bindingType="wsHttpBinding" address="http://10.7.224.53/Virgin.SRE.Services/PlanService.svc" bindingConfiguration="WSHttpBinding_IPlanService4">
+      <properties>
+        <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+          <serializedValue>http://10.7.224.53/Virgin.SRE.Services/PlanService.svc</serializedValue>
+>>>>>>> OldMaster
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

@@ -111,7 +111,7 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
 
         [DataMember]
         public string DestinatonNumber { get; set; }
-        
+
 
 
 
@@ -139,11 +139,11 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
     }
 
 
-  
+
 
     [Serializable]
     [DataContract]
-    public class availablePacks 
+    public class availablePacks
     {
         [DataMember]
         public string ID { set; get; }
@@ -229,6 +229,8 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
         public int Ordinal { set; get; }
         [DataMember]
         public double ValidityInDays { set; get; }
+        [DataMember]
+        public int PlanValidity { set; get; }
         [DataMember]
         public List<string> Countries { set; get; }
         [DataMember]

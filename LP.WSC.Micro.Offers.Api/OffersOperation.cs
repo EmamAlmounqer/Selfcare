@@ -653,7 +653,8 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.IsEligible = true;
                                 if (oPromotionDetails?.PromotionBenefit != null)
                                     oNewOffer.OfferType = oPromotionDetails.PromotionBenefit.PromotionDTO.Type;//promoDetails.PromoType.TypeDescription;
-                                oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
+                                oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ? false : true;
+                             //****************
                                 oNewOffer.GroupName = null;
                                 if (promoDetails.PromoID == 29)
                                 {
@@ -760,7 +761,8 @@ namespace LP.WSC.Micro.Offers.Api
                                     oNewOffer.IsEligible = true;
                                     if (oPromotionDetails != null)
                                         oNewOffer.OfferType = oPromotionDetails.PromotionBenefit.PromotionDTO.Type;//promoDetails.PromoType.TypeDescription;
-                                    oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
+                                    oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ? false : true;
+                                    //oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
                                     oNewOffer.GroupName = null;
                                     if (extraprom.PromoID == 29)
                                     {

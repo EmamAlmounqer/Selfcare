@@ -19,6 +19,10 @@ namespace LP.WSC.Micro.DataContract.Cart
         [DataMember]
         public double OutstandingAmount { set; get; }
         [DataMember]
+        public double MNPServiceCharge { set; get; }
+        [DataMember]
+        public string MNPOperatorName { set; get; }
+        [DataMember]
         public int PlanCommitmentPeriod { set; get; }
         [DataMember]
         public bool EnablePayLater { set; get; }

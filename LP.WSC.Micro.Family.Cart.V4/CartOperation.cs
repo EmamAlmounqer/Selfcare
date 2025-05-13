@@ -279,31 +279,21 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                         {
                                             donorID = donor.DonorId.ToString();
                                         }
+                                        string OTP = "";
 
 
-                                        //string donorID;
-                                        //List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                        //eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.SimCards.FirstOrDefault().MSISDN[3].ToString()]);
-                                        //MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDNWithoutCountry });
-                                        if (broadcast.recipientId != null)
+                                        Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == FatherRegidInt && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                        if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
                                         {
-                                            donorID = broadcast.recipientId;
-                                            string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
-                                            var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
-                                            Dictionary<string, string> mapDict = new Dictionary<string, string>();
-                                            foreach (var item in mappingList)
-                                            {
-                                                mapDict.Add(item[0], item[1]);
-                                            }
-                                            donorID = mapDict[donorID];
-                                            donor = donorsList.FirstOrDefault(x => x.DonorId == Convert.ToInt16(donorID));
+                                            OTP = ExistVerification.Code;
                                         }
                                         else
                                         {
-                                            donorID = donor.DonorId.ToString();
+                                            Response.Response = (new ValidationMsg())[ResponseCode.MNPOTPExpired].Result;
+                                            return Response;
                                         }
 
-                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donorID.ToString() });
+                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donor.DonorId.ToString(), OTP = OTP });
 
                                         if (accountVerification.MobileType == "PostPaid")
                                         {
@@ -325,6 +315,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                         }
                                     }
                                 }
+
                             }
                         }
 

@@ -51,15 +51,11 @@
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\External\Dlls\EntityFramework.dll</HintPath>
+      <HintPath>..\..\..\BK_1\selfcare\selfcare\External\Dlls\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\External\Dlls\EntityFramework.SqlServer.dll</HintPath>
-    </Reference>
-    <Reference Include="LP.PaymentManagement.DataContracts, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\External\Dlls\LP.PaymentManagement.DataContracts.dll</HintPath>
+      <HintPath>..\..\..\BK_1\selfcare\selfcare\External\Dlls\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.AI.Agent.Intercept, Version=1.2.0.1011, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.1.2.0\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
@@ -176,6 +172,10 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.ConfirmDelivery.API\LP.WSC.Micro.NBO.ConfirmDelivery.API.csproj">
       <Project>{7337e429-add9-4a12-832b-701517674479}</Project>
       <Name>LP.WSC.Micro.NBO.ConfirmDelivery.API</Name>
@@ -187,6 +187,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.PaymentManagement\LP.WSC.Micro.DataContract.PaymentManagement.csproj">
       <Project>{810f1d69-2065-464a-aff1-dfeda1455ae9}</Project>
       <Name>LP.WSC.Micro.DataContract.PaymentManagement</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.Family.PaymentManagement.API\LP.WSC.Micro.PaymentManagement.API.csproj">
+      <Project>{F0F3C0F6-EBF4-40A8-A39A-226E652F2BC2}</Project>
+      <Name>LP.WSC.Micro.PaymentManagement.API</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.NBO.CommitReservation\LP.WSC.Micro.NBO.CommitReservation.csproj">
       <Project>{e05ff71b-e269-415a-aba6-e0ce49a8a5a2}</Project>

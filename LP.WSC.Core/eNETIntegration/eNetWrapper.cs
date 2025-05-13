@@ -202,5 +202,37 @@ namespace LP.WSC.Core.eNETIntegration
             }
             return accountTransactionResponse;
         }
+
+
+        public static eNETAccountVerificationResponse OutStanding(eNETAccountVerificationRequest eNETAccount)
+        {
+            eNETAccountVerificationResponse accountVerificationResponse = new eNETAccountVerificationResponse();
+            HttpClient client = new HttpClient();
+            try
+            {
+                string url = _baseAddress + string.Format("v1/Account/OutStanding?msisdn={0}&donorId={1}&OTP={2}", eNETAccount.MSISDN, eNETAccount.DonorId, eNETAccount.OTP);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.GetAsync(url)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    accountVerificationResponse = JsonConvert.DeserializeObject<eNETAccountVerificationResponse>(result);
+                }
+                else
+                {
+                    //PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.eNET, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_OutgoingintlPAYG, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("eNET-OutStanding", "StatusCode: " + response.StatusCode);
+                }
+            }
+            catch (Exception ex)
+            {
+                //PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_OutgoingintlPAYG, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("eNET-OutStanding", "ex: " + ex);
+            }
+            return accountVerificationResponse;
+        }
+
     }
 }

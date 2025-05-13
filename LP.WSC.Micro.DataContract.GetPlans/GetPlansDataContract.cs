@@ -126,13 +126,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string simType { get; set; }
 
         [DataMember]
-        public int PlanValidity { get; set; }
+        public int PlanValidity { get; set; }    
         [DataMember]
-        public string ExtendedValidityDate
-        {
-            get; set;
-        }
-
+        public string ExtendedValidityDate { get; set; }
     }
     [Serializable]
     [DataContract]

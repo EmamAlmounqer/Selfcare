@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<<<<<<< HEAD
   <xs:import schemaLocation="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+=======
+  <xs:import schemaLocation="http://10.7.224.53/Virgin.SRE.Services/PlanService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+>>>>>>> OldMaster
   <xs:complexType name="ResultCode">
     <xs:sequence>
       <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
@@ -742,6 +746,7 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+<<<<<<< HEAD
       <xs:enumeration value="CustomerProductDoesNotAllowToGetSharedPlan">
         <xs:annotation>
           <xs:appinfo>
@@ -756,6 +761,8 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+=======
+>>>>>>> OldMaster
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="BizErrorCodes" nillable="true" type="tns:BizErrorCodes" />

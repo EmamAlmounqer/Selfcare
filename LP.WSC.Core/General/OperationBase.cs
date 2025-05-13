@@ -104,14 +104,14 @@ namespace LP.WSC.Core.General
                                         methodName = eTransactionTypes.RetryRenewal.ToString().ToLower();
                                     }
                                 }
-                                SCMethods sCMethods = db.SCMethods.FirstOrDefault(x => x.MethodName.ToLower() == methodName);
-                                if (sCMethods != null)
-                                {
-                                    if (product.ProcessRestriction.Any(x => x.ToLower() == sCMethods.POFunctionKey))
-                                    {
-                                        return true;
-                                    }
-                                }
+                                //SCMethods sCMethods = db.SCMethods.FirstOrDefault(x => x.MethodName.ToLower() == methodName);
+                                //if (sCMethods != null)
+                                //{
+                                //    if (product.ProcessRestriction.Any(x => x.ToLower() == sCMethods.POFunctionKey))
+                                //    {
+                                //        return true;
+                                //    }
+                                //}
                             }
                         }
                     }

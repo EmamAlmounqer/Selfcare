@@ -25,6 +25,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static string _summaryAPIURL = ConfigurationManager.AppSettings["SummaryAPIURL"];
         private bool IsITGMAConnection = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsITGMAConnection") ?? "false");
+        private static bool IsOutStandingOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["IsOutStandingOTP"] ?? "false");
 
         public SaveSelectedPlanResponse SaveSelectedPlans(string selectedSubscriptionTypeIDs, string PromotionCodes)
         {
@@ -141,7 +142,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
 
         //}
-       
+
         public ConfirmationResponse Confirmation(bool isIncludePromotion)
         {
 
@@ -301,29 +302,65 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 {
                                     donorID = donor.DonorId.ToString();
                                 }
-
-
-                                eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
-
-                                if (accountVerification.MobileType == "PostPaid")
+                                string OTP = "";
+                                if (IsOutStandingOTP)
                                 {
+                                    using (WSCEntities db = new WSCEntities())
+                                    {
+                                        Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == RegID && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                        if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
+                                        {
+                                            OTP = ExistVerification.Code;
+                                        }
+                                        else
+                                        {
+                                            Response.Response = (new ValidationMsg())[ResponseCode.MNPOTPExpired].Result;
+                                            return Response;
+                                        }
+                                    }
+                                }
+                                if (!string.IsNullOrEmpty(OTP) && IsOutStandingOTP)
+                                {
+                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString(), OTP = OTP });
                                     Response.OutstandingAmount = accountVerification.CurrentBalance;
+                                    Response.MNPServiceCharge = accountVerification.ServiceCharge;
+                                    Response.MNPOperatorName = accountVerification.Company;
                                     if (Response.OutstandingAmount < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
                                         Response.OutstandingAmount = 0;
 
                                     if (!Response.IsNumberPaid)
                                     {
-                                        Response.TotalAmountVatExcluded += (decimal)Response.OutstandingAmount;
-                                        Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                        Response.TotalAmountVatIncluded += Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
+                                        Response.TotalAmountVatExcluded += (decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge;
+                                        Response.VATAmount = Math.Ceiling(((((decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                        Response.TotalAmountVatIncluded += Math.Ceiling(((decimal)Response.OutstandingAmount + +(decimal)Response.MNPServiceCharge + Response.VATAmount) * multiplier) / multiplier;
+                                        Response.TotalOriginalAmountVatExcluded += (decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge;
+                                        Response.TotalOriginalAmountVatIncluded = Math.Ceiling((Response.TotalOriginalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
+                                    }
+
+                                }
+                                else if (!IsOutStandingOTP)
+                                {
+                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+                                    Response.OutstandingAmount = accountVerification.CurrentBalance;
+                                    Response.MNPServiceCharge = accountVerification.ServiceCharge;
+                                    Response.MNPOperatorName = accountVerification.Company;
+                                    if (Response.OutstandingAmount < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                        Response.OutstandingAmount = 0;
+
+                                    if (!Response.IsNumberPaid)
+                                    {
+                                        Response.TotalAmountVatExcluded += (decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge;
+                                        Response.VATAmount = Math.Ceiling(((((decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                        Response.TotalAmountVatIncluded += Math.Ceiling(((decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge + Response.VATAmount) * multiplier) / multiplier;
+                                        Response.TotalOriginalAmountVatExcluded += (decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge;
+                                        Response.TotalOriginalAmountVatIncluded = Math.Ceiling((Response.TotalOriginalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
                                     }
                                 }
                             }
                         }
                     }
+
                 }
-
-
 
                 using (POPlanServices client = new POPlanServices())
                 {
@@ -339,14 +376,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                     }
                 }
-
-
-
-
-
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
             }
+
             else if (responseCode == -1)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Nosavedplanforthisuser].Result;
@@ -362,8 +395,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                 return Response;
             }
-
-
         }
 
         private SummaryResult GetSummary()
@@ -842,7 +873,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                                         Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
                                                         promotionDetails.Add("ReferrerMSISDN", generatorCustomer.BookedNumber);
                                                         promotionDetails.Add("PlanID", planId.ToString());
-                                                        promotionDetails.Add("PlanCode", Code);
+                                                        promotionDetails.Add("PlanCode", packCode);
                                                         PromotionService.PromotionBenefit EvaluatePromotion = new PromotionService.PromotionBenefit();
                                                         try
                                                         {
@@ -1228,7 +1259,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
 
 
-        public DataContract.SaveSelectedPlansV3.booleanResult UpdateAutoRenewStatus(string MSISDN,string SubscriptionId, bool IsEnable)
+        public DataContract.SaveSelectedPlansV3.booleanResult UpdateAutoRenewStatus(string MSISDN, string SubscriptionId, bool IsEnable)
         {
             DataContract.SaveSelectedPlansV3.booleanResult Response = new DataContract.SaveSelectedPlansV3.booleanResult();
             Core.POPlanServices.ResultCode resultCode;
@@ -1260,7 +1291,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 if (bookedNumber != null)
                 {
                     POPlanServices client = new POPlanServices();
-                    client.ManageSubscription(new ManageSubscriptionRequest() { MSISDN = MSISDN, SubscriptionAction = IsEnable ? eSubscriptionAction.CancelScheduled : eSubscriptionAction.Pause, SubscriptionID = Convert.ToInt32(SubscriptionId)}, out resultCode);
+                    client.ManageSubscription(new ManageSubscriptionRequest() { MSISDN = MSISDN, SubscriptionAction = IsEnable ? eSubscriptionAction.CancelScheduled : eSubscriptionAction.Pause, SubscriptionID = Convert.ToInt32(SubscriptionId) }, out resultCode);
                     if (resultCode.MessageDetails == LP.WSC.Core.PlanServices.ResultCodeStatus.Success.ToString())
                     {
                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

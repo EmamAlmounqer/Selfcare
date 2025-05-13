@@ -11,6 +11,7 @@ namespace LP.WSC.Core.eNETIntegration
     {
         public string MSISDN { get; set; }
         public string DonorId { get; set; }
+        public string OTP { get; set; }
     }
 
     public class eNETAccountVerificationResponse
@@ -19,6 +20,7 @@ namespace LP.WSC.Core.eNETIntegration
         public string Company { get; set; }
         public string MobileType { get; set; }
         public double CurrentBalance { get; set; }
+        public string AmountWithCharges { get; set; }
         public double MinimumAmount { get; set; }
         public double ServiceCharge { get; set; }
         public string ExpireDate { get; set; }

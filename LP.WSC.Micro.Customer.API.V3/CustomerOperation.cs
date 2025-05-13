@@ -198,7 +198,8 @@ namespace LP.WSC.Micro.Customer.API
         }
 
 
-        public UpdateLangResponse UpdateLang(string Lang)
+
+        public UpdateLangResponse UpdateLang(string Lang, string MSISDN)
         {
             UpdateLangResponse Response = new UpdateLangResponse();
             string Email = string.Empty;
@@ -211,7 +212,19 @@ namespace LP.WSC.Micro.Customer.API
                     regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                     using (WSCEntities db = new WSCEntities())
                     {
-                        Booked_Numbers primaryNumber = db.Booked_Numbers.FirstOrDefault(y => y.RegId == regId && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1);
+                        if (!string.IsNullOrEmpty(MSISDN) && !MSISDN.StartsWith(COUNTRY_CODE))
+                        {
+                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                        }
+                        Booked_Numbers primaryNumber = new Booked_Numbers();
+                        if (!string.IsNullOrEmpty(MSISDN))
+                            primaryNumber = db.Booked_Numbers.FirstOrDefault(y => y.BookedNumber == MSISDN && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1);
+                        else
+                            primaryNumber = db.Booked_Numbers.FirstOrDefault(y => y.RegId == regId && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1 && y.IsPrimary == true);
+
+                        primaryNumber.Language = Lang.ToLower();
+                        db.SaveChanges();
+
                         Registration oRegistration = db.Registration.FirstOrDefault(y => y.ID == regId && y.IsActive == true);
 
                         if (primaryNumber != null)
@@ -223,8 +236,9 @@ namespace LP.WSC.Micro.Customer.API
 
                             string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
 
-                            new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(regId, deviceId, "Login", lang: Lang)).Start();
-                            Task.Run(() => CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { contactid = oRegistration.CustomerID, LanguagePreference = Lang }));
+                            new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(regId, deviceId, primaryNumber.BookedNumber, "UpdateLang", lang: Lang)).Start();
+                            if (!string.IsNullOrEmpty(oRegistration.AccountNumber))
+                                Task.Run(() => CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { contactid = oRegistration.CustomerID, LanguagePreference = Lang }));
 
                             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Response;
@@ -250,7 +264,6 @@ namespace LP.WSC.Micro.Customer.API
                 return Response;
             }
         }
-
 
 
         public MigrationProductCodeResponse MigrationProductCode(string MSISDN)

@@ -1404,8 +1404,8 @@ namespace LP.WSC.Micro.ExternalApisV2
             GetEmailByMsisdinResponse oEmailByMsisdinResponse = new GetEmailByMsisdinResponse();
             using (WSCEntities db = new WSCEntities())
             {
-                List<Booked_Numbers> usernumber = db.Booked_Numbers.Where(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.Termination || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).OrderByDescending(x=>x.ReservationTime).ToList();
-                if (usernumber != null && ((usernumber.FirstOrDefault(x => x.ReservationStatus == 3) != null)||( usernumber.FirstOrDefault(x => x.ReservationStatus == 1 && !string.IsNullOrEmpty(x.Email) )!=null)))
+                List<Booked_Numbers> usernumber = db.Booked_Numbers.Where(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.Termination || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).OrderByDescending(x => x.ReservationTime).ToList();
+                if (usernumber != null && ((usernumber.FirstOrDefault(x => x.ReservationStatus == 3) != null) || (usernumber.FirstOrDefault(x => x.ReservationStatus == 1 && !string.IsNullOrEmpty(x.Email)) != null)))
                 {
                     oEmailByMsisdinResponse.email = usernumber.FirstOrDefault(x => x.ReservationStatus != (int)ReservationType.Termination).Email;
                     oEmailByMsisdinResponse.UID = usernumber.FirstOrDefault(x => x.ReservationStatus != (int)ReservationType.Termination).Registration.AccountNumber;
@@ -2052,7 +2052,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         try
                         {
                             //var MNPnumber = db.Booked_Numbers.FirstOrDefault(x => x.MNPReferenceId == number.ID);
-                            if (number.IsMNP )
+                            if (number.IsMNP)
                             {
                                 //number.ReservationStatus = (int)ReservationType.cancel;
                                 number.MNPStatusID = (int)eMNPStatus.Cancel;
@@ -4310,7 +4310,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 if (UserReg != null)
                 {
                     bookingnumber = db.Booked_Numbers.Where(x => x.Email == Email && x.ReservationStatus == 3 && x.BookingStatus == 0).ToList();
-                    if (bookingnumber != null)
+                    if (bookingnumber != null && bookingnumber.Any(x => x.IsPrimary))
                     {
                         FatherAccountIdResponseobj.RelativeNumbers = new List<RelativesNumbers>();
                         foreach (Booked_Numbers bookingNumber1 in bookingnumber)
@@ -4324,7 +4324,21 @@ namespace LP.WSC.Micro.ExternalApisV2
                         responseCode = 0;
                         return FatherAccountIdResponseobj;
                     }
+                    else if (bookingnumber != null && !bookingnumber.Any(x => x.IsPrimary)) {
+                        var fatherRegId = db.CustomerAgeRange.Where(x => x.SubRegId == bookingnumber.FirstOrDefault().RegId).FirstOrDefault();
+                        var fatherInfo = db.Booked_Numbers.Where(x => x.RegId == fatherRegId.MainRegId).FirstOrDefault();
+                        bookingnumber = db.Booked_Numbers.Where(x => x.Email == fatherInfo.Email && x.ReservationStatus == 3 && x.BookingStatus == 0).ToList();
+                        foreach (Booked_Numbers bookingNumber1 in bookingnumber)
+                        {
+                            RelativesNumbers relateivs = new RelativesNumbers();
+                            relateivs.number = bookingNumber1.BookedNumber;
+                            relateivs.AccountID = bookingNumber1.CRMAccountID;
+                            FatherAccountIdResponseobj.RelativeNumbers.Add(relateivs);
 
+                        }
+                        responseCode = 0;
+                        return FatherAccountIdResponseobj;
+                    }
 
                     else
                     {
@@ -4343,7 +4357,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
 
 
-        }
+        } 
 
         public booleanResult ValidateAndRegisterFamily(ValidateAndRegisterFMRequest request, out int responseCode)
         {

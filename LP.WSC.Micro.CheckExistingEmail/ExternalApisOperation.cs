@@ -323,6 +323,10 @@ namespace LP.WSC.Micro.ExternalApis
 
         public GetEmailByMsisdinResponse GetEmailByMsisdin(string MSISDN)
         {
+
+            int.Parse($"2727{"-1"}");
+
+
             GetEmailByMsisdinResponse booleanResultobj = new GetEmailByMsisdinResponse();
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;
@@ -893,6 +897,13 @@ namespace LP.WSC.Micro.ExternalApis
 
         public booleanResult HandleSRETrigger(string MSISDN, string trigertype, string triggerKey)
         {
+            List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+            List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+
+            string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
+            string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+            string NotificationBrand = NotificationBrandVirgin;
+
             booleanResult Result = new booleanResult();
             if (trigertype == TriggerType.BeforeRenew.ToString())
             {
@@ -905,6 +916,34 @@ namespace LP.WSC.Micro.ExternalApis
                     var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == 3 && p.BookingStatus == 1);
                     if (bookedNumber != null)
                     {
+                        if (!string.IsNullOrEmpty(MSISDN))
+                        {
+
+                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                            try
+                            {
+                                string Brand;
+                                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out Brand);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("GetNobillAccountNumber", " NobillAccountNo: " + NobillAccountNo + " MSISDN: " + MSISDN + " Brand: " + Brand);
+                                if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                                {
+                                    if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == Brand))
+                                    {
+                                        NotificationBrand = NotificationBrandFriendi;
+                                    }
+                                    else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == Brand))
+                                    {
+                                        NotificationBrand = NotificationBrandVirgin;
+                                    }
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("GetNobillAccountNumber", ex.Message);
+                                throw;
+                            }
+                        }
+
                         regId = (int)bookedNumber.RegId;
                         var threshold = db.Threshold.FirstOrDefault(p => p.RegId == regId);
 
@@ -926,6 +965,7 @@ namespace LP.WSC.Micro.ExternalApis
                         }
 
                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", bookedNumber.BookedNumber);
+                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("Virgin-Brand", NotificationBrand);
                         return Result;
                     }
                 }
@@ -941,6 +981,34 @@ namespace LP.WSC.Micro.ExternalApis
                     var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == 3 && p.BookingStatus == 1);
                     if (bookedNumber != null)
                     {
+
+                        if (!string.IsNullOrEmpty(MSISDN))
+                        {
+                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                            try
+                            {
+                                string Brand;
+                                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out Brand);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("GetNobillAccountNumber", " NobillAccountNo: " + NobillAccountNo + " MSISDN: " + MSISDN + " Brand: " + Brand);
+                                if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                                {
+                                    if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == Brand))
+                                    {
+                                        NotificationBrand = NotificationBrandFriendi;
+                                    }
+                                    else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == Brand))
+                                    {
+                                        NotificationBrand = NotificationBrandVirgin;
+                                    }
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("GetNobillAccountNumber", ex.Message);
+                                throw;
+                            }
+                        }
+
                         regId = (int)bookedNumber.RegId;
                         var threshold = db.Threshold.FirstOrDefault(p => p.RegId == regId);
 
@@ -960,6 +1028,7 @@ namespace LP.WSC.Micro.ExternalApis
                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", bookedNumber.BookedNumber);
                         return Result;
                     }
+
                 }
             }
             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "0");
@@ -1994,8 +2063,8 @@ namespace LP.WSC.Micro.ExternalApis
                             else
                                 BookedNumberDetails.Registration.AccountNumber = crmresponse.AccountNo;
                         }
-                       
-                       
+
+
                     }
                     else
                     {
@@ -2004,10 +2073,10 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-                  
-                        
+
+
                     BookedNumberDetails.ProductCode = ProductCode;
-                   
+
                     db.SaveChanges();
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;
@@ -2305,6 +2374,8 @@ namespace LP.WSC.Micro.ExternalApis
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
+
+
         public DenominationsResponse GetDenominations(string brand)
         {
             DenominationsResponse response = new DenominationsResponse();
@@ -2321,6 +2392,32 @@ namespace LP.WSC.Micro.ExternalApis
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
+
+        public GetReservedNumberByCivilIDResponse GetReservedNumbersByCivilID(string CivilID)
+        {
+            GetReservedNumberByCivilIDResponse response = new GetReservedNumberByCivilIDResponse();
+            response.reservedNumbers = new List<string>();
+            ExternalApis oExternalApis = new ExternalApis();
+            using (WSCEntities db = new WSCEntities())
+            {
+                int result = 0;
+                var lstUserIdentity = db.UserIdentity.Where(x => x.IDNumber == CivilID);
+                if (lstUserIdentity != null && lstUserIdentity.Count() > 0)
+                {
+                    foreach (var item in lstUserIdentity)
+                    {
+                        var BookedNumbers = oExternalApis.GetMainUserBookedNumbers(item.Registration.Email, out result);
+                        List<string> reservedNumbers = BookedNumbers.Select(x => x.MSISDN).ToList();
+                        response.reservedNumbers.AddRange(reservedNumbers);
+                    }
+                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                else
+                    response.Response = (new ValidationMsg())[ResponseCode.InvalidIdentity].Result;
+            }
+            return response;
+        }
+
     }
 }
 

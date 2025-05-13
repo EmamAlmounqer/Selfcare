@@ -8,13 +8,8 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.General;
-using System.Runtime.Caching;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
-using LP.WSC.Core;
-using System.ServiceModel;
-using System.Runtime.Remoting.Messaging;
 using LP.WSC.Core.POPlanServices;
-using LP.WSC.Core.ExternalProductAPIs;
 using RestSharp;
 using Newtonsoft.Json;
 using System.Configuration;
@@ -89,7 +84,10 @@ namespace LP.WSC.Micro.Family.V2
                 {
                     regId = RegidByEmail.ID;
                 }
-                bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.ProductCode == ((int)DataContract.FamilydProcesses.FamilyNewEmail).ToString());
+                POPlanServices POClient = new POPlanServices();
+                var POFamilyProdact = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
+                var codelst = POFamilyProdact.Select(x => Convert.ToString(x.ProductCode)).ToList();
+                bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && codelst.Contains(x.ProductCode)).ToList().Count() > 0 ? true : false;
                 if (CheckForActiveNumberIfTheEmailForChild == false)
                 {
 
@@ -459,7 +457,7 @@ namespace LP.WSC.Micro.Family.V2
 
         private int Reserve(string MSISDN, Registration registration, string Email, string process, string lang, WSCEntities db, bool isUserHaveEmail, out string _bookingCode, out string ReservationDate, bool IsRandomNumber = false)
         {
-
+            lang = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
 
             int responseCode = -1;
             string ProductsCategory = null;
@@ -581,7 +579,7 @@ namespace LP.WSC.Micro.Family.V2
                 booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
                 booked_numbers.VanityLevelId = vanityDetails == null ? 0 : vanityDetails.Id /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
                 booked_numbers.Language = lang;
-                booked_numbers.ProductCode = !string.IsNullOrEmpty(childCode) ? childCode : initialCode;
+                booked_numbers.ProductCode = !string.IsNullOrEmpty(childCode) ? childCode : productcodes.FirstOrDefault();
 
                 db.Booked_Numbers.Add(booked_numbers);
 
@@ -693,7 +691,10 @@ namespace LP.WSC.Micro.Family.V2
                                     {
                                         bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
                                         if (!_redeemed)
+                                        {
                                             Customeroffer.BookedNumberId = booked_id;
+                                            db.SaveChanges();
+                                        }
                                     }
                                     else
                                     {
@@ -702,7 +703,10 @@ namespace LP.WSC.Micro.Family.V2
                                         {
                                             bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
                                             if (!_redeemed)
+                                            {
                                                 Customeroffer.BookedNumberId = booked_id;
+                                                db.SaveChanges();
+                                            }
                                         }
                                     }
 
@@ -712,7 +716,10 @@ namespace LP.WSC.Micro.Family.V2
                                     // get Booked number detais
                                     bool isNumberValed = CustomerofferNumberDetails.Any(x => x.ID == Customeroffer.BookedNumberId && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                                     if (isNumberValed)
+                                    {
                                         Customeroffer.BookedNumberId = booked_id;
+                                        db.SaveChanges();
+                                    }
                                 }
                             }
                         }
@@ -735,7 +742,7 @@ namespace LP.WSC.Micro.Family.V2
                                 List<Booked_Numbers> CustomerofferNumberDetails = db.Booked_Numbers.Where(x => LOBookedNumberID.Contains(x.ID)).ToList();
                                 foreach (var Customeroffer in Customeroffers)
                                 {
-                                    if (Customeroffer.BookedNumberId == UserPlan.BookedNumberId)
+                                    if (Customeroffer.BookedNumberId == null || Customeroffer.BookedNumberId == UserPlan.BookedNumberId)
                                     {
                                         Customeroffer.BookedNumberId = booked_id;
                                     }
@@ -858,7 +865,10 @@ namespace LP.WSC.Micro.Family.V2
                                     {
                                         bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
                                         if (!_redeemed)
+                                        {
                                             Customeroffer.BookedNumberId = booked_id;
+                                            db.SaveChanges();
+                                        }
                                     }
                                     else
                                     {
@@ -867,7 +877,10 @@ namespace LP.WSC.Micro.Family.V2
                                         {
                                             bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
                                             if (!_redeemed)
+                                            {
                                                 Customeroffer.BookedNumberId = booked_id;
+                                                db.SaveChanges();
+                                            }
                                         }
                                     }
                                 }
@@ -883,7 +896,10 @@ namespace LP.WSC.Micro.Family.V2
                                         {
                                             bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == promocode.ID);
                                             if (!_redeemed)
+                                            {
                                                 Customeroffer.BookedNumberId = booked_id;
+                                                db.SaveChanges();
+                                            }
                                         }
                                         else
                                         {
@@ -892,7 +908,10 @@ namespace LP.WSC.Micro.Family.V2
                                             {
                                                 bool _redeemed = db.RedeemedPromotion.Any(x => x.RegID == registration.ID && x.PromoCodeID == oExtraPromoCode.Id);
                                                 if (!_redeemed)
+                                                {
                                                     Customeroffer.BookedNumberId = booked_id;
+                                                    db.SaveChanges();
+                                                }
                                             }
                                         }
                                     }

@@ -16,6 +16,7 @@ using System.Configuration;
 using LP.WSC.Core.CRMIntegration;
 using ResultCode = LP.WSC.Core.POPlanServices.ResultCode;
 using LP.WSC.Micro.GetUserProfile.API.V4.PromotionService;
+using System.Web.UI.WebControls;
 
 namespace LP.WSC.Micro.GetUserProfile.API.V4
 

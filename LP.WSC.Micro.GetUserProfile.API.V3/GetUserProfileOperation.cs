@@ -14,6 +14,7 @@ using LP.WSC.Core.POPlanServices;
 using System.Collections.ObjectModel;
 using System.Configuration;
 using LP.WSC.Core.CRMIntegration;
+using System.Diagnostics;
 
 namespace LP.WSC.Micro.GetUserProfile.API.V2
 {
@@ -28,6 +29,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
         private ValidationMsg validationMsg;
         public LoginDatav2 GetUserProfile()
         {
+            Stopwatch processStopwatch = null;
             Access Acces = null;
             UserProfileDataV2 userdata = null;
             int scheduledaction = 0;

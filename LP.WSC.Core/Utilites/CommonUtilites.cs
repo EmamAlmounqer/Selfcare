@@ -104,6 +104,7 @@ namespace LP.WSC.Core.Utilites
         private static int ImageWidth = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageWidth"));
         private static int ImageHeight = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageHeight"));
 
+        private static bool DislableMNPOTPValidation = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["DislableMNPOTPValidation"] ?? "false");
 
         //private string UPCOMING = DeliveryCommunicator.del CallDeliveryAPIs.DeliverBookingStatus.UPCOMING.ToString().ToLower();
         #endregion =============== Members ================
@@ -1715,6 +1716,11 @@ namespace LP.WSC.Core.Utilites
                 #endregion
                 List<Booked_Numbers> number = db.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
                 List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID && p.AccessTypeID == 1).ToList();
+                bool SimActivated = false;
+                if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 1 && p.AccessTypeID == 1))
+                {
+                    SimActivated = true;
+                }
                 foreach (var item in flowStatusFlagsList)
                 {
                     try
@@ -2034,7 +2040,21 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
+                            case (int)FlowStatusFlags.Show_Cancel_button:
+                                if (SimActivated == true)
+                                    break;
+                                else if (db.UserSelectedPlan.Any(x => x.RegId == RegId && (x.IsPlanPaid == false && (x.ServicePaymentId == 0 || x.ServicePaymentId == null))))
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                }
+                                else if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0 && p.ServicePaymentId == null))
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, true);
 
+                                }
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
                             case (int)FlowStatusFlags.HasPromoCode:
                                 if (db.PromoForLater.Any(p => p.RegID == RegId))
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -2237,7 +2257,9 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.IsMnp:
                                 if (SimActivated == true)
                                     break;
-                                else if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial /*&& x.BookingExpiryDate >= DateTime.Now*/ || x.ReservationStatus == (int)ReservationType.commit /*|| (x.ReservationStatus == (int)ReservationType.cancel && !x.IsHidden)*/) && x.IsMNP == true))
+                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.IsMNP == false))
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                else if (number.Any(x => ((x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.IsMNP == true)))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2390,7 +2412,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.ActivationInProgress:
                                 if (SimActivated == true)
                                     break;
-                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 1)))
+                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 1 || (p.IsMNP && p.BookingStatus == 0 && p.ActivationState != null && p.ActivationState == 2))))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2507,7 +2529,7 @@ namespace LP.WSC.Core.Utilites
                                 var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == 3 && p.IsPrimary == true && p.BookingStatus == 1);
                                 if (bookedNumber != null)
                                 {
-                                    var ServicePayment = db.ServicePayment.Where(x => x.RegId == RegId && x.MSISDN== bookedNumber.BookedNumber && x.ServiceId == (int)Services.subscribBilling).OrderByDescending(x => x.ID).FirstOrDefault();
+                                    var ServicePayment = db.ServicePayment.Where(x => x.RegId == RegId && x.MSISDN == bookedNumber.BookedNumber && x.ServiceId == (int)Services.subscribBilling).OrderByDescending(x => x.ID).FirstOrDefault();
                                     if (ServicePayment != null && ServicePayment.PaymentTransactionId != null)
                                     {
                                         PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
@@ -2532,6 +2554,21 @@ namespace LP.WSC.Core.Utilites
                                 }
                                 break;
 
+                            case (int)FlowStatusFlags.HasValidMNPOTP:
+                                if (SimActivated == true)
+                                    break;
+                                if (DislableMNPOTPValidation)
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                {
+                                    Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == RegId && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                    if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+
+                                break;
                             //case (int)FlowStatusFlags.Tahaqoq_Reached_max_number_of_retries:
                             //    if (SimActivated == true && IsKSA==true)
                             //        break;
@@ -2987,7 +3024,19 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 }
                                 break;
-
+                            case (int)FlowStatusFlags.IsMnp:
+                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now || x.ReservationStatus == (int)ReservationType.commit) && x.IsMNP == true))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.HasValidMNPOTP:
+                                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == RegId && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
                             default:
                                 if (CustomerFlowStatusFlagList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -4104,6 +4153,8 @@ namespace LP.WSC.Core.Utilites
 
         [EnumMember]
         plan_selection_started = 82,
+        [EnumMember]
+        HasValidMNPOTP = 84,
 
         [EnumMember]
         postpaid_eligible = 83,
@@ -4116,7 +4167,7 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         Show_Cancel_button = 86,
         [EnumMember]
-        MigrationPaymentDone=87
+        MigrationPaymentDone = 87
     }
     public enum ScannedDocumentPageID
     {
@@ -4743,7 +4794,7 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         ActivationOTP = 9,
         [EnumMember]
-        MNP = 10,
+        MNP_OTP = 10,
         [EnumMember]
         CreatePassword = 11,
         [EnumMember]
@@ -5113,13 +5164,10 @@ namespace LP.WSC.Core.Utilites
             if (!string.IsNullOrEmpty(str))
             {
                 string[] strList = str.Split('-');
-
-
                 for (int i = 0; i < strList.Length; i++)
                 {
                     stringList.Add(strList[i].Trim());
                 }
-
             }
             return stringList;
         }

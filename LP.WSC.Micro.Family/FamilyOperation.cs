@@ -1879,10 +1879,16 @@ namespace LP.WSC.Micro.Family
                         int? bookednumberid = PendingCustomer.BookedNumberId;
                         if (PendingCustomer.SubRegId == MainRegId)
                         {
-                            UserSelectedPlan oPlanDetails = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == PendingCustomer.MainRegId && x.ServicePaymentId == null);
+                            UserSelectedPlan oPlanDetails = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == PendingCustomer.MainRegId && (x.ServicePaymentId == null || x.ServicePayment.IsServiceDelivered == false));
                             if (oPlanDetails != null && oPlanDetails.BookedNumberId == null)
                             {
                                 db.UserSelectedPlan.Remove(oPlanDetails);
+                                Access oAccessDetail = db.Access.FirstOrDefault(x => x.BookedNumberID == PendingCustomer.Booked_Numbers.ID && x.RegID == PendingCustomer.MainRegId);
+                                if (oAccessDetail != null)
+                                {
+                                    if (oAccessDetail != null)
+                                        db.Access.Remove(oAccessDetail);
+                                }
                                 if (PendingCustomer.Booked_Numbers != null)
                                     db.Booked_Numbers.Remove(PendingCustomer.Booked_Numbers);
 
@@ -1947,6 +1953,12 @@ namespace LP.WSC.Micro.Family
                                             db.PromoForLater.Remove(oPromoForLater);
                                         }
                                     }
+                                    Access oAccessDetail = db.Access.FirstOrDefault(x => x.BookedNumberID == PendingCustomer.Booked_Numbers.ID && x.RegID == PendingCustomer.MainRegId);
+                                    if (oAccessDetail != null)
+                                    {
+                                        if (oAccessDetail != null)
+                                            db.Access.Remove(oAccessDetail);
+                                    }
                                     if (PendingCustomer.Booked_Numbers != null)
                                         db.Booked_Numbers.Remove(PendingCustomer.Booked_Numbers);
                                     db.CustomerAgeRange.Remove(PendingCustomer);
@@ -1981,7 +1993,7 @@ namespace LP.WSC.Micro.Family
                         }
                         else
                         {
-                            UserSelectedPlan oPlanDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == PendingCustomer.SubRegId && x.ServicePaymentId == null);
+                            UserSelectedPlan oPlanDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == PendingCustomer.SubRegId && (x.ServicePaymentId == null || x.ServicePayment.IsServiceDelivered == false));
                             if (oPlanDetails != null)
                             {
                                 db.UserSelectedPlan.Remove(oPlanDetails);
@@ -2097,7 +2109,6 @@ namespace LP.WSC.Micro.Family
                             db.CustomerAgeRange.Remove(PendingCustomer);
                         }
 
-
                         db.SaveChanges();
                         Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }
@@ -2105,8 +2116,6 @@ namespace LP.WSC.Micro.Family
                     {
                         Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }
-
-
                 }
 
             }

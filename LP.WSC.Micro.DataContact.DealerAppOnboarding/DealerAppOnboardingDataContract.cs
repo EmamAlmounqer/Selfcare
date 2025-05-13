@@ -565,13 +565,17 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         [DataMember]
         public bool HasLostSIM { get; set; }
         [DataMember]
-        public int PaymentId { get; set; } 
-        
+        public int PaymentId { get; set; }
+
         [DataMember]
-        public double MNPOutStanding { get; set; }    
-        
+        public double MNPOutStanding { get; set; }     
+        [DataMember]
+        public double MNPServiceCharge { get; set; }
+
         [DataMember]
         public string MNPContactNumber { get; set; }
+        [DataMember]
+        public bool HasValidMNPOTP { get; set; }
     }
 
 
@@ -986,8 +990,12 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
     public class CheckMNPNumberResponse : ReturnResponse
     {
         [DataMember]
-        public double Amount { set; get; }
+        public double Amount { set; get; }     
+        [DataMember]
+        public double ServiceChargeAmount { set; get; }
 
+        [DataMember]
+        public double AmountWithCharges { set; get; }
         [DataMember]
         public string OperatorName { set; get; }
 

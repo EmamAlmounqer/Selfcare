@@ -1084,7 +1084,8 @@ namespace LP.WSC.Micro.GetPlans.API
                 responseCode = "-1";
                 return result;
             }
-            List<int> ListIDs = serviceTypes.ToIntegerList();
+            List<int> ListIDs = new List<int>();
+            ListIDs = serviceTypes.ToIntegerList();
             if (ListIDs.Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) || ListIDs.Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
             {
                 ListIDs.Add((int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL);
@@ -1141,6 +1142,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                                 purchasablePlan.Unit = "milliseconds";
                             }
+                            
                             plans.Add(purchasablePlan);
                         }
                     }

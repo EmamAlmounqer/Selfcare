@@ -549,39 +549,30 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V3.API
                                                 var amount = payment.Amount;
                                                 if (amount > 0)
                                                 {
-                                                    //string prefixes = ConfigurationManager.AppSettings["prefixes"].ToString();
-                                                    //var prefixesList = prefixes.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
 
-                                                    //Dictionary<string, string> dict = new Dictionary<string, string>();
-                                                    //foreach (var item in prefixesList)
-                                                    //{
-                                                    //    dict.Add(item[0], item[1]);
-                                                    //}
-
-                                                    string MSISDNWithoutCountry = number.BookedNumber;
-
-                                                    if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                                    Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && !string.IsNullOrEmpty(p.Code) && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                                    if (ExistVerification != null)
                                                     {
-                                                        MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
-                                                    }
 
-                                                    List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                                    var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);//.FirstOrDefault(x => x.CompanyName == dict[number.BookedNumber[3].ToString()]);
+                                                        string MSISDNWithoutCountry = number.BookedNumber;
 
-                                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
-                                                    if (accountVerification.MobileType == "PostPaid")
-                                                    {
-                                                        if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
-                                                            accountVerification.CurrentBalance = 0;
-
-                                                        if (accountVerification.CurrentBalance > 0)
+                                                        if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
                                                         {
-                                                            string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
-                                                            if (!string.IsNullOrEmpty(transactionId))
-                                                                eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+                                                            MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
                                                         }
-                                                    }
 
+                                                        List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
+                                                        string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                        if (!string.IsNullOrEmpty(transactionId))
+                                                            eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+
+                                                    }
+                                                    else
+                                                    {
+                                                        responseCode = -2;
+                                                        return false;
+                                                    }
                                                 }
 
                                             }

@@ -17,9 +17,14 @@ namespace LP.WSC.Micro.DataContract.QuickTopUp
         //public bool result { set; get; }
     }
 
-    
 
 
+    public enum PromotionPluginCode
+    {
+        manual_recharge = 1,
+        auto_topup = 2,
+
+    }
     [Serializable]
     [DataContract]
     public class LRechargeData
@@ -57,9 +62,9 @@ namespace LP.WSC.Micro.DataContract.QuickTopUp
         public string number { set; get; }
 
 
-        
 
-            
+
+
     }
 
     [DataContract]
@@ -138,7 +143,7 @@ namespace LP.WSC.Micro.DataContract.QuickTopUp
 
     [DataContract]
     [Serializable]
-    public class NumberList 
+    public class NumberList
     {
         [DataMember]
         public string number { set; get; }
@@ -155,7 +160,7 @@ namespace LP.WSC.Micro.DataContract.QuickTopUp
     [Serializable]
     public class NumberElgibilityResponse : ReturnResponse
     {
-      
+
         [DataMember]
         public bool IsEligible { get; set; }
 
@@ -207,5 +212,5 @@ namespace LP.WSC.Micro.DataContract.QuickTopUp
         manual_recharge = 1,
         auto_topup = 2,
 
-    }
+}
 }

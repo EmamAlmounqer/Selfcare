@@ -490,6 +490,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                 services.CountryCode = serviceDetails.CountryCode;
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), serviceDetails.ChargingType);
                                 services.TimeSegment = serviceDetails.TimeSegment.ToString();
+                                services.PlanValidity = serviceDetails.DurationInDays;
                                 if (serviceDetails.ZoneIds != null)
                                 {
                                     services.Countries = new List<string>();
@@ -595,6 +596,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                         services.CountryCode = serviceDetails.CountryCode;
                                         services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), serviceDetails.ChargingType);
                                         services.TimeSegment = serviceDetails.TimeSegment.ToString();
+                                        services.PlanValidity = serviceDetails.DurationInDays;
                                         if (serviceDetails.ZoneIds != null)
                                         {
                                             services.Countries = new List<string>();
@@ -704,6 +706,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                 services.CountryCode = serviceDetails.CountryCode;
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), serviceDetails.ChargingType);
                                 services.TimeSegment = serviceDetails.TimeSegment.ToString();
+                                services.PlanValidity = serviceDetails.DurationInDays;
                                 if (serviceDetails.ZoneIds != null)
                                 {
                                     services.Countries = new List<string>();

@@ -110,7 +110,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     foreach (FamilySimCard numberPrice in details)
                     {
                         TotalnumberPrice = numberPrice.total + TotalnumberPrice;
-                        numberDiscountedAmount =  numberPrice.NumberPrice - numberPrice.NumberDiscountedPrice;
+                        numberDiscountedAmount = numberPrice.NumberPrice - numberPrice.NumberDiscountedPrice;
                     }
 
                     foreach (FamilySimCard numberPrice in details)
@@ -160,7 +160,6 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         {
                             Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
                             string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
-
                             if (IseNET)
                             {
                                 if (Response.SimCards.FirstOrDefault().MSISDN != null)
@@ -196,36 +195,27 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                     {
                                         donorID = donor.DonorId.ToString();
                                     }
+                                    string OTP = "";
 
 
-                                    //string donorID;
-                                    //List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                    //eNETDonorsResponse donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.SimCards.FirstOrDefault().MSISDN[3].ToString()]);
-                                    //MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDNWithoutCountry });
-                                    if (broadcast.recipientId != null)
+                                    Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == FatherRegidInt && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                    if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
                                     {
-                                        donorID = broadcast.recipientId;
-                                        string mapping = ConfigurationManager.AppSettings["MNPEnetMapping"].ToString();
-                                        var mappingList = mapping.Split(new[] { '|' }).Select(s => s.Split(new[] { ',' }));
-                                        Dictionary<string, string> mapDict = new Dictionary<string, string>();
-                                        foreach (var item in mappingList)
-                                        {
-                                            mapDict.Add(item[0], item[1]);
-                                        }
-                                        donorID = mapDict[donorID];
-                                        donor = donorsList.FirstOrDefault(x => x.DonorId == Convert.ToInt16(donorID));
+                                        OTP = ExistVerification.Code;
                                     }
                                     else
                                     {
-                                        donorID = donor.DonorId.ToString();
+                                        Response.Response = (new ValidationMsg())[ResponseCode.MNPOTPExpired].Result;
+                                        return Response;
                                     }
 
-                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donorID.ToString() });
+                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donor.DonorId.ToString(), OTP = OTP });
 
-                                    if (accountVerification.MobileType == "PostPaid")
-                                    {
-                                        
+                                  
+
                                         Response.OutstandingAmount = accountVerification.CurrentBalance;
+                                        Response.MNPServiceCharge = accountVerification.ServiceCharge;
+                                        Response.MNPOperatorName = accountVerification.Company;
                                         if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
                                         {
                                             accountVerification.CurrentBalance = 0;
@@ -236,13 +226,14 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                         if (!Response.SimCards.FirstOrDefault().IsNumberPaid)
                                         {
                                             //Response.Payment.TotalVatIncluded += (decimal)Response.OutstandingAmount;
-                                            Response.Payment.VatAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                            Response.Payment.TotalVatIncluded += Math.Ceiling(((decimal)Response.OutstandingAmount + Response.Payment.VatAmount) * multiplier) / multiplier;
+                                            Response.Payment.VatAmount = Math.Ceiling(((((decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                            Response.Payment.TotalVatIncluded += Math.Ceiling(((decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge + Response.Payment.VatAmount) * multiplier) / multiplier;
                                             Response.Payment.PaymnetAmount = Response.Payment.TotalVatIncluded;
                                         }
-                                    }
+                                    
                                 }
                             }
+
                         }
                     }
 

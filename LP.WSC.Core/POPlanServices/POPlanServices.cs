@@ -3011,13 +3011,13 @@ namespace LP.WSC.Core.POPlanServices
             catch (FaultException<ResultCode> ex)
             {
                 resultCode = ex.Detail;
-                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CheckAutoRenewAndIsEligibleUpfrontDiscount", "", ex);
             }
             catch (Exception ex)
             {
                 resultCode.ErrorCode = "-999";
-                resultCode.MessageDetails = "OptInCustomer-GeneralError";
-                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+                resultCode.MessageDetails = "CheckAutoRenewAndIsEligibleUpfrontDiscount-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("CheckAutoRenewAndIsEligibleUpfrontDiscount", "", ex);
             }
             return IsSuccess;
         }
@@ -3040,13 +3040,13 @@ namespace LP.WSC.Core.POPlanServices
             catch (FaultException<ResultCode> ex)
             {
                 resultCode = ex.Detail;
-                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CheckAutoRenewForLastSubscribtion", "", ex);
             }
             catch (Exception ex)
             {
                 resultCode.ErrorCode = "-999";
-                resultCode.MessageDetails = "OptInCustomer-GeneralError";
-                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+                resultCode.MessageDetails = "CheckAutoRenewForLastSubscribtion-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("CheckAutoRenewForLastSubscribtion", "", ex);
             }
             return IsSuccess;
         }
@@ -3078,7 +3078,6 @@ namespace LP.WSC.Core.POPlanServices
             }
             return planPrice;
         }
-
         public AddOnEligibility IsEligibleToPurchaseAddOnService(string MSISDN, eServiceType eServiceType, out ResultCode resultCode)
         {
             resultCode = _resultCode;
@@ -3107,6 +3106,7 @@ namespace LP.WSC.Core.POPlanServices
             }
             return oAddOnEligibility;
         }
+
     }
 }
 
