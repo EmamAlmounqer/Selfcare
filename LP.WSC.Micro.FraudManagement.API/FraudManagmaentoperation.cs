@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Web;
@@ -18,7 +19,8 @@ namespace LP.WSC.Micro.FraudManagement.API
         private string VerficationCodeExpiryPeriod = System.Configuration.ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string TestEnviromentRegisterationOTP = System.Configuration.ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
-
+        private static int RetryRequestOTPCount = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPCount"] ?? "5");
+        private static int RetryRequestOTPBlockTime = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPBlockTime"] ?? "30");
         public List<GetLookupsResponse> GetLookups(out ResponseResult ListResult)
         {
             List<GetLookupsResponse> getLookups = new List<GetLookupsResponse>();
@@ -72,11 +74,45 @@ namespace LP.WSC.Micro.FraudManagement.API
             if (customerDetails == 0)
             {
                 WSCEntities db = new WSCEntities();
+                //Booked_Numbers bookedNumbers = new Booked_Numbers();
+                //bookedNumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && )
                 VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1);
                 if (ExistVerification != null)
+                {
+                    if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                        return Results;
+                    }
+                    ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
+                    if (ExistVerification.RetryCount > RetryRequestOTPCount)
+                    {
+                        ExistVerification.RetryCount = 1;
+                    }
+                    ExistVerification.LastRetryDatetime = DateTime.Now;
                     verficationCode = ExistVerification.Code;
+                    db.SaveChanges();
+
+                }
+
                 else
                 {
+                    int retryCount = 1;
+                    VerificationOTP oldVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.Status == 1);
+                    if (oldVerification != null)
+                    {
+                        if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                        {
+                            Results.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                            return Results;
+                        }
+                        retryCount = (oldVerification.RetryCount ?? 1) + 1;
+                        if (retryCount > RetryRequestOTPCount)
+                        {
+                            retryCount = 1;
+                        }
+                    }
+
                     verficationCode = CommonUtilites.GeneratePin();
                     //ADD RECORD TO VERFICATION TABLE
                     VerificationOTP verficationOTPTbl = (new VerificationOTP
@@ -85,7 +121,10 @@ namespace LP.WSC.Micro.FraudManagement.API
                         Code = verficationCode,
                         CodeDateTime = DateTime.Now,
                         ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                        Status = 1
+                        Status = 1,
+                        RetryCount = retryCount,
+                        LastRetryDatetime = DateTime.Now
+
                     });
                     db.VerificationOTP.Add(verficationOTPTbl);
                     db.SaveChanges();
@@ -132,16 +171,12 @@ namespace LP.WSC.Micro.FraudManagement.API
             {
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
             }
-
-
             if (ChannelID.ToLower() == "web")
             {
                 ReportingChannel = 4;
             }
-
             if (!ReportedMSISDN.StartsWith(COUNTRY_CODE) && !ReportedMSISDN.StartsWith("+") && ChannelID.ToLower() == "web" && !ReportedMSISDN.StartsWith("00"))
                 ReportedMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportedMSISDN);
-
             if (ReportedMSISDN.StartsWith("+"))
             {
                 // Remove the "+" by taking a substring starting from the 1st index

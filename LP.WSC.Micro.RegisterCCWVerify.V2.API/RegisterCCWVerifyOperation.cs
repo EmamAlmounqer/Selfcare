@@ -5,6 +5,8 @@ using System.Linq;
 using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 using LP.WSC.Micro.DataContract.Promotion;
 using Newtonsoft.Json;
@@ -55,42 +57,272 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
 
             }
         }
+        public ConfirmRegisterCreditCardWithVerificationResult ConfirmRegisterCreditCardWithVerificationPayFort(string orderId, string status)
+        {
+            string Email = string.Empty;
+            int responseCode = -1;
+            ConfirmRegisterCreditCardWithVerificationResult Result = new ConfirmRegisterCreditCardWithVerificationResult();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
 
-        //public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool SaveCard = false, bool AutoTopup = false)
-        //{
-        //    ResponseCode responseCode;
-        //    string Email = null;
-        //    var RegisterCreditCardWithVerificationResults = new RegisterCreditCardWithVerificationResults();
-        //    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-        //    {
-        //        Email = ClientContext.Instance["Email"].Trim();
-        //    }
-        //    else
-        //    {
-        //        RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-        //        return RegisterCreditCardWithVerificationResults;
-        //    }
-        //    string MSISDN = ClientContext.Instance["MSISDN"];
-        //    int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-        //    RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
-        //    RegisterCreditCardWithVerificationResults = RegisterCCWVerify.PayOnboarding(ALIAS, CustomerName, CVV, SaveCard, regId, AutoTopup, out responseCode);
-        //    if (responseCode == ResponseCode.WaitingPaymentIdentification)
-        //    {
-        //        RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
-        //        RegisterCreditCardWithVerificationResults.Response.IsSuccess = true;
-        //    }
-        //    else
-        //    {
-        //        RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[responseCode].Result;
-        //    }
-        //    return RegisterCreditCardWithVerificationResults;
-        //}
+            bool response = false;
+            RegisterCCWVerify RegisterCCWVerifyObj = new RegisterCCWVerify();
+            response = RegisterCCWVerifyObj.ConfirmUIPaymentAsync(orderId, status, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode);
+            Result.result = response;
+            if (responseCode == 0)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+                Result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardIsNotEligibile].Result;
+            else if (responseCode == -30)
+                Result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+            else if (responseCode == -10)
+                Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+            else if (responseCode == -8)
+                Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+            else if (responseCode == -40)
+                Result.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
+            else if (responseCode == -50)
+                Result.Response = (new ValidationMsg())[ResponseCode.CardExpired].Result;
+            else if (responseCode == -60)
+                Result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
+            else if (responseCode == 1)
+                Result.Response = (new ValidationMsg())[ResponseCode.ThisNumberIsNoLongerAvailable].Result;
+            else if (responseCode == 2)
+                Result.Response = (new ValidationMsg())[ResponseCode.ThisNumberIsNotReserved].Result;
+            else if (responseCode == 4)
+                Result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+            else if (responseCode == 5)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.PaymentError].Result;
+            }
+            else if (responseCode == 6)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
+            }
+            else if (responseCode == 7)
+                Result.Response = (new ValidationMsg())[ResponseCode.MaxBookedNumberNumbersLimitationsForEmail].Result;
+
+            else if (responseCode == 8)
+                Result.Response = (new ValidationMsg())[ResponseCode.PaymentUnderProcessing].Result;
+            else if (responseCode == 9)
+                Result.Response = (new ValidationMsg())[ResponseCode.Pleaseenteralias].Result;
+            else if (responseCode == 10)
+                Result.Response = (new ValidationMsg())[ResponseCode.Pleaseenterpaymenttype].Result;
+            else if (responseCode == 11)
+                Result.Response = (new ValidationMsg())[ResponseCode.Thisreservationalreadycommitedbutwaitingpayment].Result;
+            else if (responseCode == 12)
+                Result.Response = (new ValidationMsg())[ResponseCode.Pleaseentercorrectpaymenttype].Result;
+            //return commitResult;
+
+            else if (responseCode == 14)
+                Result.Response = (new ValidationMsg())[ResponseCode.EmailNotVerfiedAndPasswordNotSet].Result;
+
+            else if (responseCode == 13)
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            else
+            {
+                PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+                if (paymentGateWayAPIs.PaymentResponseErrorMapping(responseCode) != null)
+                {
+                    Result.Response = (new ValidationMsg())[(ResponseCode)Enum.ToObject(typeof(ResponseCode), responseCode)].Result;
+                }
+
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                }
+
+            }
 
 
-        
+
+
+            return Result;
+        }
+        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool SaveCard = false)
+        {
+            ResponseCode responseCode;
+            string Email = null;
+            var RegisterCreditCardWithVerificationResults = new RegisterCreditCardWithVerificationResults();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return RegisterCreditCardWithVerificationResults;
+            }
+            string MSISDN = ClientContext.Instance["MSISDN"];
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            RegisterCreditCardWithVerificationResults = RegisterCCWVerify.PayOnboarding(ALIAS, CustomerName, CVV, SaveCard, regId, out responseCode);
+            if (responseCode == ResponseCode.WaitingPaymentIdentification)
+            {
+                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+                RegisterCreditCardWithVerificationResults.Response.IsSuccess = true;
+            }
+            else if (responseCode == 0)
+            {
+                RegisterCreditCardWithVerificationResults.Response = RegisterCreditCardWithVerificationResults.Response;
+            }
+            else
+            {
+                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[responseCode].Result;
+            }
+            return RegisterCreditCardWithVerificationResults;
+        }
+        public DataContact.RegisterCCWVerify.booleanResult RegisterAndPayApple(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, int paymentOperation)
+        {
+            ResponseCode responseCode;
+            string orderID;
+            string statusID;
+            string Email = null;
+            var responseResult = new DataContact.RegisterCCWVerify.booleanResult();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                responseResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return responseResult;
+            }
+
+            string MSISDN = ClientContext.Instance["MSISDN"];
+            int regId = int.Parse(ClientContext.Instance["RegId"]);
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            responseResult = RegisterCCWVerify.RegisterAndPayApple(regId, apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, paymentOperation, out responseCode, out orderID, out statusID);
+            //if (responseCode == ResponseCode.WaitingPaymentIdentification)
+            //{
+            //    RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+            //    RegisterCreditCardWithVerificationResults.Response.IsSuccess = true;
+            //}
+            //else
+            //{
+            if (responseCode == ResponseCode.Success)
+                responseResult.Response = ConfirmRegisterCreditCardWithVerificationPayFort(orderID, statusID).Response;
+            else
+                responseResult.Response = (new ValidationMsg())[responseCode].Result;
+            //}
+            return responseResult;
+        }
+        public ConfirmRegisterCreditCardWithVerificationResult RetryConfirmRegisterCreditCardWithVerificationPayFort()
+        {
+            string Email = string.Empty;
+            int responseCode = -1;
+            ConfirmRegisterCreditCardWithVerificationResult Result = new ConfirmRegisterCreditCardWithVerificationResult();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
+            int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            bool response = false;
+            RegisterCCWVerify RegisterCCWVerifyObj = new RegisterCCWVerify();
+            string orderId = "";
+            string Status = "";
+            using (WSCEntities db = new WSCEntities())
+            {
+                var servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == RegId && x.IsConfirmed == false && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment));
+                if (servicePayment != null)
+                {
+                    orderId = servicePayment.OrderID;
+                    PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+                    var PaymentStatus = paymentGateWayAPIs.CheckPaymentStatus((int)servicePayment.PaymentTransactionId).PaymentStatus;
+                    Status = ((int)PaymentStatus).ToString();
+                }
+            }
+
+            if (!string.IsNullOrEmpty(orderId))
+                response = RegisterCCWVerifyObj.ConfirmUIPaymentAsync(orderId, Status, RegId, out responseCode);
+            Result.result = response;
+            if (responseCode == 0)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+                Result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardIsNotEligibile].Result;
+            else if (responseCode == -30)
+                Result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+            else if (responseCode == -10)
+                Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+            else if (responseCode == -8)
+                Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+            else if (responseCode == -40)
+                Result.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
+            else if (responseCode == -50)
+                Result.Response = (new ValidationMsg())[ResponseCode.CardExpired].Result;
+            else if (responseCode == -60)
+                Result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
+            else if (responseCode == 1)
+                Result.Response = (new ValidationMsg())[ResponseCode.ThisNumberIsNoLongerAvailable].Result;
+            else if (responseCode == 2)
+                Result.Response = (new ValidationMsg())[ResponseCode.ThisNumberIsNotReserved].Result;
+            else if (responseCode == 4)
+                Result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+            else if (responseCode == 5)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.PaymentError].Result;
+            }
+            else if (responseCode == 6)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
+            }
+            else if (responseCode == 7)
+                Result.Response = (new ValidationMsg())[ResponseCode.MaxBookedNumberNumbersLimitationsForEmail].Result;
+
+            else if (responseCode == 8)
+                Result.Response = (new ValidationMsg())[ResponseCode.PaymentUnderProcessing].Result;
+            else if (responseCode == 9)
+                Result.Response = (new ValidationMsg())[ResponseCode.Pleaseenteralias].Result;
+            else if (responseCode == 10)
+                Result.Response = (new ValidationMsg())[ResponseCode.Pleaseenterpaymenttype].Result;
+            else if (responseCode == 11)
+                Result.Response = (new ValidationMsg())[ResponseCode.Thisreservationalreadycommitedbutwaitingpayment].Result;
+            else if (responseCode == 12)
+                Result.Response = (new ValidationMsg())[ResponseCode.Pleaseentercorrectpaymenttype].Result;
+            //return commitResult;
+
+            else if (responseCode == 14)
+                Result.Response = (new ValidationMsg())[ResponseCode.EmailNotVerfiedAndPasswordNotSet].Result;
+
+            else if (responseCode == 13)
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else
+            {
+                PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+                if (paymentGateWayAPIs.PaymentResponseErrorMapping(responseCode) != null)
+                {
+                    Result.Response = (new ValidationMsg())[(ResponseCode)Enum.ToObject(typeof(ResponseCode), responseCode)].Result;
+                }
+
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                }
+
+            }
 
 
 
 
+
+            return Result;
+        }
     }
 }

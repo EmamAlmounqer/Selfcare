@@ -18,6 +18,7 @@ using Microsoft.Ajax.Utilities;
 using RestSharp;
 using System.Net;
 using System.Text;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.Ads.v2.API
 {
@@ -30,6 +31,7 @@ namespace LP.WSC.Micro.Ads.v2.API
         private static bool AllowedPreprodEvent = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedPreprodEvent"]);
         private static bool IsDynamicTWT = Convert.ToBoolean(ConfigurationManager.AppSettings["IsDynamicTWT"] ?? "false");
         private static string _TWTbaseAddress = ConfigurationManager.AppSettings["TWTbaseAddress"] ?? "";
+        private string TWTeligibilityService = System.Configuration.ConfigurationManager.AppSettings["TWTeligibilityServiceURL"] ?? "";
         private static string TWTUserNameAndPassword = ConfigurationManager.AppSettings["TWTUserNameAndPassword"] ?? "";
         private List<string> productcategoryfor5G = (System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"]).ToStringList() ?? null;
         private List<int> FiveGPromoIDs = (System.Configuration.ConfigurationManager.AppSettings["5GPromoIDs"]).ToIntegerList();
@@ -90,7 +92,7 @@ namespace LP.WSC.Micro.Ads.v2.API
 
         }
 
-        public GetListOfAdSResponse GetAds(string MSISDN)
+        public GetListOfAdSResponse GetAds(string MSISDN, bool IsEligibleForTWT)
         {
             string brand = HttpClientContext.Get("Virgin-Brand");
 
@@ -478,15 +480,23 @@ namespace LP.WSC.Micro.Ads.v2.API
                             }
                             string TwtDTO = "";
                            
-                            if (ad.Action == "TWT" || ad.Action == "DynamicTWT" || ad.Action == "DynamicTWTAction")
+                            if (ad.Action == "DynamicTWT" || ad.Action == "DynamicTWTAction")
                             {
+                                if (!IsEligibleForTWT)
+                                    continue;
                                 string DTO = GetTWTDTO(MSISDN);
                                 if (string.IsNullOrEmpty(DTO))
                                     continue;
                                 else
                                     TwtDTO = DTO;
                             }
-
+                            if(ad.Action == "TWT" && !IsEligibleForTWT)
+                            {
+                                //if (!IsEligibleForTWT || !GetTWTeligibility(MSISDN))
+                                //{
+                                    continue;
+                                //}
+                            }
                             Params = new Dictionary<string, string>();
                             foreach (ProAdsParams Param in ad.ProAdsParams)
                             {
@@ -572,6 +582,35 @@ namespace LP.WSC.Micro.Ads.v2.API
                 Core.Logs.Logs.IntegrationError("TWTgetBanner", "TWT Response: " + response.StatusCode);
                 return "";
             }
+        }
+
+        public bool GetTWTeligibility(string msisdn)
+        {
+            var client = new RestClient(string.Format(TWTeligibilityService, msisdn));
+            var request = new RestRequest(Method.POST);
+            request.AddHeader("Content-Type", "application/json");
+            request.AddHeader("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(TWTUserNameAndPassword)));
+            IRestResponse response = client.Execute(request);
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                var statusCode = JsonConvert.DeserializeObject<dynamic>(response.Content).statusCode;
+                if (statusCode == 0)
+                {
+                    Core.Logs.Logs.IntegrationError("GetTWTeligibility", "TWT Response: " + response.Content);
+                    return JsonConvert.DeserializeObject<dynamic>(response.Content).eligibleForGame;
+                }
+                else
+                {
+                    Core.Logs.Logs.IntegrationError("GetTWTeligibility", "TWT Response: " + response.Content);
+                    return false;
+                }
+            }
+            else
+            {
+                Core.Logs.Logs.IntegrationError("GetTWTeligibility", "TWT Response: " + response.Content);
+                return false;
+            }
+
         }
 
         public static String GetTimestamp(DateTime value)

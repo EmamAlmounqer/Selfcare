@@ -135,9 +135,6 @@
     <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
       <HintPath>..\packages\RestSharp.106.6.10\lib\net452\RestSharp.dll</HintPath>
     </Reference>
-    <Reference Include="SocialMediaProxy">
-      <HintPath>..\LP.WSC.Micro.Login.API.V2\bin\SocialMediaProxy.dll</HintPath>
-    </Reference>
     <Reference Include="Swashbuckle.Core">
       <HintPath>..\..\..\..\Documents\New folder\Swashbuckle.Core.dll</HintPath>
     </Reference>
@@ -184,6 +181,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AbsherIntegration\AbsherContract.cs" />
+    <Compile Include="AbsherIntegration\AbsherWrapper.cs" />
     <Compile Include="ApiControllerMaster.cs" />
     <Compile Include="App_Start\SwaggerConfig.cs" />
     <Compile Include="CRMIntegration\CRMContract.cs" />
@@ -356,6 +355,10 @@
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SocialMediaProxy\SocialMediaProxy\SocialMediaProxy.csproj">
+      <Project>{6b1a770d-759e-40a9-9b27-9a8d35dcafc7}</Project>
+      <Name>SocialMediaProxy</Name>
     </ProjectReference>
     <ProjectReference Include="..\WCF.Validation.Engine\WCF.Validation.Engine.csproj">
       <Project>{25d8726d-9174-4c0d-aacb-eb8def8a2789}</Project>
@@ -1174,6 +1177,9 @@
     <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.InstalmentDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.OResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1260,7 +1266,7 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.disco" />
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.disco" />
     <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.disco" />
     <None Include="Service References\PromotionService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
@@ -1279,17 +1285,17 @@
     <None Include="Service References\POPlanServices\configuration91.svcinfo" />
     <None Include="Service References\ActvationService\ActivationService.disco" />
     <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError1.disco" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.wsdl" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs4.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.wsdl" />
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs41.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs42.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs43.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs3.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\wsPaymentGateWay\Reference.svcmap">

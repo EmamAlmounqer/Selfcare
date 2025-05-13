@@ -2845,6 +2845,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Authorised = 20,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Void = 21,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2910,6 +2913,150 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         DealerWallet = 19,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AUTH_To_Capture = 20,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OResult", Namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class OResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Acquirer_Response_CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PaymentTransactioIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Processor_Response_CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int StatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int StatusTargetField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Transaction_CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Transaction_StatusField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Acquirer_Response_Code {
+            get {
+                return this.Acquirer_Response_CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Acquirer_Response_CodeField, value) != true)) {
+                    this.Acquirer_Response_CodeField = value;
+                    this.RaisePropertyChanged("Acquirer_Response_Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PaymentTransactioId {
+            get {
+                return this.PaymentTransactioIdField;
+            }
+            set {
+                if ((this.PaymentTransactioIdField.Equals(value) != true)) {
+                    this.PaymentTransactioIdField = value;
+                    this.RaisePropertyChanged("PaymentTransactioId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Processor_Response_Code {
+            get {
+                return this.Processor_Response_CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Processor_Response_CodeField, value) != true)) {
+                    this.Processor_Response_CodeField = value;
+                    this.RaisePropertyChanged("Processor_Response_Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Status {
+            get {
+                return this.StatusField;
+            }
+            set {
+                if ((this.StatusField.Equals(value) != true)) {
+                    this.StatusField = value;
+                    this.RaisePropertyChanged("Status");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int StatusTarget {
+            get {
+                return this.StatusTargetField;
+            }
+            set {
+                if ((this.StatusTargetField.Equals(value) != true)) {
+                    this.StatusTargetField = value;
+                    this.RaisePropertyChanged("StatusTarget");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Transaction_Code {
+            get {
+                return this.Transaction_CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Transaction_CodeField, value) != true)) {
+                    this.Transaction_CodeField = value;
+                    this.RaisePropertyChanged("Transaction_Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Transaction_Status {
+            get {
+                return this.Transaction_StatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Transaction_StatusField, value) != true)) {
+                    this.Transaction_StatusField = value;
+                    this.RaisePropertyChanged("Transaction_Status");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -6547,6 +6694,12 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/CheckPaymentStatus", ReplyAction="http://tempuri.org/IPaymentAPIs/CheckPaymentStatusResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction> CheckPaymentStatusAsync(int paymentTransactionID);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/CheckPaymentStatusV3", ReplyAction="http://tempuri.org/IPaymentAPIs/CheckPaymentStatusV3Response")]
+        LP.WSC.Core.wsPaymentGateWay.OResult CheckPaymentStatusV3(int paymentTransactionID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/CheckPaymentStatusV3", ReplyAction="http://tempuri.org/IPaymentAPIs/CheckPaymentStatusV3Response")]
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.OResult> CheckPaymentStatusV3Async(int paymentTransactionID);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/CancelToken", ReplyAction="http://tempuri.org/IPaymentAPIs/CancelTokenResponse")]
         LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse CancelToken(string tokenName);
         
@@ -7165,6 +7318,14 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction> CheckPaymentStatusAsync(int paymentTransactionID) {
             return base.Channel.CheckPaymentStatusAsync(paymentTransactionID);
+        }
+        
+        public LP.WSC.Core.wsPaymentGateWay.OResult CheckPaymentStatusV3(int paymentTransactionID) {
+            return base.Channel.CheckPaymentStatusV3(paymentTransactionID);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.OResult> CheckPaymentStatusV3Async(int paymentTransactionID) {
+            return base.Channel.CheckPaymentStatusV3Async(paymentTransactionID);
         }
         
         public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse CancelToken(string tokenName) {

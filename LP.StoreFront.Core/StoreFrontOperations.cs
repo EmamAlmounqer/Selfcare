@@ -1774,7 +1774,9 @@ namespace LP.Storefront.Core
         /// <param name="codes">contains the product codes for the requested plan cards</param>
         /// <param name="visibilityType">for card</param>
         /// <param name="displayToNonLoggedInUsers">to main categories</param>
-        public static StoreFrontTreeResponse GetStoreFrontTree(int brandId, string codes, int? visibilityType, bool displayToNonLoggedInUsers = false)
+        /// <param name="TypeCodes">V, PP, GP, ..etc</param>
+
+        public static StoreFrontTreeResponse GetStoreFrontTree(int brandId, string codes, int? visibilityType, string TypeCodes, bool displayToNonLoggedInUsers = false)
         {
             //this service will be called by support tool and SC
             StoreFrontTreeResponse response = new StoreFrontTreeResponse();
@@ -1794,10 +1796,10 @@ namespace LP.Storefront.Core
 
             // when the call by SelfCare number of cards will depend on channel
             int channelId = permissionAndChannel.Item1.ToLower() == LP.StoreFront.Core.DataContract.Channels.Web.ToString().ToLower() ? (int)LP.StoreFront.Core.DataContract.Channels.Web : (int)LP.StoreFront.Core.DataContract.Channels.App;
-
+            
             using (SFEntities db = new SFEntities())
             {
-                var result = db.Database.SqlQuery<StoreFrontTree_Result>("exec StoreFrontTree @ChannelId,@BrandId,@IsSupportTool, @NONLoggedInUsers, @ProductCodes, @VisibilityTypeForCard WITH RECOMPILE ", new SqlParameter("ChannelId", channelId), new SqlParameter("BrandId", brandId), new SqlParameter("IsSupportTool", isSupportTool), new SqlParameter("NONLoggedInUsers", displayToNonLoggedInUsers), new SqlParameter("@ProductCodes", codes), new SqlParameter("@VisibilityTypeForCard", visibilityType)).ToList();
+                var result = db.Database.SqlQuery<StoreFrontTree_Result>("exec StoreFrontTree @ChannelId,@BrandId,@IsSupportTool, @NONLoggedInUsers, @ProductCodes, @VisibilityTypeForCard, @TypeCode WITH RECOMPILE ", new SqlParameter("ChannelId", channelId), new SqlParameter("BrandId", brandId), new SqlParameter("IsSupportTool", isSupportTool), new SqlParameter("NONLoggedInUsers", displayToNonLoggedInUsers), new SqlParameter("@ProductCodes", codes), new SqlParameter("@VisibilityTypeForCard", visibilityType), new SqlParameter("@TypeCode", TypeCodes )).ToList();
                 response.MainCategory = result.Where(x => x.IsMain.HasValue && x.IsMain.Value).OrderBy(x => x.Main_Order.Value).Select(x => new Tree.MainCategory()
                 {
                     Id = x.Main_Id.Value,

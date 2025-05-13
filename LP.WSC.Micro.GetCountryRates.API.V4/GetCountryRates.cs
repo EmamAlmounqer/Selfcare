@@ -480,7 +480,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V4
                 var productCode = "1";
                 using (WSCEntities db = new WSCEntities())
                 {
-                    var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1&& x.IsPrimary==true);
                     if (Booked_Numbers != null) productCode = Booked_Numbers.ProductCode;
 
                 }

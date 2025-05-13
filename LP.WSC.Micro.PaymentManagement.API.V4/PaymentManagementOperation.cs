@@ -77,9 +77,20 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
 					result.Response = (new ValidationMsg())[ResponseCode.CardExpired].Result;
 				else if (resultCode == -60)
 					result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
-				else
-					result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-			}
+                else
+                {
+                    PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+                    if (paymentGateWayAPIs.PaymentResponseErrorMapping(resultCode) != null)
+                    {
+                        result.Response = (new ValidationMsg())[(ResponseCode)Enum.ToObject(typeof(ResponseCode), resultCode)].Result;
+                    }
+
+                    else
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    }
+                }
+            }
 			else
 			{
 				result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
@@ -214,7 +225,18 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                 else if (resultCode == -60)
                     result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
                 else
-                    result.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
+                {
+                    PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+                    if (paymentGateWayAPIs.PaymentResponseErrorMapping(resultCode) != null)
+                    {
+                        result.Response = (new ValidationMsg())[(ResponseCode)Enum.ToObject(typeof(ResponseCode), resultCode)].Result;
+                    }
+
+                    else
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    }
+                }
 
             }
             else
@@ -274,8 +296,20 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                     result.Response = (new ValidationMsg())[ResponseCode.CardExpired].Result;
                 else if (resultCode == -60)
                     result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
+
                 else
-                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                {
+                    PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+                    if (paymentGateWayAPIs.PaymentResponseErrorMapping(resultCode) != null)
+                    {
+                        result.Response = (new ValidationMsg())[(ResponseCode)Enum.ToObject(typeof(ResponseCode), resultCode)].Result;
+                    }
+
+                    else
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    }
+                }
             }
             else
             {

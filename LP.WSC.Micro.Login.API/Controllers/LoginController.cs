@@ -618,7 +618,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     using (LoginOperation wscOperation = new LoginOperation())
                     {
                         string Email = wscOperation.GetEmailByMSISD(MSISDN);
-                        returnParam = wscOperation.Login(Email, Password, Lang);
+                        returnParam = wscOperation.Login(Email, Password, Lang, MSISDN: MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "LoginByMsisdn");
 

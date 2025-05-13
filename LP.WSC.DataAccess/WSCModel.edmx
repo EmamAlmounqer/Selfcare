@@ -22,6 +22,8 @@
           <Property Name="ExpiryTime" Type="datetime" Nullable="false" />
           <Property Name="IsValid" Type="bit" Nullable="false" />
           <Property Name="Category" Type="int" />
+          <Property Name="transactionId" Type="nvarchar(max)" />
+          <Property Name="AbsherToken" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="Access">
           <Key>
@@ -1661,6 +1663,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           </Key>
           <Property Name="ID" Type="int" Nullable="false" />
           <Property Name="ProcessDescription" Type="nvarchar" MaxLength="100" />
+          <Property Name="ValidateSubscription" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="PACIRequests">
           <Key>
@@ -2403,6 +2406,15 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="UpdateStatusDate" Type="datetime" />
           <Property Name="PaymentStatus" Type="int" />
         </EntityType>
+        <EntityType Name="ServicePaymentRetryDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServicePaymentID" Type="int" Nullable="false" />
+          <Property Name="retryCount" Type="int" Nullable="false" />
+          <Property Name="retryDatetime" Type="datetime" Nullable="false" />
+        </EntityType>
         <EntityType Name="Services">
           <Key>
             <PropertyRef Name="ID" />
@@ -2897,6 +2909,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="MonitoredProcessID" Type="int" />
           <Property Name="Status" Type="int" />
           <Property Name="UpdateTime" Type="datetime" />
+          <Property Name="RetryCount" Type="int" />
+          <Property Name="LastRetryDatetime" Type="datetime" />
         </EntityType>
         <EntityType Name="VerificationDetails">
           <Key>
@@ -2927,6 +2941,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="ExpiryDate" Type="datetime" />
           <Property Name="Status" Type="int" />
           <Property Name="UpdateTime" Type="datetime" />
+          <Property Name="RetryCount" Type="int" />
+          <Property Name="LastRetryDatetime" Type="datetime" />
         </EntityType>
         <EntityType Name="VerifyEmail">
           <Key>
@@ -4307,6 +4323,18 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_ServicePaymentRetryDetails_ServicePayment">
+          <End Role="ServicePayment" Type="Self.ServicePayment" Multiplicity="1" />
+          <End Role="ServicePaymentRetryDetails" Type="Self.ServicePaymentRetryDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServicePayment">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ServicePaymentRetryDetails">
+              <PropertyRef Name="ServicePaymentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Settings_CategoryId">
           <End Role="SettingsCategory" Type="Self.SettingsCategory" Multiplicity="1" />
           <End Role="Settings" Type="Self.Settings" Multiplicity="*" />
@@ -4905,6 +4933,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="ScUsersAccessInfo" EntityType="Self.ScUsersAccessInfo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ServiceDeliveredLog" EntityType="Self.ServiceDeliveredLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ServicePayment" EntityType="Self.ServicePayment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ServicePaymentRetryDetails" EntityType="Self.ServicePaymentRetryDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Services" EntityType="Self.Services" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Settings" EntityType="Self.Settings" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SettingsCategory" EntityType="Self.SettingsCategory" Schema="dbo" store:Type="Tables" />
@@ -5563,6 +5592,10 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="Services" EntitySet="Services" />
             <End Role="ServicePayment" EntitySet="ServicePayment" />
           </AssociationSet>
+          <AssociationSet Name="FK_ServicePaymentRetryDetails_ServicePayment" Association="Self.FK_ServicePaymentRetryDetails_ServicePayment">
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+            <End Role="ServicePaymentRetryDetails" EntitySet="ServicePaymentRetryDetails" />
+          </AssociationSet>
           <AssociationSet Name="FK_Settings_CategoryId" Association="Self.FK_Settings_CategoryId">
             <End Role="SettingsCategory" EntitySet="SettingsCategory" />
             <End Role="Settings" EntitySet="Settings" />
@@ -5715,7 +5748,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="CVMPromo" EntityType="WSCModel.CVMPromo" />
           <EntitySet Name="SimReplacement" EntityType="WSCModel.SimReplacement" />
           <EntitySet Name="CustomerContactInfo" EntityType="WSCModel.CustomerContactInfo" />
-          <EntitySet Name="AbsherDetails" EntityType="WSCModel.AbsherDetails" />
           <EntitySet Name="Access" EntityType="WSCModel.Access" />
           <EntitySet Name="AccessOption" EntityType="WSCModel.AccessOption" />
           <EntitySet Name="AccessType" EntityType="WSCModel.AccessType" />
@@ -6514,6 +6546,12 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="DeliveryTrackingStatus" EntitySet="DeliveryTrackingStatus" />
           </AssociationSet>
           <EntitySet Name="AbsherCategory" EntityType="WSCModel.AbsherCategory" />
+          <EntitySet Name="ServicePaymentRetryDetails" EntityType="WSCModel.ServicePaymentRetryDetails" />
+          <AssociationSet Name="FK_ServicePaymentRetryDetails_ServicePayment" Association="WSCModel.FK_ServicePaymentRetryDetails_ServicePayment">
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+            <End Role="ServicePaymentRetryDetails" EntitySet="ServicePaymentRetryDetails" />
+          </AssociationSet>
+          <EntitySet Name="AbsherDetails" EntityType="WSCModel.AbsherDetails" />
           <AssociationSet Name="FK_AbsherDetails_AbsherCategory" Association="WSCModel.FK_AbsherDetails_AbsherCategory">
             <End Role="AbsherCategory" EntitySet="AbsherCategory" />
             <End Role="AbsherDetails" EntitySet="AbsherDetails" />
@@ -6613,18 +6651,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="ContactNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="SubmitTime" Type="DateTime" Precision="3" />
-        </EntityType>
-        <EntityType Name="AbsherDetails">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="RegID" Type="Int32" Nullable="false" />
-          <Property Name="Token" Type="String" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="true" />
-          <Property Name="ExpiryTime" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="IsValid" Type="Boolean" Nullable="false" />
-          <Property Name="Category" Type="Int32" />
-          <NavigationProperty Name="AbsherCategory" Relationship="WSCModel.FK_AbsherDetails_AbsherCategory" FromRole="AbsherDetails" ToRole="AbsherCategory" />
         </EntityType>
         <EntityType Name="Access">
           <Key>
@@ -8699,6 +8725,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <NavigationProperty Name="Services" Relationship="WSCModel.FK_ServicePayment_Services" FromRole="ServicePayment" ToRole="Services" />
           <NavigationProperty Name="UserSelectedPlan" Relationship="WSCModel.FK_UserSelectedPlan_ServicePayment" FromRole="ServicePayment" ToRole="UserSelectedPlan" />
           <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_ServicePayment" FromRole="ServicePayment" ToRole="DeliveryRequest" />
+          <NavigationProperty Name="ServicePaymentRetryDetails" Relationship="WSCModel.FK_ServicePaymentRetryDetails_ServicePayment" FromRole="ServicePayment" ToRole="ServicePaymentRetryDetails" />
         </EntityType>
         <EntityType Name="Services">
           <Key>
@@ -9094,6 +9121,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="Status" Type="Int32" />
           <Property Name="UpdateTime" Type="DateTime" Precision="3" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Verification_Registration" FromRole="Verification" ToRole="Registration" />
+          <Property Name="RetryCount" Type="Int32" />
+          <Property Name="LastRetryDatetime" Type="DateTime" Precision="3" />
         </EntityType>
         <EntityType Name="VerificationDetails">
           <Key>
@@ -9124,6 +9153,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="ExpiryDate" Type="DateTime" Precision="3" />
           <Property Name="Status" Type="Int32" />
           <Property Name="UpdateTime" Type="DateTime" Precision="3" />
+          <Property Name="RetryCount" Type="Int32" />
+          <Property Name="LastRetryDatetime" Type="DateTime" Precision="3" />
         </EntityType>
         <EntityType Name="VerifyEmail">
           <Key>
@@ -11190,6 +11221,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="ProcessDescription" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ValidateSubscription" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="SIMDeliveryOption">
           <Key>
@@ -11423,6 +11455,42 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="Category" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="AbsherDetails" Relationship="WSCModel.FK_AbsherDetails_AbsherCategory" FromRole="AbsherCategory" ToRole="AbsherDetails" />
         </EntityType>
+        <EntityType Name="ServicePaymentRetryDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServicePaymentID" Type="Int32" Nullable="false" />
+          <Property Name="retryCount" Type="Int32" Nullable="false" />
+          <Property Name="retryDatetime" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="ServicePayment" Relationship="WSCModel.FK_ServicePaymentRetryDetails_ServicePayment" FromRole="ServicePaymentRetryDetails" ToRole="ServicePayment" />
+        </EntityType>
+        <Association Name="FK_ServicePaymentRetryDetails_ServicePayment">
+          <End Type="WSCModel.ServicePayment" Role="ServicePayment" Multiplicity="1" />
+          <End Type="WSCModel.ServicePaymentRetryDetails" Role="ServicePaymentRetryDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServicePayment">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ServicePaymentRetryDetails">
+              <PropertyRef Name="ServicePaymentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AbsherDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="Token" Type="String" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="ExpiryTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsValid" Type="Boolean" Nullable="false" />
+          <Property Name="Category" Type="Int32" />
+          <Property Name="transactionId" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="AbsherToken" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AbsherCategory" Relationship="WSCModel.FK_AbsherDetails_AbsherCategory" FromRole="AbsherDetails" ToRole="AbsherCategory" />
+        </EntityType>
         <Association Name="FK_AbsherDetails_AbsherCategory">
           <End Type="WSCModel.AbsherCategory" Role="AbsherCategory" Multiplicity="0..1" />
           <End Type="WSCModel.AbsherDetails" Role="AbsherDetails" Multiplicity="*" />
@@ -11523,18 +11591,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
                 <ScalarProperty Name="ContactNumber" ColumnName="ContactNumber" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="AbsherDetails">
-            <EntityTypeMapping TypeName="WSCModel.AbsherDetails">
-              <MappingFragment StoreEntitySet="AbsherDetails">
-                <ScalarProperty Name="Category" ColumnName="Category" />
-                <ScalarProperty Name="IsValid" ColumnName="IsValid" />
-                <ScalarProperty Name="ExpiryTime" ColumnName="ExpiryTime" />
-                <ScalarProperty Name="Token" ColumnName="Token" />
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -13949,6 +14005,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySetMapping Name="Verification">
             <EntityTypeMapping TypeName="WSCModel.Verification">
               <MappingFragment StoreEntitySet="Verification">
+                <ScalarProperty Name="LastRetryDatetime" ColumnName="LastRetryDatetime" />
+                <ScalarProperty Name="RetryCount" ColumnName="RetryCount" />
                 <ScalarProperty Name="UpdateTime" ColumnName="UpdateTime" />
                 <ScalarProperty Name="Status" ColumnName="Status" />
                 <ScalarProperty Name="MonitoredProcessID" ColumnName="MonitoredProcessID" />
@@ -13982,6 +14040,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySetMapping Name="VerificationOTP">
             <EntityTypeMapping TypeName="WSCModel.VerificationOTP">
               <MappingFragment StoreEntitySet="VerificationOTP">
+                <ScalarProperty Name="LastRetryDatetime" ColumnName="LastRetryDatetime" />
+                <ScalarProperty Name="RetryCount" ColumnName="RetryCount" />
                 <ScalarProperty Name="UpdateTime" ColumnName="UpdateTime" />
                 <ScalarProperty Name="Status" ColumnName="Status" />
                 <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
@@ -14508,6 +14568,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySetMapping Name="OTPMonitoredProcess">
             <EntityTypeMapping TypeName="WSCModel.OTPMonitoredProcess">
               <MappingFragment StoreEntitySet="OTPMonitoredProcess">
+                <ScalarProperty Name="ValidateSubscription" ColumnName="ValidateSubscription" />
                 <ScalarProperty Name="ProcessDescription" ColumnName="ProcessDescription" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
@@ -14612,6 +14673,30 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <EntityTypeMapping TypeName="WSCModel.AbsherCategory">
               <MappingFragment StoreEntitySet="AbsherCategory">
                 <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ServicePaymentRetryDetails">
+            <EntityTypeMapping TypeName="WSCModel.ServicePaymentRetryDetails">
+              <MappingFragment StoreEntitySet="ServicePaymentRetryDetails">
+                <ScalarProperty Name="retryDatetime" ColumnName="retryDatetime" />
+                <ScalarProperty Name="retryCount" ColumnName="retryCount" />
+                <ScalarProperty Name="ServicePaymentID" ColumnName="ServicePaymentID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AbsherDetails">
+            <EntityTypeMapping TypeName="WSCModel.AbsherDetails">
+              <MappingFragment StoreEntitySet="AbsherDetails">
+                <ScalarProperty Name="AbsherToken" ColumnName="AbsherToken" />
+                <ScalarProperty Name="transactionId" ColumnName="transactionId" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="IsValid" ColumnName="IsValid" />
+                <ScalarProperty Name="ExpiryTime" ColumnName="ExpiryTime" />
+                <ScalarProperty Name="Token" ColumnName="Token" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

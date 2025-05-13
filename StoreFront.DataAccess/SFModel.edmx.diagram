@@ -58,6 +58,13 @@
         <AssociationConnector Association="StoreFrontModel.FK__Cards__CardShapI__276EDEB3" />
         <AssociationConnector Association="StoreFrontModel.FK__CardsOrde__CardI__33D4B598" />
         <AssociationConnector Association="StoreFrontModel.fk_Card" />
+        <EntityTypeShape EntityType="StoreFrontModel.MainCategoryVisibilityByType" Width="1.5" PointX="9.375" PointY="24.25" />
+        <EntityTypeShape EntityType="StoreFrontModel.Types" Width="1.5" PointX="8" PointY="29.875" />
+        <EntityTypeShape EntityType="StoreFrontModel.CardVisibilityByType" Width="1.5" PointX="10.25" PointY="13.75" />
+        <AssociationConnector Association="StoreFrontModel.FK_CardVisibilityByType_Cards" />
+        <AssociationConnector Association="StoreFrontModel.FK_MainCategoryVisibilityByType_MainCategories" />
+        <AssociationConnector Association="StoreFrontModel.FK_MainCategoryVisibilityByType_Types" />
+        <AssociationConnector Association="StoreFrontModel.FK_CardVisibilityByType_Types" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

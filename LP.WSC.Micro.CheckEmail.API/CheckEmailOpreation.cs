@@ -34,6 +34,8 @@ namespace LP.WSC.Micro.CheckEmail.API
 
         private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
         private static bool IsOmanOperation = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOmanOperation"]);
+        private static int RetryRequestOTPCount = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPCount"] ?? "5");
+        private static int RetryRequestOTPBlockTime = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPBlockTime"] ?? "30");
 
         APIResponse APIResultResponse = null;
         public CheckEmailResponse CheckEmail(string email)
@@ -140,6 +142,10 @@ namespace LP.WSC.Micro.CheckEmail.API
                                                 status = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
                                               
                                             }
+                                            else
+                                            {
+                                                status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+                                            }
                                         }
                                         else
                                         {
@@ -220,19 +226,11 @@ namespace LP.WSC.Micro.CheckEmail.API
 
                 }
             }
-            try
-            {
+          
                 checkemailresp.Status.Code = status.Code;
                 checkemailresp.Status.Name = status.IsSuccess ? status.SuccessMessage : status.ErrorMessage;
                 return checkemailresp;
-            }
-            catch
-            {
-                status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
-                checkemailresp.Status.Code = status.Code;
-                checkemailresp.Status.Name = status.IsSuccess ? status.SuccessMessage : status.ErrorMessage;
-                return checkemailresp;
-            }
+           
         }
 
         private void VerifiEmailAddress(string email)
@@ -394,9 +392,40 @@ namespace LP.WSC.Micro.CheckEmail.API
                             {
                                 VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1/* && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.SendOTPCodeToMSISDN*/);
                                 if (ExistVerification != null)
+                                {
+                                    if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                                    {
+                                        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                                        return checkmsisdnresp;
+                                    }
+                                    ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
+                                    if (ExistVerification.RetryCount > RetryRequestOTPCount)
+                                    {
+                                        ExistVerification.RetryCount = 1;
+                                    }
+                                    ExistVerification.LastRetryDatetime = DateTime.Now;
                                     verficationCode = ExistVerification.Code;
+                                    db.SaveChanges();
+
+                                }
                                 else
                                 {
+                                    int retryCount = 1;
+                                    VerificationOTP oldVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.Status == 1);
+                                    if (oldVerification != null)
+                                    {
+                                        if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                                        {
+                                            checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                                            return checkmsisdnresp;
+                                        }
+                                        retryCount = (oldVerification.RetryCount ?? 1) + 1;
+                                        if (retryCount > RetryRequestOTPCount)
+                                        {
+                                            retryCount = 1;
+                                        }
+                                    }
+
                                     verficationCode = CommonUtilites.GeneratePin();
                                     //ADD RECORD TO VERFICATION TABLE
                                     VerificationOTP verficationOTPTbl = (new VerificationOTP
@@ -405,7 +434,9 @@ namespace LP.WSC.Micro.CheckEmail.API
                                         Code = verficationCode,
                                         CodeDateTime = DateTime.Now,
                                         ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                                        Status = 1
+                                        Status = 1,
+                                        RetryCount = retryCount,
+                                        LastRetryDatetime = DateTime.Now
                                     });
                                     db.VerificationOTP.Add(verficationOTPTbl);
                                     db.SaveChanges();
@@ -600,9 +631,41 @@ namespace LP.WSC.Micro.CheckEmail.API
                             {
                                 VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1/* && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.SendOTPCodeToMSISDN*/);
                                 if (ExistVerification != null)
+                                {
+                                    if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                                    {
+                                        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                                        return checkmsisdnresp;
+                                    }
+                                    ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
+                                    if (ExistVerification.RetryCount > RetryRequestOTPCount)
+                                    {
+                                        ExistVerification.RetryCount = 1;
+                                    }
+                                    ExistVerification.LastRetryDatetime = DateTime.Now;
                                     verficationCode = ExistVerification.Code;
+                                    db.SaveChanges();
+
+                                }
+
                                 else
                                 {
+                                    int retryCount = 1;
+                                    VerificationOTP oldVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.Status == 1/* && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.SendOTPCodeToMSISDN*/);
+                                    if (oldVerification != null)
+                                    {
+                                        if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                                        {
+                                            checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                                            return checkmsisdnresp;
+                                        }
+                                        retryCount = (oldVerification.RetryCount ?? 1) + 1;
+                                        if (retryCount > RetryRequestOTPCount)
+                                        {
+                                            retryCount = 1;
+                                        }
+                                    }
+
                                     verficationCode = CommonUtilites.GeneratePin();
                                     //ADD RECORD TO VERFICATION TABLE
                                     VerificationOTP verficationOTPTbl = (new VerificationOTP
@@ -611,7 +674,9 @@ namespace LP.WSC.Micro.CheckEmail.API
                                         Code = verficationCode,
                                         CodeDateTime = DateTime.Now,
                                         ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                                        Status = 1
+                                        Status = 1,
+                                        RetryCount = retryCount,
+                                        LastRetryDatetime = DateTime.Now
                                     });
                                     db.VerificationOTP.Add(verficationOTPTbl);
                                     db.SaveChanges();

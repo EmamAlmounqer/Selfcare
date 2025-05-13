@@ -2507,7 +2507,7 @@ namespace LP.WSC.Core.Utilites
                                 var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == 3 && p.IsPrimary == true && p.BookingStatus == 1);
                                 if (bookedNumber != null)
                                 {
-                                    var ServicePayment = db.ServicePayment.Where(x => x.RegId == RegId && x.MSISDN== bookedNumber.BookedNumber && x.ServiceId == (int)Services.subscribBilling).OrderByDescending(x => x.ID).FirstOrDefault();
+                                    var ServicePayment = db.ServicePayment.Where(x => x.RegId == RegId && x.MSISDN == bookedNumber.BookedNumber && x.ServiceId == (int)Services.subscribBilling).OrderByDescending(x => x.ID).FirstOrDefault();
                                     if (ServicePayment != null && ServicePayment.PaymentTransactionId != null)
                                     {
                                         PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
@@ -2531,7 +2531,35 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 }
                                 break;
+                            case (int)FlowStatusFlags.onboardingChargeCaptured:
+                                if (SimActivated == true)
+                                    break;
+                                ServicePayment AuthorizeForOnboardingPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == RegId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding);
 
+                                if (AuthorizeForOnboardingPayment != null && AuthorizeForOnboardingPayment.PaymentTransactionId != null
+                                    && AuthorizeForOnboardingPayment.PaymentStatus == (int)Core.Utilites.PaymentStatus.PaymentConfirmed)
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
+                            case (int)FlowStatusFlags.PaymentPendingForonboarding:
+                                if (SimActivated == true)
+                                    break;
+                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 0))
+                                {
+                                    if (db.ServicePayment.Any(x => x.RegId == RegId && x.IsConfirmed == false && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+
+                                }
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
                             //case (int)FlowStatusFlags.Tahaqoq_Reached_max_number_of_retries:
                             //    if (SimActivated == true && IsKSA==true)
                             //        break;
@@ -2690,7 +2718,7 @@ namespace LP.WSC.Core.Utilites
 
 
                             case (int)FlowStatusFlags.FamilyPaymentCompleted:
-                                List<ServicePayment> payments = db.ServicePayment.Where(p => p.RegId == RegId && (p.ServiceId == (int)Services.FamilyPayment || p.ServiceId == (int)Services.VerifyCCWithPayment)).OrderByDescending(p => p.CreationDate).ToList();
+                                List<ServicePayment> payments = db.ServicePayment.Where(p => p.RegId == RegId && (p.ServiceId == (int)Services.FamilyPayment || p.ServiceId == (int)Services.VerifyCCWithPayment ||p.ServiceId== (int)Services.AuthorizeForFamilyPayment || p.ServiceId == (int)Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(p => p.CreationDate).ToList();
 
                                 foreach (ServicePayment payment in payments)
                                 {
@@ -2730,7 +2758,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
                             case (int)FlowStatusFlags.IoTPaymentCompleted:
                                 Booked_Numbers IoTnumber = number.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && IOTProductCodes.Any(x => x.ProductCode == Convert.ToInt32(p.ProductCode)));
-                                ServicePayment IoTpayment = db.ServicePayment.Where(p => p.RegId == RegId && p.ServiceId == (int)Services.FamilyPayment).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                                ServicePayment IoTpayment = db.ServicePayment.Where(p => p.RegId == RegId && (p.ServiceId == (int)Services.FamilyPayment || p.ServiceId == (int)Services.AuthorizeForFamilyPayment || p.ServiceId == (int)Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                                 if (IoTnumber != null && IoTpayment != null)
                                 {
                                     //if (!(db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.ServicePaymentId == IoTpayment.ID)))
@@ -2987,7 +3015,31 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 }
                                 break;
+                            case (int)FlowStatusFlags.onboardingChargeCaptured:
+                                ServicePayment AuthorizeForOnboardingPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == RegId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment);
 
+                                if (AuthorizeForOnboardingPayment != null && AuthorizeForOnboardingPayment.PaymentTransactionId != null
+                                    && AuthorizeForOnboardingPayment.PaymentStatus == (int)Core.Utilites.PaymentStatus.PaymentConfirmed)
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                break;
+                            case (int)FlowStatusFlags.PaymentPendingForonboarding:
+                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 0))
+                                {
+                                    if (db.ServicePayment.Any(x => x.RegId == RegId && x.IsConfirmed == false && (x.ServiceId == (int)Services.FamilyPayment || x.ServiceId == (int)Services.VerifyCCWithPayment||x.ServiceId== (int)Services.AuthorizeForFamilyPayment || x.ServiceId == (int)Services.AuthorizeForFamilyPaymentWithSaveCard)))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+
+                                }
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
                             default:
                                 if (CustomerFlowStatusFlagList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -3240,7 +3292,16 @@ namespace LP.WSC.Core.Utilites
                 var userreg = db.Registration.FirstOrDefault(x => x.ID == regId);
                 if (Operation != "UnRegister")
                 {
+                    List<string> MSISDN = new List<string>();
                     var userdevices = db.UserDevices.Where(x => x.ID == DeviceId).ToList();
+                    if (!string.IsNullOrEmpty(externalNumber))
+                    {
+                        MSISDN.Add(externalNumber);
+                    }
+                    else
+                    {
+                        MSISDN = userreg.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1).Select(x => x.BookedNumber).ToList();
+                    }
 
                     NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest UpdateCustomerPreferencesRequestobj = new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest
                     {
@@ -3248,18 +3309,9 @@ namespace LP.WSC.Core.Utilites
                         DeviceId = userdevices.Count() > 0 ? userdevices.Select(x => x.ID).ToList() : new List<string>() { DeviceId },
                         IOSToken = userdevices.Where(x => x.ChannelID == "iOS").Select(x => x.Token).ToList(),
                         AndroidToken = userdevices.Where(x => x.ChannelID == "Android").Select(x => x.Token).ToList(),
-                        MSISDN = userreg.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1).Select(x => x.BookedNumber).ToList(),
+                        MSISDN = MSISDN,
                         Lang = lang,
-                        //userChannelPermission = new NotificationIntegration.NotificationContract.UserChannelPermission()
-                        //{
-                        //    Informative_EmailIsEnable = true,
-                        //    Informative_PushIsEnable = true,
-                        //    Informative_SMSIsEnable = true
 
-                        //},
-
-                        //InAppIsEnable = true,
-                        //PushIsEnable = true,
                         //SMSIsEnable = true,
                         OperationType = Operation,
                         ExternalMSISDN = externalNumber
@@ -4117,7 +4169,11 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         Show_Cancel_button = 86,
         [EnumMember]
-        MigrationPaymentDone=87
+        MigrationPaymentDone = 87,
+        [EnumMember]
+        onboardingChargeCaptured = 88,
+         [EnumMember]
+        PaymentPendingForonboarding=89
     }
     public enum ScannedDocumentPageID
     {
@@ -4391,6 +4447,10 @@ namespace LP.WSC.Core.Utilites
         AuthorDeletionRefused = 15,
         OrderNotFound = 16,
         PaymentIdNotFound = 17,
+        WaitingForVerification = 18,
+        PaymentRefundPending = 19,
+        Authorised = 20,
+        Void = 21
     }
 
 
@@ -4439,7 +4499,13 @@ namespace LP.WSC.Core.Utilites
         EsimPayment = 25,
         Onboarding = 26,
         KNetOnboarding = 27,
-        KNetPayment = 28
+        KNetPayment = 28,
+        AuthorizeForOnboarding = 29,
+        CaptureForOnboarding = 30,
+        AuthorizeForOnboardingWithSaveCard = 31,
+        AuthorizeForFamilyPayment = 32,
+        AuthorizeForFamilyPaymentWithSaveCard = 33,
+        CaptureForFamilyPayment = 34
     }
 
 

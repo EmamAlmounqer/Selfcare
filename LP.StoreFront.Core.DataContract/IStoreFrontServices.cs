@@ -66,7 +66,7 @@ namespace LP.StoreFront.Core.DataContract
         [OperationContract]
         LookupsReponse GetLookups(int brandId);
         [OperationContract]
-        StoreFrontTreeResponse GetStoreFrontTree(int brandId, string codes, int? visibilityType, bool displayToNonLoggedInUsers);
+        StoreFrontTreeResponse GetStoreFrontTree(int brandId, string codes, int? visibilityType, string TypeCodes, bool displayToNonLoggedInUsers);
         [OperationContract]
         GetChangePlanCardsResponse GetChangePlanCards(int brandId);
         [OperationContract]

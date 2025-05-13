@@ -622,8 +622,9 @@ namespace LP.WSC.Micro.StoreFront.API
                             simType = _simType,
                             MonthlyDiscountedPriceVATIncl = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             DiscountedPriceVATIncl = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
-                            PlanCardPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
+                            // PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
+                            PlanCardPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
                             OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount)))
 
 
@@ -1015,6 +1016,8 @@ namespace LP.WSC.Micro.StoreFront.API
             string brand = HttpClientContext.Get("Virgin-Brand");
             string channel = HttpClientContext.Get("ChannelID");
             string process = HttpClientContext.Get("Virgin-Process");
+            string customerIDType;
+
             if (brand != null && brand.ToLower() == "friendi") brand = "friendi";
             else if (brand != null && brand.ToLower() == "virgin") brand = "Virgin";
             else
@@ -1046,6 +1049,11 @@ namespace LP.WSC.Micro.StoreFront.API
             {
                 // check if the current user has an account in SelfCare
                 bool isCustomerHasActiveAccount = CheckCustomerActiveAccountInSelfCare(RegId);
+
+                var customerEligibilityId = db.Registration.Where(x => x.ID == RegId).FirstOrDefault().CustomerEligibililtyID;
+                var customerEligibility = db.CustomerEligibililty.Where(x => x.ID == customerEligibilityId).FirstOrDefault();
+
+                customerIDType = isCustomerHasActiveAccount ? customerEligibility?.IDType : "";
 
                 // determine the product codes depend on the process
                 if (isFamily)
@@ -1096,7 +1104,7 @@ namespace LP.WSC.Micro.StoreFront.API
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
-                        storeFrontTreeResponse = client.GetStoreFrontTree(brandId, productCodeList, visibilityType, !isCustomerHasActiveAccount);
+                        storeFrontTreeResponse = client.GetStoreFrontTree(brandId, productCodeList, visibilityType, customerIDType, !isCustomerHasActiveAccount);
                         if (storeFrontTreeResponse.Response.Code == -811)
                         {
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;

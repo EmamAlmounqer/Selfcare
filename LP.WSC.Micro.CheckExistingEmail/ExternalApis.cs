@@ -29,6 +29,8 @@ using LP.WSC.Core.eNETIntegration;
 using System.Threading.Tasks;
 using LP.WSC.Micro.ExternalApis.PromotionService;
 using LP.Utilities;
+using Newtonsoft.Json;
+using System.Web.UI;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -1342,7 +1344,23 @@ namespace LP.WSC.Micro.ExternalApis
 
                     }
 
-
+                    var AuthPayment = db.ServicePayment.Where(x => x.RegId == UserReg.ID).OrderByDescending(x => x.ID).FirstOrDefault();
+                    if (AuthPayment != null && (AuthPayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding|| AuthPayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard))
+                    {
+                        var PaymentStatus = paymentgateway.CheckPaymentStatusV3(AuthPayment.PaymentTransactionId ?? 0);
+                        if (PaymentStatus.Status == (int)Core.Utilites.PaymentStatus.Authorised)
+                        {
+                            CustomerDetailsResponseobj.HasValidPaymentAuthorization = true;
+                        }
+                        else
+                        {
+                            CustomerDetailsResponseobj.HasValidPaymentAuthorization = false;
+                        }
+                    }
+                    else
+                    {
+                        CustomerDetailsResponseobj.HasValidPaymentAuthorization = false;
+                    }
                     var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == UserReg.ID && x.IsActive && x.PaymentType == 1);
                     if (usercredit != null)
                     {
@@ -2047,7 +2065,80 @@ namespace LP.WSC.Micro.ExternalApis
                         }
                     }
 
-                    return true;
+                    //-------------------------------chargeAuthorizedAmount
+                    try
+                    {
+                        var AuthPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == number.RegId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding|| x.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard));
+                        if (AuthPayment != null)
+                        {
+                            UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                            UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                            UpdateAuthorizeRequest.AuthID = AuthPayment.PAYID;
+                            UpdateAuthorizeRequest.Subscribername = null;
+                            UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                            UpdateAuthorizeRequest.Channel = null;
+                            UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_Charge";
+                            UpdateAuthorizeRequest.Ownertelno = null;
+                            UpdateAuthorizeRequest.Ownertown = null;
+                            UpdateAuthorizeRequest.Device = null;
+                            UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                            UpdateAuthorizeRequest.IsSuccess = true;
+
+
+                            UpdateAuthorizeResponse = paymentGateWayAPIs.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+                            if (UpdateAuthorizeResponse.response.IsSuccess)
+                            {
+                                var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.SuccessMessage);
+                                var servicePayment = new ServicePayment
+                                {
+                                    PaymentTransactionId = strData.PaymentTransactionsId,
+                                    ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
+                                    MSISDN = AuthPayment.MSISDN,
+                                    CreationDate = DateTime.Now,
+                                    RegId = number.RegId,
+                                    PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                                    Amount = AuthPayment.Amount,
+                                    PAYID = AuthPayment.PAYID,
+                                    OrderID = strData.OrderId,
+                                    IsConfirmed = true,
+                                    IsServiceDelivered = true,
+                                    PaymentStatus = (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed,
+                                };
+                                db.ServicePayment.Add(servicePayment);
+                                db.SaveChanges();
+                                //service payment
+                            }
+                            else
+                            {
+
+                                var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.ErrorMessage);
+                                var servicePayment = new ServicePayment
+                                {
+                                    PaymentTransactionId = strData.PaymentTransactionsId,
+                                    ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
+                                    MSISDN = AuthPayment.MSISDN,
+                                    CreationDate = DateTime.Now,
+                                    RegId = number.RegId,
+                                    PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                                    Amount = AuthPayment.Amount,
+                                    PAYID = AuthPayment.PAYID,
+                                    OrderID = strData.OrderId,
+                                    PaymentStatus = (int)Core.wsPaymentGateWay.PaymentStatus.PaymentError
+                                };
+                                db.ServicePayment.Add(servicePayment);
+                                db.SaveChanges();
+
+                                //-------------------------------chargeAuthorizedAmount
+
+                            }
+                        }
+                    }
+                    catch
+                    {
+
+                    }
+                        return true;
                 }
 
                 else

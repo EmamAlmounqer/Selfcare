@@ -209,6 +209,7 @@ namespace LP.WSC.Micro.Customer.API
                             numberwithfamilyDetails.AccessTypeID = accessForAll.AccessTypeID;
 
                         }
+                        numberwithfamilyDetails.Language = number.Language;
                         numberwithfamilyDetails.AccessTypeName = Enum.GetName(typeof(eAccessType), numberwithfamilyDetails.AccessTypeID).ToString();
                         numberwithfamilyDetails.IsPrimary = number.IsPrimary;
                         numberwithfamilyDetails.productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;

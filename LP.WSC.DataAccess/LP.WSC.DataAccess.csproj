@@ -894,6 +894,9 @@
     <Compile Include="ServicePayment.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ServicePaymentRetryDetails.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Services.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

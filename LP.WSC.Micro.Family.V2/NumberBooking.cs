@@ -7,7 +7,6 @@ using LP.WSC.Micro.Family.DataContract;
 using LP.WSC.Core.General;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.SessionsManagement;
-using System.ServiceModel.Web;
 using System.Configuration;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.CRMIntegration;

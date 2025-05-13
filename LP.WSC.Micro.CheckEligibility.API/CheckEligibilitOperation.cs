@@ -16,6 +16,7 @@ using Newtonsoft.Json;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using System.Text;
+using System.Runtime.InteropServices;
 
 namespace LP.WSC.Micro.CheckEligibility.API
 {
@@ -26,9 +27,14 @@ namespace LP.WSC.Micro.CheckEligibility.API
         //string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
         private static string _VISATypeId = ConfigurationManager.AppSettings["VISATypeId"];
+        private static string _GCCTypeId = ConfigurationManager.AppSettings["GCCTypeId"];
+        private static List<string> _PassportTypeIds = ConfigurationManager.AppSettings["PassportTypeIds"].ToStringList();
 
         private static string _baseAddressForActivation = ConfigurationManager.AppSettings["BaseAddressForActivation"];
         private static List<int> _eligibleCodesForVISAType = ConfigurationManager.AppSettings["EligibleCodesForVISAType"].ToIntegerList();
+        private static List<int> _eligibleCodesForGCCType = ConfigurationManager.AppSettings["EligibleCodesForGCCType"].ToIntegerList();
+        private static List<int> _eligibleCodesForPassportType = ConfigurationManager.AppSettings["EligibleCodesForPassportType"].ToIntegerList();
+
         public NationalitiesResponse GetNationalities(string IdType)
         {
             LP.WSC.Micro.CheckEligibility.API.ActivationService.EngineLanguage language;
@@ -193,7 +199,11 @@ namespace LP.WSC.Micro.CheckEligibility.API
                             Type = result.Name
                         };
 
-                        if (Type.Id == _VISATypeId && !_eligibleCodesForVISAType.Any(code => code == customerCode))
+                        if ((Type.Id == _VISATypeId && !_eligibleCodesForVISAType.Any(code => code == customerCode))
+                            || (Type.Id == _GCCTypeId && (!_eligibleCodesForGCCType.Any(code => code == customerCode || booked.IsMNP)))
+                            || (_PassportTypeIds.Any(code => code == Type.Id) && (!_eligibleCodesForPassportType.Any(code => code == customerCode || booked.IsMNP)))
+                             
+                            )
                             continue;
 
                         ListOfTypes.Add(Type);
@@ -272,11 +282,6 @@ namespace LP.WSC.Micro.CheckEligibility.API
                                     //UserRegistration.CustomerEligibililty.IsEligibleForAbsher ?? false;
                                     db.SaveChanges();
                                 }
-
-
-
-
-
 
                                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Result;

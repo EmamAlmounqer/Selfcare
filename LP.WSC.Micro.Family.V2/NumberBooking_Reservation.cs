@@ -8,13 +8,8 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.General;
-using System.Runtime.Caching;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
-using LP.WSC.Core;
-using System.ServiceModel;
-using System.Runtime.Remoting.Messaging;
 using LP.WSC.Core.POPlanServices;
-using LP.WSC.Core.ExternalProductAPIs;
 using RestSharp;
 using Newtonsoft.Json;
 using System.Configuration;
@@ -468,6 +463,7 @@ namespace LP.WSC.Micro.Family.V2
             DateTime InitialexpiryDate;
             try
             {
+                lang = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
                 string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
                 NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
                 List<Core.POPlanServices.Service> AvailableService = null;

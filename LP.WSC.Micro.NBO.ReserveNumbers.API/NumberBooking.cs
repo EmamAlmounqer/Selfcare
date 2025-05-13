@@ -358,6 +358,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
         private int Reserve(string MSISDN, Registration registration, string Email, string lang, string IsRandomOrResserveWitheNumber, WSCEntities db, bool isUserHaveEmail, out string _bookingCode, out string ReservationDate, bool IsRandomNumber = false)
         {
+            lang = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
 
             int responseCode = -1;
             _bookingCode = string.Empty;
@@ -605,7 +606,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 Booked_Numbers unreservednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                 if (unreservednumber == null)
                     NumbermangmentResponse = NumberBookingAPIs.UnReserveNumber(MSISDN);
-                LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers", "DeviceID =" + (string)HttpClientContext.Get("Virgin-Device-Id"), ex+"Numbermangmentresponse"+'='+ NumbermangmentResponse);
+                LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers", "DeviceID =" + (string)HttpClientContext.Get("Virgin-Device-Id"), ex + "Numbermangmentresponse" + '=' + NumbermangmentResponse);
                 return 0;
             }
 

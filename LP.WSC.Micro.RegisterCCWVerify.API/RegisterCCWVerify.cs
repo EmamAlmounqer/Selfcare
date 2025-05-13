@@ -36,6 +36,7 @@ using LP.WSC.Core.eNETIntegration;
 using LP.WSC.Micro.Family.DataContract.PaymentManagement;
 using LP.WSC.Micro.DataContract.Cart;
 using LP.WSC.Micro.DataContact.NBO.ReserveNumbers;
+using System.Web.UI;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
@@ -2254,6 +2255,12 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     //    responseCode = ResponseCode.NoPlansSelected;
                     //    return CreditCard;
                     //}
+                    
+                    
+                    //fix for amount that inserted to ServicePayment
+                    paymentAmount = lstpayment.Sum(x => x.Amount);
+                    //fix for amount that inserted to ServicePayment
+
                     if (string.IsNullOrEmpty(emailAddresss))
                     {
                         responseCode = ResponseCode.EmailIsNullOrEmpty;
@@ -5056,6 +5063,159 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
         //    }
         //}
+      public DataContact.RegisterCCWVerify.checkAuthorizeStatusResponse checkAuthorizeStatus(int regId)
+        {
+
+            string deviceId = string.Empty;
+            string Url = string.Empty;
+            var paymentgateway = new PaymentGateWayAPIs();
+            string userIp = (string)HttpClientContext.Get("UserIP");
+            string emailAddresss = ClientContext.Instance["Email"];
+            string ChannelID = (string)HttpClientContext.Get("ChannelID") ?? "Web";
+            string PlanVanityIDs = string.Empty;
+            POPlanServices planServices = new POPlanServices();
+            DataContact.RegisterCCWVerify.checkAuthorizeStatusResponse result = new DataContact.RegisterCCWVerify.checkAuthorizeStatusResponse();
+            var lstpayment = new List<PaymentItem>();
+            string plansList = string.Empty;
+            result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    ServicePayment Payment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard));
+                    if (Payment != null)
+                    {
+                        //var id = 72372;
+                        var PaymentStatus=paymentgateway.CheckPaymentStatusV3(Payment.PaymentTransactionId??0);
+                        if (PaymentStatus.Status == 21)
+                        {
+                            var customerAgeRange=db.CustomerAgeRange.Where(x => x.MainRegId == regId);
+                            if (customerAgeRange != null && customerAgeRange.Count() > 0)
+                            {
+                               List<int> SubRegID= customerAgeRange.Select(x => (int)x.SubRegId).ToList();
+                                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(x => SubRegID.Any(y=> y == x.RegId) && x.ReservationStatus == 3 && x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
+
+                                if (number != null)
+                                {
+                                    number.ReservationStatus = (int)ReservationType.initial;
+                                    number.ServicePaymentId = null;
+                                    var ifUserHadServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.BookedNumberId == number.ID);
+                                    ifUserHadServicePaymentId.ServicePaymentId = null;
+                                    Payment.PaymentStatus = (int)Core.Utilites.PaymentStatus.Void;
+                                    db.SaveChanges();
+                                }
+                                else
+                                {
+                                    result.Response = (new ValidationMsg())[ResponseCode.NoReservedNumber].Result;
+                                    return result;
+                                }
+                            }
+                            else
+                            {
+                                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
+
+                                if (number != null)
+                                {
+                                    number.ReservationStatus = (int)ReservationType.initial;
+                                    number.ServicePaymentId = null;
+                                    var ifUserHadServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.BookedNumberId == number.ID);
+                                    ifUserHadServicePaymentId.ServicePaymentId = null;
+                                    Payment.PaymentStatus = (int)Core.Utilites.PaymentStatus.Void;
+                                    db.SaveChanges();
+                                }
+                                else
+                                {
+                                    result.Response = (new ValidationMsg())[ResponseCode.NoReservedNumber].Result;
+                                    return result;
+                                }
+                            }
+                            result.IsExpired = true;
+                        }else if (PaymentStatus.Status == 20)
+                        {
+                            result.IsExpired = false;
+                        }
+                    }
+                    else
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                        return result;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    return result;
+                }
+
+            }
+            return result;
+
+        }
+        public DataContact.RegisterCCWVerify.booleanResult CancelOnboarding(int regId)
+        {
+
+            string deviceId = string.Empty;
+            string Url = string.Empty;
+            string userIp = (string)HttpClientContext.Get("UserIP");
+            string emailAddresss = ClientContext.Instance["Email"];
+            string ChannelID = (string)HttpClientContext.Get("ChannelID") ?? "Web";
+            string PlanVanityIDs = string.Empty;
+            POPlanServices planServices = new POPlanServices();
+            DataContact.RegisterCCWVerify.booleanResult result = new DataContact.RegisterCCWVerify.booleanResult();
+            var lstpayment = new List<PaymentItem>();
+            string plansList = string.Empty;
+            result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    Registration UserRegistrationDetails = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
+                    Booked_Numbers UserCommitNumber = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && 
+                    (x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) && x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
+                    var ifUserHadServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.BookedNumberId == UserCommitNumber.ID/*&& x.ServicePaymentId != null*/);
+
+                    if (ifUserHadServicePaymentId != null)
+                    {
+                        NumberBookingAPIs.UnReserveNumber(UserCommitNumber.BookedNumber);
+                        if (ifUserHadServicePaymentId.ServicePayment != null)
+                        {
+                            var userServicePaymentId = ifUserHadServicePaymentId.ServicePaymentId ?? 0;
+                            var servicePayment = db.ServicePayment.FirstOrDefault(x => x.ID == userServicePaymentId && x.IsConfirmed == true && x.RegId == UserRegistrationDetails.ID);
+                            PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+                            UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                            UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                            UpdateAuthorizeRequest.AuthID = servicePayment.PAYID;
+                            UpdateAuthorizeRequest.Subscribername = null;
+                            UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                            UpdateAuthorizeRequest.Channel = null;
+                            UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + UserCommitNumber.BookedNumber + "_Void";
+                            UpdateAuthorizeRequest.Ownertelno = null;
+                            UpdateAuthorizeRequest.Ownertown = null;
+                            UpdateAuthorizeRequest.Device = null;
+                            UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                            UpdateAuthorizeRequest.IsSuccess = false;
+                            UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+                            servicePayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.Void;
+                        }
+                        UserCommitNumber.ReservationStatus = (int)ReservationType.cancel;
+                        UserCommitNumber.CancelReservationTime = DateTime.Now; 
+                        
+                        db.UserSelectedPlan.RemoveRange(db.UserSelectedPlan.Where(x => x.RegId == regId && x.BookedNumberId == UserCommitNumber.ID).AsEnumerable());
+                        db.SaveChanges();
+                       
+                    }
+                }
+                catch (Exception ex)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    return result;
+                }
+
+            }
+            return result;
+
+        }
     }
 }
 

@@ -577,5 +577,52 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             }
             return RegisterCreditCardWithVerificationResults;
         }
+        public DataContact.RegisterCCWVerify.checkAuthorizeStatusResponse checkAuthorizeStatus()
+        {
+            ResponseCode responseCode;
+            string orderID;
+            string statusID;
+            string Email = null;
+            var responseResult = new DataContact.RegisterCCWVerify.checkAuthorizeStatusResponse();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                responseResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return responseResult;
+            }
+
+            int regId = int.Parse(ClientContext.Instance["RegId"]);
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            responseResult = RegisterCCWVerify.checkAuthorizeStatus(regId);
+
+            return responseResult;
+        }
+
+        public DataContact.RegisterCCWVerify.booleanResult CancelOnboarding()
+        {
+            ResponseCode responseCode;
+            string orderID;
+            string statusID;
+            string Email = null;
+            var responseResult = new DataContact.RegisterCCWVerify.booleanResult();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                responseResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return responseResult;
+            }
+
+            int regId = int.Parse(ClientContext.Instance["RegId"]);
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            responseResult = RegisterCCWVerify.CancelOnboarding(regId);
+
+            return responseResult;
+        }
     }
 }

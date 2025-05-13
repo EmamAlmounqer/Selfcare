@@ -31,7 +31,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CVMPromo> CVMPromo { get; set; }
         public virtual DbSet<SimReplacement> SimReplacement { get; set; }
         public virtual DbSet<CustomerContactInfo> CustomerContactInfo { get; set; }
-        public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
         public virtual DbSet<Access> Access { get; set; }
         public virtual DbSet<AccessOption> AccessOption { get; set; }
         public virtual DbSet<AccessType> AccessType { get; set; }
@@ -274,5 +273,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomerMigrationDetails> CustomerMigrationDetails { get; set; }
         public virtual DbSet<DeliveryRequest> DeliveryRequest { get; set; }
         public virtual DbSet<AbsherCategory> AbsherCategory { get; set; }
+        public virtual DbSet<ServicePaymentRetryDetails> ServicePaymentRetryDetails { get; set; }
+        public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
     }
 }

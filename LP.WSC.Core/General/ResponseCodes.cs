@@ -3096,6 +3096,151 @@ namespace LP.WSC.Core.General
         [Description("Reporting and reported numbers must be different. ")]
         [WSCEnumAttribute("-7310")]
         Reportingandreportednumbersmustbedifferent,
+        [Description("PaymentAuthorizeExpired")]
+        [WSCEnumAttribute("-7311")]
+        PaymentAuthorizedIsExpired,
+
+
+        #region newPaymentErrorCode
+        [Description("Captured")]
+        [WSCEnumAttribute("-7312")]
+        Captured,
+        [Description("Authorized")]
+        [WSCEnumAttribute("-7313")]
+        Authorized,
+        [Description("Initiated")]
+        [WSCEnumAttribute("-7314")]
+        Initiated,
+        [Description("In Progress")]
+        [WSCEnumAttribute("-7315")]
+        InProgress,
+        [Description("Abandoned")]
+        [WSCEnumAttribute("-7316")]
+        Abandoned,
+        [Description("Canceled")]
+        [WSCEnumAttribute("-7317")]
+        Canceled,
+        [Description("Deferred")]
+        [WSCEnumAttribute("-7318")]
+        Deferred,
+        [Description("Expired")]
+        [WSCEnumAttribute("-7319")]
+        Expired,
+        [Description("Failed")]
+        [WSCEnumAttribute("-7320")]
+        Failed,
+        [Description("Failed, Invalid Parameter")]
+        [WSCEnumAttribute("-7321")]
+        FailedInvalidParameter,
+        [Description("Failed, Duplicate")]
+        [WSCEnumAttribute("-7322")]
+        FailedDuplicate,
+        [Description("Failed, Locked")]
+        [WSCEnumAttribute("-7323")]
+        FailedLocked,
+        [Description("Failed, Invalid Card No")]
+        [WSCEnumAttribute("-7324")]
+        FailedInvalidCardNo,
+        [Description("Failed, Invalid Expiry")]
+        [WSCEnumAttribute("-7325")]
+        FailedInvalidExpiry,
+        [Description("Failed, Expired Card")]
+        [WSCEnumAttribute("-7326")]
+        FailedExpiredCard,
+        [Description("Failed, Unspecified Failure")]
+        [WSCEnumAttribute("-7327")]
+        FailedUnspecifiedFailure,
+        [Description("Declined")]
+        [WSCEnumAttribute("-7328")]
+        Declined,
+        [Description("Declined, Incorrect CSC/CVV")]
+        [WSCEnumAttribute("-7329")]
+        DeclinedIncorrectCSCorCVV,
+        [Description("Declined, 3D Security - Incorrect")]
+        [WSCEnumAttribute("-7330")]
+        Declined3DSecurityIncorrect,
+        [Description("Declined, 3D Security - Card not Enrolled")]
+        [WSCEnumAttribute("-7331")]
+        Declined3DSecurityCardnotEnrolled,
+        [Description("Declined, Insufficient Funds")]
+        [WSCEnumAttribute("-7332")]
+        DeclinedInsufficientFunds,
+        [Description("Declined, Transaction Type Not Supported")]
+        [WSCEnumAttribute("-7333")]
+        DeclinedTransactionTypeNotSupported,
+        [Description("Declined, Card Issuer")]
+        [WSCEnumAttribute("-7334")]
+        DeclinedCardIssuer,
+        [Description("Declined, Card Issuer - No Reply")]
+        [WSCEnumAttribute("-7335")]
+        DeclinedCardIssuerNoReply,
+        [Description("Declined, Card Issuer - Do not Contact")]
+        [WSCEnumAttribute("-7336")]
+        DeclinedCardIssuerDonotContact,
+        [Description("Declined, Card Issuer - Referral Response")]
+        [WSCEnumAttribute("-7337")]
+        DeclinedCardIssuerReferralResponse,
+        [Description("Declined, Card Issuer - Error")]
+        [WSCEnumAttribute("-7338")]
+        DeclinedCardIssuerError,
+        [Description("Declined, Not Authenticated")]
+        [WSCEnumAttribute("-7339")]
+        DeclinedNotAuthenticated,
+        [Description("Declined, Card Acquirer - Error")]
+        [WSCEnumAttribute("-7340")]
+        DeclinedCardAcquirerError,
+        [Description("Declined, Card Issuer - Risk Check")]
+        [WSCEnumAttribute("-7341")]
+        DeclinedCardIssuerRiskCheck,
+        [Description("Declined, Tap")]
+        [WSCEnumAttribute("-7342")]
+        DeclinedTap,
+        [Description("Declined, Authentication Failed")]
+        [WSCEnumAttribute("-7343")]
+        DeclinedAuthenticationFailed,
+        [Description("Void")]
+        [WSCEnumAttribute("-7344")]
+        Void,
+        [Description("Restricted")]
+        [WSCEnumAttribute("-7345")]
+        Restricted,
+        [Description("Restricted, Retry Limit Exceeded")]
+        [WSCEnumAttribute("-7346")]
+        RestrictedRetryLimitExceeded,
+        [Description("Restricted, Bank")]
+        [WSCEnumAttribute("-7347")]
+        RestrictedBank,
+        [Description("Restricted, Tap")]
+        [WSCEnumAttribute("-7348")]
+        RestrictedTap,
+        [Description("Timed Out")]
+        [WSCEnumAttribute("-7349")]
+        TimedOut,
+        [Description("Unknown")]
+        [WSCEnumAttribute("-7350")]
+        Unknown,
+        [Description("Card is Removed")]
+        [WSCEnumAttribute("-7351")]
+        CardIsRemoved,
+        #endregion
+
+        [Description("Invalid Category.")]
+        [WSCEnumAttribute("-7352")]
+        InvalidCategory,
+
+
+        [Description("Absher Request Faild.")]
+        [WSCEnumAttribute("-7353")]
+        AbsherRequestFaild,
+
+        [Description("Absher EXPIRED.")]
+        [WSCEnumAttribute("-7354")]
+        AbsherEXPIRED,
+
+        [Description("Absher UNMATCHED.")]
+        [WSCEnumAttribute("-7355")]
+        AbsherUNMATCHED,
+
 
 
     }

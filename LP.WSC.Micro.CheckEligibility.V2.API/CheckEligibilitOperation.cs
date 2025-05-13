@@ -40,6 +40,8 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
         private static bool EnableCrmCall = Convert.ToBoolean(ConfigurationManager.AppSettings["EnableCrmCall"]);
         private static List<int> _eligibleCodesForVISAType = ConfigurationManager.AppSettings["EligibleCodesForVISAType"].ToIntegerList();
         private static string _VISATypeId = ConfigurationManager.AppSettings["VISATypeId"];
+        private static string _GCCTypeId = ConfigurationManager.AppSettings["GCCTypeId"];
+        private static string _PassportTypeId = ConfigurationManager.AppSettings["PassportTypeId"];
 
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
 
@@ -193,6 +195,8 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
 
             int isMNP = 0;
             bool isVistorVisa = IDType == _VISATypeId ? true : false;
+            bool isGCCType = IDType == _GCCTypeId ? true : false;
+            bool isPassportType = IDType == _PassportTypeId ? true : false;
 
             using (WSCEntities db = new WSCEntities())
             {
@@ -305,8 +309,8 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                 }
 
 
-                                //if (!isVistorVisa)
-                                //{   //-------------------Add Tahaqoq Valedation on the Customer Contact number -----------------------
+                                if (!isVistorVisa && !isGCCType && !isPassportType)
+                                {   //-------------------Add Tahaqoq Valedation on the Customer Contact number -----------------------
 
                                     if (EnableTahaqoq && (checkEligibility.IsEligible || CheckEligibilityAgain == false))
                                     {
@@ -539,7 +543,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                         notification.CallNotification("Activation/SendActivationOTP", ContactNumber, new PostEventData() { EventParam = parameterList }, "OTP").GetAwaiter().GetResult();
 
                                     }
-                          //      }
+                                }
                                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Result;
                             }

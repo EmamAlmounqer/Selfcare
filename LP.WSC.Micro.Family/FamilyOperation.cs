@@ -346,8 +346,11 @@ namespace LP.WSC.Micro.Family
                                         var productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString()).FirstOrDefault();
 
                                         if (UserPlan.ProductCode != null && productcodes.Contains(UserPlan.ProductCode))
-                                            booked_Number.ProductCode = newCode.ToString();
+                                           booked_Number.ProductCode = newCode.ToString();
+                                           
+                                        
                                     }
+                                    booked_Number.IsPrimary = true;
                                 }
                                 ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsValid == true);
                                 if (SimDetails != null)

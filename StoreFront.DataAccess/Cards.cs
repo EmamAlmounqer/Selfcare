@@ -19,6 +19,7 @@ namespace StoreFront.DataAccess
             this.CardDetails = new HashSet<CardDetails>();
             this.CardsOrdering = new HashSet<CardsOrdering>();
             this.CardVisibility = new HashSet<CardVisibility>();
+            this.CardVisibilityByType = new HashSet<CardVisibilityByType>();
         }
     
         public int Id { get; set; }
@@ -38,5 +39,6 @@ namespace StoreFront.DataAccess
         public virtual CardShapes CardShapes { get; set; }
         public virtual ICollection<CardsOrdering> CardsOrdering { get; set; }
         public virtual ICollection<CardVisibility> CardVisibility { get; set; }
+        public virtual ICollection<CardVisibilityByType> CardVisibilityByType { get; set; }
     }
 }
