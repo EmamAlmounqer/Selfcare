@@ -13,6 +13,7 @@ using System.Data.Entity;
 using System.Configuration;
 using System.Threading;
 using Newtonsoft.Json;
+using LP.WSC.Micro.ExternalApis;
 
 namespace LP.Micro.RewardEngine
 {
@@ -116,56 +117,71 @@ namespace LP.Micro.RewardEngine
         {
 
             RedeeemRewardResponse returnParam = new RedeeemRewardResponse();
+
             using (RewardEngineEntities db = new RewardEngineEntities())
             {
-                RewardChance rewardChance = db.RewardChances.Include(x => x.RewardSlice).FirstOrDefault(x => x.Id == SliceId);
-                returnParam.RewardName = rewardChance.RewardSlice.Name;
-
-                if (rewardChance != null && rewardChance.RewardSlice != null)
+                var lastRewardHistory = db.RewardHistories.OrderByDescending(x => x.RedeemDate).FirstOrDefault(x => x.MSISDN == MSISDN);
+                DateTime date = lastRewardHistory != null ? lastRewardHistory.RedeemDate : DateTime.MinValue;
+                if (Helpers.RedeemRewardEnable(date))
                 {
-                    if (rewardChance.RewardSlice.TypeId == 1)
+                    RewardChance rewardChance = db.RewardChances.Include(x => x.RewardSlice).FirstOrDefault(x => x.Id == SliceId);
+                    returnParam.RewardName = rewardChance.RewardSlice.Name;
+
+                    if (rewardChance != null && rewardChance.RewardSlice != null)
                     {
-                        using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
+                        if (rewardChance.RewardSlice.TypeId == 1)
                         {
-                            var AddPromoresult = client.RedeemPromotion(ProductCode, rewardChance.RewardSlice.PromoID ?? 0, rewardChance.RewardSlice.PluginCode, MSISDN, null, null);
-                            returnParam.PromotionDetails = JsonConvert.DeserializeObject<PromotionDTO>(AddPromoresult.PromotionDTO.Value);
-                            double duration = Convert.ToDouble(returnParam.PromotionDetails.Duration);
-                            returnParam.PromotionDetails.Validity = DateTime.Now.AddDays(duration);
+                            using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
+                            {
+                                var AddPromoresult = client.RedeemPromotion(ProductCode, rewardChance.RewardSlice.PromoID ?? 0, rewardChance.RewardSlice.PluginCode, MSISDN, null, null);
+                                returnParam.PromotionDetails = JsonConvert.DeserializeObject<PromotionDTO>(AddPromoresult.PromotionDTO.Value);
+                                double duration = Convert.ToDouble(returnParam.PromotionDetails.Duration);
+                                returnParam.PromotionDetails.Validity = DateTime.Now.AddDays(duration);
+                            }
+                            RewardHistory _rewardHistory = new RewardHistory();
+                            _rewardHistory.MSISDN = MSISDN;
+                            _rewardHistory.RedeemDate = DateTime.Now;
+                            _rewardHistory.RewardId = rewardChance.RewardSlice.Id;
+                            db.RewardHistories.Add(_rewardHistory);
+                            db.SaveChanges();
                         }
-                        RewardHistory _rewardHistory = new RewardHistory();
-                        _rewardHistory.MSISDN = MSISDN;
-                        _rewardHistory.RedeemDate = DateTime.Now;
-                        _rewardHistory.RewardId = rewardChance.RewardSlice.Id;
-                        db.RewardHistories.Add(_rewardHistory);
-                        db.SaveChanges();
-                    }
-                    else if (rewardChance.RewardSlice.TypeId == 2)
-                    {
+                        else if (rewardChance.RewardSlice.TypeId == 2)
+                        {
 
-                    }
-                    else if (rewardChance.RewardSlice.TypeId == 3)
-                    {
+                        }
+                        else if (rewardChance.RewardSlice.TypeId == 3)
+                        {
 
+                        }
+                        else
+                        {
+                            returnParam.Response.Code = -3;
+                            returnParam.Response.IsSuccess = false;
+                            returnParam.Response.SuccessMessage = "";
+                            returnParam.Response.ErrorMessage = "RewardTypeNotExist.";
+                            return returnParam;
+                        }
                     }
                     else
                     {
                         returnParam.Response.Code = -3;
                         returnParam.Response.IsSuccess = false;
                         returnParam.Response.SuccessMessage = "";
-                        returnParam.Response.ErrorMessage = "RewardTypeNotExist.";
+                        returnParam.Response.ErrorMessage = "RewardNotExist.";
                         return returnParam;
                     }
+
                 }
                 else
                 {
                     returnParam.Response.Code = -3;
                     returnParam.Response.IsSuccess = false;
                     returnParam.Response.SuccessMessage = "";
-                    returnParam.Response.ErrorMessage = "RewardNotExist.";
+                    returnParam.Response.ErrorMessage = "NotEligableRightNow.";
                     return returnParam;
                 }
-
             }
+
 
             returnParam.Response.Code = 8;
             returnParam.Response.IsSuccess = true;
@@ -657,5 +673,6 @@ namespace LP.Micro.RewardEngine
                 return RewardList;
             }
         }
+
     }
 }

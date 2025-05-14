@@ -364,7 +364,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                                                         }
 
                                                         List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
+                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName =="");
 
                                                         eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
                                                         if (accountVerification.MobileType == "PostPaid")

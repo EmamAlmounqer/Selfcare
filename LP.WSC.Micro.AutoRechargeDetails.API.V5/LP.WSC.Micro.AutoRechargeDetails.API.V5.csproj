@@ -55,7 +55,7 @@
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.AI.Web">
-      <HintPath>..\..\..\..\Documents\Dlls\Microsoft.AI.Web.dll</HintPath>
+      <HintPath>..\External\Dlls\Microsoft.AI.Web.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.3\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
@@ -362,6 +362,10 @@
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.RegisterCCWVerify\LP.WSC.Micro.DataContract.RegisterCCWVerify.csproj">
       <Project>{88A9F1B6-D1DE-4B13-ABE3-7E6AFA45ABE4}</Project>

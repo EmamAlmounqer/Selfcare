@@ -14,12 +14,6 @@ namespace LP.WSC.DataAccess
     
     public partial class MNP_Details
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public MNP_Details()
-        {
-            this.Booked_Numbers = new HashSet<Booked_Numbers>();
-        }
-    
         public int Id { get; set; }
         public Nullable<System.DateTime> SubmitDate { get; set; }
         public string Operator { get; set; }
@@ -28,8 +22,6 @@ namespace LP.WSC.DataAccess
         public Nullable<int> MNPRetryCounter { get; set; }
         public string MNPNumber { get; set; }
     
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
         public virtual MNP_Details MNP_Details1 { get; set; }
         public virtual MNP_Details MNP_Details2 { get; set; }
     }

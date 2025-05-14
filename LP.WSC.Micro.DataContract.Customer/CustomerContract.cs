@@ -264,6 +264,10 @@ namespace LP.WSC.Micro.DataContract.Customer
         [DataMember]
         public bool Is5G { get; set; }
 
+        [DataMember]
+        public string JoiningDate { get; set; }
+        [DataMember]
+        public bool EnableMGM { get; set; }
     }
 
     [Serializable]

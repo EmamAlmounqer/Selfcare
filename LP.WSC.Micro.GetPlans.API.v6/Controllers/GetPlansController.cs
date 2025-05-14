@@ -1467,6 +1467,92 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 }
             }
         }
+        #region API Validation MSG
+        [APIResponse(-7129, "No Promo Code Set For User.")]
+        [APIResponse(-7131, "Promo Code not valid anymore.")]
+        [APIResponse(-7224, "You already generated the code.")]
+        [APIResponse(-5003, "Phone Number not found.")]
+        [APIResponse(-7246, "You already have this promo.")]
+        [APIResponse(-4020, "Unknown Error.")]
+        [APIResponse(-438, "Promo Code Not Exist Or Expired.")]
+        [APIResponse(-7223, "Must Be Active From Month Ago.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
+        [HttpGet]
+        [Route("EvaluateContentServices")]
+        public EvaluateContentServicesResponse EvaluateContentServices(string Code, string MSISDN, string ServicesIDs)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "Code", Code }, { "MSISDN", MSISDN }, { "ServicesIDs", ServicesIDs } };
+
+            EvaluateContentServicesResponse returnParam = new EvaluateContentServicesResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (GetPlansOperation opration = new GetPlansOperation())
+                    {
+                        returnParam = opration.EvaluateContentServices(Code, MSISDN, ServicesIDs);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "EvaluateContentServices");
+
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
     }
 }
 

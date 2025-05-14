@@ -68,25 +68,31 @@ namespace LP.WSC.Core.Utilites
                 {
                     using (var client = new HttpClient())
                     {
-                        // client.DefaultRequestHeaders.Add("Authorization", NotificationAuthorization);
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+
                         if (!string.IsNullOrWhiteSpace(NotificationUser) && !string.IsNullOrWhiteSpace(NotificationPassword))
                         {
                             var authenticationString = Convert.ToBase64String(Encoding.ASCII.GetBytes(string.Format("{0}:{1}", NotificationUser, NotificationPassword)));
-                            //var authenticationString = $"{NotificationUser}:{NotificationPassword}";
+
                             var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         }
-
-
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+
                         client.DefaultRequestHeaders.Add(NotificationBrandKey, brand);
                         client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
+
                         neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
-                        HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl + "?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
-                        response.EnsureSuccessStatusCode();
+                        var response = client.PostAsJsonAsync(
+                            string.Format(
+                                SendNotificationByApiNameUrl + "?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}",
+                                apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId
+                            ), postEventData
+                        ).GetAwaiter().GetResult();                        //response.EnsureSuccessStatusCode();
+
                         neTrigger.Result = response.StatusCode.ToString();
                         if (response.IsSuccessStatusCode)
                         {
@@ -96,11 +102,15 @@ namespace LP.WSC.Core.Utilites
                             db.SaveChanges();
                             return true;
                         }
+
+
+
                         db.NETrigger.Add(neTrigger);
                         //  db.CustomerPreferencesLogs.Add(log);
                         db.SaveChanges();
                         return false;
                     }
+
                 }
                 catch (HttpRequestException e)
                 {

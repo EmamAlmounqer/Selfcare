@@ -14,7 +14,6 @@ using System.Threading.Tasks;
 using System.Web.Hosting;
 
 using LP.WSC.Core.SessionsManagement;
-using LP.WSC.DataAccess;
 using System.Text.RegularExpressions;
 using LP.WSC.Micro.DataContract.GetUsageHistory;
 using System.Runtime.Serialization.Formatters.Binary;

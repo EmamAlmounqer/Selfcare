@@ -19,6 +19,8 @@ using System.Data.SqlClient;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.wsPaymentGateWay;
+using System.Text.RegularExpressions;
+using System.Globalization;
 
 namespace LP.WSC.Micro.PaymentHistory.V2.API
 {
@@ -26,6 +28,9 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
     {
         private const string DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
         private static string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private bool AllowTest = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["AllowTest"] ?? "false");
+        private string TestPhoneNumber = System.Configuration.ConfigurationManager.AppSettings["TestPhoneNumber"];
+
 
         public GetSpendingTransactionResponse GetSpendingTransactions(string fromDate, string toDate, string MSISDN)
         {
@@ -229,7 +234,10 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             //}
             ////}
             //#endregion Recharges History
-
+            if (AllowTest && !string.IsNullOrEmpty(TestPhoneNumber))
+            {
+                MSISDN = TestPhoneNumber;
+            }
             #region Payment History
 
             foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistoryWithDetails(creditCardIDs, number.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
@@ -759,7 +767,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                 //    GroupingKey = UIGroupingKey..ToString();
                                 //}
                                 if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet))
-                                    Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Math.Abs(Convert.ToDouble(item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet).PaidAmount)) * -1, Datetime = transaction.Datetime, PaymentMethod = Core.Utilites.ePaymentMethod.Balance.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = transaction.TransactionGroupingKey });
+                                    Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Math.Abs(Convert.ToDouble(item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet).PaidAmount)) * -1, Datetime = transaction.Datetime, PaymentMethod = Core.Utilites.ePaymentMethod.Balance.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = transaction.TransactionGroupingKey,StandalonePack=transaction.StandalonePack });
                                 //if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard))
                                 //    Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Math.Abs(Convert.ToDouble(item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard).PaidAmount)) * -1, Datetime = transaction.Datetime, PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
                             }
@@ -836,7 +844,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
             #endregion
 
-            #region Event charges & Voucher Refills
+            #region Event charges & Voucher Refills & Advance Credit
 
             using (DWHStagingDataEntities db = new DWHStagingDataEntities())
             {
@@ -886,6 +894,37 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                         transaction.ServiceTypeDetails = null;
 
                         TotalAmount += Convert.ToDouble(item.amount);
+
+                        Response.PaymentTransaction.Add(transaction);
+                    }
+                }
+
+                #endregion
+
+                #region Advance Credit
+                List<GetAdjustmentDetails_Result> AdjustmentDetails = db.GetAdjustmentDetails(MSISDN, FromDate, ToDate).ToList();
+
+                foreach (GetAdjustmentDetails_Result item in AdjustmentDetails.Where(p => p.adjustment_reason == "FMO_ACS_Loan_Transfer"))
+                {
+                    double Amount = 0;
+                    string additionalInfo = item.additional_info;
+
+                    Match StrAmount = Regex.Match(additionalInfo, "^.*?([0-9]+(?:\\.[0-9]+)?).*$");
+                    Amount = Convert.ToDouble(StrAmount.Groups[1].Value, CultureInfo.InvariantCulture);
+
+                    if (Amount != 0)
+                    {
+                        LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+
+                        transaction.ServiceTypeDetails = null;
+                        transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
+                        transaction.Amount = Amount;
+                        transaction.ServiceType = ePaymentMethodServiceType.AdvanceCredit.ToString();
+                        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
+                        transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
+                        transaction.ServiceTypeDetails = null;
+
+                        TotalAmount += Convert.ToDouble(Amount);
 
                         Response.PaymentTransaction.Add(transaction);
                     }

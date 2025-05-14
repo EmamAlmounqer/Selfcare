@@ -1096,6 +1096,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
             }
+            else if (result.ErrorCode == "015")
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                return Response;
+            }
             else
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;

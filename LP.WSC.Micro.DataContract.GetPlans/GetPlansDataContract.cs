@@ -44,6 +44,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public bool IsNeedTopUp { get; set; }
+        [DataMember]
+        public string SubscriptionType { get; set; }
 
 
         public SubscribedPlan()
@@ -593,7 +595,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     [DataContract]
     public class Services : ReturnResponse
     {
-
+        [DataMember]
+        public bool IsGCC { set; get; }
         [DataMember]
         public decimal Price { set; get; }
         [DataMember]
@@ -673,7 +676,11 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public RepurchaseBonus RepurchaseBonus { get; set; }
 
-
+        [DataMember]
+        public string PromotionCode { get; set; } 
+        [DataMember]
+        public int? Weight { get; set; }
+       
 
     }
 
@@ -1287,6 +1294,14 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     {
 
 
+
+    }
+    [Serializable]
+    [DataContract]
+    public class EvaluateContentServicesResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsEligible { get; set; }
 
     }
 }

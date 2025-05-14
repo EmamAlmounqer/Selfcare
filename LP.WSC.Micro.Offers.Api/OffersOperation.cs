@@ -13,14 +13,34 @@ using LP.WSC.Core.POPlanServices;
 using System.Data.SqlClient;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
+using RestSharp;
+using RestSharp.Serialization.Json;
+using LP.Utilities;
+using System.Configuration;
+using System.Data.Entity;
 
 namespace LP.WSC.Micro.Offers.Api
 {
     public class OffersOperation : OperationBase
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
-        private string DefaultPromo = System.Configuration.ConfigurationManager.AppSettings["DefaultPromo"];
-        private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
+        private string DefaultPromo = System.Configuration.ConfigurationManager.AppSettings["DefaultPromo"] ?? "";
+        private string _quad_level = System.Configuration.ConfigurationManager.AppSettings["quad_level"];
+        private string _container_type = System.Configuration.ConfigurationManager.AppSettings["container_type"];
+        private string _fetch_depth = System.Configuration.ConfigurationManager.AppSettings["fetch_depth"];
+        private string _fetch_count = System.Configuration.ConfigurationManager.AppSettings["fetch_count"];
+        private string _channel_name = System.Configuration.ConfigurationManager.AppSettings["channel_name"];
+        private string _detail = System.Configuration.ConfigurationManager.AppSettings["detail"];
+        private string _offer_status = System.Configuration.ConfigurationManager.AppSettings["offer_status"];
+        private string _offerCategory = System.Configuration.ConfigurationManager.AppSettings["offerCategory"];
+        private string _offerSubCategory = System.Configuration.ConfigurationManager.AppSettings["offerSubCategory"];
+        private string _retailerMsisdn = System.Configuration.ConfigurationManager.AppSettings["retailerMsisdn"];
+        private string _reward_type = System.Configuration.ConfigurationManager.AppSettings["reward_type"];
+        private string _campaign_type = System.Configuration.ConfigurationManager.AppSettings["campaign_type"];
+        private string _MvivabaseUrl = System.Configuration.ConfigurationManager.AppSettings["MvivabaseUrl"];
+        private string TestNumber = System.Configuration.ConfigurationManager.AppSettings["TestNumber"];
+        private bool EnableTestNumber = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableTestNumber"] ?? "false");
+        private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"] ?? "false");
 
         public OffersListResponse OffersList(string MSISDN, bool Is5G)
         {
@@ -69,98 +89,98 @@ namespace LP.WSC.Micro.Offers.Api
                     }
 
                     List<OfferListOb> OffersList = new List<OfferListOb>();
-                    if (EnablePreProdOffers)
+                    //if (EnablePreProdOffers)
+                    //{
+                    //    if (Is5G == false)
+                    //    {
+
+                    //        List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.Where(x => x.PreRequisite != "5G").ToList();
+
+
+
+                    //        foreach (var Offer in DBOffer_preprod)
+                    //        {
+                    //            OfferListOb ObOffer = new OfferListOb()
+                    //            {
+                    //                Id = Offer.Id,
+                    //                PromotionId = Offer.PromotionId,
+                    //                PluginCode = Offer.PluginCode,
+                    //                OfferType = Offer.OfferType,
+                    //                NavigationKey = Offer.NavigationKey,
+                    //                PreRequisite = Offer.PreRequisite,
+                    //                GroupName = Offer.GroupName,
+                    //                IsAdvertising = Offer.IsAdvertising
+                    //            };
+                    //            OffersList.Add(ObOffer);
+                    //        }
+                    //    }
+                    //    else
+                    //    {
+                    //        List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.Where(x => x.PreRequisite == "5G").ToList();
+
+
+
+                    //        foreach (var Offer in DBOffer_preprod)
+                    //        {
+                    //            OfferListOb ObOffer = new OfferListOb()
+                    //            {
+                    //                Id = Offer.Id,
+                    //                PromotionId = Offer.PromotionId,
+                    //                PluginCode = Offer.PluginCode,
+                    //                OfferType = Offer.OfferType,
+                    //                NavigationKey = Offer.NavigationKey,
+                    //                PreRequisite = Offer.PreRequisite,
+                    //                GroupName = Offer.GroupName,
+                    //                IsAdvertising = Offer.IsAdvertising
+                    //            };
+                    //            OffersList.Add(ObOffer);
+                    //        }
+                    //    }
+
+                    //}
+                    //else
+                    //{
+                    if (Is5G == false)
                     {
-                        if (Is5G == false)
+
+
+                        List<OffersDetail> DBOffer = db.OffersDetail.Where(x => x.PreRequisite != "5G").ToList();
+                        foreach (var Offer in DBOffer)
                         {
-
-                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.Where(x => x.PreRequisite != "5G").ToList();
-
-
-
-                            foreach (var Offer in DBOffer_preprod)
+                            OfferListOb ObOffer = new OfferListOb()
                             {
-                                OfferListOb ObOffer = new OfferListOb()
-                                {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
-                                };
-                                OffersList.Add(ObOffer);
-                            }
+                                Id = Offer.Id,
+                                PromotionId = Offer.PromotionId,
+                                PluginCode = Offer.PluginCode,
+                                OfferType = Offer.OfferType,
+                                NavigationKey = Offer.NavigationKey,
+                                PreRequisite = Offer.PreRequisite,
+                                GroupName = Offer.GroupName,
+                                IsAdvertising = Offer.IsAdvertising
+                            };
+                            OffersList.Add(ObOffer);
                         }
-                        else
-                        {
-                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.Where(x => x.PreRequisite == "5G").ToList();
-
-
-
-                            foreach (var Offer in DBOffer_preprod)
-                            {
-                                OfferListOb ObOffer = new OfferListOb()
-                                {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
-                                };
-                                OffersList.Add(ObOffer);
-                            }
-                        }
-
                     }
                     else
                     {
-                        if (Is5G == false)
+                        List<OffersDetail> DBOffer = db.OffersDetail.Where(x => x.PreRequisite == "5G").ToList();
+                        foreach (var Offer in DBOffer)
                         {
-
-
-                            List<OffersDetail> DBOffer = db.OffersDetail.Where(x => x.PreRequisite != "5G").ToList();
-                            foreach (var Offer in DBOffer)
+                            OfferListOb ObOffer = new OfferListOb()
                             {
-                                OfferListOb ObOffer = new OfferListOb()
-                                {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
-                                };
-                                OffersList.Add(ObOffer);
-                            }
-                        }
-                        else
-                        {
-                            List<OffersDetail> DBOffer = db.OffersDetail.Where(x => x.PreRequisite == "5G").ToList();
-                            foreach (var Offer in DBOffer)
-                            {
-                                OfferListOb ObOffer = new OfferListOb()
-                                {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
-                                };
-                                OffersList.Add(ObOffer);
-                            }
+                                Id = Offer.Id,
+                                PromotionId = Offer.PromotionId,
+                                PluginCode = Offer.PluginCode,
+                                OfferType = Offer.OfferType,
+                                NavigationKey = Offer.NavigationKey,
+                                PreRequisite = Offer.PreRequisite,
+                                GroupName = Offer.GroupName,
+                                IsAdvertising = Offer.IsAdvertising
+                            };
+                            OffersList.Add(ObOffer);
                         }
                     }
+                    //}
 
                     Registration AccountDetails = db.Registration.FirstOrDefault(x => x.ID == RegID);
 
@@ -616,7 +636,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.GroupName = Offer.GroupName;
                                 oNewOffer.PromoCode = promoDetails.Code;
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
-                                if (Offer!=null&&( Offer.OfferType == "DOUBLE_DATA" || Offer.OfferType == "Multi3M50Discount215" || Offer.OfferType == "Multi3M50Discount150"))
+                                if (Offer != null && (Offer.OfferType == "DOUBLE_DATA" || Offer.OfferType == "Multi3M50Discount215" || Offer.OfferType == "Multi3M50Discount150"))
                                     oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 90;
                                 else
                                     oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;
@@ -653,7 +673,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.IsEligible = true;
                                 if (oPromotionDetails?.PromotionBenefit != null)
                                     oNewOffer.OfferType = oPromotionDetails.PromotionBenefit.PromotionDTO.Type;//promoDetails.PromoType.TypeDescription;
-                              //  oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
+                                                                                                               //  oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
                                 oNewOffer.GroupName = null;
                                 if (promoDetails.PromoID == 29)
                                 {
@@ -667,7 +687,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.IsAdvertising = false;
                                 if (oPromotionDetails != null)
                                     oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.PromotionDuration ?? 30;
-                                else if (Offer!=null &&( Offer.OfferType == "DOUBLE_DATA" || Offer.OfferType == "Multi3M50Discount215" || Offer.OfferType == "Multi3M50Discount150")) oNewOffer.PromotionDuration = 90;
+                                else if (Offer != null && (Offer.OfferType == "DOUBLE_DATA" || Offer.OfferType == "Multi3M50Discount215" || Offer.OfferType == "Multi3M50Discount150")) oNewOffer.PromotionDuration = 90;
                                 else oNewOffer.PromotionDuration = 30;
                                 if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == DefaultPromo)
                                     oNewOffer.IsApplied = true;
@@ -760,7 +780,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     oNewOffer.IsEligible = true;
                                     if (oPromotionDetails != null)
                                         oNewOffer.OfferType = oPromotionDetails.PromotionBenefit.PromotionDTO.Type;//promoDetails.PromoType.TypeDescription;
-                                 //   oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
+                                                                                                                   //   oNewOffer.IsOfferRemovable = promoDetails.IsRemovable ?? false;
                                     oNewOffer.GroupName = null;
                                     if (extraprom.PromoID == 29)
                                     {
@@ -842,7 +862,7 @@ namespace LP.WSC.Micro.Offers.Api
                             if (EnablePreProdOffers)
                             {
                                 List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                                List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+                                //List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
 
                                 foreach (var Offer in DBOffer)
                                 {
@@ -860,21 +880,21 @@ namespace LP.WSC.Micro.Offers.Api
                                     OffersList.Add(ObOffer);
                                 }
 
-                                foreach (var Offer in DBOffer_preprod)
-                                {
-                                    OfferListOb ObOffer = new OfferListOb()
-                                    {
-                                        Id = Offer.Id,
-                                        PromotionId = Offer.PromotionId,
-                                        PluginCode = Offer.PluginCode,
-                                        OfferType = Offer.OfferType,
-                                        NavigationKey = Offer.NavigationKey,
-                                        PreRequisite = Offer.PreRequisite,
-                                        GroupName = Offer.GroupName,
-                                        IsAdvertising = Offer.IsAdvertising
-                                    };
-                                    OffersList.Add(ObOffer);
-                                }
+                                //foreach (var Offer in DBOffer_preprod)
+                                //{
+                                //    OfferListOb ObOffer = new OfferListOb()
+                                //    {
+                                //        Id = Offer.Id,
+                                //        PromotionId = Offer.PromotionId,
+                                //        PluginCode = Offer.PluginCode,
+                                //        OfferType = Offer.OfferType,
+                                //        NavigationKey = Offer.NavigationKey,
+                                //        PreRequisite = Offer.PreRequisite,
+                                //        GroupName = Offer.GroupName,
+                                //        IsAdvertising = Offer.IsAdvertising
+                                //    };
+                                //    OffersList.Add(ObOffer);
+                                //}
 
                             }
                             else
@@ -1007,7 +1027,7 @@ namespace LP.WSC.Micro.Offers.Api
                         if (EnablePreProdOffers)
                         {
                             List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                            List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+                            //List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
 
                             foreach (var Offer in DBOffer)
                             {
@@ -1025,21 +1045,21 @@ namespace LP.WSC.Micro.Offers.Api
                                 OffersList.Add(ObOffer);
                             }
 
-                            foreach (var Offer in DBOffer_preprod)
-                            {
-                                OfferListOb ObOffer = new OfferListOb()
-                                {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
-                                };
-                                OffersList.Add(ObOffer);
-                            }
+                            //foreach (var Offer in DBOffer_preprod)
+                            //{
+                            //    OfferListOb ObOffer = new OfferListOb()
+                            //    {
+                            //        Id = Offer.Id,
+                            //        PromotionId = Offer.PromotionId,
+                            //        PluginCode = Offer.PluginCode,
+                            //        OfferType = Offer.OfferType,
+                            //        NavigationKey = Offer.NavigationKey,
+                            //        PreRequisite = Offer.PreRequisite,
+                            //        GroupName = Offer.GroupName,
+                            //        IsAdvertising = Offer.IsAdvertising
+                            //    };
+                            //    OffersList.Add(ObOffer);
+                            //}
 
                         }
                         else
@@ -1220,7 +1240,7 @@ namespace LP.WSC.Micro.Offers.Api
                     if (EnablePreProdOffers)
                     {
                         List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                        List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
+                        //List<OffersDetail_preprod> DBOffer_preprod = db.OffersDetail_preprod.ToList();
 
                         foreach (var Offer in DBOffer)
                         {
@@ -1238,21 +1258,21 @@ namespace LP.WSC.Micro.Offers.Api
                             OffersList.Add(ObOffer);
                         }
 
-                        foreach (var Offer in DBOffer_preprod)
-                        {
-                            OfferListOb ObOffer = new OfferListOb()
-                            {
-                                Id = Offer.Id,
-                                PromotionId = Offer.PromotionId,
-                                PluginCode = Offer.PluginCode,
-                                OfferType = Offer.OfferType,
-                                NavigationKey = Offer.NavigationKey,
-                                PreRequisite = Offer.PreRequisite,
-                                GroupName = Offer.GroupName,
-                                IsAdvertising = Offer.IsAdvertising
-                            };
-                            OffersList.Add(ObOffer);
-                        }
+                        //foreach (var Offer in DBOffer_preprod)
+                        //{
+                        //    OfferListOb ObOffer = new OfferListOb()
+                        //    {
+                        //        Id = Offer.Id,
+                        //        PromotionId = Offer.PromotionId,
+                        //        PluginCode = Offer.PluginCode,
+                        //        OfferType = Offer.OfferType,
+                        //        NavigationKey = Offer.NavigationKey,
+                        //        PreRequisite = Offer.PreRequisite,
+                        //        GroupName = Offer.GroupName,
+                        //        IsAdvertising = Offer.IsAdvertising
+                        //    };
+                        //    OffersList.Add(ObOffer);
+                        //}
 
                     }
                     else
@@ -1496,5 +1516,202 @@ namespace LP.WSC.Micro.Offers.Api
             }
 
         }
+
+
+        public ApplyOfferResponse ProvisionMvivaInAppOffers(string MSISDN,string offerId)
+        {
+            var OffersResponse = new ApplyOfferResponse();
+
+            try
+            {
+                // 1. Validate and format MSISDN
+                if (!MSISDN.StartsWith(COUNTRY_CODE))
+                {
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                }
+                if (EnableTestNumber)
+                    MSISDN = TestNumber;
+
+                // 2. Prepare API request
+                var client = new RestClient(_MvivabaseUrl);
+                var request = new RestRequest("Pelatro/MvivaOffersProvision", Method.POST);
+                request.AddHeader("Content-Type", "application/json");
+                request.AddJsonBody(new
+                {
+                    owner = MSISDN,
+                    id = offerId,
+                    channel_name = _channel_name
+                });
+
+                // 3. Execute request
+                var response = client.Execute(request);
+
+                if (!response.IsSuccessful)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("MvivaOffersProvision", "ErrorCode: " + response.StatusCode + " message: " + response.ErrorMessage);
+                    OffersResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    return OffersResponse;
+                }
+                OffersResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("SC ProvisionMvivaInAppOffers", "Exception: " + ex.InnerException + " message: " + ex.Message);
+                OffersResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+
+            return OffersResponse;
+        }
+
+
+
+
+        public MvivaOffersResponse GetMvivaInAppOffers(string MSISDN)
+        {
+            var OffersResponse = new MvivaOffersResponse();
+
+            try
+            {
+                // 1. Validate and format MSISDN
+                if (!MSISDN.StartsWith(COUNTRY_CODE))
+                {
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                }
+                if (EnableTestNumber)
+                    MSISDN = TestNumber;
+
+                // 2. Prepare API request
+                var client = new RestClient(_MvivabaseUrl);
+                var request = new RestRequest("Pelatro/MvivaInAppOffers", Method.POST);
+                request.AddHeader("Content-Type", "application/json");
+                request.AddJsonBody(new
+                {
+                    owner = MSISDN,
+                    channel_name = _channel_name
+                });
+
+                // 3. Execute request
+                var response = client.Execute(request);
+
+                if (!response.IsSuccessful)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("MvivaInAppOffers", "ErrorCode: " + response.StatusCode + " message: " + response.ErrorMessage);
+                    OffersResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    return OffersResponse;
+                }
+
+                // 4. Process successful response
+                var deserializer = new JsonDeserializer();
+                var thirdPartyResponse = deserializer.Deserialize<ThirdPartyResponse>(response);
+
+                // 5. Group offers by category
+                var groupedOffers = new List<MappedOfferGroup>();
+                foreach (var offerGroup in thirdPartyResponse.mVivaOffers.offers.GroupBy(o => o.offerCategory))
+                {
+                    int showMax;
+                    bool showViewAll;
+                    GetCategoryConfig(offerGroup.Key, out showMax, out showViewAll);
+
+                    var mappedGroup = new MappedOfferGroup
+                    {
+                        group_id = 1000 + groupedOffers.Count,
+                        offerCategory = offerGroup.Key ?? "special_offer",
+                        show_max_offer = showMax,
+                        show_view_all = showViewAll,
+                        categoryPriority = GetCategoryPriority(offerGroup.Key),
+                        offers = offerGroup
+                                        .Select(MapSingleOffer).OrderByDescending(o => o.priority)
+                                        .ToList(),
+                        categoryName= offerGroup.OrderByDescending(x => x.priority).FirstOrDefault().channels?.primaryMessage?.FirstOrDefault().message.categoryName,
+
+                    };
+                    groupedOffers.Add(mappedGroup);
+                }
+
+                OffersResponse.OfferGroups = groupedOffers;
+                OffersResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("SC GetMvivaInAppOffers", "Exception: " + ex.InnerException + " message: " + ex.Message);
+                OffersResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+
+            return OffersResponse;
+        }
+
+        private void GetCategoryConfig(string categoryName, out int showMaxOffer, out bool showViewAll)
+        {
+            // Set default values
+            showMaxOffer = 2;
+            showViewAll = true;
+
+            if (string.IsNullOrEmpty(categoryName))
+                return;
+
+            // Try to get category-specific values
+            showMaxOffer = Convert.ToInt16(ConfigurationManager.AppSettings[$"{categoryName}.ShowMaxOffer"]);
+            showViewAll = Convert.ToBoolean(ConfigurationManager.AppSettings[$"{categoryName}.ShowViewAll"]);
+
+
+        }
+
+        private MappedOffer MapSingleOffer(ThirdPartyOffer sourceOffer)
+        {
+            var primaryMessage = sourceOffer.channels?.primaryMessage?.FirstOrDefault();
+
+            return new MappedOffer
+            {
+                Id = sourceOffer.Id,
+                campaignId = sourceOffer.campaignId,
+                offerCategory = sourceOffer.offerCategory,
+                offerName = sourceOffer.offerName,
+                offerStartDate = sourceOffer.offerStartDate,
+                offerEndDate = sourceOffer.offerEndDate,
+                priority = sourceOffer.priority,
+                cardStyle = primaryMessage?.message?.cardStyle ?? string.Empty,
+                imageIdUrl = primaryMessage?.message?.imageIdUrl ?? string.Empty,
+                header = primaryMessage?.message?.header ?? string.Empty,
+                text = primaryMessage?.message?.text ?? string.Empty,
+                buttonText = primaryMessage?.message?.buttonText ?? string.Empty,
+                buttonFunction = primaryMessage?.message?.buttonFunction ?? string.Empty,
+                validity = primaryMessage?.message?.validityPlan ?? string.Empty,
+                remainingEffort = primaryMessage?.message?.remainingEffort ?? string.Empty,
+                blueStrip = primaryMessage?.message?.blueStrip1 ?? string.Empty,
+                blueStrip2 = primaryMessage?.message?.blueStrip2 ?? string.Empty,
+                categoryName = primaryMessage?.message?.categoryName ?? string.Empty,
+                bonusAllowanceDataSocialData = primaryMessage?.message?.bonusAllowanceDataSocialData ?? string.Empty,
+                bonusAllowanceMin = primaryMessage?.message?.bonusAllowanceMin ?? string.Empty,
+                bonusContentDescription = primaryMessage?.message?.bonusContentDescription ?? string.Empty,
+                bonusValidity = primaryMessage?.message?.bonusValidity ?? string.Empty,
+                planPriceDiscounted = primaryMessage?.message?.planPriceDiscounted ?? string.Empty,
+                planPriceOriginal = primaryMessage?.message?.planPriceOriginal ?? string.Empty
+            };
+        }
+
+        private int GetCategoryPriority(string category)
+        {
+            if (string.IsNullOrEmpty(category))
+                return 5;
+
+            switch (category)
+            {
+                case "Recharge_1":
+                    return 1;
+                case "Plan_1":
+                    return 2;
+                case "Plan_2":
+                    return 3;
+                case "Content":
+                    return 4; 
+                case "Instant":
+                    return 5;
+                default:
+                    return 6;
+            }
+        }
     }
+
 }
+
+

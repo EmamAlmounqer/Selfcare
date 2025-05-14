@@ -14,20 +14,38 @@
 #pragma warning disable 1591
 
 namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
-    using System;
-    using System.Web.Services;
     using System.Diagnostics;
-    using System.Web.Services.Protocols;
+    using System;
     using System.Xml.Serialization;
     using System.ComponentModel;
+    using System.Web.Services.Protocols;
+    using System.Web.Services;
     
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Web.Services.WebServiceBindingAttribute(Name="NobillCallsSoap", Namespace="http://tempuri.org/")]
     public partial class NobillCalls : System.Web.Services.Protocols.SoapHttpClientProtocol {
+        
+        private System.Threading.SendOrPostCallback CreateVouchersVTOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback MakeVouchersAvailableVTOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback DisassociateVouchersVTOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback ChangeVouchersExpiryVTOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback AddCustomerServiceWithExpiryDateOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback AddCustomerServiceWithExpiryDateByAccountNoOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback AddCustomerServiceWithActivationDateByAccountNoOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback ModifyCustomerServiceByAccountNoV2OperationCompleted;
+        
+        private System.Threading.SendOrPostCallback ExtendCustomerServiceExpiryWithExpiryDateOperationCompleted;
         
         private System.Threading.SendOrPostCallback ExtendCustomerServiceExpiryWithExpiryDateByAccountNoOperationCompleted;
         
@@ -95,11 +113,21 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         private System.Threading.SendOrPostCallback GetCountryByCodeOperationCompleted;
         
-        private System.Threading.SendOrPostCallback CallBarringListOperationCompleted;
+        private System.Threading.SendOrPostCallback LastCalledNumberOperationCompleted;
         
-        private System.Threading.SendOrPostCallback CallBarringOperationCompleted;
+        private System.Threading.SendOrPostCallback GetSimDataOperationCompleted;
         
-        private System.Threading.SendOrPostCallback CallUnBarringOperationCompleted;
+        private System.Threading.SendOrPostCallback SetPropertyOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback modifySubscribtionOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback ModifyAccountOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback modifyCounterByMSISDNOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback modifyCounterByAccountNoOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback modifySubscribtionExOperationCompleted;
         
         private System.Threading.SendOrPostCallback modifyAccountTypeOperationCompleted;
         
@@ -321,20 +349,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         private System.Threading.SendOrPostCallback modifySubscribtionOldINOperationCompleted;
         
-        private System.Threading.SendOrPostCallback CreateVouchersVTOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback MakeVouchersAvailableVTOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback DisassociateVouchersVTOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback ChangeVouchersExpiryVTOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback AddCustomerServiceWithExpiryDateOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback AddCustomerServiceWithExpiryDateByAccountNoOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback ExtendCustomerServiceExpiryWithExpiryDateOperationCompleted;
-        
         private System.Threading.SendOrPostCallback SendSMPPSMSOperationCompleted;
         
         private System.Threading.SendOrPostCallback SendHTTPSMSOperationCompleted;
@@ -419,6 +433,8 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         private System.Threading.SendOrPostCallback DeleteCustomerOperationCompleted;
         
+        private System.Threading.SendOrPostCallback DeleteCustomerWithForceControlOperationCompleted;
+        
         private System.Threading.SendOrPostCallback DeleteCustomerByCustomerNumberOperationCompleted;
         
         private System.Threading.SendOrPostCallback DeleteCustomerByAccountNumberOperationCompleted;
@@ -442,6 +458,18 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private System.Threading.SendOrPostCallback CheckOnlineRechargeAdjustmentOperationCompleted;
         
         private System.Threading.SendOrPostCallback AddCustomerServiceOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback AddHomeLocationsOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback UpdateHomeLocationsOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetHomeLocationsOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback AddAllowedIMEIsOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback UpdateAllowedIMEIsOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetAllowedIMEIsOperationCompleted;
         
         private System.Threading.SendOrPostCallback ReuseSIMOperationCompleted;
         
@@ -475,7 +503,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         private System.Threading.SendOrPostCallback AdjustCounterBalanceOperationCompleted;
         
-        private System.Threading.SendOrPostCallback SendTestEmailOperationCompleted;
+        private System.Threading.SendOrPostCallback AdjustCounterInstanceBalanceOperationCompleted;
         
         private System.Threading.SendOrPostCallback AdjustCounterValueByServiceKeyOperationCompleted;
         
@@ -492,6 +520,8 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private System.Threading.SendOrPostCallback GetAccountDataOperationCompleted;
         
         private System.Threading.SendOrPostCallback GetCustomerDataOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetCustomerSummaryOperationCompleted;
         
         private System.Threading.SendOrPostCallback GetSubscribtionDataOperationCompleted;
         
@@ -512,22 +542,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private System.Threading.SendOrPostCallback GetUserAccountHistoryV2OperationCompleted;
         
         private System.Threading.SendOrPostCallback VoucherrefillOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback LastCalledNumberOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback GetSimDataOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback SetPropertyOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback modifySubscribtionOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback ModifyAccountOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback modifyCounterByMSISDNOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback modifyCounterByAccountNoOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback modifySubscribtionExOperationCompleted;
         
         private bool useDefaultCredentialsSetExplicitly;
         
@@ -566,6 +580,33 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
                 this.useDefaultCredentialsSetExplicitly = true;
             }
         }
+        
+        /// <remarks/>
+        public event CreateVouchersVTCompletedEventHandler CreateVouchersVTCompleted;
+        
+        /// <remarks/>
+        public event MakeVouchersAvailableVTCompletedEventHandler MakeVouchersAvailableVTCompleted;
+        
+        /// <remarks/>
+        public event DisassociateVouchersVTCompletedEventHandler DisassociateVouchersVTCompleted;
+        
+        /// <remarks/>
+        public event ChangeVouchersExpiryVTCompletedEventHandler ChangeVouchersExpiryVTCompleted;
+        
+        /// <remarks/>
+        public event AddCustomerServiceWithExpiryDateCompletedEventHandler AddCustomerServiceWithExpiryDateCompleted;
+        
+        /// <remarks/>
+        public event AddCustomerServiceWithExpiryDateByAccountNoCompletedEventHandler AddCustomerServiceWithExpiryDateByAccountNoCompleted;
+        
+        /// <remarks/>
+        public event AddCustomerServiceWithActivationDateByAccountNoCompletedEventHandler AddCustomerServiceWithActivationDateByAccountNoCompleted;
+        
+        /// <remarks/>
+        public event ModifyCustomerServiceByAccountNoV2CompletedEventHandler ModifyCustomerServiceByAccountNoV2Completed;
+        
+        /// <remarks/>
+        public event ExtendCustomerServiceExpiryWithExpiryDateCompletedEventHandler ExtendCustomerServiceExpiryWithExpiryDateCompleted;
         
         /// <remarks/>
         public event ExtendCustomerServiceExpiryWithExpiryDateByAccountNoCompletedEventHandler ExtendCustomerServiceExpiryWithExpiryDateByAccountNoCompleted;
@@ -667,13 +708,28 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event GetCountryByCodeCompletedEventHandler GetCountryByCodeCompleted;
         
         /// <remarks/>
-        public event CallBarringListCompletedEventHandler CallBarringListCompleted;
+        public event LastCalledNumberCompletedEventHandler LastCalledNumberCompleted;
         
         /// <remarks/>
-        public event CallBarringCompletedEventHandler CallBarringCompleted;
+        public event GetSimDataCompletedEventHandler GetSimDataCompleted;
         
         /// <remarks/>
-        public event CallUnBarringCompletedEventHandler CallUnBarringCompleted;
+        public event SetPropertyCompletedEventHandler SetPropertyCompleted;
+        
+        /// <remarks/>
+        public event modifySubscribtionCompletedEventHandler modifySubscribtionCompleted;
+        
+        /// <remarks/>
+        public event ModifyAccountCompletedEventHandler ModifyAccountCompleted;
+        
+        /// <remarks/>
+        public event modifyCounterByMSISDNCompletedEventHandler modifyCounterByMSISDNCompleted;
+        
+        /// <remarks/>
+        public event modifyCounterByAccountNoCompletedEventHandler modifyCounterByAccountNoCompleted;
+        
+        /// <remarks/>
+        public event modifySubscribtionExCompletedEventHandler modifySubscribtionExCompleted;
         
         /// <remarks/>
         public event modifyAccountTypeCompletedEventHandler modifyAccountTypeCompleted;
@@ -1006,27 +1062,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event modifySubscribtionOldINCompletedEventHandler modifySubscribtionOldINCompleted;
         
         /// <remarks/>
-        public event CreateVouchersVTCompletedEventHandler CreateVouchersVTCompleted;
-        
-        /// <remarks/>
-        public event MakeVouchersAvailableVTCompletedEventHandler MakeVouchersAvailableVTCompleted;
-        
-        /// <remarks/>
-        public event DisassociateVouchersVTCompletedEventHandler DisassociateVouchersVTCompleted;
-        
-        /// <remarks/>
-        public event ChangeVouchersExpiryVTCompletedEventHandler ChangeVouchersExpiryVTCompleted;
-        
-        /// <remarks/>
-        public event AddCustomerServiceWithExpiryDateCompletedEventHandler AddCustomerServiceWithExpiryDateCompleted;
-        
-        /// <remarks/>
-        public event AddCustomerServiceWithExpiryDateByAccountNoCompletedEventHandler AddCustomerServiceWithExpiryDateByAccountNoCompleted;
-        
-        /// <remarks/>
-        public event ExtendCustomerServiceExpiryWithExpiryDateCompletedEventHandler ExtendCustomerServiceExpiryWithExpiryDateCompleted;
-        
-        /// <remarks/>
         public event SendSMPPSMSCompletedEventHandler SendSMPPSMSCompleted;
         
         /// <remarks/>
@@ -1153,6 +1188,9 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event DeleteCustomerCompletedEventHandler DeleteCustomerCompleted;
         
         /// <remarks/>
+        public event DeleteCustomerWithForceControlCompletedEventHandler DeleteCustomerWithForceControlCompleted;
+        
+        /// <remarks/>
         public event DeleteCustomerByCustomerNumberCompletedEventHandler DeleteCustomerByCustomerNumberCompleted;
         
         /// <remarks/>
@@ -1187,6 +1225,24 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         public event AddCustomerServiceCompletedEventHandler AddCustomerServiceCompleted;
+        
+        /// <remarks/>
+        public event AddHomeLocationsCompletedEventHandler AddHomeLocationsCompleted;
+        
+        /// <remarks/>
+        public event UpdateHomeLocationsCompletedEventHandler UpdateHomeLocationsCompleted;
+        
+        /// <remarks/>
+        public event GetHomeLocationsCompletedEventHandler GetHomeLocationsCompleted;
+        
+        /// <remarks/>
+        public event AddAllowedIMEIsCompletedEventHandler AddAllowedIMEIsCompleted;
+        
+        /// <remarks/>
+        public event UpdateAllowedIMEIsCompletedEventHandler UpdateAllowedIMEIsCompleted;
+        
+        /// <remarks/>
+        public event GetAllowedIMEIsCompletedEventHandler GetAllowedIMEIsCompleted;
         
         /// <remarks/>
         public event ReuseSIMCompletedEventHandler ReuseSIMCompleted;
@@ -1237,7 +1293,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event AdjustCounterBalanceCompletedEventHandler AdjustCounterBalanceCompleted;
         
         /// <remarks/>
-        public event SendTestEmailCompletedEventHandler SendTestEmailCompleted;
+        public event AdjustCounterInstanceBalanceCompletedEventHandler AdjustCounterInstanceBalanceCompleted;
         
         /// <remarks/>
         public event AdjustCounterValueByServiceKeyCompletedEventHandler AdjustCounterValueByServiceKeyCompleted;
@@ -1262,6 +1318,9 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         public event GetCustomerDataCompletedEventHandler GetCustomerDataCompleted;
+        
+        /// <remarks/>
+        public event GetCustomerSummaryCompletedEventHandler GetCustomerSummaryCompleted;
         
         /// <remarks/>
         public event GetSubscribtionDataCompletedEventHandler GetSubscribtionDataCompleted;
@@ -1294,28 +1353,309 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event VoucherrefillCompletedEventHandler VoucherrefillCompleted;
         
         /// <remarks/>
-        public event LastCalledNumberCompletedEventHandler LastCalledNumberCompleted;
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CreateVouchersVT", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int CreateVouchersVT(int denomination, string voucherType, System.DateTime activationDate, System.DateTime expiryDate, int numberOfVouchers) {
+            object[] results = this.Invoke("CreateVouchersVT", new object[] {
+                        denomination,
+                        voucherType,
+                        activationDate,
+                        expiryDate,
+                        numberOfVouchers});
+            return ((int)(results[0]));
+        }
         
         /// <remarks/>
-        public event GetSimDataCompletedEventHandler GetSimDataCompleted;
+        public void CreateVouchersVTAsync(int denomination, string voucherType, System.DateTime activationDate, System.DateTime expiryDate, int numberOfVouchers) {
+            this.CreateVouchersVTAsync(denomination, voucherType, activationDate, expiryDate, numberOfVouchers, null);
+        }
         
         /// <remarks/>
-        public event SetPropertyCompletedEventHandler SetPropertyCompleted;
+        public void CreateVouchersVTAsync(int denomination, string voucherType, System.DateTime activationDate, System.DateTime expiryDate, int numberOfVouchers, object userState) {
+            if ((this.CreateVouchersVTOperationCompleted == null)) {
+                this.CreateVouchersVTOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCreateVouchersVTOperationCompleted);
+            }
+            this.InvokeAsync("CreateVouchersVT", new object[] {
+                        denomination,
+                        voucherType,
+                        activationDate,
+                        expiryDate,
+                        numberOfVouchers}, this.CreateVouchersVTOperationCompleted, userState);
+        }
+        
+        private void OnCreateVouchersVTOperationCompleted(object arg) {
+            if ((this.CreateVouchersVTCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.CreateVouchersVTCompleted(this, new CreateVouchersVTCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
         
         /// <remarks/>
-        public event modifySubscribtionCompletedEventHandler modifySubscribtionCompleted;
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/MakeVouchersAvailableVT", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int MakeVouchersAvailableVT(string startSerialNo, string endSerialNo, string voucherType) {
+            object[] results = this.Invoke("MakeVouchersAvailableVT", new object[] {
+                        startSerialNo,
+                        endSerialNo,
+                        voucherType});
+            return ((int)(results[0]));
+        }
         
         /// <remarks/>
-        public event ModifyAccountCompletedEventHandler ModifyAccountCompleted;
+        public void MakeVouchersAvailableVTAsync(string startSerialNo, string endSerialNo, string voucherType) {
+            this.MakeVouchersAvailableVTAsync(startSerialNo, endSerialNo, voucherType, null);
+        }
         
         /// <remarks/>
-        public event modifyCounterByMSISDNCompletedEventHandler modifyCounterByMSISDNCompleted;
+        public void MakeVouchersAvailableVTAsync(string startSerialNo, string endSerialNo, string voucherType, object userState) {
+            if ((this.MakeVouchersAvailableVTOperationCompleted == null)) {
+                this.MakeVouchersAvailableVTOperationCompleted = new System.Threading.SendOrPostCallback(this.OnMakeVouchersAvailableVTOperationCompleted);
+            }
+            this.InvokeAsync("MakeVouchersAvailableVT", new object[] {
+                        startSerialNo,
+                        endSerialNo,
+                        voucherType}, this.MakeVouchersAvailableVTOperationCompleted, userState);
+        }
+        
+        private void OnMakeVouchersAvailableVTOperationCompleted(object arg) {
+            if ((this.MakeVouchersAvailableVTCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.MakeVouchersAvailableVTCompleted(this, new MakeVouchersAvailableVTCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
         
         /// <remarks/>
-        public event modifyCounterByAccountNoCompletedEventHandler modifyCounterByAccountNoCompleted;
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/DisassociateVouchersVT", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int DisassociateVouchersVT(string startSerialNo, string endSerialNo, string voucherType) {
+            object[] results = this.Invoke("DisassociateVouchersVT", new object[] {
+                        startSerialNo,
+                        endSerialNo,
+                        voucherType});
+            return ((int)(results[0]));
+        }
         
         /// <remarks/>
-        public event modifySubscribtionExCompletedEventHandler modifySubscribtionExCompleted;
+        public void DisassociateVouchersVTAsync(string startSerialNo, string endSerialNo, string voucherType) {
+            this.DisassociateVouchersVTAsync(startSerialNo, endSerialNo, voucherType, null);
+        }
+        
+        /// <remarks/>
+        public void DisassociateVouchersVTAsync(string startSerialNo, string endSerialNo, string voucherType, object userState) {
+            if ((this.DisassociateVouchersVTOperationCompleted == null)) {
+                this.DisassociateVouchersVTOperationCompleted = new System.Threading.SendOrPostCallback(this.OnDisassociateVouchersVTOperationCompleted);
+            }
+            this.InvokeAsync("DisassociateVouchersVT", new object[] {
+                        startSerialNo,
+                        endSerialNo,
+                        voucherType}, this.DisassociateVouchersVTOperationCompleted, userState);
+        }
+        
+        private void OnDisassociateVouchersVTOperationCompleted(object arg) {
+            if ((this.DisassociateVouchersVTCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.DisassociateVouchersVTCompleted(this, new DisassociateVouchersVTCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ChangeVouchersExpiryVT", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int ChangeVouchersExpiryVT(string startSerialNo, string endSerialNo, string voucherType, System.DateTime expiryDate) {
+            object[] results = this.Invoke("ChangeVouchersExpiryVT", new object[] {
+                        startSerialNo,
+                        endSerialNo,
+                        voucherType,
+                        expiryDate});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void ChangeVouchersExpiryVTAsync(string startSerialNo, string endSerialNo, string voucherType, System.DateTime expiryDate) {
+            this.ChangeVouchersExpiryVTAsync(startSerialNo, endSerialNo, voucherType, expiryDate, null);
+        }
+        
+        /// <remarks/>
+        public void ChangeVouchersExpiryVTAsync(string startSerialNo, string endSerialNo, string voucherType, System.DateTime expiryDate, object userState) {
+            if ((this.ChangeVouchersExpiryVTOperationCompleted == null)) {
+                this.ChangeVouchersExpiryVTOperationCompleted = new System.Threading.SendOrPostCallback(this.OnChangeVouchersExpiryVTOperationCompleted);
+            }
+            this.InvokeAsync("ChangeVouchersExpiryVT", new object[] {
+                        startSerialNo,
+                        endSerialNo,
+                        voucherType,
+                        expiryDate}, this.ChangeVouchersExpiryVTOperationCompleted, userState);
+        }
+        
+        private void OnChangeVouchersExpiryVTOperationCompleted(object arg) {
+            if ((this.ChangeVouchersExpiryVTCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.ChangeVouchersExpiryVTCompleted(this, new ChangeVouchersExpiryVTCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/AddCustomerServiceWithExpiryDate", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int AddCustomerServiceWithExpiryDate(string phoneNumber, string csName, System.DateTime expiryDate) {
+            object[] results = this.Invoke("AddCustomerServiceWithExpiryDate", new object[] {
+                        phoneNumber,
+                        csName,
+                        expiryDate});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void AddCustomerServiceWithExpiryDateAsync(string phoneNumber, string csName, System.DateTime expiryDate) {
+            this.AddCustomerServiceWithExpiryDateAsync(phoneNumber, csName, expiryDate, null);
+        }
+        
+        /// <remarks/>
+        public void AddCustomerServiceWithExpiryDateAsync(string phoneNumber, string csName, System.DateTime expiryDate, object userState) {
+            if ((this.AddCustomerServiceWithExpiryDateOperationCompleted == null)) {
+                this.AddCustomerServiceWithExpiryDateOperationCompleted = new System.Threading.SendOrPostCallback(this.OnAddCustomerServiceWithExpiryDateOperationCompleted);
+            }
+            this.InvokeAsync("AddCustomerServiceWithExpiryDate", new object[] {
+                        phoneNumber,
+                        csName,
+                        expiryDate}, this.AddCustomerServiceWithExpiryDateOperationCompleted, userState);
+        }
+        
+        private void OnAddCustomerServiceWithExpiryDateOperationCompleted(object arg) {
+            if ((this.AddCustomerServiceWithExpiryDateCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.AddCustomerServiceWithExpiryDateCompleted(this, new AddCustomerServiceWithExpiryDateCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/AddCustomerServiceWithExpiryDateByAccountNo", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int AddCustomerServiceWithExpiryDateByAccountNo(string accountNum, string csName, System.DateTime expiryDate) {
+            object[] results = this.Invoke("AddCustomerServiceWithExpiryDateByAccountNo", new object[] {
+                        accountNum,
+                        csName,
+                        expiryDate});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void AddCustomerServiceWithExpiryDateByAccountNoAsync(string accountNum, string csName, System.DateTime expiryDate) {
+            this.AddCustomerServiceWithExpiryDateByAccountNoAsync(accountNum, csName, expiryDate, null);
+        }
+        
+        /// <remarks/>
+        public void AddCustomerServiceWithExpiryDateByAccountNoAsync(string accountNum, string csName, System.DateTime expiryDate, object userState) {
+            if ((this.AddCustomerServiceWithExpiryDateByAccountNoOperationCompleted == null)) {
+                this.AddCustomerServiceWithExpiryDateByAccountNoOperationCompleted = new System.Threading.SendOrPostCallback(this.OnAddCustomerServiceWithExpiryDateByAccountNoOperationCompleted);
+            }
+            this.InvokeAsync("AddCustomerServiceWithExpiryDateByAccountNo", new object[] {
+                        accountNum,
+                        csName,
+                        expiryDate}, this.AddCustomerServiceWithExpiryDateByAccountNoOperationCompleted, userState);
+        }
+        
+        private void OnAddCustomerServiceWithExpiryDateByAccountNoOperationCompleted(object arg) {
+            if ((this.AddCustomerServiceWithExpiryDateByAccountNoCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.AddCustomerServiceWithExpiryDateByAccountNoCompleted(this, new AddCustomerServiceWithExpiryDateByAccountNoCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/AddCustomerServiceWithActivationDateByAccountNo", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int AddCustomerServiceWithActivationDateByAccountNo(string accountNum, string csName, System.DateTime activationDate) {
+            object[] results = this.Invoke("AddCustomerServiceWithActivationDateByAccountNo", new object[] {
+                        accountNum,
+                        csName,
+                        activationDate});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void AddCustomerServiceWithActivationDateByAccountNoAsync(string accountNum, string csName, System.DateTime activationDate) {
+            this.AddCustomerServiceWithActivationDateByAccountNoAsync(accountNum, csName, activationDate, null);
+        }
+        
+        /// <remarks/>
+        public void AddCustomerServiceWithActivationDateByAccountNoAsync(string accountNum, string csName, System.DateTime activationDate, object userState) {
+            if ((this.AddCustomerServiceWithActivationDateByAccountNoOperationCompleted == null)) {
+                this.AddCustomerServiceWithActivationDateByAccountNoOperationCompleted = new System.Threading.SendOrPostCallback(this.OnAddCustomerServiceWithActivationDateByAccountNoOperationCompleted);
+            }
+            this.InvokeAsync("AddCustomerServiceWithActivationDateByAccountNo", new object[] {
+                        accountNum,
+                        csName,
+                        activationDate}, this.AddCustomerServiceWithActivationDateByAccountNoOperationCompleted, userState);
+        }
+        
+        private void OnAddCustomerServiceWithActivationDateByAccountNoOperationCompleted(object arg) {
+            if ((this.AddCustomerServiceWithActivationDateByAccountNoCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.AddCustomerServiceWithActivationDateByAccountNoCompleted(this, new AddCustomerServiceWithActivationDateByAccountNoCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ModifyCustomerServiceByAccountNoV2", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int ModifyCustomerServiceByAccountNoV2(string accountNum, string serviceName, string propertyName, string propertyValue) {
+            object[] results = this.Invoke("ModifyCustomerServiceByAccountNoV2", new object[] {
+                        accountNum,
+                        serviceName,
+                        propertyName,
+                        propertyValue});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void ModifyCustomerServiceByAccountNoV2Async(string accountNum, string serviceName, string propertyName, string propertyValue) {
+            this.ModifyCustomerServiceByAccountNoV2Async(accountNum, serviceName, propertyName, propertyValue, null);
+        }
+        
+        /// <remarks/>
+        public void ModifyCustomerServiceByAccountNoV2Async(string accountNum, string serviceName, string propertyName, string propertyValue, object userState) {
+            if ((this.ModifyCustomerServiceByAccountNoV2OperationCompleted == null)) {
+                this.ModifyCustomerServiceByAccountNoV2OperationCompleted = new System.Threading.SendOrPostCallback(this.OnModifyCustomerServiceByAccountNoV2OperationCompleted);
+            }
+            this.InvokeAsync("ModifyCustomerServiceByAccountNoV2", new object[] {
+                        accountNum,
+                        serviceName,
+                        propertyName,
+                        propertyValue}, this.ModifyCustomerServiceByAccountNoV2OperationCompleted, userState);
+        }
+        
+        private void OnModifyCustomerServiceByAccountNoV2OperationCompleted(object arg) {
+            if ((this.ModifyCustomerServiceByAccountNoV2Completed != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.ModifyCustomerServiceByAccountNoV2Completed(this, new ModifyCustomerServiceByAccountNoV2CompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ExtendCustomerServiceExpiryWithExpiryDate", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int ExtendCustomerServiceExpiryWithExpiryDate(string phoneNumber, string customerServiceName, System.DateTime expiryDate) {
+            object[] results = this.Invoke("ExtendCustomerServiceExpiryWithExpiryDate", new object[] {
+                        phoneNumber,
+                        customerServiceName,
+                        expiryDate});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void ExtendCustomerServiceExpiryWithExpiryDateAsync(string phoneNumber, string customerServiceName, System.DateTime expiryDate) {
+            this.ExtendCustomerServiceExpiryWithExpiryDateAsync(phoneNumber, customerServiceName, expiryDate, null);
+        }
+        
+        /// <remarks/>
+        public void ExtendCustomerServiceExpiryWithExpiryDateAsync(string phoneNumber, string customerServiceName, System.DateTime expiryDate, object userState) {
+            if ((this.ExtendCustomerServiceExpiryWithExpiryDateOperationCompleted == null)) {
+                this.ExtendCustomerServiceExpiryWithExpiryDateOperationCompleted = new System.Threading.SendOrPostCallback(this.OnExtendCustomerServiceExpiryWithExpiryDateOperationCompleted);
+            }
+            this.InvokeAsync("ExtendCustomerServiceExpiryWithExpiryDate", new object[] {
+                        phoneNumber,
+                        customerServiceName,
+                        expiryDate}, this.ExtendCustomerServiceExpiryWithExpiryDateOperationCompleted, userState);
+        }
+        
+        private void OnExtendCustomerServiceExpiryWithExpiryDateOperationCompleted(object arg) {
+            if ((this.ExtendCustomerServiceExpiryWithExpiryDateCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.ExtendCustomerServiceExpiryWithExpiryDateCompleted(this, new ExtendCustomerServiceExpiryWithExpiryDateCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ExtendCustomerServiceExpiryWithExpiryDateByAccountNo", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
@@ -2035,23 +2375,24 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ReserveEventWithAmount", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int ReserveEventWithAmount(string msisdn, int eventId, decimal amount, string additinalInfo, out int reservationCode) {
+        public int ReserveEventWithAmount(string msisdn, int eventId, decimal amount, string additinalInfo, string tax, out int reservationCode) {
             object[] results = this.Invoke("ReserveEventWithAmount", new object[] {
                         msisdn,
                         eventId,
                         amount,
-                        additinalInfo});
+                        additinalInfo,
+                        tax});
             reservationCode = ((int)(results[1]));
             return ((int)(results[0]));
         }
         
         /// <remarks/>
-        public void ReserveEventWithAmountAsync(string msisdn, int eventId, decimal amount, string additinalInfo) {
-            this.ReserveEventWithAmountAsync(msisdn, eventId, amount, additinalInfo, null);
+        public void ReserveEventWithAmountAsync(string msisdn, int eventId, decimal amount, string additinalInfo, string tax) {
+            this.ReserveEventWithAmountAsync(msisdn, eventId, amount, additinalInfo, tax, null);
         }
         
         /// <remarks/>
-        public void ReserveEventWithAmountAsync(string msisdn, int eventId, decimal amount, string additinalInfo, object userState) {
+        public void ReserveEventWithAmountAsync(string msisdn, int eventId, decimal amount, string additinalInfo, string tax, object userState) {
             if ((this.ReserveEventWithAmountOperationCompleted == null)) {
                 this.ReserveEventWithAmountOperationCompleted = new System.Threading.SendOrPostCallback(this.OnReserveEventWithAmountOperationCompleted);
             }
@@ -2059,7 +2400,8 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
                         msisdn,
                         eventId,
                         amount,
-                        additinalInfo}, this.ReserveEventWithAmountOperationCompleted, userState);
+                        additinalInfo,
+                        tax}, this.ReserveEventWithAmountOperationCompleted, userState);
         }
         
         private void OnReserveEventWithAmountOperationCompleted(object arg) {
@@ -2200,23 +2542,22 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CreateSubscriptionPortIn", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int CreateSubscriptionPortIn(string phoneno, string accountnum, string subscriptiontype, string imsi, bool isVirginNumber) {
+        public int CreateSubscriptionPortIn(string phoneno, string accountnum, string subscriptiontype, string imsi) {
             object[] results = this.Invoke("CreateSubscriptionPortIn", new object[] {
                         phoneno,
                         accountnum,
                         subscriptiontype,
-                        imsi,
-                        isVirginNumber});
+                        imsi});
             return ((int)(results[0]));
         }
         
         /// <remarks/>
-        public void CreateSubscriptionPortInAsync(string phoneno, string accountnum, string subscriptiontype, string imsi, bool isVirginNumber) {
-            this.CreateSubscriptionPortInAsync(phoneno, accountnum, subscriptiontype, imsi, isVirginNumber, null);
+        public void CreateSubscriptionPortInAsync(string phoneno, string accountnum, string subscriptiontype, string imsi) {
+            this.CreateSubscriptionPortInAsync(phoneno, accountnum, subscriptiontype, imsi, null);
         }
         
         /// <remarks/>
-        public void CreateSubscriptionPortInAsync(string phoneno, string accountnum, string subscriptiontype, string imsi, bool isVirginNumber, object userState) {
+        public void CreateSubscriptionPortInAsync(string phoneno, string accountnum, string subscriptiontype, string imsi, object userState) {
             if ((this.CreateSubscriptionPortInOperationCompleted == null)) {
                 this.CreateSubscriptionPortInOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCreateSubscriptionPortInOperationCompleted);
             }
@@ -2224,8 +2565,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
                         phoneno,
                         accountnum,
                         subscriptiontype,
-                        imsi,
-                        isVirginNumber}, this.CreateSubscriptionPortInOperationCompleted, userState);
+                        imsi}, this.CreateSubscriptionPortInOperationCompleted, userState);
         }
         
         private void OnCreateSubscriptionPortInOperationCompleted(object arg) {
@@ -2420,104 +2760,268 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CallBarringList", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int CallBarringList(string msisdn, string csName, out BarringGroupsDTO barringGroups) {
-            object[] results = this.Invoke("CallBarringList", new object[] {
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/LastCalledNumber", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public collectionData[] LastCalledNumber(string msisdn, string quantity, out int returnValue) {
+            object[] results = this.Invoke("LastCalledNumber", new object[] {
                         msisdn,
-                        csName});
-            barringGroups = ((BarringGroupsDTO)(results[1]));
+                        quantity});
+            returnValue = ((int)(results[1]));
+            return ((collectionData[])(results[0]));
+        }
+        
+        /// <remarks/>
+        public void LastCalledNumberAsync(string msisdn, string quantity) {
+            this.LastCalledNumberAsync(msisdn, quantity, null);
+        }
+        
+        /// <remarks/>
+        public void LastCalledNumberAsync(string msisdn, string quantity, object userState) {
+            if ((this.LastCalledNumberOperationCompleted == null)) {
+                this.LastCalledNumberOperationCompleted = new System.Threading.SendOrPostCallback(this.OnLastCalledNumberOperationCompleted);
+            }
+            this.InvokeAsync("LastCalledNumber", new object[] {
+                        msisdn,
+                        quantity}, this.LastCalledNumberOperationCompleted, userState);
+        }
+        
+        private void OnLastCalledNumberOperationCompleted(object arg) {
+            if ((this.LastCalledNumberCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.LastCalledNumberCompleted(this, new LastCalledNumberCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSimData", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int GetSimData(string msisdn, out SIMData details) {
+            object[] results = this.Invoke("GetSimData", new object[] {
+                        msisdn});
+            details = ((SIMData)(results[1]));
             return ((int)(results[0]));
         }
         
         /// <remarks/>
-        public void CallBarringListAsync(string msisdn, string csName) {
-            this.CallBarringListAsync(msisdn, csName, null);
+        public void GetSimDataAsync(string msisdn) {
+            this.GetSimDataAsync(msisdn, null);
         }
         
         /// <remarks/>
-        public void CallBarringListAsync(string msisdn, string csName, object userState) {
-            if ((this.CallBarringListOperationCompleted == null)) {
-                this.CallBarringListOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCallBarringListOperationCompleted);
+        public void GetSimDataAsync(string msisdn, object userState) {
+            if ((this.GetSimDataOperationCompleted == null)) {
+                this.GetSimDataOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetSimDataOperationCompleted);
             }
-            this.InvokeAsync("CallBarringList", new object[] {
-                        msisdn,
-                        csName}, this.CallBarringListOperationCompleted, userState);
+            this.InvokeAsync("GetSimData", new object[] {
+                        msisdn}, this.GetSimDataOperationCompleted, userState);
         }
         
-        private void OnCallBarringListOperationCompleted(object arg) {
-            if ((this.CallBarringListCompleted != null)) {
+        private void OnGetSimDataOperationCompleted(object arg) {
+            if ((this.GetSimDataCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.CallBarringListCompleted(this, new CallBarringListCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+                this.GetSimDataCompleted(this, new GetSimDataCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CallBarring", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int CallBarring(string msisdn, string csName, BarringType barringType, string numberOrGroup) {
-            object[] results = this.Invoke("CallBarring", new object[] {
-                        msisdn,
-                        csName,
-                        barringType,
-                        numberOrGroup});
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/SetProperty", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int SetProperty(string customernum, string prpoertyName, bool propertyValue) {
+            object[] results = this.Invoke("SetProperty", new object[] {
+                        customernum,
+                        prpoertyName,
+                        propertyValue});
             return ((int)(results[0]));
         }
         
         /// <remarks/>
-        public void CallBarringAsync(string msisdn, string csName, BarringType barringType, string numberOrGroup) {
-            this.CallBarringAsync(msisdn, csName, barringType, numberOrGroup, null);
+        public void SetPropertyAsync(string customernum, string prpoertyName, bool propertyValue) {
+            this.SetPropertyAsync(customernum, prpoertyName, propertyValue, null);
         }
         
         /// <remarks/>
-        public void CallBarringAsync(string msisdn, string csName, BarringType barringType, string numberOrGroup, object userState) {
-            if ((this.CallBarringOperationCompleted == null)) {
-                this.CallBarringOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCallBarringOperationCompleted);
+        public void SetPropertyAsync(string customernum, string prpoertyName, bool propertyValue, object userState) {
+            if ((this.SetPropertyOperationCompleted == null)) {
+                this.SetPropertyOperationCompleted = new System.Threading.SendOrPostCallback(this.OnSetPropertyOperationCompleted);
             }
-            this.InvokeAsync("CallBarring", new object[] {
-                        msisdn,
-                        csName,
-                        barringType,
-                        numberOrGroup}, this.CallBarringOperationCompleted, userState);
+            this.InvokeAsync("SetProperty", new object[] {
+                        customernum,
+                        prpoertyName,
+                        propertyValue}, this.SetPropertyOperationCompleted, userState);
         }
         
-        private void OnCallBarringOperationCompleted(object arg) {
-            if ((this.CallBarringCompleted != null)) {
+        private void OnSetPropertyOperationCompleted(object arg) {
+            if ((this.SetPropertyCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.CallBarringCompleted(this, new CallBarringCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+                this.SetPropertyCompleted(this, new SetPropertyCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CallUnBarring", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int CallUnBarring(string msisdn, string csName, BarringType barringType, string numberOrGroup) {
-            object[] results = this.Invoke("CallUnBarring", new object[] {
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/modifySubscribtion", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int modifySubscribtion(string msisdn, SubscribtionPropertyName propertyName, SubscibtionPropertyValue value) {
+            object[] results = this.Invoke("modifySubscribtion", new object[] {
                         msisdn,
-                        csName,
-                        barringType,
-                        numberOrGroup});
+                        propertyName,
+                        value});
             return ((int)(results[0]));
         }
         
         /// <remarks/>
-        public void CallUnBarringAsync(string msisdn, string csName, BarringType barringType, string numberOrGroup) {
-            this.CallUnBarringAsync(msisdn, csName, barringType, numberOrGroup, null);
+        public void modifySubscribtionAsync(string msisdn, SubscribtionPropertyName propertyName, SubscibtionPropertyValue value) {
+            this.modifySubscribtionAsync(msisdn, propertyName, value, null);
         }
         
         /// <remarks/>
-        public void CallUnBarringAsync(string msisdn, string csName, BarringType barringType, string numberOrGroup, object userState) {
-            if ((this.CallUnBarringOperationCompleted == null)) {
-                this.CallUnBarringOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCallUnBarringOperationCompleted);
+        public void modifySubscribtionAsync(string msisdn, SubscribtionPropertyName propertyName, SubscibtionPropertyValue value, object userState) {
+            if ((this.modifySubscribtionOperationCompleted == null)) {
+                this.modifySubscribtionOperationCompleted = new System.Threading.SendOrPostCallback(this.OnmodifySubscribtionOperationCompleted);
             }
-            this.InvokeAsync("CallUnBarring", new object[] {
+            this.InvokeAsync("modifySubscribtion", new object[] {
                         msisdn,
-                        csName,
-                        barringType,
-                        numberOrGroup}, this.CallUnBarringOperationCompleted, userState);
+                        propertyName,
+                        value}, this.modifySubscribtionOperationCompleted, userState);
         }
         
-        private void OnCallUnBarringOperationCompleted(object arg) {
-            if ((this.CallUnBarringCompleted != null)) {
+        private void OnmodifySubscribtionOperationCompleted(object arg) {
+            if ((this.modifySubscribtionCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.CallUnBarringCompleted(this, new CallUnBarringCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+                this.modifySubscribtionCompleted(this, new modifySubscribtionCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ModifyAccount", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int ModifyAccount(string accountNo, AccountPropertyName propertyName, AccountPropertyValue value) {
+            object[] results = this.Invoke("ModifyAccount", new object[] {
+                        accountNo,
+                        propertyName,
+                        value});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void ModifyAccountAsync(string accountNo, AccountPropertyName propertyName, AccountPropertyValue value) {
+            this.ModifyAccountAsync(accountNo, propertyName, value, null);
+        }
+        
+        /// <remarks/>
+        public void ModifyAccountAsync(string accountNo, AccountPropertyName propertyName, AccountPropertyValue value, object userState) {
+            if ((this.ModifyAccountOperationCompleted == null)) {
+                this.ModifyAccountOperationCompleted = new System.Threading.SendOrPostCallback(this.OnModifyAccountOperationCompleted);
+            }
+            this.InvokeAsync("ModifyAccount", new object[] {
+                        accountNo,
+                        propertyName,
+                        value}, this.ModifyAccountOperationCompleted, userState);
+        }
+        
+        private void OnModifyAccountOperationCompleted(object arg) {
+            if ((this.ModifyAccountCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.ModifyAccountCompleted(this, new ModifyAccountCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/modifyCounterByMSISDN", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int modifyCounterByMSISDN(string msisdn, int counterId, CounterPropertyName propertyName, string value) {
+            object[] results = this.Invoke("modifyCounterByMSISDN", new object[] {
+                        msisdn,
+                        counterId,
+                        propertyName,
+                        value});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void modifyCounterByMSISDNAsync(string msisdn, int counterId, CounterPropertyName propertyName, string value) {
+            this.modifyCounterByMSISDNAsync(msisdn, counterId, propertyName, value, null);
+        }
+        
+        /// <remarks/>
+        public void modifyCounterByMSISDNAsync(string msisdn, int counterId, CounterPropertyName propertyName, string value, object userState) {
+            if ((this.modifyCounterByMSISDNOperationCompleted == null)) {
+                this.modifyCounterByMSISDNOperationCompleted = new System.Threading.SendOrPostCallback(this.OnmodifyCounterByMSISDNOperationCompleted);
+            }
+            this.InvokeAsync("modifyCounterByMSISDN", new object[] {
+                        msisdn,
+                        counterId,
+                        propertyName,
+                        value}, this.modifyCounterByMSISDNOperationCompleted, userState);
+        }
+        
+        private void OnmodifyCounterByMSISDNOperationCompleted(object arg) {
+            if ((this.modifyCounterByMSISDNCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.modifyCounterByMSISDNCompleted(this, new modifyCounterByMSISDNCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/modifyCounterByAccountNo", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int modifyCounterByAccountNo(string accountNo, string serviceName, string serviceKey, CounterPropertyName propertyName, string value) {
+            object[] results = this.Invoke("modifyCounterByAccountNo", new object[] {
+                        accountNo,
+                        serviceName,
+                        serviceKey,
+                        propertyName,
+                        value});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void modifyCounterByAccountNoAsync(string accountNo, string serviceName, string serviceKey, CounterPropertyName propertyName, string value) {
+            this.modifyCounterByAccountNoAsync(accountNo, serviceName, serviceKey, propertyName, value, null);
+        }
+        
+        /// <remarks/>
+        public void modifyCounterByAccountNoAsync(string accountNo, string serviceName, string serviceKey, CounterPropertyName propertyName, string value, object userState) {
+            if ((this.modifyCounterByAccountNoOperationCompleted == null)) {
+                this.modifyCounterByAccountNoOperationCompleted = new System.Threading.SendOrPostCallback(this.OnmodifyCounterByAccountNoOperationCompleted);
+            }
+            this.InvokeAsync("modifyCounterByAccountNo", new object[] {
+                        accountNo,
+                        serviceName,
+                        serviceKey,
+                        propertyName,
+                        value}, this.modifyCounterByAccountNoOperationCompleted, userState);
+        }
+        
+        private void OnmodifyCounterByAccountNoOperationCompleted(object arg) {
+            if ((this.modifyCounterByAccountNoCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.modifyCounterByAccountNoCompleted(this, new modifyCounterByAccountNoCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/modifySubscribtionEx", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int modifySubscribtionEx(string msisdn, SubscribtionPropertyName propertyName, string value) {
+            object[] results = this.Invoke("modifySubscribtionEx", new object[] {
+                        msisdn,
+                        propertyName,
+                        value});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void modifySubscribtionExAsync(string msisdn, SubscribtionPropertyName propertyName, string value) {
+            this.modifySubscribtionExAsync(msisdn, propertyName, value, null);
+        }
+        
+        /// <remarks/>
+        public void modifySubscribtionExAsync(string msisdn, SubscribtionPropertyName propertyName, string value, object userState) {
+            if ((this.modifySubscribtionExOperationCompleted == null)) {
+                this.modifySubscribtionExOperationCompleted = new System.Threading.SendOrPostCallback(this.OnmodifySubscribtionExOperationCompleted);
+            }
+            this.InvokeAsync("modifySubscribtionEx", new object[] {
+                        msisdn,
+                        propertyName,
+                        value}, this.modifySubscribtionExOperationCompleted, userState);
+        }
+        
+        private void OnmodifySubscribtionExOperationCompleted(object arg) {
+            if ((this.modifySubscribtionExCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.modifySubscribtionExCompleted(this, new modifySubscribtionExCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -6201,243 +6705,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CreateVouchersVT", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int CreateVouchersVT(int denomination, string voucherType, System.DateTime activationDate, System.DateTime expiryDate, int numberOfVouchers) {
-            object[] results = this.Invoke("CreateVouchersVT", new object[] {
-                        denomination,
-                        voucherType,
-                        activationDate,
-                        expiryDate,
-                        numberOfVouchers});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void CreateVouchersVTAsync(int denomination, string voucherType, System.DateTime activationDate, System.DateTime expiryDate, int numberOfVouchers) {
-            this.CreateVouchersVTAsync(denomination, voucherType, activationDate, expiryDate, numberOfVouchers, null);
-        }
-        
-        /// <remarks/>
-        public void CreateVouchersVTAsync(int denomination, string voucherType, System.DateTime activationDate, System.DateTime expiryDate, int numberOfVouchers, object userState) {
-            if ((this.CreateVouchersVTOperationCompleted == null)) {
-                this.CreateVouchersVTOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCreateVouchersVTOperationCompleted);
-            }
-            this.InvokeAsync("CreateVouchersVT", new object[] {
-                        denomination,
-                        voucherType,
-                        activationDate,
-                        expiryDate,
-                        numberOfVouchers}, this.CreateVouchersVTOperationCompleted, userState);
-        }
-        
-        private void OnCreateVouchersVTOperationCompleted(object arg) {
-            if ((this.CreateVouchersVTCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.CreateVouchersVTCompleted(this, new CreateVouchersVTCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/MakeVouchersAvailableVT", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int MakeVouchersAvailableVT(string startSerialNo, string endSerialNo, string voucherType) {
-            object[] results = this.Invoke("MakeVouchersAvailableVT", new object[] {
-                        startSerialNo,
-                        endSerialNo,
-                        voucherType});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void MakeVouchersAvailableVTAsync(string startSerialNo, string endSerialNo, string voucherType) {
-            this.MakeVouchersAvailableVTAsync(startSerialNo, endSerialNo, voucherType, null);
-        }
-        
-        /// <remarks/>
-        public void MakeVouchersAvailableVTAsync(string startSerialNo, string endSerialNo, string voucherType, object userState) {
-            if ((this.MakeVouchersAvailableVTOperationCompleted == null)) {
-                this.MakeVouchersAvailableVTOperationCompleted = new System.Threading.SendOrPostCallback(this.OnMakeVouchersAvailableVTOperationCompleted);
-            }
-            this.InvokeAsync("MakeVouchersAvailableVT", new object[] {
-                        startSerialNo,
-                        endSerialNo,
-                        voucherType}, this.MakeVouchersAvailableVTOperationCompleted, userState);
-        }
-        
-        private void OnMakeVouchersAvailableVTOperationCompleted(object arg) {
-            if ((this.MakeVouchersAvailableVTCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.MakeVouchersAvailableVTCompleted(this, new MakeVouchersAvailableVTCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/DisassociateVouchersVT", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int DisassociateVouchersVT(string startSerialNo, string endSerialNo, string voucherType) {
-            object[] results = this.Invoke("DisassociateVouchersVT", new object[] {
-                        startSerialNo,
-                        endSerialNo,
-                        voucherType});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void DisassociateVouchersVTAsync(string startSerialNo, string endSerialNo, string voucherType) {
-            this.DisassociateVouchersVTAsync(startSerialNo, endSerialNo, voucherType, null);
-        }
-        
-        /// <remarks/>
-        public void DisassociateVouchersVTAsync(string startSerialNo, string endSerialNo, string voucherType, object userState) {
-            if ((this.DisassociateVouchersVTOperationCompleted == null)) {
-                this.DisassociateVouchersVTOperationCompleted = new System.Threading.SendOrPostCallback(this.OnDisassociateVouchersVTOperationCompleted);
-            }
-            this.InvokeAsync("DisassociateVouchersVT", new object[] {
-                        startSerialNo,
-                        endSerialNo,
-                        voucherType}, this.DisassociateVouchersVTOperationCompleted, userState);
-        }
-        
-        private void OnDisassociateVouchersVTOperationCompleted(object arg) {
-            if ((this.DisassociateVouchersVTCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.DisassociateVouchersVTCompleted(this, new DisassociateVouchersVTCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ChangeVouchersExpiryVT", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int ChangeVouchersExpiryVT(string startSerialNo, string endSerialNo, string voucherType, System.DateTime expiryDate) {
-            object[] results = this.Invoke("ChangeVouchersExpiryVT", new object[] {
-                        startSerialNo,
-                        endSerialNo,
-                        voucherType,
-                        expiryDate});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void ChangeVouchersExpiryVTAsync(string startSerialNo, string endSerialNo, string voucherType, System.DateTime expiryDate) {
-            this.ChangeVouchersExpiryVTAsync(startSerialNo, endSerialNo, voucherType, expiryDate, null);
-        }
-        
-        /// <remarks/>
-        public void ChangeVouchersExpiryVTAsync(string startSerialNo, string endSerialNo, string voucherType, System.DateTime expiryDate, object userState) {
-            if ((this.ChangeVouchersExpiryVTOperationCompleted == null)) {
-                this.ChangeVouchersExpiryVTOperationCompleted = new System.Threading.SendOrPostCallback(this.OnChangeVouchersExpiryVTOperationCompleted);
-            }
-            this.InvokeAsync("ChangeVouchersExpiryVT", new object[] {
-                        startSerialNo,
-                        endSerialNo,
-                        voucherType,
-                        expiryDate}, this.ChangeVouchersExpiryVTOperationCompleted, userState);
-        }
-        
-        private void OnChangeVouchersExpiryVTOperationCompleted(object arg) {
-            if ((this.ChangeVouchersExpiryVTCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.ChangeVouchersExpiryVTCompleted(this, new ChangeVouchersExpiryVTCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/AddCustomerServiceWithExpiryDate", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int AddCustomerServiceWithExpiryDate(string phoneNumber, string csName, System.DateTime expiryDate) {
-            object[] results = this.Invoke("AddCustomerServiceWithExpiryDate", new object[] {
-                        phoneNumber,
-                        csName,
-                        expiryDate});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void AddCustomerServiceWithExpiryDateAsync(string phoneNumber, string csName, System.DateTime expiryDate) {
-            this.AddCustomerServiceWithExpiryDateAsync(phoneNumber, csName, expiryDate, null);
-        }
-        
-        /// <remarks/>
-        public void AddCustomerServiceWithExpiryDateAsync(string phoneNumber, string csName, System.DateTime expiryDate, object userState) {
-            if ((this.AddCustomerServiceWithExpiryDateOperationCompleted == null)) {
-                this.AddCustomerServiceWithExpiryDateOperationCompleted = new System.Threading.SendOrPostCallback(this.OnAddCustomerServiceWithExpiryDateOperationCompleted);
-            }
-            this.InvokeAsync("AddCustomerServiceWithExpiryDate", new object[] {
-                        phoneNumber,
-                        csName,
-                        expiryDate}, this.AddCustomerServiceWithExpiryDateOperationCompleted, userState);
-        }
-        
-        private void OnAddCustomerServiceWithExpiryDateOperationCompleted(object arg) {
-            if ((this.AddCustomerServiceWithExpiryDateCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.AddCustomerServiceWithExpiryDateCompleted(this, new AddCustomerServiceWithExpiryDateCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/AddCustomerServiceWithExpiryDateByAccountNo", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int AddCustomerServiceWithExpiryDateByAccountNo(string accountNum, string csName, System.DateTime expiryDate) {
-            object[] results = this.Invoke("AddCustomerServiceWithExpiryDateByAccountNo", new object[] {
-                        accountNum,
-                        csName,
-                        expiryDate});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void AddCustomerServiceWithExpiryDateByAccountNoAsync(string accountNum, string csName, System.DateTime expiryDate) {
-            this.AddCustomerServiceWithExpiryDateByAccountNoAsync(accountNum, csName, expiryDate, null);
-        }
-        
-        /// <remarks/>
-        public void AddCustomerServiceWithExpiryDateByAccountNoAsync(string accountNum, string csName, System.DateTime expiryDate, object userState) {
-            if ((this.AddCustomerServiceWithExpiryDateByAccountNoOperationCompleted == null)) {
-                this.AddCustomerServiceWithExpiryDateByAccountNoOperationCompleted = new System.Threading.SendOrPostCallback(this.OnAddCustomerServiceWithExpiryDateByAccountNoOperationCompleted);
-            }
-            this.InvokeAsync("AddCustomerServiceWithExpiryDateByAccountNo", new object[] {
-                        accountNum,
-                        csName,
-                        expiryDate}, this.AddCustomerServiceWithExpiryDateByAccountNoOperationCompleted, userState);
-        }
-        
-        private void OnAddCustomerServiceWithExpiryDateByAccountNoOperationCompleted(object arg) {
-            if ((this.AddCustomerServiceWithExpiryDateByAccountNoCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.AddCustomerServiceWithExpiryDateByAccountNoCompleted(this, new AddCustomerServiceWithExpiryDateByAccountNoCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ExtendCustomerServiceExpiryWithExpiryDate", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int ExtendCustomerServiceExpiryWithExpiryDate(string phoneNumber, string customerServiceName, System.DateTime expiryDate) {
-            object[] results = this.Invoke("ExtendCustomerServiceExpiryWithExpiryDate", new object[] {
-                        phoneNumber,
-                        customerServiceName,
-                        expiryDate});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void ExtendCustomerServiceExpiryWithExpiryDateAsync(string phoneNumber, string customerServiceName, System.DateTime expiryDate) {
-            this.ExtendCustomerServiceExpiryWithExpiryDateAsync(phoneNumber, customerServiceName, expiryDate, null);
-        }
-        
-        /// <remarks/>
-        public void ExtendCustomerServiceExpiryWithExpiryDateAsync(string phoneNumber, string customerServiceName, System.DateTime expiryDate, object userState) {
-            if ((this.ExtendCustomerServiceExpiryWithExpiryDateOperationCompleted == null)) {
-                this.ExtendCustomerServiceExpiryWithExpiryDateOperationCompleted = new System.Threading.SendOrPostCallback(this.OnExtendCustomerServiceExpiryWithExpiryDateOperationCompleted);
-            }
-            this.InvokeAsync("ExtendCustomerServiceExpiryWithExpiryDate", new object[] {
-                        phoneNumber,
-                        customerServiceName,
-                        expiryDate}, this.ExtendCustomerServiceExpiryWithExpiryDateOperationCompleted, userState);
-        }
-        
-        private void OnExtendCustomerServiceExpiryWithExpiryDateOperationCompleted(object arg) {
-            if ((this.ExtendCustomerServiceExpiryWithExpiryDateCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.ExtendCustomerServiceExpiryWithExpiryDateCompleted(this, new ExtendCustomerServiceExpiryWithExpiryDateCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/SendSMPPSMS", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         public int SendSMPPSMS(string from, string to, string content) {
             object[] results = this.Invoke("SendSMPPSMS", new object[] {
@@ -7866,6 +8133,39 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/DeleteCustomerWithForceControl", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int DeleteCustomerWithForceControl(string msisdn, string userName, bool isForcedelete) {
+            object[] results = this.Invoke("DeleteCustomerWithForceControl", new object[] {
+                        msisdn,
+                        userName,
+                        isForcedelete});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void DeleteCustomerWithForceControlAsync(string msisdn, string userName, bool isForcedelete) {
+            this.DeleteCustomerWithForceControlAsync(msisdn, userName, isForcedelete, null);
+        }
+        
+        /// <remarks/>
+        public void DeleteCustomerWithForceControlAsync(string msisdn, string userName, bool isForcedelete, object userState) {
+            if ((this.DeleteCustomerWithForceControlOperationCompleted == null)) {
+                this.DeleteCustomerWithForceControlOperationCompleted = new System.Threading.SendOrPostCallback(this.OnDeleteCustomerWithForceControlOperationCompleted);
+            }
+            this.InvokeAsync("DeleteCustomerWithForceControl", new object[] {
+                        msisdn,
+                        userName,
+                        isForcedelete}, this.DeleteCustomerWithForceControlOperationCompleted, userState);
+        }
+        
+        private void OnDeleteCustomerWithForceControlOperationCompleted(object arg) {
+            if ((this.DeleteCustomerWithForceControlCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.DeleteCustomerWithForceControlCompleted(this, new DeleteCustomerWithForceControlCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/DeleteCustomerByCustomerNumber", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         public int DeleteCustomerByCustomerNumber(string customerNumber) {
             object[] results = this.Invoke("DeleteCustomerByCustomerNumber", new object[] {
@@ -8234,6 +8534,190 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             if ((this.AddCustomerServiceCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.AddCustomerServiceCompleted(this, new AddCustomerServiceCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/AddHomeLocations", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int AddHomeLocations(string phoneNumber, string[] Locations) {
+            object[] results = this.Invoke("AddHomeLocations", new object[] {
+                        phoneNumber,
+                        Locations});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void AddHomeLocationsAsync(string phoneNumber, string[] Locations) {
+            this.AddHomeLocationsAsync(phoneNumber, Locations, null);
+        }
+        
+        /// <remarks/>
+        public void AddHomeLocationsAsync(string phoneNumber, string[] Locations, object userState) {
+            if ((this.AddHomeLocationsOperationCompleted == null)) {
+                this.AddHomeLocationsOperationCompleted = new System.Threading.SendOrPostCallback(this.OnAddHomeLocationsOperationCompleted);
+            }
+            this.InvokeAsync("AddHomeLocations", new object[] {
+                        phoneNumber,
+                        Locations}, this.AddHomeLocationsOperationCompleted, userState);
+        }
+        
+        private void OnAddHomeLocationsOperationCompleted(object arg) {
+            if ((this.AddHomeLocationsCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.AddHomeLocationsCompleted(this, new AddHomeLocationsCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/UpdateHomeLocations", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int UpdateHomeLocations(string phoneNumber, string[] Locations) {
+            object[] results = this.Invoke("UpdateHomeLocations", new object[] {
+                        phoneNumber,
+                        Locations});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void UpdateHomeLocationsAsync(string phoneNumber, string[] Locations) {
+            this.UpdateHomeLocationsAsync(phoneNumber, Locations, null);
+        }
+        
+        /// <remarks/>
+        public void UpdateHomeLocationsAsync(string phoneNumber, string[] Locations, object userState) {
+            if ((this.UpdateHomeLocationsOperationCompleted == null)) {
+                this.UpdateHomeLocationsOperationCompleted = new System.Threading.SendOrPostCallback(this.OnUpdateHomeLocationsOperationCompleted);
+            }
+            this.InvokeAsync("UpdateHomeLocations", new object[] {
+                        phoneNumber,
+                        Locations}, this.UpdateHomeLocationsOperationCompleted, userState);
+        }
+        
+        private void OnUpdateHomeLocationsOperationCompleted(object arg) {
+            if ((this.UpdateHomeLocationsCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.UpdateHomeLocationsCompleted(this, new UpdateHomeLocationsCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetHomeLocations", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int GetHomeLocations(string phoneNumber, out string[] Locations) {
+            object[] results = this.Invoke("GetHomeLocations", new object[] {
+                        phoneNumber});
+            Locations = ((string[])(results[1]));
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetHomeLocationsAsync(string phoneNumber) {
+            this.GetHomeLocationsAsync(phoneNumber, null);
+        }
+        
+        /// <remarks/>
+        public void GetHomeLocationsAsync(string phoneNumber, object userState) {
+            if ((this.GetHomeLocationsOperationCompleted == null)) {
+                this.GetHomeLocationsOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetHomeLocationsOperationCompleted);
+            }
+            this.InvokeAsync("GetHomeLocations", new object[] {
+                        phoneNumber}, this.GetHomeLocationsOperationCompleted, userState);
+        }
+        
+        private void OnGetHomeLocationsOperationCompleted(object arg) {
+            if ((this.GetHomeLocationsCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetHomeLocationsCompleted(this, new GetHomeLocationsCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/AddAllowedIMEIs", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int AddAllowedIMEIs(string phoneNumber, string[] IMEIs) {
+            object[] results = this.Invoke("AddAllowedIMEIs", new object[] {
+                        phoneNumber,
+                        IMEIs});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void AddAllowedIMEIsAsync(string phoneNumber, string[] IMEIs) {
+            this.AddAllowedIMEIsAsync(phoneNumber, IMEIs, null);
+        }
+        
+        /// <remarks/>
+        public void AddAllowedIMEIsAsync(string phoneNumber, string[] IMEIs, object userState) {
+            if ((this.AddAllowedIMEIsOperationCompleted == null)) {
+                this.AddAllowedIMEIsOperationCompleted = new System.Threading.SendOrPostCallback(this.OnAddAllowedIMEIsOperationCompleted);
+            }
+            this.InvokeAsync("AddAllowedIMEIs", new object[] {
+                        phoneNumber,
+                        IMEIs}, this.AddAllowedIMEIsOperationCompleted, userState);
+        }
+        
+        private void OnAddAllowedIMEIsOperationCompleted(object arg) {
+            if ((this.AddAllowedIMEIsCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.AddAllowedIMEIsCompleted(this, new AddAllowedIMEIsCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/UpdateAllowedIMEIs", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int UpdateAllowedIMEIs(string phoneNumber, string[] IMEIs) {
+            object[] results = this.Invoke("UpdateAllowedIMEIs", new object[] {
+                        phoneNumber,
+                        IMEIs});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void UpdateAllowedIMEIsAsync(string phoneNumber, string[] IMEIs) {
+            this.UpdateAllowedIMEIsAsync(phoneNumber, IMEIs, null);
+        }
+        
+        /// <remarks/>
+        public void UpdateAllowedIMEIsAsync(string phoneNumber, string[] IMEIs, object userState) {
+            if ((this.UpdateAllowedIMEIsOperationCompleted == null)) {
+                this.UpdateAllowedIMEIsOperationCompleted = new System.Threading.SendOrPostCallback(this.OnUpdateAllowedIMEIsOperationCompleted);
+            }
+            this.InvokeAsync("UpdateAllowedIMEIs", new object[] {
+                        phoneNumber,
+                        IMEIs}, this.UpdateAllowedIMEIsOperationCompleted, userState);
+        }
+        
+        private void OnUpdateAllowedIMEIsOperationCompleted(object arg) {
+            if ((this.UpdateAllowedIMEIsCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.UpdateAllowedIMEIsCompleted(this, new UpdateAllowedIMEIsCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetAllowedIMEIs", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int GetAllowedIMEIs(string phoneNumber, out string[] IMEIs) {
+            object[] results = this.Invoke("GetAllowedIMEIs", new object[] {
+                        phoneNumber});
+            IMEIs = ((string[])(results[1]));
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetAllowedIMEIsAsync(string phoneNumber) {
+            this.GetAllowedIMEIsAsync(phoneNumber, null);
+        }
+        
+        /// <remarks/>
+        public void GetAllowedIMEIsAsync(string phoneNumber, object userState) {
+            if ((this.GetAllowedIMEIsOperationCompleted == null)) {
+                this.GetAllowedIMEIsOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetAllowedIMEIsOperationCompleted);
+            }
+            this.InvokeAsync("GetAllowedIMEIs", new object[] {
+                        phoneNumber}, this.GetAllowedIMEIsOperationCompleted, userState);
+        }
+        
+        private void OnGetAllowedIMEIsOperationCompleted(object arg) {
+            if ((this.GetAllowedIMEIsCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetAllowedIMEIsCompleted(this, new GetAllowedIMEIsCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -8767,29 +9251,41 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/SendTestEmail", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int SendTestEmail() {
-            object[] results = this.Invoke("SendTestEmail", new object[0]);
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/AdjustCounterInstanceBalance", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int AdjustCounterInstanceBalance(string phoneNumber, string CSName, string ServiceKey, decimal amount, string adjustmentReason, string comments) {
+            object[] results = this.Invoke("AdjustCounterInstanceBalance", new object[] {
+                        phoneNumber,
+                        CSName,
+                        ServiceKey,
+                        amount,
+                        adjustmentReason,
+                        comments});
             return ((int)(results[0]));
         }
         
         /// <remarks/>
-        public void SendTestEmailAsync() {
-            this.SendTestEmailAsync(null);
+        public void AdjustCounterInstanceBalanceAsync(string phoneNumber, string CSName, string ServiceKey, decimal amount, string adjustmentReason, string comments) {
+            this.AdjustCounterInstanceBalanceAsync(phoneNumber, CSName, ServiceKey, amount, adjustmentReason, comments, null);
         }
         
         /// <remarks/>
-        public void SendTestEmailAsync(object userState) {
-            if ((this.SendTestEmailOperationCompleted == null)) {
-                this.SendTestEmailOperationCompleted = new System.Threading.SendOrPostCallback(this.OnSendTestEmailOperationCompleted);
+        public void AdjustCounterInstanceBalanceAsync(string phoneNumber, string CSName, string ServiceKey, decimal amount, string adjustmentReason, string comments, object userState) {
+            if ((this.AdjustCounterInstanceBalanceOperationCompleted == null)) {
+                this.AdjustCounterInstanceBalanceOperationCompleted = new System.Threading.SendOrPostCallback(this.OnAdjustCounterInstanceBalanceOperationCompleted);
             }
-            this.InvokeAsync("SendTestEmail", new object[0], this.SendTestEmailOperationCompleted, userState);
+            this.InvokeAsync("AdjustCounterInstanceBalance", new object[] {
+                        phoneNumber,
+                        CSName,
+                        ServiceKey,
+                        amount,
+                        adjustmentReason,
+                        comments}, this.AdjustCounterInstanceBalanceOperationCompleted, userState);
         }
         
-        private void OnSendTestEmailOperationCompleted(object arg) {
-            if ((this.SendTestEmailCompleted != null)) {
+        private void OnAdjustCounterInstanceBalanceOperationCompleted(object arg) {
+            if ((this.AdjustCounterInstanceBalanceCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.SendTestEmailCompleted(this, new SendTestEmailCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+                this.AdjustCounterInstanceBalanceCompleted(this, new AdjustCounterInstanceBalanceCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -9049,6 +9545,36 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             if ((this.GetCustomerDataCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.GetCustomerDataCompleted(this, new GetCustomerDataCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetCustomerSummary", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int GetCustomerSummary(string msisdn, out CustomerSummary details) {
+            object[] results = this.Invoke("GetCustomerSummary", new object[] {
+                        msisdn});
+            details = ((CustomerSummary)(results[1]));
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetCustomerSummaryAsync(string msisdn) {
+            this.GetCustomerSummaryAsync(msisdn, null);
+        }
+        
+        /// <remarks/>
+        public void GetCustomerSummaryAsync(string msisdn, object userState) {
+            if ((this.GetCustomerSummaryOperationCompleted == null)) {
+                this.GetCustomerSummaryOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetCustomerSummaryOperationCompleted);
+            }
+            this.InvokeAsync("GetCustomerSummary", new object[] {
+                        msisdn}, this.GetCustomerSummaryOperationCompleted, userState);
+        }
+        
+        private void OnGetCustomerSummaryOperationCompleted(object arg) {
+            if ((this.GetCustomerSummaryCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetCustomerSummaryCompleted(this, new GetCustomerSummaryCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -9413,272 +9939,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/LastCalledNumber", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public collectionData[] LastCalledNumber(string msisdn, string quantity, out int returnValue) {
-            object[] results = this.Invoke("LastCalledNumber", new object[] {
-                        msisdn,
-                        quantity});
-            returnValue = ((int)(results[1]));
-            return ((collectionData[])(results[0]));
-        }
-        
-        /// <remarks/>
-        public void LastCalledNumberAsync(string msisdn, string quantity) {
-            this.LastCalledNumberAsync(msisdn, quantity, null);
-        }
-        
-        /// <remarks/>
-        public void LastCalledNumberAsync(string msisdn, string quantity, object userState) {
-            if ((this.LastCalledNumberOperationCompleted == null)) {
-                this.LastCalledNumberOperationCompleted = new System.Threading.SendOrPostCallback(this.OnLastCalledNumberOperationCompleted);
-            }
-            this.InvokeAsync("LastCalledNumber", new object[] {
-                        msisdn,
-                        quantity}, this.LastCalledNumberOperationCompleted, userState);
-        }
-        
-        private void OnLastCalledNumberOperationCompleted(object arg) {
-            if ((this.LastCalledNumberCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.LastCalledNumberCompleted(this, new LastCalledNumberCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSimData", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int GetSimData(string msisdn, out SIMData details) {
-            object[] results = this.Invoke("GetSimData", new object[] {
-                        msisdn});
-            details = ((SIMData)(results[1]));
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void GetSimDataAsync(string msisdn) {
-            this.GetSimDataAsync(msisdn, null);
-        }
-        
-        /// <remarks/>
-        public void GetSimDataAsync(string msisdn, object userState) {
-            if ((this.GetSimDataOperationCompleted == null)) {
-                this.GetSimDataOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetSimDataOperationCompleted);
-            }
-            this.InvokeAsync("GetSimData", new object[] {
-                        msisdn}, this.GetSimDataOperationCompleted, userState);
-        }
-        
-        private void OnGetSimDataOperationCompleted(object arg) {
-            if ((this.GetSimDataCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.GetSimDataCompleted(this, new GetSimDataCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/SetProperty", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int SetProperty(string customernum, string prpoertyName, bool propertyValue) {
-            object[] results = this.Invoke("SetProperty", new object[] {
-                        customernum,
-                        prpoertyName,
-                        propertyValue});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void SetPropertyAsync(string customernum, string prpoertyName, bool propertyValue) {
-            this.SetPropertyAsync(customernum, prpoertyName, propertyValue, null);
-        }
-        
-        /// <remarks/>
-        public void SetPropertyAsync(string customernum, string prpoertyName, bool propertyValue, object userState) {
-            if ((this.SetPropertyOperationCompleted == null)) {
-                this.SetPropertyOperationCompleted = new System.Threading.SendOrPostCallback(this.OnSetPropertyOperationCompleted);
-            }
-            this.InvokeAsync("SetProperty", new object[] {
-                        customernum,
-                        prpoertyName,
-                        propertyValue}, this.SetPropertyOperationCompleted, userState);
-        }
-        
-        private void OnSetPropertyOperationCompleted(object arg) {
-            if ((this.SetPropertyCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.SetPropertyCompleted(this, new SetPropertyCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/modifySubscribtion", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int modifySubscribtion(string msisdn, SubscribtionPropertyName propertyName, SubscibtionPropertyValue value) {
-            object[] results = this.Invoke("modifySubscribtion", new object[] {
-                        msisdn,
-                        propertyName,
-                        value});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void modifySubscribtionAsync(string msisdn, SubscribtionPropertyName propertyName, SubscibtionPropertyValue value) {
-            this.modifySubscribtionAsync(msisdn, propertyName, value, null);
-        }
-        
-        /// <remarks/>
-        public void modifySubscribtionAsync(string msisdn, SubscribtionPropertyName propertyName, SubscibtionPropertyValue value, object userState) {
-            if ((this.modifySubscribtionOperationCompleted == null)) {
-                this.modifySubscribtionOperationCompleted = new System.Threading.SendOrPostCallback(this.OnmodifySubscribtionOperationCompleted);
-            }
-            this.InvokeAsync("modifySubscribtion", new object[] {
-                        msisdn,
-                        propertyName,
-                        value}, this.modifySubscribtionOperationCompleted, userState);
-        }
-        
-        private void OnmodifySubscribtionOperationCompleted(object arg) {
-            if ((this.modifySubscribtionCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.modifySubscribtionCompleted(this, new modifySubscribtionCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ModifyAccount", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int ModifyAccount(string accountNo, AccountPropertyName propertyName, AccountPropertyValue value) {
-            object[] results = this.Invoke("ModifyAccount", new object[] {
-                        accountNo,
-                        propertyName,
-                        value});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void ModifyAccountAsync(string accountNo, AccountPropertyName propertyName, AccountPropertyValue value) {
-            this.ModifyAccountAsync(accountNo, propertyName, value, null);
-        }
-        
-        /// <remarks/>
-        public void ModifyAccountAsync(string accountNo, AccountPropertyName propertyName, AccountPropertyValue value, object userState) {
-            if ((this.ModifyAccountOperationCompleted == null)) {
-                this.ModifyAccountOperationCompleted = new System.Threading.SendOrPostCallback(this.OnModifyAccountOperationCompleted);
-            }
-            this.InvokeAsync("ModifyAccount", new object[] {
-                        accountNo,
-                        propertyName,
-                        value}, this.ModifyAccountOperationCompleted, userState);
-        }
-        
-        private void OnModifyAccountOperationCompleted(object arg) {
-            if ((this.ModifyAccountCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.ModifyAccountCompleted(this, new ModifyAccountCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/modifyCounterByMSISDN", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int modifyCounterByMSISDN(string msisdn, int counterId, CounterPropertyName propertyName, string value) {
-            object[] results = this.Invoke("modifyCounterByMSISDN", new object[] {
-                        msisdn,
-                        counterId,
-                        propertyName,
-                        value});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void modifyCounterByMSISDNAsync(string msisdn, int counterId, CounterPropertyName propertyName, string value) {
-            this.modifyCounterByMSISDNAsync(msisdn, counterId, propertyName, value, null);
-        }
-        
-        /// <remarks/>
-        public void modifyCounterByMSISDNAsync(string msisdn, int counterId, CounterPropertyName propertyName, string value, object userState) {
-            if ((this.modifyCounterByMSISDNOperationCompleted == null)) {
-                this.modifyCounterByMSISDNOperationCompleted = new System.Threading.SendOrPostCallback(this.OnmodifyCounterByMSISDNOperationCompleted);
-            }
-            this.InvokeAsync("modifyCounterByMSISDN", new object[] {
-                        msisdn,
-                        counterId,
-                        propertyName,
-                        value}, this.modifyCounterByMSISDNOperationCompleted, userState);
-        }
-        
-        private void OnmodifyCounterByMSISDNOperationCompleted(object arg) {
-            if ((this.modifyCounterByMSISDNCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.modifyCounterByMSISDNCompleted(this, new modifyCounterByMSISDNCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/modifyCounterByAccountNo", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int modifyCounterByAccountNo(string accountNo, string serviceName, string serviceKey, CounterPropertyName propertyName, string value) {
-            object[] results = this.Invoke("modifyCounterByAccountNo", new object[] {
-                        accountNo,
-                        serviceName,
-                        serviceKey,
-                        propertyName,
-                        value});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void modifyCounterByAccountNoAsync(string accountNo, string serviceName, string serviceKey, CounterPropertyName propertyName, string value) {
-            this.modifyCounterByAccountNoAsync(accountNo, serviceName, serviceKey, propertyName, value, null);
-        }
-        
-        /// <remarks/>
-        public void modifyCounterByAccountNoAsync(string accountNo, string serviceName, string serviceKey, CounterPropertyName propertyName, string value, object userState) {
-            if ((this.modifyCounterByAccountNoOperationCompleted == null)) {
-                this.modifyCounterByAccountNoOperationCompleted = new System.Threading.SendOrPostCallback(this.OnmodifyCounterByAccountNoOperationCompleted);
-            }
-            this.InvokeAsync("modifyCounterByAccountNo", new object[] {
-                        accountNo,
-                        serviceName,
-                        serviceKey,
-                        propertyName,
-                        value}, this.modifyCounterByAccountNoOperationCompleted, userState);
-        }
-        
-        private void OnmodifyCounterByAccountNoOperationCompleted(object arg) {
-            if ((this.modifyCounterByAccountNoCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.modifyCounterByAccountNoCompleted(this, new modifyCounterByAccountNoCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/modifySubscribtionEx", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int modifySubscribtionEx(string msisdn, SubscribtionPropertyName propertyName, string value) {
-            object[] results = this.Invoke("modifySubscribtionEx", new object[] {
-                        msisdn,
-                        propertyName,
-                        value});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void modifySubscribtionExAsync(string msisdn, SubscribtionPropertyName propertyName, string value) {
-            this.modifySubscribtionExAsync(msisdn, propertyName, value, null);
-        }
-        
-        /// <remarks/>
-        public void modifySubscribtionExAsync(string msisdn, SubscribtionPropertyName propertyName, string value, object userState) {
-            if ((this.modifySubscribtionExOperationCompleted == null)) {
-                this.modifySubscribtionExOperationCompleted = new System.Threading.SendOrPostCallback(this.OnmodifySubscribtionExOperationCompleted);
-            }
-            this.InvokeAsync("modifySubscribtionEx", new object[] {
-                        msisdn,
-                        propertyName,
-                        value}, this.modifySubscribtionExOperationCompleted, userState);
-        }
-        
-        private void OnmodifySubscribtionExOperationCompleted(object arg) {
-            if ((this.modifySubscribtionExCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.modifySubscribtionExCompleted(this, new modifySubscribtionExCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
         public new void CancelAsync(object userState) {
             base.CancelAsync(userState);
         }
@@ -9698,7 +9958,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -9936,7 +10196,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -9945,7 +10205,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -10122,7 +10382,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum eEventSubCategory {
@@ -10147,7 +10407,104 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class CustomerSummary {
+        
+        private string firstNameField;
+        
+        private string lastNameField;
+        
+        private System.DateTime dOBField;
+        
+        private Gender customerGenderField;
+        
+        private string civilIDField;
+        
+        private string nationalityField;
+        
+        /// <remarks/>
+        public string FirstName {
+            get {
+                return this.firstNameField;
+            }
+            set {
+                this.firstNameField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string LastName {
+            get {
+                return this.lastNameField;
+            }
+            set {
+                this.lastNameField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public System.DateTime DOB {
+            get {
+                return this.dOBField;
+            }
+            set {
+                this.dOBField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public Gender CustomerGender {
+            get {
+                return this.customerGenderField;
+            }
+            set {
+                this.customerGenderField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string CivilID {
+            get {
+                return this.civilIDField;
+            }
+            set {
+                this.civilIDField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string Nationality {
+            get {
+                return this.nationalityField;
+            }
+            set {
+                this.nationalityField = value;
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public enum Gender {
+        
+        /// <remarks/>
+        UNKNOWN,
+        
+        /// <remarks/>
+        FEMALE,
+        
+        /// <remarks/>
+        MALE,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -10252,7 +10609,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum CounterType {
@@ -10271,7 +10628,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -10448,23 +10805,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public enum Gender {
-        
-        /// <remarks/>
-        UNKNOWN,
-        
-        /// <remarks/>
-        FEMALE,
-        
-        /// <remarks/>
-        MALE,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum IDType {
@@ -10516,7 +10857,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -10670,7 +11011,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -10739,7 +11080,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -10832,7 +11173,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -10949,7 +11290,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum SimAccountType {
@@ -10968,7 +11309,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -11049,7 +11390,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -11082,7 +11423,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -11235,7 +11576,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -11340,7 +11681,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -11661,7 +12002,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -11778,7 +12119,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -11859,7 +12200,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -11892,7 +12233,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -11949,7 +12290,346 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class PropertiesValues {
+        
+        private string response_codeField;
+        
+        private string response_descriptionField;
+        
+        private string acceptEmailField;
+        
+        private string acceptSMSField;
+        
+        private string directoryListingField;
+        
+        private string iDTypeField;
+        
+        private string studentField;
+        
+        /// <remarks/>
+        public string response_code {
+            get {
+                return this.response_codeField;
+            }
+            set {
+                this.response_codeField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string response_description {
+            get {
+                return this.response_descriptionField;
+            }
+            set {
+                this.response_descriptionField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string AcceptEmail {
+            get {
+                return this.acceptEmailField;
+            }
+            set {
+                this.acceptEmailField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string AcceptSMS {
+            get {
+                return this.acceptSMSField;
+            }
+            set {
+                this.acceptSMSField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string DirectoryListing {
+            get {
+                return this.directoryListingField;
+            }
+            set {
+                this.directoryListingField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string IDType {
+            get {
+                return this.iDTypeField;
+            }
+            set {
+                this.iDTypeField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string Student {
+            get {
+                return this.studentField;
+            }
+            set {
+                this.studentField = value;
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class CustomerServiceDataResponse {
+        
+        private string response_codeField;
+        
+        private string response_descriptionField;
+        
+        private string provisioningstatusField;
+        
+        private string expirydateField;
+        
+        private string schedulestatusField;
+        
+        private string counterservicekeyField;
+        
+        private string countertypeidField;
+        
+        private string countertypenameField;
+        
+        private string countervalueField;
+        
+        private string reservation_infoField;
+        
+        private string reserved_countervalueField;
+        
+        private string available_countervalueField;
+        
+        private string scheduledateField;
+        
+        /// <remarks/>
+        public string response_code {
+            get {
+                return this.response_codeField;
+            }
+            set {
+                this.response_codeField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string response_description {
+            get {
+                return this.response_descriptionField;
+            }
+            set {
+                this.response_descriptionField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string provisioningstatus {
+            get {
+                return this.provisioningstatusField;
+            }
+            set {
+                this.provisioningstatusField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string expirydate {
+            get {
+                return this.expirydateField;
+            }
+            set {
+                this.expirydateField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string schedulestatus {
+            get {
+                return this.schedulestatusField;
+            }
+            set {
+                this.schedulestatusField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string counterservicekey {
+            get {
+                return this.counterservicekeyField;
+            }
+            set {
+                this.counterservicekeyField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string countertypeid {
+            get {
+                return this.countertypeidField;
+            }
+            set {
+                this.countertypeidField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string countertypename {
+            get {
+                return this.countertypenameField;
+            }
+            set {
+                this.countertypenameField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string countervalue {
+            get {
+                return this.countervalueField;
+            }
+            set {
+                this.countervalueField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string reservation_info {
+            get {
+                return this.reservation_infoField;
+            }
+            set {
+                this.reservation_infoField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string reserved_countervalue {
+            get {
+                return this.reserved_countervalueField;
+            }
+            set {
+                this.reserved_countervalueField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string available_countervalue {
+            get {
+                return this.available_countervalueField;
+            }
+            set {
+                this.available_countervalueField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string scheduledate {
+            get {
+                return this.scheduledateField;
+            }
+            set {
+                this.scheduledateField = value;
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class CustomerServiceData {
+        
+        private string response_codeField;
+        
+        private string response_descriptionField;
+        
+        private string p_respectsubscriptionblockingField;
+        
+        private string p_maxamountField;
+        
+        private string p_pinField;
+        
+        private string p_subscriptionblockedField;
+        
+        /// <remarks/>
+        public string response_code {
+            get {
+                return this.response_codeField;
+            }
+            set {
+                this.response_codeField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string response_description {
+            get {
+                return this.response_descriptionField;
+            }
+            set {
+                this.response_descriptionField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string p_respectsubscriptionblocking {
+            get {
+                return this.p_respectsubscriptionblockingField;
+            }
+            set {
+                this.p_respectsubscriptionblockingField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string p_maxamount {
+            get {
+                return this.p_maxamountField;
+            }
+            set {
+                this.p_maxamountField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string p_pin {
+            get {
+                return this.p_pinField;
+            }
+            set {
+                this.p_pinField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string p_subscriptionblocked {
+            get {
+                return this.p_subscriptionblockedField;
+            }
+            set {
+                this.p_subscriptionblockedField = value;
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -12102,7 +12782,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -12135,367 +12815,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class PropertiesValues {
-        
-        private string response_codeField;
-        
-        private string response_descriptionField;
-        
-        private string acceptEmailField;
-        
-        private string acceptSMSField;
-        
-        private string directoryListingField;
-        
-        private string iDTypeField;
-        
-        private string studentField;
-        
-        /// <remarks/>
-        public string response_code {
-            get {
-                return this.response_codeField;
-            }
-            set {
-                this.response_codeField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string response_description {
-            get {
-                return this.response_descriptionField;
-            }
-            set {
-                this.response_descriptionField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string AcceptEmail {
-            get {
-                return this.acceptEmailField;
-            }
-            set {
-                this.acceptEmailField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string AcceptSMS {
-            get {
-                return this.acceptSMSField;
-            }
-            set {
-                this.acceptSMSField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string DirectoryListing {
-            get {
-                return this.directoryListingField;
-            }
-            set {
-                this.directoryListingField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string IDType {
-            get {
-                return this.iDTypeField;
-            }
-            set {
-                this.iDTypeField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string Student {
-            get {
-                return this.studentField;
-            }
-            set {
-                this.studentField = value;
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class CustomerServiceDataResponse {
-        
-        private string response_codeField;
-        
-        private string response_descriptionField;
-        
-        private string provisioningstatusField;
-        
-        private string expirydateField;
-        
-        private string schedulestatusField;
-        
-        private string counterservicekeyField;
-        
-        private string countertypeidField;
-        
-        private string countertypenameField;
-        
-        private string countervalueField;
-        
-        private string reservation_infoField;
-        
-        private string reserved_countervalueField;
-        
-        private string available_countervalueField;
-        
-        /// <remarks/>
-        public string response_code {
-            get {
-                return this.response_codeField;
-            }
-            set {
-                this.response_codeField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string response_description {
-            get {
-                return this.response_descriptionField;
-            }
-            set {
-                this.response_descriptionField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string provisioningstatus {
-            get {
-                return this.provisioningstatusField;
-            }
-            set {
-                this.provisioningstatusField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string expirydate {
-            get {
-                return this.expirydateField;
-            }
-            set {
-                this.expirydateField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string schedulestatus {
-            get {
-                return this.schedulestatusField;
-            }
-            set {
-                this.schedulestatusField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string counterservicekey {
-            get {
-                return this.counterservicekeyField;
-            }
-            set {
-                this.counterservicekeyField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string countertypeid {
-            get {
-                return this.countertypeidField;
-            }
-            set {
-                this.countertypeidField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string countertypename {
-            get {
-                return this.countertypenameField;
-            }
-            set {
-                this.countertypenameField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string countervalue {
-            get {
-                return this.countervalueField;
-            }
-            set {
-                this.countervalueField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string reservation_info {
-            get {
-                return this.reservation_infoField;
-            }
-            set {
-                this.reservation_infoField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string reserved_countervalue {
-            get {
-                return this.reserved_countervalueField;
-            }
-            set {
-                this.reserved_countervalueField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string available_countervalue {
-            get {
-                return this.available_countervalueField;
-            }
-            set {
-                this.available_countervalueField = value;
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class CustomerServiceData {
-        
-        private string response_codeField;
-        
-        private string response_descriptionField;
-        
-        private string p_respectsubscriptionblockingField;
-        
-        private string p_maxamountField;
-        
-        private string p_pinField;
-        
-        private string p_subscriptionblockedField;
-        
-        /// <remarks/>
-        public string response_code {
-            get {
-                return this.response_codeField;
-            }
-            set {
-                this.response_codeField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string response_description {
-            get {
-                return this.response_descriptionField;
-            }
-            set {
-                this.response_descriptionField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string p_respectsubscriptionblocking {
-            get {
-                return this.p_respectsubscriptionblockingField;
-            }
-            set {
-                this.p_respectsubscriptionblockingField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string p_maxamount {
-            get {
-                return this.p_maxamountField;
-            }
-            set {
-                this.p_maxamountField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string p_pin {
-            get {
-                return this.p_pinField;
-            }
-            set {
-                this.p_pinField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string p_subscriptionblocked {
-            get {
-                return this.p_subscriptionblockedField;
-            }
-            set {
-                this.p_subscriptionblockedField = value;
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class BarringGroupsDTO {
-        
-        private CountryDTO[] countriesField;
-        
-        private string[] numbersField;
-        
-        /// <remarks/>
-        public CountryDTO[] Countries {
-            get {
-                return this.countriesField;
-            }
-            set {
-                this.countriesField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string[] Numbers {
-            get {
-                return this.numbersField;
-            }
-            set {
-                this.numbersField = value;
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -12540,7 +12860,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -12717,7 +13037,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -12798,7 +13118,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -12855,7 +13175,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -12936,7 +13256,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -13293,7 +13613,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum status {
@@ -13321,7 +13641,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum blocked {
@@ -13337,7 +13657,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -13370,7 +13690,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -13487,7 +13807,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -13689,7 +14009,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -13770,7 +14090,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum GenderEnuminater {
@@ -13786,7 +14106,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum Operators {
@@ -13850,23 +14170,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public enum BarringType {
-        
-        /// <remarks/>
-        NotSet,
-        
-        /// <remarks/>
-        Country,
-        
-        /// <remarks/>
-        Number,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum SubscribtionPropertyName {
@@ -13906,88 +14210,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public enum ModifyCustomerData {
-        
-        /// <remarks/>
-        cellphone,
-        
-        /// <remarks/>
-        email,
-        
-        /// <remarks/>
-        firstname,
-        
-        /// <remarks/>
-        lastname,
-        
-        /// <remarks/>
-        birthdate,
-        
-        /// <remarks/>
-        homephone,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public enum VoucherItem {
-        
-        /// <remarks/>
-        vouchertype,
-        
-        /// <remarks/>
-        serialno,
-        
-        /// <remarks/>
-        numberseries,
-        
-        /// <remarks/>
-        currency,
-        
-        /// <remarks/>
-        denomination,
-        
-        /// <remarks/>
-        retailer,
-        
-        /// <remarks/>
-        status,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public enum SIMItem {
-        
-        /// <remarks/>
-        iccid,
-        
-        /// <remarks/>
-        imsi,
-        
-        /// <remarks/>
-        initial_pin1,
-        
-        /// <remarks/>
-        initial_pin2,
-        
-        /// <remarks/>
-        puk1,
-        
-        /// <remarks/>
-        puk2,
-        
-        /// <remarks/>
-        retailer,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum SubscibtionPropertyValue {
@@ -14069,7 +14292,145 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public enum AccountPropertyName {
+        
+        /// <remarks/>
+        sharing_allowed,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public enum AccountPropertyValue {
+        
+        /// <remarks/>
+        True,
+        
+        /// <remarks/>
+        False,
+        
+        /// <remarks/>
+        yes,
+        
+        /// <remarks/>
+        no,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public enum CounterPropertyName {
+        
+        /// <remarks/>
+        periodfixedendday,
+        
+        /// <remarks/>
+        expirydate,
+        
+        /// <remarks/>
+        shared_accountnum,
+        
+        /// <remarks/>
+        shared_phoneno,
+        
+        /// <remarks/>
+        shared_imsi,
+        
+        /// <remarks/>
+        shared_callingcardnumberseries,
+        
+        /// <remarks/>
+        shared_callingcardserialno,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public enum ModifyCustomerData {
+        
+        /// <remarks/>
+        cellphone,
+        
+        /// <remarks/>
+        email,
+        
+        /// <remarks/>
+        firstname,
+        
+        /// <remarks/>
+        lastname,
+        
+        /// <remarks/>
+        birthdate,
+        
+        /// <remarks/>
+        homephone,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public enum VoucherItem {
+        
+        /// <remarks/>
+        vouchertype,
+        
+        /// <remarks/>
+        serialno,
+        
+        /// <remarks/>
+        numberseries,
+        
+        /// <remarks/>
+        currency,
+        
+        /// <remarks/>
+        denomination,
+        
+        /// <remarks/>
+        retailer,
+        
+        /// <remarks/>
+        status,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public enum SIMItem {
+        
+        /// <remarks/>
+        iccid,
+        
+        /// <remarks/>
+        imsi,
+        
+        /// <remarks/>
+        initial_pin1,
+        
+        /// <remarks/>
+        initial_pin2,
+        
+        /// <remarks/>
+        puk1,
+        
+        /// <remarks/>
+        puk2,
+        
+        /// <remarks/>
+        retailer,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum SubscriptionItem {
@@ -14109,7 +14470,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum AccountItem {
@@ -14125,7 +14486,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum CreditTransferItem {
@@ -14144,7 +14505,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum RecordType {
@@ -14160,68 +14521,245 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public enum AccountPropertyName {
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void CreateVouchersVTCompletedEventHandler(object sender, CreateVouchersVTCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class CreateVouchersVTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal CreateVouchersVTCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
         
         /// <remarks/>
-        sharing_allowed,
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public enum AccountPropertyValue {
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void MakeVouchersAvailableVTCompletedEventHandler(object sender, MakeVouchersAvailableVTCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class MakeVouchersAvailableVTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal MakeVouchersAvailableVTCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
         
         /// <remarks/>
-        True,
-        
-        /// <remarks/>
-        False,
-        
-        /// <remarks/>
-        yes,
-        
-        /// <remarks/>
-        no,
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.4084.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public enum CounterPropertyName {
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void DisassociateVouchersVTCompletedEventHandler(object sender, DisassociateVouchersVTCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class DisassociateVouchersVTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal DisassociateVouchersVTCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
         
         /// <remarks/>
-        periodfixedendday,
-        
-        /// <remarks/>
-        expirydate,
-        
-        /// <remarks/>
-        shared_accountnum,
-        
-        /// <remarks/>
-        shared_phoneno,
-        
-        /// <remarks/>
-        shared_imsi,
-        
-        /// <remarks/>
-        shared_callingcardnumberseries,
-        
-        /// <remarks/>
-        shared_callingcardserialno,
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void ChangeVouchersExpiryVTCompletedEventHandler(object sender, ChangeVouchersExpiryVTCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class ChangeVouchersExpiryVTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal ChangeVouchersExpiryVTCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void AddCustomerServiceWithExpiryDateCompletedEventHandler(object sender, AddCustomerServiceWithExpiryDateCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class AddCustomerServiceWithExpiryDateCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal AddCustomerServiceWithExpiryDateCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void AddCustomerServiceWithExpiryDateByAccountNoCompletedEventHandler(object sender, AddCustomerServiceWithExpiryDateByAccountNoCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class AddCustomerServiceWithExpiryDateByAccountNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal AddCustomerServiceWithExpiryDateByAccountNoCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void AddCustomerServiceWithActivationDateByAccountNoCompletedEventHandler(object sender, AddCustomerServiceWithActivationDateByAccountNoCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class AddCustomerServiceWithActivationDateByAccountNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal AddCustomerServiceWithActivationDateByAccountNoCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void ModifyCustomerServiceByAccountNoV2CompletedEventHandler(object sender, ModifyCustomerServiceByAccountNoV2CompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class ModifyCustomerServiceByAccountNoV2CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal ModifyCustomerServiceByAccountNoV2CompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void ExtendCustomerServiceExpiryWithExpiryDateCompletedEventHandler(object sender, ExtendCustomerServiceExpiryWithExpiryDateCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class ExtendCustomerServiceExpiryWithExpiryDateCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal ExtendCustomerServiceExpiryWithExpiryDateCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ExtendCustomerServiceExpiryWithExpiryDateByAccountNoCompletedEventHandler(object sender, ExtendCustomerServiceExpiryWithExpiryDateByAccountNoCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ExtendCustomerServiceExpiryWithExpiryDateByAccountNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14243,11 +14781,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void IsSIMAvailableCompletedEventHandler(object sender, IsSIMAvailableCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class IsSIMAvailableCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14277,11 +14815,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void NotifyGETfiMobileActivationWithPortInCompletedEventHandler(object sender, NotifyGETfiMobileActivationWithPortInCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class NotifyGETfiMobileActivationWithPortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14311,11 +14849,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void NotifyGETfiMobilePortInResubmissionCompletedEventHandler(object sender, NotifyGETfiMobilePortInResubmissionCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class NotifyGETfiMobilePortInResubmissionCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14337,11 +14875,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GETfiDealerToCustomerTransferCreditCompletedEventHandler(object sender, GETfiDealerToCustomerTransferCreditCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GETfiDealerToCustomerTransferCreditCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14379,11 +14917,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ActivateGETfiSubscriberWithDynamicAllocationCompletedEventHandler(object sender, ActivateGETfiSubscriberWithDynamicAllocationCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ActivateGETfiSubscriberWithDynamicAllocationCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14421,11 +14959,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void NotifyGETfiNumberChangeCompletedEventHandler(object sender, NotifyGETfiNumberChangeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class NotifyGETfiNumberChangeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14447,11 +14985,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void NotifyGETfiSIMReplacementCompletedEventHandler(object sender, NotifyGETfiSIMReplacementCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class NotifyGETfiSIMReplacementCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14473,11 +15011,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferDataFromCounterToCounterCompletedEventHandler(object sender, TransferDataFromCounterToCounterCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferDataFromCounterToCounterCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14499,11 +15037,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetGETfiDealersCompletedEventHandler(object sender, GetGETfiDealersCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetGETfiDealersCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14541,11 +15079,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AddCustomerServiceWithExpiryDateAndInitialBalanceCompletedEventHandler(object sender, AddCustomerServiceWithExpiryDateAndInitialBalanceCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AddCustomerServiceWithExpiryDateAndInitialBalanceCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14567,11 +15105,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AddCustomerServiceWithExpiryDateAndInitialBalanceByAccountNoCompletedEventHandler(object sender, AddCustomerServiceWithExpiryDateAndInitialBalanceByAccountNoCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AddCustomerServiceWithExpiryDateAndInitialBalanceByAccountNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14593,11 +15131,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ModifyCustomerServiceWithExpiryDateAndValueCompletedEventHandler(object sender, ModifyCustomerServiceWithExpiryDateAndValueCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ModifyCustomerServiceWithExpiryDateAndValueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14619,11 +15157,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ChargeEventWithAmountCompletedEventHandler(object sender, ChargeEventWithAmountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ChargeEventWithAmountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14653,11 +15191,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ChargeEventWithAmountV2CompletedEventHandler(object sender, ChargeEventWithAmountV2CompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ChargeEventWithAmountV2CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14687,11 +15225,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ChargeEventWithAmountAndTaxCompletedEventHandler(object sender, ChargeEventWithAmountAndTaxCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ChargeEventWithAmountAndTaxCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14721,11 +15259,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSubscriptionDataByICCIDCompletedEventHandler(object sender, GetSubscriptionDataByICCIDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSubscriptionDataByICCIDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14755,11 +15293,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AdjustCounterValueByCounterNameCompletedEventHandler(object sender, AdjustCounterValueByCounterNameCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AdjustCounterValueByCounterNameCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14781,11 +15319,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ActivateFRiENDiSubscriberWithDynamicAllocationCompletedEventHandler(object sender, ActivateFRiENDiSubscriberWithDynamicAllocationCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ActivateFRiENDiSubscriberWithDynamicAllocationCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14823,11 +15361,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void NotifyFRiENDiActivationWithPortInCompletedEventHandler(object sender, NotifyFRiENDiActivationWithPortInCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class NotifyFRiENDiActivationWithPortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14857,11 +15395,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DRMSLoginCompletedEventHandler(object sender, DRMSLoginCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DRMSLoginCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14883,11 +15421,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ReserveEventWithAmountCompletedEventHandler(object sender, ReserveEventWithAmountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReserveEventWithAmountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14917,11 +15455,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void RefillCounterByMSISDNAndValueCompletedEventHandler(object sender, RefillCounterByMSISDNAndValueCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class RefillCounterByMSISDNAndValueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14951,11 +15489,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void MigrateCustomerCompletedEventHandler(object sender, MigrateCustomerCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class MigrateCustomerCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14977,11 +15515,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void CompletePortInCompletedEventHandler(object sender, CompletePortInCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CompletePortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15003,11 +15541,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ChangeAccountTypeAndSubscriptionTypeCompletedEventHandler(object sender, ChangeAccountTypeAndSubscriptionTypeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ChangeAccountTypeAndSubscriptionTypeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15029,11 +15567,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void CreateSubscriptionPortInCompletedEventHandler(object sender, CreateSubscriptionPortInCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CreateSubscriptionPortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15055,11 +15593,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void VoucherTopupCompletedEventHandler(object sender, VoucherTopupCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class VoucherTopupCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15089,11 +15627,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void CheckVoucherStatusCompletedEventHandler(object sender, CheckVoucherStatusCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CheckVoucherStatusCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15123,11 +15661,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void BlockedCountriesCompletedEventHandler(object sender, BlockedCountriesCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class BlockedCountriesCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15157,11 +15695,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void BlockCountryCompletedEventHandler(object sender, BlockCountryCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class BlockCountryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15183,11 +15721,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UnblockCountryCompletedEventHandler(object sender, UnblockCountryCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UnblockCountryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15209,11 +15747,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetCountryByCodeCompletedEventHandler(object sender, GetCountryByCodeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCountryByCodeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15243,18 +15781,52 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void CallBarringListCompletedEventHandler(object sender, CallBarringListCompletedEventArgs e);
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void LastCalledNumberCompletedEventHandler(object sender, LastCalledNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class CallBarringListCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+    public partial class LastCalledNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
         
         private object[] results;
         
-        internal CallBarringListCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+        internal LastCalledNumberCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public collectionData[] Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((collectionData[])(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public int returnValue {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void GetSimDataCompletedEventHandler(object sender, GetSimDataCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetSimDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetSimDataCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
@@ -15268,27 +15840,27 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
-        public BarringGroupsDTO barringGroups {
+        public SIMData details {
             get {
                 this.RaiseExceptionIfNecessary();
-                return ((BarringGroupsDTO)(this.results[1]));
+                return ((SIMData)(this.results[1]));
             }
         }
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void CallBarringCompletedEventHandler(object sender, CallBarringCompletedEventArgs e);
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void SetPropertyCompletedEventHandler(object sender, SetPropertyCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class CallBarringCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+    public partial class SetPropertyCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
         
         private object[] results;
         
-        internal CallBarringCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+        internal SetPropertyCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
@@ -15303,18 +15875,18 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void CallUnBarringCompletedEventHandler(object sender, CallUnBarringCompletedEventArgs e);
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void modifySubscribtionCompletedEventHandler(object sender, modifySubscribtionCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class CallUnBarringCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+    public partial class modifySubscribtionCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
         
         private object[] results;
         
-        internal CallUnBarringCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+        internal modifySubscribtionCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
@@ -15329,11 +15901,115 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void ModifyAccountCompletedEventHandler(object sender, ModifyAccountCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class ModifyAccountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal ModifyAccountCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void modifyCounterByMSISDNCompletedEventHandler(object sender, modifyCounterByMSISDNCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class modifyCounterByMSISDNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal modifyCounterByMSISDNCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void modifyCounterByAccountNoCompletedEventHandler(object sender, modifyCounterByAccountNoCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class modifyCounterByAccountNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal modifyCounterByAccountNoCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void modifySubscribtionExCompletedEventHandler(object sender, modifySubscribtionExCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class modifySubscribtionExCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal modifySubscribtionExCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void modifyAccountTypeCompletedEventHandler(object sender, modifyAccountTypeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class modifyAccountTypeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15355,11 +16031,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void modifySubscribtionExOldINCompletedEventHandler(object sender, modifySubscribtionExOldINCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class modifySubscribtionExOldINCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15381,11 +16057,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UpdateRejectionReasonCompletedEventHandler(object sender, UpdateRejectionReasonCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UpdateRejectionReasonCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15407,11 +16083,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ModifyCustomerServiceCompletedEventHandler(object sender, ModifyCustomerServiceCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ModifyCustomerServiceCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15433,11 +16109,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetCustomerServiceDataCompletedEventHandler(object sender, GetCustomerServiceDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCustomerServiceDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15467,11 +16143,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetCustomerServiceCompletedEventHandler(object sender, GetCustomerServiceCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCustomerServiceCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15501,11 +16177,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetPropertiesValuesCompletedEventHandler(object sender, GetPropertiesValuesCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetPropertiesValuesCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15535,11 +16211,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ListOfCustomerServicesCompletedEventHandler(object sender, ListOfCustomerServicesCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ListOfCustomerServicesCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15569,11 +16245,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetCustomerServicesListCompletedEventHandler(object sender, GetCustomerServicesListCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCustomerServicesListCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15611,11 +16287,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetAccountCustomerServicesListInternalCompletedEventHandler(object sender, GetAccountCustomerServicesListInternalCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetAccountCustomerServicesListInternalCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15653,11 +16329,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void modifyCustomerDataCompletedEventHandler(object sender, modifyCustomerDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class modifyCustomerDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15679,11 +16355,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferCrediteCompletedEventHandler(object sender, TransferCrediteCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferCrediteCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15705,11 +16381,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ReplacePhoneNumberCompletedEventHandler(object sender, ReplacePhoneNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReplacePhoneNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15731,11 +16407,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ReplacePhoneNumberPortInCompletedEventHandler(object sender, ReplacePhoneNumberPortInCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReplacePhoneNumberPortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15757,11 +16433,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetAvilableNumbersCompletedEventHandler(object sender, GetAvilableNumbersCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetAvilableNumbersCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15791,11 +16467,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ReserveSpecialNumberCompletedEventHandler(object sender, ReserveSpecialNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReserveSpecialNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15817,11 +16493,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UnReserveNumberCompletedEventHandler(object sender, UnReserveNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UnReserveNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15843,11 +16519,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSubscribtionDataByImsiCompletedEventHandler(object sender, GetSubscribtionDataByImsiCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSubscribtionDataByImsiCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15877,11 +16553,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AdjustDataCounterMBsCompletedEventHandler(object sender, AdjustDataCounterMBsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AdjustDataCounterMBsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15903,11 +16579,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AdjustSMS_MINUTESCounterCompletedEventHandler(object sender, AdjustSMS_MINUTESCounterCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AdjustSMS_MINUTESCounterCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15929,11 +16605,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AdjustConfiguredSMSCompletedEventHandler(object sender, AdjustConfiguredSMSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AdjustConfiguredSMSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15955,11 +16631,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AddBundleCompletedEventHandler(object sender, AddBundleCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AddBundleCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15981,11 +16657,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AdjustConfiguredDataCompletedEventHandler(object sender, AdjustConfiguredDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AdjustConfiguredDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16007,11 +16683,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AddCounterCompletedEventHandler(object sender, AddCounterCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AddCounterCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16033,11 +16709,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UpdateCustomerExeCompletedEventHandler(object sender, UpdateCustomerExeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UpdateCustomerExeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16067,11 +16743,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UpdateIDTypeExeCompletedEventHandler(object sender, UpdateIDTypeExeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UpdateIDTypeExeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16093,11 +16769,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void CreateSpecificCustomerCompletedEventHandler(object sender, CreateSpecificCustomerCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CreateSpecificCustomerCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16135,11 +16811,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void CreateSpecificCustomerPortInCompletedEventHandler(object sender, CreateSpecificCustomerPortInCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CreateSpecificCustomerPortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16177,11 +16853,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSimDataByIMSIEXCompletedEventHandler(object sender, GetSimDataByIMSIEXCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSimDataByIMSIEXCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16211,11 +16887,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void CreateEVoucherCompletedEventHandler(object sender, CreateEVoucherCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CreateEVoucherCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16253,11 +16929,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void CreateSubscriptionCompletedEventHandler(object sender, CreateSubscriptionCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CreateSubscriptionCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16279,11 +16955,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void CreateAccountCompletedEventHandler(object sender, CreateAccountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CreateAccountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16313,11 +16989,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferAccountCompletedEventHandler(object sender, TransferAccountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferAccountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16339,11 +17015,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UpdateCustomerForVirginActivationCompletedEventHandler(object sender, UpdateCustomerForVirginActivationCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UpdateCustomerForVirginActivationCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16365,11 +17041,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UpdateAlternativeContactNumberCompletedEventHandler(object sender, UpdateAlternativeContactNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UpdateAlternativeContactNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16391,11 +17067,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetVoucherDetailsCompletedEventHandler(object sender, GetVoucherDetailsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetVoucherDetailsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16425,11 +17101,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetVoucherDetailsBySerialCompletedEventHandler(object sender, GetVoucherDetailsBySerialCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetVoucherDetailsBySerialCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16459,11 +17135,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetVoucherPinCompletedEventHandler(object sender, GetVoucherPinCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetVoucherPinCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16493,11 +17169,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void InvalidateVoucherCompletedEventHandler(object sender, InvalidateVoucherCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class InvalidateVoucherCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16519,11 +17195,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void BlockVoucherCompletedEventHandler(object sender, BlockVoucherCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class BlockVoucherCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16545,11 +17221,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UnblockVoucherCompletedEventHandler(object sender, UnblockVoucherCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UnblockVoucherCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16571,11 +17247,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ActivateVoucherCompletedEventHandler(object sender, ActivateVoucherCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ActivateVoucherCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16597,11 +17273,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DeleteCustomerRollbackCompletedEventHandler(object sender, DeleteCustomerRollbackCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DeleteCustomerRollbackCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16623,11 +17299,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetVirginCreditTransferDataCompletedEventHandler(object sender, GetVirginCreditTransferDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetVirginCreditTransferDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16657,11 +17333,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetCustomerServiceExpiryCompletedEventHandler(object sender, GetCustomerServiceExpiryCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCustomerServiceExpiryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16691,11 +17367,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void SetSubscriptionPropertyCompletedEventHandler(object sender, SetSubscriptionPropertyCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class SetSubscriptionPropertyCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16717,11 +17393,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ActivateBestMobileSubscriberCompletedEventHandler(object sender, ActivateBestMobileSubscriberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ActivateBestMobileSubscriberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16743,11 +17419,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ActivateBestMobileSubscriberWithDynamicAllocationCompletedEventHandler(object sender, ActivateBestMobileSubscriberWithDynamicAllocationCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ActivateBestMobileSubscriberWithDynamicAllocationCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16777,11 +17453,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ActivateBestMobileSubscriberWithPortInCompletedEventHandler(object sender, ActivateBestMobileSubscriberWithPortInCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ActivateBestMobileSubscriberWithPortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16803,11 +17479,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferFromMainAccountToCounterDifferentAccountCompletedEventHandler(object sender, TransferFromMainAccountToCounterDifferentAccountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferFromMainAccountToCounterDifferentAccountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16829,11 +17505,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferFromCounterToMainDifferentAccountCompletedEventHandler(object sender, TransferFromCounterToMainDifferentAccountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferFromCounterToMainDifferentAccountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16855,11 +17531,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferFromCounterToCounterDifferentAccountCompletedEventHandler(object sender, TransferFromCounterToCounterDifferentAccountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferFromCounterToCounterDifferentAccountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16881,11 +17557,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferServiceCounterBalanceCompletedEventHandler(object sender, TransferServiceCounterBalanceCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferServiceCounterBalanceCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16907,11 +17583,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferServiceCounterBalanceToSingleCounterCompletedEventHandler(object sender, TransferServiceCounterBalanceToSingleCounterCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferServiceCounterBalanceToSingleCounterCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16933,11 +17609,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferFromCounterToCounterDifferentAccountAllAmountCompletedEventHandler(object sender, TransferFromCounterToCounterDifferentAccountAllAmountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferFromCounterToCounterDifferentAccountAllAmountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16959,11 +17635,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AddFNFOnnetNumberCompletedEventHandler(object sender, AddFNFOnnetNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AddFNFOnnetNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -16985,11 +17661,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void RemoveFNFOnnetNumberCompletedEventHandler(object sender, RemoveFNFOnnetNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class RemoveFNFOnnetNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17011,11 +17687,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetFNFNumbersCompletedEventHandler(object sender, GetFNFNumbersCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetFNFNumbersCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17045,11 +17721,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void VoucherDataVTCompletedEventHandler(object sender, VoucherDataVTCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class VoucherDataVTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17079,11 +17755,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AssociateVouchersVTCompletedEventHandler(object sender, AssociateVouchersVTCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AssociateVouchersVTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17105,11 +17781,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ReceiveVouchersVTCompletedEventHandler(object sender, ReceiveVouchersVTCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReceiveVouchersVTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17131,11 +17807,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DeActivateVouchersCompletedEventHandler(object sender, DeActivateVouchersCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DeActivateVouchersCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17157,11 +17833,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AssociateSimsCompletedEventHandler(object sender, AssociateSimsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AssociateSimsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17183,11 +17859,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ReceiveSimsCompletedEventHandler(object sender, ReceiveSimsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReceiveSimsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17209,11 +17885,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ActivateVouchersVTCompletedEventHandler(object sender, ActivateVouchersVTCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ActivateVouchersVTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17235,11 +17911,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ActivateSimsCompletedEventHandler(object sender, ActivateSimsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ActivateSimsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17261,11 +17937,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DeActivateSimsCompletedEventHandler(object sender, DeActivateSimsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DeActivateSimsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17287,11 +17963,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DeAssociateSimsCompletedEventHandler(object sender, DeAssociateSimsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DeAssociateSimsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17313,11 +17989,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetWahhDealersCompletedEventHandler(object sender, GetWahhDealersCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetWahhDealersCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17355,11 +18031,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ActivateWahh2USubscriberWithDynamicAllocationCompletedEventHandler(object sender, ActivateWahh2USubscriberWithDynamicAllocationCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ActivateWahh2USubscriberWithDynamicAllocationCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17397,11 +18073,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void NotifyWahh2UNumberChangeCompletedEventHandler(object sender, NotifyWahh2UNumberChangeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class NotifyWahh2UNumberChangeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17423,11 +18099,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void NotifyWahh2UMobileSIMReplacementCompletedEventHandler(object sender, NotifyWahh2UMobileSIMReplacementCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class NotifyWahh2UMobileSIMReplacementCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17449,11 +18125,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DealerToCustomerTransferCreditCompletedEventHandler(object sender, DealerToCustomerTransferCreditCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DealerToCustomerTransferCreditCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17491,11 +18167,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSIMValueByIMSICompletedEventHandler(object sender, GetSIMValueByIMSICompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSIMValueByIMSICompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17525,11 +18201,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSIMValueByICCIDCompletedEventHandler(object sender, GetSIMValueByICCIDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSIMValueByICCIDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17559,11 +18235,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetCustomerDataByAccountNumberCompletedEventHandler(object sender, GetCustomerDataByAccountNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCustomerDataByAccountNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17593,11 +18269,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ModifyCustomerDataByAccountNumberCompletedEventHandler(object sender, ModifyCustomerDataByAccountNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ModifyCustomerDataByAccountNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17619,11 +18295,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UpdateIDTypeByAccountNumberCompletedEventHandler(object sender, UpdateIDTypeByAccountNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UpdateIDTypeByAccountNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17645,11 +18321,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetAccountDataByAccountNoCompletedEventHandler(object sender, GetAccountDataByAccountNoCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetAccountDataByAccountNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17679,11 +18355,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void CheckPortInNumberCompletedEventHandler(object sender, CheckPortInNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CheckPortInNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17721,11 +18397,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void NotifyWahh2UMobileActivationWithPortInCompletedEventHandler(object sender, NotifyWahh2UMobileActivationWithPortInCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class NotifyWahh2UMobileActivationWithPortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17755,11 +18431,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void NotifyWahh2UMobilePortInResubmissionCompletedEventHandler(object sender, NotifyWahh2UMobilePortInResubmissionCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class NotifyWahh2UMobilePortInResubmissionCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17781,11 +18457,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetMukminfonDealersCompletedEventHandler(object sender, GetMukminfonDealersCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetMukminfonDealersCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17823,11 +18499,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ActivateMukminfonSubscriberWithDynamicAllocationCompletedEventHandler(object sender, ActivateMukminfonSubscriberWithDynamicAllocationCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ActivateMukminfonSubscriberWithDynamicAllocationCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17865,11 +18541,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void NotifyMukminfonNumberChangeCompletedEventHandler(object sender, NotifyMukminfonNumberChangeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class NotifyMukminfonNumberChangeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17891,11 +18567,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void NotifyMukminfonMobileSIMReplacementCompletedEventHandler(object sender, NotifyMukminfonMobileSIMReplacementCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class NotifyMukminfonMobileSIMReplacementCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17917,11 +18593,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void MukminfonTransferCreditForDealerToCustomerCompletedEventHandler(object sender, MukminfonTransferCreditForDealerToCustomerCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class MukminfonTransferCreditForDealerToCustomerCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17959,11 +18635,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void NotifyMukminfonMobileActivationWithPortInCompletedEventHandler(object sender, NotifyMukminfonMobileActivationWithPortInCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class NotifyMukminfonMobileActivationWithPortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -17993,11 +18669,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void NotifyMukminfonMobilePortInResubmissionCompletedEventHandler(object sender, NotifyMukminfonMobilePortInResubmissionCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class NotifyMukminfonMobilePortInResubmissionCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18019,11 +18695,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ReleaseLiftNumbersCompletedEventHandler(object sender, ReleaseLiftNumbersCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReleaseLiftNumbersCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18045,11 +18721,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ReleasePortedOutNumberCompletedEventHandler(object sender, ReleasePortedOutNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReleasePortedOutNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18071,11 +18747,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AdjustCounterValueUsingNobillUnitsCompletedEventHandler(object sender, AdjustCounterValueUsingNobillUnitsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AdjustCounterValueUsingNobillUnitsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18097,11 +18773,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void RefillCounterCompletedEventHandler(object sender, RefillCounterCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class RefillCounterCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18131,11 +18807,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void RefillCounterWithExpiryCompletedEventHandler(object sender, RefillCounterWithExpiryCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class RefillCounterWithExpiryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18165,11 +18841,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void RefillMoneyCounterCompletedEventHandler(object sender, RefillMoneyCounterCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class RefillMoneyCounterCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18199,11 +18875,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void RefillCounterByMSISDNCompletedEventHandler(object sender, RefillCounterByMSISDNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class RefillCounterByMSISDNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18233,11 +18909,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AddCustomerServiceByAccountNoCompletedEventHandler(object sender, AddCustomerServiceByAccountNoCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AddCustomerServiceByAccountNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18259,11 +18935,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void IsAccountHasCustomerServiceCompletedEventHandler(object sender, IsAccountHasCustomerServiceCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class IsAccountHasCustomerServiceCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18293,11 +18969,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void RemoveCustomerServiceByAccountNoCompletedEventHandler(object sender, RemoveCustomerServiceByAccountNoCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class RemoveCustomerServiceByAccountNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18319,11 +18995,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ExtendCustomerServiceExpiryByAccountNoCompletedEventHandler(object sender, ExtendCustomerServiceExpiryByAccountNoCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ExtendCustomerServiceExpiryByAccountNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18345,11 +19021,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetCustomerServiceDetailsByAccountNoCompletedEventHandler(object sender, GetCustomerServiceDetailsByAccountNoCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCustomerServiceDetailsByAccountNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18379,11 +19055,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ModifyCustomerServiceByAccountNoCompletedEventHandler(object sender, ModifyCustomerServiceByAccountNoCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ModifyCustomerServiceByAccountNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18405,11 +19081,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void RemoveCounterRefillByAccountNoCompletedEventHandler(object sender, RemoveCounterRefillByAccountNoCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class RemoveCounterRefillByAccountNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18431,11 +19107,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetBestMobileSubscriptionDetailsCompletedEventHandler(object sender, GetBestMobileSubscriptionDetailsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetBestMobileSubscriptionDetailsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18457,11 +19133,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DeleteNumbersCompletedEventHandler(object sender, DeleteNumbersCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DeleteNumbersCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18483,11 +19159,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetAvailableImsiNumbersCompletedEventHandler(object sender, GetAvailableImsiNumbersCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetAvailableImsiNumbersCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18517,11 +19193,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSubscribtionDataNewINCompletedEventHandler(object sender, GetSubscribtionDataNewINCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSubscribtionDataNewINCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18551,11 +19227,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void modifySubscribtionExNewINCompletedEventHandler(object sender, modifySubscribtionExNewINCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class modifySubscribtionExNewINCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18577,11 +19253,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ReplaceSIMNewINCompletedEventHandler(object sender, ReplaceSIMNewINCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReplaceSIMNewINCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18603,11 +19279,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void modifySubscribtionOldINCompletedEventHandler(object sender, modifySubscribtionOldINCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class modifySubscribtionOldINCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18629,193 +19305,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void CreateVouchersVTCompletedEventHandler(object sender, CreateVouchersVTCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class CreateVouchersVTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal CreateVouchersVTCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void MakeVouchersAvailableVTCompletedEventHandler(object sender, MakeVouchersAvailableVTCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class MakeVouchersAvailableVTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal MakeVouchersAvailableVTCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void DisassociateVouchersVTCompletedEventHandler(object sender, DisassociateVouchersVTCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class DisassociateVouchersVTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal DisassociateVouchersVTCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void ChangeVouchersExpiryVTCompletedEventHandler(object sender, ChangeVouchersExpiryVTCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class ChangeVouchersExpiryVTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal ChangeVouchersExpiryVTCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void AddCustomerServiceWithExpiryDateCompletedEventHandler(object sender, AddCustomerServiceWithExpiryDateCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class AddCustomerServiceWithExpiryDateCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal AddCustomerServiceWithExpiryDateCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void AddCustomerServiceWithExpiryDateByAccountNoCompletedEventHandler(object sender, AddCustomerServiceWithExpiryDateByAccountNoCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class AddCustomerServiceWithExpiryDateByAccountNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal AddCustomerServiceWithExpiryDateByAccountNoCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void ExtendCustomerServiceExpiryWithExpiryDateCompletedEventHandler(object sender, ExtendCustomerServiceExpiryWithExpiryDateCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class ExtendCustomerServiceExpiryWithExpiryDateCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal ExtendCustomerServiceExpiryWithExpiryDateCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void SendSMPPSMSCompletedEventHandler(object sender, SendSMPPSMSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class SendSMPPSMSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18837,11 +19331,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void SendHTTPSMSCompletedEventHandler(object sender, SendHTTPSMSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class SendHTTPSMSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18863,11 +19357,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ChargeEventCompletedEventHandler(object sender, ChargeEventCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ChargeEventCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18889,11 +19383,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ChargeEventWithCreditAbilityCompletedEventHandler(object sender, ChargeEventWithCreditAbilityCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ChargeEventWithCreditAbilityCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18923,11 +19417,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void CreditEventCompletedEventHandler(object sender, CreditEventCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CreditEventCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18949,11 +19443,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ChargeReservedEventCompletedEventHandler(object sender, ChargeReservedEventCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ChargeReservedEventCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -18975,11 +19469,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void CreateDeviationCompletedEventHandler(object sender, CreateDeviationCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CreateDeviationCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19001,11 +19495,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ChargeReservedEventWithCreditAbilityCompletedEventHandler(object sender, ChargeReservedEventWithCreditAbilityCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ChargeReservedEventWithCreditAbilityCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19035,11 +19529,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ReserveEventWithAmountAndTimeOutCompletedEventHandler(object sender, ReserveEventWithAmountAndTimeOutCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReserveEventWithAmountAndTimeOutCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19069,11 +19563,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ReserveEventCompletedEventHandler(object sender, ReserveEventCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReserveEventCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19103,11 +19597,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void CancelReservationCompletedEventHandler(object sender, CancelReservationCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CancelReservationCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19129,11 +19623,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSubscriptionValueCompletedEventHandler(object sender, GetSubscriptionValueCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSubscriptionValueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19163,11 +19657,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSimDataByICCIDCompletedEventHandler(object sender, GetSimDataByICCIDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSimDataByICCIDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19197,11 +19691,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetEkiCompletedEventHandler(object sender, GetEkiCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetEkiCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19231,11 +19725,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSimDataByIMSICompletedEventHandler(object sender, GetSimDataByIMSICompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSimDataByIMSICompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19265,11 +19759,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSubscriptionValueByIMSICompletedEventHandler(object sender, GetSubscriptionValueByIMSICompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSubscriptionValueByIMSICompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19299,11 +19793,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSubscriptionValueByICCIDCompletedEventHandler(object sender, GetSubscriptionValueByICCIDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSubscriptionValueByICCIDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19333,11 +19827,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSubscriptionValueByIMSIExCompletedEventHandler(object sender, GetSubscriptionValueByIMSIExCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSubscriptionValueByIMSIExCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19375,11 +19869,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferCounterFundWithAmountCompletedEventHandler(object sender, TransferCounterFundWithAmountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferCounterFundWithAmountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19401,11 +19895,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferFundsUnifiedCompletedEventHandler(object sender, TransferFundsUnifiedCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferFundsUnifiedCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19427,11 +19921,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetAndReserveNumberForActivationCompletedEventHandler(object sender, GetAndReserveNumberForActivationCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetAndReserveNumberForActivationCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19461,11 +19955,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UnReserveNumberForActivationCompletedEventHandler(object sender, UnReserveNumberForActivationCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UnReserveNumberForActivationCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19487,11 +19981,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UpdateNumberToWrongStatusCompletedEventHandler(object sender, UpdateNumberToWrongStatusCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UpdateNumberToWrongStatusCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19513,11 +20007,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void SetRBTStatusCompletedEventHandler(object sender, SetRBTStatusCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class SetRBTStatusCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19539,11 +20033,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UpdateCustomerCompletedEventHandler(object sender, UpdateCustomerCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UpdateCustomerCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19565,11 +20059,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetCustomerByNumberCompletedEventHandler(object sender, GetCustomerByNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCustomerByNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19599,11 +20093,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetCustomerByAccountCompletedEventHandler(object sender, GetCustomerByAccountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCustomerByAccountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19633,11 +20127,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetCustomerCompletedEventHandler(object sender, GetCustomerCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCustomerCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19667,11 +20161,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetRetailerCompletedEventHandler(object sender, GetRetailerCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetRetailerCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19701,11 +20195,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetCustomerByIMSICompletedEventHandler(object sender, GetCustomerByIMSICompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCustomerByIMSICompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19735,11 +20229,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UpdateCustomerByNumberCompletedEventHandler(object sender, UpdateCustomerByNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UpdateCustomerByNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19761,11 +20255,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ReplaceSIMwithCountersCompletedEventHandler(object sender, ReplaceSIMwithCountersCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReplaceSIMwithCountersCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19787,11 +20281,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ReplaceSIMCompletedEventHandler(object sender, ReplaceSIMCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReplaceSIMCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19813,11 +20307,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferFundCompletedEventHandler(object sender, TransferFundCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferFundCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19839,11 +20333,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferFromMainAccountToCounterCompletedEventHandler(object sender, TransferFromMainAccountToCounterCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferFromMainAccountToCounterCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19865,11 +20359,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferFromCounterToMainAccountCompletedEventHandler(object sender, TransferFromCounterToMainAccountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferFromCounterToMainAccountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19891,11 +20385,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferFromCounterToMainAccountDifferentMSISDNCompletedEventHandler(object sender, TransferFromCounterToMainAccountDifferentMSISDNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferFromCounterToMainAccountDifferentMSISDNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19917,11 +20411,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferMoneyCompletedEventHandler(object sender, TransferMoneyCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferMoneyCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19943,11 +20437,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferCounterFundCompletedEventHandler(object sender, TransferCounterFundCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferCounterFundCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19969,11 +20463,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferCounterFundSameNumberCompletedEventHandler(object sender, TransferCounterFundSameNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferCounterFundSameNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -19995,11 +20489,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void TransferCounterFundSpecicifAmountSameNumberCompletedEventHandler(object sender, TransferCounterFundSpecicifAmountSameNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TransferCounterFundSpecicifAmountSameNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20021,11 +20515,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DeleteCustomerCompletedEventHandler(object sender, DeleteCustomerCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DeleteCustomerCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20047,11 +20541,37 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void DeleteCustomerWithForceControlCompletedEventHandler(object sender, DeleteCustomerWithForceControlCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class DeleteCustomerWithForceControlCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal DeleteCustomerWithForceControlCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DeleteCustomerByCustomerNumberCompletedEventHandler(object sender, DeleteCustomerByCustomerNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DeleteCustomerByCustomerNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20073,11 +20593,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DeleteCustomerByAccountNumberCompletedEventHandler(object sender, DeleteCustomerByAccountNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DeleteCustomerByAccountNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20099,11 +20619,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DeleteCustomerPortOutCompletedEventHandler(object sender, DeleteCustomerPortOutCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DeleteCustomerPortOutCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20125,11 +20645,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DeleteCustomerPortBackCompletedEventHandler(object sender, DeleteCustomerPortBackCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DeleteCustomerPortBackCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20151,11 +20671,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DeleteAccountCompletedEventHandler(object sender, DeleteAccountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DeleteAccountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20177,11 +20697,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DeleteAccountExCompletedEventHandler(object sender, DeleteAccountExCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DeleteAccountExCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20203,11 +20723,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void DeletePhoneNumberCompletedEventHandler(object sender, DeletePhoneNumberCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class DeletePhoneNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20229,11 +20749,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSIMValueCompletedEventHandler(object sender, GetSIMValueCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSIMValueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20263,11 +20783,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UpdateIDTypeCompletedEventHandler(object sender, UpdateIDTypeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UpdateIDTypeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20289,11 +20809,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetIDTypeCompletedEventHandler(object sender, GetIDTypeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetIDTypeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20323,11 +20843,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void CheckOnlineRechargeAdjustmentCompletedEventHandler(object sender, CheckOnlineRechargeAdjustmentCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CheckOnlineRechargeAdjustmentCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20349,11 +20869,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AddCustomerServiceCompletedEventHandler(object sender, AddCustomerServiceCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AddCustomerServiceCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20375,11 +20895,183 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void AddHomeLocationsCompletedEventHandler(object sender, AddHomeLocationsCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class AddHomeLocationsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal AddHomeLocationsCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void UpdateHomeLocationsCompletedEventHandler(object sender, UpdateHomeLocationsCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class UpdateHomeLocationsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal UpdateHomeLocationsCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void GetHomeLocationsCompletedEventHandler(object sender, GetHomeLocationsCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetHomeLocationsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetHomeLocationsCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string[] Locations {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string[])(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void AddAllowedIMEIsCompletedEventHandler(object sender, AddAllowedIMEIsCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class AddAllowedIMEIsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal AddAllowedIMEIsCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void UpdateAllowedIMEIsCompletedEventHandler(object sender, UpdateAllowedIMEIsCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class UpdateAllowedIMEIsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal UpdateAllowedIMEIsCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void GetAllowedIMEIsCompletedEventHandler(object sender, GetAllowedIMEIsCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetAllowedIMEIsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetAllowedIMEIsCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string[] IMEIs {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string[])(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ReuseSIMCompletedEventHandler(object sender, ReuseSIMCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReuseSIMCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20401,11 +21093,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void UnblockChargedActivitiesCompletedEventHandler(object sender, UnblockChargedActivitiesCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UnblockChargedActivitiesCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20427,11 +21119,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void RemoveCustomerServiceCompletedEventHandler(object sender, RemoveCustomerServiceCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class RemoveCustomerServiceCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20453,11 +21145,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void CheckCustomerServiceCompletedEventHandler(object sender, CheckCustomerServiceCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CheckCustomerServiceCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20479,11 +21171,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ExtendSubscriptionExpiryCompletedEventHandler(object sender, ExtendSubscriptionExpiryCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ExtendSubscriptionExpiryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20505,11 +21197,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ExtendCounterExpiryCompletedEventHandler(object sender, ExtendCounterExpiryCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ExtendCounterExpiryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20531,11 +21223,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ExtendCounterExpiryDateCompletedEventHandler(object sender, ExtendCounterExpiryDateCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ExtendCounterExpiryDateCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20557,11 +21249,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ExtendCustomerServiceExpiryCompletedEventHandler(object sender, ExtendCustomerServiceExpiryCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ExtendCustomerServiceExpiryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20583,11 +21275,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetAccountValueCompletedEventHandler(object sender, GetAccountValueCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetAccountValueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20617,11 +21309,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetCreditTransferValueByServiceNameCompletedEventHandler(object sender, GetCreditTransferValueByServiceNameCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCreditTransferValueByServiceNameCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20651,11 +21343,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetCreditTransferValueCompletedEventHandler(object sender, GetCreditTransferValueCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCreditTransferValueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20685,11 +21377,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void ChargeMMSCompletedEventHandler(object sender, ChargeMMSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ChargeMMSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20711,11 +21403,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void RechargeAmountCompletedEventHandler(object sender, RechargeAmountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class RechargeAmountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20737,11 +21429,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AdjustAccountBalanceCompletedEventHandler(object sender, AdjustAccountBalanceCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AdjustAccountBalanceCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20763,11 +21455,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AdjustAccountByReasonCompletedEventHandler(object sender, AdjustAccountByReasonCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AdjustAccountByReasonCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20789,11 +21481,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AdjustCounterBalanceCompletedEventHandler(object sender, AdjustCounterBalanceCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AdjustCounterBalanceCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20815,18 +21507,18 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void SendTestEmailCompletedEventHandler(object sender, SendTestEmailCompletedEventArgs e);
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void AdjustCounterInstanceBalanceCompletedEventHandler(object sender, AdjustCounterInstanceBalanceCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class SendTestEmailCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+    public partial class AdjustCounterInstanceBalanceCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
         
         private object[] results;
         
-        internal SendTestEmailCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+        internal AdjustCounterInstanceBalanceCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
@@ -20841,11 +21533,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AdjustCounterValueByServiceKeyCompletedEventHandler(object sender, AdjustCounterValueByServiceKeyCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AdjustCounterValueByServiceKeyCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20867,11 +21559,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void AdjustCounterValueCompletedEventHandler(object sender, AdjustCounterValueCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class AdjustCounterValueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20893,11 +21585,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetAccountCountersCompletedEventHandler(object sender, GetAccountCountersCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetAccountCountersCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20927,11 +21619,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetPropertyValueCompletedEventHandler(object sender, GetPropertyValueCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetPropertyValueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20961,11 +21653,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetPropertyValueByMSISDNCompletedEventHandler(object sender, GetPropertyValueByMSISDNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetPropertyValueByMSISDNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -20995,11 +21687,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void SetPropertyByMSISDNCompletedEventHandler(object sender, SetPropertyByMSISDNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class SetPropertyByMSISDNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -21021,11 +21713,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetAccountDataCompletedEventHandler(object sender, GetAccountDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetAccountDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -21055,11 +21747,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetCustomerDataCompletedEventHandler(object sender, GetCustomerDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCustomerDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -21089,11 +21781,45 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void GetCustomerSummaryCompletedEventHandler(object sender, GetCustomerSummaryCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetCustomerSummaryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetCustomerSummaryCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public CustomerSummary details {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((CustomerSummary)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSubscribtionDataCompletedEventHandler(object sender, GetSubscribtionDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSubscribtionDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -21123,11 +21849,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSubscribtionDataNoCacheCompletedEventHandler(object sender, GetSubscribtionDataNoCacheCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSubscribtionDataNoCacheCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -21157,11 +21883,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetTransactionsDataCompletedEventHandler(object sender, GetTransactionsDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetTransactionsDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -21191,11 +21917,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetTransactionsDataWithStaticCounterRecordIndexsCompletedEventHandler(object sender, GetTransactionsDataWithStaticCounterRecordIndexsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetTransactionsDataWithStaticCounterRecordIndexsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -21225,11 +21951,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetTransactionsDataWithCounterNameCompletedEventHandler(object sender, GetTransactionsDataWithCounterNameCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetTransactionsDataWithCounterNameCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -21259,11 +21985,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetTransactionsDatabyQuantityCompletedEventHandler(object sender, GetTransactionsDatabyQuantityCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetTransactionsDatabyQuantityCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -21293,11 +22019,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetTransactionsDataWithTrafficFilterCompletedEventHandler(object sender, GetTransactionsDataWithTrafficFilterCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetTransactionsDataWithTrafficFilterCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -21327,11 +22053,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetUserAccountHistoryCompletedEventHandler(object sender, GetUserAccountHistoryCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetUserAccountHistoryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -21361,11 +22087,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetUserAccountHistoryV2CompletedEventHandler(object sender, GetUserAccountHistoryV2CompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetUserAccountHistoryV2CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -21395,11 +22121,11 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void VoucherrefillCompletedEventHandler(object sender, VoucherrefillCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class VoucherrefillCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -21424,230 +22150,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             get {
                 this.RaiseExceptionIfNecessary();
                 return ((VoucherRefill)(this.results[1]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void LastCalledNumberCompletedEventHandler(object sender, LastCalledNumberCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class LastCalledNumberCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal LastCalledNumberCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public collectionData[] Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((collectionData[])(this.results[0]));
-            }
-        }
-        
-        /// <remarks/>
-        public int returnValue {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[1]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void GetSimDataCompletedEventHandler(object sender, GetSimDataCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class GetSimDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal GetSimDataCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-        
-        /// <remarks/>
-        public SIMData details {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((SIMData)(this.results[1]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void SetPropertyCompletedEventHandler(object sender, SetPropertyCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class SetPropertyCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal SetPropertyCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void modifySubscribtionCompletedEventHandler(object sender, modifySubscribtionCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class modifySubscribtionCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal modifySubscribtionCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void ModifyAccountCompletedEventHandler(object sender, ModifyAccountCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class ModifyAccountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal ModifyAccountCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void modifyCounterByMSISDNCompletedEventHandler(object sender, modifyCounterByMSISDNCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class modifyCounterByMSISDNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal modifyCounterByMSISDNCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void modifyCounterByAccountNoCompletedEventHandler(object sender, modifyCounterByAccountNoCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class modifyCounterByAccountNoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal modifyCounterByAccountNoCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void modifySubscribtionExCompletedEventHandler(object sender, modifySubscribtionExCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class modifySubscribtionExCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal modifySubscribtionExCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
             }
         }
     }

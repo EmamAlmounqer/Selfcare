@@ -1211,194 +1211,194 @@ namespace LP.WSC.Micro.ExternalApis
         public void MNPStatus(string MSISDN, int statusId, int code, string message, string IMSI, bool IsEsim)
         {
             booleanResult Results = new booleanResult();
-            using (WSCEntities db = new WSCEntities())
-            {
-                Booked_Numbers UpdateBookedNumberStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP == true);
-                if (UpdateBookedNumberStatus != null)
-                {
-                    UpdateBookedNumberStatus.MNPStatusID = statusId;
-                    UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
-                    if (IsKuwait)
-                    {
-                        UpdateBookedNumberStatus.MNP_Details.MNPErrorCode = code;
-                        UpdateBookedNumberStatus.MNP_Details.MNPErrorMessage = message;
-                    }
+            //using (WSCEntities db = new WSCEntities())
+            //{
+            //    Booked_Numbers UpdateBookedNumberStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP == true);
+            //    if (UpdateBookedNumberStatus != null)
+            //    {
+            //        UpdateBookedNumberStatus.MNPStatusID = statusId;
+            //        UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
+            //        if (IsKuwait)
+            //        {
+            //            UpdateBookedNumberStatus.MNP_Details.MNPErrorCode = code;
+            //            UpdateBookedNumberStatus.MNP_Details.MNPErrorMessage = message;
+            //        }
 
-                    switch (statusId)
-                    {
-                        case 2:
-                            HttpClientContext.Add("ResponseCode", "Rejected");
-                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
-                            UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
-                            UpdateBookedNumberStatus.BookingStatus = 0;
-                            break;
-                        case 3:
-                            HttpClientContext.Add("ResponseCode", "Activated");
-                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            UpdateBookedNumberStatus.BookingStatus = 1;
-                            break;
-                        case 4:
-                            HttpClientContext.Add("ResponseCode", "Cancelled");
-                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
-                            UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
-                            UpdateBookedNumberStatus.BookingStatus = 0;
-                            break;
-                        case 5:
-                            HttpClientContext.Add("ResponseCode", "Accepted");
-                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            UpdateBookedNumberStatus.BookingStatus = 1;
-                            break;
-                        case 7:
-                            HttpClientContext.Add("ResponseCode", "SendSMS");
-                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            if (IsKuwait)
-                            {
-                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
-                            }
-                            break;
-                        case 8:
-                            HttpClientContext.Add("ResponseCode", "SMSReceived");
-                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            if (IsKuwait)
-                            {
-                                UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
-                            }
-                            break;
-                        case 9:
-                            HttpClientContext.Add("ResponseCode", "SMSNotReceived");
-                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+            //        switch (statusId)
+            //        {
+            //            case 2:
+            //                HttpClientContext.Add("ResponseCode", "Rejected");
+            //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+            //                UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
+            //                UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+            //                UpdateBookedNumberStatus.BookingStatus = 0;
+            //                break;
+            //            case 3:
+            //                HttpClientContext.Add("ResponseCode", "Activated");
+            //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+            //                UpdateBookedNumberStatus.BookingStatus = 1;
+            //                break;
+            //            case 4:
+            //                HttpClientContext.Add("ResponseCode", "Cancelled");
+            //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+            //                UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
+            //                UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+            //                UpdateBookedNumberStatus.BookingStatus = 0;
+            //                break;
+            //            case 5:
+            //                HttpClientContext.Add("ResponseCode", "Accepted");
+            //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+            //                UpdateBookedNumberStatus.BookingStatus = 1;
+            //                break;
+            //            case 7:
+            //                HttpClientContext.Add("ResponseCode", "SendSMS");
+            //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+            //                if (IsKuwait)
+            //                {
+            //                    UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
+            //                }
+            //                break;
+            //            case 8:
+            //                HttpClientContext.Add("ResponseCode", "SMSReceived");
+            //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+            //                if (IsKuwait)
+            //                {
+            //                    UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter = 0;
+            //                }
+            //                break;
+            //            case 9:
+            //                HttpClientContext.Add("ResponseCode", "SMSNotReceived");
+            //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
 
-                            if (IsKuwait)
-                            {
-
-
-                                if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
-                                {
-                                    UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.SMSNotReceived;
-
-                                    UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
-
-                                    UpdateBookedNumberStatus.ActivationState = null;
-                                }
-                                else
-                                {
-                                    UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
-                                    UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
-                                    UpdateBookedNumberStatus.BookingStatus = 0;
+            //                if (IsKuwait)
+            //                {
 
 
-                                    UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
-                                    UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+            //                    if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
+            //                    {
+            //                        UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.SMSNotReceived;
 
-                                }
-                            }
-                            else
-                            {
-                                UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
-                                UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
-                                UpdateBookedNumberStatus.BookingStatus = 0;
+            //                        UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
 
-                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
-                            }
-                            break;
-                        case 10:
-                            HttpClientContext.Add("ResponseCode", "ActivationFailed");
-                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
-
-                            break;
-                        case 11:
-                            HttpClientContext.Add("ResponseCode", "MNPDonePendingActivation");
-                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            break;
-                        case 12:
-                            HttpClientContext.Add("ResponseCode", "ActivationReceived");
-                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            UpdateBookedNumberStatus.ActivationState = 1;
-                            if (!string.IsNullOrEmpty(IMSI) || IsEsim)
-                            {
-                                var ESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UpdateBookedNumberStatus.RegId && x.BookedNumberID == UpdateBookedNumberStatus.ID);
-                                if (ESimDetails == null)
-                                {
-                                    if (string.IsNullOrWhiteSpace(IMSI))
-                                    {
-                                        IMSI = null;
-                                    }
-                                    ESimDetails NewSIM = new ESimDetails()
-                                    {
-                                        IMSI = IMSI,
-                                        IsESIM = IsEsim,
-                                        BookedNumberID = UpdateBookedNumberStatus.ID,
-                                        RegID = UpdateBookedNumberStatus.RegId ?? 0,
-                                        IsValid = true
-                                    };
-                                    db.ESimDetails.Add(NewSIM);
-                                }
-                                else
-                                {
-                                    if (string.IsNullOrWhiteSpace(IMSI))
-                                    {
-                                        IMSI = null;
-                                    }
-                                    ESimDetails.IMSI = IMSI;
-                                    ESimDetails.IsESIM = IsEsim;
-                                    ESimDetails.IsValid = true;
-                                }
-                                db.SaveChanges();
-                            }
-
-                            //------------------------
-                            break;
-                        case 13:
-                            HttpClientContext.Add("ResponseCode", "MNPSubmissionFailed");
-                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            if (IsKuwait)
-                            {
-                                if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
-                                {
-                                    UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.MNPSubmissionFailed;
-                                    UpdateBookedNumberStatus.ActivationState = null;
-                                    //UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
-                                }
-                                else
-                                {
-                                    UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
-                                    UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
-                                    UpdateBookedNumberStatus.BookingStatus = 0;
-                                    UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
-                                    //UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
-                                }
-                            }
-                            else
-                            {
-                                UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
-                                UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
-                                UpdateBookedNumberStatus.BookingStatus = 0;
-                                UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
-                            }
-
-                            break;
-                        default:
-                            HttpClientContext.Add("ResponseCode", "Pending");
-                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            break;
-                    }
+            //                        UpdateBookedNumberStatus.ActivationState = null;
+            //                    }
+            //                    else
+            //                    {
+            //                        UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
+            //                        UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+            //                        UpdateBookedNumberStatus.BookingStatus = 0;
 
 
+            //                        UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
+            //                        UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
 
-                    db.SaveChanges();
-                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            //                    }
+            //                }
+            //                else
+            //                {
+            //                    UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
+            //                    UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+            //                    UpdateBookedNumberStatus.BookingStatus = 0;
 
-                }
-                else
-                {
+            //                    UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
+            //                }
+            //                break;
+            //            case 10:
+            //                HttpClientContext.Add("ResponseCode", "ActivationFailed");
+            //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
 
-                    Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+            //                break;
+            //            case 11:
+            //                HttpClientContext.Add("ResponseCode", "MNPDonePendingActivation");
+            //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+            //                break;
+            //            case 12:
+            //                HttpClientContext.Add("ResponseCode", "ActivationReceived");
+            //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+            //                UpdateBookedNumberStatus.ActivationState = 1;
+            //                if (!string.IsNullOrEmpty(IMSI) || IsEsim)
+            //                {
+            //                    var ESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UpdateBookedNumberStatus.RegId && x.BookedNumberID == UpdateBookedNumberStatus.ID);
+            //                    if (ESimDetails == null)
+            //                    {
+            //                        if (string.IsNullOrWhiteSpace(IMSI))
+            //                        {
+            //                            IMSI = null;
+            //                        }
+            //                        ESimDetails NewSIM = new ESimDetails()
+            //                        {
+            //                            IMSI = IMSI,
+            //                            IsESIM = IsEsim,
+            //                            BookedNumberID = UpdateBookedNumberStatus.ID,
+            //                            RegID = UpdateBookedNumberStatus.RegId ?? 0,
+            //                            IsValid = true
+            //                        };
+            //                        db.ESimDetails.Add(NewSIM);
+            //                    }
+            //                    else
+            //                    {
+            //                        if (string.IsNullOrWhiteSpace(IMSI))
+            //                        {
+            //                            IMSI = null;
+            //                        }
+            //                        ESimDetails.IMSI = IMSI;
+            //                        ESimDetails.IsESIM = IsEsim;
+            //                        ESimDetails.IsValid = true;
+            //                    }
+            //                    db.SaveChanges();
+            //                }
 
-                }
+            //                //------------------------
+            //                break;
+            //            case 13:
+            //                HttpClientContext.Add("ResponseCode", "MNPSubmissionFailed");
+            //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+            //                if (IsKuwait)
+            //                {
+            //                    if (UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter < MNPNumberOfRetries)
+            //                    {
+            //                        UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.MNPSubmissionFailed;
+            //                        UpdateBookedNumberStatus.ActivationState = null;
+            //                        //UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+            //                    }
+            //                    else
+            //                    {
+            //                        UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
+            //                        UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+            //                        UpdateBookedNumberStatus.BookingStatus = 0;
+            //                        UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
+            //                        //UpdateBookedNumberStatus.MNP_Details.MNPRetryCounter += 1;
+            //                    }
+            //                }
+            //                else
+            //                {
+            //                    UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
+            //                    UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+            //                    UpdateBookedNumberStatus.BookingStatus = 0;
+            //                    UpdateBookedNumberStatus.MNPStatusID = (int)eMNPStatus.Rejected;
+            //                }
 
-            }
+            //                break;
+            //            default:
+            //                HttpClientContext.Add("ResponseCode", "Pending");
+            //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+            //                break;
+            //        }
+
+
+
+            //        db.SaveChanges();
+            //        Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            //    }
+            //    else
+            //    {
+
+            //        Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+
+            //    }
+
+            //}
 
 
         }

@@ -93,8 +93,8 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         [OperationContract(Name = "CheckMNPNumber")]
         CheckMNPNumberResponse CheckMNPNumber(string MSISDN);
 
-        [OperationContract(Name = "CheckMNPStatus")]
-        CheckMNPStatusResponse CheckMNPStatus(string MSISDN);
+        //[OperationContract(Name = "CheckMNPStatus")]
+        //CheckMNPStatusResponse CheckMNPStatus(string MSISDN);
 
         [OperationContract(Name = "ReserveMNPNumber")]
         booleanResult ReserveMNPNumber(string Email, string MNPNumber, string ContactNumber);

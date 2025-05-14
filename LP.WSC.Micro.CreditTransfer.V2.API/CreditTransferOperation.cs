@@ -215,10 +215,12 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     param.Add(new @params { key = "Amount", value = AmountRiyal.ToString() });
                     param.Add(new @params { key = "MSISDN", value = request.TransferTo.ToString() });
                     param.Add(new @params { key = "code", value = verficationCode });
+                    param.Add(new @params { key = "ExpiryInMin", value = VerficationCodeExpiryPeriod });
                     string Url = deepLinkingGeneration.GetDeepLinking("profile", "Credit Transfer OTP", param);
 
                     HttpClientContext.Add("URl_VerificationCode_DP", Url);
                     HttpClientContext.Add("VerficationCode", verficationCode);
+                    HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
                     HttpClientContext.Add("uniqueDeviceId", currentCustomerMSISDN);
 
 
@@ -570,10 +572,12 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     param.Add(new @params { key = "Amount", value = destinationAmount.ToString() });
                     param.Add(new @params { key = "MSISDN", value = destinationMSISDN.ToString() });
                     param.Add(new @params { key = "code", value = verficationCode });
+                    param.Add(new @params { key = "ExpiryInMin", value = VerficationCodeExpiryPeriod });
                     string Url = deepLinkingGeneration.GetDeepLinking("profile", "Credit Transfer OTP", param);
 
                     HttpClientContext.Add("URl_VerificationCode_DP", Url);
                     HttpClientContext.Add("VerficationCode", verficationCode);
+                    HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
                     HttpClientContext.Add("uniqueDeviceId", senderMSISDN);
 
                     //NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();

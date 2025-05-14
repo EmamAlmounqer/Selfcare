@@ -208,6 +208,8 @@ namespace LP.WSC.NobillCommunicator
 
                                 UserAccountHistoryObj.adjustmentTypeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_DETAILS_INDEX];
                                 UserAccountHistoryObj.adjustmentReasonField = arr[NobillParams.TX_RECORD_ADJUSTMENT_REASON_INDEX];
+                                UserAccountHistoryObj.adjustmentInfoField = arr[NobillParams.TX_RECORD_ADJUSTMENT_INFO_INDEX];
+
                                 UserAccountHistoryObj.TransactionGroupingKey = arr[NobillParams.TX_RECORD_CALL_CURRENCY_INDEX];
                                 if(arr[4] == "Counter added" && (arr[10] == ConfigurationManager.AppSettings["AppBonus_Credit"].ToString() || arr[10] == ConfigurationManager.AppSettings["STW_RO1"].ToString()))
                                     UserAccountHistoryObj.amountField = arr[11];
@@ -418,8 +420,8 @@ namespace LP.WSC.NobillCommunicator
             public static int TX_RECORD_ADJUSTMENT_AMOUNT_INDEX = 2;
             public static int TX_RECORD_ADJUSTMENT_CURRENCY_INDEX = 3;
             public static int TX_RECORD_ADJUSTMENT_REASON_INDEX = 4;
-
-            public static int TX_RECORD_ADJUSTMENT_SOURCE_NUMBER_INDEX = 5;
+            public static int TX_RECORD_ADJUSTMENT_INFO_INDEX = 5;
+            public static int TX_RECORD_ADJUSTMENT_SOURCE_NUMBER_INDEX = 7;
             public static int TX_RECORD_ADJUSTMENT_DESTINATION_NUMBER_INDEX = 6;
 
             public static int TX_RECORD_EVENT_DETAILS_INDEX = 0;
@@ -456,6 +458,8 @@ namespace LP.WSC.NobillCommunicator
             public string adjustmentTypeField { get; set; }
             [DataMember]
             public string adjustmentReasonField { get; set; }
+            [DataMember]
+            public string adjustmentInfoField { get; set; }
             [DataMember]
             public string dateTimeOrdering { get; set; }
             [DataMember]

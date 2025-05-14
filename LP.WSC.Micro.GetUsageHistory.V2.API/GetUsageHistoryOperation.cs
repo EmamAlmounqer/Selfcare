@@ -458,7 +458,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                             Unit = "milliseconds",
                             Value = Internationalcall_Sum_Duration.TotalMilliseconds,
                             Source = item.Key,
-                            Count = GetDWHData.LocalSMSs.Sum(x => x.SMS) == 0 ? GetDWHData.LocalSMSs.Count() : GetDWHData.LocalSMSs.Sum(x => x.SMS)
+                            //Count = GetDWHData.LocalSMSs.Sum(x => x.SMS) == 0 ? GetDWHData.LocalSMSs.Count() : GetDWHData.LocalSMSs.Sum(x => x.SMS)
                         });
                     }
                 }
@@ -491,7 +491,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
                     Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
                     Unit = "sms",
-                    Value = GetDWHData.InitSMSs.Sum(x => x.SMS) == 0 ? GetDWHData.InitSMSs.Count() : GetDWHData.InitSMSs.Sum(x => x.SMS)
+                    //Value = GetDWHData.InitSMSs.Sum(x => x.SMS) == 0 ? GetDWHData.InitSMSs.Count() : GetDWHData.InitSMSs.Sum(x => x.SMS)
                 });
             }
             #endregion ---------InternationalSMS----------

@@ -548,6 +548,8 @@ namespace LP.WSC.Core.SessionsManagement
                         postEventData.EventParam.Add(new EventParam() { Name = "iscreditcardskipped", Value = HttpClientContext.Get("iscreditcardskipped") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("VerficationCode")))
                         postEventData.EventParam.Add(new EventParam() { Name = "VerficationCode", Value = HttpClientContext.Get("VerficationCode") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("ExpiryInMin")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "ExpiryInMin", Value = HttpClientContext.Get("ExpiryInMin") });
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("App_Lang")))
                         postEventData.EventParam.Add(new EventParam() { Name = "App_Lang", Value = HttpClientContext.Get("App_Lang") });

@@ -383,7 +383,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                                 HttpClientContext.Add("ResponseCode", "OTP");
                                 HttpClientContext.Add("uniqueDeviceId", MSISDN);
                                 HttpClientContext.Add("VerficationCode", verficationCode);
-
+                                HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
                                 status = (new ValidationMsg())[ResponseCode.Success].Result;
                             }
 
@@ -553,7 +553,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                                 HttpClientContext.Add("ResponseCode", "OTP");
                                 HttpClientContext.Add("uniqueDeviceId", MSISDN);
                                 HttpClientContext.Add("VerficationCode", verficationCode);
-
+                                HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
                                 status = (new ValidationMsg())[ResponseCode.Success].Result;
                             }
 
