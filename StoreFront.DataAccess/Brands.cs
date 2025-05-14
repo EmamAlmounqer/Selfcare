@@ -19,11 +19,11 @@ namespace StoreFront.DataAccess
             this.CardShapes = new HashSet<CardShapes>();
             this.CardTypes = new HashSet<CardTypes>();
             this.ChannelsConfiguration = new HashSet<ChannelsConfiguration>();
+            this.ImageSize = new HashSet<ImageSize>();
+            this.ChannelShapeAssociation = new HashSet<ChannelShapeAssociation>();
             this.MainCategories = new HashSet<MainCategories>();
             this.SubCategories = new HashSet<SubCategories>();
-            this.ImageSize = new HashSet<ImageSize>();
             this.Cards = new HashSet<Cards>();
-            this.ChannelShapeAssociation = new HashSet<ChannelShapeAssociation>();
         }
     
         public int Id { get; set; }
@@ -32,10 +32,10 @@ namespace StoreFront.DataAccess
         public virtual ICollection<CardShapes> CardShapes { get; set; }
         public virtual ICollection<CardTypes> CardTypes { get; set; }
         public virtual ICollection<ChannelsConfiguration> ChannelsConfiguration { get; set; }
+        public virtual ICollection<ImageSize> ImageSize { get; set; }
+        public virtual ICollection<ChannelShapeAssociation> ChannelShapeAssociation { get; set; }
         public virtual ICollection<MainCategories> MainCategories { get; set; }
         public virtual ICollection<SubCategories> SubCategories { get; set; }
-        public virtual ICollection<ImageSize> ImageSize { get; set; }
         public virtual ICollection<Cards> Cards { get; set; }
-        public virtual ICollection<ChannelShapeAssociation> ChannelShapeAssociation { get; set; }
     }
 }

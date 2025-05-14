@@ -19,7 +19,25 @@ namespace LP.WSC.Micro.DataContract.Cart
         [DataMember]
         public double OutstandingAmount { set; get; }
         [DataMember]
+        public double MNPServiceCharge { set; get; }
+        [DataMember]
+        public string MNPOperatorName { set; get; }
+        [DataMember]
         public int PlanCommitmentPeriod { set; get; }
+        [DataMember]
+        public bool EnablePayLater { set; get; }
+        [DataMember]
+        public bool EnablePayNow { set; get; }
+        [DataMember]
+        public decimal AdvancePayment { set; get; }
+        [DataMember]
+        public decimal Deposit { set; get; }
+        [DataMember]
+        public decimal CreditLimit { set; get; }
+        //[DataMember]
+        //public decimal TotalAmountVatIncluded { set; get; }
+        //[DataMember]
+        //public decimal TotalAmountVatExcluded { set; get; }
     }
 
     public class FamilySimCard

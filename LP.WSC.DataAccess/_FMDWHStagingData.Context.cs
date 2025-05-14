@@ -51,16 +51,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<lastDaysPadsDeatil> lastDaysPadsDeatils { get; set; }
         public virtual DbSet<simbox> simboxes { get; set; }
     
-        [DbFunction("FMDWHStagingDataEntities", "GetNumberChangeHistory")]
-        public virtual IQueryable<GetNumberChangeHistory_Result> GetNumberChangeHistory(string msisdn)
-        {
-            var msisdnParameter = msisdn != null ?
-                new ObjectParameter("msisdn", msisdn) :
-                new ObjectParameter("msisdn", typeof(string));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<GetNumberChangeHistory_Result>("[FMDWHStagingDataEntities].[GetNumberChangeHistory](@msisdn)", msisdnParameter);
-        }
-    
         public virtual int BlockSubscriber(string msisdn)
         {
             var msisdnParameter = msisdn != null ?
@@ -399,6 +389,16 @@ namespace LP.WSC.DataAccess
                 new ObjectParameter("toDate", typeof(System.DateTime));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetNationalSMS_Bkp", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        [DbFunction("FMDWHStagingDataEntities", "GetNumberChangeHistory")]
+        public virtual IQueryable<string> GetNumberChangeHistory(string msisdn)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<string>("[FMDWHStagingDataEntities].[GetNumberChangeHistory](@msisdn)", msisdnParameter);
         }
     
         public virtual int GetRoamInCalls(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)

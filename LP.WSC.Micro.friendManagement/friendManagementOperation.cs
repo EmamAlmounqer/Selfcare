@@ -23,7 +23,8 @@ namespace LP.WSC.Micro.friendManagement
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
-
+        private static int RetryRequestOTPCount = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPCount"] ?? "5");
+        private static int RetryRequestOTPBlockTime = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPBlockTime"] ?? "30");
 
 
         public booleanResult Delete(string MSISDN, string FreindMSISDN)
@@ -368,8 +369,8 @@ namespace LP.WSC.Micro.friendManagement
                 bool HaveBookedNumber = CheckFriendHaveBookedNumber(FriendMSISDN, regid);
                 if (HaveBookedNumber)
                 {
-                    GenerateOTP(MSISDN, FriendMSISDN);
-                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    Result.Response = GenerateOTP(MSISDN, FriendMSISDN);
+                    
                     return Result;
                 }
                 else if (!HaveBookedNumber)
@@ -400,7 +401,7 @@ namespace LP.WSC.Micro.friendManagement
             }
             return HaveBookedNumber;
         }
-        public string GenerateOTP(string MSISDN, string FriendMSISDN)
+        public ResponseResult GenerateOTP(string MSISDN, string FriendMSISDN)
         {
             string verficationCode = string.Empty;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -409,9 +410,38 @@ namespace LP.WSC.Micro.friendManagement
 
                 Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.SendOTPCodeToMSISDN);
                 if (ExistVerification != null)
+                {
+                    if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                    {
+                        return (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                    }
+                    ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
+                    if (ExistVerification.RetryCount > RetryRequestOTPCount)
+                    {
+                        ExistVerification.RetryCount = 1;
+                    }
+                    ExistVerification.LastRetryDatetime = DateTime.Now;
                     verficationCode = ExistVerification.Code;
+                    db.SaveChanges();
+
+                }
+
                 else
                 {
+                    int retryCount = 1;
+                    Verification oldVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.SendOTPCodeToMSISDN);
+                    if (oldVerification != null)
+                    {
+                        if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                        {
+                            return (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                        }
+                        retryCount = (oldVerification.RetryCount ?? 1) + 1;
+                        if (retryCount > RetryRequestOTPCount)
+                        {
+                            retryCount = 1;
+                        }
+                    }
                     verficationCode = CommonUtilites.GeneratePin();
                     Verification verficationTbl = (new Verification
                     {
@@ -420,7 +450,10 @@ namespace LP.WSC.Micro.friendManagement
                         CodeDateTime = DateTime.Now,
                         MonitoredProcessID = (int)MonitoredProcesses.SendOTPCodeToMSISDN,
                         ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                        Status = 1
+                        Status = 1,
+                        RetryCount = retryCount,
+                        LastRetryDatetime = DateTime.Now
+
                     });
                     db.Verification.Add(verficationTbl);
                     db.SaveChanges();
@@ -434,10 +467,11 @@ namespace LP.WSC.Micro.friendManagement
             string Url = deepLinkingGeneration.GetDeepLinking("profile", "Friend OTP", param);
             HttpClientContext.Add("URl_VerificationCode_DP", Url);
             HttpClientContext.Add("VerficationCode", verficationCode);
+            HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
             HttpClientContext.Add("FriendMSISD", FriendMSISDN);
             HttpClientContext.Add("uniqueDeviceId", MSISDN);
             #endregion ---------Generate Deeplink & Notification Parameters----------
-            return verficationCode;
+            return (new ValidationMsg())[ResponseCode.Success].Result;
         }
     }
 }

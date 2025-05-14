@@ -41,7 +41,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
         /// <param name="promoCode"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public List<ValidatePromoCodeV5> ValidatePromoCode(string MSISDN, string promoCode, int regId, out ResponseCode responseCode)
+        public List<ValidatePromoCodeV5> ValidatePromoCode(bool Is5G, string MSISDN, string promoCode, int regId, out ResponseCode responseCode)
         {
             LP.WSC.Micro.Promotion.API.v3.PromotionService.svc.PromotionBenefit promotionBenefit = new LP.WSC.Micro.Promotion.API.v3.PromotionService.svc.PromotionBenefit();
             List<LP.WSC.Micro.Promotion.API.v3.PromotionService.svc.PromotionBenefit> ListOfpromotionBenefit = new List<LP.WSC.Micro.Promotion.API.v3.PromotionService.svc.PromotionBenefit>();
@@ -223,7 +223,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                             if (IsMGM)
                             {
 
-                                        ValidatePromoCodeV5 _MGMPromo = new ValidatePromoCodeV5();
+                                ValidatePromoCodeV5 _MGMPromo = new ValidatePromoCodeV5();
                                 if (promocode.ExpiryDate > DateTime.Now)
                                 {
                                     try
@@ -324,7 +324,12 @@ namespace LP.WSC.Micro.Promotion.API.v3
                             else
                             {
                                 POPlanServices POClient = new POPlanServices();
-                                var POProducts = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? "commitment");
+                                List<Core.ExternalProductAPIs.Product> POProducts;
+                                if (Is5G)
+                                    POProducts = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["5GAttribute"] ?? "Regular5G");
+                                else
+                                    POProducts = POClient.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? "commitment");
+
                                 var ProductsCodes = POProducts.ConvertAll<int>(y => y.ProductCode);
                                 foreach (int ProductCode in ProductsCodes)
                                 {

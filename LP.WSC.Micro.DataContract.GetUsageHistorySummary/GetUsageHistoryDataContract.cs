@@ -26,6 +26,10 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         [DataMember]
         public List<SMS_Details> SMS { set; get; }
         [DataMember]
+        public List<Calls_Details> RoamingCalls { set; get; }
+        [DataMember]
+        public List<SMS_Details> RoamingSMS { set; get; }
+        [DataMember]
         public List<Calls_INT_Details> InternationalCalls { set; get; }   
         [DataMember]
         public List<SMS_INT_Details> InternationalSMS { set; get; }

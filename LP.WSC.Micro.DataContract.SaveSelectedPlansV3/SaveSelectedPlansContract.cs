@@ -196,13 +196,33 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public bool isPlanPaid { set; get; }
         [DataMember]
-        public double OutstandingAmount { set; get; }
+        public double OutstandingAmount { set; get; }    
+        [DataMember]
+        public double MNPServiceCharge { set; get; } 
+        [DataMember]
+        public string MNPOperatorName { set; get; }
         [DataMember]
         public int PlanCommitmentPeriod { set; get; }
         
         [DataMember]
         public bool IsNumberPaid { set; get; }
+
+        [DataMember]
+        public decimal Deposit { set; get; }
+
+        [DataMember]
+        public decimal AdvancePayment { set; get; }
+
+        [DataMember]
+        public decimal CreditLimit { set; get; }
+
+        [DataMember]
+        public bool EnablePayNow { set; get; }
+
+        [DataMember]
+        public bool EnablePayLater { set; get; }
     }
+
 
     [Serializable]
     [DataContract]

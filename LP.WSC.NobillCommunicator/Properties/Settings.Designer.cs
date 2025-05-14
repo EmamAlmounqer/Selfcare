@@ -12,7 +12,7 @@ namespace LP.WSC.NobillCommunicator.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.7.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.12.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -26,7 +26,7 @@ namespace LP.WSC.NobillCommunicator.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
-        [global::System.Configuration.DefaultSettingValueAttribute("http://10.1.132.49/FRiENDiAPIs/NobillCalls.asmx")]
+        [global::System.Configuration.DefaultSettingValueAttribute("http://10.4.1.48/nobillproxy.digital/NobillCalls.asmx")]
         public string LP_WSC_NobillCommunicator_VMNobillAPIs_NobillCalls {
             get {
                 return ((string)(this["LP_WSC_NobillCommunicator_VMNobillAPIs_NobillCalls"]));

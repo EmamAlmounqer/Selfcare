@@ -95,14 +95,14 @@ namespace LP.WSC.Micro.Ads.v2.API.Controllers
                 }
             }
         }
-        
-        
+
+
         #region API Validation MSG
         [APIResponse(-2, "Invalid mobile number.")]
         #endregion
         [HttpGet]
         [Route("Available")]
-        public GetListOfAdSResponse GetAds(string MSISDN)
+        public GetListOfAdSResponse GetAds(string MSISDN, bool CheckTWT = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
@@ -114,7 +114,7 @@ namespace LP.WSC.Micro.Ads.v2.API.Controllers
                 {
                     using (AdsOperation adsOperation = new AdsOperation())
                     {
-                        returnParam = adsOperation.GetAds(MSISDN);
+                        returnParam = adsOperation.GetAds(MSISDN, CheckTWT);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "AvailableAds");
                     }
@@ -162,7 +162,7 @@ namespace LP.WSC.Micro.Ads.v2.API.Controllers
                 }
 
                 if (returnParam.Response.Code == 8)
-                    if (returnParam.ListOfAds!=null)
+                    if (returnParam.ListOfAds != null)
                         return SendResponse(returnParam, HttpStatusCode.OK);
                     else
                     {

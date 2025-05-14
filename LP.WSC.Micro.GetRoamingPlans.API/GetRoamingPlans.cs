@@ -35,7 +35,12 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
             RegionsandCountries regionsandCountriesObj = new RegionsandCountries();
             List<RegionsandCountries> regionsandCountriesList = new List<RegionsandCountries>();
             POPlanServices client = new POPlanServices();
-            List<Core.ExternalProductAPIs.Country> Countries = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.DATA_ROM, out resultCode);
+            var ProductCode = "";
+            using (WSCEntities db = new WSCEntities())
+            {
+                ProductCode = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1).ProductCode;
+            }
+                List<Core.ExternalProductAPIs.Country> Countries = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.DATA_ROM, int.Parse(ProductCode), out resultCode);
             if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
             {
                 foreach (var items in Countries.Where(p => p.Operators.Count > 0))
@@ -267,8 +272,13 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
             using (POPlanServices planServicesclient = new POPlanServices())
             {
                 PredefinedPlanList = planServicesclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = 5, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
-
-                zones = clientExternal.GetZones(null);
+                var Productcode = "";
+                var regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Productcode = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1).ProductCode;
+                }
+                zones = clientExternal.GetZones(null, int.Parse(Productcode));
 
                 if (PredefinedPlanList != null)
                 {
@@ -343,7 +353,13 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
             using (POPlanServices AvailablePlansclient = new POPlanServices())
             {
                 availablePlans = AvailablePlansclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = 5, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
-                zones = clientExternal.GetZones(null);
+                var regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                var Productcode = "";
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Productcode = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1).ProductCode;
+                }
+                zones = clientExternal.GetZones(null, int.Parse(Productcode));
                 var zoneIDsOfCountry = zones.Where(z => z.Countries.Any(y => y.CountryCodeISO3 == CountryCode)).Select(z => z.Id).ToList();
                 availablePlans = availablePlans.Where(p => p.ServiceList.Any(m => zoneIDsOfCountry.Any(z => m.ZoneIds.Contains(z)))).ToList();
 
@@ -435,7 +451,10 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                 PredefinedPlanList = CurrentServicesclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = 5, ProductCode = CurrentServicesclient.GetProductCode(regId) }, out resultCode);
                 PredefinedPlanList = PredefinedPlanList.Where(x => x.ServiceList.Any(z => planIds.Contains(z.Id))).ToList();
             }
-            zones = clientExternal.GetZones(null);
+
+               var Productcode = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber==MSISDN).ProductCode;
+            
+            zones = clientExternal.GetZones(null, int.Parse(Productcode));
 
             if (ListOfCustomerServices != null)
             {

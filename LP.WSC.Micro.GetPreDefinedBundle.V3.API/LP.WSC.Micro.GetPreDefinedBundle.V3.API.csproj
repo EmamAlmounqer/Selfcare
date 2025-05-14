@@ -59,6 +59,15 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Caching, Version=5.0.414.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Documents\New folder\Microsoft.Practices.EnterpriseLibrary.Caching.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Documents\New folder\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Documents\New folder\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
       <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.Practices.EnterpriseLibrary.Caching.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
@@ -77,7 +86,7 @@
     </Reference>
     <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Swashbuckle.Core.dll</HintPath>
+      <HintPath>..\..\..\..\Documents\New folder\Swashbuckle.Core.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Net.Http" />
@@ -195,6 +204,10 @@
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.GetPreDefinedBundle\LP.WSC.Micro.DataContract.GetPreDefinedBundle.csproj">
       <Project>{83caa408-c101-4ebd-9683-a39a8657ffba}</Project>

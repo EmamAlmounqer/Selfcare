@@ -14,7 +14,6 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
     [RoutePrefix("")]
     public class CheckEligibilityController : ApiControllerMaster
     {
-
         #region API validation MSG
         [APIResponse(-29, "General error.")]
         #endregion

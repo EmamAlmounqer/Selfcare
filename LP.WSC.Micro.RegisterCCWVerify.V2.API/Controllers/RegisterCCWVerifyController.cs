@@ -190,6 +190,93 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API.Controllers
             }
         }
 
+        #region API Validation MSG
+        [APIResponse(-426, "The Credit Card Is Not Eligibile.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-7105, "Wrong Card Info.")]
+        [APIResponse(-7106, "Card Expired.")]
+        [APIResponse(-7107, "Bank doesnt allow online transactions.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-8, "Failure.")]
+        #endregion
+        [Route("ConfirmRegistrationPayFort")]
+        [HttpPost]
+        public ConfirmRegisterCreditCardWithVerificationResult ConfirmRegistrationPayFort(string orderId, string status)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "orderId", orderId }, { "status", status } };
+
+            ConfirmRegisterCreditCardWithVerificationResult returnParam = new ConfirmRegisterCreditCardWithVerificationResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
+                    {
+                        //System.Threading.Thread.Sleep(15000);
+                        returnParam = opration.ConfirmRegisterCreditCardWithVerificationPayFort(orderId, status);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "ConfirmRegistrationPayFortV2");
+                        // return returnParam;
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
 
         //#region API Validation MSG
         //[APIResponse(-7204, "you can't pay while the delivery request in progress.")]
@@ -285,6 +372,267 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API.Controllers
         //        }
         //    }
         //}
+
+        #region API Validation MSG
+        [APIResponse(-7204, "you can't pay while the delivery request in progress.")]
+        [APIResponse(-2010, "No Reserved Number.")]
+        [APIResponse(-7104, "your credit card already registered.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(10000, "Waiting Payment Identification.")]
+        [APIResponse(-7059, "The card is already in use.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
+        [Route("PayOnboarding")]
+        [HttpPost]
+        public RegisterCreditCardWithVerificationResults PayOnboarding(string ALIAS, string CustomerName, string CVV, bool SaveCard = false)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "ALIAS", ALIAS }, { "CustomerName", CustomerName }, { "CVV", CVV }, { "SaveCard", SaveCard }};
+
+            RegisterCreditCardWithVerificationResults returnParam = new RegisterCreditCardWithVerificationResults();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
+                    {
+                        returnParam = opration.PayOnboarding(ALIAS, CustomerName, CVV, SaveCard);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "PayOnboardingV2");
+                    }
+
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+        #region API Validation MSG
+        [APIResponse(-7204, "you can't pay while the delivery request in progress.")]
+        [APIResponse(-2010, "No Reserved Number.")]
+        [APIResponse(-7060, "Please update your Email to complete process.")]
+        [APIResponse(-10001, "Payment Error.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
+        [Route("RegisterAndPayApple")]
+        [HttpPost]
+        public booleanResult RegisterAndPayApple(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, int paymentOperation)
+        {
+
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "apple_data", apple_data }, { "apple_signature", apple_signature }, { "apple_transactionId", apple_transactionId }, { "apple_ephemeralPublicKey", apple_ephemeralPublicKey }, { "apple_displayName", apple_displayName }, { "apple_network", apple_network }, { "apple_type", apple_type }, { "Apple_ApplicationData", Apple_ApplicationData }, { "paymentOperation", paymentOperation } };
+
+            booleanResult returnParam = new booleanResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
+                    {
+                        returnParam = opration.RegisterAndPayApple(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, paymentOperation);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "RegisterAndPayAppleV2");
+
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+        
+        
+        #region API Validation MSG
+        [APIResponse(-426, "The Credit Card Is Not Eligibile.")]
+        [APIResponse(-10012, "Payment declined.")]
+        [APIResponse(-7011, "INSUFFICIENT FUNDS.")]
+        [APIResponse(-7103, "Transaction blocked by fraud check.")]
+        [APIResponse(-7105, "Wrong Card Info.")]
+        [APIResponse(-7106, "Card Expired.")]
+        [APIResponse(-7107, "Bank doesnt allow online transactions.")]
+        [APIResponse(-27, "Please call login first.")]
+        [APIResponse(-8, "Failure.")]
+        #endregion
+        [Route("RetryConfirmRegistrationPayFort")]
+        [HttpPost]
+        public ConfirmRegisterCreditCardWithVerificationResult RetryConfirmRegistrationPayFort()
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
+
+            ConfirmRegisterCreditCardWithVerificationResult returnParam = new ConfirmRegisterCreditCardWithVerificationResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
+                    {
+                        //System.Threading.Thread.Sleep(15000);
+                        returnParam = opration.RetryConfirmRegisterCreditCardWithVerificationPayFort();
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "RetryConfirmRegistrationPayFort");
+                        // return returnParam;
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+
+
     }
 
 }

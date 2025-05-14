@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ReservationInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AvailableSubscription" nillable="true" type="tns:ArrayOfAvailableSubscription" />
+      <xs:element minOccurs="0" name="CRMDiscountPlanID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CommitmentPeriod" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Discount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExpectedSubscriptionType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExpiryDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IsPaid" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Price" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReservationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="VanitLevel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="reservationCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ReservationInfo" nillable="true" type="tns:ReservationInfo" />
+  <xs:complexType name="ArrayOfAvailableSubscription">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AvailableSubscription" nillable="true" type="tns:AvailableSubscription" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAvailableSubscription" nillable="true" type="tns:ArrayOfAvailableSubscription" />
+  <xs:complexType name="AvailableSubscription">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CRMDiscountPlan" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubscriptionType" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AvailableSubscription" nillable="true" type="tns:AvailableSubscription" />
+</xs:schema>

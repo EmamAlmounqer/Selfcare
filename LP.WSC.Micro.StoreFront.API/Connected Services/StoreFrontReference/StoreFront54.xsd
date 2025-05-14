@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="https://10.4.1.39/StoreFront.Core/StoreFront.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" />
-  <xs:import schemaLocation="https://10.4.1.39/StoreFront.Core/StoreFront.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" />
+  <xs:import schemaLocation="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:element name="GetMainCategories">
     <xs:complexType>
       <xs:sequence>
@@ -376,6 +376,10 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="brandId" type="xs:int" />
+        <xs:element minOccurs="0" name="codes" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="visibilityType" nillable="true" type="xs:int" />
+        <xs:element minOccurs="0" name="TypeCodes" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="displayToNonLoggedInUsers" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -456,6 +460,8 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="id" type="xs:int" />
+        <xs:element minOccurs="0" name="codes" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="visibilityType" nillable="true" type="xs:int" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -477,6 +483,104 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element xmlns:q48="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetCardShapesResult" nillable="true" type="q48:GetCardShapesResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLastMainId">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLastMainIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q49="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetLastMainIdResult" nillable="true" type="q49:GetLastMainIdResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAttachedSubByCardId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAttachedSubByCardIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetAttachedSubByCardIdResult" nillable="true" type="q50:GetAttachedListByIdResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAttachedMainBySubId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAttachedMainBySubIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetAttachedMainBySubIdResult" nillable="true" type="q51:GetAttachedListByIdResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetChannels">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="brandId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetChannelsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q52="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetChannelsResult" nillable="true" type="q52:GetChannelsResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrepaidPlans">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="brandId" type="xs:int" />
+        <xs:element minOccurs="0" name="codes" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrepaidPlansResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q53="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetPrepaidPlansResult" nillable="true" type="q53:GetPrepaidPlanCardsResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EligibleProductCodes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="code" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EligibleProductCodesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q54="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="EligibleProductCodesResult" nillable="true" type="q54:EligibleProductCodesResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPostpaidPlans">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="brandId" type="xs:int" />
+        <xs:element minOccurs="0" name="codes" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPostpaidPlansResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q55="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" minOccurs="0" name="GetPostpaidPlansResult" nillable="true" type="q55:GetPostpaidPlanCardsResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

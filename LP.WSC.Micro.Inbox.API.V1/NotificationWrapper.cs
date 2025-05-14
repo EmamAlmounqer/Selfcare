@@ -143,7 +143,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         {
                             db.CustomerPreferencesLogs.Add(log);
                             db.SaveChanges();
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-GetMessagesList", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
+                            //LP.WSC.Core.Logs.Logs.IntegrationError("Notification-GetMessagesList", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
                             return new List<InboxMessagesList>();
                         }
                     }
@@ -214,7 +214,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         {
                             db.CustomerPreferencesLogs.Add(log);
                             db.SaveChanges();
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-GetLatestMessages", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
+                            //LP.WSC.Core.Logs.Logs.IntegrationError("Notification-GetLatestMessages", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
                             return new List<InboxMessagesList>();
                         }
                     }
@@ -283,7 +283,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         {
                             db.CustomerPreferencesLogs.Add(log);
                             db.SaveChanges();
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-GetTotalMessagesByStatus", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
+                            //LP.WSC.Core.Logs.Logs.IntegrationError("Notification-GetTotalMessagesByStatus", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
                             return new InboxMessagesCount();
                         }
                     }
@@ -339,7 +339,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         {
                             db.CustomerPreferencesLogs.Add(log);
                             db.SaveChanges();
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-GetMessageDetails", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
+                            //LP.WSC.Core.Logs.Logs.IntegrationError("Notification-GetMessageDetails", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
                             return new InboxMessage();
                         }
                     }
@@ -427,7 +427,7 @@ namespace LP.WSC.Core.NotificationIntegration
                     {
                         db.CustomerPreferencesLogs.Add(log);
                         db.SaveChanges();
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateMessage", "ErrorCode: " + response1.IsSuccessful + " message: " + response1.StatusCode);
+                        //LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateMessage", "ErrorCode: " + response1.IsSuccessful + " message: " + response1.StatusCode);
                         return false;
                     }
                     //}
@@ -480,7 +480,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         {
                             db.CustomerPreferencesLogs.Add(log);
                             db.SaveChanges();
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateMessage", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
+                            //LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateMessage", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
                             return false;
                         }
                     }
@@ -532,7 +532,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         {
                             db.CustomerPreferencesLogs.Add(log);
                             db.SaveChanges();
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ChangeNumber", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
+                            //LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ChangeNumber", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
                             return false;
                         }
                     }
@@ -587,7 +587,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         {
                             db.CustomerPreferencesLogs.Add(log);
                             db.SaveChanges();
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-GetUserTags", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
+                            //LP.WSC.Core.Logs.Logs.IntegrationError("Notification-GetUserTags", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
                             return new List<UserTagResponse>();
                         }
                     }
@@ -652,7 +652,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         {
                             db.CustomerPreferencesLogs.Add(log);
                             db.SaveChanges();
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ManageUserTags", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
+                            //LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ManageUserTags", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
                             return new BaseNEResponse();
                         }
                     }

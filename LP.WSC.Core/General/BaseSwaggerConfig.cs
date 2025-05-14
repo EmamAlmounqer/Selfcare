@@ -91,7 +91,15 @@ namespace LP.WSC.Core.General
                 type = "string",
                 required = false
             });
-            
+
+            operation.parameters.Add(new Parameter
+            {
+                name = "ProductCode",
+                @in = "header",
+                type = "string",
+                required = false
+            });
+
             operation.parameters.Add(new Parameter
             {
                 name = "Virgin-Process",

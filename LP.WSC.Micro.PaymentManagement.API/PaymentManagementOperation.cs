@@ -154,8 +154,20 @@ namespace LP.WSC.Micro.PaymentManagement.API
                 }
                 else if (responceCode == -3)
                     Response.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+
                 else
-                    Response.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                {
+                    PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+                    if (paymentGateWayAPIs.PaymentResponseErrorMapping(responceCode) != null)
+                    {
+                        Response.Response = (new ValidationMsg())[(ResponseCode)Enum.ToObject(typeof(ResponseCode), responceCode)].Result;
+                    }
+
+                    else
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                    }
+                }
 
                 return Response;
             }
@@ -204,5 +216,72 @@ namespace LP.WSC.Micro.PaymentManagement.API
             }
 
         }
+        public ConfirmOnlinePaymentTransactionResult RetryConfirmOnlinePaymentTransaction()
+        {
+            string orderId="";
+            string status = "";
+            string Email = string.Empty;
+            int responceCode = -1;
+            
+            ConfirmOnlinePaymentTransactionResult Response = new ConfirmOnlinePaymentTransactionResult();
+            PaymentManagement paymentmanagement = new PaymentManagement();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+                using (WSCEntities db = new WSCEntities())
+                {
+                    ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.RegId==regId && (x.ServiceId == (int)Core.Utilites.Services.FamilyPayment || x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || x.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard));
+                    orderId = servicepayment.OrderID;
+                    
+                    var PaymentStatus = paymentGateWayAPIs.CheckPaymentStatus((int)servicepayment.PaymentTransactionId).PaymentStatus;
+                    status = ((int)PaymentStatus).ToString();
+                }
+                bool result = paymentmanagement.ConfirmOnlinePaymentTransaction(orderId, status, out responceCode);
+
+                if (result)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                else if (responceCode == -1)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                    //return Response;
+                }
+                else if (responceCode == -4)
+                    Response.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
+                else if (responceCode == -5)
+                    Response.Response = (new ValidationMsg())[ResponseCode.CardExpired].Result;
+                else if (responceCode == -6)
+                    Response.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
+                else if (responceCode == -8)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                    //return Response;
+                }
+                else if (responceCode == -3)
+                    Response.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+                else
+                {
+                    if (paymentGateWayAPIs.PaymentResponseErrorMapping(responceCode) != null)
+                    {
+                        Response.Response = (new ValidationMsg())[(ResponseCode)Enum.ToObject(typeof(ResponseCode), responceCode)].Result;
+                    }
+                    
+                    else
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                    }
+                }
+
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
     }
 }

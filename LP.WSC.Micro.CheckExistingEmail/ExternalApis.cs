@@ -28,6 +28,9 @@ using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.Core.eNETIntegration;
 using System.Threading.Tasks;
 using LP.WSC.Micro.ExternalApis.PromotionService;
+using LP.Utilities;
+using Newtonsoft.Json;
+using System.Web.UI;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -78,7 +81,10 @@ namespace LP.WSC.Micro.ExternalApis
         private string ListOfDigitalPromotionId = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalPromotionId"];
         private string ListOfDigitalProduct = System.Configuration.ConfigurationManager.AppSettings["ListOfDigitalProduct"];
         private bool ReplaceNumberForUnReserveNumber = !string.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"]) ? Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceNumberForUnReserveNumber"]) : false;
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+        private string ListOfDigitalPlan = ConfigurationManager.AppSettings["ListOfDigitalPlan"];
 
+        private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
 
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
@@ -230,6 +236,7 @@ namespace LP.WSC.Micro.ExternalApis
         {
             List<int> _listOfDigitalPromotionId = ListOfDigitalPromotionId.ToIntegerList();
             List<string> _listOfDigitalProduct = ListOfDigitalProduct.ToStringList();
+            List<string> _ListOfDigitalPlan = ListOfDigitalPlan.ToStringListwithSpecialChar();
             bool _isDigitalPromo = false;
             List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
             SavedPlanResponse SavedPlanResponseObj = new SavedPlanResponse();
@@ -349,10 +356,10 @@ namespace LP.WSC.Micro.ExternalApis
                             if (UserPromation != null && CustomerOffers != null && CustomerOffers.Count > 0)
                             {
 
-                                PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                                PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1);
                                 if (promocode != null/* && promocode.PluginCode != null*/)
                                 {
-                                    if (SavedPlanResponseObj.PromotionIDs != null && !string.IsNullOrWhiteSpace(saveplan.PromotionIDs))
+                                    if (SavedPlanResponseObj.PromotionIDs != null && !string.IsNullOrWhiteSpace(saveplan.PromotionIDs) && (promocode.ExpiryDate >= DateTime.Now || saveplan.IsPlanPaid || Convert.ToBoolean(saveplan.ServicePayment.IsConfirmed)))
                                     {
                                         if (!SavedPlanResponseObj.PromotionIDs.Any(x => x.PromotionId == promocode.PromoID && x.PluginCode == promocode.PluginCode))
                                         {
@@ -376,7 +383,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         }
 
                                     }
-                                    else
+                                    else if (promocode.ExpiryDate >= DateTime.Now || saveplan.IsPlanPaid || Convert.ToBoolean(saveplan.ServicePayment.IsConfirmed))
                                     {
                                         SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
                                         PromotionIDs Promotion = new PromotionIDs();
@@ -613,12 +620,38 @@ namespace LP.WSC.Micro.ExternalApis
 
                         }
 
-                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.ProductCode != null && _listOfDigitalProduct.Contains(SavedPlanResponseObj.ProductCode))
+                        if (SavedPlanResponseObj != null && SavedPlanResponseObj.ProductCode != null && _listOfDigitalProduct != null && _listOfDigitalProduct.Contains(SavedPlanResponseObj.ProductCode))
                             _isDigitalPromo = true;
 
 
+                        if (!_isDigitalPromo && !_ListOfDigitalPlan.IsNullOrEmpty() && _ListOfDigitalPlan.Contains(saveplan.SubscriptionTypeIDs))
+                            _isDigitalPromo = true;
+
 
                         SavedPlanResponseObj.IsDigitalOffer = _isDigitalPromo;
+
+
+
+
+                        EvaluateCustomerResponse evaluateCustomerResponse = null;
+                        Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == bookednumbers.RegId);
+                        if (saveplan != null && postpaidproducts.Contains(saveplan.ProductCode))
+                        {
+                            Core.POPlanServices.ResultCode resultCode;
+                            List<int> planIds = saveplan.SubscriptionTypeIDs.ToIntegerList();
+                            POPlanServices POclient = new POPlanServices();
+
+                            Core.POPlanServices.PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(saveplan.ProductCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
+                            evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
+
+                            if (evaluateCustomerResponse != null)
+                            {
+                                SavedPlanResponseObj.Deposit = evaluateCustomerResponse.DepositAmount;
+                                SavedPlanResponseObj.AdvancePayment = evaluateCustomerResponse.AdvancePaymentAmount;
+                                SavedPlanResponseObj.RankScoreSource = evaluateCustomerResponse.RankScoreSource;
+                                SavedPlanResponseObj.PPLCode = predefinedPlan.Code;
+                            }
+                        }
 
                         responseCode = 0;
                         return SavedPlanResponseObj;
@@ -1106,79 +1139,6 @@ namespace LP.WSC.Micro.ExternalApis
             }
 
         }
-        public List<BookedNumber> GetMainUserBookedNumbers(string Email, out int result)
-        {
-            List<Booked_Numbers> numbers = new List<Booked_Numbers>();
-            List<Access> accesses = new List<Access>();
-            result = 0;
-            using (WSCEntities context = new WSCEntities())
-            {
-                var UserReg = context.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
-                if (UserReg == null)
-                {
-                    return new List<BookedNumber>();
-                }
-
-                numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
-                accesses = context.Access.Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now) && x.AccessTypeID == 1).ToList();
-                List<BookedNumber> response = new List<BookedNumber>();
-                foreach (var number in numbers)
-                {
-                    string reservationDate = string.Empty;
-                    reservationDate = number.ReservationTime.ToWSCFormat();
-                    LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
-                    BookedNumber bookedNumber = new BookedNumber()
-                    {
-                        MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
-                        BookingCode = number.NumberBookingCode,
-                        ExpiryDate = number.BookingExpiryDate.ToWSCFormat(),
-                        ReservationDate = reservationDate,
-                        StatusDesc = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
-                        StatusID = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
-                        PromoCode = number?.PromoCode?.Code,
-                        Email = UserReg.Email,
-                        CRMAccountNo = number.CRMAccountID,
-                        ProductCode = number.ProductCode,
-                        IsPrimary = number.IsPrimary,
-                        PaymentTransactionID = number.ServicePayment?.PAYID,
-                        TagName = number.TagName,
-                        IsDealerReg = number.IsDealerReg,
-                        PromotedESIM = true
-                    };
-                    response.Add(bookedNumber);
-                }
-                foreach (var access in accesses)
-                {
-                    LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), access.Booked_Numbers.ReservationStatus.ToString());
-                    string reservationDate = string.Empty;
-                    reservationDate = access.Booked_Numbers.ReservationTime.ToWSCFormat();
-
-                    BookedNumber bookedNumber = new BookedNumber()
-                    {
-                        MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
-                        BookingCode = access.Booked_Numbers.NumberBookingCode,
-                        ExpiryDate = access.Booked_Numbers.BookingExpiryDate.ToWSCFormat(),
-                        ReservationDate = reservationDate,
-                        StatusDesc = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
-                        StatusID = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
-                        PromoCode = access.Booked_Numbers?.PromoCode?.Code,
-                        Email = access.Booked_Numbers.Registration.Email,
-                        CRMAccountNo = access.Booked_Numbers.CRMAccountID?.ToString(),
-                        ProductCode = access.Booked_Numbers.ProductCode,
-                        PaymentTransactionID = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.ServicePayment?.PAYID : "",
-                        TopupAmount = 0,
-                        IsPrimary = false,
-                        TagName = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.TagName : "",
-                        PromotedESIM = true
-                    };
-                    response.Add(bookedNumber);
-                }
-
-                result = 0;
-                return response;
-            }
-
-        }
         public List<int> GetSubscriptionId(string Id)
         {
             List<PlanServices.Service> AvailableService = null;
@@ -1309,6 +1269,24 @@ namespace LP.WSC.Micro.ExternalApis
                         }
 
                     }
+
+                    var AuthPayment = db.ServicePayment.Where(x => x.RegId == UserReg.ID).OrderByDescending(x => x.ID).FirstOrDefault();
+                    if (AuthPayment != null && (AuthPayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding|| AuthPayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard))
+                    {
+                        var PaymentStatus = paymentgateway.CheckPaymentStatusV3(AuthPayment.PaymentTransactionId ?? 0);
+                        if (PaymentStatus.Status == (int)Core.Utilites.PaymentStatus.Authorised)
+                        {
+                            CustomerDetailsResponseobj.HasValidPaymentAuthorization = true;
+                        }
+                        else
+                        {
+                            CustomerDetailsResponseobj.HasValidPaymentAuthorization = false;
+                        }
+                    }
+                    else
+                    {
+                        CustomerDetailsResponseobj.HasValidPaymentAuthorization = false;
+                    }
                     var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == UserReg.ID && x.IsActive && x.PaymentType == 1);
                     if (usercredit != null)
                     {
@@ -1350,6 +1328,7 @@ namespace LP.WSC.Micro.ExternalApis
                             CustomerDetailsResponseobj.Relatives.Add(relatie);
                         }
                     }
+
                     List<Access> Parents = new List<Access>();
                     Parents = UserReg.Booked_Numbers.Where(b => (b.ReservationStatus == (int)ReservationType.initial || b.ReservationStatus == (int)ReservationType.commit) && (b.BookingExpiryDate > DateTime.Now || b.BookingStatus == 1)).Select(b => b.Access.Where(x => x.AccessTypeID == 1).ToList()).FirstOrDefault();
                     if (Parents != null)
@@ -1363,6 +1342,16 @@ namespace LP.WSC.Micro.ExternalApis
                             CustomerDetailsResponseobj.Relatives.Add(relatie);
                         }
                     }
+
+                    //if (UserReg.CustomerEligibililtyID != null && UserReg.CustomerEligibililty != null && UserReg.CustomerEligibililty.MaritalStatus != null)
+                    //{
+
+                    //    CustomerDetailsResponseobj.MaritalStatus = UserReg.CustomerEligibililty.MaritalStatus ?? 0;
+                    //    CustomerDetailsResponseobj.Gender = UserReg.CustomerEligibililty.Gender ?? 0;
+
+                    //}
+
+
                     return CustomerDetailsResponseobj;
                 }
 
@@ -1601,6 +1590,9 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     number.ReservationStatus = (int)ReservationType.Termination;
                     number.TerminationTime = DateTime.Now;
+                    NotificationEngine notification = new NotificationEngine();
+                    notification.CallNotification("Cancel/Scheduled", number.BookedNumber, new PostEventData() { EventParam = new List<EventParam>() }, "8", NotificationBrandVirgin).GetAwaiter().GetResult();
+                    notification.CallNotification("Cancel/Scheduled", number.BookedNumber, new PostEventData() { EventParam = new List<EventParam>() }, "8", NotificationBrandFriendi).GetAwaiter().GetResult();
                     //----------------Check for change oner Number -----------
 
                     Booked_Numbers ChangeOwnerNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commitToChangeNumber);
@@ -1629,6 +1621,8 @@ namespace LP.WSC.Micro.ExternalApis
                         //Booked_Numbers UserIOTBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1));
                         if (UserBookedNumber != null && POProdact.Any(y => y.ProductCode == Convert.ToInt16(UserBookedNumber.ProductCode)))
                         {
+                            Registration oRegistration = db.Registration.FirstOrDefault(x => x.ID == number.RegId);
+                            oRegistration.AccountNumber = UserBookedNumber.CRMAccountID;
                             UserBookedNumber.IsPrimary = true;
                             db.SaveChanges();
                         }
@@ -1787,14 +1781,15 @@ namespace LP.WSC.Micro.ExternalApis
                     try
                     {
                         POPlanServices Clinet = new POPlanServices();
-                        var POFamilyProdact = Clinet.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                        var POFamilyProdact = Clinet.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"] ?? null/*, System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]*/);
+                        //var POForFamilyProdact = Clinet.GetProductsByCategory( System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"]);
 
                         NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                         bool callNotification;
 
                         if (POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(number.ProductCode)))
                         {
-                            Access AccesDetails = db.Access.First(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1);
+                            Access AccesDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1);
                             if (AccesDetails != null)
                             {
                                 var FatherDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == AccesDetails.RegID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary);
@@ -1816,7 +1811,25 @@ namespace LP.WSC.Micro.ExternalApis
                             callNotification = UpdateCustomerPreferences.ToParent(number.Email, number.BookedNumber, false, subscriptionType);
                         }
 
-
+                        if (number.IsPrimary && !POFamilyProdact.Any(x => x.ProductCode == Convert.ToInt32(number.ProductCode)))
+                        {
+                            var UserIdentity = db.UserIdentity.FirstOrDefault(x => x.RegId == number.RegId);
+                            var SendInDayes = ConfigurationManager.AppSettings["SendInDayes"]?.Split(',').ToList();
+                            NotificationEngine notification = new NotificationEngine();
+                            foreach (string Days in SendInDayes)
+                            {
+                                int NoOfDays = Convert.ToInt16(Days);
+                                string date = Convert.ToDateTime(UserIdentity.ExpiryDate).AddDays(-NoOfDays).AddHours(DateTime.Now.Hour).AddMinutes(DateTime.Now.Minute).ToWSCFormat();
+                                date = date.Remove(date.Length - 1);
+                                List<EventParam> parameterList = new List<EventParam>
+                                  {
+                                  new EventParam() { Name = "scheduledDate", Value =date },
+                                               new EventParam() { Name = "ExpiryDate", Value =Convert.ToDateTime(UserIdentity.ExpiryDate).ToString("dd-MM-yyyy") },                                  
+                                    new EventParam() { Name = "MSISDN", Value = number.BookedNumber}
+                                  };
+                                notification.CallNotification("Identity/Update", number.BookedNumber, new PostEventData() { EventParam = parameterList }, Days, subscriptionType).GetAwaiter().GetResult();
+                            }
+                        }
                     }
                     catch (Exception ex)
                     {
@@ -1889,7 +1902,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                     {
 
-                        PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                        PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1);
                         if (promocode != null && promocode.PluginCode != null)
                         {
                             UserPromation.IsReserved = false;
@@ -1956,8 +1969,17 @@ namespace LP.WSC.Micro.ExternalApis
                                     //}
                                 }
                             }
+
+
                             db.SaveChanges();
                         }
+                        CustomersOffers oCustomersOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == number.RegId && x.BookedNumberId == number.ID);
+                        if (oCustomersOffers != null)
+                        {
+                            db.CustomersOffers.Remove(oCustomersOffers);
+                            db.SaveChanges();
+                        }
+
 
                     }
 
@@ -1993,7 +2015,80 @@ namespace LP.WSC.Micro.ExternalApis
                         }
                     }
 
-                    return true;
+                    //-------------------------------chargeAuthorizedAmount
+                    try
+                    {
+                        var AuthPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == number.RegId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding|| x.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard));
+                        if (AuthPayment != null)
+                        {
+                            UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                            UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                            UpdateAuthorizeRequest.AuthID = AuthPayment.PAYID;
+                            UpdateAuthorizeRequest.Subscribername = null;
+                            UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                            UpdateAuthorizeRequest.Channel = null;
+                            UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_Charge";
+                            UpdateAuthorizeRequest.Ownertelno = null;
+                            UpdateAuthorizeRequest.Ownertown = null;
+                            UpdateAuthorizeRequest.Device = null;
+                            UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                            UpdateAuthorizeRequest.IsSuccess = true;
+
+
+                            UpdateAuthorizeResponse = paymentGateWayAPIs.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+                            if (UpdateAuthorizeResponse.response.IsSuccess)
+                            {
+                                var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.SuccessMessage);
+                                var servicePayment = new ServicePayment
+                                {
+                                    PaymentTransactionId = strData.PaymentTransactionsId,
+                                    ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
+                                    MSISDN = AuthPayment.MSISDN,
+                                    CreationDate = DateTime.Now,
+                                    RegId = number.RegId,
+                                    PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                                    Amount = AuthPayment.Amount,
+                                    PAYID = AuthPayment.PAYID,
+                                    OrderID = strData.OrderId,
+                                    IsConfirmed = true,
+                                    IsServiceDelivered = true,
+                                    PaymentStatus = (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed,
+                                };
+                                db.ServicePayment.Add(servicePayment);
+                                db.SaveChanges();
+                                //service payment
+                            }
+                            else
+                            {
+
+                                var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.ErrorMessage);
+                                var servicePayment = new ServicePayment
+                                {
+                                    PaymentTransactionId = strData.PaymentTransactionsId,
+                                    ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
+                                    MSISDN = AuthPayment.MSISDN,
+                                    CreationDate = DateTime.Now,
+                                    RegId = number.RegId,
+                                    PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                                    Amount = AuthPayment.Amount,
+                                    PAYID = AuthPayment.PAYID,
+                                    OrderID = strData.OrderId,
+                                    PaymentStatus = (int)Core.wsPaymentGateWay.PaymentStatus.PaymentError
+                                };
+                                db.ServicePayment.Add(servicePayment);
+                                db.SaveChanges();
+
+                                //-------------------------------chargeAuthorizedAmount
+
+                            }
+                        }
+                    }
+                    catch
+                    {
+
+                    }
+                        return true;
                 }
 
                 else
@@ -2004,7 +2099,6 @@ namespace LP.WSC.Micro.ExternalApis
 
             }
         }
-
         private List<AvailableNumbers> convertToList(string[] numberList)
         {
 
@@ -3191,251 +3285,251 @@ namespace LP.WSC.Micro.ExternalApis
             return data;
         }
 
-        public List<UsageHistory> GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate)
-        {
-            List<int> DataSocialServiceIDs = SocialServiceIDs.Split(',').Select(int.Parse).ToList();
-            History GetDWHData = new History();
-            GetDWHData.Data = new List<GetDataUsage_Result>();
-            GetDWHData.InitCalls = new List<GetInternationalCalls_Result>();
-            GetDWHData.InitSMSs = new List<GetInternationalSMS_Result>();
-            GetDWHData.LocalCalls = new List<GetLocalCalls_Result>();
-            GetDWHData.LocalSMSs = new List<GetNationalSMS_Result>();
-            GetDWHData.RoamData = new List<GetRoamingDataUsage_Result>();
-            GetDWHData.RoamInCalls = new List<GetRoamInCalls_Result>();
-            GetDWHData.RoamOutCalls = new List<GetRoamOutCalls_Result>();
-            GetDWHData.RoamSMSs = new List<GetRoamingSMS_Result>();
+        //public List<UsageHistory> GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate)
+        //{
+        //    List<int> DataSocialServiceIDs = SocialServiceIDs.Split(',').Select(int.Parse).ToList();
+        //    History GetDWHData = new History();
+        //    GetDWHData.Data = new List<GetDataUsage_Result>();
+        //    GetDWHData.InitCalls = new List<GetInternationalCalls_Result>();
+        //    GetDWHData.InitSMSs = new List<GetInternationalSMS_Result>();
+        //    GetDWHData.LocalCalls = new List<GetLocalCalls_Result>();
+        //    GetDWHData.LocalSMSs = new List<GetNationalSMS_Result>();
+        //    GetDWHData.RoamData = new List<GetRoamingDataUsage_Result>();
+        //    GetDWHData.RoamInCalls = new List<GetRoamInCalls_Result>();
+        //    GetDWHData.RoamOutCalls = new List<GetRoamOutCalls_Result>();
+        //    GetDWHData.RoamSMSs = new List<GetRoamingSMS_Result>();
 
-            var task1 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalCalls = db.Database.SqlQuery<GetLocalCalls_Result>("exec GetLocalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task2 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitCalls = db.Database.SqlQuery<GetInternationalCalls_Result>("exec GetInternationalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE  ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task3 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamInCalls = db.Database.SqlQuery<GetRoamInCalls_Result>("exec GetRoamInCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task4 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamOutCalls = db.Database.SqlQuery<GetRoamOutCalls_Result>("exec GetRoamOutCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task5 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalSMSs = db.Database.SqlQuery<GetNationalSMS_Result>("exec GetNationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task6 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitSMSs = db.Database.SqlQuery<GetInternationalSMS_Result>("exec GetInternationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task7 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamSMSs = db.Database.SqlQuery<GetRoamingSMS_Result>("exec GetRoamingSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task8 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.Data = db.Database.SqlQuery<GetDataUsage_Result>("exec GetDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task9 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamData = db.Database.SqlQuery<GetRoamingDataUsage_Result>("exec GetRoamingDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task1 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalCalls = db.Database.SqlQuery<GetLocalCalls_Result>("exec GetLocalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task2 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitCalls = db.Database.SqlQuery<GetInternationalCalls_Result>("exec GetInternationalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE  ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task3 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamInCalls = db.Database.SqlQuery<GetRoamInCalls_Result>("exec GetRoamInCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task4 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamOutCalls = db.Database.SqlQuery<GetRoamOutCalls_Result>("exec GetRoamOutCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task5 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalSMSs = db.Database.SqlQuery<GetNationalSMS_Result>("exec GetNationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task6 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitSMSs = db.Database.SqlQuery<GetInternationalSMS_Result>("exec GetInternationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task7 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamSMSs = db.Database.SqlQuery<GetRoamingSMS_Result>("exec GetRoamingSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task8 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.Data = db.Database.SqlQuery<GetDataUsage_Result>("exec GetDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task9 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamData = db.Database.SqlQuery<GetRoamingDataUsage_Result>("exec GetRoamingDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
 
-            System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] { task1, task2, task3, task4, task5, task6, task7, task8, task9 });
+        //    System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] { task1, task2, task3, task4, task5, task6, task7, task8, task9 });
 
-            List<UsageHistory> usageHistory = new List<UsageHistory>();
-            List<LP.WSC.DataAccess.PlanType> planType = null;
-            using (WSCEntities db = new WSCEntities())
-            {
-                planType = db.PlanType.ToList();
-            }
+        //    List<UsageHistory> usageHistory = new List<UsageHistory>();
+        //    List<LP.WSC.DataAccess.PlanType> planType = null;
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        planType = db.PlanType.ToList();
+        //    }
 
-            usageHistory.Add(new UsageHistory()
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.LocalCalls.Sum(p => p.duration).Value,
-                Amount = GetDWHData.LocalCalls.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory()
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.InitCalls.Sum(p => p.duration).Value,
-                Amount = GetDWHData.InitCalls.Sum(p => p.amount).Value
+        //    usageHistory.Add(new UsageHistory()
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.LocalCalls.Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.LocalCalls.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory()
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.InitCalls.Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.InitCalls.Sum(p => p.amount).Value
 
-            });
+        //    });
 
-            usageHistory.Add(new UsageHistory()
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.RoamOutCalls.Sum(p => p.duration).Value,
-                Amount = GetDWHData.RoamOutCalls.Sum(p => p.amount).Value
-            });
+        //    usageHistory.Add(new UsageHistory()
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.RoamOutCalls.Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.RoamOutCalls.Sum(p => p.amount).Value
+        //    });
 
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.RoamInCalls.Sum(p => p.duration).Value,
-                Amount = GetDWHData.RoamInCalls.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
-                Unit = "sms",
-                Value = GetDWHData.LocalSMSs.Count,
-                Amount = GetDWHData.LocalSMSs.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
-                Unit = "sms",
-                Value = GetDWHData.InitSMSs.Count,
-                Amount = GetDWHData.InitSMSs.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
-                Unit = "sms",
-                Value = GetDWHData.RoamSMSs.Count,
-                Amount = GetDWHData.RoamSMSs.Sum(p => p.amount).Value
-            });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.RoamInCalls.Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.RoamInCalls.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
+        //        Unit = "sms",
+        //        Value = GetDWHData.LocalSMSs.Count,
+        //        Amount = GetDWHData.LocalSMSs.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
+        //        Unit = "sms",
+        //        Value = GetDWHData.InitSMSs.Count,
+        //        Amount = GetDWHData.InitSMSs.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
+        //        Unit = "sms",
+        //        Value = GetDWHData.RoamSMSs.Count,
+        //        Amount = GetDWHData.RoamSMSs.Sum(p => p.amount).Value
+        //    });
 
-            SizeType data = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota)));
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
-                Unit = data.Type,
-                Value = data.Size,
-                Amount = GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
-            });
-            SizeType dataSocial = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota)));
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
-                Unit = dataSocial.Type,
-                Value = dataSocial.Size,
-                Amount = GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
-            });
-            SizeType dataRoam = GetSizeType(Convert.ToDouble(GetDWHData.RoamData.Sum(p => p.usedquota)));
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
-                Unit = dataRoam.Type,
-                Value = dataRoam.Size,
-                Amount = GetDWHData.RoamData.Sum(p => p.amount).Value
-            });
-            return usageHistory;
-        }
+        //    SizeType data = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota)));
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+        //        Unit = data.Type,
+        //        Value = data.Size,
+        //        Amount = GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
+        //    });
+        //    SizeType dataSocial = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota)));
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
+        //        Unit = dataSocial.Type,
+        //        Value = dataSocial.Size,
+        //        Amount = GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
+        //    });
+        //    SizeType dataRoam = GetSizeType(Convert.ToDouble(GetDWHData.RoamData.Sum(p => p.usedquota)));
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
+        //        Unit = dataRoam.Type,
+        //        Value = dataRoam.Size,
+        //        Amount = GetDWHData.RoamData.Sum(p => p.amount).Value
+        //    });
+        //    return usageHistory;
+        //}
 
-        public List<UsageHistory> GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate)
-        {
-            List<int> DataSocialServiceIDs = SocialServiceIDs.Split(',').Select(int.Parse).ToList();
-            History GetDWHData = new History();
-            GetDWHData.Data = new List<GetDataUsage_Result>();
-            GetDWHData.InitCalls = new List<GetInternationalCalls_Result>();
-            GetDWHData.InitSMSs = new List<GetInternationalSMS_Result>();
-            GetDWHData.LocalCalls = new List<GetLocalCalls_Result>();
-            GetDWHData.LocalSMSs = new List<GetNationalSMS_Result>();
-            GetDWHData.RoamData = new List<GetRoamingDataUsage_Result>();
-            GetDWHData.RoamInCalls = new List<GetRoamInCalls_Result>();
-            GetDWHData.RoamOutCalls = new List<GetRoamOutCalls_Result>();
-            GetDWHData.RoamSMSs = new List<GetRoamingSMS_Result>();
+        //public List<UsageHistory> GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate)
+        //{
+        //    List<int> DataSocialServiceIDs = SocialServiceIDs.Split(',').Select(int.Parse).ToList();
+        //    History GetDWHData = new History();
+        //    GetDWHData.Data = new List<GetDataUsage_Result>();
+        //    GetDWHData.InitCalls = new List<GetInternationalCalls_Result>();
+        //    GetDWHData.InitSMSs = new List<GetInternationalSMS_Result>();
+        //    GetDWHData.LocalCalls = new List<GetLocalCalls_Result>();
+        //    GetDWHData.LocalSMSs = new List<GetNationalSMS_Result>();
+        //    GetDWHData.RoamData = new List<GetRoamingDataUsage_Result>();
+        //    GetDWHData.RoamInCalls = new List<GetRoamInCalls_Result>();
+        //    GetDWHData.RoamOutCalls = new List<GetRoamOutCalls_Result>();
+        //    GetDWHData.RoamSMSs = new List<GetRoamingSMS_Result>();
 
-            var task1 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalCalls = db.Database.SqlQuery<GetLocalCalls_Result>("exec GetLocalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task2 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitCalls = db.Database.SqlQuery<GetInternationalCalls_Result>("exec GetInternationalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE  ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task3 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamInCalls = db.Database.SqlQuery<GetRoamInCalls_Result>("exec GetRoamInCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task4 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamOutCalls = db.Database.SqlQuery<GetRoamOutCalls_Result>("exec GetRoamOutCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task5 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalSMSs = db.Database.SqlQuery<GetNationalSMS_Result>("exec GetNationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task6 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitSMSs = db.Database.SqlQuery<GetInternationalSMS_Result>("exec GetInternationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task7 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamSMSs = db.Database.SqlQuery<GetRoamingSMS_Result>("exec GetRoamingSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task8 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.Data = db.Database.SqlQuery<GetDataUsage_Result>("exec GetDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
-            var task9 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamData = db.Database.SqlQuery<GetRoamingDataUsage_Result>("exec GetRoamingDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task1 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalCalls = db.Database.SqlQuery<GetLocalCalls_Result>("exec GetLocalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task2 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitCalls = db.Database.SqlQuery<GetInternationalCalls_Result>("exec GetInternationalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE  ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task3 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamInCalls = db.Database.SqlQuery<GetRoamInCalls_Result>("exec GetRoamInCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task4 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamOutCalls = db.Database.SqlQuery<GetRoamOutCalls_Result>("exec GetRoamOutCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task5 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalSMSs = db.Database.SqlQuery<GetNationalSMS_Result>("exec GetNationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task6 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitSMSs = db.Database.SqlQuery<GetInternationalSMS_Result>("exec GetInternationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task7 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamSMSs = db.Database.SqlQuery<GetRoamingSMS_Result>("exec GetRoamingSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task8 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.Data = db.Database.SqlQuery<GetDataUsage_Result>("exec GetDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+        //    var task9 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamData = db.Database.SqlQuery<GetRoamingDataUsage_Result>("exec GetRoamingDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
 
-            System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] { task1, task2, task3, task4, task5, task6, task7, task8, task9 });
+        //    System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] { task1, task2, task3, task4, task5, task6, task7, task8, task9 });
 
-            List<UsageHistory> usageHistory = new List<UsageHistory>();
-            List<LP.WSC.DataAccess.PlanType> planType = null;
-            using (WSCEntities db = new WSCEntities())
-            {
-                planType = db.PlanType.ToList();
-            }
+        //    List<UsageHistory> usageHistory = new List<UsageHistory>();
+        //    List<LP.WSC.DataAccess.PlanType> planType = null;
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        planType = db.PlanType.ToList();
+        //    }
 
-            usageHistory.Add(new UsageHistory()
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.LocalCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
-                Amount = GetDWHData.LocalCalls.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory()
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.InitCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
-                Amount = GetDWHData.InitCalls.Sum(p => p.amount).Value
+        //    usageHistory.Add(new UsageHistory()
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.LocalCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.LocalCalls.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory()
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.InitCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.InitCalls.Sum(p => p.amount).Value
 
-            });
+        //    });
 
-            usageHistory.Add(new UsageHistory()
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.RoamOutCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
-                Amount = GetDWHData.RoamOutCalls.Sum(p => p.amount).Value
-            });
+        //    usageHistory.Add(new UsageHistory()
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.RoamOutCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.RoamOutCalls.Sum(p => p.amount).Value
+        //    });
 
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
-                Unit = "milliseconds",
-                Value = GetDWHData.RoamInCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
-                Amount = GetDWHData.RoamInCalls.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
-                Unit = "sms",
-                Value = GetDWHData.LocalSMSs.Where(p => p.amount > 0).Count(),
-                Amount = GetDWHData.LocalSMSs.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
-                Unit = "sms",
-                Value = GetDWHData.InitSMSs.Where(p => p.amount > 0).Count(),
-                Amount = GetDWHData.InitSMSs.Sum(p => p.amount).Value
-            });
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
-                Unit = "sms",
-                Value = GetDWHData.RoamSMSs.Where(p => p.amount > 0).Count(),
-                Amount = GetDWHData.RoamSMSs.Sum(p => p.amount).Value
-            });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
+        //        Unit = "milliseconds",
+        //        Value = GetDWHData.RoamInCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
+        //        Amount = GetDWHData.RoamInCalls.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
+        //        Unit = "sms",
+        //        Value = GetDWHData.LocalSMSs.Where(p => p.amount > 0).Count(),
+        //        Amount = GetDWHData.LocalSMSs.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
+        //        Unit = "sms",
+        //        Value = GetDWHData.InitSMSs.Where(p => p.amount > 0).Count(),
+        //        Amount = GetDWHData.InitSMSs.Sum(p => p.amount).Value
+        //    });
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
+        //        Unit = "sms",
+        //        Value = GetDWHData.RoamSMSs.Where(p => p.amount > 0).Count(),
+        //        Amount = GetDWHData.RoamSMSs.Sum(p => p.amount).Value
+        //    });
 
-            SizeType data = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0) && p.amount > 0).Sum(p => p.usedquota)));
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
-                Unit = data.Type,
-                Value = data.Size,
-                Amount = GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
-            });
-            SizeType dataSocial = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0) && p.amount > 0).Sum(p => p.usedquota)));
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
-                Unit = dataSocial.Type,
-                Value = dataSocial.Size,
-                Amount = GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
-            });
-            SizeType dataRoam = GetSizeType(Convert.ToDouble(GetDWHData.RoamData.Where(p => p.amount > 0).Sum(p => p.usedquota)));
-            usageHistory.Add(new UsageHistory
-            {
-                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
-                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
-                Unit = dataRoam.Type,
-                Value = dataRoam.Size,
-                Amount = GetDWHData.RoamData.Sum(p => p.amount).Value
-            });
-            return usageHistory;
-        }
+        //    SizeType data = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0) && p.amount > 0).Sum(p => p.usedquota)));
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+        //        Unit = data.Type,
+        //        Value = data.Size,
+        //        Amount = GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
+        //    });
+        //    SizeType dataSocial = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0) && p.amount > 0).Sum(p => p.usedquota)));
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
+        //        Unit = dataSocial.Type,
+        //        Value = dataSocial.Size,
+        //        Amount = GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
+        //    });
+        //    SizeType dataRoam = GetSizeType(Convert.ToDouble(GetDWHData.RoamData.Where(p => p.amount > 0).Sum(p => p.usedquota)));
+        //    usageHistory.Add(new UsageHistory
+        //    {
+        //        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
+        //        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
+        //        Unit = dataRoam.Type,
+        //        Value = dataRoam.Size,
+        //        Amount = GetDWHData.RoamData.Sum(p => p.amount).Value
+        //    });
+        //    return usageHistory;
+        //}
 
         public PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate, out ResponseCode responseCode)
         {
@@ -5422,7 +5516,8 @@ namespace LP.WSC.Micro.ExternalApis
                 }
                 else
                 {
-                    VerifiEmailAddress(NewEmail);
+                    // VerifiEmailAddress(NewEmail);
+                    VerifyNewEmail(NewEmail);
                 }
                 if (!AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
                 {
@@ -5619,6 +5714,47 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
+        private void VerifyNewEmail(string email)
+        {
+            if (bool.Parse(ConfigurationManager.AppSettings["UseCheckInternalService"]))
+            {
+
+
+                var requestUrl = string.Format("{0}?email={1}", Internal_APIURl, email);
+                var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+                String username = ConfigurationManager.AppSettings["InternalEmailCheck_UserName"];
+                String password = ConfigurationManager.AppSettings["InternalEmailCheck_Password"];
+                String encoded = System.Convert.ToBase64String(System.Text.Encoding.GetEncoding("ISO-8859-1").GetBytes(username + ":" + password));
+                myRequest.Headers.Add("Authorization", "Basic " + encoded);
+
+                APIResultResponse = new APIResponse();
+                HttpWebResponse webResponse = null;
+
+                try
+                {
+                    webResponse = (HttpWebResponse)myRequest.GetResponse();
+
+                    if (webResponse.StatusCode == HttpStatusCode.OK)
+                    {
+                        APIResultResponse.result = "success";
+                    }
+                }
+                catch (Exception exception)
+                {
+                    APIResultResponse.result = "failed";
+                    LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + Internal_APIURl, "Email : " + email);
+                }
+                finally
+                {
+                    if (webResponse != null)
+                    {
+                        webResponse.Dispose();
+                    }
+                }
+            }
+        }
         public CreditCardDetailsResponse GetCreditCardDetails(string CRMAccountNumber, out int responseCode)
         {
             int RegId;
@@ -6687,7 +6823,7 @@ namespace LP.WSC.Micro.ExternalApis
                             PromoForLater UserPromation = db.PromoForLater.FirstOrDefault(x => /*x.BookedNumberID == number.ID &&*/ x.RegID == bookednumbers.RegId && x.IsReserved == true);
                             if (UserPromation != null && CustomerOffers != null && CustomerOffers.Count > 0)
                             {
-                                PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                                PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1);
                                 if (promocode != null && db.CustomersOffers.Any(x => x.RegId == bookednumbers.RegId && x.BookedNumberId == UserPromation.BookedNumberID && x.PromotionId == promocode.PromoID && x.PluginCode == promocode.PluginCode))
                                 {
                                     if (SavedPlanResponseObj.PromotionIDs != null && saveplan.PromotionIDs != null)
@@ -6981,13 +7117,13 @@ namespace LP.WSC.Micro.ExternalApis
             Dictionary<string, string> _promotionDetails = new Dictionary<string, string>();
             _promotionDetails.Add("VanityLevel", vanity.Id.ToString());
             List<PromoForLater> UserSelectedPromos = db.PromoForLater.Where(x => x.RegID == regId).ToList();
-            List<PromoCode> AvPromoCode = db.PromoCode.Where(x => x.ExpiryDate > DateTime.Now).ToList();
+            //List<PromoCode> AvPromoCode = db.PromoCode.ToList();
             List<CustomersOffers> lstCustomersOffers = db.CustomersOffers.Where(x => x.RegId == regId).ToList();
             using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
             {
                 foreach (var promo in UserSelectedPromos)
                 {
-                    PromoCode promoDetails = AvPromoCode.FirstOrDefault(x => x.ID == promo.PromoCodeID);
+                    PromoCode promoDetails = db.PromoCode.FirstOrDefault(x => x.ID == promo.PromoCodeID);
                     if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0)
                     {
                         if (lstCustomersOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode))
@@ -7124,7 +7260,79 @@ namespace LP.WSC.Micro.ExternalApis
             }
 
         }
+        public List<BookedNumber> GetMainUserBookedNumbers(string Email, out int result)
+        {
+            List<Booked_Numbers> numbers = new List<Booked_Numbers>();
+            List<Access> accesses = new List<Access>();
+            result = 0;
+            using (WSCEntities context = new WSCEntities())
+            {
+                var UserReg = context.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
+                if (UserReg == null)
+                {
+                    return new List<BookedNumber>();
+                }
 
+                numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
+                accesses = context.Access.Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now) && x.AccessTypeID == 1).ToList();
+                List<BookedNumber> response = new List<BookedNumber>();
+                foreach (var number in numbers)
+                {
+                    string reservationDate = string.Empty;
+                    reservationDate = number.ReservationTime.ToWSCFormat();
+                    LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
+                    BookedNumber bookedNumber = new BookedNumber()
+                    {
+                        MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
+                        BookingCode = number.NumberBookingCode,
+                        ExpiryDate = number.BookingExpiryDate.ToWSCFormat(),
+                        ReservationDate = reservationDate,
+                        StatusDesc = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
+                        StatusID = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
+                        PromoCode = number?.PromoCode?.Code,
+                        Email = UserReg.Email,
+                        CRMAccountNo = number.CRMAccountID,
+                        ProductCode = number.ProductCode,
+                        IsPrimary = number.IsPrimary,
+                        PaymentTransactionID = number.ServicePayment?.PAYID,
+                        TagName = number.TagName,
+                        IsDealerReg = number.IsDealerReg,
+                        PromotedESIM = true
+                    };
+                    response.Add(bookedNumber);
+                }
+                foreach (var access in accesses)
+                {
+                    LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), access.Booked_Numbers.ReservationStatus.ToString());
+                    string reservationDate = string.Empty;
+                    reservationDate = access.Booked_Numbers.ReservationTime.ToWSCFormat();
+
+                    BookedNumber bookedNumber = new BookedNumber()
+                    {
+                        MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
+                        BookingCode = access.Booked_Numbers.NumberBookingCode,
+                        ExpiryDate = access.Booked_Numbers.BookingExpiryDate.ToWSCFormat(),
+                        ReservationDate = reservationDate,
+                        StatusDesc = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
+                        StatusID = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
+                        PromoCode = access.Booked_Numbers?.PromoCode?.Code,
+                        Email = access.Booked_Numbers.Registration.Email,
+                        CRMAccountNo = access.Booked_Numbers.CRMAccountID?.ToString(),
+                        ProductCode = access.Booked_Numbers.ProductCode,
+                        PaymentTransactionID = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.ServicePayment?.PAYID : "",
+                        TopupAmount = 0,
+                        IsPrimary = false,
+                        TagName = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.TagName : "",
+                        PromotedESIM = true
+                    };
+                    response.Add(bookedNumber);
+                }
+
+                result = 0;
+                return response;
+            }
+
+        }
     }
 }
 

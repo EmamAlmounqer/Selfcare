@@ -29,8 +29,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
             var outParam = new Dictionary<string, object>();
             GetPreDefinedBundlesByProductCodeV3Response getPreDefinedBundlesResponse = new GetPreDefinedBundlesByProductCodeV3Response();
             WebAPIResponse faildresponse;
-            using (Audit audit = new Audit(param, () => getPreDefinedBundlesResponse))
-            {
+            //using (Audit audit = new Audit(param, () => getPreDefinedBundlesResponse))
+            //{
                 try
                 {
                     using (GetPreDefinedBundleOperation getPreDefinedBundleOperation = new GetPreDefinedBundleOperation())
@@ -201,7 +201,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
                         #endregion
                         // getPreDefinedBundlesResponse.Response.Code = 8;
                         outParam.Add("getPreDefinedBundlesResponse", getPreDefinedBundlesResponse);
-                        audit.NotifyOutputParameters(outParam, "", "GetPreDefinedBundlesByProductCodeV3");
+                     //   audit.NotifyOutputParameters(outParam, "", "GetPreDefinedBundlesByProductCodeV3");
                         //return getPreDefinedBundlesResponse;
                     }
                 }
@@ -235,7 +235,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
 
                 catch (Exception ex)
                 {
-                    audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+                   // audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     getPreDefinedBundlesResponse.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
@@ -251,7 +251,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
                     return getPreDefinedBundlesResponse;
                 }
 
-            }
+           // }
         }
 
         [Route("UpsellingPlan")]

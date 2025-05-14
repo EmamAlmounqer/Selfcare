@@ -66,7 +66,7 @@ namespace LP.StoreFront.Core.DataContract
         [OperationContract]
         LookupsReponse GetLookups(int brandId);
         [OperationContract]
-        StoreFrontTreeResponse GetStoreFrontTree(int brandId);
+        StoreFrontTreeResponse GetStoreFrontTree(int brandId, string codes, int? visibilityType, string TypeCodes, bool displayToNonLoggedInUsers);
         [OperationContract]
         GetChangePlanCardsResponse GetChangePlanCards(int brandId);
         [OperationContract]
@@ -78,7 +78,7 @@ namespace LP.StoreFront.Core.DataContract
         [OperationContract]
         GetVanityDetailsResponse GetVanityDetails();
         [OperationContract]
-        GetSubCategoryByIdResponse GetSubCategoryById(int id);
+        GetSubCategoryByIdResponse GetSubCategoryById(int id, string codes, int? visibilityType);
         [OperationContract]
         GetCardShapesResponse GetCardShapes(int brandId);
         [OperationContract]
@@ -89,6 +89,11 @@ namespace LP.StoreFront.Core.DataContract
         GetAttachedListByIdResponse GetAttachedMainBySubId(int id);
         [OperationContract]
         GetChannelsResponse GetChannels(int brandId);
-      
+        [OperationContract]
+        GetPrepaidPlanCardsResponse GetPrepaidPlans(int brandId, string codes);
+        [OperationContract]
+        EligibleProductCodesResponse EligibleProductCodes(int code);
+        [OperationContract]
+        GetPostpaidPlanCardsResponse GetPostpaidPlans(int brandId, string codes);
     }
 }

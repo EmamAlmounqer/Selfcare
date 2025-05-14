@@ -137,5 +137,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         DeepLinkingGeneratorByIdResponse DeepLinkingGeneratorForSupportTool(string screenName, string operationType, List<@params> Param);
         [OperationContract]
         VanityDetailListResponse GetVanityDetails();
+        [OperationContract]
+        DenominationsResponse GetDenominations(string brand);
     }
 }

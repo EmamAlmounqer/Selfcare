@@ -42,6 +42,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
         private string REJECTED_DUE_TO_BLACK_OUT = CallDeliveryAPIs.DeliverBookingStatus.REJECTED_DUE_TO_BLACK_OUT.ToString().ToLower();
         private string REJECTED_DUE_TO_NO_DRIVERS = CallDeliveryAPIs.DeliverBookingStatus.REJECTED_DUE_TO_NO_DRIVERS.ToString().ToLower();
 
+        private static bool _disableSimDelivery = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["DisableSIMDelivery"] ?? "False");
 
         public GetnearestdriverfordelivernowResponse GetETAforDeliverSIMNow(double longitude, double latitude, int RegId, out string responsecode)
         {
@@ -140,7 +141,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                     AbsherDetails AbsherDetail = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid && x.ExpiryTime > DateTime.Now);
                     bool haveActiveBookedNumber = db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.IsPrimary);
 
-                    GetDeliveryTripTrackingResponse GetDeliverSIMTripTrackingobj = new GetDeliveryTripTrackingResponse() { ETA = -1, Latitude = Convert.ToDouble(deliveryRequest?.Latitude), Longitude = Convert.ToDouble(deliveryRequest?.Longitude), Status = UIRequestStatus.NoDeliveryFound.ToString(), DisableCancelDelivery = false };
+                    GetDeliveryTripTrackingResponse GetDeliverSIMTripTrackingobj = new GetDeliveryTripTrackingResponse() { ETA = -1, Latitude = Convert.ToDouble(deliveryRequest?.Latitude), Longitude = Convert.ToDouble(deliveryRequest?.Longitude), Status = UIRequestStatus.NoDeliveryFound.ToString(), DisableCancelDelivery = _disableSimDelivery };
                     TimeSpan TimeOfDay = DateTime.Now.TimeOfDay;
                     List<Courier> lstCourier = db.Courier.Where(p => p.IsEnabled && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= TimeOfDay && x.WorkingEndTime >= TimeOfDay))).ToList();
                     lstCourier.Add(new Courier() { ID = 3, Name = "STC", ArabicName = "ستسي", Prioirty = 3, WorkingEndTime = TimeSpan.Parse("022:00"), WorkingStartTime = TimeSpan.Parse("08:00"), IsEnabled = true, NumberOfRetries = 5, CourierWorkingTime = new List<CourierWorkingTime>() { new CourierWorkingTime() { Id = 11, CourierId = 3, WorkingStartTime = TimeSpan.Parse("10:00"), WorkingEndTime = TimeSpan.Parse("23:59") } } });
@@ -291,7 +292,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             Latitude = TrackInformationResponseobj.driver_location_details.latitude,
                             Longitude = TrackInformationResponseobj.driver_location_details.longitude,
                             Status = TrackInformationResponseobj.status,
-                            DisableCancelDelivery = false
+                            DisableCancelDelivery = _disableSimDelivery
 
                         };
 
@@ -377,15 +378,15 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         //}
                         else
                         {
-                            if(deliveryRequest.DeliveryStatusId== (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery)
+                            if (deliveryRequest.DeliveryStatusId == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery)
                                 GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.AssigningDriver.ToString();
                             else
                             {
                                 GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.DeliveryInProgress.ToString();
                             }
-                            
 
-                            if ((deliveryRequest.CourierID == (int)CourierType.Careem && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == TRIP_STARTED)) || (deliveryRequest.CourierID == (int)CourierType.Carry && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == DRIVER_HERE)))
+
+                            if ((deliveryRequest.CourierID == (int)CourierType.STC && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == TRIP_STARTED)) || (deliveryRequest.CourierID == (int)CourierType.Carry && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == DRIVER_HERE)))
                             {
                                 GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.DriverArrived.ToString();
                                 // notification.CallNotification("CheckStatus", Email, new PostEventData(), "DeliveryDriverArrived").GetAwaiter().GetResult();
@@ -899,6 +900,65 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                 }
 
             }
+        }
+
+        public GetPendingDeliveryResponse GetPendingDeliveryReuest(int RegId)
+        {
+            GetPendingDeliveryResponse response = new GetPendingDeliveryResponse();
+            DeliveryCommunicator.ProductsResponse ProductsResponseobj = new DeliveryCommunicator.ProductsResponse();
+            DeliveryCommunicator.TimeResponse TimeResponseobj = new DeliveryCommunicator.TimeResponse();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var request = db.DeliveryRequest.Where(x => x.RegID == RegId && 
+                (x.IsSimAttached.HasValue && x.IsSimAttached ==true && 
+                (x.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial
+                || x.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery
+                || x.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed) &&
+                //( x.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery
+                //)
+                x.CustomerCancelationTime == null 
+                )
+                ||
+                 (x.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial
+                || x.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery
+                || x.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed) &&
+                x.CustomerCancelationTime == null
+                
+                ).FirstOrDefault();
+
+                if (request != null)
+                {
+                    response.DeliveryRequestId = request.ID;
+                    response.DeliveryBookingId = request.CareemBookingID;
+                }
+            }
+
+
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+
+        public EndDeliveryResponse EndDeliveryReuest(int bookingId)
+        {
+            EndDeliveryResponse response = new EndDeliveryResponse();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var request = db.DeliveryRequest.Where(x => x.CareemBookingID == bookingId.ToString()).FirstOrDefault();
+                if (request != null)
+                {
+                    request.IsSimAttached = true;
+                    db.SaveChanges();
+                }
+                else
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.Bookingdoesnotexist].Result;
+                    return response;
+                }
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
         }
     }
 }

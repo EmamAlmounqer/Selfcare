@@ -20,7 +20,6 @@ namespace LP.WSC.Micro.ExternalApis
     {
         private static string _autoRechargeServiceURL = ConfigurationManager.AppSettings["AutoRechargeServiceURL"];
 
-
         /// <summary>
         /// if the email already registered
         /// </summary>
@@ -1808,99 +1807,99 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public UsageHistoryResponse GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate)
-        {
-            var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "msisdn", msisdn }, { "fromDate", fromDate }, { "toDate", toDate } };
-            UsageHistoryResponse returnParam = new UsageHistoryResponse();
-            using (Audit audit = new Audit(param, () => returnParam))
-            {
-                try
-                {
-                    ExternalApisOperation opration = new ExternalApisOperation();
-                    outParam.Add("returnParam", returnParam);
-                    returnParam = opration.GetUsageHistorySummary(msisdn, fromDate, toDate);
-                    audit.NotifyOutputParameters(outParam, "", "GetUsageHistorySummary");
-                    return returnParam;
-                }
-                catch (FaultException ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    return returnParam;
-                }
-                catch (SessionTimeOutException stoe)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    return returnParam;
-                }
-                catch (UnAuthorizedException e)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(e, null);
-                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    return returnParam;
-                }
-                catch (LoginIdExpireException)
-                {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    return returnParam;
-                }
-                catch (Exception ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    return returnParam;
-                }
-            }
-        }
+        //public UsageHistoryResponse GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate)
+        //{
+        //    var outParam = new Dictionary<string, object>();
+        //    var param = new Dictionary<string, object> { { "msisdn", msisdn }, { "fromDate", fromDate }, { "toDate", toDate } };
+        //    UsageHistoryResponse returnParam = new UsageHistoryResponse();
+        //    using (Audit audit = new Audit(param, () => returnParam))
+        //    {
+        //        try
+        //        {
+        //            ExternalApisOperation opration = new ExternalApisOperation();
+        //            outParam.Add("returnParam", returnParam);
+        //            returnParam = opration.GetUsageHistorySummary(msisdn, fromDate, toDate);
+        //            audit.NotifyOutputParameters(outParam, "", "GetUsageHistorySummary");
+        //            return returnParam;
+        //        }
+        //        catch (FaultException ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+        //            return returnParam;
+        //        }
+        //        catch (SessionTimeOutException stoe)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+        //            return returnParam;
+        //        }
+        //        catch (UnAuthorizedException e)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(e, null);
+        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+        //            return returnParam;
+        //        }
+        //        catch (LoginIdExpireException)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+        //            return returnParam;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+        //            return returnParam;
+        //        }
+        //    }
+        //}
 
-        public UsageHistoryResponse GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate)
-        {
-            var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "msisdn", msisdn }, { "fromDate", fromDate }, { "toDate", toDate } };
-            UsageHistoryResponse returnParam = new UsageHistoryResponse();
-            using (Audit audit = new Audit(param, () => returnParam))
-            {
-                try
-                {
-                    ExternalApisOperation opration = new ExternalApisOperation();
-                    outParam.Add("returnParam", returnParam);
-                    returnParam = opration.GetUsageHistorySummaryForPayAsYouGo(msisdn, fromDate, toDate);
-                    audit.NotifyOutputParameters(outParam, "", "GetUsageHistorySummaryForPayAsYouGo");
-                    return returnParam;
-                }
-                catch (FaultException ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    return returnParam;
-                }
-                catch (SessionTimeOutException stoe)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    return returnParam;
-                }
-                catch (UnAuthorizedException e)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(e, null);
-                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    return returnParam;
-                }
-                catch (LoginIdExpireException)
-                {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    return returnParam;
-                }
-                catch (Exception ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    return returnParam;
-                }
-            }
-        }
+        //public UsageHistoryResponse GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate)
+        //{
+        //    var outParam = new Dictionary<string, object>();
+        //    var param = new Dictionary<string, object> { { "msisdn", msisdn }, { "fromDate", fromDate }, { "toDate", toDate } };
+        //    UsageHistoryResponse returnParam = new UsageHistoryResponse();
+        //    using (Audit audit = new Audit(param, () => returnParam))
+        //    {
+        //        try
+        //        {
+        //            ExternalApisOperation opration = new ExternalApisOperation();
+        //            outParam.Add("returnParam", returnParam);
+        //            returnParam = opration.GetUsageHistorySummaryForPayAsYouGo(msisdn, fromDate, toDate);
+        //            audit.NotifyOutputParameters(outParam, "", "GetUsageHistorySummaryForPayAsYouGo");
+        //            return returnParam;
+        //        }
+        //        catch (FaultException ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+        //            return returnParam;
+        //        }
+        //        catch (SessionTimeOutException stoe)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+        //            return returnParam;
+        //        }
+        //        catch (UnAuthorizedException e)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(e, null);
+        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+        //            return returnParam;
+        //        }
+        //        catch (LoginIdExpireException)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+        //            return returnParam;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+        //            return returnParam;
+        //        }
+        //    }
+        //}
 
         public PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate)
         {
@@ -4755,7 +4754,7 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public  GetCustomerContactNumberResponse GetCustomerContactNumber(string MSISDN)
+        public GetCustomerContactNumberResponse GetCustomerContactNumber(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
@@ -4859,6 +4858,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
+
         public VanityDetailListResponse GetVanityDetails()
         {
             var outParam = new Dictionary<string, object>();
@@ -4907,5 +4907,153 @@ namespace LP.WSC.Micro.ExternalApis
 
             }
         }
+        public DenominationsResponse GetDenominations(string brand)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
+            DenominationsResponse returnParam = new DenominationsResponse();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    ExternalApisOperation opration = new ExternalApisOperation();
+                    outParam.Add("returnParam", returnParam);
+                    returnParam = opration.GetDenominations(brand);
+                    audit.NotifyOutputParameters(outParam, "", "GetDenominations");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+
+            }
+        }
+
+        public IsprimaryResult IsPrimary(string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
+            IsprimaryResult returnParam = new IsprimaryResult();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    ExternalApisOperation opration = new ExternalApisOperation();
+                    outParam.Add("returnParam", returnParam);
+                    returnParam = opration.IsPrimary(MSISDN);
+                    audit.NotifyOutputParameters(outParam, "", "IsPrimary");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+
+            }
+        }
+
+        public GetReservedNumberByCivilIDResponse GetReservedNumbersByCivilID(string CivilID)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
+            GetReservedNumberByCivilIDResponse returnParam = new GetReservedNumberByCivilIDResponse();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    ExternalApisOperation opration = new ExternalApisOperation();
+                    returnParam = opration.GetReservedNumbersByCivilID(CivilID);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "GetReservedNumbersByCivilID");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+
+            }
+        }
+
+
     }
 }

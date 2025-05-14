@@ -25,8 +25,8 @@ namespace StoreFront.DataAccess
         public int ItemId { get; set; }
         public bool IsDeleted { get; set; }
     
-        public virtual ICollection<CardDetails> CardDetails { get; set; }
         public virtual TreeItems TreeItems { get; set; }
+        public virtual ICollection<CardDetails> CardDetails { get; set; }
         public virtual ICollection<SubCategories> SubCategories { get; set; }
     }
 }

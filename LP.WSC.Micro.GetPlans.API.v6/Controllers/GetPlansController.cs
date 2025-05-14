@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
                         returnParam = opration.GetCurrentPlans(MSISDN, IncludeExpiredPromo, isIncludePromotion ?? false);
-                     outParam.Add("returnParam", returnParam);
+                        outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCurrentPlansv4");
                         // return returnParam;
                     }
@@ -1003,7 +1003,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
         }
 
         #region API Validation MSG
-      
+
         #endregion
         [Route("AvailablePacks")]
         [HttpGet]
@@ -1321,7 +1321,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
 
         [Route("SwitchContentService")]
         [HttpPost]
-        public SwitchContentServiceResponse SwitchContentService(int fromServiseId, int ToServiseId,string PromotionCode, string MSISDN)
+        public SwitchContentServiceResponse SwitchContentService(int fromServiseId, int ToServiseId, string PromotionCode, string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "fromServiseId", fromServiseId }, { "ToServiseId", ToServiseId }, { "MSISDN", MSISDN } };
@@ -1333,7 +1333,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.SwitchContentService(fromServiseId, ToServiseId,PromotionCode, MSISDN);
+                        returnParam = opration.SwitchContentService(fromServiseId, ToServiseId, PromotionCode, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SwitchContentService");
                     }
@@ -1391,14 +1391,14 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 }
             }
         }
-        
+
         [Route("AvaliableContentServices")]
         [HttpGet]
         public AvaliableContentServicesResponse AvaliableContentServicesToSwitch(string MSISDN, string selectedSubscriptionTypeIDs = "")
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } , { "selectedSubscriptionTypeIDs", selectedSubscriptionTypeIDs } };
-          
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "selectedSubscriptionTypeIDs", selectedSubscriptionTypeIDs } };
+
             AvaliableContentServicesResponse returnParam = new AvaliableContentServicesResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -1467,6 +1467,8 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 }
             }
         }
+
+
         #region API Validation MSG
         [APIResponse(-7129, "No Promo Code Set For User.")]
         [APIResponse(-7131, "Promo Code not valid anymore.")]
@@ -1553,6 +1555,61 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 }
             }
         }
+
+        [Route("CheckLineValidityEligibility")]
+        [HttpGet]
+        public EvaluateContentServicesResponse CheckLineValidityEligibility(string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+            EvaluateContentServicesResponse returnParam = new EvaluateContentServicesResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (GetPlansOperation opration = new GetPlansOperation())
+                    {
+                        returnParam = opration.IsEligibleForLineValidity(MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "CheckLineValidityEligibility");
+                    }
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
     }
 }
 

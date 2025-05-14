@@ -1,4 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
+<<<<<<< HEAD
+<configurationSnapshot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:schemas-microsoft-com:xml-wcfconfigurationsnapshot">
+  <behaviors />
+  <bindings>
+    <binding digest="System.ServiceModel.Configuration.BasicHttpBindingElement, System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089:&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Data name=&quot;BasicHttpBinding_IPromotionService&quot; /&gt;" bindingType="basicHttpBinding" name="BasicHttpBinding_IPromotionService" />
+  </bindings>
+  <endpoints>
+    <endpoint normalizedDigest="&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Data address=&quot;http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc&quot; binding=&quot;basicHttpBinding&quot; bindingConfiguration=&quot;BasicHttpBinding_IPromotionService&quot; contract=&quot;PromotionService.IPromotionService&quot; name=&quot;BasicHttpBinding_IPromotionService&quot; /&gt;" digest="&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Data address=&quot;http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc&quot; binding=&quot;basicHttpBinding&quot; bindingConfiguration=&quot;BasicHttpBinding_IPromotionService&quot; contract=&quot;PromotionService.IPromotionService&quot; name=&quot;BasicHttpBinding_IPromotionService&quot; /&gt;" contractName="PromotionService.IPromotionService" name="BasicHttpBinding_IPromotionService" />
+=======
 <configurationSnapshot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="urn:schemas-microsoft-com:xml-wcfconfigurationsnapshot">
   <behaviors />
   <bindings>
@@ -8,5 +17,6 @@
   <endpoints>
     <endpoint normalizedDigest="&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Data address=&quot;http://10.7.224.53/Virgin.SRE.Services/PromotionService.svc&quot; binding=&quot;basicHttpBinding&quot; bindingConfiguration=&quot;BasicHttpBinding_IPromotionService&quot; contract=&quot;PromotionService.IPromotionService&quot; name=&quot;BasicHttpBinding_IPromotionService&quot; /&gt;" digest="&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Data address=&quot;http://10.7.224.53/Virgin.SRE.Services/PromotionService.svc&quot; binding=&quot;basicHttpBinding&quot; bindingConfiguration=&quot;BasicHttpBinding_IPromotionService&quot; contract=&quot;PromotionService.IPromotionService&quot; name=&quot;BasicHttpBinding_IPromotionService&quot; /&gt;" contractName="PromotionService.IPromotionService" name="BasicHttpBinding_IPromotionService" />
     <endpoint normalizedDigest="&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Data address=&quot;https://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc&quot; binding=&quot;basicHttpBinding&quot; bindingConfiguration=&quot;BasicHttpsBinding_IPromotionService&quot; contract=&quot;PromotionService.IPromotionService&quot; name=&quot;BasicHttpsBinding_IPromotionService&quot; /&gt;" digest="&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Data address=&quot;https://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc&quot; binding=&quot;basicHttpBinding&quot; bindingConfiguration=&quot;BasicHttpsBinding_IPromotionService&quot; contract=&quot;PromotionService.IPromotionService&quot; name=&quot;BasicHttpsBinding_IPromotionService&quot; /&gt;" contractName="PromotionService.IPromotionService" name="BasicHttpsBinding_IPromotionService" />
+>>>>>>> OldMaster
   </endpoints>
 </configurationSnapshot>

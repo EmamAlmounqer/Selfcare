@@ -17,6 +17,7 @@ namespace StoreFront.DataAccess
         public MainCategories()
         {
             this.SubCategoryOrdering = new HashSet<SubCategoryOrdering>();
+            this.MainCategoryVisibilityByType = new HashSet<MainCategoryVisibilityByType>();
         }
     
         public int Id { get; set; }
@@ -29,8 +30,10 @@ namespace StoreFront.DataAccess
         public Nullable<System.DateTime> DeletionDate { get; set; }
         public int Order { get; set; }
         public string DeepLink { get; set; }
+        public bool DisplayForNONLoggedInUsers { get; set; }
     
         public virtual Brands Brands { get; set; }
         public virtual ICollection<SubCategoryOrdering> SubCategoryOrdering { get; set; }
+        public virtual ICollection<MainCategoryVisibilityByType> MainCategoryVisibilityByType { get; set; }
     }
 }

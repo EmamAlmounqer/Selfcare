@@ -23,9 +23,9 @@ namespace VMKSAWSCWindowsHost
 
 
             //   #else
-            //WSCWebAPI myServ = new WSCWebAPI();
-            //myServ.start();
-            //while (true) { }
+            WSCWebAPI myServ = new WSCWebAPI();
+            myServ.start();
+            while (true) { }
 
 
             //#endif

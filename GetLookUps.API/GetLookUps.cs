@@ -1,5 +1,6 @@
 ﻿using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.GetLookUps;
 using System;
@@ -22,7 +23,8 @@ namespace LP.WSC.Micro.GetLookUps.API
 
             using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
             {
-                Countries = client.GetCountries(null);
+                
+                Countries = client.GetCountries(null,null);
                 GetCountry result = new GetCountry();
                 List<GetCountry> Countrydata = new List<GetCountry>();
 
@@ -132,7 +134,8 @@ namespace LP.WSC.Micro.GetLookUps.API
             List<Core.ExternalProductAPIs.Zone> zones = new List<Core.ExternalProductAPIs.Zone>();
             using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
             {
-                zones = client.GetZones(null);
+
+                zones = client.GetZones(null, null);
                 if (string.IsNullOrEmpty(zoneIds))
                 {
                     zoneIds = "2"; // GCC

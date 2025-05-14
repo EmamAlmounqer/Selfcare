@@ -81,4 +81,12 @@ namespace LP.WSC.Micro.DataContract.Ads
     }
 
 
+    [DataContract]
+    [Serializable]
+    public class GetTWTBannerRequest
+    {
+        public string msisdn { get; set; }
+        public string transactionID { get; set; }
+        public string transactionTimestamp { get; set; }
+    }
 }

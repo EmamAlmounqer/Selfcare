@@ -55,6 +55,9 @@
     <Reference Include="EntityFramework.SqlServer">
       <HintPath>..\LP.WSC.Micro.GetUsageHistory.V2.API\bin\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
+    <Reference Include="LP.WSC.DataAccess">
+      <HintPath>..\..\..\..\Documents\New folder\LP.WSC.DataAccess.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.AI.Web">
       <HintPath>..\LP.WSC.Micro.Login.API\bin\Microsoft.AI.Web.dll</HintPath>
     </Reference>
@@ -63,7 +66,7 @@
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
     </Reference>
     <Reference Include="RestSharp">
-      <HintPath>..\LP.WSC.Micro.Login.API\bin\RestSharp.dll</HintPath>
+      <HintPath>..\..\..\..\Documents\New folder\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core">
       <HintPath>..\LP.WSC.Micro.WebComplaints.API\bin\Swashbuckle.Core.dll</HintPath>
@@ -174,6 +177,11 @@
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.Family.DataContract\LP.WSC.Micro.Family.DataContract.csproj">
       <Project>{e3fc806e-c05b-47e5-b244-d049c8e4c73e}</Project>

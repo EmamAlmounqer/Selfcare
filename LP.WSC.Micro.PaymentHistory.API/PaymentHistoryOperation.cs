@@ -25,6 +25,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
     {
         private const string DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
         private static string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private int GetFromDateBefore = int.Parse(System.Configuration.ConfigurationManager.AppSettings["GetFromDateBefore"]??"0");
 
         public GetSpendingTransactionResponse GetSpendingTransactions(string fromDate, string toDate, string MSISDN)
         {
@@ -46,7 +47,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
             //Response = PaymentHistoryObj.GetSpendingTransactions(fromDate, toDate, MSISDN);
             foreach (DataContract.PaymentHistoryV2.PaymentTransactions trans in transactions.PaymentTransaction)
             {
-                if (trans.Amount < 0)
+                if (trans.Amount > 0)
                 {
                     Response.SpendingTransactions.Add(new DataContract.PaymentHistoryV2.GetSpendingTransactions { Amount = trans.Amount * -1, SpendingEventDatetime = trans.Datetime, SpendingEventType = trans.ServiceType });
                 }
@@ -123,7 +124,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                 if (NobillResult == 0)
                 {
                     string accountNumber = subscribtionDetails.account_number;
-                    ActivationService.GetClient Client = new ActivationService.GetClient();
+                    ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
                     try
                     {
                         if (Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableActivationServiceCredentials")))
@@ -134,8 +135,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                             Client.ClientCredentials.UserName.Password = _activationPassword;
                         }
 
-                        var ActivationDate = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
-                        UserActivationDateTime = ActivationDate.ActivationDate;
+                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
 
                         ////-------------------------------------------------- Get The Change Owner Date if it exist -----------------------
                         //ChangeOwnerHistory ChangeOwnerHistoryDetails = db.ChangeOwnerHistory.FirstOrDefault(x => x.MSISDN == MSISDN);
@@ -176,6 +176,15 @@ namespace LP.WSC.Micro.PaymentHistory.API
             if (FromDate < UserActivationDateTime)
             {
                 FromDate = UserActivationDateTime;
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var servicePayment = db.ServicePayment.Where(x => x.RegId == regId && x.IsConfirmed == true).OrderBy(x => x.ID).FirstOrDefault();
+                    if (servicePayment != null && servicePayment.CreationDate < UserActivationDateTime)
+                    {
+                        FromDate = servicePayment.CreationDate.AddMinutes(GetFromDateBefore!=0? (GetFromDateBefore * -1) :0);
+                    }
+                }
+
             }
             double TotalAmount = 0;
             List<int> creditCardIDs = new List<int>();
@@ -214,8 +223,40 @@ namespace LP.WSC.Micro.PaymentHistory.API
             //#endregion Recharges History
 
             #region Payment History
+            List<Core.wsPaymentGateWay.PaymentTransaction> paymentTransactions = new List<Core.wsPaymentGateWay.PaymentTransaction>();
+            CustomerMigrationDetails customerMigrationDetails = new CustomerMigrationDetails();
+            using (WSCEntities db = new WSCEntities())
+            {
+                customerMigrationDetails = db.CustomerMigrationDetails.FirstOrDefault(x => x.RegId == number.RegId && x.MSISDN == number.BookedNumber);
+            }
+            if (customerMigrationDetails != null)
+            {
+                string AccountID = number.CRMAccountID ?? user.AccountNumber;
+                if (!string.IsNullOrEmpty(customerMigrationDetails.PreviousCRMAccountID))
+                {
+                    AccountID = customerMigrationDetails.PreviousCRMAccountID;
+                }
 
-            foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistoryWithDetails(creditCardIDs, number.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
+                var oldAccount = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(AccountID, FromDate, ToDate).ToList();
+                if (oldAccount != null && oldAccount.Count > 0)
+                {
+                    paymentTransactions.AddRange(oldAccount);
+                }
+                if (!string.IsNullOrEmpty(customerMigrationDetails.NewCRMAccountID) && customerMigrationDetails.NewCRMAccountID != AccountID)
+                {
+                    var newAccount = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(customerMigrationDetails.NewCRMAccountID, FromDate, ToDate).ToList();
+                    if (newAccount != null && newAccount.Count > 0)
+                    {
+                        paymentTransactions.AddRange(newAccount);
+                    }
+                }
+
+            }
+            else
+            {
+                paymentTransactions = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(/*creditCardIDs, */number.CRMAccountID ?? user.AccountNumber, FromDate, ToDate).ToList();
+            }
+            foreach (Core.wsPaymentGateWay.PaymentTransaction item in paymentTransactions)
             {
 
                 if (Convert.ToDouble(item.Amount) > 0)
@@ -259,13 +300,15 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         {
                             if (detail.Amount != 0)
                             {
+                                decimal decimalAmount = detail.Amount / (decimal)(10 + Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["VAT"])) * 10;
+
                                 transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
                                 transaction.Datetime = Convert.ToDateTime(item.TransactionDateTime).ToWSCFormat();
-                                transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                transaction.Amount = Convert.ToDouble(decimalAmount);
                                 transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                                 transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
                                 transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
-                                TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                TotalAmount += Convert.ToDouble(decimalAmount);
                                 transaction.ServiceTypeDetails = null;
 
                                 if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
@@ -278,16 +321,18 @@ namespace LP.WSC.Micro.PaymentHistory.API
                             {
                                 if (detail.Amount != 0 && !(detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE && parentNumber != null))
                                 {
+                                    decimal decimalAmount = detail.Amount / (decimal)(10 + Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["VAT"])) * 10;
+
                                     transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
                                     transaction.Datetime = Convert.ToDateTime(item.TransactionDateTime).ToWSCFormat();
-                                    transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                    transaction.Amount = Convert.ToDouble(decimalAmount);
                                     transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                                     if (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE)
                                         transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
                                     else
                                         transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
                                     transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
-                                    TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                    TotalAmount += Convert.ToDouble(decimalAmount);
                                     transaction.ServiceTypeDetails = null;
 
                                     if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
@@ -303,7 +348,40 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
             if (parentNumber != null)
             {
-                foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistoryWithDetails(parentcreditCardIDs, parentNumber.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
+                List<Core.wsPaymentGateWay.PaymentTransaction> parentPaymentTransactions = new List<Core.wsPaymentGateWay.PaymentTransaction>();
+                CustomerMigrationDetails ParentcustomerMigrationDetails = new CustomerMigrationDetails();
+                using (WSCEntities db = new WSCEntities())
+                {
+                    ParentcustomerMigrationDetails = db.CustomerMigrationDetails.FirstOrDefault(x => x.MSISDN == parentNumber.BookedNumber);
+                }
+                if (ParentcustomerMigrationDetails != null)
+                {
+                    string AccountID = parentNumber.CRMAccountID ?? user.AccountNumber;
+                    if (!string.IsNullOrEmpty(ParentcustomerMigrationDetails.PreviousCRMAccountID))
+                    {
+                        AccountID = ParentcustomerMigrationDetails.PreviousCRMAccountID;
+                    }
+
+                    var oldAccount = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(AccountID, FromDate, ToDate).ToList();
+                    if (oldAccount != null && oldAccount.Count > 0)
+                    {
+                        parentPaymentTransactions.AddRange(oldAccount);
+                    }
+                    if (!string.IsNullOrEmpty(ParentcustomerMigrationDetails.NewCRMAccountID) && ParentcustomerMigrationDetails.NewCRMAccountID != AccountID)
+                    {
+                        var newAccount = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(ParentcustomerMigrationDetails.NewCRMAccountID, FromDate, ToDate).ToList();
+                        if (newAccount != null && newAccount.Count > 0)
+                        {
+                            parentPaymentTransactions.AddRange(newAccount);
+                        }
+                    }
+
+                }
+                else
+                {
+                    parentPaymentTransactions = PaymentHistoryObj.GetPaymentTransactionsAllStatusesWithDetailsByUID(/*creditCardIDs, */parentNumber.CRMAccountID ?? user.AccountNumber, FromDate, ToDate).ToList();
+                }
+                foreach (Core.wsPaymentGateWay.PaymentTransaction item in parentPaymentTransactions)
                 {
 
 
@@ -322,11 +400,13 @@ namespace LP.WSC.Micro.PaymentHistory.API
                             {
                                 if (detail.Amount != 0)
                                 {
-                                    transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                    decimal decimalAmount = detail.Amount / (decimal)(10 + Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["VAT"])) * 10;
+
+                                    transaction.Amount = Convert.ToDouble(decimalAmount);
                                     transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
                                     transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
                                     transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)ePaymentGatewayMethodServiceType.FAMILY_ALLOWANCE);
-                                    TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
+                                    TotalAmount += Convert.ToDouble(decimalAmount);
                                     transaction.ServiceTypeDetails = null;
 
                                     if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)

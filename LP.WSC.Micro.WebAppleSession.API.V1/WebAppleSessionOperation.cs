@@ -1,30 +1,12 @@
-﻿using LP.WSC.Core.CRMIntegration;
-using LP.WSC.Core.General;
-using LP.WSC.Core.POPlanServices;
-using LP.WSC.Core.SecurityManagement;
-using LP.WSC.Core.SessionsManagement;
-using LP.WSC.Core.Utilites;
-using LP.WSC.DataAccess;
+﻿using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContact.WebAppleSession;
-using Newtonsoft.Json;
-using RestSharp;
 using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.Configuration;
 using System.IO;
-using System.Linq;
 using System.Net;
-using System.Net.Http;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
-using System.Threading.Tasks;
-using System.Web.Helpers;
-using System.Web.Hosting;
 using System.Web.Script.Serialization;
-using System.Xml;
-using System.Xml.Serialization;
-using static LP.WSC.Core.CRMIntegration.CRMEnums;
 
 namespace LP.WSC.Micro.WebAppleSession.API.V1
 {

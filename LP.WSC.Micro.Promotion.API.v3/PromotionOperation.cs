@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
 
         private Promotion PromotionObj = new Promotion();
 
-        public List<ValidatePromoCodeV5> ValidatePromoCode(out ResponseResult ListResult, string MSISDN = null, string promoCode = null)
+        public List<ValidatePromoCodeV5> ValidatePromoCode(out ResponseResult ListResult, bool Is5G, string MSISDN = null, string promoCode = null )
         {
             List<ValidatePromoCodeV5> Response = new List<ValidatePromoCodeV5>();
             Promotion promotion = new Promotion();
@@ -45,7 +45,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                     MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                 }
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                Response = promotion.ValidatePromoCode(MSISDN, promoCode, RegID, out responseCode);
+                Response = promotion.ValidatePromoCode(Is5G, MSISDN, promoCode, RegID, out responseCode);
                 ListResult = (new ValidationMsg())[responseCode].Result;
                 return Response;
             }

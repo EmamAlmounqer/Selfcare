@@ -307,5 +307,52 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
             }
         }
 
+
+        public GetPendingDeliveryResponse GetPendingDeliveryRequest()
+        {
+            GetPendingDeliveryResponse Response = new GetPendingDeliveryResponse();
+            DeliveryInformation DeliveryInformationobj = new DeliveryInformation();
+
+            string Email = null;
+            string responseCode;
+            int regId;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+
+            Response = DeliveryInformationobj.GetPendingDeliveryReuest(regId);
+          return Response;
+        }
+
+        public EndDeliveryResponse EndDelivery(int bookingId)
+        {
+            EndDeliveryResponse Response = new EndDeliveryResponse();
+            DeliveryInformation DeliveryInformationobj = new DeliveryInformation();
+
+            string Email = null;
+            string responseCode;
+            int regId = -1;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+
+            Response = DeliveryInformationobj.EndDeliveryReuest(bookingId);
+            return Response;
+        }
+
     }
 }

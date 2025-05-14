@@ -7,8 +7,11 @@ using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.QuickTopUp;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using Newtonsoft.Json;
+using RestSharp;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web;
@@ -26,8 +29,8 @@ namespace LP.WSC.Micro.QuickTopUp.API
         private string VirginFreeDataCS = System.Configuration.ConfigurationManager.AppSettings["VirginFreeDataCS"] ?? "CS_VM_0_Data_Bonus_3DSecure_10MB";
         private bool IsOman = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOman"]);
         private decimal MaxRechargeAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MaxRechargeAmount"]);
-        private string FRiENDiAggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["FRiENDiAggWalletCounter"];
         private string AggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["AggWalletCounter"];
+        private string FRiENDiAggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["FRiENDiAggWalletCounter"];
         public PaymentOneTimeResults OnlineOneOff(string alias, LRechargeData RechargeData, out int responseCode)
         {
             int reCodee = 0;
@@ -53,7 +56,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 int NumberDetails = NobillCustomerDetails.GetSubscribtionData(data.Number, out subscribtionDetails);
                 if (NumberDetails == 0)
                 {
-                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
                     {
                         responseCode = 28;
                         reCodee = 28;
@@ -112,7 +115,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
 
                         decimal AmountWithVat = data.Amount + (data.Amount * VATAmount);
 
-                        PaymentItem _PaymentItem = new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = data.Number };
+                        PaymentItem _PaymentItem = new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE, ExtraDetails = data.Number };
                         lstpayment.Add(_PaymentItem);
 
                         int? RegID = bookednumber.RegId;
@@ -134,34 +137,19 @@ namespace LP.WSC.Micro.QuickTopUp.API
             string brand = HttpClientContext.Get("Virgin-Brand");
 
             PaymentRequest paymentRequest = new PaymentRequest();
-            paymentRequest.Items = lstpayment.ToArray();
+            paymentRequest.CardAlias = alias;
+            paymentRequest.CVV = "";
             paymentRequest.EmailAddresss = emailAddresss;
             paymentRequest.UserIp = userIp;
             paymentRequest.UID = uid;
-            paymentRequest.Channel = ChannelID;
-            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
-            paymentRequest.CardAlias = alias;
-            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
-            paymentRequest.PaymentTransActionId = -1;
+            paymentRequest.Channel = !string.IsNullOrEmpty(brand) && brand.ToLower() == "friendi" && ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID.ToLower();
+            paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
             paymentRequest.IsOnlinePayment = true;
             paymentRequest.Benefited_UID = uid;
             paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
-            paymentRequest.CVV = "";
-
-            //PaymentRequest paymentRequest = new PaymentRequest();
-            //paymentRequest.CardAlias = alias;
-            //paymentRequest.CVV = "";
-            //paymentRequest.EmailAddresss = emailAddresss;
-            //paymentRequest.UserIp = userIp;
-            //paymentRequest.UID = uid;
-            //paymentRequest.Channel = !string.IsNullOrEmpty(brand) && brand.ToLower() == "friendi" && ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID.ToLower();
-            //paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
-            //paymentRequest.IsOnlinePayment = true;
-            //paymentRequest.Benefited_UID = uid;
-            //paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
-            //paymentRequest.PaymentTransActionId = -1;
-            //paymentRequest.Items = lstpayment.ToArray();
-            //paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE.ToString();
+            paymentRequest.PaymentTransActionId = -1;
+            paymentRequest.Items = lstpayment.ToArray();
+            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE.ToString();
             paymentresponse = paymentgateway.Pay(paymentRequest, null);
             //paymentresponse = paymentgateway.PaymentV2(alias, Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE.ToString(), emailAddresss, -1, "ECOMMERCE",string.Empty, string.Empty, MSISDN, string.Empty, userIp, string.Empty, lstpayment.ToArray(), uid, ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID, uid);
             if (Convert.ToInt32(paymentresponse.Status) == -100)
@@ -217,6 +205,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                             paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
 
                             comment = "OnlinePaymentOneOFF-fromWEB" + ";" + paymentresponse.PAYID;
+                            ModifyCustomerStatus(_data.Number);
                             responseCode = CreditManagementAPIs.AccountAdjustment(_data.Number, _data.Amount + (_data.Amount * VATAmount), paymentresponse.OrderId/*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                             if (responseCode == 0 || responseCode == 15)
                             {
@@ -232,6 +221,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                                     param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "TagName", Value = "" });
                                     param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "TopUpType", Value = "ONE-OFF" });
                                     notification.CallNotification("AccountBalance/OnlineTopUPOneOff", _data.Number, new PostEventData() { EventParam = param }, "Recharge").GetAwaiter().GetResult();
+
 
                                     //return paymentonetimeresults;
                                 }
@@ -341,7 +331,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 int NumberDetails = NobillCustomerDetails.GetSubscribtionData(data.Number, out subscribtionDetails);
                 if (NumberDetails == 0)
                 {
-                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
                     {
                         responseCode = 28;
                         return paymentonetimeresults;
@@ -488,6 +478,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                             paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
 
                             comment = "OnlinePaymentOneOFF-fromWEB" + ";" + paymentresponse.PAYID;
+                            ModifyCustomerStatus(_data.Number);
                             responseCode = CreditManagementAPIs.AccountAdjustment(_data.Number, _data.Amount + (_data.Amount * VATAmount), paymentresponse.OrderId/*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                             if (responseCode == 0 || responseCode == 15)
                             {
@@ -587,7 +578,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 int NumberDetails = NobillCustomerDetails.GetSubscribtionData(data.Number, out subscribtionDetails);
                 if (NumberDetails == 0)
                 {
-                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
                     {
                         responseCode = 28;
                         _BalanceData = new List<BalanceData>();
@@ -865,7 +856,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
 
                                 if (!payment.IsServiceDelivered)
                                 {
-
+                                    ModifyCustomerStatus(payment.MSISDN);
                                     responseCode = CreditManagementAPIs.AccountAdjustment(payment.MSISDN, Convert.ToDecimal(payment.Amount),/* orderID/**/Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                     if (responseCode == 0 || responseCode == 15)
                                     {
@@ -888,18 +879,28 @@ namespace LP.WSC.Micro.QuickTopUp.API
                                             //HttpClientContext.Add("uniqueDeviceId", payment.MSISDN.ToString());
                                             //HttpClientContext.Add("Amount", payment.Amount.ToString());
                                             //HttpClientContext.Add("Balance", balanceData.balance.ToString());
+                                            string language = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
 
                                             List<LP.WSC.Core.Utilites.EventParam> param = new List<LP.WSC.Core.Utilites.EventParam>();
-                                            param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "Amount", Value = payment.Amount.ToString() });
+                                            param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "language", Value = language });
+                                            param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "Amount", Value = AmountWithoutVAT.ToString() });
                                             param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "uniqueDeviceId", Value = payment.MSISDN.ToString() });
                                             param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "Balance", Value = balanceData.balance.ToString() });
                                             notification.CallNotification("AccountBalance/OnlineTopUPOneOff", payment.MSISDN, new PostEventData() { EventParam = param }, "Recharge").GetAwaiter().GetResult();
                                         }
-
-
+                                        try
+                                        {
+                                            if (onetimerechargebycardlog != null)
                                         onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
+                                        }
+                                        catch
+                                        {
+
+                                        }
 
                                         db.SaveChanges();
+
+
 
                                         //return true;
                                     }
@@ -1027,9 +1028,26 @@ namespace LP.WSC.Micro.QuickTopUp.API
             }
             return RemainingBalanceValue;
         }
-        public DebitPaymentOneTimeResults DebitOnlineOneOff(LRechargeData RechargeData, out int responseCode)
+        public bool ModifyCustomerStatus(string MSISDN)
+        public PaymentOneTimeResults DebitOnlineOneOff(LRechargeData RechargeData, out int responseCode)
         {
-            DebitPaymentOneTimeResults paymentonetimeresults = new DebitPaymentOneTimeResults();
+            #region Check nobill status
+            IRestResponse response = null;
+            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseModifyStatusURL"]);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ModifyStatusApiURL"], Method.POST);
+            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+            request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+            request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
+            response = client1.Execute(request);
+            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+            dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+            if (!response.IsSuccessful)
+            PaymentOneTimeResults paymentonetimeresults = new PaymentOneTimeResults();
             NotificationEngine notification = new NotificationEngine();
             string ChannelID = "WebTopup";
             string comment = null;
@@ -1046,9 +1064,10 @@ namespace LP.WSC.Micro.QuickTopUp.API
             PaymentsManagement paymentsmanagement = new PaymentsManagement();
             if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
             {
-                ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
-                userIp = HttpContext.Current.Items["UserIP"].ToString();
+                return false;
             }
+            return true;
+            #endregion
             string brand = HttpClientContext.Get("Virgin-Brand");
             var lstpayment = new List<PaymentItem>();
             foreach (var data in RechargeData.RechargesData)
@@ -1115,7 +1134,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
 
                         decimal AmountWithVat = data.Amount + (data.Amount * VATAmount);
 
-                        PaymentItem _PaymentItem = new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = data.Number };
+                        PaymentItem _PaymentItem = new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE, ExtraDetails = data.Number };
                         lstpayment.Add(_PaymentItem);
 
                         int? RegID = bookednumber.RegId;
@@ -1129,7 +1148,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 }
             }
 
-            paymentresponse = paymentgateway.PayByDebitCardOnLine(Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), string.Empty, string.Empty, emailAddresss, MSISDN, string.Empty, userIp, lstpayment.ToArray());
+            paymentresponse = paymentgateway.PayByDebitCardOnLine(Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE.ToString(), string.Empty, string.Empty, emailAddresss, MSISDN, string.Empty, userIp, lstpayment.ToArray());
 
             if (Convert.ToInt32(paymentresponse.Status) == -100)
             {
@@ -1141,7 +1160,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 responseCode = -7;
                 return paymentonetimeresults;
             }
-            else if (!string.IsNullOrEmpty(paymentresponse.NCERROR) && Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+            else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
             {
                 responseCode = -8;
                 return paymentonetimeresults;
@@ -1212,9 +1231,9 @@ namespace LP.WSC.Micro.QuickTopUp.API
                         }
                         else if (Convert.ToInt32(paymentresponse.Status) == 20)
                         {
-                            paymentonetimeresults = new DebitPaymentOneTimeResults
+                            paymentonetimeresults = new PaymentOneTimeResults
                             {
-                                HTML = paymentresponse.HtmlAnswer,
+                                HTML_ANSWER = paymentresponse.HtmlAnswer,
                                 OrderID = paymentresponse.OrderId,
                                 Status = "2"
                             };
@@ -1256,208 +1275,6 @@ namespace LP.WSC.Micro.QuickTopUp.API
             responseCode = 0;
             return paymentonetimeresults;
         }
-
-        public bool ConfirmRechargeUsingDebitCardWeb(string OrderID, string Status, out int responseCode)
-        {
-            bool Results = false;
-            int responceCode = -1;
-            PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
-            AccountData accountDetails = null;
-
-            //PaymentClientResponse result = paymentGateWayAPIs.ProcessDebitCardPaymentResponse(OrderID, Status);
-
-            LP.WSC.Core.wsPaymentGateWay.PaymentTransaction result = paymentGateWayAPIs.GetPaymentTransactionByOrderID(OrderID);
-            if (result != null && result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed)
-            {
-                using (WSCEntities db = new WSCEntities())
-                {
-                    ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.OrderID == OrderID);
-
-                    if (servicepayment != null)
-                    {
-
-                        servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
-
-                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
-                            Results = DebitConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, OrderID, ePaymentStatus.COMPLETED, out responseCode);
-
-                        if (Results)
-                        {
-                            servicepayment.IsConfirmed = true;
-                            servicepayment.IsServiceDelivered = true;
-                            List<OneTimeRechargeByCardLog> recharges = db.OneTimeRechargeByCardLog.Where(r => r.ServicePaymentId == servicepayment.ID).ToList();
-                            db.SaveChanges();
-                        }
-
-                    }
-
-
-
-                }
-
-                responseCode = 0;
-
-                return true;
-            }
-            else
-            {
-
-
-                if (result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.WaitingPINVerification)
-                {
-                    responseCode = -5;
-                    return false;
-                }
-                else if (result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.AuthorizeDeletionWaiting || result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.AuthorisedAndCancelled || result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.AuthorDeletionRefused)
-                {
-                    responseCode = -4;
-
-                    return false;
-                }
-                else if (result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentDeclined)
-                {
-                    responseCode = -3;
-                    HttpClientContext.Add("ResponseCode", "PaymentDeclined");
-                    return false;
-                }
-
-                else if (Convert.ToInt32(Status) == (int)ePaymentResponse.InsufficientFunds)
-                {
-                    responseCode = -10;
-                    HttpClientContext.Add("ResponseCode", "InsufficientFunds");
-                    return false;
-                }
-                else if (Convert.ToInt32(Status) == (int)ePaymentResponse.TransactionBlockedByFraud)
-                {
-                    responseCode = -8;
-                    HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
-                    return false;
-                }
-                else
-                {
-                    responseCode = -2;
-                    HttpClientContext.Add("ResponseCode", "PaymentError");
-                    return false;
-                }
-
-            }
-        }
-
-
-        public bool DebitConfirmOneTimeRecharge(int paymentTransactionId, string orderID, ePaymentStatus status, out int responseCode)
-        {
-            bool result = false;
-            responseCode = 1;
-            string comment = string.Empty;
-            PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
-            using (WSCEntities db = new WSCEntities())
-            {
-                try
-                {
-                    string ResponseCode;
-
-                    NobillRechargeConfiguration nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Debit_OneTime_Refill);
-                    ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == paymentTransactionId);
-                    OneTimeRechargeByCardLog onetimerechargebycardlog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == servicepayment.ID);
-                    Core.Utilites.PostEventData postEventData = new Core.Utilites.PostEventData();
-
-                    if (status == ePaymentStatus.COMPLETED)
-                    {
-                        if (servicepayment != null)
-                        {
-                            decimal AmountWithoutVAT = servicepayment.Amount / (1 + VATAmount) ?? 0;
-
-                            if (!servicepayment.IsServiceDelivered)
-                            {
-                                responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), orderID/*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
-                                if (responseCode == 0 || responseCode == 15)
-                                {
-
-                                    servicepayment.UpdateStatusDate = DateTime.Now;
-                                    servicepayment.Status = 1;
-                                    servicepayment.IsConfirmed = true;
-                                    servicepayment.IsServiceDelivered = true;
-
-
-
-
-                                    onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
-
-                                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicepayment.RegId && x.BookedNumber == servicepayment.MSISDN);
-
-                                    db.SaveChanges();
-
-
-
-                                    return true;
-                                }
-
-                                else
-                                {
-                                    servicepayment.UpdateStatusDate = DateTime.Now;
-                                    servicepayment.Status = (int)status;
-                                    servicepayment.IsConfirmed = true;
-                                    servicepayment.IsServiceDelivered = false;
-
-                                    responseCode = -1;
-                                    //UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.FailedPermanently);
-                                    return false;
-                                }
-                            }
-                            else
-                            {
-
-                                List<LP.WSC.Core.Utilites.EventParam> param = new List<LP.WSC.Core.Utilites.EventParam>();
-                                param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "Amount", Value = AmountWithoutVAT.ToString() });
-                                // param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "SonMSISDN", Value = MSISDN });
-                                param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "MSISDN", Value = servicepayment.MSISDN });
-                                // param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
-                                param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "TopUpType", Value = "ONE-OFF-Web" });
-                                HttpClientContext.Add("OnlineTopUPOneOff", param);
-                                HttpClientContext.Add("ResponseCode", "Recharge");
-                                ResponseCode = HttpClientContext.Get("ResponseCode");
-                                HttpClientContext.Add("ResponseCode", "Recharge");
-
-                                postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<Core.Utilites.EventParam>>("OnlineTopUPOneOff"));
-
-                                Task.Run(async () => await CommonUtilites.CallNotification("AccountBalance/OnlineTopUPOneOff", postEventData, servicepayment.MSISDN, ResponseCode));
-
-                                responseCode = 0;
-                                return true;
-                            }
-
-
-                        }
-                        else
-                        {
-                            responseCode = -2;
-                            return false;
-                        }
-                    }
-                    else if (status == ePaymentStatus.DECLINED)
-                    {
-
-                        var oneTimeRechargeByCardLog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == servicepayment.ID);
-                        if (oneTimeRechargeByCardLog != null)
-                            oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Failed;
-                        db.SaveChanges();
-                        responseCode = 5;
-                        return true;
-                    }
-                    else
-                    {
-                        responseCode = 5;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    LP.WSC.Core.Logs.Logs.ESBErrorLogs("ConfirmOneTimeRecharge-ConfirmOneTimeRechargen", " paymentTransactionId: " + paymentTransactionId, ex);
-                }
-
-            }
-            return result;
-        }
-
 
     }
 }

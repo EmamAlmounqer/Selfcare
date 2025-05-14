@@ -96,4 +96,32 @@ namespace LP.WSC.Micro.DataContract.RegisterDevice
     }
 
 
+    [Serializable]
+    [DataContract]
+    public class DeviceDetailsV2
+    {
+
+        [DataMember]
+        public string adid { get; set; }
+        [DataMember]
+        public string IDFA { get; set; }
+        [DataMember]
+        public string IDFV { get; set; }
+        [DataMember]
+        public string gps_adid { get; set; }
+        [DataMember]
+        public string android_id { get; set; }
+        [DataMember]
+        public bool tracking_consent { get; set; }
+
+        [DataMember]
+        public string adjust_data { get; set; }
+
+        [DataMember]
+        public string app_version { get; set; }
+
+
+    }
+
+
 }

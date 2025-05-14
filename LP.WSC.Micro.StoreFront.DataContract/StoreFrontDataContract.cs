@@ -83,6 +83,20 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         [DataMember]
         public string simType { get; set; }
 
+        [DataMember]
+        public decimal MonthlyDiscountedPriceVATIncl { get; set; }
+
+        [DataMember]
+        public decimal DiscountedPriceVATIncl { get; set; }
+
+        [DataMember]
+        public decimal PlanCardPrice { get; set; }
+
+        [DataMember]
+        public decimal PlanCardDiscountedPrice { get; set; }
+
+        [DataMember]
+        public decimal OriginalPriceVATIncl { get; set; }
 
     }
 
@@ -485,6 +499,22 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public List<MainCategory> MainCategoryList { get; set; }
 
     }
+    [DataContract]
+    [Serializable]
+    public class PrepaidPlansExplorerResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<Card> Cards { get; set; }
+
+    }
+    [DataContract]
+    [Serializable]
+    public class PostpaidPlansExplorerResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<Card> Cards { get; set; }
+
+    }
 
     [DataContract]
     [Serializable]
@@ -543,6 +573,9 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public int? Vanity { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int NumberOfCardForApp { get; set; }
+        
+        [DataMember(EmitDefaultValue = false)]
+        public string DeepLink { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public List<Card> Cards { get; set; }
@@ -644,7 +677,13 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public string PlanType { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
+        public int PredefinedAmount { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
         public List<string> Offers { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public bool? EnableOptima { get; set; }
 
     }
     [Serializable]

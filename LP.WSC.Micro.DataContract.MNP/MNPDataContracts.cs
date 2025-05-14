@@ -46,7 +46,7 @@ namespace LP.WSC.Micro.DataContract.MNP
         public string SubmitDate { set; get; }
 
         [DataMember]
-        public bool CanRetry  { set; get; }
+        public bool CanRetry { set; get; }
 
         [DataMember]
         public int Code { set; get; }
@@ -152,12 +152,16 @@ namespace LP.WSC.Micro.DataContract.MNP
     public class NumberDetailsResponse : ReturnResponse
     {
         [DataMember]
-        public double Amount { set; get; }
+        public double Amount { set; get; }   
+        [DataMember]
+        public double ServiceCharge { set; get; }
 
         [DataMember]
         public string OperatorName { set; get; }
 
         [DataMember]
         public string OperatorId { set; get; }
+        [DataMember]
+        public string MNPOTPExpiryDate { set; get; }
     }
 }

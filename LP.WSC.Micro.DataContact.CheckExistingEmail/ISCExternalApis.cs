@@ -73,8 +73,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         //booleanResult UpdateCustomerIdStatus(UpdateIDRequest updateIDRequest);
         [OperationContract]
         booleanResult AddHomeScreenNotification(int notificationId, string email, DateTime startDate, DateTime? endDate);
-        [OperationContract]
-        UsageHistoryResponse GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate);
+        //[OperationContract]
+        //UsageHistoryResponse GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate);
         [OperationContract]
         CustomerAge GetCustomerAge(string email);
         [OperationContract]
@@ -93,8 +93,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate);
         [OperationContract]
         PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate);
-        [OperationContract]
-        UsageHistoryResponse GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate);
+        //[OperationContract]
+        //UsageHistoryResponse GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate);
         [OperationContract]
         GetInitialCustomersForCertainPeriodResponse GetInitialCustomersForCertainPeriod(DateTime fromDate, DateTime toDate);
         [OperationContract]
@@ -108,8 +108,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         booleanResult BlockSIM(string MSISDN, bool block);
-
-
+        [OperationContract]
+        DenominationsResponse GetDenominations(string brand);
 
         /// <summary>
         /// Get registration info
@@ -254,8 +254,13 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         GetCustomerContactNumberResponse GetCustomerContactNumber(string MSISDN);
 
         [OperationContract]
-        booleanResult ReplaceNumber(string OldMSISDN, string NewMSISDN,string Email, bool IsPortIn);
+        booleanResult ReplaceNumber(string OldMSISDN, string NewMSISDN, string Email, bool IsPortIn);
         [OperationContract]
-         VanityDetailListResponse GetVanityDetails();
+        VanityDetailListResponse GetVanityDetails();
+        [OperationContract]
+        IsprimaryResult IsPrimary(string MSISDN);
+
+        [OperationContract]
+        GetReservedNumberByCivilIDResponse GetReservedNumbersByCivilID(string CivilID);
     }
 }

@@ -165,7 +165,7 @@ namespace LP.WSC.Micro.Login.API.V2
             {
 
 
-                var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
+                var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).OrderByDescending(x => x.DateTime).FirstOrDefault();
                 if (string.IsNullOrWhiteSpace(Password))
                 {
                     //if (!isSocial)
@@ -278,7 +278,7 @@ namespace LP.WSC.Micro.Login.API.V2
                             if (card != null)
                             {
                                 Core.wsPaymentGateWay.CreditCardRegistrationResponse creditcardregistrationresponse = payment.GetCreditCardInfo(card.CreditID);
-                                if (!string.IsNullOrEmpty(creditcardregistrationresponse.ExpiryDate ))
+                                if (!string.IsNullOrEmpty(creditcardregistrationresponse.ExpiryDate))
                                     UserProfileData.CardExpiryDate = Convert.ToDateTime(creditcardregistrationresponse.ExpiryDate).ToUniversalTime().ToString("dd-MM-yyyy HH:mm:ss");
                             }
                         }
@@ -361,7 +361,13 @@ namespace LP.WSC.Micro.Login.API.V2
                         {
                             UserProfileData.RefererCode = null;//user?.PromoCode?.Code;
                         }
+                        if (user.CustomerEligibililtyID != null && user.CustomerEligibililtyID != 0 && user.CustomerEligibililty != null)
+                            Response.IdNumber = user.CustomerEligibililty.IDNumber;
+                        else
+                            Response.IdNumber = null;
+
                         Response.SessionID = NewSessionId;
+
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
                             ClientContext.Instance = new APISession();
@@ -461,7 +467,7 @@ namespace LP.WSC.Micro.Login.API.V2
                         request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                         request.AddParameter("Email", Email, ParameterType.QueryString);
-                        if (TakingPassword && Password!=null) request.AddParameter("password", Password, ParameterType.QueryString);
+                        if (TakingPassword && Password != null) request.AddParameter("password", Password, ParameterType.QueryString);
                         else request.AddParameter("password", "", ParameterType.QueryString);
                         request.AddParameter("lang", Lang, ParameterType.QueryString);
                         request.AddParameter("ChannelID", ChannelID, ParameterType.QueryString);
@@ -532,9 +538,9 @@ namespace LP.WSC.Micro.Login.API.V2
             {
                 logindata.ValidationResponse = CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
                 if (string.IsNullOrEmpty(userdata?.EmailAddress))
-                    userdata = new UserProfileData { EmailAddress = Email, OwnerEmail = Email }; 
+                    userdata = new UserProfileData { EmailAddress = Email, OwnerEmail = Email };
             }
-                
+
             if (logindata.ValidationResponse.loginStatus == LoginStatus.Faild)
             {
                 logindata.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
@@ -544,6 +550,7 @@ namespace LP.WSC.Micro.Login.API.V2
             logindata.Profile = userdata;
             logindata.Profile.UID = GetRegId(Email);
             logindata.SessionID = logindata.ValidationResponse.SessionID;
+            logindata.IdNumber = logindata.ValidationResponse.IdNumber;
             string channelId = (string)HttpClientContext.Get("ChannelID") ?? "Web";
             if (logindata.ValidationResponse.loginStatus == LoginStatus.EmailAddressNotVerfied)
             {
@@ -743,6 +750,7 @@ namespace LP.WSC.Micro.Login.API.V2
                     case SocialMediaType.Apple:
                         var Apple_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Apple);
                         SocialLoginResult = Apple.GetUserInfo(token, Apple_Provider.ApplicationId, Apple_Provider.SecretId);
+                        LP.WSC.Core.Logs.Logs.IntegrationError(SocialLoginResult != null? SocialLoginResult.name : "", "");
                         break;
                     case SocialMediaType.Twitter:
                         var Twitter_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Twitter);
@@ -814,6 +822,11 @@ namespace LP.WSC.Micro.Login.API.V2
                             logindata.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
                             return logindata;
                         }
+                        if (registrationID == -2)
+                        {
+                            logindata.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                            return logindata;
+                        }
                     }
                     else
                     {
@@ -859,6 +872,13 @@ namespace LP.WSC.Micro.Login.API.V2
             if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || AddCusomer.Data.ContactId == null || AddCusomer.Data.AccountNo == null)
             {
                 LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in SocialRegistration  , Email=" + SocialLoginResult.email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                //========= return when Email is already used by another customer
+                if (AddCusomer.CRMResponseCode == 1)
+                {
+                    return -2;
+                }
+                //========= return when Email is already used by another customer
+
                 return -1;
             }
             if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))

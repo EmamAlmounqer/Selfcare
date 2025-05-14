@@ -33,7 +33,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
         private DateTime WalletPromotionStartDate = Convert.ToDateTime(System.Configuration.ConfigurationManager.AppSettings["WalletPromotionStartDate"]);
         private decimal AutoTopUpBonusPercentage = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["AutoTop-upBonusPercentage"]);
         private string ThresholdsAutoTopUpValue = System.Configuration.ConfigurationManager.AppSettings["ThresholdsAutoTopUpValue"];
-
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+        private bool EnableVatForPostPaid = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableVatForPostPaid"));
+        
 
 
 
@@ -51,6 +53,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
 
         public AvailableTopupDenominationsResponseV2 AvailableTopupDenominations(string MSISDN, out Core.General.ResponseResult ListResult)
         {
+            bool IsPostPaid = false;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             AvailableTopupDenominationsResponseV2 Results = new AvailableTopupDenominationsResponseV2();
             if (regId == 0)
@@ -82,7 +85,12 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
             using (WSCEntities db = new WSCEntities())
             {
                 Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                if (NumberDetails == null)
+                if (postpaidproducts.Contains(NumberDetails.ProductCode) && EnableVatForPostPaid)
+                {
+                    IsPostPaid = true;
+                }
+
+                    if (NumberDetails == null)
                 {
                     ListResult = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Results;
@@ -108,7 +116,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
                     {
                         Value = PromotionDenomination.Value ?? 0,
                         BonusPercentage = PromotionDenomination.OneOffTopUpInPeriodPromotion ?? 0,
-                        BonusTopup = (Convert.ToDecimal(PromotionDenomination.Value) * Convert.ToDecimal(PromotionDenomination.OneOffTopUpInPeriodPromotion ?? 0))
+                        BonusTopup = (Convert.ToDecimal(PromotionDenomination.Value) * Convert.ToDecimal(PromotionDenomination.OneOffTopUpInPeriodPromotion ?? 0)),
+                        actualValue = IsPostPaid == true ? CalculateNetSalary(Convert.ToDecimal(PromotionDenomination.Value)) : Convert.ToDecimal(PromotionDenomination.Value)
                     };
                     Results.DenominationsTopUp.Add(OneOffDenomination);
 
@@ -117,7 +126,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
                     {
                         Value = PromotionDenomination.Value ?? 0,
                         BonusPercentage = PromotionDenomination.AutoTopUpInPeriodPromotion ?? 0,
-                        BonusTopup = (Convert.ToDecimal(PromotionDenomination.Value) * Convert.ToDecimal(PromotionDenomination.AutoTopUpInPeriodPromotion ?? 0))
+                        BonusTopup = (Convert.ToDecimal(PromotionDenomination.Value) * Convert.ToDecimal(PromotionDenomination.AutoTopUpInPeriodPromotion ?? 0)),
+
+                        actualValue = IsPostPaid == true ? CalculateNetSalary(Convert.ToDecimal(PromotionDenomination.Value)) : Convert.ToDecimal(PromotionDenomination.Value)
 
                     };
 
@@ -129,6 +140,17 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
                 ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Results;
             }
+        }
+
+        public  decimal CalculateNetSalary(decimal Amount)
+        {
+            // Calculate the VAT amount
+            decimal vatAmount = (Amount * VATAmount) / 100;
+
+            // Subtract the VAT amount from the salary
+            decimal netSalary = Amount - vatAmount;
+
+            return netSalary;
         }
 
         public int GetProductCodeByMSISDN(int regId, string MSISDN)

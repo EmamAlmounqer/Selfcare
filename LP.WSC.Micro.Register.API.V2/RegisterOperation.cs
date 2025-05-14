@@ -6,6 +6,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.Register;
+using LP.WSC.NobillCommunicator;
 using Newtonsoft.Json;
 using RestSharp;
 using System;
@@ -335,6 +336,10 @@ namespace LP.WSC.Micro.Register.API.V2
                                     result = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotDigital].Result;
                                     return result;
                                 }
+                                string value;
+                                int PropertyValue = NobillCustomerDetails.GetPropertyValue(MSISDN, "ProductCode", out value);
+                                if (value != null)
+                                    ProductCode = value;
                                 if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                                 {
                                     ActivationDetailsResponse CRMResp = CRMWrapper.GetActivationDetails(NobillAccountNo);

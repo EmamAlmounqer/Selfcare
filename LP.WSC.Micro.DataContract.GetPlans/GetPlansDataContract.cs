@@ -47,7 +47,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string SubscriptionType { get; set; }
 
-
+        [DataMember]
+        public bool canBoost { get; set; }
         public SubscribedPlan()
         {
             Region = new Region();
@@ -125,7 +126,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string simType { get; set; }
 
         [DataMember]
-        public int PlanValidity { get; set; }
+        public int PlanValidity { get; set; }    
+        [DataMember]
+        public string ExtendedValidityDate { get; set; }
     }
     [Serializable]
     [DataContract]
@@ -142,7 +145,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
-
+        [DataMember]
+        public int SubscriptionID { set; get; }
     }
 
     [Serializable]
@@ -325,6 +329,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool HasBasePlan { get; set; }
 
         [DataMember]
+        public bool EnablePAYG { get; set; }
+
+        [DataMember]
         public PlanSuspension PlanSuspension { get; set; }
 
         [DataMember]
@@ -335,8 +342,35 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public bool AllowChangePlan { get; set; }
 
-        //[DataMember]
-        //public bool AllowRenewNow { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public decimal MonthlySubFees { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public decimal UsageSubFee { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string SubscriptionStatus { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public decimal BilledDues { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public decimal AdvancePaymentBalance { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public int UnpaidBillsNo { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string BillDueDate { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string BillDueAction { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string NextBillDate { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string LastInvoiceDate { get; set; }
 
 
 
@@ -394,6 +428,73 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public SubscripedPacks roaming { set; get; }
         [DataMember]
         public List<SubscriptionPlanV2> ContentServices { set; get; }
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class LocalResponse : ReturnResponse
+    {
+
+        [DataMember]
+        public CurrentPlansResponseV3 Local { set; get; }
+
+        [DataMember]
+        public UpgradePlanDetails UpgradePlanDetails { set; get; }
+
+        [DataMember]
+        public bool NeedToDowngradeplan { set; get; }
+
+
+    }
+    [Serializable]
+    [DataContract]
+    public class UpgradePlanDetails 
+    {
+        [DataMember]
+        public decimal amountToBePaid { set; get; }
+
+        [DataMember]
+        public string nextPlanName { set; get; }
+        [DataMember]
+        public string nextPPLCode { set; get; }
+        [DataMember]
+        public List<BundelDetails> BundelDetail { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class BundelDetails
+    {
+        [DataMember]
+        public int ID { set; get; }
+
+        [DataMember]
+        public string Type { set; get; }
+
+        [DataMember]
+        public double Value { set; get; }
+
+        [DataMember]
+        public string Unit { set; get; }
+    }
+
+    
+
+
+    [Serializable]
+    [DataContract]
+    public class OutOfBundelResponse : ReturnResponse
+    {
+
+        [DataMember]
+        public SubscripedPacks international { set; get; }
+        [DataMember]
+        public SubscripedPacks roaming { set; get; }
+        [DataMember]
+        public List<SubscriptionPlanV2> ContentServices { set; get; }
+
 
     }
 
@@ -709,7 +810,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string PromotionCode { set; get; }
         [DataMember]
-        public decimal Price { set; get; }  
+        public decimal Price { set; get; }
         [DataMember]
         public DateTime ExpiryDate { set; get; }
     }
@@ -962,6 +1063,13 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public string simType { get; set; }
+        [DataMember]
+        public float DiscountedPriceVATIncl { get; set; }
+
+        [DataMember]
+        public float OriginalPriceVATIncl { get; set; }
+        [DataMember]
+        public float MonthlyNetCostIncl { get; set; }
 
     }
 
@@ -1293,15 +1401,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     public class EnableOPTinResponse : ReturnResponse
     {
 
-
-
     }
-    [Serializable]
-    [DataContract]
-    public class EvaluateContentServicesResponse : ReturnResponse
-    {
-        [DataMember]
-        public bool IsEligible { get; set; }
+
 
     }
 }

@@ -211,7 +211,7 @@ namespace LP.WSC.NobillCommunicator
                                 UserAccountHistoryObj.adjustmentInfoField = arr[NobillParams.TX_RECORD_ADJUSTMENT_INFO_INDEX];
 
                                 UserAccountHistoryObj.TransactionGroupingKey = arr[NobillParams.TX_RECORD_CALL_CURRENCY_INDEX];
-                                if(arr[4] == "Counter added" && (arr[10] == ConfigurationManager.AppSettings["AppBonus_Credit"].ToString() || arr[10] == ConfigurationManager.AppSettings["STW_RO1"].ToString()))
+                                //if(arr[4] == "Counter added" && (arr[10] == ConfigurationManager.AppSettings["AppBonus_Credit"].ToString() || arr[10] == ConfigurationManager.AppSettings["STW_RO1"].ToString()))
                                     UserAccountHistoryObj.amountField = arr[11];
                                 //  UserAccountHistoryObj.SourceMSISDN = arr[NobillParams.TX_RECORD_CALL_ICOMING_INDEX];
                                 isValideRecorde = true;

@@ -330,7 +330,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2.Controllers
             }
         }
 
-        #region API Validation MSG
+        #region API Validation MSGPromotionCodes
         [APIResponse(-35, "Incorrect Phone Number.")]
         [APIResponse(-5003, "Phone Number not found.")]
         [APIResponse(-9058, "Unexpected Error.")]

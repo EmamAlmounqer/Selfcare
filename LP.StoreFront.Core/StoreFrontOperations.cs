@@ -2,7 +2,7 @@
 using LP.WSC.Core.General;
 using LP.WSC.Core.Utilites;
 using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
-using Microsoft.Practices.ObjectBuilder2;
+//using Microsoft.Practices.ObjectBuilder2;
 using StoreFront.DataAccess;
 using System;
 using System.Collections.Generic;
@@ -26,6 +26,8 @@ namespace LP.Storefront.Core
         #region readonly fields
         private static readonly string _homePageCardsSub = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Sub.WebHomePage")) ? "WebHomePage" : ConfigurationManager.AppSettings.Get("Sub.WebHomePage");
         private static readonly string _changePlanCardsSub = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Sub.ChangePlan")) ? "ChangePlan" : ConfigurationManager.AppSettings.Get("Sub.ChangePlan");
+        private static readonly string _prepaidPlansSub = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Sub.PrepaidPlans")) ? "PrepaidPlans" : ConfigurationManager.AppSettings.Get("Sub.PrepaidPlans");
+        private static readonly string _postpaidPlansSub = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Sub.PostpaidPlans")) ? "PostpaidPlans" : ConfigurationManager.AppSettings.Get("Sub.PostpaidPlans");
 
         private static readonly string _mainNameKey = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("MainNameKey")) ? "main_category_{0}_name" : ConfigurationManager.AppSettings.Get("MainNameKey");
         private static readonly string _mainNameColor = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("MainNameColor")) ? "main_category_{0}_color" : ConfigurationManager.AppSettings.Get("MainNameColor");
@@ -113,7 +115,8 @@ namespace LP.Storefront.Core
                     DisplayInStoreFront = x.DisplayInStoreFront,
                     DeletionDate = x.DeletionDate.Value,
                     DeeplLink = x.DeepLink,
-                    DisplayInChangePlan = x.DisplayInChangePlan
+                    DisplayInChangePlan = x.DisplayInChangePlan,
+                    DisplayOnlyToNonLoggedInUsers = x.DisplayForNONLoggedInUsers
                 }).ToList();
 
                 response.List.ForEach(x => x.NameKey = string.Format(_mainNameKey, x.Id));
@@ -157,6 +160,7 @@ namespace LP.Storefront.Core
                     Name = request.Name,
                     DisplayInStoreFront = request.DisplayInStorefront,
                     DisplayInChangePlan = request.DisplayInChangePlan,
+                    DisplayForNONLoggedInUsers = request.DisplayOnlyToNonLoggedInUsers,
                     IsHidden = request.IsHidden,
                     Order = db.MainCategories.Count() + 1,
                 };
@@ -543,6 +547,7 @@ namespace LP.Storefront.Core
                     DisplayInStoreFront = x.DisplayInStoreFront,
                     NumberOfCardsForApp = x.NumberOfCardsForApp,
                     NumberOfCardsForWeb = x.NumberOfCardsForWeb,
+                    DeepLink = x.DeepLink
                 }).ToList();
 
                 response.List.ForEach(x => x.NameKey = string.Format(_subNameKey, x.Id));
@@ -569,7 +574,7 @@ namespace LP.Storefront.Core
                 return response;
             }
 
-            if (request.Name == _homePageCardsSub || request.Name == _changePlanCardsSub)
+            if (request.Name == _homePageCardsSub || request.Name == _changePlanCardsSub || request.Name == _prepaidPlansSub)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.CannotDoThisAction].Result;
                 return response;
@@ -589,6 +594,7 @@ namespace LP.Storefront.Core
                     DisplayInStoreFront = request.DisplayInStoreFront,
                     NumberOfCardsForApp = request.NumberOfCardsForApp == 0 ? NumberOfAppCardsForEachSub : request.NumberOfCardsForApp,
                     NumberOfCardsForWeb = request.NumberOfCardsForWeb == 0 ? NumberOfWebCardsForEachSub : request.NumberOfCardsForWeb,
+                    DeepLink = request.DeepLink
                 };
                 db.SubCategories.Add(category);
                 db.SaveChanges();
@@ -652,6 +658,7 @@ namespace LP.Storefront.Core
                 category.DisplayInStoreFront = request.DisplayInStoreFront;
                 category.NumberOfCardsForApp = request.NumberOfCardsForApp == 0 ? Convert.ToInt16(db.ChannelsConfiguration.Where(x => x.Key == "NumberOfCardsForEachSub" && x.ChannelId == (int)Channels.App).FirstOrDefault().Value) : request.NumberOfCardsForApp;
                 category.NumberOfCardsForWeb = request.NumberOfCardsForWeb == 0 ? Convert.ToInt16(db.ChannelsConfiguration.Where(x => x.Key == "NumberOfCardsForEachSub" && x.ChannelId == (int)Channels.Web).FirstOrDefault().Value) : request.NumberOfCardsForWeb;
+                category.DeepLink = request.DeepLink;
 
                 db.SaveChanges();
             }
@@ -749,7 +756,7 @@ namespace LP.Storefront.Core
                     response.Response = (new ValidationMsg())[ResponseCode.SubCategoryNotFound].Result;
                     return response;
                 }
-                if (subCategory.Name == _homePageCardsSub || subCategory.Name == _changePlanCardsSub)
+                if (subCategory.Name == _homePageCardsSub || subCategory.Name == _changePlanCardsSub || subCategory.Name == _prepaidPlansSub)
                 {
                     response.Response = (new ValidationMsg())[ResponseCode.CannotDoThisAction].Result;
                     return response;
@@ -954,6 +961,9 @@ namespace LP.Storefront.Core
                     ChannelId = x.ChannelId,
                     IsDeleted = x.IsDeleted,
                     DeletionDate = x.DeletionDate.Value,
+                    IsSuggestedPrepaidPlan = x.IsSuggestedPrepaidPlan.HasValue ? x.IsSuggestedPrepaidPlan : (bool?)null,
+                    IsSuggestedPostpaidPlan = x.IsSuggestedPostpaidPlan.HasValue ? x.IsSuggestedPostpaidPlan : (bool?)null,
+                    CardVisibilityList = x.CardVisibility.Select(p => p.VisibilityTypeId).ToList(),
                     CardList = x.CardDetails.Select(y => new CardDetail()
                     {
                         Id = y.Id,
@@ -984,9 +994,10 @@ namespace LP.Storefront.Core
                         DiscountedAmount = y.DiscountedAmount.Value,
                         IsDeleted = y.IsDeleted,
                         DeletionDate = y.DeletionDate.Value,
+                        PredefinedAmount = y.PredefinedAmount.Value,
                         Offers = y.OffersForCards.Select(w => w.OfferDetail).ToList(),
                         DigitalServices = y.DigitalServicesForCards.Select(zx => zx.DigitalServiceId).ToList(),//*****
-
+                        EnableOptima = y.EnableOptima.HasValue ? y.EnableOptima.Value : (bool?)null,
                     }).ToList()
                 }).ToList();
 
@@ -995,6 +1006,7 @@ namespace LP.Storefront.Core
                 response.Cards.SelectMany(y => y.CardList).Where(n => !String.IsNullOrEmpty(n.Description2)).ForEach(x => x.Description2Key = string.Format(_card_Description2, x.Id));
                 response.Cards.Where(x => x.CardShapeId == (int)VirginCardShapes.SingleBanner || x.CardShapeId == (int)FriendiCardShapes.SingleBanner || x.CardShapeId == (int)VirginCardShapes.SwipeBanner || x.CardShapeId == (int)FriendiCardShapes.SwipeBanner || x.CardShapeId == (int)VirginCardShapes.SliderBanner || x.CardShapeId == (int)FriendiCardShapes.SliderBanner).SelectMany(y => y.CardList).ForEach(x => x.BannerBackgroundColor = string.Format(_cardDetail_BannerBackground, x.Id));
                 response.Cards.SelectMany(y => y.CardList).Where(n => !String.IsNullOrEmpty(n.Title)).ForEach(x => x.Title_Key = string.Format(_card_Title, x.Id));
+                response.Cards.SelectMany(y => y.CardList).Where(n => n.CardTypeId == (int)VirginCardTypes.PredefinedDenominationCard || n.CardTypeId == (int)FriendiCardTypes.PredefinedDenominationCard).ForEach(x => x.ImageKey = string.Format(_cardDetail_ImageKey, x.Id));
 
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1059,6 +1071,9 @@ namespace LP.Storefront.Core
                     IsChangePlanCard = request.IsChangePlanCards,
                     IsHidden = request.IsHidden,
                     ChannelId = request.ChannelId,
+                    IsSuggestedPrepaidPlan = request.IsSuggestedPrepaidPlan,
+                    IsSuggestedPostpaidPlan = request.IsSuggestedPostpaidPlan,
+                    CardVisibility = request.VisibilityTypeList != null && request.VisibilityTypeList.Count > 0 ? request.VisibilityTypeList.Select(x => new CardVisibility() { CardId = request.Id, VisibilityTypeId = x }).ToList() : null,
                     CardDetails = request.CardDetailList.Select(a => new CardDetails()
                     {
                         ServiceIds = a.ServiceIds,
@@ -1087,8 +1102,10 @@ namespace LP.Storefront.Core
                         DiscountedAmount = a.DiscountedAmount,
                         DiscountedPrice = a.DiscountedPrice,
                         DiscountedPercent = a.DiscountedPercent,
+                        PredefinedAmount = a.PredefinedAmount,
                         OffersForCards = a.Offers != null && a.Offers.Count() > 0 ? a.Offers.Select(w => new OffersForCards() { OfferDetail = w }).ToList() : null,
                         DigitalServicesForCards = a.DigitalServices != null && a.DigitalServices.Count() > 0 ? a.DigitalServices.Select(t => new DigitalServicesForCards() { DigitalServiceId = t }).ToList() : null,
+                        EnableOptima = a.EnableOptima
                     }).ToList(),
                 };
                 if (request.SubCategoryId > 0)
@@ -1256,6 +1273,8 @@ namespace LP.Storefront.Core
                 card.IsChangePlanCard = request.IsChangePlanCards;
                 card.IsHidden = request.IsHidden;
                 card.ChannelId = request.ChannelId;
+                card.IsSuggestedPrepaidPlan = request.IsSuggestedPrepaidPlan;
+               // card.IsSuggestedPostpaidPlan = request.IsSuggestedPostpaidPlan;
 
                 //check ids list and check the list from the databse
                 // do comparing
@@ -1270,6 +1289,9 @@ namespace LP.Storefront.Core
                 db.DigitalServicesForCards.RemoveRange(digitalServicesForCardsList);
                 db.OffersForCards.RemoveRange(offersForCardsList);
                 db.CardDetails.RemoveRange(detailsToBeDeleted);
+
+                db.CardVisibility.RemoveRange(card.CardVisibility);
+                card.CardVisibility = request.VisibilityTypeList != null && request.VisibilityTypeList.Count > 0 ? request.VisibilityTypeList.Select(x => new CardVisibility() { CardId = request.Id, VisibilityTypeId = x }).ToList() : null;
 
                 foreach (var detail in request.CardDetailList)
                 {
@@ -1307,8 +1329,10 @@ namespace LP.Storefront.Core
                         oldDetails.DiscountedPrice = detail.DiscountedPrice;
                         oldDetails.DiscountedAmount = detail.DiscountedAmount;
                         oldDetails.DiscountedPercent = detail.DiscountedPercent;
+                        oldDetails.PredefinedAmount = detail.PredefinedAmount;
                         oldDetails.OffersForCards = detail.Offers != null && detail.Offers.Count() > 0 ? detail.Offers.Select(w => new OffersForCards() { OfferDetail = w }).ToList() : null;
                         oldDetails.DigitalServicesForCards = detail.DigitalServices != null && detail.DigitalServices.Count() > 0 ? detail.DigitalServices.Select(t => new DigitalServicesForCards() { DigitalServiceId = t }).ToList() : null;
+                        oldDetails.EnableOptima = detail.EnableOptima;
 
                     }
                     else if (detail.Id == 0)
@@ -1341,8 +1365,10 @@ namespace LP.Storefront.Core
                             DiscountedPrice = detail.DiscountedPrice,
                             DiscountedAmount = detail.DiscountedAmount,
                             DiscountedPercent = detail.DiscountedPercent,
+                            PredefinedAmount = detail.PredefinedAmount,
                             OffersForCards = detail.Offers != null && detail.Offers.Count() > 0 ? detail.Offers.Select(w => new OffersForCards() { OfferDetail = w }).ToList() : null,
                             DigitalServicesForCards = detail.DigitalServices != null && detail.DigitalServices.Count() > 0 ? detail.DigitalServices.Select(t => new DigitalServicesForCards() { DigitalServiceId = t }).ToList() : null,
+                            EnableOptima = detail.EnableOptima
                         };
                         card.CardDetails.Add(data);
                     }
@@ -1573,6 +1599,7 @@ namespace LP.Storefront.Core
                             PlanType = string.IsNullOrEmpty(q.PlanType) ? null : q.PlanType,
                             Price = q.Price.HasValue ? q.Price : null,
                             Offers = q.OffersForCards.Select(m => m.OfferDetail).ToList(),
+                            CardId = q.CardId,
                             NameListForDigitalServices = q.DigitalServicesForCards.Select(m => m.DigitalServices.Service).ToList(),
                         }).ToList()
                     }).ToList();
@@ -1725,6 +1752,11 @@ namespace LP.Storefront.Core
                 {
                     Name= "CTAForCards",
                     List= db.CTAValues.Where(x=>!x.IsDeleted && x.ItemId == (int)TreeItems.Card).Select(x=>new Value(){Id=x.Id,Name=x.CTA }).ToList()
+                },
+                new Lookup()
+                {
+                    Name= "VisibilityTypesForCards",
+                    List= db.VisibilityTypesForCards.Select(x=>new Value(){Id=x.Id,Name=x.Name }).ToList()
                 }
                 };
             }
@@ -1739,9 +1771,12 @@ namespace LP.Storefront.Core
         /// it will effect on the number of cards and the deletion and hidden status
         /// </summary>
         /// <param name="brandId">Virgin or Friendi</param>
-        /// <param name="chennel">Web or App</param>
-        /// <param name="system">SupportTool or SelfCare</param>
-        public static StoreFrontTreeResponse GetStoreFrontTree(int brandId)
+        /// <param name="codes">contains the product codes for the requested plan cards</param>
+        /// <param name="visibilityType">for card</param>
+        /// <param name="displayToNonLoggedInUsers">to main categories</param>
+        /// <param name="TypeCodes">V, PP, GP, ..etc</param>
+
+        public static StoreFrontTreeResponse GetStoreFrontTree(int brandId, string codes, int? visibilityType, string TypeCodes, bool displayToNonLoggedInUsers = false)
         {
             //this service will be called by support tool and SC
             StoreFrontTreeResponse response = new StoreFrontTreeResponse();
@@ -1761,10 +1796,10 @@ namespace LP.Storefront.Core
 
             // when the call by SelfCare number of cards will depend on channel
             int channelId = permissionAndChannel.Item1.ToLower() == LP.StoreFront.Core.DataContract.Channels.Web.ToString().ToLower() ? (int)LP.StoreFront.Core.DataContract.Channels.Web : (int)LP.StoreFront.Core.DataContract.Channels.App;
-
+            
             using (SFEntities db = new SFEntities())
             {
-                var result = db.Database.SqlQuery<StoreFrontTree_Result2>("exec StoreFrontTree @ChannelId,@BrandId,@IsSupportTool WITH RECOMPILE ", new SqlParameter("ChannelId", channelId), new SqlParameter("BrandId", brandId), new SqlParameter("IsSupportTool", isSupportTool)).ToList();
+                var result = db.Database.SqlQuery<StoreFrontTree_Result>("exec StoreFrontTree @ChannelId,@BrandId,@IsSupportTool, @NONLoggedInUsers, @ProductCodes, @VisibilityTypeForCard, @TypeCode WITH RECOMPILE ", new SqlParameter("ChannelId", channelId), new SqlParameter("BrandId", brandId), new SqlParameter("IsSupportTool", isSupportTool), new SqlParameter("NONLoggedInUsers", displayToNonLoggedInUsers), new SqlParameter("@ProductCodes", codes), new SqlParameter("@VisibilityTypeForCard", visibilityType), new SqlParameter("@TypeCode", TypeCodes )).ToList();
                 response.MainCategory = result.Where(x => x.IsMain.HasValue && x.IsMain.Value).OrderBy(x => x.Main_Order.Value).Select(x => new Tree.MainCategory()
                 {
                     Id = x.Main_Id.Value,
@@ -1800,6 +1835,7 @@ namespace LP.Storefront.Core
                         IsHidden = y.Sub_IsHidden.Value,
                         NumberOfCardsForApp = y.Sub_NumberOfCardsForApp.Value,
                         NumberOfCardsForWeb = y.Sub_NumberOfCardsForWeb.Value,
+                        DeepLink = y.sub_DeepLink,
                         Cards = result
                         .Where(r => r.IsCard.HasValue && r.IsCard.Value && r.Card_Id.HasValue
                         && r.Card_SubCategoryId.HasValue && y.Sub_Id.HasValue && r.Card_SubCategoryId.Value == y.Sub_Id.Value)
@@ -1820,10 +1856,11 @@ namespace LP.Storefront.Core
                                 Id = q.Detail_Id.HasValue ? q.Detail_Id.Value : 0,
                                 CTA = q.Detail_CTA,
                                 Description1 = q.Detail_Description1,
-                                Description1Key = q.Detail_CardTypeId.Value == (int)VirginCardTypes.CustomisedPlanBanner || q.Detail_CardTypeId.Value == (int)FriendiCardTypes.CustomisedPlanBanner || q.Detail_CardTypeId.Value == (int)VirginCardTypes.DefaultBanner || q.Detail_CardTypeId.Value == (int)FriendiCardTypes.DefaultBanner ? string.Format(_card_Description1, q.Detail_Id.Value) : null,
+                                //Description1Key = (q.Detail_CardTypeId.Value == (int)VirginCardTypes.CustomisedPlanBanner || q.Detail_CardTypeId.Value == (int)FriendiCardTypes.CustomisedPlanBanner || q.Detail_CardTypeId.Value == (int)VirginCardTypes.DefaultBanner || q.Detail_CardTypeId.Value == (int)FriendiCardTypes.DefaultBanner) && !string.IsNullOrEmpty(q.Detail_Description1) ? string.Format(_card_Description1, q.Detail_Id.Value) : null,
+                                Description1Key = !string.IsNullOrEmpty(q.Detail_Description1) ? string.Format(_card_Description1, q.Detail_Id.Value) : null,
                                 Description2 = q.Detail_Description2,
                                 Description2Key = !String.IsNullOrEmpty(q.Detail_Description2) ? string.Format(_card_Description2, q.Detail_Id.Value) : null,
-                                ImageKey = a.Card_ShapId.Value == (int)VirginCardShapes.SingleBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SingleBanner || a.Card_ShapId.Value == (int)VirginCardShapes.SwipeBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SwipeBanner || a.Card_ShapId.Value == (int)VirginCardShapes.SliderBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SliderBanner ? string.Format(_cardDetail_ImageKey, q.Detail_Id.Value) : null,
+                                ImageKey = (a.Card_ShapId.Value == (int)VirginCardShapes.SingleBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SingleBanner || a.Card_ShapId.Value == (int)VirginCardShapes.SwipeBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SwipeBanner || a.Card_ShapId.Value == (int)VirginCardShapes.SliderBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SliderBanner) || (q.Detail_CardTypeId.Value == (int)VirginCardTypes.PredefinedDenominationCard || q.Detail_CardTypeId.Value == (int)FriendiCardTypes.PredefinedDenominationCard) ? string.Format(_cardDetail_ImageKey, q.Detail_Id.Value) : null,
                                 BannerBackgroundColor = a.Card_ShapId.Value == (int)VirginCardShapes.SingleBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SingleBanner || a.Card_ShapId.Value == (int)VirginCardShapes.SwipeBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SwipeBanner || a.Card_ShapId.Value == (int)VirginCardShapes.SliderBanner || a.Card_ShapId.Value == (int)FriendiCardShapes.SliderBanner ? string.Format(_cardDetail_BannerBackground, q.Detail_Id.Value) : null,
                                 ImageSize = string.IsNullOrEmpty(q.Detail_ImageSize) ? null : q.Detail_ImageSize,
                                 PlanName = q.Detail_PlanName,
@@ -1845,22 +1882,21 @@ namespace LP.Storefront.Core
                                 IsWebImage = q.Detail_IsWebImage.HasValue && q.Detail_IsWebImage.Value,
                                 ProductCode = q.Detail_ProductCode.HasValue ? q.Detail_ProductCode.Value : default,
                                 ServiceIds = q.Detail_ServiceIds,
+                                PredefinedAmount = q.Detail_PredefinedAmount.HasValue ? q.Detail_PredefinedAmount.Value : default,
                                 Price = q.Detail_Price.HasValue ? q.Detail_Price.Value : (decimal?)null,
                                 Offers = result.Where(n => n.IsOffer.HasValue && n.IsOffer.Value && n.Offer_CardDetailId == q.Detail_Id).Select(m => m.Offer).ToList() != null && result.Where(n => n.IsOffer.HasValue && n.IsOffer.Value && n.Offer_CardDetailId == q.Detail_Id).Select(m => m.Offer).ToList().Count() > 0 ? result.Where(n => n.IsOffer.HasValue && n.IsOffer.Value && n.Offer_CardDetailId == q.Detail_Id).Select(m => m.Offer).ToList() : null,
                                 DigitalServicesIdList = result.Where(n => n.IsService.HasValue && n.IsService.Value && n.Service_CardDetailId == q.Detail_Id).Select(m => m.Service_Id.Value).ToList(),
                                 DigitalServices = result.Where(n => n.IsService.HasValue && n.IsService.Value && n.Service_CardDetailId == q.Detail_Id).Select(m => m.Service).ToList() != null && result.Where(n => n.IsService.HasValue && n.IsService.Value && n.Service_CardDetailId == q.Detail_Id).Select(m => m.Service).ToList().Count() > 0 ? result.Where(n => n.IsService.HasValue && n.IsService.Value && n.Service_CardDetailId == q.Detail_Id).Select(m => m.Service).ToList() : null,
+                                EnableOptima = q.Detail_EnableOptima.HasValue ? q.Detail_EnableOptima.Value : (bool?)null
                             }).ToList()
-                        }).ToList()
+                        }).Where(xy => xy.CardList.Count() > 0).ToList()
                     }).ToList()
                 }).ToList();
-
-                var main = db.MainCategories.Where(x => x.BrandId == brandId);
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
         #endregion
-
         /// <summary>
         /// 
         /// </summary>
@@ -1925,7 +1961,7 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
-        public static GetSubCategoryByIdResponse GetSubCategoryById(int id)
+        public static GetSubCategoryByIdResponse GetSubCategoryById(int id, string codes, int? visibilityType)
         {
             GetSubCategoryByIdResponse response = new GetSubCategoryByIdResponse();
             Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
@@ -1952,7 +1988,7 @@ namespace LP.Storefront.Core
                     response.Response = (new ValidationMsg())[ResponseCode.SubCategoryNotFound].Result;
                     return response;
                 }
-
+                List<int> list = codes.ToIntegerList();
                 response.Id = data.Id;
                 response.Name = data.Name;
                 response.NameKey = string.Format(_subNameKey, data.Id);
@@ -1961,46 +1997,50 @@ namespace LP.Storefront.Core
                 response.DescriptionKey = string.Format(_subDescriptionKey, data.Id);
                 response.DescriptionColor = string.Format(_subDescriptionColorKey, data.Id);
                 response.CTA = data.CTAId != null ? data.CTAValues.CTA : null;
-                response.Cards = data.CardsOrdering.Where(x => (!isSupportTool && !x.IsHidden && !x.IsDeleted) || isSupportTool).OrderBy(x => x.Order).Select(x => new Card()
-                {
-                    Id = x.CardId,
-                    Order = x.Order,
-                    Shape = x.Cards.CardShapes.Shape,
-                    CardShapeId = x.Cards.CardShapId,
-                    BrandId = x.Cards.BrandId,
-                    ChannelId = x.Cards.ChannelId,
-                    CardList = x.Cards.CardDetails.Where(t => (!isSupportTool && !t.IsHidden && !t.IsDeleted) || isSupportTool).Select(q => new CardDetail()
+                response.Cards = data.CardsOrdering.Where(x => (!isSupportTool && !x.IsHidden && !x.IsDeleted && !x.Cards.IsDeleted && !x.Cards.IsHidden &&
+                (x.Cards.CardVisibility.Where(vis => vis.VisibilityTypeId == visibilityType).Count() > 0 || x.Cards.CardVisibility.Count() == 0)) || isSupportTool)
+                    .OrderBy(x => x.Order).Select(x => new Card()
                     {
-                        Id = q.Id,
-                        ImageKey = string.Format(_cardDetail_ImageKey, q.Id),
-                        BannerBackgroundColor = x.Cards.CardShapId == (int)VirginCardShapes.SingleBanner || x.Cards.CardShapId == (int)FriendiCardShapes.SingleBanner ? string.Format(_cardDetail_BannerBackground, q.Id) : null,
-                        DiscountedAmount = q.DiscountedAmount.HasValue ? q.DiscountedAmount : null,
-                        DiscountedPercent = q.DiscountedPercent.HasValue ? q.DiscountedPercent : null,
-                        DiscountedPrice = q.DiscountedPrice.HasValue ? q.DiscountedPrice : null,
-                        CardTypeId = q.CardTypeId,
-                        Type = string.IsNullOrEmpty(q.CardTypes.Type) ? null : q.CardTypes.Type,
-                        CTA = q.CTAId.HasValue ? q.CTAValues.CTA : null,
-                        eSIM = q.IsEsim.HasValue ? q.IsEsim.Value : (bool?)null,
-                        SubscriptionPerid = q.SubscriptionPeriod.HasValue ? q.SubscriptionPeriod : null,
-                        Vanity = q.Vanity.HasValue ? q.Vanity.Value : default,
-                        Description1 = !string.IsNullOrEmpty(q.Description1) ? q.Description1 : null,
-                        Description2 = !string.IsNullOrEmpty(q.Description2) ? q.Description1 : null,
-                        GBs = q.GBs.HasValue ? q.GBs : null,
-                        ImageSize = q.ImageSize?.Size,
-                        Minutes = q.Minutes.HasValue ? q.Minutes : null,
-                        Number = string.IsNullOrEmpty(q.Number) ? null : q.Number,
-                        Order = q.Order.Value,
-                        WebImage = q.IsWebImage.HasValue ? q.IsWebImage.Value : (bool?)null,//***
-                        PackCode = String.IsNullOrEmpty(q.PackCode) ? null : q.PackCode,
-                        PlanName = String.IsNullOrEmpty(q.PlanName) ? null : q.PlanName,
-                        Title = String.IsNullOrEmpty(q.Title) ? null : q.Title,
-                        ProductCode = q.ProductCode.Value,
-                        PlanType = string.IsNullOrEmpty(q.PlanType) ? null : q.PlanType,
-                        Price = q.Price.HasValue ? q.Price : null,
-                        Offers = q.OffersForCards != null && q.OffersForCards.Count() > 0 ? q.OffersForCards.Select(m => m.OfferDetail).ToList() : null,
-                        NameListForDigitalServices = q.DigitalServicesForCards != null && q.DigitalServicesForCards.Count() > 0 ? q.DigitalServicesForCards.Select(m => m.DigitalServices.Service).ToList() : null,
-                    }).ToList()
-                }).ToList();
+                        Id = x.CardId,
+                        Order = x.Order,
+                        Shape = x.Cards.CardShapes.Shape,
+                        CardShapeId = x.Cards.CardShapId,
+                        BrandId = x.Cards.BrandId,
+                        ChannelId = x.Cards.ChannelId,
+                        CardList = x.Cards.CardDetails.Where(t => (!isSupportTool && !t.IsHidden && !t.IsDeleted && (t.ProductCode.HasValue && (t.ProductCode == 0 || (t.ProductCode.Value > 0 && list.Contains(t.ProductCode.Value))))) || isSupportTool).Select(q => new CardDetail()
+                        {
+                            Id = q.Id,
+                            ImageKey = string.Format(_cardDetail_ImageKey, q.Id),
+                            BannerBackgroundColor = x.Cards.CardShapId == (int)VirginCardShapes.SingleBanner || x.Cards.CardShapId == (int)FriendiCardShapes.SingleBanner ? string.Format(_cardDetail_BannerBackground, q.Id) : null,
+                            DiscountedAmount = q.DiscountedAmount.HasValue ? q.DiscountedAmount : null,
+                            DiscountedPercent = q.DiscountedPercent.HasValue ? q.DiscountedPercent : null,
+                            DiscountedPrice = q.DiscountedPrice.HasValue ? q.DiscountedPrice : null,
+                            CardTypeId = q.CardTypeId,
+                            Type = string.IsNullOrEmpty(q.CardTypes.Type) ? null : q.CardTypes.Type,
+                            CTA = q.CTAId.HasValue ? q.CTAValues.CTA : null,
+                            eSIM = q.IsEsim.HasValue ? q.IsEsim.Value : (bool?)null,
+                            SubscriptionPerid = q.SubscriptionPeriod.HasValue ? q.SubscriptionPeriod : null,
+                            Vanity = q.Vanity.HasValue ? q.Vanity.Value : default,
+                            Description1 = !string.IsNullOrEmpty(q.Description1) ? q.Description1 : null,
+                            Description1Key = !string.IsNullOrEmpty(q.Description1) ? string.Format(_card_Description1, q.Id) : null,
+                            Description2 = !string.IsNullOrEmpty(q.Description2) ? q.Description1 : null,
+                            GBs = q.GBs.HasValue ? q.GBs : null,
+                            ImageSize = q.ImageSize?.Size,
+                            Minutes = q.Minutes.HasValue ? q.Minutes : null,
+                            Number = string.IsNullOrEmpty(q.Number) ? null : q.Number,
+                            Order = q.Order.Value,
+                            WebImage = q.IsWebImage.HasValue ? q.IsWebImage.Value : (bool?)null,//***
+                            PackCode = String.IsNullOrEmpty(q.PackCode) ? null : q.PackCode,
+                            PlanName = String.IsNullOrEmpty(q.PlanName) ? null : q.PlanName,
+                            Title = String.IsNullOrEmpty(q.Title) ? null : q.Title,
+                            Title_Key = !string.IsNullOrEmpty(q.Title) ? string.Format(_card_Title, q.Id) : null,
+                            ProductCode = q.ProductCode.Value,
+                            PlanType = string.IsNullOrEmpty(q.PlanType) ? null : q.PlanType,
+                            Price = q.Price.HasValue ? q.Price : null,
+                            Offers = q.OffersForCards != null && q.OffersForCards.Count() > 0 ? q.OffersForCards.Select(m => m.OfferDetail).ToList() : null,
+                            NameListForDigitalServices = q.DigitalServicesForCards != null && q.DigitalServicesForCards.Count() > 0 ? q.DigitalServicesForCards.Select(m => m.DigitalServices.Service).ToList() : null,
+                        }).ToList()
+                    }).Where(x => x.CardList.Count() > 0).ToList();
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
@@ -2101,6 +2141,178 @@ namespace LP.Storefront.Core
                                              Name = v.CardShapes.Shape,
                                          }).ToList()
                                      }).ToList();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+
+        public static GetPrepaidPlanCardsResponse GetPrepaidPlans(int brandId, string codes)
+        {
+            GetPrepaidPlanCardsResponse response = new GetPrepaidPlanCardsResponse();
+            // channel, syste, permission and system name
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
+            if (brandId <= 0)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
+                return response;
+            }
+            if (brandId == (int)LP.StoreFront.Core.DataContract.Brands.Both)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidBrand].Result;
+                return response;
+            }
+            using (SFEntities db = new SFEntities())
+            {
+                int channelId = permissionAndChannel.Item1 == LP.StoreFront.Core.DataContract.Channels.Web.ToString() ? (int)LP.StoreFront.Core.DataContract.Channels.Web : (int)LP.StoreFront.Core.DataContract.Channels.App;
+
+                SubCategories prepaidPlanSub = db.SubCategories.Where(x => x.Name == _prepaidPlansSub && x.BrandId == brandId).FirstOrDefault();
+                int maxNumberAllowedInPrepaidPlan = channelId == (int)Channels.Web ? prepaidPlanSub.NumberOfCardsForWeb : prepaidPlanSub.NumberOfCardsForApp;
+                List<int> list = codes.ToIntegerList();
+
+                response.Cards = prepaidPlanSub
+                    .CardsOrdering.Where(x => !x.IsDeleted && !x.IsHidden && (x.Cards.IsSuggestedPrepaidPlan.HasValue && x.Cards.IsSuggestedPrepaidPlan.Value) && x.Cards.BrandId == brandId).OrderBy(x => x.Order)
+                    .Take(maxNumberAllowedInPrepaidPlan)
+                    .Select(x => new Card()
+                    {
+                        Id = x.Id,
+                        CardShapeId = x.Cards.CardShapId,
+                        Shape = x.Cards.CardShapes.Shape,
+                        IsHidden = x.IsHidden,
+                        Order = x.Order,
+                        CardList = x.Cards.CardDetails.Where(d => d.ProductCode == 0 || (d.ProductCode > 0 && list.Contains(d.ProductCode.Value))).Select(q => new CardDetail()
+                        {
+                            ImageKey = string.Format(_cardDetail_ImageKey, q.Id),
+                            BannerBackgroundColor = x.Cards.CardShapId == (int)VirginCardShapes.SingleBanner || x.Cards.CardShapId == (int)FriendiCardShapes.SingleBanner ? string.Format(_cardDetail_BannerBackground, q.Id) : null,
+                            DiscountedAmount = q.DiscountedAmount.HasValue ? q.DiscountedAmount : null,
+                            DiscountedPercent = q.DiscountedPercent.HasValue ? q.DiscountedPercent : null,
+                            DiscountedPrice = q.DiscountedPrice.HasValue ? q.DiscountedPrice : null,
+                            CardTypeId = q.CardTypeId,
+                            CardType = string.IsNullOrEmpty(q.CardTypes.Type) ? null : q.CardTypes.Type,
+                            CTA = q.CTAId.HasValue ? q.CTAValues.CTA : null,
+                            eSIM = q.IsEsim.HasValue ? q.IsEsim.Value : (bool?)null,
+                            SubscriptionPerid = q.SubscriptionPeriod.HasValue ? q.SubscriptionPeriod : null,
+                            Vanity = q.Vanity.HasValue ? q.Vanity.Value : default,
+                            Description1 = !string.IsNullOrEmpty(q.Description1) ? q.Description1 : null,
+                            Description2 = !string.IsNullOrEmpty(q.Description2) ? q.Description1 : null,
+                            GBs = q.GBs.HasValue ? q.GBs : null,
+                            ImageSize = q.ImageSize != null ? q.ImageSize.Size : null,
+                            Minutes = q.Minutes.HasValue ? q.Minutes : null,
+                            Number = string.IsNullOrEmpty(q.Number) ? null : q.Number,
+                            Order = q.Order.Value,
+                            WebImage = q.IsWebImage.HasValue ? q.IsWebImage.Value : (bool?)null,//***
+                            PackCode = String.IsNullOrEmpty(q.PackCode) ? null : q.PackCode,
+                            PlanName = String.IsNullOrEmpty(q.PlanName) ? null : q.PlanName,
+                            Title = String.IsNullOrEmpty(q.Title) ? null : q.Title,
+                            ProductCode = q.ProductCode.Value,
+                            PlanType = string.IsNullOrEmpty(q.PlanType) ? null : q.PlanType,
+                            Price = q.Price.HasValue ? q.Price : null,
+                            Offers = q.OffersForCards.Select(m => m.OfferDetail).ToList(),
+                            NameListForDigitalServices = q.DigitalServicesForCards.Select(m => m.DigitalServices.Service).ToList(),
+                            EnableOptima = q.EnableOptima
+                        }).ToList()
+                    }).Where(v => v.CardList.Count() > 0).ToList();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+        public static EligibleProductCodesResponse EligibleProductCodes(int code)
+        {
+            EligibleProductCodesResponse response = new EligibleProductCodesResponse();
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
+
+            using (SFEntities db = new SFEntities())
+            {
+                var result = db.EligibleProductCodes.Where(x => x.Value == code).FirstOrDefault();
+                response.Codes = result.Codes;
+                response.Key = result.Key;
+                response.Value = result.Value;
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+
+        public static GetPostpaidPlanCardsResponse GetPostpaidPlans(int brandId, string codes)
+        {
+            GetPostpaidPlanCardsResponse response = new GetPostpaidPlanCardsResponse();
+            // channel, syste, permission and system name
+            Tuple<string, bool, string> permissionAndChannel = GetPermissionAndChannel();
+            if (!permissionAndChannel.Item2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                return response;
+            }
+            if (brandId <= 0)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.BrandIdShouldBeGreaterThanZERO].Result;
+                return response;
+            }
+            if (brandId == (int)LP.StoreFront.Core.DataContract.Brands.Both)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidBrand].Result;
+                return response;
+            }
+            using (SFEntities db = new SFEntities())
+            {
+                int channelId = permissionAndChannel.Item1 == LP.StoreFront.Core.DataContract.Channels.Web.ToString() ? (int)LP.StoreFront.Core.DataContract.Channels.Web : (int)LP.StoreFront.Core.DataContract.Channels.App;
+
+                SubCategories postpaidPlanSub = db.SubCategories.Where(x => x.Name == _postpaidPlansSub && x.BrandId == brandId).FirstOrDefault();
+                int maxNumberAllowedInPostpaidPlan = channelId == (int)Channels.Web ? postpaidPlanSub.NumberOfCardsForWeb : postpaidPlanSub.NumberOfCardsForApp;
+                List<int> list = codes.ToIntegerList();
+
+                response.Cards = postpaidPlanSub
+                    .CardsOrdering.Where(x => !x.IsDeleted && !x.IsHidden /*&& (x.Cards.IsSuggestedPostpaidPlan.HasValue && x.Cards.IsSuggestedPostpaidPlan.Value)*/ && x.Cards.BrandId == brandId
+                    && (x.Cards.CardDetails.Where(d => d.ProductCode == 0 || (d.ProductCode > 0 && list.Contains(d.ProductCode.Value)))).Count() > 0
+                    ).OrderBy(x => x.Order)
+                    .Take(maxNumberAllowedInPostpaidPlan)
+                    .Select(x => new Card()
+                    {
+                        Id = x.Id,
+                        CardShapeId = x.Cards.CardShapId,
+                        Shape = x.Cards.CardShapes.Shape,
+                        IsHidden = x.IsHidden,
+                        Order = x.Order,
+                        CardList = x.Cards.CardDetails.Where(d => d.ProductCode == 0 || (d.ProductCode > 0 && list.Contains(d.ProductCode.Value))).Select(q => new CardDetail()
+                        {
+                            ImageKey = string.Format(_cardDetail_ImageKey, q.Id),
+                            BannerBackgroundColor = x.Cards.CardShapId == (int)VirginCardShapes.SingleBanner || x.Cards.CardShapId == (int)FriendiCardShapes.SingleBanner ? string.Format(_cardDetail_BannerBackground, q.Id) : null,
+                            DiscountedAmount = q.DiscountedAmount.HasValue ? q.DiscountedAmount : null,
+                            DiscountedPercent = q.DiscountedPercent.HasValue ? q.DiscountedPercent : null,
+                            DiscountedPrice = q.DiscountedPrice.HasValue ? q.DiscountedPrice : null,
+                            CardTypeId = q.CardTypeId,
+                            CardType = string.IsNullOrEmpty(q.CardTypes.Type) ? null : q.CardTypes.Type,
+                            CTA = q.CTAId.HasValue ? q.CTAValues.CTA : null,
+                            eSIM = q.IsEsim.HasValue ? q.IsEsim.Value : (bool?)null,
+                            SubscriptionPerid = q.SubscriptionPeriod.HasValue ? q.SubscriptionPeriod : null,
+                            Vanity = q.Vanity.HasValue ? q.Vanity.Value : default,
+                            Description1 = !string.IsNullOrEmpty(q.Description1) ? q.Description1 : null,
+                            Description2 = !string.IsNullOrEmpty(q.Description2) ? q.Description1 : null,
+                            GBs = q.GBs.HasValue ? q.GBs : null,
+                            ImageSize = q.ImageSize != null ? q.ImageSize.Size : null,
+                            Minutes = q.Minutes.HasValue ? q.Minutes : null,
+                            Number = string.IsNullOrEmpty(q.Number) ? null : q.Number,
+                            Order = q.Order.Value,
+                            WebImage = q.IsWebImage.HasValue ? q.IsWebImage.Value : (bool?)null,//***
+                            PackCode = String.IsNullOrEmpty(q.PackCode) ? null : q.PackCode,
+                            PlanName = String.IsNullOrEmpty(q.PlanName) ? null : q.PlanName,
+                            Title = String.IsNullOrEmpty(q.Title) ? null : q.Title,
+                            ProductCode = q.ProductCode.Value,
+                            PlanType = string.IsNullOrEmpty(q.PlanType) ? null : q.PlanType,
+                            Price = q.Price.HasValue ? q.Price : null,
+                            Offers = q.OffersForCards.Select(m => m.OfferDetail).ToList(),
+                            NameListForDigitalServices = q.DigitalServicesForCards.Select(m => m.DigitalServices.Service).ToList(),
+                            EnableOptima = q.EnableOptima
+                        }).ToList()
+                    }).Where(v => v.CardList.Count() > 0).ToList();
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;

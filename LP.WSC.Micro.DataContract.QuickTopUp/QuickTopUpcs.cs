@@ -219,5 +219,10 @@ namespace LP.WSC.Micro.DataContract.QuickTopUp
         TopUpForSubAccount = 10
 
     }
+    public enum PromotionPluginCode
+    {
+        manual_recharge = 1,
+        auto_topup = 2,
 
+}
 }

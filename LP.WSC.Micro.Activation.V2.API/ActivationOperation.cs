@@ -21,6 +21,9 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.CRMIntegration;
 using System.Threading.Tasks;
+using LP.WSC.Core.wsPaymentGateWay;
+using Newtonsoft.Json;
+using LP.WSC.Core.AbsherIntegration;
 
 namespace LP.WSC.Micro.Activation.V2.API
 {
@@ -33,6 +36,7 @@ namespace LP.WSC.Micro.Activation.V2.API
         private static double ExpectedExpiryTimeOfAbsherInMin = Convert.ToDouble(ConfigurationManager.AppSettings["ExpectedExpiryTimeOfAbsherInMin"]);
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
         private string customerjourneystatus = System.Configuration.ConfigurationManager.AppSettings["customerjourneystatus"];
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
         //private static bool IsEligibleForAbsher = Convert.ToBoolean(ConfigurationManager.AppSettings["IsEligibleForAbsher"]);
 
         //public DataContract.Activations.booleanResult token(string Token, string CreationDate)
@@ -1084,6 +1088,18 @@ namespace LP.WSC.Micro.Activation.V2.API
                                     if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                                     else language = ActivationService.EngineLanguage.Local;
                                     absherToken = CheckIdentity.AbsherToken;
+                                    string NewAbsherToken = null;
+                                    bool IsAbsher = false;
+                                    if (!string.IsNullOrEmpty(CheckIdentity.transactionId))
+                                    {
+                                        NewAbsherToken = absherToken;
+                                        absherToken = null;
+                                        IsAbsher = true;
+                                    }
+                                    if (postpaidproducts.Contains(UserCommitNumber.ProductCode))
+                                    {
+                                        ratePlan = "postpaid";
+                                    }
                                     var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
                                     {
                                         Email = UserCommitNumber.Email,
@@ -1098,6 +1114,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                         IsDefaultSubscription = true,
                                         Language = language,
                                         KitID = userIMSI ?? null,
+                                        AbsherToken=NewAbsherToken,
                                         MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn
                                         {
                                             ContactNumber = UserCommitNumber.MNPContactNumber,
@@ -1108,6 +1125,10 @@ namespace LP.WSC.Micro.Activation.V2.API
                                     });
                                     if (Results.IsSuccess == true)
                                     {
+                                        if (IsAbsher)
+                                        {
+                                            AbsherProxy.UpdateMobileNumberForAbsherAsync(UserCommitNumber.BookedNumber, CheckIdentity.transactionId);
+                                        }
                                         if (isESIM)
                                         {
                                             selfActivation.SMDP_URL = Results.ESIMData.SMDP_URL;
@@ -1128,11 +1149,18 @@ namespace LP.WSC.Micro.Activation.V2.API
 
                                         if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                         {
+                                            var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "activation");
                                             if (absherToken != null)
                                             {
-                                                db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.Token == absherToken).IsValid = false;
+                                                db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.Token == absherToken && (x.Category == AbsherCategory.ID || x.Category == null)).IsValid = false;
                                                 db.SaveChanges();
                                             }
+                                            else if (IsAbsher)
+                                            {
+                                                db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.AbsherToken == NewAbsherToken && (x.Category == AbsherCategory.ID || x.Category == null)).IsValid = false;
+                                                db.SaveChanges();
+                                            }
+
                                         }
 
                                         return selfActivation;
@@ -1595,9 +1623,9 @@ namespace LP.WSC.Micro.Activation.V2.API
 
         }
 
-        public ResponseResult ActivationMapedResponseError(int ErrorCode)
+        public Core.General.ResponseResult ActivationMapedResponseError(int ErrorCode)
         {
-            ResponseResult _activationMapedResponseError = new ResponseResult();
+            Core.General.ResponseResult _activationMapedResponseError = new Core.General.ResponseResult();
 
             switch (ErrorCode)
             {
@@ -1926,10 +1954,10 @@ namespace LP.WSC.Micro.Activation.V2.API
                     else { isfulfilledForSim = true; }
                     if (AbsherDetail == null) { AbsherDetail = new AbsherDetails(); }
                     else { isfulfilledForAbsher = true; }
-                    if (ConfirmationResult.isPlanPaid && (ConfirmationResult.NumberDetails.IsMNP == true || ConfirmationResult.NumberDetails.Price == 0)) isPlansPaid = ConfirmationResult.isPlanPaid;
+                    if (IncludeCustomerData && ConfirmationResult.isPlanPaid && (ConfirmationResult.NumberDetails.IsMNP == true || ConfirmationResult.NumberDetails.Price == 0)) isPlansPaid = ConfirmationResult.isPlanPaid;
 
                     //-------------------------------------check Absher Status ------------------------------------------------------
-                    IsEligibleForAbsher = user.CustomerEligibililty.IsEligibleForAbsher ?? true;
+                    IsEligibleForAbsher = user.CustomerEligibililty?.IsEligibleForAbsher ?? true;
                     if (!IsEligibleForAbsher)
                     {
                         ActivationModules ModuleToHide = _activationModules.FirstOrDefault(x => x.Code == "FullD");
@@ -2718,17 +2746,37 @@ namespace LP.WSC.Micro.Activation.V2.API
                             Core.ExternalProductAPIs.Product product = POPlanclient.GetProductById(Convert.ToInt32(UserCommitNumber.ProductCode));
 
                             string ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
-
+                            string PAYID = "";
                             if (ProductCategory == "IoT") Process = ActivationService.SelfActivationProcess.IOT;
                             else Process = ActivationService.SelfActivationProcess.Family;
                             if (customerEligibililtyDetails != null && customerEligibililtyDetails.IsEligibile == true)
                             {
                                 if (UserCommitNumber.ReservationStatus == (int)ReservationType.commit && UserCommitNumber.ServicePaymentId != null && UserCommitNumber.ServicePayment.IsServiceDelivered == true && UserCommitNumber.ServicePayment.IsConfirmed == true)
                                 {
+                                    if (UserCommitNumber.ServicePayment != null && (UserCommitNumber.ServicePayment.ServiceId== (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment|| UserCommitNumber.ServicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard))
+                                    {
+                                        int PaymentTransactionId = UserCommitNumber.ServicePayment.PaymentTransactionId ?? 0;
+                                         PAYID = UserCommitNumber.ServicePayment.PAYID;
+                                        var paymentgateway = new PaymentGateWayAPIs();
+                                        var PaymentStatus = paymentgateway.CheckPaymentStatusV3(PaymentTransactionId);
+                                        if (PaymentStatus.Status == 21)
+                                        {
+                                            bool isPlansPaid = false;
+                                            UserCommitNumber.ServicePayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.Void;
+
+                                            UserCommitNumber.ReservationStatus = (int)ReservationType.cancel;
+                                            UserCommitNumber.CancelReservationTime = DateTime.Now;
+
+                                            //db.UserSelectedPlan.RemoveRange(db.UserSelectedPlan.Where(x => x.RegId == regId && x.BookedNumberId == UserCommitNumber.ID).AsEnumerable());
+                                            db.SaveChanges();
+                                            requestActivation.Response = (new ValidationMsg())[ResponseCode.PaymentAuthorizedIsExpired].Result;
+                                            return requestActivation;
+                                        }
+                                    }
                                     UserCommitNumber.ActivationState = 1;
                                     db.SaveChanges();
                                     absherToken = CheckIdentity.AbsherToken;
-                                    Task.Run(() => ActivationServiceClient(ParentCrmAccountId, UserCommitNumber, customerEligibililtyDetails, Process, absherToken, isESIM, userIMSI, RegId));
+                                    Task.Run(() => ActivationServiceClient(ParentCrmAccountId, UserCommitNumber, customerEligibililtyDetails, Process, absherToken, CheckIdentity.transactionId, isESIM, userIMSI, RegId, PAYID));
 
 
                                     if (UserCommitNumber.IsMNP)
@@ -2785,8 +2833,16 @@ namespace LP.WSC.Micro.Activation.V2.API
         }
 
 
-        public void ActivationServiceClient(Registration ParentCrmAccountId, Booked_Numbers UserCommitNumber, CustomerEligibililty oCustomerEligibililty, ActivationService.SelfActivationProcess Process, string absherToken, bool isESIM, string userIMSI, int regId)
+        public void ActivationServiceClient(Registration ParentCrmAccountId, Booked_Numbers UserCommitNumber, CustomerEligibililty oCustomerEligibililty, ActivationService.SelfActivationProcess Process, string absherToken, string absherTransactionID, bool isESIM, string userIMSI, int regId,string PAYID)
         {
+            string NewAbsherToken = null;
+            bool IsAbsher = false;
+            if (!string.IsNullOrEmpty(absherTransactionID))
+            {
+                NewAbsherToken = absherToken;
+                absherToken = null;
+                IsAbsher = true;
+            }
             RequestActivation requestActivation = new RequestActivation();
             using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
             {
@@ -2802,6 +2858,14 @@ namespace LP.WSC.Micro.Activation.V2.API
                 string lang = HttpClientContext.Get("Lang").ToLower();
                 if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                 else language = ActivationService.EngineLanguage.Local;
+                if (postpaidproducts.Contains(UserCommitNumber.ProductCode) &&( UserCommitNumber.ProductCode == "10" || UserCommitNumber.ProductCode == "11"))
+                {
+                    ratePlan = "postpaid";
+                }
+                else
+                {
+                    ratePlan = "prepaid";
+                }
                 var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
                 {
                     Email = UserCommitNumber.Email,
@@ -2820,6 +2884,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     IsDefaultSubscription = true,
                     Language = language,
                     KitID = userIMSI ?? null,
+                    AbsherToken = NewAbsherToken,
                     MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn
                     {
                         ContactNumber = UserCommitNumber.MNPContactNumber,
@@ -2828,10 +2893,15 @@ namespace LP.WSC.Micro.Activation.V2.API
                         IsPortIn = true
                     } : new ActivationService.MNPPortIn()
                 });
+                LP.WSC.Core.Logs.Logs.Information("RequestActivationv2", "RatePlan=" + ratePlan + "" + "Email=" + UserCommitNumber.Email, null);
                 using (WSCEntities db = new WSCEntities())
                 {
                     if (Results.IsSuccess == true)
                     {
+                        if (IsAbsher)
+                        {
+                            AbsherProxy.UpdateMobileNumberForAbsherAsync(UserCommitNumber.BookedNumber, absherTransactionID);
+                        }
                         var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => /*x.RegId == regId&&*/ x.BookedNumber == UserCommitNumber.BookedNumber && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
                         if (BookedNumber != null)
                         {
@@ -2842,9 +2912,83 @@ namespace LP.WSC.Micro.Activation.V2.API
                             //    BookedNumber.ActivationState = 1;
                             //    BookedNumber.MNPStatusID = (int)MNPStatus.Pending;
                             //}
+                            var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "activation");
                             if (absherToken != null)
-                                db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
+                            {
+                                db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken && (x.Category == AbsherCategory.ID || x.Category == null)).IsValid = false;
+                            }
+                            else if (IsAbsher)
+                            {
+                                db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.AbsherToken == NewAbsherToken && (x.Category == AbsherCategory.ID || x.Category == null)).IsValid = false;
+                            }
                             db.SaveChanges();
+
+                            #region Capturepayment
+                            if (!string.IsNullOrEmpty(PAYID))
+                            {
+                                PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+                                UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                                UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                UpdateAuthorizeRequest.AuthID = PAYID;
+                                UpdateAuthorizeRequest.Subscribername = null;
+                                UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                                UpdateAuthorizeRequest.Channel = null;
+                                UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString() + "_" + BookedNumber.BookedNumber + "_Charge";
+                                UpdateAuthorizeRequest.Ownertelno = null;
+                                UpdateAuthorizeRequest.Ownertown = null;
+                                UpdateAuthorizeRequest.Device = null;
+                                UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                UpdateAuthorizeRequest.IsSuccess = true;
+
+
+                                UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+                                var AuthPayment = db.ServicePayment.FirstOrDefault(x => x.PAYID == PAYID && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard));
+                                if (UpdateAuthorizeResponse.response.IsSuccess)
+                                {
+                                    var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.SuccessMessage);
+                                    var servicePayment = new ServicePayment
+                                    {
+                                        PaymentTransactionId = strData.PaymentTransactionsId,
+                                        ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment,
+                                        MSISDN = AuthPayment.MSISDN,
+                                        CreationDate = DateTime.Now,
+                                        RegId = regId,
+                                        PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                                        Amount = AuthPayment.Amount,
+                                        PAYID = PAYID,
+                                        OrderID = strData.OrderId,
+                                        IsConfirmed = true,
+                                        IsServiceDelivered = true,
+                                        PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed,
+                                    };
+                                    db.ServicePayment.Add(servicePayment);
+                                    db.SaveChanges();
+                                    //service payment
+                                }
+                                else
+                                {
+                                    var PaymentStatus = paymentgateway.CheckPaymentStatusV3((int)AuthPayment.PaymentTransactionId);
+                                    var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.ErrorMessage);
+                                    var servicePayment = new ServicePayment
+                                    {
+                                        PaymentTransactionId = strData.PaymentTransactionsId,
+                                        ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment,
+                                        MSISDN = AuthPayment.MSISDN,
+                                        CreationDate = DateTime.Now,
+                                        RegId = regId,
+                                        PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                                        Amount = AuthPayment.Amount,
+                                        PAYID = PAYID,
+                                        OrderID = strData.OrderId,
+                                        PaymentStatus = PaymentStatus.Status
+                                    };
+                                    db.ServicePayment.Add(servicePayment);
+                                    db.SaveChanges();
+                                    //add new table to retry capture
+                                }
+                            }
+                            #endregion
                         }
 
                     }
@@ -2855,8 +2999,15 @@ namespace LP.WSC.Micro.Activation.V2.API
                         if (BookedNumber != null)
                         {
                             BookedNumber.ActivationState = 3;
+                            var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "activation");
                             if (absherToken != null)
-                                db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
+                            {
+                                db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken && (x.Category == AbsherCategory.ID || x.Category == null)).IsValid = false;
+                            }
+                            else if (IsAbsher)
+                            {
+                                db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.AbsherToken == NewAbsherToken && (x.Category == AbsherCategory.ID || x.Category == null)).IsValid = false;
+                            }
                             db.SaveChanges();
                             requestActivation.Response = ActivationMapedResponseError(Convert.ToInt16(Results.ResponseCode));
                             LP.WSC.Core.Logs.Logs.IntegrationError("RequestActivationV2", "ErrorMessage=" + requestActivation.Response.ErrorMessage + "" + "ResponseCode=" + requestActivation.Response.Code, null);
@@ -2881,11 +3032,18 @@ namespace LP.WSC.Micro.Activation.V2.API
             DataContract.Activations.UserIdentity _userIdentity = new DataContract.Activations.UserIdentity();
             using (WSCEntities db = new WSCEntities())
             {
-                AbsherDetails AbsherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.IsValid == true && x.ExpiryTime >= DateTime.Now);
+                var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "activation");
+               
+                AbsherDetails AbsherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.IsValid == true && x.ExpiryTime >= DateTime.Now && (x.Category == AbsherCategory.ID || x.Category == null));
                 if (AbsherToken != null)
                 {
                     _userIdentity.AbsherToken = AbsherToken.Token;
                     _userIdentity.IsValid = true;
+                    if (!string.IsNullOrEmpty(AbsherToken.transactionId))
+                    {
+                        _userIdentity.transactionId = AbsherToken.transactionId;
+                        _userIdentity.AbsherToken = AbsherToken.AbsherToken;
+                    }
                     //_userIdentity.AbsherToken = null;
                     _userIdentity.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 

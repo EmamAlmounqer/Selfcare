@@ -15,7 +15,7 @@
     <RootNamespace>LP.WSC.Micro.Deactivation.API</RootNamespace>
     <AssemblyName>LP.WSC.Micro.Deactivation.API</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort>44397</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
@@ -69,7 +69,7 @@
       <HintPath>..\packages\RestSharp.106.6.10\lib\net452\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Swashbuckle.Core.dll</HintPath>
+      <HintPath>..\..\..\..\Downloads\Dlls\Swashbuckle.Core.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Net.Http" />
@@ -124,64 +124,64 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Connected Services\ActivationService\ActivationService.wsdl" />
-    <None Include="Connected Services\ActivationService\ActivationService.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1.wsdl" />
+    <None Include="Connected Services\ActivationService\ActivationService18.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService1.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService181.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService10.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1810.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService11.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1811.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService12.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1812.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService13.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1813.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService14.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1814.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService15.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1815.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService16.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1816.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService17.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1817.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService2.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService182.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService3.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService183.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService4.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService184.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService5.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService185.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService6.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService186.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService7.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService187.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService8.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService188.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService9.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService189.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ActivationService\configuration91.svcinfo" />
     <None Include="Connected Services\ActivationService\configuration.svcinfo" />
-    <None Include="Connected Services\ActivationService\ActivationService.disco" />
+    <None Include="Connected Services\ActivationService\ActivationService1.disco" />
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Deactivation.API.ActivationService.AccountDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -425,6 +425,18 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Deactivation.API.ActivationService.VirginKitStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Deactivation.API.ActivationService.ActivationDataV2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Deactivation.API.ActivationService.CheckPortInStatusResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Deactivation.API.ActivationService.GetActivationOTPDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Deactivation.API.ActivationService.GetIdDetailsByIMSIResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\ActivationService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -501,9 +513,17 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.Deactivation\LP.WSC.Micro.DataContract.Deactivation.csproj">
       <Project>{ab3a13dd-9d6e-4549-aa8e-ba8d497e41e7}</Project>
       <Name>LP.WSC.Micro.DataContract.Deactivation</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+      <Project>{33ACDE7E-0EC4-4EE0-B628-678A4311F011}</Project>
+      <Name>LP.WSC.NobillCommunicator</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

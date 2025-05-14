@@ -30,10 +30,10 @@ namespace LP.WSC.Micro.Promotion.API.v3.Controllers
         #endregion
         [HttpGet]
         [Route("Check")]
-        public List<ValidatePromoCodeV5> Check(string Code, string MSISDN = null)
+        public List<ValidatePromoCodeV5> Check(string Code, string MSISDN = null , bool? Is5G = false)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "Code", Code }, { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "Code", Code }, { "MSISDN", MSISDN } , { "Is5G", Is5G } };
 
             List<ValidatePromoCodeV5> returnParam = new List<ValidatePromoCodeV5>();
             WebAPIResponse faildresponse;
@@ -44,7 +44,7 @@ namespace LP.WSC.Micro.Promotion.API.v3.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        returnParam = opration.ValidatePromoCode(out ListResult, MSISDN, Code);
+                        returnParam = opration.ValidatePromoCode(out ListResult, Is5G ?? false, MSISDN, Code);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CheckPromoCodeV2");
 

@@ -2,6 +2,7 @@
 using LP.WSC.DataAccess;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Runtime.Serialization;
@@ -26,20 +27,23 @@ namespace VMKSAWSCWindowsHost
         private static string NotificationBrandKey = System.Configuration.ConfigurationManager.AppSettings["NotificationBrandKey"] ?? "Tenant";
         private static string NotificationSystemKey = System.Configuration.ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
 
-        public void CallNotification(string operationName, string uniqueDeviceId, string Brand = "")
+        private string NotificationProductCodeKey = ConfigurationManager.AppSettings["NotificationProductCodeKey"] ?? "ProductCode";
+        private string NotificationProductCode = ConfigurationManager.AppSettings["NotificationProductCode"] ?? "1";
+        public void CallNotification(string operationName, string uniqueDeviceId, string Brand = "", string ProductCode = "")
         {
             PostEventData postEventData = new PostEventData();
             Task.Run(async () =>
-             await CallNotification(operationName, postEventData, uniqueDeviceId, "8",1, Brand));
+             await CallNotification(operationName, postEventData, uniqueDeviceId, "8",1, Brand, ProductCode));
         }
 
         public void Dispose()
         {
         }
 
-        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1, string Brand = "")
+        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1, string Brand = "", string ProductCode = "")
         {
             if (string.IsNullOrEmpty(Brand)) Brand = NotificationBrandVirgin;
+            if (string.IsNullOrEmpty(ProductCode)) ProductCode = NotificationProductCode;
             var dateTime = DateTime.Now;
             string CorrelationId = "WSC-" + Guid.NewGuid().ToString();
             using (WSCEntities db = new WSCEntities())
@@ -71,6 +75,7 @@ namespace VMKSAWSCWindowsHost
                         }
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
                         client.DefaultRequestHeaders.Add(NotificationBrandKey, Brand);
+                        client.DefaultRequestHeaders.Add(NotificationProductCodeKey, ProductCode);
                         client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
                         neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl + "?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);

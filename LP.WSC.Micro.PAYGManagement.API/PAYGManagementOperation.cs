@@ -21,7 +21,9 @@ namespace LP.WSC.Micro.PAYGManagement.API
 {
     public class PAYGManagementOperation : OperationBase
     {
+        private static bool IsKSA = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKSA"] ?? "false");
         private static string INServiceName = ConfigurationManager.AppSettings["INServiceName"];
+        private static string FM_INServiceName = ConfigurationManager.AppSettings["FM_INServiceName"];
         private static string RoamingINServiceName = ConfigurationManager.AppSettings["RoamingINServiceName"];
         private static string _RoamingbaseAddress = ConfigurationManager.AppSettings["_RoamingbaseAddress"];
 
@@ -48,11 +50,15 @@ namespace LP.WSC.Micro.PAYGManagement.API
                     string BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber;
                     if (BookedNumber != null)
                     {
+                        string brand = HttpClientContext.Get("Virgin-Brand");
+                        bool IsFM = brand.ToLower() == "friendi";
                         string ServiceName = !IsRoaming ? INServiceName : RoamingINServiceName;
+                        if (ServiceName == INServiceName && IsFM)
+                            ServiceName = FM_INServiceName;
                         bool serviceStatus = NobillCustomerDetails.GetListCustomerServicesData(BookedNumber, ServiceName, out returnValue);
                         if (returnValue == 0)
                         {
-                            Result.IsPAYGDataActive = serviceStatus;
+                            Result.IsPAYGDataActive = IsFM ? !serviceStatus : serviceStatus;
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         }
                         else
@@ -94,19 +100,84 @@ namespace LP.WSC.Micro.PAYGManagement.API
 
                 using (WSCEntities db = new WSCEntities())
                 {
+                    string brand = HttpClientContext.Get("Virgin-Brand");
+
                     string BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber;
                     if (BookedNumber != null)
                     {
                         HttpClientContext.Add("AlternativeEmail", BookedNumber);
                         try
                         {
+                            bool IsFM = brand.ToLower() == "friendi";
+                            if (IsFM)
+                                INServiceName = FM_INServiceName;
                             bool serviceStatus = NobillCustomerDetails.GetListCustomerServicesData(BookedNumber, INServiceName, out returnValue);
+                            LP.WSC.Core.Logs.Logs.IntegrationError("GetListCustomerServicesData", "BookedNumber=" + BookedNumber + "" + "serviceStatus=" + serviceStatus, null);
 
                             if (returnValue == 0)
                             {
                                 if (IsActivate)
                                 {
-                                    if (!serviceStatus)
+                                    if (!serviceStatus && !IsFM)
+                                    {
+                                        LP.WSC.Core.Logs.Logs.IntegrationError("AddCustomerService", "BookedNumber=" + BookedNumber + "" + "INServiceName=" + INServiceName, null);
+
+                                        int AddServiceResults = NobillCustomerDetails.AddCustomerService(BookedNumber, INServiceName);
+                                        if (AddServiceResults == 0)
+                                        {
+                                            LP.WSC.Core.Logs.Logs.IntegrationError("AddCustomerService", "BookedNumber=" + BookedNumber + "" + "AddServiceResults=" + AddServiceResults, null);
+
+                                            boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            HttpClientContext.Add("ResponseCode", "Enabled");
+                                        }
+                                        else
+                                        {
+                                            LP.WSC.Core.Logs.Logs.IntegrationError("AddCustomerService", "BookedNumber=" + BookedNumber + "" + "AddServiceResults=" + AddServiceResults, null);
+                                            boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                            HttpClientContext.Add("ResponseCode", "FAILED");
+                                            LP.WSC.Core.Logs.Logs.IntegrationError("PAYGData", "ErrorMessage=" + AddServiceResults + "" + "ResponseCode=" + AddServiceResults, null);
+                                        }
+                                    }
+                                    else if (IsFM && serviceStatus && IsKSA)
+                                    {
+                                        int DeleteServiceResults = NobillCustomerDetails.RemoveCustomerService(BookedNumber, INServiceName);
+                                        if (DeleteServiceResults == 0)
+                                        {
+                                            boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            HttpClientContext.Add("ResponseCode", "Enabled");
+                                        }
+                                        else
+                                        {
+                                            boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                            LP.WSC.Core.Logs.Logs.IntegrationError("FM_PAYGData", "ErrorMessage=" + DeleteServiceResults + "" + "ResponseCode=" + DeleteServiceResults, null);
+                                            HttpClientContext.Add("ResponseCode", "FAILED");
+                                        }
+                                    }
+                                    else
+                                    {
+                                        boolResult.Response = (new ValidationMsg())[ResponseCode.ServiceActive].Result;
+                                        HttpClientContext.Add("ResponseCode", "FAILED");
+                                    }
+                                }
+                                else
+                                {
+                                    if (serviceStatus && !IsFM)
+                                    {
+                                        LP.WSC.Core.Logs.Logs.IntegrationError("RemoveCustomerService", "BookedNumber=" + BookedNumber + "" + "INServiceName=" + INServiceName, null);
+
+                                        int DeleteServiceResults = NobillCustomerDetails.RemoveCustomerService(BookedNumber, INServiceName);
+                                        if (DeleteServiceResults == 0)
+                                        {
+                                            boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            HttpClientContext.Add("ResponseCode", "Disabled");
+                                        }
+                                        else
+                                        {
+                                            boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                            HttpClientContext.Add("ResponseCode", "FAILED");
+                                        }
+                                    }
+                                    else if (IsFM && !serviceStatus && IsKSA)
                                     {
                                         int AddServiceResults = NobillCustomerDetails.AddCustomerService(BookedNumber, INServiceName);
                                         if (AddServiceResults == 0)
@@ -119,29 +190,7 @@ namespace LP.WSC.Micro.PAYGManagement.API
 
                                             boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                                             HttpClientContext.Add("ResponseCode", "FAILED");
-                                            LP.WSC.Core.Logs.Logs.IntegrationError("PAYGData", "ErrorMessage=" + AddServiceResults + "" + "ResponseCode=" + AddServiceResults, null);
-                                        }
-                                    }
-                                    else
-                                    {
-                                        boolResult.Response = (new ValidationMsg())[ResponseCode.ServiceActive].Result;
-                                        HttpClientContext.Add("ResponseCode", "FAILED");
-                                    }
-                                }
-                                else
-                                {
-                                    if (serviceStatus)
-                                    {
-                                        int DeleteServiceResults = NobillCustomerDetails.RemoveCustomerService(BookedNumber, INServiceName);
-                                        if (DeleteServiceResults == 0)
-                                        {
-                                            boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            HttpClientContext.Add("ResponseCode", "Disabled");
-                                        }
-                                        else
-                                        {
-                                            boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                                            HttpClientContext.Add("ResponseCode", "FAILED");
+                                            LP.WSC.Core.Logs.Logs.IntegrationError("FM_PAYGData", "ErrorMessage=" + AddServiceResults + "" + "ResponseCode=" + AddServiceResults, null);
                                         }
                                     }
                                     else
@@ -297,11 +346,11 @@ namespace LP.WSC.Micro.PAYGManagement.API
                         if (BookedNumber != null)
                         {
                             POPlanServices client = new POPlanServices();
-                            client.GetServices(new ServiceRequest() { MSISDN=MSISDN}, out resultCode);
-                                Result.Data = new PAYGRates()
-                                {
-                                    Rates = Convert.ToDecimal(0.7),
-                                };
+                            client.GetServices(new ServiceRequest() { MSISDN = MSISDN }, out resultCode);
+                            Result.Data = new PAYGRates()
+                            {
+                                Rates = Convert.ToDecimal(0.7),
+                            };
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Result;
                         }

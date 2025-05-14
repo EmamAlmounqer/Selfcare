@@ -26,6 +26,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
         private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
         private bool GetActivationDate = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["GetActivationDate"]);
+        private static string _customerTagName = ConfigurationManager.AppSettings["CustomerTagName"];
 
         private ValidationMsg validationMsg;
         public LoginDatav2 GetUserProfile()
@@ -117,6 +118,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                         userdata.IsEmailVerified = user.IsEmailVerified;
                         userdata.isPasswordSet = isPasswordSet;
                         userdata.UID = user.ID;
+                      
                         if (GetActivationDate)
                         {
                             SubscribtionData subscribtionDetails = null;
@@ -376,7 +378,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                 using (WSCEntities db = new WSCEntities())
                 {
                     CustomerAgeRange customerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == regid);
-                    if (customerAgeRange == null || (customerAgeRange.BookedNumberId != null && customerAgeRange.Booked_Numbers.BookingStatus == 1))
+                    if (customerAgeRange == null || customerAgeRange.TagName == _customerTagName || (customerAgeRange.BookedNumberId != null && customerAgeRange.Booked_Numbers.BookingStatus == 1))
                     {
                         Response.ProdactCode = null;
                         Response.PendingEmail = null;

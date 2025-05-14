@@ -12,6 +12,7 @@ using LP.WSC.Core.Utilites;
 using SubscribeRequest = LP.WSC.Core.POPlanServices.SubscribeRequest;
 using Service = LP.WSC.Core.POPlanServices.Service;
 
+
 namespace LP.WSC.Micro.GetPlans.API
 {
     public class GetPlansOperation : OperationBase
@@ -414,7 +415,8 @@ namespace LP.WSC.Micro.GetPlans.API
                 if (bookedNumber != null)
                 {
                     POPlanServices client = new POPlanServices();
-                    contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, eserviceType, out resultCode);
+                    
+                        contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, eserviceType, out resultCode);
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                     {
                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -795,9 +797,9 @@ namespace LP.WSC.Micro.GetPlans.API
                     return Results;
                 }
 
-                 number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
-                                                                                && x.BookedNumber == MSISDN
-                                                                                && x.ReservationStatus == (int)ReservationType.commit);
+                number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
+                                                                               && x.BookedNumber == MSISDN
+                                                                               && x.ReservationStatus == (int)ReservationType.commit);
                 if (number == null)
                 {
                     Results.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
@@ -808,7 +810,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Results = getPlansObj.GetPackDetails(MSISDN, SeviceIds, regId,number.ProductCode, out responseCode);
+            Results = getPlansObj.GetPackDetails(MSISDN, SeviceIds, regId, number.ProductCode, out responseCode);
             if (Results != null && responseCode == "000")
                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             if (responseCode == "-1")
@@ -869,7 +871,7 @@ namespace LP.WSC.Micro.GetPlans.API
             if (PromoDetailsList.Count > 1)
                 promoRequest.PluginCode = PromoDetailsList[1];
 
-            LP.WSC.Micro.GetPlans.API.V6.PromotionService.PromotionServiceClient promotionServices = new LP.WSC.Micro.GetPlans.API.V6.PromotionService.PromotionServiceClient();
+           LP.WSC.Micro.GetPlans.API.V6.PromotionService.PromotionServiceClient promotionServices = new LP.WSC.Micro.GetPlans.API.V6.PromotionService.PromotionServiceClient();
             List<int> servicesIds = new List<int>();
             if (ServicesIDs.Contains(','))
             {
@@ -887,10 +889,48 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             else
             {
-                Results.Response = (new ValidationMsg())[ResponseCode.PromoCodeNotExistOrExpired].Result;
+                Results.Response = (new ValidationMsg())[ResponseCode.PromoCodeNotExistOrExpired].Result; 
             }
-
+          
             return Results;
         }
+
+        public EvaluateContentServicesResponse IsEligibleForLineValidity(string MSISDN)
+        {
+
+            EvaluateContentServicesResponse Response = new EvaluateContentServicesResponse();
+
+            string Email = string.Empty;
+            int regId;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            else
+            {
+                if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
+                {
+                    MSISDN = ClientContext.Instance["BookedNumber"].Trim();
+                }
+            }
+
+            GetPlans getPlansObj = new GetPlans();
+            string responseCode = "-1";
+            Response = getPlansObj.IsEligibleForLineValidity(MSISDN, out responseCode);
+            if (Response != null && responseCode == "000")
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (responseCode == "-999")
+                Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+            return Response;
+        }
+
     }
 }

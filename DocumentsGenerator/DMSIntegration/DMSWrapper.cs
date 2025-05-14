@@ -24,7 +24,7 @@ namespace DMSIntegration
 
         public static DocumentDetails PostDocument(DMSContract oDMSDocument)
         {
-            var client = new RestClient($"{_baseAddress}api/v1/customer-documents");
+            var client = new RestClient($"{_baseAddress}api/PostDocument64");
             var request = new RestRequest(Method.POST);
             if (Convert.ToBoolean(ConfigurationManager.AppSettings["IncludDMScredentials"]))
             {

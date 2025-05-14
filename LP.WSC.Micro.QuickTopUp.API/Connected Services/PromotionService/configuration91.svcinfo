@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<<<<<<< HEAD
+<SavedWcfConfigurationInformation xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Version="9.1" CheckSum="nCs64M9zTVMlahEqRXMTFaJ/trFI4zVb5HR8MPVCyAA=">
+=======
 <SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="N8dK/eM8yZr6m0Ci4ETmCo+rlklczYciC9YQIRSWYYo=">
+>>>>>>> OldMaster
   <bindingConfigurations>
     <bindingConfiguration bindingType="basicHttpBinding" name="BasicHttpBinding_IPromotionService">
       <properties>
@@ -110,6 +114,14 @@
         </property>
       </properties>
     </bindingConfiguration>
+<<<<<<< HEAD
+  </bindingConfigurations>
+  <endpoints>
+    <endpoint name="BasicHttpBinding_IPromotionService" contract="PromotionService.IPromotionService" bindingType="basicHttpBinding" address="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc" bindingConfiguration="BasicHttpBinding_IPromotionService">
+      <properties>
+        <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+          <serializedValue>http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc</serializedValue>
+=======
     <bindingConfiguration bindingType="basicHttpBinding" name="BasicHttpsBinding_IPromotionService">
       <properties>
         <property path="/name" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
@@ -225,6 +237,7 @@
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue>http://10.7.224.53/Virgin.SRE.Services/PromotionService.svc</serializedValue>
+>>>>>>> OldMaster
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
@@ -306,6 +319,8 @@
         </property>
       </properties>
     </endpoint>
+<<<<<<< HEAD
+=======
     <endpoint name="BasicHttpsBinding_IPromotionService" contract="PromotionService.IPromotionService" bindingType="basicHttpBinding" address="https://vmdc2-u-scorapp.virginkuwait.local/Virgin.SRE.Services/PromotionService.svc" bindingConfiguration="BasicHttpsBinding_IPromotionService">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
@@ -391,5 +406,6 @@
         </property>
       </properties>
     </endpoint>
+>>>>>>> OldMaster
   </endpoints>
 </SavedWcfConfigurationInformation>

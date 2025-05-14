@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using LP.WSC.Core.PlanServices;
 using LP.WSC.Core.SessionsManagement;
 using System.ServiceModel.Channels;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Core.POPlanServices
 {
@@ -760,7 +761,7 @@ namespace LP.WSC.Core.POPlanServices
             return lPromotionBenefit;
         }
 
-        public List<ExternalProductAPIs.Country> GetCountries(string lang, out ResultCode resultCode)
+        public List<ExternalProductAPIs.Country> GetCountries(string lang,int? productCode, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             List<ExternalProductAPIs.Country> countriesList = new List<ExternalProductAPIs.Country>();
@@ -771,7 +772,7 @@ namespace LP.WSC.Core.POPlanServices
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        countriesList = client.GetCountries(lang);
+                        countriesList = client.GetCountries(lang, productCode);
                     }
                 }
             }
@@ -789,7 +790,7 @@ namespace LP.WSC.Core.POPlanServices
             return countriesList;
         }
 
-        public List<ExternalProductAPIs.Country> GetCountriesWithOperators(ExternalProductAPIs.eServiceType serviceType, out ResultCode resultCode, string lang = "en")
+        public List<ExternalProductAPIs.Country> GetCountriesWithOperators(ExternalProductAPIs.eServiceType serviceType,int? productCode, out ResultCode resultCode,  string lang = "en")
         {
             resultCode = _resultCode;
             List<ExternalProductAPIs.Country> countriesList = new List<ExternalProductAPIs.Country>();
@@ -800,7 +801,7 @@ namespace LP.WSC.Core.POPlanServices
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        countriesList = client.GetCountriesWithOperators(serviceType, lang);
+                        countriesList = client.GetCountriesWithOperators(serviceType, lang, productCode);
                     }
                 }
             }
@@ -3011,13 +3012,13 @@ namespace LP.WSC.Core.POPlanServices
             catch (FaultException<ResultCode> ex)
             {
                 resultCode = ex.Detail;
-                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CheckAutoRenewAndIsEligibleUpfrontDiscount", "", ex);
             }
             catch (Exception ex)
             {
                 resultCode.ErrorCode = "-999";
-                resultCode.MessageDetails = "OptInCustomer-GeneralError";
-                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+                resultCode.MessageDetails = "CheckAutoRenewAndIsEligibleUpfrontDiscount-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("CheckAutoRenewAndIsEligibleUpfrontDiscount", "", ex);
             }
             return IsSuccess;
         }
@@ -3040,13 +3041,13 @@ namespace LP.WSC.Core.POPlanServices
             catch (FaultException<ResultCode> ex)
             {
                 resultCode = ex.Detail;
-                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CheckAutoRenewForLastSubscribtion", "", ex);
             }
             catch (Exception ex)
             {
                 resultCode.ErrorCode = "-999";
-                resultCode.MessageDetails = "OptInCustomer-GeneralError";
-                LP.WSC.Core.Logs.Logs.IntegrationError("OptInCustomer", "", ex);
+                resultCode.MessageDetails = "CheckAutoRenewForLastSubscribtion-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("CheckAutoRenewForLastSubscribtion", "", ex);
             }
             return IsSuccess;
         }
@@ -3078,6 +3079,35 @@ namespace LP.WSC.Core.POPlanServices
             }
             return planPrice;
         }
+        public AddOnEligibility IsEligibleToPurchaseAddOnService(string MSISDN, eServiceType eServiceType, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            AddOnEligibility oAddOnEligibility = new AddOnEligibility();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        oAddOnEligibility = client.IsEligibleToPurchaseAddOnService(MSISDN, eServiceType);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("IsEligibleToPurchaseAddOnService", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "IsEligibleToPurchaseAddOnService-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("IsEligibleToPurchaseAddOnService", "", ex);
+            }
+            return oAddOnEligibility;
+        }
+
     }
 }
 

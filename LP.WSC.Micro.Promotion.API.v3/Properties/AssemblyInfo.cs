@@ -5,11 +5,11 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("LP.WSC.Micro.Promotion.API.v2")]
+[assembly: AssemblyTitle("LP.WSC.Micro.Promotion.API.v3")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("LP.WSC.Micro.Promotion.API.v2")]
+[assembly: AssemblyProduct("LP.WSC.Micro.Promotion.API.v3")]
 [assembly: AssemblyCopyright("Copyright ©  2019")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]

@@ -298,7 +298,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             using (WSCEntities db = new WSCEntities())
             {
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == RegID);
-                if (registration != null && !string.IsNullOrEmpty(registration.ProductCode))
+                if (registration != null && string.IsNullOrEmpty(registration.ProductCode))
                     result.ProductCode = registration.ProductCode;
                 userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID);
                 UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == SRegID);
@@ -359,22 +359,22 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         //}
                         //else
                         //{
-                            List<OffersDetail> DBOffer = db.OffersDetail.ToList();
-                            foreach (var Offer in DBOffer)
+                        List<OffersDetail> DBOffer = db.OffersDetail.ToList();
+                        foreach (var Offer in DBOffer)
+                        {
+                            OfferListOb ObOffer = new OfferListOb()
                             {
-                                OfferListOb ObOffer = new OfferListOb()
-                                {
-                                    Id = Offer.Id,
-                                    PromotionId = Offer.PromotionId,
-                                    PluginCode = Offer.PluginCode,
-                                    OfferType = Offer.OfferType,
-                                    NavigationKey = Offer.NavigationKey,
-                                    PreRequisite = Offer.PreRequisite,
-                                    GroupName = Offer.GroupName,
-                                    IsAdvertising = Offer.IsAdvertising
-                                };
-                                OffersList.Add(ObOffer);
-                            }
+                                Id = Offer.Id,
+                                PromotionId = Offer.PromotionId,
+                                PluginCode = Offer.PluginCode,
+                                OfferType = Offer.OfferType,
+                                NavigationKey = Offer.NavigationKey,
+                                PreRequisite = Offer.PreRequisite,
+                                GroupName = Offer.GroupName,
+                                IsAdvertising = Offer.IsAdvertising
+                            };
+                            OffersList.Add(ObOffer);
+                        }
                         //}
 
 
@@ -385,7 +385,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         List<PromoCode> PromoCodes = db.PromoCode.ToList();
                         List<CustomersOffers> ApplayedOffer = null;
                         //if (bookednumber != null)
-                            ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID /*&& x.BookedNumberId == bookednumber.ID*/).ToList();
+                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID /*&& x.BookedNumberId == bookednumber.ID*/).ToList();
 
                         List<PromoForLater> BTLPromotion = db.PromoForLater.Where(x => x.RegID == RegID /*&& x.BookedNumberID == bookednumber.ID*/ && x.IsReserved == true).ToList();
                         if ((ApplayedOffer != null && ApplayedOffer.Count > 0) /*|| (BTLPromotion != null && BTLPromotion.Count > 0)*/)
@@ -1518,7 +1518,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 foreach (var promo in UserSelectedPromos)
                 {
                     PromoCode promoDetails = AvPromoCode.FirstOrDefault(x => x.ID == promo.PromoCodeID);
-                    if (promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0 /*&& UserSelectedOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode)*/)
+                    if (promoDetails != null && promoDetails.ExtraPromoCode != null && promoDetails.ExtraPromoCode.Count > 0 /*&& UserSelectedOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode)*/)
                     {
                         if (lstCustomersOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode))
                         {
@@ -1559,7 +1559,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             }
                         }
                     }
-                    else
+                    else if(promoDetails != null)
                     {
                         if (lstCustomersOffers.Any(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode))
                         {

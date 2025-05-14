@@ -144,7 +144,10 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
         [DataMember]
         public string productCode { set; get; }
         [DataMember]
-        public bool IsMNP { set; get; }
+        public bool IsMNP { set; get; }    
+        
+        [DataMember]
+        public DateTime? MNPOTPExpiryDate { set; get; }
 
     }
 

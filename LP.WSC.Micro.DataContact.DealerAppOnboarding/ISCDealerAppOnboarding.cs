@@ -12,7 +12,7 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
     public interface ISCDealerAppOnboarding
     {
         [OperationContract]
-        OnboardingDetailsResponse GetOnboardingDetails(string Email);
+        OnboardingDetailsResponse GetOnboardingDetails(string Email, bool isSummary = false);
 
         [OperationContract]
         CustomerDetailsResponse GetCustomerDetails(string Email);
@@ -93,8 +93,11 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         [OperationContract(Name = "CheckMNPNumber")]
         CheckMNPNumberResponse CheckMNPNumber(string MSISDN);
 
-        //[OperationContract(Name = "CheckMNPStatus")]
-        //CheckMNPStatusResponse CheckMNPStatus(string MSISDN);
+        [OperationContract(Name = "CheckOutStandingMNPNumber")]
+        CheckMNPNumberResponse CheckOutStandingMNPNumber(string Email, string MSISDN, string OTP);
+
+        [OperationContract(Name = "CheckMNPStatus")]
+        CheckMNPStatusResponse CheckMNPStatus(string MSISDN);
 
         [OperationContract(Name = "ReserveMNPNumber")]
         booleanResult ReserveMNPNumber(string Email, string MNPNumber, string ContactNumber);
@@ -109,6 +112,7 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         [OperationContract]
         booleanResult AssignPromo(string MSISDN, int UID, int DummyID);
 
-
+        [OperationContract(Name = "CheckMNPNumberV2")]
+        CheckMNPNumberResponse CheckMNPNumberV2(string Email,string MSISDN);
     }
 }

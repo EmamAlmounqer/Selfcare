@@ -1,6 +1,7 @@
 ﻿using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.GetCountryRates;
 using System;
@@ -42,7 +43,19 @@ namespace LP.WSC.Micro.GetCountryRates.API
             using (POPlanServices client = new POPlanServices())
             {
                 ResultCode resultCode;
-                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
+                int? productCode = null;
+                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                {
+                    int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                        productCode = int.Parse(db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ProductCode);
+
+                    }
+                }
+                
+                
+                    CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM,productCode, out resultCode);
                 AvailableService = client.GetServices(new ServiceRequest { ProductCode = DefaultProduct, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RoamingPAYG } }, out resultCode);
             }
             var OutgoingintlCountry = CountriesWithOperators.FirstOrDefault(x => x.CountryCodeISO3 == iso3);
@@ -190,7 +203,21 @@ namespace LP.WSC.Micro.GetCountryRates.API
             using (POPlanServices client = new POPlanServices())
             {
                 ResultCode resultCode;
-                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
+                int? productCode = null;
+                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                {
+                    int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                        var bookedNumber=db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                        if (bookedNumber != null) {
+                            productCode = int.Parse(bookedNumber.ProductCode);
+                        }
+
+                    }
+                }
+                
+                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM,productCode, out resultCode);
                 AvailableService = client.GetServices(new ServiceRequest { ProductCode = DefaultProduct, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RoamingPAYG } }, out resultCode);
             }
 
@@ -279,41 +306,42 @@ namespace LP.WSC.Micro.GetCountryRates.API
                         var SendingSMS = AvailableService.FirstOrDefault(x => x.ZoneIds.Contains(firstOperator.ZoneId) && x.RoamingRateType == ((int)roamingratetype.SendingSMS).ToString());
                         if (CallbacktoUAE != null)
                         {
+                            float? cost = null;
                             PreferedCarriersRating = new CarrierRating
                             {
                                 BackToHomePrice = new Price
                                 {
-                                    Amount = (float)CallbacktoUAE?.Cost,
+                                    Amount = CallbacktoUAE!=null?(float)CallbacktoUAE?.Cost: cost,
                                     Currency = CallbacktoUAE?.Currency,
                                     Unit = GetUnit(CallbacktoUAE?.Unit)
                                 },
                                 CallReceivingPrice = new Price
                                 {
-                                    Amount = (float)Inboundcalls?.Cost,
+                                    Amount = Inboundcalls!=null?(float)Inboundcalls?.Cost:cost,
                                     Currency = Inboundcalls?.Currency,
                                     Unit = GetUnit(Inboundcalls?.Unit)
                                 },
                                 InsideCountryPrice = new Price
                                 {
-                                    Amount = (float)Callinsidevisitedcountry?.Cost,
+                                    Amount = Callinsidevisitedcountry != null ? (float)Callinsidevisitedcountry?.Cost:cost,
                                     Currency = Callinsidevisitedcountry?.Currency,
                                     Unit = GetUnit(Callinsidevisitedcountry?.Unit)
                                 },
                                 SMSReceivingPrice = new Price
                                 {
-                                    Amount = (float)ReceivingSMS?.Cost,
+                                    Amount = ReceivingSMS != null ? (float)ReceivingSMS?.Cost:cost,
                                     Currency = ReceivingSMS?.Currency,
                                     Unit = GetUnit(ReceivingSMS?.Unit)
                                 },
                                 SMSSendingPrice = new Price
                                 {
-                                    Amount = (float)SendingSMS?.Cost,
+                                    Amount = SendingSMS != null ? (float)SendingSMS?.Cost:cost,
                                     Currency = SendingSMS?.Currency,
                                     Unit = GetUnit(SendingSMS?.Unit)
                                 },
                                 ToAnotherCountryPrice = new Price
                                 {
-                                    Amount = (float)Calltoanothercountry?.Cost,
+                                    Amount = Calltoanothercountry != null ? (float)Calltoanothercountry?.Cost:cost,
                                     Currency = Calltoanothercountry?.Currency,
                                     Unit = GetUnit(Calltoanothercountry?.Unit)
                                 },
@@ -352,7 +380,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
                 //}
             }
             code = 0;
-            return GetCountryRatesResponseobj;
+            return GetCountryRatesResponseobj; 
         }
 
         private string GetUnit(eMeasurementUnit? unit)
@@ -381,7 +409,18 @@ namespace LP.WSC.Micro.GetCountryRates.API
                     using (POPlanServices client = new POPlanServices())
                     {
                         ResultCode resultCode;
-                        allCountries = client.GetCountries(lang, out resultCode);
+                        int? productCode = null;
+                        if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                        {
+                            int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                           
+                                productCode = int.Parse(db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ProductCode);
+
+                           
+                        }
+                      
+                        
+                        allCountries = client.GetCountries(lang,productCode, out resultCode);
                     }
                     var iso3 = allCountries.Where(x => x.IncludeInInternationalPack == true).ToList();
                     foreach (var item in iso3)
@@ -430,7 +469,18 @@ namespace LP.WSC.Micro.GetCountryRates.API
             using (POPlanServices client = new POPlanServices())
             {
                 ResultCode resultCode;
-                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
+                int? productCode = null;
+                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                {
+                    int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                        productCode = int.Parse(db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ProductCode);
+
+                    }
+                }
+
+                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM,productCode, out resultCode);
                 AvailableService = client.GetServices(new ServiceRequest { ProductCode = DefaultProduct, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RoamingPAYG } }, out resultCode);
             }
 

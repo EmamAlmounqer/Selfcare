@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -9,7 +9,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>LP.WSC.DataAccess</RootNamespace>
     <AssemblyName>LP.WSC.DataAccess</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
@@ -99,15 +99,14 @@
     <OutputPath>bin\x86\KWA_UAT\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
-    </Reference>
-    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    <Reference Include="EntityFramework">
+      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Net.Http" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Security" />
     <Reference Include="System.Xml.Linq" />
@@ -117,6 +116,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AbsherCategory.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="AbsherDetails.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -158,6 +160,9 @@
     </Compile>
     <Compile Include="AddOnType.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="adjustment_details.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="AdvanceCreditFeeLookups.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -213,6 +218,36 @@
     <Compile Include="CallMeBackHistory.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CallsIndex.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CallZone.cs">
+      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CallZones.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="call_details.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="call_details_Freindi.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="call_details_Stage_One.cs">
+      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="call_details_Stage_Three.cs">
+      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="call_details_Stage_Two.cs">
+      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="call_details_staging.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="call_details_Staging_Freindi.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
     <Compile Include="ChangeNumberLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -228,10 +263,16 @@
     <Compile Include="ClosingReasons.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CNCounterOfRetry.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="connected.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ConnectedUsers.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ContactNumberValidation.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ContentManagementModel.Context.cs">
@@ -248,6 +289,9 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>ContentManagementModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="counter_record.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="Countries.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -312,6 +356,9 @@
     <Compile Include="CustomerIdUpdate.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CustomerMigrationDetails.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="CustomerPreferencesLogs.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -336,6 +383,21 @@
     <Compile Include="CVMPromo.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="C_adjustment_details_old1_.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="C_dbo___adjustment_details_old_.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailyCustomerComsumption.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailyRoamOutCallsCustomerConsumtion.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataIndex.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
     <Compile Include="DealerAppReservePromo.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -346,6 +408,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="DeliveryLookUPs.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DeliveryMethods.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="DeliveryRequest.cs">
@@ -386,6 +451,9 @@
     </Compile>
     <Compile Include="ESimDetails.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="event_details.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="ExchangePricePlan.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -436,9 +504,6 @@
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetNationalSMS_Result.cs">
-      <DependentUpon>_DWHStagingData.tt</DependentUpon>
-    </Compile>
-    <Compile Include="GetNumberChangeHistory_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetRoamInCalls_Result.cs">
@@ -512,6 +577,12 @@
     </Compile>
     <Compile Include="InstantCommissionRequest.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="lastDaysPadsDeatil.cs">
+      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="lastDaysPadsDeatils.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="Latency.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -600,6 +671,9 @@
     <Compile Include="OffersDetail.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="OffersDetail_preprod.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="OneTimeRechargeByCardLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -612,20 +686,26 @@
     <Compile Include="PACIRequests.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="pads_details.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="pads_details_old.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
     <Compile Include="payment.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>payment.Context.tt</DependentUpon>
+      <DependentUpon>Payment.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="payment.cs">
+    <Compile Include="Payment.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>payment.tt</DependentUpon>
+      <DependentUpon>Payment.tt</DependentUpon>
     </Compile>
-    <Compile Include="payment.Designer.cs">
+    <Compile Include="Payment.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>payment.edmx</DependentUpon>
+      <DependentUpon>Payment.edmx</DependentUpon>
     </Compile>
     <Compile Include="PaymentBatchTransactions.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -634,7 +714,7 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="PaymentTransaction.cs">
-      <DependentUpon>payment.tt</DependentUpon>
+      <DependentUpon>Payment.tt</DependentUpon>
     </Compile>
     <Compile Include="PaymentTransactions.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -699,6 +779,9 @@
     <Compile Include="PromotionalAds.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="PromotionalAds_Preprod.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="PromotionDenominations.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -716,6 +799,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Province_BackUp.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="qaffa_CRM.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="RechargServicestatus.cs">
@@ -760,9 +846,6 @@
     <Compile Include="reg_bkp_today.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="ReplaceNumberLogs.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="ReportCoverage.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -805,6 +888,9 @@
     <Compile Include="ServicePayment.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ServicePaymentRetryDetails.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Services.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -820,11 +906,26 @@
     <Compile Include="ShipmentDetails.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="simbox.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SIMDeliveryOption.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SIMDeliveryOptionMapping.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="SimReplacement.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="SMSIndex.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
     <Compile Include="SMSLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sms_details.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="SocialQueueHistory.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -989,6 +1090,21 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>_DWHStagingData.edmx</DependentUpon>
     </Compile>
+    <Compile Include="_FMDWHStagingData.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>_FMDWHStagingData.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="_FMDWHStagingData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>_FMDWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="_FMDWHStagingData.Designer.cs">
+      <DependentUpon>_FMDWHStagingData.edmx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
@@ -1020,18 +1136,25 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>WSCModel1.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <EntityDeploy Include="payment.edmx">
+    <EntityDeploy Include="Payment.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>payment.Designer.cs</LastGenOutput>
+      <LastGenOutput>Payment.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <None Include="payment.edmx.diagram">
-      <DependentUpon>payment.edmx</DependentUpon>
+    <None Include="Payment.edmx.diagram">
+      <DependentUpon>Payment.edmx</DependentUpon>
     </None>
     <None Include="WSCModel.edmx.diagram">
       <DependentUpon>WSCModel.edmx</DependentUpon>
     </None>
     <None Include="_DWHStagingData.edmx.diagram">
       <DependentUpon>_DWHStagingData.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="_FMDWHStagingData.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>_FMDWHStagingData.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="_FMDWHStagingData.edmx.diagram">
+      <DependentUpon>_FMDWHStagingData.edmx</DependentUpon>
     </None>
   </ItemGroup>
   <ItemGroup>
@@ -1055,15 +1178,15 @@
       <DependentUpon>CreditTransferModel.edmx</DependentUpon>
       <LastGenOutput>CreditTransferModel.cs</LastGenOutput>
     </Content>
-    <Content Include="payment.Context.tt">
+    <Content Include="Payment.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>payment.edmx</DependentUpon>
-      <LastGenOutput>payment.Context.cs</LastGenOutput>
+      <DependentUpon>Payment.edmx</DependentUpon>
+      <LastGenOutput>Payment.Context.cs</LastGenOutput>
     </Content>
-    <Content Include="payment.tt">
+    <Content Include="Payment.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>payment.edmx</DependentUpon>
-      <LastGenOutput>payment.cs</LastGenOutput>
+      <DependentUpon>Payment.edmx</DependentUpon>
+      <LastGenOutput>Payment.cs</LastGenOutput>
     </Content>
     <Content Include="WSCModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
@@ -1079,13 +1202,23 @@
     <Content Include="_DBChangesScripts\schema.sql" />
     <Content Include="_DWHStagingData.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>_DWHStagingData.edmx</DependentUpon>
       <LastGenOutput>_DWHStagingData.Context.cs</LastGenOutput>
+      <DependentUpon>_DWHStagingData.edmx</DependentUpon>
     </Content>
     <Content Include="_DWHStagingData.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>_DWHStagingData.edmx</DependentUpon>
       <LastGenOutput>_DWHStagingData.cs</LastGenOutput>
+      <DependentUpon>_DWHStagingData.edmx</DependentUpon>
+    </Content>
+    <Content Include="_FMDWHStagingData.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>_FMDWHStagingData.Context.cs</LastGenOutput>
+      <DependentUpon>_FMDWHStagingData.edmx</DependentUpon>
+    </Content>
+    <Content Include="_FMDWHStagingData.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>_FMDWHStagingData.cs</LastGenOutput>
+      <DependentUpon>_FMDWHStagingData.edmx</DependentUpon>
     </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

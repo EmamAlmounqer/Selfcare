@@ -250,7 +250,7 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public string Type { get; set; }
         [DataMember]
-        public Dictionary<string, dynamic> DTO { get; set; }
+        public string DTO { get; set; }
         [DataMember]
         public string MediaType { get; set; }
 

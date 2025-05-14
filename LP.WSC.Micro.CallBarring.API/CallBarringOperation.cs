@@ -145,6 +145,7 @@ namespace LP.WSC.Micro.CallBarring.API
         public CurrentResponse Current(string MSISDN)
         {
             CurrentResponse Result = new CurrentResponse();
+            Booked_Numbers number = new Booked_Numbers();
             try
             {
                 int regId = 0;
@@ -168,7 +169,7 @@ namespace LP.WSC.Micro.CallBarring.API
                         return Result;
                     }
 
-                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
+                    number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
                                                                                     && x.BookedNumber == MSISDN
                                                                                     && x.ReservationStatus == (int)ReservationType.commit);
                     if (number == null)
@@ -196,7 +197,7 @@ namespace LP.WSC.Micro.CallBarring.API
                         List<Core.ExternalProductAPIs.Country> CountriesWithOperators = null;
 
                         ResultCode resultCode;
-                        CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
+                        CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM,int.Parse(number.ProductCode), out resultCode);
 
                         foreach (var item in CountriesWithOperators)
                         {
@@ -301,7 +302,7 @@ namespace LP.WSC.Micro.CallBarring.API
         {
 
             SubscriptionResponse Result = new SubscriptionResponse();
-
+            Booked_Numbers number = new Booked_Numbers();
             int regId = 0;
             using (WSCEntities db = new WSCEntities())
             {
@@ -323,7 +324,7 @@ namespace LP.WSC.Micro.CallBarring.API
                     return Result;
                 }
 
-                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
+                number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
                                                                                 && x.BookedNumber == MSISDN
                                                                                 && x.ReservationStatus == (int)ReservationType.commit);
                 if (number == null)
@@ -380,7 +381,7 @@ namespace LP.WSC.Micro.CallBarring.API
                 using (POPlanServices client = new POPlanServices())
                 {
                     ResultCode resultCode;
-                    CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
+                    CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM,int.Parse(number.ProductCode), out resultCode);
                 }
                 string[] countriesList = Countries.Split(',');
                 string CountryCode = string.Empty;
@@ -448,7 +449,7 @@ namespace LP.WSC.Micro.CallBarring.API
         public SubscriptionResponse SubscriptionPatch(string MSISDN, int serviceId, string action, string Numbers, string Countries)
         {
             SubscriptionResponse Result = new SubscriptionResponse();
-
+            Booked_Numbers number = new Booked_Numbers();
             int regId = 0;
             using (WSCEntities db = new WSCEntities())
             {
@@ -470,7 +471,7 @@ namespace LP.WSC.Micro.CallBarring.API
                     return Result;
                 }
 
-                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
+                number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
                                                                                 && x.BookedNumber == MSISDN
                                                                                 && x.ReservationStatus == (int)ReservationType.commit);
                 if (number == null)
@@ -486,7 +487,7 @@ namespace LP.WSC.Micro.CallBarring.API
                 using (POPlanServices client = new POPlanServices())
                 {
                     ResultCode resultCode;
-                    CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
+                    CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM,int.Parse(number.ProductCode), out resultCode);
                 }
                 string[] countriesList = Countries.Split(',');
                 string CountryCode = string.Empty;

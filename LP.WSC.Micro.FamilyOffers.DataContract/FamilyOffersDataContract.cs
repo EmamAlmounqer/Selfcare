@@ -62,6 +62,8 @@ namespace LP.WSC.Micro.FamilyOffers.DataContract
 
         [DataMember]
         public int VanityId { set; get; }
+        [DataMember]
+        public int[][] PlanIds { set; get; }
     }
 
 
@@ -79,7 +81,6 @@ namespace LP.WSC.Micro.FamilyOffers.DataContract
     {
 
     }
-
     [Serializable]
     [DataContract]
     public class OfferListOb

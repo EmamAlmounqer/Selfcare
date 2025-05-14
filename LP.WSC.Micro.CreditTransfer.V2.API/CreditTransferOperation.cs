@@ -26,6 +26,9 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
         private static bool IsKSA = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKSA"]);
         private static bool TakeDecimal = Convert.ToBoolean(ConfigurationManager.AppSettings["TakeDecimal"]);
+        private static int RetryRequestOTPCount = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPCount"]??"5");
+        private static int RetryRequestOTPBlockTime = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPBlockTime"] ?? "30");
+
 
 
 
@@ -185,10 +188,40 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                     Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.CreditTransfer);
                     if (ExistVerification != null)
+                    {
+                        if (RetryRequestOTPCount<= (ExistVerification.RetryCount??1) && ExistVerification.LastRetryDatetime!=null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime)>=DateTime.Now)
+                        {
+                            verificationResult.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                            return verificationResult;
+                        }
+                        ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
+                        if(ExistVerification.RetryCount > RetryRequestOTPCount)
+                        {
+                            ExistVerification.RetryCount = 1;
+                        }
+                        ExistVerification.LastRetryDatetime = DateTime.Now;
                         verficationCode = ExistVerification.Code;
+                        db.SaveChanges();
+                        
+                    }
                     else
                     {
-                        verficationCode = CommonUtilites.GeneratePin();
+                        int retryCount = 1;
+                        Verification oldVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.CreditTransfer);
+                        if (oldVerification != null)
+                        {
+                            if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                            {
+                                verificationResult.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                                return verificationResult;
+                            }
+                            retryCount = (oldVerification.RetryCount ?? 1)+1;
+                            if (retryCount > RetryRequestOTPCount)
+                            {
+                                retryCount = 1;
+                            }
+                        }
+                            verficationCode = CommonUtilites.GeneratePin();
                         //ADD RECORD TO VERFICATION TABLED:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.CreditTransfer.API\Global.asax
                         Verification verficationTbl = (new Verification
                         {
@@ -197,7 +230,9 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                             CodeDateTime = DateTime.Now,
                             MonitoredProcessID = (int)MonitoredProcesses.CreditTransfer,
                             ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                            Status = 1
+                            Status = 1,
+                            RetryCount=retryCount,
+                            LastRetryDatetime= DateTime.Now
                         });
                         db.Verification.Add(verficationTbl);
                         db.SaveChanges();
@@ -212,6 +247,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                     DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
                     List<@params> param = new List<@params>();
+                    param.Add(new @params { key = "ExpiryInMin", value = VerficationCodeExpiryPeriod });
                     param.Add(new @params { key = "Amount", value = AmountRiyal.ToString() });
                     param.Add(new @params { key = "MSISDN", value = request.TransferTo.ToString() });
                     param.Add(new @params { key = "code", value = verficationCode });
@@ -222,7 +258,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     HttpClientContext.Add("VerficationCode", verficationCode);
                     HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
                     HttpClientContext.Add("uniqueDeviceId", currentCustomerMSISDN);
-
+                    HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
 
 
 
@@ -541,9 +577,39 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                     Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.CreditTransfer);
                     if (ExistVerification != null)
+                    {
+                        if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                        {
+                            Results.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                            return Results;
+                        }
+                        ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
+                        if (ExistVerification.RetryCount > RetryRequestOTPCount)
+                        {
+                            ExistVerification.RetryCount = 1;
+                        }
+                        ExistVerification.LastRetryDatetime = DateTime.Now;
                         verficationCode = ExistVerification.Code;
+                        db.SaveChanges();
+                    }
                     else
                     {
+                        int retryCount = 1;
+                        Verification oldVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.CreditTransfer);
+                        if (oldVerification != null)
+                        {
+                            if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                            {
+                                Results.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                                return Results;
+                            }
+                            retryCount = (oldVerification.RetryCount ?? 1) + 1;
+                            if (retryCount > RetryRequestOTPCount)
+                            {
+                                retryCount = 1;
+                            }
+                        }
+
                         verficationCode = CommonUtilites.GeneratePin();
                         //ADD RECORD TO VERFICATION TABLED:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.CreditTransfer.API\Global.asax
                         Verification verficationTbl = (new Verification
@@ -553,7 +619,9 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                             CodeDateTime = DateTime.Now,
                             MonitoredProcessID = (int)MonitoredProcesses.CreditTransfer,
                             ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                            Status = 1
+                            Status = 1,
+                            RetryCount = retryCount,
+                            LastRetryDatetime = DateTime.Now
                         });
                         db.Verification.Add(verficationTbl);
                         db.SaveChanges();
@@ -755,8 +823,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
             LP.WSC.Micro.CreditTransfer.V2.API.IntCreditTransferService.product[] products;
             int clientResult;
-            using (IntCreditTransferService.ICTClient client = new IntCreditTransferService.ICTClient())
-            {
+           
                 // Convert from Arabic Digit to English 
                 MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
                 ///////////////////////////////////////////////////////////////////////////////////
@@ -765,8 +832,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                     using (CreditTransferService.CreditTransferServiceClient client1 = new CreditTransferService.CreditTransferServiceClient())
                     {
-                        client.ClientCredentials.Windows.ClientCredential.UserName = _creditTransferUsername;
-                        client.ClientCredentials.Windows.ClientCredential.Password = _creditTransferPassword;
+                        
 
                         /* CreditTransferService.ValidateTransferInputsRequest */
                         var result = client1.GetDenomination();
@@ -774,8 +840,10 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 }
                 else
                 {
-
-
+                using (IntCreditTransferService.ICTClient client = new IntCreditTransferService.ICTClient())
+                {
+                    client.ClientCredentials.Windows.ClientCredential.UserName = _creditTransferUsername;
+                    client.ClientCredentials.Windows.ClientCredential.Password = _creditTransferPassword;
                     clientResult = client.GetDenominations(MSISDN, out products);
                     if (clientResult == 0 && products != null)
                     {
@@ -801,8 +869,9 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     }
                 }
 
-
             }
+
+
 
             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return Results;

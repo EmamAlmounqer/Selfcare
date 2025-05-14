@@ -16,9 +16,9 @@ namespace StoreFront.DataAccess
     {
         public CardShapes()
         {
-            this.Cards = new HashSet<Cards>();
             this.ShapeTypeAssociation = new HashSet<ShapeTypeAssociation>();
             this.ChannelShapeAssociation = new HashSet<ChannelShapeAssociation>();
+            this.Cards = new HashSet<Cards>();
         }
     
         public int Id { get; set; }
@@ -27,8 +27,8 @@ namespace StoreFront.DataAccess
         public int BrandId { get; set; }
     
         public virtual Brands Brands { get; set; }
-        public virtual ICollection<Cards> Cards { get; set; }
         public virtual ICollection<ShapeTypeAssociation> ShapeTypeAssociation { get; set; }
         public virtual ICollection<ChannelShapeAssociation> ChannelShapeAssociation { get; set; }
+        public virtual ICollection<Cards> Cards { get; set; }
     }
 }

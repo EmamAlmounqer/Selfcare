@@ -17,7 +17,7 @@ using Newtonsoft.Json;
 using LP.WSC.Core.POPlanServices;
 using System.Threading.Tasks;
 using LP.WSC.Micro.DataContract.DataSharing;
-using LP.WSC.Micro.Notification;
+
 
 namespace Lp.WSC.Micro.DataSharing.Api
 {
@@ -884,6 +884,8 @@ namespace Lp.WSC.Micro.DataSharing.Api
                 return "AlreadyWithSharedData";
             else if (EligibilityReasone == "Consumer has an active plan share")
                 return "AlreadyWithSharedData";
+            else if (EligibilityReasone == "Customer associated with this product is not eligible for shared plans")
+                return "AssociateCustomerNotEligible";
             else
                 return EligibilityReasone;
         }

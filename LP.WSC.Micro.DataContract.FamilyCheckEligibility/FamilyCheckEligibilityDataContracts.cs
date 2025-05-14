@@ -8,6 +8,26 @@ using LP.WSC.Core.General;
 
 namespace LP.WSC.Micro.DataContract.FamilyCheckEligibility
 {
+    public class EvaluateCustomerResponse
+    {
+        public bool AllowPostpaidActivation { get; set; }
+        public bool AllowPreToPostMigration { get; set; }
+        public bool AllowPPLUpgrade { get; set; }
+        public bool IsDepositRequired { get; set; }
+        public decimal DepositAmount { get; set; }
+        public bool IsAdvancePaymentRequired { get; set; }
+        public decimal AdvancePaymentAmount { get; set; }
+        public string RankScoreSource { get; set; }
+        public bool IsEligible { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class IsEligibleForAbsherResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsEligible { set; get; }
+    }
+
     [Serializable]
     [DataContract]
     public class GetTypeResponse : ReturnResponse
@@ -123,5 +143,44 @@ namespace LP.WSC.Micro.DataContract.FamilyCheckEligibility
 
 
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class IsEligibleForPostpaidResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsEligible { set; get; }
+
+        [DataMember]
+        public bool CRMINFOMissing { set; get; }
+
+
+        [DataMember]
+        public CRMINFO CRMINFO { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CRMINFO
+    {
+        [DataMember]
+        public string FirstName { set; get; }
+        [DataMember]
+        public string LastName { set; get; }
+        [DataMember]
+        public string DateOfBirth { set; get; }
+        [DataMember]
+        public int? MaritalStatus { set; get; }
+        [DataMember]
+        public int? Gender { set; get; }
+        [DataMember]
+        public string Residence { set; get; }
+        [DataMember]
+        public string Nationality { set; get; }
+        [DataMember]
+        public string PhoneNumber { set; get; }
+    }
+
 
 }

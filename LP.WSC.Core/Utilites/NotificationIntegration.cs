@@ -25,10 +25,34 @@ namespace LP.WSC.Core.Utilites
         private string NotificationSystem = System.Configuration.ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
         private string NotificationBrandKey = ConfigurationManager.AppSettings["NotificationBrandKey"] ?? "Tenant";
         private string NotificationSystemKey = ConfigurationManager.AppSettings["NotificationSystemKey"] ?? "System";
-
+        private string NotificationProductCodeKey = ConfigurationManager.AppSettings["NotificationProductCodeKey"] ?? "ProductCode";
+        private string NotificationProductCode = ConfigurationManager.AppSettings["NotificationProductCode"] ?? "1";
         private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
 
-        public async Task CallNotification(string operationName, string uniqueDeviceId, PostEventData postEventData = null, string responseStatusCode = "8", string brand = "")
+        public async Task CallNotification(string operationName, string uniqueDeviceId, PostEventData postEventData = null, string responseStatusCode = "8")
+        {
+            string brand = "";
+            if (HttpClientContext.Get("Virgin-Brand") != null && HttpClientContext.Get("Virgin-Brand") != "")
+            {
+                brand = HttpClientContext.Get("Virgin-Brand");
+            }
+            else brand = NotificationBrandVirgin;
+
+
+            string ProductCode = "";
+            if (HttpClientContext.Get("ProductCode") != null && HttpClientContext.Get("ProductCode") != "")
+            {
+                ProductCode = HttpClientContext.Get("ProductCode");
+            }
+            else ProductCode = NotificationProductCode;
+
+
+            postEventData = postEventData == null ? new PostEventData() : postEventData;
+            // CallNotification(operationName, postEventData, uniqueDeviceId, responseStatusCode).GetAwaiter().GetResult();
+            Task.Run(async () => await CallNotification(operationName /*+ operationName*/, postEventData, uniqueDeviceId, responseStatusCode, 1, brand, ProductCode));
+
+        }
+        public async Task CallNotification(string operationName, string uniqueDeviceId, PostEventData postEventData = null, string responseStatusCode = "8", string brand = "", string ProductCode = "")
         {
 
             if (string.IsNullOrEmpty(brand))
@@ -40,16 +64,43 @@ namespace LP.WSC.Core.Utilites
                 else brand = NotificationBrandVirgin;
             }
 
+            if (string.IsNullOrEmpty(ProductCode))
+            {
+                if (HttpClientContext.Get("ProductCode") != null && HttpClientContext.Get("ProductCode") != "")
+                {
+                    ProductCode = HttpClientContext.Get("ProductCode");
+                }
+                else ProductCode = NotificationProductCode;
+            }
+
+
             postEventData = postEventData == null ? new PostEventData() : postEventData;
             // CallNotification(operationName, postEventData, uniqueDeviceId, responseStatusCode).GetAwaiter().GetResult();
-            Task.Run(async () => await CallNotification(operationName /*+ operationName*/, postEventData, uniqueDeviceId, responseStatusCode, 1, brand));
+            Task.Run(async () => await CallNotification(operationName /*+ operationName*/, postEventData, uniqueDeviceId, responseStatusCode, 1, brand, ProductCode));
         }
         public void Dispose()
         {
         }
 
-        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1, string brand = "")
+        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1, string brand = "", string ProductCode = "")
         {
+            if (string.IsNullOrEmpty(brand))
+            {
+                if (HttpClientContext.Get("Virgin-Brand") != null && HttpClientContext.Get("Virgin-Brand") != "")
+                {
+                    brand = HttpClientContext.Get("Virgin-Brand");
+                }
+                else brand = NotificationBrandVirgin;
+            }
+
+            if (string.IsNullOrEmpty(ProductCode))
+            {
+                if (HttpClientContext.Get("ProductCode") != null && HttpClientContext.Get("ProductCode") != "")
+                {
+                    ProductCode = HttpClientContext.Get("ProductCode");
+                }
+                else ProductCode = NotificationProductCode;
+            }
             var dateTime = DateTime.Now;
             string CorrelationId = "WSC-" + Guid.NewGuid().ToString();
             using (WSCEntities db = new WSCEntities())
@@ -83,6 +134,7 @@ namespace LP.WSC.Core.Utilites
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
 
                         client.DefaultRequestHeaders.Add(NotificationBrandKey, brand);
+                        client.DefaultRequestHeaders.Add(NotificationProductCodeKey, ProductCode);
                         client.DefaultRequestHeaders.Add(NotificationSystemKey, NotificationSystem);
 
                         neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
@@ -131,6 +183,7 @@ namespace LP.WSC.Core.Utilites
             }
         }
     }
+
     [DataContract]
     public class PostEventData
     {

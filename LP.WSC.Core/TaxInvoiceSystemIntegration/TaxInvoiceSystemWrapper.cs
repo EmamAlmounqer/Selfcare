@@ -65,7 +65,7 @@ namespace LP.WSC.Core.TaxInvoiceSystem
                 customerInvoiceRequest.SystemCode = _systemCode;
                 client.Authenticator = new HttpBasicAuthenticator(_userName, _password);
                 RestRequest request = new RestRequest("Invoice/v1/CustomerInvoice", Method.POST);
-                request.AddParameter("application/json; charset=utf-8", JsonConvert.SerializeObject(customerInvoiceRequest), ParameterType.RequestBody);
+                request.AddParameter("application/json; charset=utf-8" ,JsonConvert.SerializeObject(customerInvoiceRequest), ParameterType.RequestBody);
                 response = client.Execute(request);
                 customerInvoiceResponse = JsonConvert.DeserializeObject<CustomerInvoiceResponse>(response.Content);
                 if (!response.IsSuccessful)

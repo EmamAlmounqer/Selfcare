@@ -201,7 +201,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4.Controllers
                         returnParam = opration.IsDigitalOffer(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "IsDigitalOffer");
-                       
+
                     }
                 }
                 catch (FaultException ex)
@@ -258,6 +258,85 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4.Controllers
             }
         }
 
+
+        [HttpPost]
+        [Route("ModifyCustomerSubscription")]
+        public booleanResult ModifySubscription(string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object>();
+
+            param.Add("MSISDN", MSISDN);
+
+
+            booleanResult returnParam = new booleanResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (GetUserProfileOperation opration = new GetUserProfileOperation())
+                    {
+
+                        returnParam = opration.ModifySubscription(MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "ModifyCustomerSubscription");
+
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
         //[HttpGet]
         //[Route("FamilyFlowStatus")]
         //public GetFlowStatusV2Response FamilyFlowStatus()
@@ -265,160 +344,9 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4.Controllers
         //    var outParam = new Dictionary<string, object>();
         //    var param = new Dictionary<string, object>();
 
-
-        //    GetFlowStatusV2Response returnParam = new GetFlowStatusV2Response();
-        //    WebAPIResponse faildresponse;
-        //    using (Audit audit = new Audit(param, () => returnParam))
-        //    {
-        //        try
-        //        {
-        //            using (GetUserProfileOperation opration = new GetUserProfileOperation())
-        //            {
-
-        //                returnParam = opration.GetFamilyFlowStatus();
-        //                outParam.Add("returnParam", returnParam);
-        //                audit.NotifyOutputParameters(outParam, "", "GetFamilyFlowStatus");
-        //                // return returnParam;
-        //            }
-        //        }
-        //        catch (FaultException ex)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
-
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = ex.Message;
-        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-        //        }
-        //        catch (SessionTimeOutException stoe)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-        //        }
-        //        catch (UnAuthorizedException e)
-        //        {
-        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-        //        }
-        //        catch (LoginIdExpireException)
-        //        {
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-        //        }
-        //        catch (Exception ex)
-        //        {
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
-        //        }
-
-        //        if (returnParam.Response.Code == 8)
-        //            return SendResponse(returnParam, HttpStatusCode.OK);
-        //        else
-        //        {
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-        //            return returnParam;
-        //        }
-        //    }
-        //}
-
-        //[HttpGet]
-        //[Route("IsPasswordSet")]
-        //public IspasswordSetResponse IsPasswordSet()
-        //{
-        //    var outParam = new Dictionary<string, object>();
-        //    var param = new Dictionary<string, object>();
-
-
-        //    IspasswordSetResponse returnParam = new IspasswordSetResponse();
-        //    WebAPIResponse faildresponse;
-        //    using (Audit audit = new Audit(param, () => returnParam))
-        //    {
-        //        try
-        //        {
-        //            using (GetUserProfileOperation opration = new GetUserProfileOperation())
-        //            {
-
-        //                returnParam = opration.IsPasswordSet();
-        //                outParam.Add("returnParam", returnParam);
-        //                audit.NotifyOutputParameters(outParam, "", "IsPasswordSet");
-        //                // return returnParam;
-        //            }
-        //        }
-        //        catch (FaultException ex)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
-
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = ex.Message;
-        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-        //        }
-        //        catch (SessionTimeOutException stoe)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-        //        }
-        //        catch (UnAuthorizedException e)
-        //        {
-        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-        //        }
-        //        catch (LoginIdExpireException)
-        //        {
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-        //        }
-        //        catch (Exception ex)
-        //        {
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
-        //        }
-
-        //        if (returnParam.Response.Code == 8)
-        //            return SendResponse(returnParam, HttpStatusCode.OK);
-        //        else
-        //        {
-        //            faildresponse = new WebAPIResponse();
-        //            faildresponse.ErrorCode = returnParam.Response.Code;
-        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-        //            return returnParam;
-        //        }
-        //    }
-        //}
-
-        //[HttpPost]
-        //[Route("FlowStatusFlag")]
-        //public booleanResult FlowStatusFlag(string flagCode, bool value)
-        //{
-        //    var outParam = new Dictionary<string, object>();
-        //    var param = new Dictionary<string, object> { { "FlagCode", flagCode }, { "Value", value } };
-
+        //    param.Add("MSISDN", MSISDN);
+        //    param.Add("PropertyName", PropertyName);
+        //    param.Add("PropertyValue", PropertyValue);
 
         //    booleanResult returnParam = new booleanResult();
         //    WebAPIResponse faildresponse;
@@ -429,10 +357,10 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4.Controllers
         //            using (GetUserProfileOperation opration = new GetUserProfileOperation())
         //            {
 
-        //                returnParam = opration.SetFlowStatusFlag(flagCode, value);
+        //                returnParam = opration.ModifySubscription(MSISDN, PropertyName, PropertyValue);
         //                outParam.Add("returnParam", returnParam);
-        //                audit.NotifyOutputParameters(outParam, "", "SetFlowStatusFlag");
-        //                // return returnParam;
+        //                audit.NotifyOutputParameters(outParam, "", "ModifyCustomerSubscription");
+                       
         //            }
         //        }
         //        catch (FaultException ex)
@@ -488,5 +416,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4.Controllers
         //        }
         //    }
         //}
+
+        
     }
 }

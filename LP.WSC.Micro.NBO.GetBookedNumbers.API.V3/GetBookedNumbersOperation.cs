@@ -23,6 +23,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private bool IsCustomerAllowedFlag = Convert.ToBoolean(ConfigurationManager.AppSettings["IsCustomerAllowedFlag"]);
         private int ShowRecentMNPStatusInDays = Convert.ToInt32(ConfigurationManager.AppSettings["ShowRecentMNPStatusInDays"] ?? "1");
+        private int MNPExpiryDateInMin = Convert.ToInt32(ConfigurationManager.AppSettings["MNPExpiryDateInMin"] ?? "0");
 
         public CommitedBookingNumbersResponseV3 GetUserCommitedBookingNumbers()
         {
@@ -626,16 +627,6 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
 
             using (WSCEntities context = new WSCEntities())
             {
-                //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
-                //List<int> externalNumbersAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
-                //if (externalNumbersAccess != null)
-                //{
-                //    _externalNumbersAccess = context.Booked_Numbers.Where(y => externalNumbersAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && y.BookingExpiryDate > DateTime.Now).ToList();
-                //    externalNumbers.AddRange(_externalNumbersAccess);
-                //}
-                //foreach (int reservationType in ListIDs)
-                //{
-                //status = (LP.WSC.Core.Utilites.ReservationType)reservationType;
                 List<Booked_Numbers> numbers = new List<Booked_Numbers>();
                 numbers = context.Booked_Numbers.Include("Registration").Include("VanityLevels").Where(x => (x.RegId == RegId && ListIDs.Contains(x.ReservationStatus ?? 0))).OrderBy(x => x.ReservationTime).Distinct().ToList<Booked_Numbers>();
                 List<Booked_Numbers> numbersAfterDic = numbers.OrderBy(y => y.ID).GroupBy(x => x.BookedNumber).Select(g => g.Last()).ToList<Booked_Numbers>();
@@ -689,8 +680,25 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
                     int? operatorId = null;
                     int regid = (int)number.RegId;
                     int recentMNPStatus = (int)TransferStatus.noSubmitted;
+                    DateTime? MNPExpirydate = null;
 
+                    if (number.IsMNP && number.BookingStatus == 0)
+                    {
+                        if ((number.ReservationStatus == 5 || number.ReservationStatus == 4) && number.MNPStatusID == 1)
+                        {
+                            number.MNPStatusID = 4;
+                            context.SaveChanges();
+                        }
+                        if (number.ReservationStatus == 1 || number.ReservationStatus == 3)
+                        {
+                            Verification ExistVerification = context.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == RegId && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                            if (ExistVerification != null)
+                            {
+                                MNPExpirydate = ExistVerification.CodeDateTime.Value.AddMinutes(MNPExpiryDateInMin);
+                            }
+                        }
 
+                    }
                     BookedNumberV3 bookedNumber = new BookedNumberV3()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : string.Empty,
@@ -713,8 +721,9 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
                         Email = number.Email,
                         productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
                         productCode = number.ProductCode,
-                        IsMNP = number.IsMNP
-                        //TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
+                        IsMNP = number.IsMNP,
+                        MNPOTPExpiryDate = MNPExpirydate
+                        //TransferStatus = (int)LP.WSC.Co\re.Utilites.TransferStatus.noSubmitted
                     };
                     foreach (Booked_Numbers item in externalNumbers)
                     {

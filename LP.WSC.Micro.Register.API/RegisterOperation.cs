@@ -29,6 +29,8 @@ namespace LP.WSC.Micro.Register.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
 
+        private static List<string> DigitalSubsriptionFor5GTypes = ConfigurationManager.AppSettings["DigitalSubsriptionFor5GTypes"]?.Split(',').ToList();
+
         private static string Domain = ConfigurationManager.AppSettings["Domain"].ToString();
         private ValidationMsg validationMsg = new ValidationMsg();
 
@@ -216,6 +218,8 @@ namespace LP.WSC.Micro.Register.API
                             return result;
                         }
                         db.Registration.Add(reg);
+
+
                     }
                     else
                     {
@@ -241,6 +245,8 @@ namespace LP.WSC.Micro.Register.API
                         reg.IsEmailValidated = true;
                     }
                     reg.IsEmailVerified = isSocial ? true : false;
+
+                   
                     db.SaveChanges();
 
 
@@ -448,6 +454,14 @@ namespace LP.WSC.Micro.Register.API
                     Booked_Numbers number = regUsingDeviceID.Booked_Numbers.FirstOrDefault(p => p.RegId == regUsingDeviceID.ID && p.ReservationStatus == (int)ReservationType.initial);
                     if (number != null)
                         BookedNumber = number.BookedNumber;
+
+                    // update bookednumber
+                    Booked_Numbers booked = db.Booked_Numbers.Where(x => x.ReservationStatus == 1 && x.RegId == regUsingDeviceID.ID).FirstOrDefault();
+                    if (booked != null)
+                    {
+                        booked.RegId = reg.ID;
+                        booked.Email = reg.Email;
+                    }
                     HttpClientContext.Add("BookedNumber", BookedNumber);
                 }
                 // CommonUtilites.UpdateNotification(reg.ID, /*DeviceID*/Email, "Register");
@@ -607,6 +621,9 @@ namespace LP.WSC.Micro.Register.API
 
             else
                 ProductCode = "1";
+
+
+
             string subscriptionType = null;
             using (WSCEntities db = new WSCEntities())
             {
@@ -619,6 +636,12 @@ namespace LP.WSC.Micro.Register.API
                     {
                         MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                     }
+
+                    if (MSISDN.Length > 12 && ProductCode == "1" && !MSISDN.Remove(0, 3).StartsWith("57"))
+                        ProductCode = "8";
+
+                    
+
 
                     bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
                     string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
@@ -684,7 +707,12 @@ namespace LP.WSC.Micro.Register.API
                             //Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
                             if (checkResponse.ErrorCode == "-3")
                             {
+                                string value;
                                 string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+                               
+                                int PropertyValue = NobillCustomerDetails.GetPropertyValue(MSISDN, "ProductCode", out value);
+                                if (value != null)
+                                    ProductCode = value;
 
                                 //Validate the subscription type before proceed with registrtion
                                 if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
@@ -693,12 +721,21 @@ namespace LP.WSC.Micro.Register.API
                                     return result;
                                 }
 
+                                //if(DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
+                                //{
+                                //    ProductCode = "8";
+                                //}
+
                                 if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                                 {
                                     Core.CRMIntegration.ActivationDetailsResponse CRMResp = Core.CRMIntegration.CRMWrapper.GetActivationDetails(NobillAccountNo);
                                     if (CRMResp != null && !string.IsNullOrEmpty(CRMResp.ContactID))
 
                                     {
+
+                                        //Get Prodact Code forom nobill //
+
+
                                         reg = new Registration()
                                         {
                                             Email = Email,

@@ -68,6 +68,12 @@
     <Compile Include="CardTypes.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CardVisibility.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CardVisibilityByType.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Channels.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
@@ -86,6 +92,9 @@
     <Compile Include="DigitalServicesForCards.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="EligibleProductCodes.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="ImageSize.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
@@ -93,6 +102,9 @@
       <DependentUpon>SCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="MainCategories.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MainCategoryVisibilityByType.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
     <Compile Include="MethodTrace.cs">
@@ -135,28 +147,7 @@
     <Compile Include="ShapeTypeAssociation.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="StoreFrontTree1_Result.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="StoreFrontTree2_Result.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="StoreFrontTree3_Result.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="StoreFrontTree4_Result.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="StoreFrontTree5_Result.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="StoreFrontTree_Result.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="StoreFrontTree_Result1.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="StoreFrontTree_Result2.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
     <Compile Include="SubCategories.cs">
@@ -171,7 +162,13 @@
     <Compile Include="TreeItems.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Types.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="VanityDetails.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VisibilityTypesForCards.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
   </ItemGroup>

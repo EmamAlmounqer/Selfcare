@@ -642,6 +642,8 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public string SessionID { get; set; }
         [DataMember]
         public string ReleaseBlockedTime { get; set; }
+        [DataMember]
+        public string IdNumber { get; set; }
         public LoginDatav2()
         {
             ValidationResponse = new RegistrationValidationResponse();
@@ -676,6 +678,8 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public string ReleaseBlockedTime { get; set; }
         [DataMember]
         public string SessionID { get; set; }
+        [DataMember]
+        public string IdNumber { get; set; }
     }
     [Serializable]
     [DataContract]
@@ -881,6 +885,10 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         [DataMember]
         public string JoiningDate { get; set; }
         [DataMember]
+        public string ExpiryDate { get; set; }
+        [DataMember]
+        public string Status { get; set; }
+        [DataMember]
         public bool AnyFrozenNumber { get; set; }
         [DataMember]
         public int FlowStatus { get; set; }
@@ -937,6 +945,10 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public string OwnerName { get; set; }
         [DataMember]
         public string OwnerEmail { get; set; }
+        [DataMember]
+        public string PassportID { get; set; }
+        [DataMember]
+        public string isoCode { get; set; }
     }
 
 
@@ -1047,6 +1059,17 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
 
         [DataMember]
         public string PluginCode { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class LineValidityStatusResponse : ReturnResponse
+    {
+        [DataMember]
+        public string ExpiryDate { get; set; }
+        [DataMember]
+        public string Status { get; set; }
 
     }
 }

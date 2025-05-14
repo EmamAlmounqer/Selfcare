@@ -14,6 +14,8 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System.Configuration;
 using LP.WSC.Core.Utilites;
+using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.FamilyCheckEligibility.API
 {
@@ -21,6 +23,9 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
     {
         string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
+        private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+        private static bool _enableVPPRFields = Convert.ToBoolean(ConfigurationManager.AppSettings["EnableVPPRFields"]);
+        private static List<string> _typeIdsForNonEligibleError = ConfigurationManager.AppSettings["TypeIdsForNonEligibleError"].ToStringList();
 
         public FamilyCheckEligibilityResponse FamilyCheckEligibility()
         {
@@ -32,7 +37,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
             if (MainAccountRegid != 0)
             {
                 WSCEntities db = new WSCEntities();
-                Booked_Numbers MainAccountMSISD = db.Booked_Numbers.FirstOrDefault(x => x.RegId == MainAccountRegid && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 );
+                Booked_Numbers MainAccountMSISD = db.Booked_Numbers.FirstOrDefault(x => x.RegId == MainAccountRegid && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 Access SubAccount = db.Access.FirstOrDefault(x => x.RegID == MainAccountRegid && x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && x.Booked_Numbers.BookingStatus == 1 && x.AccessTypeID == 1);
 
                 if (MainAccountMSISD != null)
@@ -71,13 +76,44 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                 };
                                 ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityResponse = client.CheckEligibilityServiceByMSISDN(checkEligibilityServiceRequest);
 
-                                familyCheckEligibilityResponse.IsEligible = CheckEligibilityResponse.IsEligible;
-                                familyCheckEligibilityResponse.NationalityId = CheckEligibilityResponse.NationalityCode;
-                                familyCheckEligibilityResponse.IDType = CheckEligibilityResponse.IDType;
-                                familyCheckEligibilityResponse.IDNumber = CheckEligibilityResponse.IDNumber;
-                                familyCheckEligibilityResponse.CityId = CheckEligibilityResponse.CityID;
-                                familyCheckEligibilityResponse.CityDescription = CheckEligibilityResponse.City;
-                                familyCheckEligibilityResponse.NationalityDescription = CheckEligibilityResponse.Nationality;
+                                //if (CheckEligibilityResponse != null &&
+                                //     CheckEligibilityResponse.IsEligible == false &&
+                                //    (
+                                //    _typeIdsForNonEligibleError.Any(value => value == CheckEligibilityResponse.IDType) &&
+                                //    (MainAccountMSISD.IsMNP || postpaidproducts.Any(value => value == MainAccountMSISD.ProductCode))))
+                                //{
+
+                                //}
+                                else
+                                {
+                                    familyCheckEligibilityResponse.IsEligible = CheckEligibilityResponse.IsEligible;
+                                    familyCheckEligibilityResponse.NationalityId = CheckEligibilityResponse.NationalityCode;
+                                    familyCheckEligibilityResponse.IDType = CheckEligibilityResponse.IDType;
+                                    familyCheckEligibilityResponse.IDNumber = CheckEligibilityResponse.IDNumber;
+                                    familyCheckEligibilityResponse.CityId = CheckEligibilityResponse.CityID;
+                                    familyCheckEligibilityResponse.CityDescription = CheckEligibilityResponse.City;
+                                    familyCheckEligibilityResponse.NationalityDescription = CheckEligibilityResponse.Nationality;
+                                }
+
+                                if (MainAccountMSISD.Registration.CustomerEligibililtyID == null)
+                                {
+                                    MainAccountMSISD.Registration.CustomerEligibililty = new CustomerEligibililty()
+                                    {
+                                        IDNumber = CheckEligibilityResponse.IDNumber,
+                                        IDType = CheckEligibilityResponse.IDType,
+                                        NationalityID = CheckEligibilityResponse.NationalityCode,
+                                        CityID = CheckEligibilityResponse.CityID,
+                                        IsEligibile = CheckEligibilityResponse.IsEligible
+
+                                    };
+
+
+                                    MainAccountMSISD.Registration.CustomerEligibililty.IsEligibleForAbsher = client.IsIdTypeEligibleForAbsher(CheckEligibilityResponse.IDType);
+                                    db.SaveChanges();
+
+                                }
+
+
 
                                 familyCheckEligibilityResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return familyCheckEligibilityResponse;
@@ -132,6 +168,24 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                                 familyCheckEligibilityResponse.CityDescription = CheckEligibilityResponse.City;
                                 familyCheckEligibilityResponse.NationalityDescription = CheckEligibilityResponse.Nationality;
 
+                                if (MainAccountMSISD.Registration.CustomerEligibililtyID == null)
+                                {
+                                    MainAccountMSISD.Registration.CustomerEligibililty = new CustomerEligibililty()
+                                    {
+                                        IDNumber = CheckEligibilityResponse.IDNumber,
+                                        IDType = CheckEligibilityResponse.IDType,
+                                        NationalityID = CheckEligibilityResponse.NationalityCode,
+                                        CityID = CheckEligibilityResponse.CityID,
+                                        IsEligibile = CheckEligibilityResponse.IsEligible
+
+                                    };
+
+
+                                    MainAccountMSISD.Registration.CustomerEligibililty.IsEligibleForAbsher = client.IsIdTypeEligibleForAbsher(CheckEligibilityResponse.IDType);
+                                    db.SaveChanges();
+
+                                }
+
                                 familyCheckEligibilityResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return familyCheckEligibilityResponse;
                             }
@@ -158,6 +212,111 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                 return familyCheckEligibilityResponse;
             }
 
+        }
+
+        public IsEligibleForPostpaidResponse IsEligibleForPostPaid(string MSISDN, string PPLCode, string FirstName, string LastName, DateTime DateOfBirth, int? MaritalStatus, int? Gender, string Residence, string Nationality, string PhoneNumber)
+        {
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            IsEligibleForPostpaidResponse Result = new IsEligibleForPostpaidResponse();
+            Core.CRMIntegration.EvaluateCustomerResponse evaluateCustomerResponse = null;
+            if (regId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    UserSelectedPlan userplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == regId && x.ServicePaymentId == null);
+                    Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
+
+                    if (UserDetails.CustomerEligibililty != null)
+                    {
+                        try
+                        {
+                            if (!_enableVPPRFields) goto EnableVPPRFields;
+
+                            if (string.IsNullOrEmpty(FirstName) && string.IsNullOrEmpty(LastName) && /*string.IsNullOrEmpty(DateOfBirth) &&*/ MaritalStatus != 0 && Gender != 0 && string.IsNullOrEmpty(Residence) && string.IsNullOrEmpty(Nationality) && string.IsNullOrEmpty(PhoneNumber))
+                            {
+                                Result.IsEligible = false;
+                                Result.CRMINFOMissing = true;
+                                Result.CRMINFO = new CRMINFO()
+                                {
+                                    DateOfBirth = null,
+                                    FirstName = null,
+                                    LastName = null,
+                                    Gender = 0,
+                                    MaritalStatus = 0,
+                                    Nationality = null,
+                                    PhoneNumber = null,
+                                    Residence = null
+
+                                };
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+                            }
+                        EnableVPPRFields:
+                            if (userplan != null && postpaidproducts.Contains(userplan.ProductCode))
+                            {
+                                ResultCode resultCode;
+                                List<int> planIds = userplan.SubscriptionTypeIDs.ToIntegerList();
+                                POPlanServices POclient = new POPlanServices();
+
+                                List<PredefinedPlan> predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(userplan.ProductCode), ServiceIds = planIds }, out resultCode);
+                                if (resultCode.ErrorCode == "000" && predefinedPlan != null && predefinedPlan.Count > 0)
+                                {
+
+                                    evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.FirstOrDefault().Code, TransactionType = 1, DateOfBirth = DateOfBirth, FirstName = FirstName, FamilyName = LastName, Gender = Gender ?? 0, MaritalStatus = MaritalStatus ?? 0, IdType = UserDetails.CustomerEligibililty.IDType, Nationality = Convert.ToInt16(UserDetails.CustomerEligibililty.NationalityID) });
+
+                                    if (evaluateCustomerResponse == null || evaluateCustomerResponse.AllowPostpaidActivation == false)
+                                    {
+
+                                        db.UserSelectedPlan.Remove(userplan);
+                                        db.SaveChanges();
+                                        Result.IsEligible = false;
+                                        Result.CRMINFOMissing = false;
+                                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                                        return Result;
+                                    }
+                                    else
+                                    {
+                                        Result.IsEligible = true;
+                                        Result.CRMINFOMissing = false;
+                                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        return Result;
+                                    }
+                                }
+                                else
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.TheSelectedplannotAvailableUnderTheSelectedProduct].Result;
+                                    return Result;
+                                }
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.NoPlansSelected].Result;
+                                return Result;
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Activation-IsIdTypeEligibleForAbsher", regId.ToString(), ex);
+                            Result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                            return Result;
+                        }
+                    }
+                    else
+                    {
+                        Result.IsEligible = false;
+                        Result.CRMINFOMissing = false;
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Result;
+                    }
+                }
+
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
         }
 
     }

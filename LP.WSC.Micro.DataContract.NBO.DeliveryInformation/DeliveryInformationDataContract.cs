@@ -77,4 +77,22 @@ namespace LP.WSC.Micro.DataContract.NBO.DeliveryInformation
         [DataMember]
         public int ETA { set; get; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class GetPendingDeliveryResponse : ReturnResponse
+    {
+        [DataMember]
+        public int DeliveryRequestId { set; get; }
+        [DataMember]
+        public string DeliveryBookingId { set; get; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class EndDeliveryResponse : ReturnResponse
+    {
+     
+    }
 }

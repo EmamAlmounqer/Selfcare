@@ -31,9 +31,11 @@ namespace LP.WSC.Micro.CheckEmail.API
         private static List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
         private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
         private static List<string> _DigitalSubsriptionFor5GTypes = ConfigurationManager.AppSettings["DigitalSubsriptionFor5GTypes"]?.Split(',').ToList();
-        
+
         private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
         private static bool IsOmanOperation = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOmanOperation"]);
+        private static int RetryRequestOTPCount = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPCount"] ?? "5");
+        private static int RetryRequestOTPBlockTime = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPBlockTime"] ?? "30");
 
         APIResponse APIResultResponse = null;
         public CheckEmailResponse CheckEmail(string email)
@@ -57,7 +59,7 @@ namespace LP.WSC.Micro.CheckEmail.API
 
             using (WSCEntities db = new WSCEntities())
             {
-                var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
+                var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).OrderByDescending(x => x.DateTime).FirstOrDefault();
                 if (user != null)
                 {
                     IfHaveBookedNumber = db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.BookingStatus == 1));
@@ -95,7 +97,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                             status = (new ValidationMsg())[ResponseCode.PrimayTermienatedAndhadAnotherActiveNumber].Result;
                         }
                     }
-                    else if (IfHaveBookedNumber && user.Booked_Numbers.Any(x => x.BookingStatus == 1 && x.IsPrimary))
+                    else if (IfHaveBookedNumber && user.Booked_Numbers.Any(x => x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary))
                     {
                         var UserActiveNumber = user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary);
                         if (UserActiveNumber != null && !string.IsNullOrEmpty(user.Password))
@@ -124,6 +126,31 @@ namespace LP.WSC.Micro.CheckEmail.API
                                     {
                                         status = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
 
+                                    }
+                                    else if (subscriptionType == "Virgin_Postpaid_Voice_Cust")
+                                    {
+                                        string[] customerServices;
+                                        int returnValue = 0;
+                                        bool NobillCustomerService = NobillCustomerDetails.GetCustomerServicesList(UserActiveNumber.BookedNumber, out customerServices, out returnValue);
+
+                                        if (NobillCustomerService)
+                                        {
+                                            List<string> customerServicesList = customerServices.ToList();
+
+                                            if (customerServicesList.Any(y => y == "CS_VM_Postpaid_Standard" || y == "CS_VM_Postpaid_Premium"))
+                                            {
+                                                status = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
+                                              
+                                            }
+                                            else
+                                            {
+                                                status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+                                        }
                                     }
                                     else
                                     {
@@ -199,10 +226,11 @@ namespace LP.WSC.Micro.CheckEmail.API
 
                 }
             }
-
-            checkemailresp.Status.Code = status.Code;
-            checkemailresp.Status.Name = status.IsSuccess ? status.SuccessMessage : status.ErrorMessage;
-            return checkemailresp;
+          
+                checkemailresp.Status.Code = status.Code;
+                checkemailresp.Status.Name = status.IsSuccess ? status.SuccessMessage : status.ErrorMessage;
+                return checkemailresp;
+           
         }
 
         private void VerifiEmailAddress(string email)
@@ -316,6 +344,7 @@ namespace LP.WSC.Micro.CheckEmail.API
 
         public CheckMSISDNResponse CheckMSISDN(string MSISDN, bool sendOTP)
         {
+            //*** mmnp
             string brand = HttpClientContext.Get("Virgin-Brand");
             string verficationCode = string.Empty;
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
@@ -363,9 +392,40 @@ namespace LP.WSC.Micro.CheckEmail.API
                             {
                                 VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1/* && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.SendOTPCodeToMSISDN*/);
                                 if (ExistVerification != null)
+                                {
+                                    if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                                    {
+                                        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                                        return checkmsisdnresp;
+                                    }
+                                    ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
+                                    if (ExistVerification.RetryCount > RetryRequestOTPCount)
+                                    {
+                                        ExistVerification.RetryCount = 1;
+                                    }
+                                    ExistVerification.LastRetryDatetime = DateTime.Now;
                                     verficationCode = ExistVerification.Code;
+                                    db.SaveChanges();
+
+                                }
                                 else
                                 {
+                                    int retryCount = 1;
+                                    VerificationOTP oldVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.Status == 1);
+                                    if (oldVerification != null)
+                                    {
+                                        if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                                        {
+                                            checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                                            return checkmsisdnresp;
+                                        }
+                                        retryCount = (oldVerification.RetryCount ?? 1) + 1;
+                                        if (retryCount > RetryRequestOTPCount)
+                                        {
+                                            retryCount = 1;
+                                        }
+                                    }
+
                                     verficationCode = CommonUtilites.GeneratePin();
                                     //ADD RECORD TO VERFICATION TABLE
                                     VerificationOTP verficationOTPTbl = (new VerificationOTP
@@ -374,7 +434,9 @@ namespace LP.WSC.Micro.CheckEmail.API
                                         Code = verficationCode,
                                         CodeDateTime = DateTime.Now,
                                         ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                                        Status = 1
+                                        Status = 1,
+                                        RetryCount = retryCount,
+                                        LastRetryDatetime = DateTime.Now
                                     });
                                     db.VerificationOTP.Add(verficationOTPTbl);
                                     db.SaveChanges();
@@ -384,6 +446,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                                 HttpClientContext.Add("uniqueDeviceId", MSISDN);
                                 HttpClientContext.Add("VerficationCode", verficationCode);
                                 HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
+
                                 status = (new ValidationMsg())[ResponseCode.Success].Result;
                             }
 
@@ -412,16 +475,26 @@ namespace LP.WSC.Micro.CheckEmail.API
                                             checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
                                             return checkmsisdnresp;
                                         }
-                                        else
+                                        else if (subscriptionType == "Virgin_Postpaid_Voice_Cust")
                                         {
-                                            if(_DigitalSubsriptionFor5GTypes != null && _DigitalSubsriptionFor5GTypes.Count > 0 && _DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
+                                            string[] customerServices;
+                                            int returnValue = 0;
+                                            bool NobillCustomerService = NobillCustomerDetails.GetCustomerServicesList(MSISDN, out customerServices, out returnValue);
+
+                                            if(NobillCustomerService)
                                             {
-                                                checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.Cannotlogingwith5GNumber].Result;
-                                                return checkmsisdnresp;
+                                                List<string> customerServicesList = customerServices.ToList();
+
+                                                if(customerServicesList.Any(y=>y == "CS_VM_Postpaid_Standard" ||  y == "CS_VM_Postpaid_Premium"))
+                                                {
+                                                    checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
+                                                    return checkmsisdnresp;
+                                                }
                                             }
                                         }
 
-                                        
+
+
                                     }
                                 }
                             }
@@ -470,14 +543,28 @@ namespace LP.WSC.Micro.CheckEmail.API
                                                 checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
                                                 return checkmsisdnresp;
                                             }
-                                            else
+                                            else if (subscriptionType == "Virgin_Postpaid_Voice_Cust")
                                             {
-                                                if (_DigitalSubsriptionFor5GTypes!=null && _DigitalSubsriptionFor5GTypes.Count>0 && _DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
+                                                string[] customerServices;
+                                                int returnValue = 0;
+                                                bool NobillCustomerService = NobillCustomerDetails.GetCustomerServicesList(MSISDN, out customerServices, out returnValue);
+
+                                                if (NobillCustomerService)
                                                 {
-                                                    checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.Cannotlogingwith5GNumber].Result;
-                                                    return checkmsisdnresp;
+                                                    List<string> customerServicesList = customerServices.ToList();
+
+                                                    if (customerServicesList.Any(y => y == "CS_VM_Postpaid_Standard" || y == "CS_VM_Postpaid_Premium"))
+                                                    {
+                                                        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
+                                                        return checkmsisdnresp;
+
+                                                    }
                                                 }
                                             }
+
+
+
+
                                         }
 
                                     }
@@ -514,12 +601,23 @@ namespace LP.WSC.Micro.CheckEmail.API
                                 checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
                                 return checkmsisdnresp;
                             }
-                            else
+
+                            else if (subscriptionType == "Virgin_Postpaid_Voice_Cust")
                             {
-                                if (_DigitalSubsriptionFor5GTypes != null && _DigitalSubsriptionFor5GTypes.Count > 0 && _DigitalSubsriptionFor5GTypes.Any(s => s == subscriptionType))
+                                string[] customerServices;
+                                int returnValue = 0;
+                                bool NobillCustomerService = NobillCustomerDetails.GetCustomerServicesList(MSISDN, out customerServices, out returnValue);
+
+                                if (NobillCustomerService)
                                 {
-                                    checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.Cannotlogingwith5GNumber].Result;
-                                    return checkmsisdnresp;
+                                    List<string> customerServicesList = customerServices.ToList();
+
+                                    if (customerServicesList.Any(y => y == "CS_VM_Postpaid_Standard" || y == "CS_VM_Postpaid_Premium"))
+                                    {
+                                        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
+                                        return checkmsisdnresp;
+
+                                    }
                                 }
                             }
                         }
@@ -533,9 +631,41 @@ namespace LP.WSC.Micro.CheckEmail.API
                             {
                                 VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1/* && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.SendOTPCodeToMSISDN*/);
                                 if (ExistVerification != null)
+                                {
+                                    if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                                    {
+                                        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                                        return checkmsisdnresp;
+                                    }
+                                    ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
+                                    if (ExistVerification.RetryCount > RetryRequestOTPCount)
+                                    {
+                                        ExistVerification.RetryCount = 1;
+                                    }
+                                    ExistVerification.LastRetryDatetime = DateTime.Now;
                                     verficationCode = ExistVerification.Code;
+                                    db.SaveChanges();
+
+                                }
+
                                 else
                                 {
+                                    int retryCount = 1;
+                                    VerificationOTP oldVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.Status == 1/* && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.SendOTPCodeToMSISDN*/);
+                                    if (oldVerification != null)
+                                    {
+                                        if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                                        {
+                                            checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                                            return checkmsisdnresp;
+                                        }
+                                        retryCount = (oldVerification.RetryCount ?? 1) + 1;
+                                        if (retryCount > RetryRequestOTPCount)
+                                        {
+                                            retryCount = 1;
+                                        }
+                                    }
+
                                     verficationCode = CommonUtilites.GeneratePin();
                                     //ADD RECORD TO VERFICATION TABLE
                                     VerificationOTP verficationOTPTbl = (new VerificationOTP
@@ -544,7 +674,9 @@ namespace LP.WSC.Micro.CheckEmail.API
                                         Code = verficationCode,
                                         CodeDateTime = DateTime.Now,
                                         ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                                        Status = 1
+                                        Status = 1,
+                                        RetryCount = retryCount,
+                                        LastRetryDatetime = DateTime.Now
                                     });
                                     db.VerificationOTP.Add(verficationOTPTbl);
                                     db.SaveChanges();
@@ -554,6 +686,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                                 HttpClientContext.Add("uniqueDeviceId", MSISDN);
                                 HttpClientContext.Add("VerficationCode", verficationCode);
                                 HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
+
                                 status = (new ValidationMsg())[ResponseCode.Success].Result;
                             }
 

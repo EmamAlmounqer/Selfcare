@@ -1631,6 +1631,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private System.Nullable<int> ChannelIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChannelNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> DisplayOrderField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1682,6 +1685,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.ChannelIDField.Equals(value) != true)) {
                     this.ChannelIDField = value;
                     this.RaisePropertyChanged("ChannelID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChannelName {
+            get {
+                return this.ChannelNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChannelNameField, value) != true)) {
+                    this.ChannelNameField = value;
+                    this.RaisePropertyChanged("ChannelName");
                 }
             }
         }
@@ -2420,6 +2436,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private int ServiceCategoryIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ServiceTypesRulesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool SkipRemoveOnRenewField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2639,6 +2658,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.ServiceCategoryIdField.Equals(value) != true)) {
                     this.ServiceCategoryIdField = value;
                     this.RaisePropertyChanged("ServiceCategoryId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ServiceTypesRules {
+            get {
+                return this.ServiceTypesRulesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceTypesRulesField, value) != true)) {
+                    this.ServiceTypesRulesField = value;
+                    this.RaisePropertyChanged("ServiceTypesRules");
                 }
             }
         }
@@ -4039,6 +4071,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private string RoamingRateTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.Dictionary<string, string> RulesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ServiceCategoryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4457,6 +4492,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((object.ReferenceEquals(this.RoamingRateTypeField, value) != true)) {
                     this.RoamingRateTypeField = value;
                     this.RaisePropertyChanged("RoamingRateType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.Dictionary<string, string> Rules {
+            get {
+                return this.RulesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RulesField, value) != true)) {
+                    this.RulesField = value;
+                    this.RaisePropertyChanged("Rules");
                 }
             }
         }
@@ -5916,6 +5964,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         DATA_CAPPED = 30,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        LineValidity = 37,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -7235,22 +7286,22 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PluginInstance>> GetPluginInstancesByExpiryDateAsync(System.Nullable<System.DateTime> from, System.Nullable<System.DateTime> to);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetCountries", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetCountriesResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountries(string language);
+        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountries(string language, System.Nullable<int> productCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetCountries", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetCountriesResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesAsync(string language);
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesAsync(string language, System.Nullable<int> productCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetCountriesWithOperators", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetCountriesWithOperatorsResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountriesWithOperators(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType, string language);
+        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountriesWithOperators(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType, string language, System.Nullable<int> ProductCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetCountriesWithOperators", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetCountriesWithOperatorsResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesWithOperatorsAsync(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType, string language);
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesWithOperatorsAsync(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType, string language, System.Nullable<int> ProductCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetZones", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetZonesResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone> GetZones(string language);
+        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone> GetZones(string language, System.Nullable<int> productCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetZones", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetZonesResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone>> GetZonesAsync(string language);
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone>> GetZonesAsync(string language, System.Nullable<int> productCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/SelectProduct", ReplyAction="http://tempuri.org/IExternalProductAPIs/SelectProductResponse")]
         LP.WSC.Core.ExternalProductAPIs.Product SelectProduct(LP.WSC.Core.ExternalProductAPIs.CustomerParameters CustomerParameters);
@@ -7424,28 +7475,28 @@ namespace LP.WSC.Core.ExternalProductAPIs {
             return base.Channel.GetPluginInstancesByExpiryDateAsync(from, to);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountries(string language) {
-            return base.Channel.GetCountries(language);
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountries(string language, System.Nullable<int> productCode) {
+            return base.Channel.GetCountries(language, productCode);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesAsync(string language) {
-            return base.Channel.GetCountriesAsync(language);
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesAsync(string language, System.Nullable<int> productCode) {
+            return base.Channel.GetCountriesAsync(language, productCode);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountriesWithOperators(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType, string language) {
-            return base.Channel.GetCountriesWithOperators(ServiceType, language);
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountriesWithOperators(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType, string language, System.Nullable<int> ProductCode) {
+            return base.Channel.GetCountriesWithOperators(ServiceType, language, ProductCode);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesWithOperatorsAsync(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType, string language) {
-            return base.Channel.GetCountriesWithOperatorsAsync(ServiceType, language);
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesWithOperatorsAsync(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType, string language, System.Nullable<int> ProductCode) {
+            return base.Channel.GetCountriesWithOperatorsAsync(ServiceType, language, ProductCode);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone> GetZones(string language) {
-            return base.Channel.GetZones(language);
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone> GetZones(string language, System.Nullable<int> productCode) {
+            return base.Channel.GetZones(language, productCode);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone>> GetZonesAsync(string language) {
-            return base.Channel.GetZonesAsync(language);
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone>> GetZonesAsync(string language, System.Nullable<int> productCode) {
+            return base.Channel.GetZonesAsync(language, productCode);
         }
         
         public LP.WSC.Core.ExternalProductAPIs.Product SelectProduct(LP.WSC.Core.ExternalProductAPIs.CustomerParameters CustomerParameters) {

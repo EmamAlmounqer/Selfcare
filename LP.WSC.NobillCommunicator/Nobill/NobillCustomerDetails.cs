@@ -143,7 +143,6 @@ namespace LP.WSC.NobillCommunicator
             using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                //MSISDN = "96898400515";
                 result = serviceInstance.GetSimData(MSISDN, out simDataDetails);
             }
             return result;
@@ -161,17 +160,25 @@ namespace LP.WSC.NobillCommunicator
             return result;
         }
 
+        public static bool GetCustomerServicesList(string msisdn, out string[] customerServices, out int returnValue)
+        {
+            bool result = false;
+            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            {
+                serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
+                result = serviceInstance.GetCustomerServicesList(msisdn, out customerServices, out returnValue);
+            }
+            return result;
+        }
+
         public static int GetSubscribtionData(string MSISDN, out SubscribtionData subscribtionDataDetails)
         {
             int result = -1;
             using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                //MSISDN = "96898400515";
                 result = serviceInstance.GetSubscribtionData(MSISDN, out subscribtionDataDetails);
-                //result = GetLastCalledNumbers("");
-                //APIsProxyCommunicator.NobillCalls.Counter[] counters = null;
-                //result =  GetRemainingFreeMinutesAndSms("",out   counters);
+
             }
             return result;
         }
@@ -524,16 +531,16 @@ namespace LP.WSC.NobillCommunicator
         //    return result;
         //}
 
-        //public static int CallUnBarring(string MSISDN, string csName, BarringType barringType, string numberOrGroup)
-        //{
-        //    int result = -1;
-        //    using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
-        //    {
-        //        serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-        //        result = serviceInstance.CallUnBarring(MSISDN, csName, barringType, numberOrGroup);
-        //    }
-        //    return result;
-        //}
+        public static int CallUnBarring(string MSISDN, string csName, BarringType barringType, string numberOrGroup)
+        {
+            int result = -1;
+            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            {
+                serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
+                result = serviceInstance.CallUnBarring(MSISDN, csName, barringType, numberOrGroup);
+            }
+            return result;
+        }
 
         //public static int CallBarringList(string MSISDN, string csName, out BarringGroupsDTO barringGroupsDTO)
         //{

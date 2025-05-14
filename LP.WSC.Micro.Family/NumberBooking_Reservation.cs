@@ -58,10 +58,11 @@ namespace LP.WSC.Micro.Family
             {
                 MSISDN = MSISDN.Remove(0, 1);
             }
-            if (string.IsNullOrEmpty(lang) || lang.ToLower() != "ar")
-            {
-                lang = "en";
-            }
+            lang = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
+            //if (string.IsNullOrEmpty(lang) || lang.ToLower() != "ar")
+            //{
+            //    lang = "en";
+            //}
 
             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             //string MSISDN_returnFromNobill = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN.Remove(0, 3) : MSISDN;
@@ -508,6 +509,7 @@ namespace LP.WSC.Micro.Family
                 HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
 
             }
+            lang = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
             VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
             HttpClientContext.Add("BookedNumber", MSISDN);
             POPlanServices client = new POPlanServices();
@@ -577,8 +579,9 @@ namespace LP.WSC.Micro.Family
                 acces.TagName = "";
                 db.Access.Add(acces);
 
+                // new fix
                 //add booked Number Id in user selected plan table 
-                UserSelectedPlan UserPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == registration.ID);
+                UserSelectedPlan UserPlan = db.UserSelectedPlan.Where(x => x.IsPlanPaid == false && x.ServicePayment == null && (x.BookedNumberId == null || NewNumber != null)).OrderByDescending(x => x.CreationDate).FirstOrDefault();
                 if (UserPlan != null)
                 {
                     UserPlan.BookedNumberId = NewNumber.ID;
@@ -613,7 +616,7 @@ namespace LP.WSC.Micro.Family
 
                 PromoForLater _promoforlater = db.PromoForLater.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsReserved == true);
                 if (_promoforlater != null)
-                    _promoforlater.BookedNumberID = NewNumber.ID; _promoforlater.RegID = registration.ID; 
+                    _promoforlater.BookedNumberID = NewNumber.ID; _promoforlater.RegID = registration.ID;
 
 
 
@@ -632,6 +635,7 @@ namespace LP.WSC.Micro.Family
 
                 if (UserPlan != null && UserPlan.BookedNumberId == null)
                 {
+                    //****************************
                     ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == null);
                     if (SimDetails != null)
                         SimDetails.BookedNumberID = NewNumber.ID;
@@ -705,6 +709,7 @@ namespace LP.WSC.Micro.Family
 
             }
 
+                
 
 
 

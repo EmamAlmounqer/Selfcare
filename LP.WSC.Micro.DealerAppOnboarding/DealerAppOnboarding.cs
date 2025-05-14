@@ -77,7 +77,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
         private static string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"];
         private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"];
-        public OnboardingDetailsResponse GetOnboardingDetails(string Email, out int responseCode)
+        public OnboardingDetailsResponse GetOnboardingDetails(string Email, bool isSummary, out int responseCode)
         {
             OnboardingDetailsResponse OnboardingDetailsResponseobj = new OnboardingDetailsResponse();
 
@@ -173,7 +173,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             CustomerDetailsResponseobj.CustomerHasSIM = IsCustomerHasSIM(UserReg);
                             CustomerDetailsResponseobj.Relatives = new List<Relative>();
                             int result = 0;
-                            List<DataContact.DealerAppOnboarding.BookedNumber> numbersResponse = GetUserBookedNumbers(Email, out result);
+                            List<DataContact.DealerAppOnboarding.BookedNumber> numbersResponse = GetMainUserBookedNumbers(Email, out result);
 
                             foreach (DataContact.DealerAppOnboarding.BookedNumber number in numbersResponse)
                             {
@@ -242,8 +242,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             {
                                 int eNETTransactionCode = 0;
                                 double eNETOutStanding = 0;
+                                double eNETServiceCharge = 0;
 
-                                if (EnableEnet)
+                                if (EnableEnet && isSummary)
                                 {
                                     if (number.IsMNP && number.ReservationStatus == 1)
                                     {
@@ -282,9 +283,21 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                         {
                                             donorID = donor.DonorId.ToString();
                                         }
-
-                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donorID });
+                                        string OTP = "";
+                                        Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == UserReg.ID && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                        if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
+                                        {
+                                            OTP = ExistVerification.Code;
+                                        }
+                                        else
+                                        {
+                                            responseCode = -4;
+                                            return OnboardingDetailsResponseobj;
+                                        }
+                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donorID, OTP = OTP });
+                                        //eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDN_To_Send, DonorId = donorID });
                                         eNETOutStanding = accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]) ? 0 : accountVerification.CurrentBalance;
+                                        eNETServiceCharge = accountVerification.ServiceCharge;
                                         #endregion
                                     }
                                 }
@@ -419,7 +432,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                     PromotedESIM = true,
                                     eNETTransactionCode = eNETTransactionCode,
                                     HasLostSIM = hasLostSIM,
-                                    MNPOutStanding = eNETOutStanding
+                                    MNPOutStanding = eNETOutStanding,
+                                    MNPServiceCharge = eNETServiceCharge
                                 };
 
                                 if (number.ServicePaymentId != null)
@@ -1813,7 +1827,12 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             eNETTransactionCode = res.TransactionId;
                         }
                     }
-
+                    bool HasMNPOTP = false;
+                    if (number.IsMNP)
+                    {
+                        Verification ExistVerification = context.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == UserReg.ID && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                        HasMNPOTP = ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code);
+                    }
 
                     int productId = int.Parse(number.ProductCode);
                     if (productId == 0)
@@ -1949,9 +1968,11 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         //IsNumberPaid = number.ServicePaymentId == null ? false : true,
                         //IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
                         PromotedESIM = true,
+                        //HasValidMNPOTP = HasMNPOTP,
                         eNETTransactionCode = eNETTransactionCode,
                         HasLostSIM = hasLostSIM || hasSimReplacement,
-                        PaymentId = hasSimReplacement && number.SimReplacement.ServesPaymentId != null ? Convert.ToInt32(context.ServicePayment.FirstOrDefault(x => x.ID == number.SimReplacement.ServesPaymentId).PaymentTransactionId) : 0
+                        PaymentId = hasSimReplacement && number.SimReplacement.ServesPaymentId != null ? Convert.ToInt32(context.ServicePayment.FirstOrDefault(x => x.ID == number.SimReplacement.ServesPaymentId).PaymentTransactionId) : 0,
+                        HasValidMNPOTP = HasMNPOTP
                     };
 
 
@@ -4102,19 +4123,31 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 //                        List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
                                 //                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
 
-                                //                        eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
-                                //                        if (accountVerification.MobileType == "PostPaid")
-                                //                        {
-                                //                            if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
-                                //                                accountVerification.CurrentBalance = 0;
+                                                        //string OTP = "";
+                                                        //Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == number.RegId && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                                        //if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
+                                                        //{
+                                                        //    OTP = ExistVerification.Code;
+                                                        //}
+                                                        //else
+                                                        //{
+                                                        //    responseCodeOut = -3;
+                                                        //    return PaymentResponseobj;
+                                                        //}
 
-                                //                            if (accountVerification.CurrentBalance > 0)
-                                //                            {
-                                //                                string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
-                                //                                if (!string.IsNullOrEmpty(transactionId))
-                                //                                    eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
-                                //                            }
-                                //                        }
+
+                                                        //eNETAccountVerificationResponse accountVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString(), OTP = OTP });
+                                                        //eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+
+                                                        //if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                                        //    accountVerification.CurrentBalance = 0;
+
+                                                        //if (Convert.ToDecimal(accountVerification.AmountWithCharges) > 0)
+                                                        //{
+                                                            string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                            if (!string.IsNullOrEmpty(transactionId))
+                                                                eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+                                                        //}
 
                                 //                    }
 
@@ -5083,7 +5116,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 if ((decimal)accountVerification.CurrentBalance < Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
                                     accountVerification.CurrentBalance = 0.0;
 
-                                if ((decimal)accountVerification.CurrentBalance == 0)
+                                if (Convert.ToDecimal(accountVerification.AmountWithCharges) == 0)
                                 {
                                     MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
                                     MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
@@ -5295,14 +5328,26 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             eNETAccountVerificationResponse accountVerification = null;
                             if (IseNET)
                             {
+                                string OTP = "";
+                                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == UserRegistration.ID && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
+                                {
+                                    OTP = ExistVerification.Code;
+                                }
+                                else
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.MNPOTPExpired].Result;
+                                    return Result;
+                                }
 
-                                accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donorID });
+                                accountVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donorID, OTP = OTP });
+                                //accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donorID });
 
                                 if ((decimal)accountVerification.CurrentBalance < Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
                                     accountVerification.CurrentBalance = 0.0;
                             }
 
-                            if ((accountVerification != null && (decimal)accountVerification.CurrentBalance == 0) || IseNET == false)
+                            if ((accountVerification != null && Convert.ToDecimal(accountVerification.AmountWithCharges) == 0) || IseNET == false)
                             {
                                 MNPBookedNumber.ReservationStatus = (int)ReservationType.commit;
                                 MNPBookedNumber.ServicePaymentId = paidNumber.ServicePaymentId;
@@ -5397,6 +5442,80 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             return Result;
 
 
+
+        }
+
+        public List<BookedNumber> GetMainUserBookedNumbers(string Email, out int result)
+        {
+            List<Booked_Numbers> numbers = new List<Booked_Numbers>();
+            List<Access> accesses = new List<Access>();
+            result = 0;
+            using (WSCEntities context = new WSCEntities())
+            {
+                var UserReg = context.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
+                if (UserReg == null)
+                {
+                    return new List<BookedNumber>();
+                }
+
+                numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
+                accesses = context.Access.Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now) && x.AccessTypeID == 1).ToList();
+                List<BookedNumber> response = new List<BookedNumber>();
+                foreach (var number in numbers)
+                {
+                    string reservationDate = string.Empty;
+                    reservationDate = number.ReservationTime.ToWSCFormat();
+                    LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
+                    BookedNumber bookedNumber = new BookedNumber()
+                    {
+                        MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
+                        BookingCode = number.NumberBookingCode,
+                        ExpiryDate = number.BookingExpiryDate.ToWSCFormat(),
+                        ReservationDate = reservationDate,
+                        StatusDesc = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
+                        StatusID = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
+                        PromoCode = number?.PromoCode?.Code,
+                        Email = UserReg.Email,
+                        CRMAccountNo = number.CRMAccountID,
+                        ProductCode = number.ProductCode,
+                        IsPrimary = number.IsPrimary,
+                        PaymentTransactionID = number.ServicePayment?.PAYID,
+                        TagName = number.TagName,
+                        IsDealerReg = number.IsDealerReg,
+                        PromotedESIM = true
+                    };
+                    response.Add(bookedNumber);
+                }
+                foreach (var access in accesses)
+                {
+                    LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), access.Booked_Numbers.ReservationStatus.ToString());
+                    string reservationDate = string.Empty;
+                    reservationDate = access.Booked_Numbers.ReservationTime.ToWSCFormat();
+
+                    BookedNumber bookedNumber = new BookedNumber()
+                    {
+                        MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
+                        BookingCode = access.Booked_Numbers.NumberBookingCode,
+                        ExpiryDate = access.Booked_Numbers.BookingExpiryDate.ToWSCFormat(),
+                        ReservationDate = reservationDate,
+                        StatusDesc = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
+                        StatusID = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
+                        PromoCode = access.Booked_Numbers?.PromoCode?.Code,
+                        Email = access.Booked_Numbers.Registration.Email,
+                        CRMAccountNo = access.Booked_Numbers.CRMAccountID?.ToString(),
+                        ProductCode = access.Booked_Numbers.ProductCode,
+                        PaymentTransactionID = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.ServicePayment?.PAYID : "",
+                        TopupAmount = 0,
+                        IsPrimary = false,
+                        TagName = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.TagName : "",
+                        PromotedESIM = true
+                    };
+                    response.Add(bookedNumber);
+                }
+
+                result = 0;
+                return response;
+            }
 
         }
 

@@ -301,16 +301,16 @@ namespace LP.WSC.WindowsHost
                                 using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())
                                 {
                                     if (String.IsNullOrEmpty(number.Email))
-                                        notification.CallNotification("CancelReservation", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId);
+                                        notification.CallNotification("CancelReservation", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId,ProductCode: number.Registration.ProductCode);
                                     else
-                                        notification.CallNotification("CancelReservationAfterSingUp", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId);
+                                        notification.CallNotification("CancelReservationAfterSingUp", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId, ProductCode: number.Registration.ProductCode);
                                 }
                             }
                             else
                             {
                                 using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())
                                 {
-                                    notification.CallNotification("CancelReservation", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId);
+                                    notification.CallNotification("CancelReservation", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId, ProductCode: number.Registration.ProductCode);
                                 }
                             }
 
@@ -331,7 +331,7 @@ namespace LP.WSC.WindowsHost
                     context.SaveChanges();
                     using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())
                     {
-                        notification.CallNotification("CancelReservationMNP", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId);
+                        notification.CallNotification("CancelReservationMNP", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId, ProductCode: number.Registration.ProductCode);
                     }
                 }
             }

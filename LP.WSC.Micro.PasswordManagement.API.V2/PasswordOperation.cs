@@ -24,7 +24,8 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
-
+        private static int RetryRequestOTPCount = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPCount"] ?? "5");
+        private static int RetryRequestOTPBlockTime = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPBlockTime"] ?? "30");
 
         private ResponseResult Result;
         private ValidationMsg validationMsg;
@@ -213,7 +214,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
 
 
 
-                Registration registration = db.Registration.FirstOrDefault(p => p.Email.Equals(_MSISDNOrEmail, StringComparison.CurrentCultureIgnoreCase));
+                Registration registration = db.Registration.OrderByDescending(x=>x.DateTime).FirstOrDefault(p => p.Email.Equals(_MSISDNOrEmail, StringComparison.CurrentCultureIgnoreCase));
                 if (registration != null)
                 {
                     if (string.IsNullOrWhiteSpace(code))
@@ -742,9 +743,38 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     regId = user.ID;
                     Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP);
                     if (ExistVerification != null)
+                    {
+                        if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                        {
+                            return (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                        }
+                        ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
+                        if (ExistVerification.RetryCount > RetryRequestOTPCount)
+                        {
+                            ExistVerification.RetryCount = 1;
+                        }
+                        ExistVerification.LastRetryDatetime = DateTime.Now;
                         verficationCode = ExistVerification.Code;
+                        db.SaveChanges();
+
+                    }
                     else
                     {
+                        int retryCount = 1;
+                        Verification oldVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP);
+                        if (oldVerification != null)
+                        {
+                            if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                            {
+                                return (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                            }
+                            retryCount = (oldVerification.RetryCount ?? 1) + 1;
+                            if (retryCount > RetryRequestOTPCount)
+                            {
+                                retryCount = 1;
+                            }
+                        }
+
                         verficationCode = CommonUtilites.GeneratePin();
                         //ADD RECORD TO VERFICATION TABLE
                         Verification verficationTbl = (new Verification
@@ -754,7 +784,9 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                             CodeDateTime = DateTime.Now,
                             MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP,
                             ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                            Status = 1
+                            Status = 1,
+                            RetryCount = retryCount,
+                            LastRetryDatetime = DateTime.Now
                         });
                         db.Verification.Add(verficationTbl);
                         db.SaveChanges();
@@ -769,6 +801,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     {
                         //NotificationEngine notification = new NotificationEngine();
                         HttpClientContext.Add("ResponseCode", "OTP");
+                        HttpClientContext.Add("ExpiryInMin", VerficationCodeExpiryPeriod);
                         HttpClientContext.Add("uniqueDeviceId", PrimaryNumber.BookedNumber);
                         HttpClientContext.Add("VerficationCode", verficationCode);
                         //HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));

@@ -69,6 +69,17 @@ namespace LP.WSC.NobillCommunicator
             return result;
         }
 
+        public static int AdjustCounterBalance(string MSISDN, decimal amount, int CounterID, string adjustmentReason , string comment)
+        {
+            int result = 0;
+            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            {
+                serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
+                result = serviceInstance.AdjustCounterBalance(MSISDN, amount, CounterID, adjustmentReason, comment);
+            }
+            return result;
+        }
+
         public static int ChargeEvent(string MSISDN, int eventId)
         {
             int result = 0;

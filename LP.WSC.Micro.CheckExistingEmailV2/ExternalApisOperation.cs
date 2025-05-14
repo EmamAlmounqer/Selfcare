@@ -14,12 +14,16 @@ using LP.WSC.Core.POPlanServices;
 using System.Transactions;
 using LP.WSC.Core.CRMIntegration;
 using CallDeliveryAPIs.CarryDataContracts;
+using System.Configuration;
 
 namespace LP.WSC.Micro.ExternalApisV2
 {
     public class ExternalApisOperation
     {
+        private static readonly bool _isRemovable = Convert.ToBoolean(ConfigurationManager.AppSettings["MakeOfferRemovabale"]);
+
         ExternalApis ExternalApisObj = new ExternalApis();
+        private static bool SkipRefundProcess = Convert.ToBoolean(ConfigurationManager.AppSettings["SkipRefundProcess"]);
         public static GetPromoCodeResponse GetPromoCodeByID(int id)
         {
             GetPromoCodeResponse result = new GetPromoCodeResponse();
@@ -129,7 +133,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                                     PluginCode = p.PluginCode,
                                     PromoID = p.PluginID,
                                     Deeplink = p.Deeplink,
-                                    IsRemovable = false,
+                                    IsRemovable = _isRemovable,
                                     Permission = p.Permission,
 
                                 });
@@ -1045,24 +1049,6 @@ namespace LP.WSC.Micro.ExternalApisV2
 
         }
 
-        public VanityDetailListResponse GetVanityDetails()
-        {
-            VanityDetailListResponse response = new VanityDetailListResponse();
-            using (WSCEntities db = new WSCEntities())
-            {
-
-                response.List = db.VanityLevels.Select(x => new VanityDetail()
-                {
-                    ID = x.VanityID,
-                    Name = x.Description,
-                    Price = x.Price,
-                    Discount = x.Discount
-                }).ToList();
-            }
-            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return response;
-        }
-
         public GetMSISDNsByCreditCardIDsResponse GetActiveMSISDNsByCreditCardIDs(List<int> CreditCardIDs)
         {
             ExternalApis ExternalApisObj = new ExternalApis();
@@ -1330,31 +1316,57 @@ namespace LP.WSC.Micro.ExternalApisV2
         {
             LP.WSC.Core.Integration.CAS_ServicesIntegration CAS_ServicesIntegrationobj = new Core.Integration.CAS_ServicesIntegration();
             Core.CASService.BusinessBaseResponse NumberChangeResult = null;
-            using (WSCEntities db = new WSCEntities())
+            if (!SkipRefundProcess)
             {
-                Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
-                int regId = registration.ID;
-
-                if (registration != null)
+                using (WSCEntities db = new WSCEntities())
                 {
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                    if (bookednumber != null)
+                    Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+
+
+                    if (registration != null)
                     {
+                        int regId = registration.ID;
 
-                        //UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
-                        registration.IsActive = false;
-                        registration.TerminationDate = DateTime.Now;
-                        registration.AccountStatus = (int)AccountStatus.Terminated;
-                        //usercreditcard.IsActive = false;
-                        //CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
-                        //CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
-                        db.SaveChanges();
+                        var bookednumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
+                        if (bookednumbers.All(x => x.RegId == regId && x.BookingStatus == 1))
+                        {
+                            throw new Exception("NUmber is Active or in use");
+                        }
+                        var inActivenumbers = bookednumbers.Where(x => x.BookingStatus == 0);
 
+                        foreach (var bookednumber in inActivenumbers)
+                        {
+                            if (bookednumber.ReservationStatus == (int)ReservationType.commit)
 
+                                CancelCommitedNumber(bookednumber.BookedNumber);
+                            else
+                                CancelReservation(bookednumber.BookedNumber);
+
+                            //CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
+                        }
+
+                        if (!bookednumbers.Any(x => x.BookingStatus == 1))
+                        {
+                            UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
+
+                            if (usercreditcard != null)
+                                usercreditcard.IsActive = false;
+
+                            CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
+
+                            registration.IsActive = false;
+                            registration.TerminationDate = DateTime.Now;
+                            registration.AccountStatus = (int)AccountStatus.Terminated;
+                            db.SaveChanges();
+                        }
                     }
+                    else
+                    {
+                        throw new Exception("Email is not valid");
+                    }
+
+
                 }
-
-
             }
         }
 
@@ -2267,6 +2279,24 @@ namespace LP.WSC.Micro.ExternalApisV2
                 DeepLinkingGeneratorByIdResponseobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             }
             return DeepLinkingGeneratorByIdResponseobj;
+        }
+
+        public DenominationsResponse GetDenominations(string brand)
+        {
+            DenominationsResponse response = new DenominationsResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                response.List = db.PromotionDenominations.Where(y => y.Brand == brand)
+                    .Select(x => new DataContact.ExternalApis.Denomination()
+                    {
+                        Id = x.id,
+                        Value = x.Value.Value,
+                        Brand = x.Brand
+                    }).ToList();
+            }
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
         }
     }
 }

@@ -14,7 +14,7 @@
     <RootNamespace>DeliveryService</RootNamespace>
     <AssemblyName>DeliveryService</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort>44374</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
     <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
@@ -103,17 +103,17 @@
     <None Include="Properties\PublishProfiles\DeliveryCallbackService.pubxml" />
     <None Include="Service References\esbAddToQueue\configuration91.svcinfo" />
     <None Include="Service References\esbAddToQueue\configuration.svcinfo" />
-    <None Include="Service References\esbAddToQueue\esbAddToQueue2.xsd">
+    <None Include="Service References\esbAddToQueue\esbAddToQueue.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\esbAddToQueue\esbAddToQueue21.xsd">
+    <None Include="Service References\esbAddToQueue\esbAddToQueue1.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\esbAddToQueue\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <None Include="Service References\esbAddToQueue\esbAddToQueue1.disco" />
+    <None Include="Service References\esbAddToQueue\esbAddToQueue.disco" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -132,7 +132,7 @@
   <ItemGroup>
     <None Include="Properties\PublishProfiles\DeliveryProxy.pubxml" />
     <None Include="Properties\PublishProfiles\DeliveryService.pubxml" />
-    <None Include="Service References\esbAddToQueue\SCesbAddToQueue1.wsdl" />
+    <None Include="Service References\esbAddToQueue\SCesbAddToQueue.wsdl" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -369,9 +369,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>64331</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/DeliveryService</IISUrl>
-          <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
-          <IISAppRootUrl>http://localhost/DeliveryService/</IISAppRootUrl>
+          <IISUrl>http://localhost:64331/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

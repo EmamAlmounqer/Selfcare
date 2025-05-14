@@ -4,9 +4,64 @@ using LP.WSC.Micro.DataContract.Extras;
 using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
+using System.Security.Policy;
 
 namespace LP.WSC.Micro.DataContact.ExternalApis
 {
+
+    [Serializable]
+    [DataContract]
+    public class IsprimaryResult : ReturnResponse
+    {
+        [DataMember]
+        public bool IsPrimary { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class VanityDetail
+    {
+        [DataMember]
+        public int ID { get; set; }
+
+        [DataMember]
+        public string Name { get; set; }
+
+        [DataMember]
+        public decimal Price { get; set; }
+
+        [DataMember]
+        public decimal Discount { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class VanityDetailListResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<VanityDetail> List { set; get; }
+
+    }
+    [Serializable]
+    [DataContract]
+    public class DenominationsResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<Denomination> List { set; get; }
+
+    }
+    [Serializable]
+    [DataContract]
+    public class Denomination
+    {
+        [DataMember]
+        public int Id { set; get; }
+
+        [DataMember]
+        public int Value { set; get; }
+
+        [DataMember]
+        public string Brand { set; get; }
+
+    }
     [Serializable]
     [DataContract]
     public enum PromoStausEnum
@@ -217,6 +272,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public int Count { get; set; }
     }
 
+  
+
     [Serializable]
     [DataContract]
     public class PaymentbooleanResult : ReturnResponse
@@ -255,15 +312,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string AccountNo { set; get; }
     }
-    [Serializable]
-    [DataContract]
-    public class VanityDetailListResponse : ReturnResponse
-    {
-        [DataMember]
-        public List<VanityDetail> List { set; get; }
-
-    }
-
     [Serializable]
     [DataContract]
     public class GetEmailByMsisdinResponse : ReturnResponse
@@ -365,6 +413,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public List<Relative> Relatives { set; get; }
+        [DataMember]
+        public int MaritalStatus { set; get; }
+        [DataMember]
+        public int Gender { set; get; }
+        [DataMember]
+        public bool HasValidPaymentAuthorization { set; get; }
     }
     [Serializable]
     [DataContract]
@@ -863,6 +917,19 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public bool IsDigitalOffer { get; set; }
+
+        [DataMember]
+        public decimal Deposit { get; set; }
+
+        [DataMember]
+        public decimal AdvancePayment { get; set; }
+
+        [DataMember]
+        public string RankScoreSource { get; set; }
+
+
+        [DataMember]
+        public string PPLCode { get; set; }
 
 
 
@@ -1420,7 +1487,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public int Age { get; set; }
     }
-    
+
     [Serializable]
     [DataContract]
     public class CustomerPromoCodes
@@ -1708,23 +1775,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public string Balance { set; get; }
-    }
-
-    [Serializable]
-    [DataContract]
-    public class VanityDetail
-    {
-        [DataMember]
-        public int ID { get; set; }
-
-        [DataMember]
-        public string Name { get; set; }
-
-        [DataMember]
-        public decimal Price { get; set; }
-
-        [DataMember]
-        public decimal Discount { get; set; }
     }
 
     [Serializable]
@@ -2709,5 +2759,16 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string Email { get; set; }
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class GetReservedNumberByCivilIDResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<string> reservedNumbers { set; get; }
+
+    }
+
 }
 

@@ -35,22 +35,28 @@ namespace StoreFront.DataAccess
         public DbSet<ChannelsConfiguration> ChannelsConfiguration { get; set; }
         public DbSet<DigitalServices> DigitalServices { get; set; }
         public DbSet<Systems> Systems { get; set; }
-        public DbSet<MainCategories> MainCategories { get; set; }
         public DbSet<SubCategoryOrdering> SubCategoryOrdering { get; set; }
-        public DbSet<SubCategories> SubCategories { get; set; }
         public DbSet<ImageSize> ImageSize { get; set; }
         public DbSet<DigitalServicesForCards> DigitalServicesForCards { get; set; }
         public DbSet<OffersForCards> OffersForCards { get; set; }
         public DbSet<CardsOrdering> CardsOrdering { get; set; }
-        public DbSet<Cards> Cards { get; set; }
-        public DbSet<CardDetails> CardDetails { get; set; }
         public DbSet<CTAValues> CTAValues { get; set; }
         public DbSet<TreeItems> TreeItems { get; set; }
         public DbSet<VanityDetails> VanityDetails { get; set; }
         public DbSet<ShapeTypeAssociation> ShapeTypeAssociation { get; set; }
         public DbSet<ChannelShapeAssociation> ChannelShapeAssociation { get; set; }
+        public DbSet<MainCategories> MainCategories { get; set; }
+        public DbSet<CardDetails> CardDetails { get; set; }
+        public DbSet<SubCategories> SubCategories { get; set; }
+        public DbSet<VisibilityTypesForCards> VisibilityTypesForCards { get; set; }
+        public DbSet<EligibleProductCodes> EligibleProductCodes { get; set; }
+        public DbSet<CardVisibility> CardVisibility { get; set; }
+        public DbSet<Cards> Cards { get; set; }
+        public DbSet<MainCategoryVisibilityByType> MainCategoryVisibilityByType { get; set; }
+        public DbSet<Types> Types { get; set; }
+        public DbSet<CardVisibilityByType> CardVisibilityByType { get; set; }
     
-        public virtual ObjectResult<StoreFrontTree_Result2> StoreFrontTree(Nullable<int> channelId, Nullable<int> brandId, Nullable<bool> isSupportTool)
+        public virtual ObjectResult<StoreFrontTree_Result> StoreFrontTree(Nullable<int> channelId, Nullable<int> brandId, Nullable<bool> isSupportTool, Nullable<bool> nONLoggedInUsers, string productCodes, Nullable<int> visibilityTypeForCard, string typeCode)
         {
             var channelIdParameter = channelId.HasValue ?
                 new ObjectParameter("ChannelId", channelId) :
@@ -64,7 +70,23 @@ namespace StoreFront.DataAccess
                 new ObjectParameter("IsSupportTool", isSupportTool) :
                 new ObjectParameter("IsSupportTool", typeof(bool));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<StoreFrontTree_Result2>("StoreFrontTree", channelIdParameter, brandIdParameter, isSupportToolParameter);
+            var nONLoggedInUsersParameter = nONLoggedInUsers.HasValue ?
+                new ObjectParameter("NONLoggedInUsers", nONLoggedInUsers) :
+                new ObjectParameter("NONLoggedInUsers", typeof(bool));
+    
+            var productCodesParameter = productCodes != null ?
+                new ObjectParameter("ProductCodes", productCodes) :
+                new ObjectParameter("ProductCodes", typeof(string));
+    
+            var visibilityTypeForCardParameter = visibilityTypeForCard.HasValue ?
+                new ObjectParameter("VisibilityTypeForCard", visibilityTypeForCard) :
+                new ObjectParameter("VisibilityTypeForCard", typeof(int));
+    
+            var typeCodeParameter = typeCode != null ?
+                new ObjectParameter("TypeCode", typeCode) :
+                new ObjectParameter("TypeCode", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<StoreFrontTree_Result>("StoreFrontTree", channelIdParameter, brandIdParameter, isSupportToolParameter, nONLoggedInUsersParameter, productCodesParameter, visibilityTypeForCardParameter, typeCodeParameter);
         }
     }
 }

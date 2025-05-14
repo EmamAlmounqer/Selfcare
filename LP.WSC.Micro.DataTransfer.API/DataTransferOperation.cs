@@ -256,6 +256,11 @@ namespace LP.WSC.Micro.DataTransfer.API
                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Response;
                     }
+                    else if (resultCode.ErrorCode=="187")
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.InvalidReceiverProductDataTransfer].Result;
+                        return Response;
+                    }
                     else
                     {
                         Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;

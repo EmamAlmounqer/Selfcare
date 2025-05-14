@@ -995,7 +995,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
                         {
-                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
                             {
                                 responseCode = 28;
                                 return paymentonetimeresults;
@@ -1096,7 +1096,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     return paymentonetimeresults;
                                 }
                             }
-                            catch(Exception ex)
+                            catch (Exception ex)
                             {
 
                             }
@@ -1212,7 +1212,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     return paymentonetimeresults;
                                 }
                             }
-                            catch (Exception ex )
+                            catch (Exception ex)
                             {
 
                             }
@@ -1441,6 +1441,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
 
                 }
+                Results.DenominationsAutoTopUp = Results.DenominationsAutoTopUp.OrderBy(x => x.Value).ToList();
+                Results.DenominationsTopUp = Results.DenominationsTopUp.OrderBy(x => x.Value).ToList();
 
                 ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Results;

@@ -85,7 +85,8 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
 
         public string Notes { get; set; }
         public int reportingChannel { get; set; }
-       
+        public string SMSContent { get; set; }
+
     }
 
 
@@ -112,7 +113,7 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
         [JsonProperty("RequestTypeID")]
         public int? RequestTypeID { get; set; }
         [JsonProperty("FraudGenericType")]
-        public string FraudGenericType { get; set; }
+        public int? FraudGenericType { get; set; }
     }
 
     public enum FraudGenericType

@@ -71,6 +71,10 @@ namespace LP.WSC.Micro.RechargeByVoucher.api.v2
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.RechargeByVoucherIsNotAllowedForDigitalOffers].Result;
             }
+            else if (responseCode == 9)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.VoucherStatusIsNotValid].Result;
+            }
             else
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;

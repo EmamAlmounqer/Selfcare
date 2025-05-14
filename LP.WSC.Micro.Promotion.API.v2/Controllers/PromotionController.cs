@@ -112,7 +112,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
         #endregion
         [HttpGet]
         [Route("Check")]
-        public ValidatePromoCodeV5 Check(string Code, string MSISDN = null)
+        public ValidatePromoCodeV5 Check(string Code, string MSISDN = null, bool? Is5G = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "Code", Code }, { "MSISDN", MSISDN } };
@@ -125,7 +125,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        returnParam = opration.ValidatePromoCode(MSISDN, Code);
+                        returnParam = opration.ValidatePromoCode(Is5G ?? false, MSISDN, Code );
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CheckPromoCode");
 
