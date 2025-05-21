@@ -243,7 +243,7 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
                     {
                         returnParam = checkEmailOpreation.CheckMSISDN(msisdn, true);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "Checkmsisdn");
+                        audit.NotifyOutputParameters(outParam, "", "CheckmsisdnSendOTP");
                         //return returnParam;
                     }
                 }

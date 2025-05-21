@@ -154,7 +154,19 @@ namespace LP.WSC.Micro.DataContract.QuickTopUp
         [DataMember]
         public double cashback { get; set; }
     }
+    [DataContract]
+    [Serializable]
+    public class DebitPaymentOneTimeResults : ReturnResponse
+    {
+        [DataMember]
+        public string Status { set; get; }
 
+        [DataMember]
+        public string HTML { get; set; }
+
+        [DataMember]
+        public string OrderID { get; set; }
+    }
 
     [DataContract]
     [Serializable]

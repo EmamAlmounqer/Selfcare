@@ -34,6 +34,8 @@ namespace LP.WSC.Micro.CheckEligibility.API
         private static List<int> _eligibleCodesForVISAType = ConfigurationManager.AppSettings["EligibleCodesForVISAType"].ToIntegerList();
         private static List<int> _eligibleCodesForGCCType = ConfigurationManager.AppSettings["EligibleCodesForGCCType"].ToIntegerList();
         private static List<int> _eligibleCodesForPassportType = ConfigurationManager.AppSettings["EligibleCodesForPassportType"].ToIntegerList();
+        private static List<string> _eligibleTypesForPrepaid= ConfigurationManager.AppSettings["EligibleTypesForPrepaid"].ToStringList();
+        private static List<int> _prepaidCodes = ConfigurationManager.AppSettings["PrepaidCodes"].ToIntegerList();
 
         public NationalitiesResponse GetNationalities(string IdType)
         {
@@ -199,7 +201,10 @@ namespace LP.WSC.Micro.CheckEligibility.API
                             Type = result.Name
                         };
 
-                        if ((Type.Id == _VISATypeId && !_eligibleCodesForVISAType.Any(code => code == customerCode))
+                        if ((_prepaidCodes.Any(value => value == customerCode) && !_eligibleTypesForPrepaid.Any(code => code == Type.Id))
+                            ||
+                            
+                            (Type.Id == _VISATypeId && !_eligibleCodesForVISAType.Any(code => code == customerCode))
                             || (Type.Id == _GCCTypeId && (!_eligibleCodesForGCCType.Any(code => code == customerCode || booked.IsMNP)))
                             || (_PassportTypeIds.Any(code => code == Type.Id) && (!_eligibleCodesForPassportType.Any(code => code == customerCode || booked.IsMNP)))
                              

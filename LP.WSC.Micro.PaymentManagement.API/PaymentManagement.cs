@@ -364,7 +364,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                                                         }
 
                                                         List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
+                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName =="");
 
 
                                                         string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });

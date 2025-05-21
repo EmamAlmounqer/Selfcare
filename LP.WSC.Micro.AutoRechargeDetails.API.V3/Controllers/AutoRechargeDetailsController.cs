@@ -383,12 +383,12 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
         #endregion
         [Route("AvailableTopupDenominations")]
         [HttpGet]
-        public AvailableTopupDenominationsResponse  AvailableTopupDenominations(string MSISDN)
+        public AvailableTopupDenominationsResponseV2 AvailableTopupDenominations(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
 
-            AvailableTopupDenominationsResponse returnParam = new AvailableTopupDenominationsResponse();
+            AvailableTopupDenominationsResponseV2 returnParam = new AvailableTopupDenominationsResponseV2();
             WebAPIResponse faildresponse;
             ResponseResult ListResult = new ResponseResult();
             using (Audit audit = new Audit(param, () => returnParam))

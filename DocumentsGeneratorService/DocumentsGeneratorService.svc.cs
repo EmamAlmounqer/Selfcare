@@ -7,7 +7,7 @@ namespace DocumentsGeneratorService
         public AccountStatementResponse AccountStatementPDF(AccountStatementData accountStatementData)
         {
             AccountStatementPDF documentGenerator = new AccountStatementPDF();
-            return documentGenerator.AccountStatement(accountStatementData);
+            return null;
         }
 
 
@@ -21,13 +21,13 @@ namespace DocumentsGeneratorService
         {
           
             AccountStatementPDF documentGenerator = new AccountStatementPDF();
-            return documentGenerator.AccountStatement_AR(accountStatementData);
+            return null;
         }
 
         public UsageSummaryPDFResponse UsageSummarypdf(UsageSummaryPDFDetails UsageSummaryPDFData)
         {
             UsageSummaryPDF documentGenerator = new UsageSummaryPDF();
-            return documentGenerator.UsageSummarypdf(UsageSummaryPDFData);
+            return null;
         }
     }
 }

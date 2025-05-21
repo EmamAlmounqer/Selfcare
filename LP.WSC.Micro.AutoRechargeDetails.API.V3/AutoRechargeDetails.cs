@@ -49,6 +49,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
 
         private string period = System.Configuration.ConfigurationManager.AppSettings["period"];
+        private bool DenominationBasedOnBrand = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["DenominationBasedOnBrand"] ??"true");
         /// <summary>
         /// Get Auto Recharge Details
         /// </summary>
@@ -1357,27 +1358,28 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             }
         }
 
-        public AvailableTopupDenominationsResponse AvailableTopupDenominations(string MSISDN, out Core.General.ResponseResult ListResult)
+
+        public AvailableTopupDenominationsResponseV2 AvailableTopupDenominations(string MSISDN, out Core.General.ResponseResult ListResult)
         {
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            AvailableTopupDenominationsResponse Results = new AvailableTopupDenominationsResponse();
+            AvailableTopupDenominationsResponseV2 Results = new AvailableTopupDenominationsResponseV2();
             if (regId == 0)
             {
                 ListResult = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Results;
             }
-            Results.DenominationsAutoTopUp = new List<denomination>();
-            Results.DenominationsTopUp = new List<denomination>();
+
+            Results.DenominationsTopUp = new List<denominationV2>();
+            Results.DenominationsAutoTopUp = new List<denominationV2>();
             bool IsInPeriod = true;
             List<PromotionDenominations> Denominations = new List<PromotionDenominations>();
-            //AvailableTopupDenominationsResponse AutoTopUpList = new AvailableTopupDenominationsResponse();
-            denomination AutoTopUpListDenomination = new denomination();
-            denomination OneOffDenomination = new denomination();
-            LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotionAutoTopup = new V3.PromotionService.PromotionBenefit();
-            LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotionOneOff = new V3.PromotionService.PromotionBenefit();
-            // AvailableTopupDenominationsResponse OneOffTopUp = new AvailableTopupDenominationsResponse();
-            //AutoTopUpList. = new DataContract.AutoRechargeDetails.Denominations();
-            //AutoTopUpList.DenominationsAutoTopUp = new List<denomination>();
+
+
+            denominationV2 OneOffDenomination = new denominationV2();
+            denominationV2 AutoTopUpListDenomination = new denominationV2();
+            LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotionAutoTopup = new LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit();
+            LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotionOneOff = new LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit();
+
 
             //OneOffTopUp.Denominations = new DataContract.AutoRechargeDetails.Denominations();
             //OneOffTopUp.DenominationsTopUp = new List<denomination>();
@@ -1386,11 +1388,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             }
 
-            using (V3.PromotionService.PromotionServiceClient client = new V3.PromotionService.PromotionServiceClient())
-            {
-                _evaluatePromotionAutoTopup = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null, null);
-                _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null, null);
-            };
+
             using (WSCEntities db = new WSCEntities())
             {
                 Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
@@ -1399,77 +1397,53 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     ListResult = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Results;
                 }
-                Denominations = db.PromotionDenominations.Where(x => x.Brand == "Virgin").ToList();
+
+                using (LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionServiceClient client = new LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionServiceClient())
+                {
+                    _evaluatePromotionAutoTopup = client.EvaluatePromotion(int.Parse(NumberDetails.ProductCode), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null,null);
+                    _evaluatePromotionOneOff = client.EvaluatePromotion(int.Parse(NumberDetails.ProductCode), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null, null);
+                };
+                if (DenominationBasedOnBrand)
+                {
+                    string brand = HttpClientContext.Get("Virgin-Brand");
+                    if (brand != null && brand.ToLower() == "friendi")
+                        Denominations = db.PromotionDenominations.Where(x => x.Brand == "FRiENDi").ToList();
+                    else
+                    {
+                        Denominations = db.PromotionDenominations.Where(x => x.Brand != "FRiENDi").ToList();
+                    }
+                }
+                else
+                {
+                    Denominations = db.PromotionDenominations.ToList();
+                }
+
                 foreach (var PromotionDenomination in Denominations)
                 {
-                    //if (PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value && PromotionDenomination.EnableMinimumThresholdBalance == true)
-                    //{
-                    //if (PromotionDenomination.Value > 50 || PromotionDenomination.Value == 10)
-                    //{
-
-                    AutoTopUpListDenomination =
-
-                        new denomination
-                        {
-                            Value = PromotionDenomination.Value != null ? Convert.ToDouble(PromotionDenomination.Value) : 0.0,
-                            BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
-
-                            WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-
-
-
-
-                        };
-
-
-                    Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
-                    //}
-
-
-                    OneOffDenomination =
-                        new denomination
-                        {
-                            Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
-                            BonusPercentage = BonusPercentageTopUp,//_evaluatePromotionOneOff.BonusPercentage,
-                            WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-                        };
-
+                    OneOffDenomination = new denominationV2()
+                    {
+                        Value = PromotionDenomination.Value ?? 0,
+                        BonusPercentage = PromotionDenomination.OneOffTopUpInPeriodPromotion ?? 0,
+                        BonusTopup = (Convert.ToDecimal(PromotionDenomination.Value) * Convert.ToDecimal(PromotionDenomination.OneOffTopUpInPeriodPromotion ?? 0))
+                    };
                     Results.DenominationsTopUp.Add(OneOffDenomination);
 
 
-                    //}
-                    //else
-                    //{
-                    //    //if (PromotionDenomination.Value > 50 || PromotionDenomination.Value==10)
-                    //    //{
-                    //        AutoTopUpListDenomination =
+                    AutoTopUpListDenomination = new denominationV2
+                    {
+                        Value = PromotionDenomination.Value ?? 0,
+                        BonusPercentage = PromotionDenomination.AutoTopUpInPeriodPromotion ?? 0,
+                        BonusTopup = (Convert.ToDecimal(PromotionDenomination.Value) * Convert.ToDecimal(PromotionDenomination.AutoTopUpInPeriodPromotion ?? 0))
 
-                    //                new denomination
-                    //                {
-                    //                    Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
-                    //                    BonusPercentage = 0,
-                    //                    WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-                    //                };
+                    };
 
-                    //        Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
-                    //    //}
+                    Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
 
-                    //    OneOffDenomination =
-                    //        new denomination
-                    //        {
-                    //            Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
-                    //            BonusPercentage = 0,
-                    //            WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-                    //        };
 
-                    //    Results.DenominationsTopUp.Add(OneOffDenomination);
-                    //}
                 }
                 Results.DenominationsAutoTopUp = Results.DenominationsAutoTopUp.OrderBy(x => x.Value).ToList();
                 Results.DenominationsTopUp = Results.DenominationsTopUp.OrderBy(x => x.Value).ToList();
 
-                //Results.Add(AutoTopUpList);
-                //Results.Add(OneOffTopUp);
                 ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Results;
             }

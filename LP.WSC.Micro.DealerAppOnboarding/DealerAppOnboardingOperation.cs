@@ -1479,42 +1479,42 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             }
         }
 
-        public CheckMNPStatusResponse CheckStatus(string MSISDN)
-        {
-            CheckMNPStatusResponse Result = new CheckMNPStatusResponse();
-            using (WSCEntities db = new WSCEntities())
-            {
-                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-                Booked_Numbers MNPStatus = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && x.IsMNP == true && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                if (MNPStatus != null)
-                {
-                    Result.MNPStatus = MNPStatus.MNPStatusID;
-                    if (MNPStatus.MNP_Details != null)
-                    {
-                        Result.Code = MNPStatus.MNP_Details?.MNPErrorCode ?? 0;
-                        Result.Message = MNPStatus?.MNP_Details.MNPErrorMessage;
-                    }
-                    int MNPNumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings["MNPNumberOfRetries"]);
+        //public CheckMNPStatusResponse CheckStatus(string MSISDN)
+        //{
+        //    CheckMNPStatusResponse Result = new CheckMNPStatusResponse();
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+        //        Booked_Numbers MNPStatus = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && x.IsMNP == true && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+        //        if (MNPStatus != null)
+        //        {
+        //            Result.MNPStatus = MNPStatus.MNPStatusID;
+        //            if (MNPStatus.MNP_Details != null)
+        //            {
+        //                Result.Code = MNPStatus.MNP_Details?.MNPErrorCode ?? 0;
+        //                Result.Message = MNPStatus?.MNP_Details.MNPErrorMessage;
+        //            }
+        //            int MNPNumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings["MNPNumberOfRetries"]);
 
-                    if (MNPStatus.MNP_Details.MNPRetryCounter <= MNPNumberOfRetries && (MNPStatus.MNPStatusID == (int)eMNPStatus.SMSNotReceived || MNPStatus.MNPStatusID == (int)eMNPStatus.MNPSubmissionFailed))
-                        Result.CanRetry = true;
-                    else
-                        Result.CanRetry = false;
+        //            if (MNPStatus.MNP_Details.MNPRetryCounter <= MNPNumberOfRetries && (MNPStatus.MNPStatusID == (int)eMNPStatus.SMSNotReceived || MNPStatus.MNPStatusID == (int)eMNPStatus.MNPSubmissionFailed))
+        //                Result.CanRetry = true;
+        //            else
+        //                Result.CanRetry = false;
 
-                    Result.SubmitDate = MNPStatus?.MNP_Details.SubmitDate.ToWSCFormat();
-                    Result.Operator = MNPStatus?.MNP_Details.Operator;
+        //            Result.SubmitDate = MNPStatus?.MNP_Details.SubmitDate.ToWSCFormat();
+        //            Result.Operator = MNPStatus?.MNP_Details.Operator;
 
-                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return Result;
-                }
-                else
-                {
-                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                    return Result;
-                }
+        //            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //            return Result;
+        //        }
+        //        else
+        //        {
+        //            Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+        //            return Result;
+        //        }
 
-            }
-        }
+        //    }
+        //}
 
 
         public booleanResult ReserveMNPNumber(string Email, string MSISDN, string ContactNumber)

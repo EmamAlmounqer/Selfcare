@@ -291,7 +291,7 @@ namespace LP.WSC.Micro.Promotion.API.v3
                                 {
                                     responseCode = ResponseCode.PromoCodeNotExistOrExpired;
                                     return promotion;
-                                }
+                                }  
                             }
                             if (string.IsNullOrWhiteSpace(MSISDN))
                             {

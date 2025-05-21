@@ -7198,31 +7198,65 @@ namespace LP.WSC.Micro.ExternalApis
 
             using (WSCEntities db = new WSCEntities())
             {
-                Registration oRegistration = db.Registration.FirstOrDefault(p => p.Email == Email && p.IsActive);
-                if (oRegistration == null)
-                    return false;
-                Booked_Numbers oBookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == oRegistration.ID && p.BookedNumber == TempMSISDN);
-                if (oBookedNumber != null)
+                ReplaceNumberLogs oReplaceNumberLogs = new ReplaceNumberLogs();
+                oReplaceNumberLogs.OldMSISDN = TempMSISDN;
+                oReplaceNumberLogs.NewMSISDN = MNPMSISDN;
+                try
                 {
-                    int unReserveNumber = 0;
-                    if (ReplaceNumberForUnReserveNumber)
+                    Registration oRegistration = db.Registration.FirstOrDefault(p => p.Email == Email && p.IsActive);
+                    if (oRegistration == null)
                     {
-                        unReserveNumber = NumberBookingAPIs.UnReserveNumber(oBookedNumber.BookedNumber);
+                        oReplaceNumberLogs.ErrorDetails = "Email Not Found";
+                        oReplaceNumberLogs.IsSuccess = false;
+                        db.ReplaceNumberLogs.Add(oReplaceNumberLogs);
+                        db.SaveChanges();
+                        return false;
                     }
 
-                    if (unReserveNumber == 0)
+                    oReplaceNumberLogs.Regid = oRegistration.ID.ToString();
+                    Booked_Numbers oBookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == oRegistration.ID && p.BookedNumber == TempMSISDN);
+                    if (oBookedNumber != null)
                     {
+                        int unReserveNumber = 0;
+                        if (ReplaceNumberForUnReserveNumber)
+                        {
+                            unReserveNumber = NumberBookingAPIs.UnReserveNumber(oBookedNumber.BookedNumber);
+                            if (unReserveNumber != 0)
+                                oReplaceNumberLogs.ErrorDetails = "Un Reserve Number API Failed for OLD MSISDN, Status =" + unReserveNumber;
+
+                        }
+                        if (!IsPortIn)
+                        {
+                            NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MNPMSISDN);
+                            int responseCode = NumberBookingAPIs.ReserveVanityNumber(MNPMSISDN, numberResponse != null && numberResponse.Message != Response_Code ? 1 : numberResponse.Number.Category);
+                            if (responseCode != 0)
+                                oReplaceNumberLogs.ErrorDetails = "Reserve Vanity Number Failed. Status=" + responseCode;
+                        }
                         oBookedNumber.BookedNumber = MNPMSISDN;
                         oBookedNumber.IsMNP = IsPortIn;
+                        oReplaceNumberLogs.IsSuccess = true;
+                        db.ReplaceNumberLogs.Add(oReplaceNumberLogs);
                         db.SaveChanges();
                         CommonSession.ClearSessionsDBExceptSessionID(oRegistration.Email, string.Empty);
                         return true;
                     }
                     else
+                    {
+                        oReplaceNumberLogs.ErrorDetails = "Old MSISDN Not Found";
+                        oReplaceNumberLogs.IsSuccess = false;
+                        db.ReplaceNumberLogs.Add(oReplaceNumberLogs);
+                        db.SaveChanges();
                         return false;
+                    }
                 }
-                else
+                catch (Exception ex)
+                {
+                    oReplaceNumberLogs.ErrorDetails = ex.ToString();
+                    oReplaceNumberLogs.IsSuccess = false;
+                    db.ReplaceNumberLogs.Add(oReplaceNumberLogs);
+                    db.SaveChanges();
                     return false;
+                }
             }
 
         }

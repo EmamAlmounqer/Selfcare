@@ -696,7 +696,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     [DataContract]
     public class Services : ReturnResponse
     {
-
+        [DataMember]
+        public bool IsGCC { set; get; }
         [DataMember]
         public decimal Price { set; get; }
         [DataMember]
@@ -777,7 +778,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public RepurchaseBonus RepurchaseBonus { get; set; }
 
         [DataMember]
-        public string PromotionCode { get; set; }
+        public string PromotionCode { get; set; } 
+        [DataMember]
+        public int? Weight { get; set; }
+       
 
     }
 
@@ -1399,12 +1403,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     }
 
-    [Serializable]
-    [DataContract]
-    public class EvaluateContentServicesResponse : ReturnResponse
-    {
-        [DataMember]
-        public bool IsEligible { get; set; }
 
     }
 }
