@@ -135,9 +135,6 @@ namespace LP.WSC.Micro.TWT.API
                     return oGetWPUrlResponse;
                 }
             }
-
-
-            return oGetWPUrlResponse;
         }
 
 

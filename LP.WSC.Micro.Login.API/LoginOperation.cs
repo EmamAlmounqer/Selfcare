@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.Login.API
         private bool UpdateNobillLANG = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UpdateNobillLANG"]);
         private List<int> productCodefor5G = System.Configuration.ConfigurationManager.AppSettings["productCodefor5G"].ToIntegerList();
         private List<string> postpaidproducts = System.Configuration.ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
-
+        private List<string> _eligibilieTypesForEmail = System.Configuration.ConfigurationManager.AppSettings["EligibilieTypesForEmail"].ToStringList();
 
 
 
@@ -1069,6 +1069,9 @@ namespace LP.WSC.Micro.Login.API
                         }
 
                     }
+                    bool sendEmailForNotification = false;
+                    if (_eligibilieTypesForEmail.Any(value => value == logindata.Profile.TypeId))
+                        sendEmailForNotification = true;
 
                     Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
                     {
@@ -1077,7 +1080,7 @@ namespace LP.WSC.Micro.Login.API
                         Email = Email,
                         OperationType = "ChangeContactNumber",
                         WaitResponse = false,
-                        ContactNumber = Contactnumber,
+                        ContactNumber = sendEmailForNotification? logindata.Profile.EmailAddress :  Contactnumber,
                         MSISDN = new List<string>()
                         {
                             numbersdetails.BookedNumber

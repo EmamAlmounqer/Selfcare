@@ -837,6 +837,7 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public string PUK1Code { get; set; }
 
         public string WSCAccountPassword { get; set; }
+      
 
         public eDirectoryListing eIncludeInDirectoryListings { get; set; }
 
@@ -926,6 +927,8 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
 
         [DataMember]
         public string CardExpiryDate { get; set; }
+        [DataMember]
+        public string TypeId { get; set; }
 
         [DataMember]
         public Dictionary<string, bool> FlowStatusFlages { get; set; }

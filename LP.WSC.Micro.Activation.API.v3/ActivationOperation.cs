@@ -1114,7 +1114,7 @@ namespace LP.WSC.Micro.Activation.API.v3
                     AbsherDetails AbsherDetail = (new AbsherDetails
                     {
                         RegID = regId,
-                        Token = null,
+                        Token = string.Empty,
                         ExpiryTime = ExpiryDate,
                         IsValid = true,
                         Category = Category,

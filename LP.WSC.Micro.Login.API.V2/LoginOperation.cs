@@ -259,6 +259,7 @@ namespace LP.WSC.Micro.Login.API.V2
                             isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false,
                             isPasswordSet = isPasswordSet,
                             UID = user.ID,
+                            TypeId = user?.CustomerEligibililty?.IDType,
                             #region UpdateProfile
                             JoiningDate = user.DateTime.ToWSCFormat(),
                             AnyFrozenNumber = false,//IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
@@ -547,10 +548,13 @@ namespace LP.WSC.Micro.Login.API.V2
                 return logindata;
             }
             userdata.isSocialLogin = false;
+        
             logindata.Profile = userdata;
             logindata.Profile.UID = GetRegId(Email);
             logindata.SessionID = logindata.ValidationResponse.SessionID;
             logindata.IdNumber = logindata.ValidationResponse.IdNumber;
+            logindata.TypeId = logindata.ValidationResponse.TypeId;
+
             string channelId = (string)HttpClientContext.Get("ChannelID") ?? "Web";
             if (logindata.ValidationResponse.loginStatus == LoginStatus.EmailAddressNotVerfied)
             {
@@ -750,7 +754,7 @@ namespace LP.WSC.Micro.Login.API.V2
                     case SocialMediaType.Apple:
                         var Apple_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Apple);
                         SocialLoginResult = Apple.GetUserInfo(token, Apple_Provider.ApplicationId, Apple_Provider.SecretId);
-                        LP.WSC.Core.Logs.Logs.IntegrationError(SocialLoginResult != null? SocialLoginResult.name : "", "");
+                        LP.WSC.Core.Logs.Logs.IntegrationError(SocialLoginResult != null ? SocialLoginResult.name : "", "");
                         break;
                     case SocialMediaType.Twitter:
                         var Twitter_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Twitter);

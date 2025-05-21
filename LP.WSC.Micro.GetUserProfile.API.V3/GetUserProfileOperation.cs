@@ -25,6 +25,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
         private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
         private List<string> postpaidproducts = System.Configuration.ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+        private bool CheckCRM = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["CheckCRM"] ?? "false");
 
         private ValidationMsg validationMsg;
         public LoginDatav2 GetUserProfile()
@@ -102,7 +103,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         userdata.OwnerEmail = OWnerE;
                         userdata.OwnerName = OwnerN;
 
-
+                        userdata.TypeId = user?.CustomerEligibililty?.IDType;
 
 
 
@@ -492,7 +493,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
             int regId = 0;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
-                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             else
             {
@@ -503,15 +504,44 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
             {
                 using (WSCEntities db = new WSCEntities())
                 {
+                    string value;
+                    bool CallNobill = false;
                     Msisdn = CommonUtilites.AddCountryCodeToMSISDN(Msisdn);
                     var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == Msisdn && p.RegId == regId && p.ReservationStatus == 3 && p.BookingStatus == 1);
                     if (bookedNumber != null)
                     {
-                        SubscribtionData subscribtionDetails = null;
-                        NobillCustomerDetails.GetSubscribtionData(Msisdn, out subscribtionDetails);
-                        oResponse.ExpiryDate = subscribtionDetails.expiry_date.ToWSCFormat();
-                        oResponse.Status = subscribtionDetails.status.ToString();
-                        oResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        if (CheckCRM)
+                        {
+                            int PropertyValue = NobillCustomerDetails.GetPropertyValue(Msisdn, "ProductCode", out value);
+                            if (value != null)
+                                if (postpaidproducts.Contains(value))
+                                {
+                                    var PostPaidCurrent = CRMWrapper.GetSubscriptionDataByMSISDN(new GetSubscriptionDataRequest() { MSISDN = Msisdn });
+                                    if (PostPaidCurrent != null)
+                                    {
+                                        oResponse.Status = PostPaidCurrent.SubscriptionStatus;
+                                        if (oResponse.Status == "SD")
+                                            oResponse.ExpiryDate = Convert.ToDateTime(PostPaidCurrent.BillDueDate).AddDays(1).ToString();
+                                        else
+                                        {
+                                            DateTime BillDueDate = Convert.ToDateTime(PostPaidCurrent.BillDueDate);
+                                            DateTime nextMonth = new DateTime(BillDueDate.Year, BillDueDate.Month, 1).AddMonths(2);
+                                            DateTime endOfNextMonth = nextMonth.AddDays(-1);
+                                            oResponse.ExpiryDate = endOfNextMonth.ToString();
+                                        }
+                                    }
+                                }
+                                else
+                                    CallNobill = true;
+                        }
+                        else if (!CheckCRM || CallNobill)
+                        {
+                            SubscribtionData subscribtionDetails = null;
+                            NobillCustomerDetails.GetSubscribtionData(Msisdn, out subscribtionDetails);
+                            oResponse.ExpiryDate = subscribtionDetails.expiry_date.ToWSCFormat();
+                            oResponse.Status = subscribtionDetails.status.ToString();
+                            oResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        }
                     }
                     else
                         oResponse.Response = validationMsg[ResponseCode.InvalidMSISDN].Result;

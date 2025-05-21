@@ -86,6 +86,7 @@ namespace LP.WSC.Core.Utilites
         private static int NumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings["NumberOfRetries"]);
         private static bool IsKSA = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKSA"]);
         private static string _customerTagName = ConfigurationManager.AppSettings["CustomerTagName"];
+        private static List<string> _eligibilieTypesCreationMessage = System.Configuration.ConfigurationManager.AppSettings["EligibilieTypesCreationMessage"].ToStringList();
 
         #region =============== Members ================
 
@@ -2208,6 +2209,7 @@ namespace LP.WSC.Core.Utilites
                 #endregion
                 List<Booked_Numbers> number = user.Booked_Numbers.ToList();
                 List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID && p.AccessTypeID == 1).ToList();
+                var IdType = (db.Registration.Where(x => x.ID == RegId).FirstOrDefault()?.CustomerEligibililty?.IDType);
                 if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 1 && p.AccessTypeID == 1))
                 {
                     SimActivated = true;
@@ -2567,6 +2569,7 @@ namespace LP.WSC.Core.Utilites
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
                                 }
+                                break;
                             case (int)FlowStatusFlags.onboardingChargeCaptured:
                                 if (SimActivated == true)
                                     break;
@@ -2604,7 +2607,12 @@ namespace LP.WSC.Core.Utilites
                             //    else
                             //        flowStatusFlags.Add(item.FlagsName, false);
                             //    break;
-
+                            case (int)FlowStatusFlags.ShowCustomAccountCreationMessage:
+                                if (_eligibilieTypesCreationMessage.Any(value => value == IdType))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
 
                             default:
                                 if (CustomerFlowStatusFlagsList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
@@ -2754,7 +2762,7 @@ namespace LP.WSC.Core.Utilites
 
 
                             case (int)FlowStatusFlags.FamilyPaymentCompleted:
-                                List<ServicePayment> payments = db.ServicePayment.Where(p => p.RegId == RegId && (p.ServiceId == (int)Services.FamilyPayment || p.ServiceId == (int)Services.VerifyCCWithPayment ||p.ServiceId== (int)Services.AuthorizeForFamilyPayment || p.ServiceId == (int)Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(p => p.CreationDate).ToList();
+                                List<ServicePayment> payments = db.ServicePayment.Where(p => p.RegId == RegId && (p.ServiceId == (int)Services.FamilyPayment || p.ServiceId == (int)Services.VerifyCCWithPayment || p.ServiceId == (int)Services.AuthorizeForFamilyPayment || p.ServiceId == (int)Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(p => p.CreationDate).ToList();
 
                                 foreach (ServicePayment payment in payments)
                                 {
@@ -3064,6 +3072,8 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
+                                ServicePayment AuthorizeForOnboardingPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == RegId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment);
+
                                 if (AuthorizeForOnboardingPayment != null && AuthorizeForOnboardingPayment.PaymentTransactionId != null
                                     && AuthorizeForOnboardingPayment.PaymentStatus == (int)Core.Utilites.PaymentStatus.PaymentConfirmed)
                                 {
@@ -3077,7 +3087,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.PaymentPendingForonboarding:
                                 if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 0))
                                 {
-                                    if (db.ServicePayment.Any(x => x.RegId == RegId && x.IsConfirmed == false && (x.ServiceId == (int)Services.FamilyPayment || x.ServiceId == (int)Services.VerifyCCWithPayment||x.ServiceId== (int)Services.AuthorizeForFamilyPayment || x.ServiceId == (int)Services.AuthorizeForFamilyPaymentWithSaveCard)))
+                                    if (db.ServicePayment.Any(x => x.RegId == RegId && x.IsConfirmed == false && (x.ServiceId == (int)Services.FamilyPayment || x.ServiceId == (int)Services.VerifyCCWithPayment || x.ServiceId == (int)Services.AuthorizeForFamilyPayment || x.ServiceId == (int)Services.AuthorizeForFamilyPaymentWithSaveCard)))
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
@@ -4220,8 +4230,10 @@ namespace LP.WSC.Core.Utilites
         MigrationPaymentDone = 87,
         [EnumMember]
         onboardingChargeCaptured = 88,
-         [EnumMember]
-        PaymentPendingForonboarding=89
+        [EnumMember]
+        PaymentPendingForonboarding = 89,
+        [EnumMember]
+        ShowCustomAccountCreationMessage = 90
     }
     public enum ScannedDocumentPageID
     {

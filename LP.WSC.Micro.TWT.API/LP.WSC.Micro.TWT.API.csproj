@@ -175,6 +175,10 @@
     <Folder Include="Models\" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\TWT\LP.WSC.Micro.DataContract.TWT\LP.WSC.Micro.DataContract.TWT.csproj">
+      <Project>{409DA692-69EC-457C-A92D-AB06D01ED672}</Project>
+      <Name>LP.WSC.Micro.DataContract.TWT</Name>
+    </ProjectReference>
     <ProjectReference Include="..\3.Common\VMSA.Common\VMSA.Common.csproj">
       <Project>{7409e0bf-8328-41e6-977d-e2e9d87ec980}</Project>
       <Name>VMSA.Common</Name>
