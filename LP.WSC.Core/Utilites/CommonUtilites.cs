@@ -2553,7 +2553,6 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 }
                                 break;
-
                             case (int)FlowStatusFlags.HasValidMNPOTP:
                                 if (SimActivated == true)
                                     break;
@@ -2567,6 +2566,7 @@ namespace LP.WSC.Core.Utilites
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
                                 }
+                                break;
                             case (int)FlowStatusFlags.onboardingChargeCaptured:
                                 if (SimActivated == true)
                                     break;
@@ -2754,7 +2754,7 @@ namespace LP.WSC.Core.Utilites
 
 
                             case (int)FlowStatusFlags.FamilyPaymentCompleted:
-                                List<ServicePayment> payments = db.ServicePayment.Where(p => p.RegId == RegId && (p.ServiceId == (int)Services.FamilyPayment || p.ServiceId == (int)Services.VerifyCCWithPayment ||p.ServiceId== (int)Services.AuthorizeForFamilyPayment || p.ServiceId == (int)Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(p => p.CreationDate).ToList();
+                                List<ServicePayment> payments = db.ServicePayment.Where(p => p.RegId == RegId && (p.ServiceId == (int)Services.FamilyPayment || p.ServiceId == (int)Services.VerifyCCWithPayment || p.ServiceId == (int)Services.AuthorizeForFamilyPayment || p.ServiceId == (int)Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(p => p.CreationDate).ToList();
 
                                 foreach (ServicePayment payment in payments)
                                 {
@@ -3064,6 +3064,8 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
+                                ServicePayment AuthorizeForOnboardingPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == RegId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding);
+
                                 if (AuthorizeForOnboardingPayment != null && AuthorizeForOnboardingPayment.PaymentTransactionId != null
                                     && AuthorizeForOnboardingPayment.PaymentStatus == (int)Core.Utilites.PaymentStatus.PaymentConfirmed)
                                 {
@@ -3077,7 +3079,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.PaymentPendingForonboarding:
                                 if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 0))
                                 {
-                                    if (db.ServicePayment.Any(x => x.RegId == RegId && x.IsConfirmed == false && (x.ServiceId == (int)Services.FamilyPayment || x.ServiceId == (int)Services.VerifyCCWithPayment||x.ServiceId== (int)Services.AuthorizeForFamilyPayment || x.ServiceId == (int)Services.AuthorizeForFamilyPaymentWithSaveCard)))
+                                    if (db.ServicePayment.Any(x => x.RegId == RegId && x.IsConfirmed == false && (x.ServiceId == (int)Services.FamilyPayment || x.ServiceId == (int)Services.VerifyCCWithPayment || x.ServiceId == (int)Services.AuthorizeForFamilyPayment || x.ServiceId == (int)Services.AuthorizeForFamilyPaymentWithSaveCard)))
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
@@ -4204,14 +4206,9 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         plan_selection_started = 82,
         [EnumMember]
-        HasValidMNPOTP = 84,
-
-        [EnumMember]
         postpaid_eligible = 83,
-
-
         [EnumMember]
-        is_not_eligible_for_postpaid = 84,
+        HasValidMNPOTP = 84,
         [EnumMember]
         is_SEMA_data_updated = 85,
         [EnumMember]
@@ -4220,8 +4217,10 @@ namespace LP.WSC.Core.Utilites
         MigrationPaymentDone = 87,
         [EnumMember]
         onboardingChargeCaptured = 88,
-         [EnumMember]
-        PaymentPendingForonboarding=89
+        [EnumMember]
+        PaymentPendingForonboarding = 89,
+        [EnumMember]
+        is_not_eligible_for_postpaid = 90
     }
     public enum ScannedDocumentPageID
     {

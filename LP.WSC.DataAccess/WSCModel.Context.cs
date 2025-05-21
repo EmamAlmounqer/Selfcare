@@ -272,8 +272,8 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
         public virtual DbSet<CustomerMigrationDetails> CustomerMigrationDetails { get; set; }
         public virtual DbSet<DeliveryRequest> DeliveryRequest { get; set; }
+        public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
         public virtual DbSet<AbsherCategory> AbsherCategory { get; set; }
         public virtual DbSet<ServicePaymentRetryDetails> ServicePaymentRetryDetails { get; set; }
-        public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
     }
 }

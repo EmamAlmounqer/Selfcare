@@ -1813,6 +1813,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             OutStandingVerification.CurrentBalance = 0;
                         Result.Amount = OutStandingVerification.CurrentBalance;
                         Result.ServiceChargeAmount = OutStandingVerification.ServiceCharge;
+                        Result.MobileType = OutStandingVerification.MobileType;
                         Result.AmountWithCharges = Convert.ToDouble(OutStandingVerification.AmountWithCharges);
                         Result.OperatorName = donor.CompanyName;
                         Result.OperatorId = donor.CompanyID.ToString();
