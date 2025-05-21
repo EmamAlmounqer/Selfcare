@@ -20,10 +20,10 @@ namespace LP.WSC.Micro.DataContract.Offers
 
     [Serializable]
     [DataContract]
-    public class Offer 
+    public class Offer
     {
         [DataMember]
-        public  string PromotionId  { set; get; }
+        public string PromotionId { set; get; }
 
         [DataMember]
         public string Name { set; get; }
@@ -81,7 +81,7 @@ namespace LP.WSC.Micro.DataContract.Offers
     [DataContract]
     public class ApplyOfferResponse : ReturnResponse
     {
-       
+
     }
 
     [Serializable]
@@ -93,7 +93,7 @@ namespace LP.WSC.Micro.DataContract.Offers
 
     [Serializable]
     [DataContract]
-    public class OfferListOb 
+    public class OfferListOb
     {
 
         [DataMember]
@@ -113,4 +113,152 @@ namespace LP.WSC.Micro.DataContract.Offers
         [DataMember]
         public Nullable<bool> IsAdvertising { get; set; }
     }
+    [Serializable]
+    [DataContract]
+    public class MvivaOffersResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<MappedOfferGroup> OfferGroups { get; set; }
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class MappedOfferGroup
+    {
+        [DataMember]
+        public int group_id { get; set; }
+        [DataMember]
+        public string offerCategory { get; set; } 
+        [DataMember]
+        public string categoryName { get; set; }
+        [DataMember]
+        public int show_max_offer { get; set; }
+        [DataMember]
+        public bool show_view_all { get; set; }
+        [DataMember]
+        public int categoryPriority { get; set; }
+        [DataMember]
+        public List<MappedOffer> offers { get; set; }
+    }
+
+    public class MappedOffer
+    {
+        [DataMember]
+        public string Id { get; set; }
+        [DataMember]
+        public int campaignId { get; set; }
+        [DataMember]
+        public long priority { get; set; }
+        [DataMember]
+        public string cardStyle { get; set; }
+        [DataMember]
+        public string imageIdUrl { get; set; }
+        [DataMember]
+        public string header { get; set; }
+        [DataMember]
+        public string text { get; set; }
+        [DataMember]
+        public string buttonText { get; set; }
+        [DataMember]
+        public string buttonFunction { get; set; }
+        [DataMember]
+        public string validity { get; set; }
+        [DataMember]
+        public string remainingEffort { get; set; }
+        [DataMember]
+        public string blueStrip { get; set; }  
+        [DataMember]
+        public string blueStrip2 { get; set; }
+        [DataMember]
+        public string offerCategory { get; set; }           
+        [DataMember]
+        public string categoryName { get; set; }  
+        [DataMember]
+        public string offerName { get; set; }      
+        [DataMember]
+        public string offerStartDate { get; set; }
+        [DataMember]
+        public string offerEndDate { get; set; }
+        [DataMember]
+        public string planPriceDiscounted { get; set; }  
+        [DataMember]
+        public string planPriceOriginal { get; set; }
+        [DataMember]
+        public string bonusAllowanceDataSocialData { get; set; } 
+        [DataMember]
+        public string bonusAllowanceMin { get; set; }
+        [DataMember]
+        public string bonusValidity { get; set; }
+        [DataMember]
+        public string bonusContentDescription { get; set; }
+    }
+
+    public class ThirdPartyResponse
+    {
+        public mVivaOffers mVivaOffers { get; set; }
+    }
+
+    public class mVivaOffers
+    {
+        public int lookbackPeriodInDays { get; set; }
+        public List<ThirdPartyOffer> offers { get; set; }
+        public string msisdn { get; set; }
+    }
+
+    public class ThirdPartyOffer
+    {
+        public string campaignName { get; set; }
+        public string offerName { get; set; }
+        public string offerStartDate { get; set; }
+        public string offerEndDate { get; set; }
+        public string offerCategory { get; set; }
+        public int campaignId { get; set; }
+        public long priority { get; set; }
+        public string Id { get; set; }
+        public Channels channels { get; set; }
+        // Other properties as needed...
+    }
+
+    public class Channels
+    {
+        public List<PrimaryMessage> primaryMessage { get; set; }
+    }
+
+    public class PrimaryMessage
+    {
+        public Message message { get; set; }
+    }
+
+    public class Message
+    {
+        public string header { get; set; }
+        public string text { get; set; }
+        public string buttonText { get; set; }
+        public string buttonFunction { get; set; }
+        public string cardStyle { get; set; }
+        public string imageIdUrl { get; set; }
+        public string validityPlan { get; set; }
+        public string blueStrip1 { get; set; }
+        public string blueStrip2 { get; set; }
+        public string remainingEffort { get; set; }
+        public string categoryPriority { get; set; }
+        public string categoryName { get; set; }
+        public string planPriceDiscounted { get; set; }
+        public string planPriceOriginal { get; set; }
+        public string bonusAllowanceDataSocialData { get; set; }
+        public string bonusAllowanceMin { get; set; }
+        public string bonusValidity { get; set; }
+        public string bonusContentDescription { get; set; }
+        // Other properties as needed...
+    }
+
+    public class OfferCategoryConfig
+    {
+        public string CategoryName { get; set; }
+        public int ShowMaxOffer { get; set; }
+        public bool ShowViewAll { get; set; }
+    }
+
 }

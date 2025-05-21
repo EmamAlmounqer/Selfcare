@@ -2,6 +2,154 @@
 <wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="CreateVouchersVT">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="denomination" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="voucherType" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="activationDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="expiryDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="numberOfVouchers" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateVouchersVTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CreateVouchersVTResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MakeVouchersAvailableVT">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="startSerialNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="endSerialNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="voucherType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MakeVouchersAvailableVTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="MakeVouchersAvailableVTResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DisassociateVouchersVT">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="startSerialNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="endSerialNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="voucherType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DisassociateVouchersVTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DisassociateVouchersVTResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangeVouchersExpiryVT">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="startSerialNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="endSerialNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="voucherType" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="expiryDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangeVouchersExpiryVTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ChangeVouchersExpiryVTResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddCustomerServiceWithExpiryDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="csName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="expiryDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddCustomerServiceWithExpiryDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddCustomerServiceWithExpiryDateResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddCustomerServiceWithExpiryDateByAccountNo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="accountNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="csName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="expiryDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddCustomerServiceWithExpiryDateByAccountNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddCustomerServiceWithExpiryDateByAccountNoResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddCustomerServiceWithActivationDateByAccountNo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="accountNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="csName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="activationDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddCustomerServiceWithActivationDateByAccountNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddCustomerServiceWithActivationDateByAccountNoResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ModifyCustomerServiceByAccountNoV2">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="accountNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="serviceName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="propertyName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="propertyValue" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ModifyCustomerServiceByAccountNoV2Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ModifyCustomerServiceByAccountNoV2Result" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ExtendCustomerServiceExpiryWithExpiryDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="customerServiceName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="expiryDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ExtendCustomerServiceExpiryWithExpiryDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ExtendCustomerServiceExpiryWithExpiryDateResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="ExtendCustomerServiceExpiryWithExpiryDateByAccountNo">
         <s:complexType>
           <s:sequence>
@@ -538,6 +686,7 @@
             <s:element minOccurs="1" maxOccurs="1" name="eventId" type="s:int" />
             <s:element minOccurs="1" maxOccurs="1" name="amount" type="s:decimal" />
             <s:element minOccurs="0" maxOccurs="1" name="additinalInfo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tax" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -627,7 +776,6 @@
             <s:element minOccurs="0" maxOccurs="1" name="accountnum" type="s:string" />
             <s:element minOccurs="0" maxOccurs="1" name="subscriptiontype" type="s:string" />
             <s:element minOccurs="0" maxOccurs="1" name="imsi" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="isVirginNumber" type="s:boolean" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -769,26 +917,31 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="CallBarringList">
+      <s:element name="LastCalledNumber">
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="csName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="quantity" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="CallBarringListResponse">
+      <s:element name="LastCalledNumberResponse">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="CallBarringListResult" type="s:int" />
-            <s:element minOccurs="0" maxOccurs="1" name="barringGroups" type="tns:BarringGroupsDTO" />
+            <s:element minOccurs="0" maxOccurs="1" name="LastCalledNumberResult" type="tns:ArrayOfCollectionData" />
+            <s:element minOccurs="1" maxOccurs="1" name="returnValue" type="s:int" />
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:complexType name="BarringGroupsDTO">
+      <s:complexType name="ArrayOfCollectionData">
         <s:sequence>
-          <s:element minOccurs="0" maxOccurs="1" name="Countries" type="tns:ArrayOfCountryDTO" />
-          <s:element minOccurs="0" maxOccurs="1" name="Numbers" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="unbounded" name="collectionData" nillable="true" type="tns:collectionData" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="collectionData">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="key" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="values" type="tns:ArrayOfString" />
         </s:sequence>
       </s:complexType>
       <s:complexType name="ArrayOfString">
@@ -796,44 +949,201 @@
           <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
         </s:sequence>
       </s:complexType>
-      <s:element name="CallBarring">
+      <s:element name="GetSimData">
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="csName" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="barringType" type="tns:BarringType" />
-            <s:element minOccurs="0" maxOccurs="1" name="numberOrGroup" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:simpleType name="BarringType">
+      <s:element name="GetSimDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetSimDataResult" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="details" type="tns:SIMData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="SIMData">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="response_code" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="response_description" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="iccid" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="imsi" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="retailer" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="initial_pin1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="initial_pin2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="initial_pin3" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="initial_pin4" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="puk1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="puk2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="type" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SetProperty">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customernum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="prpoertyName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="propertyValue" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetPropertyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SetPropertyResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="modifySubscribtion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="propertyName" type="tns:SubscribtionPropertyName" />
+            <s:element minOccurs="1" maxOccurs="1" name="value" type="tns:SubscibtionPropertyValue" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="SubscribtionPropertyName">
         <s:restriction base="s:string">
-          <s:enumeration value="NotSet" />
-          <s:enumeration value="Country" />
-          <s:enumeration value="Number" />
+          <s:enumeration value="phoneno" />
+          <s:enumeration value="locale" />
+          <s:enumeration value="sendpostcallbalance" />
+          <s:enumeration value="spokenlocale" />
+          <s:enumeration value="password" />
+          <s:enumeration value="expiry_date" />
+          <s:enumeration value="status" />
+          <s:enumeration value="subscriptiontype" />
+          <s:enumeration value="blocked" />
+          <s:enumeration value="unbarrefill" />
+          <s:enumeration value="sharing_allowed" />
         </s:restriction>
       </s:simpleType>
-      <s:element name="CallBarringResponse">
+      <s:simpleType name="SubscibtionPropertyValue">
+        <s:restriction base="s:string">
+          <s:enumeration value="en_GB" />
+          <s:enumeration value="ar" />
+          <s:enumeration value="en_NZ" />
+          <s:enumeration value="ar_SA" />
+          <s:enumeration value="ur" />
+          <s:enumeration value="hi" />
+          <s:enumeration value="bn" />
+          <s:enumeration value="ml" />
+          <s:enumeration value="True" />
+          <s:enumeration value="False" />
+          <s:enumeration value="yes" />
+          <s:enumeration value="no" />
+          <s:enumeration value="activeInUse" />
+          <s:enumeration value="Frozen" />
+          <s:enumeration value="Cold" />
+          <s:enumeration value="ms" />
+          <s:enumeration value="tl" />
+          <s:enumeration value="zh" />
+          <s:enumeration value="id" />
+          <s:enumeration value="vi" />
+          <s:enumeration value="ne" />
+          <s:enumeration value="blockall" />
+          <s:enumeration value="blockchargeactivity" />
+          <s:enumeration value="unblock" />
+          <s:enumeration value="Cooling" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="modifySubscribtionResponse">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="CallBarringResult" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="modifySubscribtionResult" type="s:int" />
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="CallUnBarring">
+      <s:element name="ModifyAccount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="accountNo" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="propertyName" type="tns:AccountPropertyName" />
+            <s:element minOccurs="1" maxOccurs="1" name="value" type="tns:AccountPropertyValue" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="AccountPropertyName">
+        <s:restriction base="s:string">
+          <s:enumeration value="sharing_allowed" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="AccountPropertyValue">
+        <s:restriction base="s:string">
+          <s:enumeration value="True" />
+          <s:enumeration value="False" />
+          <s:enumeration value="yes" />
+          <s:enumeration value="no" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="ModifyAccountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ModifyAccountResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="modifyCounterByMSISDN">
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="csName" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="barringType" type="tns:BarringType" />
-            <s:element minOccurs="0" maxOccurs="1" name="numberOrGroup" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="counterId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="propertyName" type="tns:CounterPropertyName" />
+            <s:element minOccurs="0" maxOccurs="1" name="value" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="CallUnBarringResponse">
+      <s:simpleType name="CounterPropertyName">
+        <s:restriction base="s:string">
+          <s:enumeration value="periodfixedendday" />
+          <s:enumeration value="expirydate" />
+          <s:enumeration value="shared_accountnum" />
+          <s:enumeration value="shared_phoneno" />
+          <s:enumeration value="shared_imsi" />
+          <s:enumeration value="shared_callingcardnumberseries" />
+          <s:enumeration value="shared_callingcardserialno" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="modifyCounterByMSISDNResponse">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="CallUnBarringResult" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="modifyCounterByMSISDNResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="modifyCounterByAccountNo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="accountNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="serviceName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="serviceKey" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="propertyName" type="tns:CounterPropertyName" />
+            <s:element minOccurs="0" maxOccurs="1" name="value" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="modifyCounterByAccountNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="modifyCounterByAccountNoResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="modifySubscribtionEx">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="propertyName" type="tns:SubscribtionPropertyName" />
+            <s:element minOccurs="0" maxOccurs="1" name="value" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="modifySubscribtionExResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="modifySubscribtionExResult" type="s:int" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -861,21 +1171,6 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:simpleType name="SubscribtionPropertyName">
-        <s:restriction base="s:string">
-          <s:enumeration value="phoneno" />
-          <s:enumeration value="locale" />
-          <s:enumeration value="sendpostcallbalance" />
-          <s:enumeration value="spokenlocale" />
-          <s:enumeration value="password" />
-          <s:enumeration value="expiry_date" />
-          <s:enumeration value="status" />
-          <s:enumeration value="subscriptiontype" />
-          <s:enumeration value="blocked" />
-          <s:enumeration value="unbarrefill" />
-          <s:enumeration value="sharing_allowed" />
-        </s:restriction>
-      </s:simpleType>
       <s:element name="modifySubscribtionExOldINResponse">
         <s:complexType>
           <s:sequence>
@@ -970,6 +1265,7 @@
           <s:element minOccurs="0" maxOccurs="1" name="reservation_info" type="s:string" />
           <s:element minOccurs="0" maxOccurs="1" name="reserved_countervalue" type="s:string" />
           <s:element minOccurs="0" maxOccurs="1" name="available_countervalue" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="scheduledate" type="s:string" />
         </s:sequence>
       </s:complexType>
       <s:element name="GetPropertiesValues">
@@ -1137,17 +1433,6 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:complexType name="ArrayOfCollectionData">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="unbounded" name="collectionData" nillable="true" type="tns:collectionData" />
-        </s:sequence>
-      </s:complexType>
-      <s:complexType name="collectionData">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="1" name="key" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="values" type="tns:ArrayOfString" />
-        </s:sequence>
-      </s:complexType>
       <s:element name="ReserveSpecialNumber">
         <s:complexType>
           <s:sequence>
@@ -1391,22 +1676,6 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:complexType name="SIMData">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="1" name="response_code" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="response_description" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="iccid" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="imsi" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="retailer" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="initial_pin1" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="initial_pin2" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="initial_pin3" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="initial_pin4" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="puk1" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="puk2" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="type" type="s:string" />
-        </s:sequence>
-      </s:complexType>
       <s:element name="CreateEVoucher">
         <s:complexType>
           <s:sequence>
@@ -2927,154 +3196,10 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:simpleType name="SubscibtionPropertyValue">
-        <s:restriction base="s:string">
-          <s:enumeration value="en_GB" />
-          <s:enumeration value="ar" />
-          <s:enumeration value="en_NZ" />
-          <s:enumeration value="ar_SA" />
-          <s:enumeration value="ur" />
-          <s:enumeration value="hi" />
-          <s:enumeration value="bn" />
-          <s:enumeration value="ml" />
-          <s:enumeration value="True" />
-          <s:enumeration value="False" />
-          <s:enumeration value="yes" />
-          <s:enumeration value="no" />
-          <s:enumeration value="activeInUse" />
-          <s:enumeration value="Frozen" />
-          <s:enumeration value="Cold" />
-          <s:enumeration value="ms" />
-          <s:enumeration value="tl" />
-          <s:enumeration value="zh" />
-          <s:enumeration value="id" />
-          <s:enumeration value="vi" />
-          <s:enumeration value="ne" />
-          <s:enumeration value="blockall" />
-          <s:enumeration value="blockchargeactivity" />
-          <s:enumeration value="unblock" />
-          <s:enumeration value="Cooling" />
-        </s:restriction>
-      </s:simpleType>
       <s:element name="modifySubscribtionOldINResponse">
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="1" maxOccurs="1" name="modifySubscribtionOldINResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="CreateVouchersVT">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="denomination" type="s:int" />
-            <s:element minOccurs="0" maxOccurs="1" name="voucherType" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="activationDate" type="s:dateTime" />
-            <s:element minOccurs="1" maxOccurs="1" name="expiryDate" type="s:dateTime" />
-            <s:element minOccurs="1" maxOccurs="1" name="numberOfVouchers" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="CreateVouchersVTResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="CreateVouchersVTResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="MakeVouchersAvailableVT">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="startSerialNo" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="endSerialNo" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="voucherType" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="MakeVouchersAvailableVTResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="MakeVouchersAvailableVTResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="DisassociateVouchersVT">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="startSerialNo" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="endSerialNo" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="voucherType" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="DisassociateVouchersVTResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="DisassociateVouchersVTResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="ChangeVouchersExpiryVT">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="startSerialNo" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="endSerialNo" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="voucherType" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="expiryDate" type="s:dateTime" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="ChangeVouchersExpiryVTResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="ChangeVouchersExpiryVTResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="AddCustomerServiceWithExpiryDate">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="csName" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="expiryDate" type="s:dateTime" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="AddCustomerServiceWithExpiryDateResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="AddCustomerServiceWithExpiryDateResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="AddCustomerServiceWithExpiryDateByAccountNo">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="accountNum" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="csName" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="expiryDate" type="s:dateTime" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="AddCustomerServiceWithExpiryDateByAccountNoResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="AddCustomerServiceWithExpiryDateByAccountNoResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="ExtendCustomerServiceExpiryWithExpiryDate">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="customerServiceName" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="expiryDate" type="s:dateTime" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="ExtendCustomerServiceExpiryWithExpiryDateResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="ExtendCustomerServiceExpiryWithExpiryDateResult" type="s:int" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -3829,6 +3954,22 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="DeleteCustomerWithForceControl">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="isForcedelete" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteCustomerWithForceControlResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteCustomerWithForceControlResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="DeleteCustomerByCustomerNumber">
         <s:complexType>
           <s:sequence>
@@ -4007,6 +4148,96 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="1" maxOccurs="1" name="AddCustomerServiceResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddHomeLocations">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Locations" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddHomeLocationsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddHomeLocationsResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateHomeLocations">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Locations" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateHomeLocationsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateHomeLocationsResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHomeLocations">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHomeLocationsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetHomeLocationsResult" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Locations" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddAllowedIMEIs">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IMEIs" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddAllowedIMEIsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddAllowedIMEIsResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateAllowedIMEIs">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IMEIs" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateAllowedIMEIsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateAllowedIMEIsResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllowedIMEIs">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllowedIMEIsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetAllowedIMEIsResult" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="IMEIs" type="tns:ArrayOfString" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -4283,13 +4514,22 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="SendTestEmail">
-        <s:complexType />
-      </s:element>
-      <s:element name="SendTestEmailResponse">
+      <s:element name="AdjustCounterInstanceBalance">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="SendTestEmailResult" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CSName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ServiceKey" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="amount" type="s:decimal" />
+            <s:element minOccurs="0" maxOccurs="1" name="adjustmentReason" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="comments" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdjustCounterInstanceBalanceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AdjustCounterInstanceBalanceResult" type="s:int" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -4446,6 +4686,31 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="GetCustomerSummary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerSummaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetCustomerSummaryResult" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="details" type="tns:CustomerSummary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CustomerSummary">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="FirstName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LastName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DOB" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CustomerGender" type="tns:Gender" />
+          <s:element minOccurs="0" maxOccurs="1" name="CivilID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nationality" type="s:string" />
+        </s:sequence>
+      </s:complexType>
       <s:element name="GetSubscribtionData">
         <s:complexType>
           <s:sequence>
@@ -4666,162 +4931,62 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="LastCalledNumber">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="quantity" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="LastCalledNumberResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="LastCalledNumberResult" type="tns:ArrayOfCollectionData" />
-            <s:element minOccurs="1" maxOccurs="1" name="returnValue" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetSimData">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetSimDataResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="GetSimDataResult" type="s:int" />
-            <s:element minOccurs="0" maxOccurs="1" name="details" type="tns:SIMData" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="SetProperty">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="customernum" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="prpoertyName" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="propertyValue" type="s:boolean" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="SetPropertyResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="SetPropertyResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="modifySubscribtion">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="propertyName" type="tns:SubscribtionPropertyName" />
-            <s:element minOccurs="1" maxOccurs="1" name="value" type="tns:SubscibtionPropertyValue" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="modifySubscribtionResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="modifySubscribtionResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="ModifyAccount">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="accountNo" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="propertyName" type="tns:AccountPropertyName" />
-            <s:element minOccurs="1" maxOccurs="1" name="value" type="tns:AccountPropertyValue" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:simpleType name="AccountPropertyName">
-        <s:restriction base="s:string">
-          <s:enumeration value="sharing_allowed" />
-        </s:restriction>
-      </s:simpleType>
-      <s:simpleType name="AccountPropertyValue">
-        <s:restriction base="s:string">
-          <s:enumeration value="True" />
-          <s:enumeration value="False" />
-          <s:enumeration value="yes" />
-          <s:enumeration value="no" />
-        </s:restriction>
-      </s:simpleType>
-      <s:element name="ModifyAccountResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="ModifyAccountResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="modifyCounterByMSISDN">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="counterId" type="s:int" />
-            <s:element minOccurs="1" maxOccurs="1" name="propertyName" type="tns:CounterPropertyName" />
-            <s:element minOccurs="0" maxOccurs="1" name="value" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:simpleType name="CounterPropertyName">
-        <s:restriction base="s:string">
-          <s:enumeration value="periodfixedendday" />
-          <s:enumeration value="expirydate" />
-          <s:enumeration value="shared_accountnum" />
-          <s:enumeration value="shared_phoneno" />
-          <s:enumeration value="shared_imsi" />
-          <s:enumeration value="shared_callingcardnumberseries" />
-          <s:enumeration value="shared_callingcardserialno" />
-        </s:restriction>
-      </s:simpleType>
-      <s:element name="modifyCounterByMSISDNResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="modifyCounterByMSISDNResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="modifyCounterByAccountNo">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="accountNo" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="serviceName" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="serviceKey" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="propertyName" type="tns:CounterPropertyName" />
-            <s:element minOccurs="0" maxOccurs="1" name="value" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="modifyCounterByAccountNoResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="modifyCounterByAccountNoResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="modifySubscribtionEx">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="propertyName" type="tns:SubscribtionPropertyName" />
-            <s:element minOccurs="0" maxOccurs="1" name="value" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="modifySubscribtionExResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="modifySubscribtionExResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
     </s:schema>
   </wsdl:types>
+  <wsdl:message name="CreateVouchersVTSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateVouchersVT" />
+  </wsdl:message>
+  <wsdl:message name="CreateVouchersVTSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateVouchersVTResponse" />
+  </wsdl:message>
+  <wsdl:message name="MakeVouchersAvailableVTSoapIn">
+    <wsdl:part name="parameters" element="tns:MakeVouchersAvailableVT" />
+  </wsdl:message>
+  <wsdl:message name="MakeVouchersAvailableVTSoapOut">
+    <wsdl:part name="parameters" element="tns:MakeVouchersAvailableVTResponse" />
+  </wsdl:message>
+  <wsdl:message name="DisassociateVouchersVTSoapIn">
+    <wsdl:part name="parameters" element="tns:DisassociateVouchersVT" />
+  </wsdl:message>
+  <wsdl:message name="DisassociateVouchersVTSoapOut">
+    <wsdl:part name="parameters" element="tns:DisassociateVouchersVTResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChangeVouchersExpiryVTSoapIn">
+    <wsdl:part name="parameters" element="tns:ChangeVouchersExpiryVT" />
+  </wsdl:message>
+  <wsdl:message name="ChangeVouchersExpiryVTSoapOut">
+    <wsdl:part name="parameters" element="tns:ChangeVouchersExpiryVTResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddCustomerServiceWithExpiryDateSoapIn">
+    <wsdl:part name="parameters" element="tns:AddCustomerServiceWithExpiryDate" />
+  </wsdl:message>
+  <wsdl:message name="AddCustomerServiceWithExpiryDateSoapOut">
+    <wsdl:part name="parameters" element="tns:AddCustomerServiceWithExpiryDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddCustomerServiceWithExpiryDateByAccountNoSoapIn">
+    <wsdl:part name="parameters" element="tns:AddCustomerServiceWithExpiryDateByAccountNo" />
+  </wsdl:message>
+  <wsdl:message name="AddCustomerServiceWithExpiryDateByAccountNoSoapOut">
+    <wsdl:part name="parameters" element="tns:AddCustomerServiceWithExpiryDateByAccountNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddCustomerServiceWithActivationDateByAccountNoSoapIn">
+    <wsdl:part name="parameters" element="tns:AddCustomerServiceWithActivationDateByAccountNo" />
+  </wsdl:message>
+  <wsdl:message name="AddCustomerServiceWithActivationDateByAccountNoSoapOut">
+    <wsdl:part name="parameters" element="tns:AddCustomerServiceWithActivationDateByAccountNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ModifyCustomerServiceByAccountNoV2SoapIn">
+    <wsdl:part name="parameters" element="tns:ModifyCustomerServiceByAccountNoV2" />
+  </wsdl:message>
+  <wsdl:message name="ModifyCustomerServiceByAccountNoV2SoapOut">
+    <wsdl:part name="parameters" element="tns:ModifyCustomerServiceByAccountNoV2Response" />
+  </wsdl:message>
+  <wsdl:message name="ExtendCustomerServiceExpiryWithExpiryDateSoapIn">
+    <wsdl:part name="parameters" element="tns:ExtendCustomerServiceExpiryWithExpiryDate" />
+  </wsdl:message>
+  <wsdl:message name="ExtendCustomerServiceExpiryWithExpiryDateSoapOut">
+    <wsdl:part name="parameters" element="tns:ExtendCustomerServiceExpiryWithExpiryDateResponse" />
+  </wsdl:message>
   <wsdl:message name="ExtendCustomerServiceExpiryWithExpiryDateByAccountNoSoapIn">
     <wsdl:part name="parameters" element="tns:ExtendCustomerServiceExpiryWithExpiryDateByAccountNo" />
   </wsdl:message>
@@ -5020,23 +5185,53 @@
   <wsdl:message name="GetCountryByCodeSoapOut">
     <wsdl:part name="parameters" element="tns:GetCountryByCodeResponse" />
   </wsdl:message>
-  <wsdl:message name="CallBarringListSoapIn">
-    <wsdl:part name="parameters" element="tns:CallBarringList" />
+  <wsdl:message name="LastCalledNumberSoapIn">
+    <wsdl:part name="parameters" element="tns:LastCalledNumber" />
   </wsdl:message>
-  <wsdl:message name="CallBarringListSoapOut">
-    <wsdl:part name="parameters" element="tns:CallBarringListResponse" />
+  <wsdl:message name="LastCalledNumberSoapOut">
+    <wsdl:part name="parameters" element="tns:LastCalledNumberResponse" />
   </wsdl:message>
-  <wsdl:message name="CallBarringSoapIn">
-    <wsdl:part name="parameters" element="tns:CallBarring" />
+  <wsdl:message name="GetSimDataSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSimData" />
   </wsdl:message>
-  <wsdl:message name="CallBarringSoapOut">
-    <wsdl:part name="parameters" element="tns:CallBarringResponse" />
+  <wsdl:message name="GetSimDataSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSimDataResponse" />
   </wsdl:message>
-  <wsdl:message name="CallUnBarringSoapIn">
-    <wsdl:part name="parameters" element="tns:CallUnBarring" />
+  <wsdl:message name="SetPropertySoapIn">
+    <wsdl:part name="parameters" element="tns:SetProperty" />
   </wsdl:message>
-  <wsdl:message name="CallUnBarringSoapOut">
-    <wsdl:part name="parameters" element="tns:CallUnBarringResponse" />
+  <wsdl:message name="SetPropertySoapOut">
+    <wsdl:part name="parameters" element="tns:SetPropertyResponse" />
+  </wsdl:message>
+  <wsdl:message name="modifySubscribtionSoapIn">
+    <wsdl:part name="parameters" element="tns:modifySubscribtion" />
+  </wsdl:message>
+  <wsdl:message name="modifySubscribtionSoapOut">
+    <wsdl:part name="parameters" element="tns:modifySubscribtionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ModifyAccountSoapIn">
+    <wsdl:part name="parameters" element="tns:ModifyAccount" />
+  </wsdl:message>
+  <wsdl:message name="ModifyAccountSoapOut">
+    <wsdl:part name="parameters" element="tns:ModifyAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="modifyCounterByMSISDNSoapIn">
+    <wsdl:part name="parameters" element="tns:modifyCounterByMSISDN" />
+  </wsdl:message>
+  <wsdl:message name="modifyCounterByMSISDNSoapOut">
+    <wsdl:part name="parameters" element="tns:modifyCounterByMSISDNResponse" />
+  </wsdl:message>
+  <wsdl:message name="modifyCounterByAccountNoSoapIn">
+    <wsdl:part name="parameters" element="tns:modifyCounterByAccountNo" />
+  </wsdl:message>
+  <wsdl:message name="modifyCounterByAccountNoSoapOut">
+    <wsdl:part name="parameters" element="tns:modifyCounterByAccountNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="modifySubscribtionExSoapIn">
+    <wsdl:part name="parameters" element="tns:modifySubscribtionEx" />
+  </wsdl:message>
+  <wsdl:message name="modifySubscribtionExSoapOut">
+    <wsdl:part name="parameters" element="tns:modifySubscribtionExResponse" />
   </wsdl:message>
   <wsdl:message name="modifyAccountTypeSoapIn">
     <wsdl:part name="parameters" element="tns:modifyAccountType" />
@@ -5698,48 +5893,6 @@
   <wsdl:message name="modifySubscribtionOldINSoapOut">
     <wsdl:part name="parameters" element="tns:modifySubscribtionOldINResponse" />
   </wsdl:message>
-  <wsdl:message name="CreateVouchersVTSoapIn">
-    <wsdl:part name="parameters" element="tns:CreateVouchersVT" />
-  </wsdl:message>
-  <wsdl:message name="CreateVouchersVTSoapOut">
-    <wsdl:part name="parameters" element="tns:CreateVouchersVTResponse" />
-  </wsdl:message>
-  <wsdl:message name="MakeVouchersAvailableVTSoapIn">
-    <wsdl:part name="parameters" element="tns:MakeVouchersAvailableVT" />
-  </wsdl:message>
-  <wsdl:message name="MakeVouchersAvailableVTSoapOut">
-    <wsdl:part name="parameters" element="tns:MakeVouchersAvailableVTResponse" />
-  </wsdl:message>
-  <wsdl:message name="DisassociateVouchersVTSoapIn">
-    <wsdl:part name="parameters" element="tns:DisassociateVouchersVT" />
-  </wsdl:message>
-  <wsdl:message name="DisassociateVouchersVTSoapOut">
-    <wsdl:part name="parameters" element="tns:DisassociateVouchersVTResponse" />
-  </wsdl:message>
-  <wsdl:message name="ChangeVouchersExpiryVTSoapIn">
-    <wsdl:part name="parameters" element="tns:ChangeVouchersExpiryVT" />
-  </wsdl:message>
-  <wsdl:message name="ChangeVouchersExpiryVTSoapOut">
-    <wsdl:part name="parameters" element="tns:ChangeVouchersExpiryVTResponse" />
-  </wsdl:message>
-  <wsdl:message name="AddCustomerServiceWithExpiryDateSoapIn">
-    <wsdl:part name="parameters" element="tns:AddCustomerServiceWithExpiryDate" />
-  </wsdl:message>
-  <wsdl:message name="AddCustomerServiceWithExpiryDateSoapOut">
-    <wsdl:part name="parameters" element="tns:AddCustomerServiceWithExpiryDateResponse" />
-  </wsdl:message>
-  <wsdl:message name="AddCustomerServiceWithExpiryDateByAccountNoSoapIn">
-    <wsdl:part name="parameters" element="tns:AddCustomerServiceWithExpiryDateByAccountNo" />
-  </wsdl:message>
-  <wsdl:message name="AddCustomerServiceWithExpiryDateByAccountNoSoapOut">
-    <wsdl:part name="parameters" element="tns:AddCustomerServiceWithExpiryDateByAccountNoResponse" />
-  </wsdl:message>
-  <wsdl:message name="ExtendCustomerServiceExpiryWithExpiryDateSoapIn">
-    <wsdl:part name="parameters" element="tns:ExtendCustomerServiceExpiryWithExpiryDate" />
-  </wsdl:message>
-  <wsdl:message name="ExtendCustomerServiceExpiryWithExpiryDateSoapOut">
-    <wsdl:part name="parameters" element="tns:ExtendCustomerServiceExpiryWithExpiryDateResponse" />
-  </wsdl:message>
   <wsdl:message name="SendSMPPSMSSoapIn">
     <wsdl:part name="parameters" element="tns:SendSMPPSMS" />
   </wsdl:message>
@@ -5992,6 +6145,12 @@
   <wsdl:message name="DeleteCustomerSoapOut">
     <wsdl:part name="parameters" element="tns:DeleteCustomerResponse" />
   </wsdl:message>
+  <wsdl:message name="DeleteCustomerWithForceControlSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteCustomerWithForceControl" />
+  </wsdl:message>
+  <wsdl:message name="DeleteCustomerWithForceControlSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteCustomerWithForceControlResponse" />
+  </wsdl:message>
   <wsdl:message name="DeleteCustomerByCustomerNumberSoapIn">
     <wsdl:part name="parameters" element="tns:DeleteCustomerByCustomerNumber" />
   </wsdl:message>
@@ -6063,6 +6222,42 @@
   </wsdl:message>
   <wsdl:message name="AddCustomerServiceSoapOut">
     <wsdl:part name="parameters" element="tns:AddCustomerServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddHomeLocationsSoapIn">
+    <wsdl:part name="parameters" element="tns:AddHomeLocations" />
+  </wsdl:message>
+  <wsdl:message name="AddHomeLocationsSoapOut">
+    <wsdl:part name="parameters" element="tns:AddHomeLocationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateHomeLocationsSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateHomeLocations" />
+  </wsdl:message>
+  <wsdl:message name="UpdateHomeLocationsSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateHomeLocationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHomeLocationsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHomeLocations" />
+  </wsdl:message>
+  <wsdl:message name="GetHomeLocationsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHomeLocationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddAllowedIMEIsSoapIn">
+    <wsdl:part name="parameters" element="tns:AddAllowedIMEIs" />
+  </wsdl:message>
+  <wsdl:message name="AddAllowedIMEIsSoapOut">
+    <wsdl:part name="parameters" element="tns:AddAllowedIMEIsResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateAllowedIMEIsSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateAllowedIMEIs" />
+  </wsdl:message>
+  <wsdl:message name="UpdateAllowedIMEIsSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateAllowedIMEIsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllowedIMEIsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllowedIMEIs" />
+  </wsdl:message>
+  <wsdl:message name="GetAllowedIMEIsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllowedIMEIsResponse" />
   </wsdl:message>
   <wsdl:message name="ReuseSIMSoapIn">
     <wsdl:part name="parameters" element="tns:ReuseSIM" />
@@ -6160,11 +6355,11 @@
   <wsdl:message name="AdjustCounterBalanceSoapOut">
     <wsdl:part name="parameters" element="tns:AdjustCounterBalanceResponse" />
   </wsdl:message>
-  <wsdl:message name="SendTestEmailSoapIn">
-    <wsdl:part name="parameters" element="tns:SendTestEmail" />
+  <wsdl:message name="AdjustCounterInstanceBalanceSoapIn">
+    <wsdl:part name="parameters" element="tns:AdjustCounterInstanceBalance" />
   </wsdl:message>
-  <wsdl:message name="SendTestEmailSoapOut">
-    <wsdl:part name="parameters" element="tns:SendTestEmailResponse" />
+  <wsdl:message name="AdjustCounterInstanceBalanceSoapOut">
+    <wsdl:part name="parameters" element="tns:AdjustCounterInstanceBalanceResponse" />
   </wsdl:message>
   <wsdl:message name="AdjustCounterValueByServiceKeySoapIn">
     <wsdl:part name="parameters" element="tns:AdjustCounterValueByServiceKey" />
@@ -6213,6 +6408,12 @@
   </wsdl:message>
   <wsdl:message name="GetCustomerDataSoapOut">
     <wsdl:part name="parameters" element="tns:GetCustomerDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerSummarySoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomerSummary" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerSummarySoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomerSummaryResponse" />
   </wsdl:message>
   <wsdl:message name="GetSubscribtionDataSoapIn">
     <wsdl:part name="parameters" element="tns:GetSubscribtionData" />
@@ -6274,55 +6475,43 @@
   <wsdl:message name="VoucherrefillSoapOut">
     <wsdl:part name="parameters" element="tns:VoucherrefillResponse" />
   </wsdl:message>
-  <wsdl:message name="LastCalledNumberSoapIn">
-    <wsdl:part name="parameters" element="tns:LastCalledNumber" />
-  </wsdl:message>
-  <wsdl:message name="LastCalledNumberSoapOut">
-    <wsdl:part name="parameters" element="tns:LastCalledNumberResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetSimDataSoapIn">
-    <wsdl:part name="parameters" element="tns:GetSimData" />
-  </wsdl:message>
-  <wsdl:message name="GetSimDataSoapOut">
-    <wsdl:part name="parameters" element="tns:GetSimDataResponse" />
-  </wsdl:message>
-  <wsdl:message name="SetPropertySoapIn">
-    <wsdl:part name="parameters" element="tns:SetProperty" />
-  </wsdl:message>
-  <wsdl:message name="SetPropertySoapOut">
-    <wsdl:part name="parameters" element="tns:SetPropertyResponse" />
-  </wsdl:message>
-  <wsdl:message name="modifySubscribtionSoapIn">
-    <wsdl:part name="parameters" element="tns:modifySubscribtion" />
-  </wsdl:message>
-  <wsdl:message name="modifySubscribtionSoapOut">
-    <wsdl:part name="parameters" element="tns:modifySubscribtionResponse" />
-  </wsdl:message>
-  <wsdl:message name="ModifyAccountSoapIn">
-    <wsdl:part name="parameters" element="tns:ModifyAccount" />
-  </wsdl:message>
-  <wsdl:message name="ModifyAccountSoapOut">
-    <wsdl:part name="parameters" element="tns:ModifyAccountResponse" />
-  </wsdl:message>
-  <wsdl:message name="modifyCounterByMSISDNSoapIn">
-    <wsdl:part name="parameters" element="tns:modifyCounterByMSISDN" />
-  </wsdl:message>
-  <wsdl:message name="modifyCounterByMSISDNSoapOut">
-    <wsdl:part name="parameters" element="tns:modifyCounterByMSISDNResponse" />
-  </wsdl:message>
-  <wsdl:message name="modifyCounterByAccountNoSoapIn">
-    <wsdl:part name="parameters" element="tns:modifyCounterByAccountNo" />
-  </wsdl:message>
-  <wsdl:message name="modifyCounterByAccountNoSoapOut">
-    <wsdl:part name="parameters" element="tns:modifyCounterByAccountNoResponse" />
-  </wsdl:message>
-  <wsdl:message name="modifySubscribtionExSoapIn">
-    <wsdl:part name="parameters" element="tns:modifySubscribtionEx" />
-  </wsdl:message>
-  <wsdl:message name="modifySubscribtionExSoapOut">
-    <wsdl:part name="parameters" element="tns:modifySubscribtionExResponse" />
-  </wsdl:message>
   <wsdl:portType name="NobillCallsSoap">
+    <wsdl:operation name="CreateVouchersVT">
+      <wsdl:input message="tns:CreateVouchersVTSoapIn" />
+      <wsdl:output message="tns:CreateVouchersVTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MakeVouchersAvailableVT">
+      <wsdl:input message="tns:MakeVouchersAvailableVTSoapIn" />
+      <wsdl:output message="tns:MakeVouchersAvailableVTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DisassociateVouchersVT">
+      <wsdl:input message="tns:DisassociateVouchersVTSoapIn" />
+      <wsdl:output message="tns:DisassociateVouchersVTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeVouchersExpiryVT">
+      <wsdl:input message="tns:ChangeVouchersExpiryVTSoapIn" />
+      <wsdl:output message="tns:ChangeVouchersExpiryVTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceWithExpiryDate">
+      <wsdl:input message="tns:AddCustomerServiceWithExpiryDateSoapIn" />
+      <wsdl:output message="tns:AddCustomerServiceWithExpiryDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceWithExpiryDateByAccountNo">
+      <wsdl:input message="tns:AddCustomerServiceWithExpiryDateByAccountNoSoapIn" />
+      <wsdl:output message="tns:AddCustomerServiceWithExpiryDateByAccountNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceWithActivationDateByAccountNo">
+      <wsdl:input message="tns:AddCustomerServiceWithActivationDateByAccountNoSoapIn" />
+      <wsdl:output message="tns:AddCustomerServiceWithActivationDateByAccountNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ModifyCustomerServiceByAccountNoV2">
+      <wsdl:input message="tns:ModifyCustomerServiceByAccountNoV2SoapIn" />
+      <wsdl:output message="tns:ModifyCustomerServiceByAccountNoV2SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ExtendCustomerServiceExpiryWithExpiryDate">
+      <wsdl:input message="tns:ExtendCustomerServiceExpiryWithExpiryDateSoapIn" />
+      <wsdl:output message="tns:ExtendCustomerServiceExpiryWithExpiryDateSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="ExtendCustomerServiceExpiryWithExpiryDateByAccountNo">
       <wsdl:input message="tns:ExtendCustomerServiceExpiryWithExpiryDateByAccountNoSoapIn" />
       <wsdl:output message="tns:ExtendCustomerServiceExpiryWithExpiryDateByAccountNoSoapOut" />
@@ -6455,17 +6644,37 @@
       <wsdl:input message="tns:GetCountryByCodeSoapIn" />
       <wsdl:output message="tns:GetCountryByCodeSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="CallBarringList">
-      <wsdl:input message="tns:CallBarringListSoapIn" />
-      <wsdl:output message="tns:CallBarringListSoapOut" />
+    <wsdl:operation name="LastCalledNumber">
+      <wsdl:input message="tns:LastCalledNumberSoapIn" />
+      <wsdl:output message="tns:LastCalledNumberSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="CallBarring">
-      <wsdl:input message="tns:CallBarringSoapIn" />
-      <wsdl:output message="tns:CallBarringSoapOut" />
+    <wsdl:operation name="GetSimData">
+      <wsdl:input message="tns:GetSimDataSoapIn" />
+      <wsdl:output message="tns:GetSimDataSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="CallUnBarring">
-      <wsdl:input message="tns:CallUnBarringSoapIn" />
-      <wsdl:output message="tns:CallUnBarringSoapOut" />
+    <wsdl:operation name="SetProperty">
+      <wsdl:input message="tns:SetPropertySoapIn" />
+      <wsdl:output message="tns:SetPropertySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="modifySubscribtion">
+      <wsdl:input message="tns:modifySubscribtionSoapIn" />
+      <wsdl:output message="tns:modifySubscribtionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ModifyAccount">
+      <wsdl:input message="tns:ModifyAccountSoapIn" />
+      <wsdl:output message="tns:ModifyAccountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="modifyCounterByMSISDN">
+      <wsdl:input message="tns:modifyCounterByMSISDNSoapIn" />
+      <wsdl:output message="tns:modifyCounterByMSISDNSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="modifyCounterByAccountNo">
+      <wsdl:input message="tns:modifyCounterByAccountNoSoapIn" />
+      <wsdl:output message="tns:modifyCounterByAccountNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="modifySubscribtionEx">
+      <wsdl:input message="tns:modifySubscribtionExSoapIn" />
+      <wsdl:output message="tns:modifySubscribtionExSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="modifyAccountType">
       <wsdl:input message="tns:modifyAccountTypeSoapIn" />
@@ -6907,34 +7116,6 @@
       <wsdl:input message="tns:modifySubscribtionOldINSoapIn" />
       <wsdl:output message="tns:modifySubscribtionOldINSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="CreateVouchersVT">
-      <wsdl:input message="tns:CreateVouchersVTSoapIn" />
-      <wsdl:output message="tns:CreateVouchersVTSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="MakeVouchersAvailableVT">
-      <wsdl:input message="tns:MakeVouchersAvailableVTSoapIn" />
-      <wsdl:output message="tns:MakeVouchersAvailableVTSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="DisassociateVouchersVT">
-      <wsdl:input message="tns:DisassociateVouchersVTSoapIn" />
-      <wsdl:output message="tns:DisassociateVouchersVTSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="ChangeVouchersExpiryVT">
-      <wsdl:input message="tns:ChangeVouchersExpiryVTSoapIn" />
-      <wsdl:output message="tns:ChangeVouchersExpiryVTSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="AddCustomerServiceWithExpiryDate">
-      <wsdl:input message="tns:AddCustomerServiceWithExpiryDateSoapIn" />
-      <wsdl:output message="tns:AddCustomerServiceWithExpiryDateSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="AddCustomerServiceWithExpiryDateByAccountNo">
-      <wsdl:input message="tns:AddCustomerServiceWithExpiryDateByAccountNoSoapIn" />
-      <wsdl:output message="tns:AddCustomerServiceWithExpiryDateByAccountNoSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="ExtendCustomerServiceExpiryWithExpiryDate">
-      <wsdl:input message="tns:ExtendCustomerServiceExpiryWithExpiryDateSoapIn" />
-      <wsdl:output message="tns:ExtendCustomerServiceExpiryWithExpiryDateSoapOut" />
-    </wsdl:operation>
     <wsdl:operation name="SendSMPPSMS">
       <wsdl:input message="tns:SendSMPPSMSSoapIn" />
       <wsdl:output message="tns:SendSMPPSMSSoapOut" />
@@ -7103,6 +7284,10 @@
       <wsdl:input message="tns:DeleteCustomerSoapIn" />
       <wsdl:output message="tns:DeleteCustomerSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerWithForceControl">
+      <wsdl:input message="tns:DeleteCustomerWithForceControlSoapIn" />
+      <wsdl:output message="tns:DeleteCustomerWithForceControlSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="DeleteCustomerByCustomerNumber">
       <wsdl:input message="tns:DeleteCustomerByCustomerNumberSoapIn" />
       <wsdl:output message="tns:DeleteCustomerByCustomerNumberSoapOut" />
@@ -7150,6 +7335,30 @@
     <wsdl:operation name="AddCustomerService">
       <wsdl:input message="tns:AddCustomerServiceSoapIn" />
       <wsdl:output message="tns:AddCustomerServiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddHomeLocations">
+      <wsdl:input message="tns:AddHomeLocationsSoapIn" />
+      <wsdl:output message="tns:AddHomeLocationsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHomeLocations">
+      <wsdl:input message="tns:UpdateHomeLocationsSoapIn" />
+      <wsdl:output message="tns:UpdateHomeLocationsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHomeLocations">
+      <wsdl:input message="tns:GetHomeLocationsSoapIn" />
+      <wsdl:output message="tns:GetHomeLocationsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddAllowedIMEIs">
+      <wsdl:input message="tns:AddAllowedIMEIsSoapIn" />
+      <wsdl:output message="tns:AddAllowedIMEIsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAllowedIMEIs">
+      <wsdl:input message="tns:UpdateAllowedIMEIsSoapIn" />
+      <wsdl:output message="tns:UpdateAllowedIMEIsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllowedIMEIs">
+      <wsdl:input message="tns:GetAllowedIMEIsSoapIn" />
+      <wsdl:output message="tns:GetAllowedIMEIsSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="ReuseSIM">
       <wsdl:input message="tns:ReuseSIMSoapIn" />
@@ -7215,9 +7424,9 @@
       <wsdl:input message="tns:AdjustCounterBalanceSoapIn" />
       <wsdl:output message="tns:AdjustCounterBalanceSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="SendTestEmail">
-      <wsdl:input message="tns:SendTestEmailSoapIn" />
-      <wsdl:output message="tns:SendTestEmailSoapOut" />
+    <wsdl:operation name="AdjustCounterInstanceBalance">
+      <wsdl:input message="tns:AdjustCounterInstanceBalanceSoapIn" />
+      <wsdl:output message="tns:AdjustCounterInstanceBalanceSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="AdjustCounterValueByServiceKey">
       <wsdl:input message="tns:AdjustCounterValueByServiceKeySoapIn" />
@@ -7250,6 +7459,10 @@
     <wsdl:operation name="GetCustomerData">
       <wsdl:input message="tns:GetCustomerDataSoapIn" />
       <wsdl:output message="tns:GetCustomerDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSummary">
+      <wsdl:input message="tns:GetCustomerSummarySoapIn" />
+      <wsdl:output message="tns:GetCustomerSummarySoapOut" />
     </wsdl:operation>
     <wsdl:operation name="GetSubscribtionData">
       <wsdl:input message="tns:GetSubscribtionDataSoapIn" />
@@ -7291,41 +7504,90 @@
       <wsdl:input message="tns:VoucherrefillSoapIn" />
       <wsdl:output message="tns:VoucherrefillSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="LastCalledNumber">
-      <wsdl:input message="tns:LastCalledNumberSoapIn" />
-      <wsdl:output message="tns:LastCalledNumberSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetSimData">
-      <wsdl:input message="tns:GetSimDataSoapIn" />
-      <wsdl:output message="tns:GetSimDataSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="SetProperty">
-      <wsdl:input message="tns:SetPropertySoapIn" />
-      <wsdl:output message="tns:SetPropertySoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="modifySubscribtion">
-      <wsdl:input message="tns:modifySubscribtionSoapIn" />
-      <wsdl:output message="tns:modifySubscribtionSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="ModifyAccount">
-      <wsdl:input message="tns:ModifyAccountSoapIn" />
-      <wsdl:output message="tns:ModifyAccountSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="modifyCounterByMSISDN">
-      <wsdl:input message="tns:modifyCounterByMSISDNSoapIn" />
-      <wsdl:output message="tns:modifyCounterByMSISDNSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="modifyCounterByAccountNo">
-      <wsdl:input message="tns:modifyCounterByAccountNoSoapIn" />
-      <wsdl:output message="tns:modifyCounterByAccountNoSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="modifySubscribtionEx">
-      <wsdl:input message="tns:modifySubscribtionExSoapIn" />
-      <wsdl:output message="tns:modifySubscribtionExSoapOut" />
-    </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="NobillCallsSoap" type="tns:NobillCallsSoap">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CreateVouchersVT">
+      <soap:operation soapAction="http://tempuri.org/CreateVouchersVT" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MakeVouchersAvailableVT">
+      <soap:operation soapAction="http://tempuri.org/MakeVouchersAvailableVT" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DisassociateVouchersVT">
+      <soap:operation soapAction="http://tempuri.org/DisassociateVouchersVT" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeVouchersExpiryVT">
+      <soap:operation soapAction="http://tempuri.org/ChangeVouchersExpiryVT" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceWithExpiryDate">
+      <soap:operation soapAction="http://tempuri.org/AddCustomerServiceWithExpiryDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceWithExpiryDateByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/AddCustomerServiceWithExpiryDateByAccountNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceWithActivationDateByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/AddCustomerServiceWithActivationDateByAccountNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifyCustomerServiceByAccountNoV2">
+      <soap:operation soapAction="http://tempuri.org/ModifyCustomerServiceByAccountNoV2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExtendCustomerServiceExpiryWithExpiryDate">
+      <soap:operation soapAction="http://tempuri.org/ExtendCustomerServiceExpiryWithExpiryDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="ExtendCustomerServiceExpiryWithExpiryDateByAccountNo">
       <soap:operation soapAction="http://tempuri.org/ExtendCustomerServiceExpiryWithExpiryDateByAccountNo" style="document" />
       <wsdl:input>
@@ -7623,8 +7885,8 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="CallBarringList">
-      <soap:operation soapAction="http://tempuri.org/CallBarringList" style="document" />
+    <wsdl:operation name="LastCalledNumber">
+      <soap:operation soapAction="http://tempuri.org/LastCalledNumber" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -7632,8 +7894,8 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="CallBarring">
-      <soap:operation soapAction="http://tempuri.org/CallBarring" style="document" />
+    <wsdl:operation name="GetSimData">
+      <soap:operation soapAction="http://tempuri.org/GetSimData" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -7641,8 +7903,53 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="CallUnBarring">
-      <soap:operation soapAction="http://tempuri.org/CallUnBarring" style="document" />
+    <wsdl:operation name="SetProperty">
+      <soap:operation soapAction="http://tempuri.org/SetProperty" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifySubscribtion">
+      <soap:operation soapAction="http://tempuri.org/modifySubscribtion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifyAccount">
+      <soap:operation soapAction="http://tempuri.org/ModifyAccount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifyCounterByMSISDN">
+      <soap:operation soapAction="http://tempuri.org/modifyCounterByMSISDN" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifyCounterByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/modifyCounterByAccountNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifySubscribtionEx">
+      <soap:operation soapAction="http://tempuri.org/modifySubscribtionEx" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -8640,69 +8947,6 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="CreateVouchersVT">
-      <soap:operation soapAction="http://tempuri.org/CreateVouchersVT" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="MakeVouchersAvailableVT">
-      <soap:operation soapAction="http://tempuri.org/MakeVouchersAvailableVT" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="DisassociateVouchersVT">
-      <soap:operation soapAction="http://tempuri.org/DisassociateVouchersVT" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="ChangeVouchersExpiryVT">
-      <soap:operation soapAction="http://tempuri.org/ChangeVouchersExpiryVT" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="AddCustomerServiceWithExpiryDate">
-      <soap:operation soapAction="http://tempuri.org/AddCustomerServiceWithExpiryDate" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="AddCustomerServiceWithExpiryDateByAccountNo">
-      <soap:operation soapAction="http://tempuri.org/AddCustomerServiceWithExpiryDateByAccountNo" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="ExtendCustomerServiceExpiryWithExpiryDate">
-      <soap:operation soapAction="http://tempuri.org/ExtendCustomerServiceExpiryWithExpiryDate" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
     <wsdl:operation name="SendSMPPSMS">
       <soap:operation soapAction="http://tempuri.org/SendSMPPSMS" style="document" />
       <wsdl:input>
@@ -9081,6 +9325,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerWithForceControl">
+      <soap:operation soapAction="http://tempuri.org/DeleteCustomerWithForceControl" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="DeleteCustomerByCustomerNumber">
       <soap:operation soapAction="http://tempuri.org/DeleteCustomerByCustomerNumber" style="document" />
       <wsdl:input>
@@ -9182,6 +9435,60 @@
     </wsdl:operation>
     <wsdl:operation name="AddCustomerService">
       <soap:operation soapAction="http://tempuri.org/AddCustomerService" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddHomeLocations">
+      <soap:operation soapAction="http://tempuri.org/AddHomeLocations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHomeLocations">
+      <soap:operation soapAction="http://tempuri.org/UpdateHomeLocations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHomeLocations">
+      <soap:operation soapAction="http://tempuri.org/GetHomeLocations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddAllowedIMEIs">
+      <soap:operation soapAction="http://tempuri.org/AddAllowedIMEIs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAllowedIMEIs">
+      <soap:operation soapAction="http://tempuri.org/UpdateAllowedIMEIs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllowedIMEIs">
+      <soap:operation soapAction="http://tempuri.org/GetAllowedIMEIs" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -9333,8 +9640,8 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="SendTestEmail">
-      <soap:operation soapAction="http://tempuri.org/SendTestEmail" style="document" />
+    <wsdl:operation name="AdjustCounterInstanceBalance">
+      <soap:operation soapAction="http://tempuri.org/AdjustCounterInstanceBalance" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -9407,6 +9714,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetCustomerData">
       <soap:operation soapAction="http://tempuri.org/GetCustomerData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSummary">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerSummary" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -9504,81 +9820,90 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="LastCalledNumber">
-      <soap:operation soapAction="http://tempuri.org/LastCalledNumber" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetSimData">
-      <soap:operation soapAction="http://tempuri.org/GetSimData" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SetProperty">
-      <soap:operation soapAction="http://tempuri.org/SetProperty" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="modifySubscribtion">
-      <soap:operation soapAction="http://tempuri.org/modifySubscribtion" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="ModifyAccount">
-      <soap:operation soapAction="http://tempuri.org/ModifyAccount" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="modifyCounterByMSISDN">
-      <soap:operation soapAction="http://tempuri.org/modifyCounterByMSISDN" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="modifyCounterByAccountNo">
-      <soap:operation soapAction="http://tempuri.org/modifyCounterByAccountNo" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="modifySubscribtionEx">
-      <soap:operation soapAction="http://tempuri.org/modifySubscribtionEx" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
   </wsdl:binding>
   <wsdl:binding name="NobillCallsSoap12" type="tns:NobillCallsSoap">
     <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CreateVouchersVT">
+      <soap12:operation soapAction="http://tempuri.org/CreateVouchersVT" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MakeVouchersAvailableVT">
+      <soap12:operation soapAction="http://tempuri.org/MakeVouchersAvailableVT" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DisassociateVouchersVT">
+      <soap12:operation soapAction="http://tempuri.org/DisassociateVouchersVT" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeVouchersExpiryVT">
+      <soap12:operation soapAction="http://tempuri.org/ChangeVouchersExpiryVT" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceWithExpiryDate">
+      <soap12:operation soapAction="http://tempuri.org/AddCustomerServiceWithExpiryDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceWithExpiryDateByAccountNo">
+      <soap12:operation soapAction="http://tempuri.org/AddCustomerServiceWithExpiryDateByAccountNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceWithActivationDateByAccountNo">
+      <soap12:operation soapAction="http://tempuri.org/AddCustomerServiceWithActivationDateByAccountNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifyCustomerServiceByAccountNoV2">
+      <soap12:operation soapAction="http://tempuri.org/ModifyCustomerServiceByAccountNoV2" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExtendCustomerServiceExpiryWithExpiryDate">
+      <soap12:operation soapAction="http://tempuri.org/ExtendCustomerServiceExpiryWithExpiryDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="ExtendCustomerServiceExpiryWithExpiryDateByAccountNo">
       <soap12:operation soapAction="http://tempuri.org/ExtendCustomerServiceExpiryWithExpiryDateByAccountNo" style="document" />
       <wsdl:input>
@@ -9876,8 +10201,8 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="CallBarringList">
-      <soap12:operation soapAction="http://tempuri.org/CallBarringList" style="document" />
+    <wsdl:operation name="LastCalledNumber">
+      <soap12:operation soapAction="http://tempuri.org/LastCalledNumber" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -9885,8 +10210,8 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="CallBarring">
-      <soap12:operation soapAction="http://tempuri.org/CallBarring" style="document" />
+    <wsdl:operation name="GetSimData">
+      <soap12:operation soapAction="http://tempuri.org/GetSimData" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -9894,8 +10219,53 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="CallUnBarring">
-      <soap12:operation soapAction="http://tempuri.org/CallUnBarring" style="document" />
+    <wsdl:operation name="SetProperty">
+      <soap12:operation soapAction="http://tempuri.org/SetProperty" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifySubscribtion">
+      <soap12:operation soapAction="http://tempuri.org/modifySubscribtion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifyAccount">
+      <soap12:operation soapAction="http://tempuri.org/ModifyAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifyCounterByMSISDN">
+      <soap12:operation soapAction="http://tempuri.org/modifyCounterByMSISDN" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifyCounterByAccountNo">
+      <soap12:operation soapAction="http://tempuri.org/modifyCounterByAccountNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifySubscribtionEx">
+      <soap12:operation soapAction="http://tempuri.org/modifySubscribtionEx" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -10893,69 +11263,6 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="CreateVouchersVT">
-      <soap12:operation soapAction="http://tempuri.org/CreateVouchersVT" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="MakeVouchersAvailableVT">
-      <soap12:operation soapAction="http://tempuri.org/MakeVouchersAvailableVT" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="DisassociateVouchersVT">
-      <soap12:operation soapAction="http://tempuri.org/DisassociateVouchersVT" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="ChangeVouchersExpiryVT">
-      <soap12:operation soapAction="http://tempuri.org/ChangeVouchersExpiryVT" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="AddCustomerServiceWithExpiryDate">
-      <soap12:operation soapAction="http://tempuri.org/AddCustomerServiceWithExpiryDate" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="AddCustomerServiceWithExpiryDateByAccountNo">
-      <soap12:operation soapAction="http://tempuri.org/AddCustomerServiceWithExpiryDateByAccountNo" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="ExtendCustomerServiceExpiryWithExpiryDate">
-      <soap12:operation soapAction="http://tempuri.org/ExtendCustomerServiceExpiryWithExpiryDate" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
     <wsdl:operation name="SendSMPPSMS">
       <soap12:operation soapAction="http://tempuri.org/SendSMPPSMS" style="document" />
       <wsdl:input>
@@ -11334,6 +11641,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerWithForceControl">
+      <soap12:operation soapAction="http://tempuri.org/DeleteCustomerWithForceControl" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="DeleteCustomerByCustomerNumber">
       <soap12:operation soapAction="http://tempuri.org/DeleteCustomerByCustomerNumber" style="document" />
       <wsdl:input>
@@ -11435,6 +11751,60 @@
     </wsdl:operation>
     <wsdl:operation name="AddCustomerService">
       <soap12:operation soapAction="http://tempuri.org/AddCustomerService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddHomeLocations">
+      <soap12:operation soapAction="http://tempuri.org/AddHomeLocations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHomeLocations">
+      <soap12:operation soapAction="http://tempuri.org/UpdateHomeLocations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHomeLocations">
+      <soap12:operation soapAction="http://tempuri.org/GetHomeLocations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddAllowedIMEIs">
+      <soap12:operation soapAction="http://tempuri.org/AddAllowedIMEIs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAllowedIMEIs">
+      <soap12:operation soapAction="http://tempuri.org/UpdateAllowedIMEIs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllowedIMEIs">
+      <soap12:operation soapAction="http://tempuri.org/GetAllowedIMEIs" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -11586,8 +11956,8 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="SendTestEmail">
-      <soap12:operation soapAction="http://tempuri.org/SendTestEmail" style="document" />
+    <wsdl:operation name="AdjustCounterInstanceBalance">
+      <soap12:operation soapAction="http://tempuri.org/AdjustCounterInstanceBalance" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -11660,6 +12030,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetCustomerData">
       <soap12:operation soapAction="http://tempuri.org/GetCustomerData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSummary">
+      <soap12:operation soapAction="http://tempuri.org/GetCustomerSummary" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -11757,85 +12136,13 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="LastCalledNumber">
-      <soap12:operation soapAction="http://tempuri.org/LastCalledNumber" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetSimData">
-      <soap12:operation soapAction="http://tempuri.org/GetSimData" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="SetProperty">
-      <soap12:operation soapAction="http://tempuri.org/SetProperty" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="modifySubscribtion">
-      <soap12:operation soapAction="http://tempuri.org/modifySubscribtion" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="ModifyAccount">
-      <soap12:operation soapAction="http://tempuri.org/ModifyAccount" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="modifyCounterByMSISDN">
-      <soap12:operation soapAction="http://tempuri.org/modifyCounterByMSISDN" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="modifyCounterByAccountNo">
-      <soap12:operation soapAction="http://tempuri.org/modifyCounterByAccountNo" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="modifySubscribtionEx">
-      <soap12:operation soapAction="http://tempuri.org/modifySubscribtionEx" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="NobillCalls">
     <wsdl:port name="NobillCallsSoap" binding="tns:NobillCallsSoap">
-      <soap:address location="http://10.4.1.48/nobillproxy.digital/NobillCalls.asmx" />
+      <soap:address location="http://10.1.132.49/FRiENDiAPIs/NobillCalls.asmx" />
     </wsdl:port>
     <wsdl:port name="NobillCallsSoap12" binding="tns:NobillCallsSoap12">
-      <soap12:address location="http://10.4.1.48/nobillproxy.digital/NobillCalls.asmx" />
+      <soap12:address location="http://10.1.132.49/FRiENDiAPIs/NobillCalls.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

@@ -16,16 +16,17 @@ namespace LP.WSC.Micro.Customer.API
 {
     public class CustomerOperation : OperationBase
     {
-        private static Customer _customerObj;
+        //private static Customer _customerObj;
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
-        static CustomerOperation()
-        {
-            _customerObj = new Customer();
-        }
+        //static CustomerOperation()
+        //{
+        //    _customerObj = new Customer();
+        //}
 
         public SaveVATDetailsResponse SaveVATDetails(string companyName, string companyAddress, string taxRegistrationNumber)
         {
             SaveVATDetailsResponse Response = new SaveVATDetailsResponse();
+            Customer _customerObj = new Customer();
             string Email = string.Empty;
             ResponseCode responseCode;
             int regId = -1;
@@ -54,6 +55,8 @@ namespace LP.WSC.Micro.Customer.API
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                Customer _customerObj = new Customer();
+
                 _customerObj.SaveCustomerProduct(productCode, regId, out responseCode);
                 Response.Response = (new ValidationMsg())[responseCode].Result;
                 return Response;
@@ -77,6 +80,8 @@ namespace LP.WSC.Micro.Customer.API
             int regId = -1;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
+                Customer _customerObj = new Customer();
+
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Response.Product = _customerObj.GetCustomerSavedProduct(regId, out responseCode);
                 Response.Response = (new ValidationMsg())[responseCode].Result;
@@ -91,6 +96,8 @@ namespace LP.WSC.Micro.Customer.API
 
         public CustomerPromotionsResponse GetCustomerPromotions(string MSISDN)
         {
+            Customer _customerObj = new Customer();
+
             CustomerPromotionsResponse Response = new CustomerPromotionsResponse();
             string Email = string.Empty;
             ResponseCode responseCode;
@@ -118,6 +125,8 @@ namespace LP.WSC.Micro.Customer.API
             int regId = -1;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
+                Customer _customerObj = new Customer();
+
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Response.Numbers = _customerObj.GetCustomerNumbers(regId, out responseCode);
                 Response.Response = (new ValidationMsg())[responseCode].Result;
@@ -133,6 +142,8 @@ namespace LP.WSC.Micro.Customer.API
 
         public TerminatedAccountMSISDNResponse GetTerminatedAccountMSISDN(string email)
         {
+            Customer _customerObj = new Customer();
+
             TerminatedAccountMSISDNResponse Response = new TerminatedAccountMSISDNResponse();
             Response = _customerObj.GetTerminatedAccountMSISDN(email);
             return Response;

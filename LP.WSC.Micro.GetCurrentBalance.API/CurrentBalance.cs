@@ -19,6 +19,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
         private string FRiENDiAggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["FRiENDiAggWalletCounter"];
         private string BalanceCurrency = System.Configuration.ConfigurationManager.AppSettings["BalanceCurrency"];
         private string BounceCounter = System.Configuration.ConfigurationManager.AppSettings["BounceCounter"];
+        private string _AdvanceCreditCounter = System.Configuration.ConfigurationManager.AppSettings["AdvanceCreditCounter"];
         private bool IsAllowedBonas = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsAllowedBonas"]);
         private decimal BonusPercentage = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["BonusPercentage"]);
 
@@ -94,6 +95,8 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                                 aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == aggCounterID.ToString());
 
                             var BonusWalletCounter = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString());
+                           
+                            var AdvanceCreditWalletCounter = counterStrike.FirstOrDefault(x => x.ID == _AdvanceCreditCounter.ToString());
                             if (aggWalletCounter != null)
                             {
                                 if (BonusWalletCounter != null && IsAllowedBonas)
@@ -107,6 +110,11 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                                     result.RemainingBalance = Convert.ToDecimal(aggWalletCounter.CounterValue).ToString() + "" + BalanceCurrency;
                                     result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue);
                                     result.BounsWallet = 0;
+                                }
+                                if(AdvanceCreditWalletCounter != null)
+                                {
+                                    result.AdvanceCredit = float.Parse(AdvanceCreditWalletCounter.CounterValue);
+
                                 }
                                 result.Currency = BalanceCurrency;
 
@@ -190,7 +198,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                     //else
                     //{
 
-                        float nAdvanceFee = 0;
+                    //        float nAdvanceFee = 0;
 
 
                         result.AdvanceAllowance = 0;
@@ -201,6 +209,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                         result.AdvanceExpiryDate = null;
                     //}
 
+                    //}
                 }
                 catch (Exception ex)
                 {

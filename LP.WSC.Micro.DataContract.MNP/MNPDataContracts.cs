@@ -157,7 +157,9 @@ namespace LP.WSC.Micro.DataContract.MNP
         public double ServiceCharge { set; get; }
 
         [DataMember]
-        public string OperatorName { set; get; }
+        public string OperatorName { set; get; }  
+        [DataMember]
+        public string MobileType { set; get; }
 
         [DataMember]
         public string OperatorId { set; get; }

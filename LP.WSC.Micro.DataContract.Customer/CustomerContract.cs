@@ -270,6 +270,8 @@ namespace LP.WSC.Micro.DataContract.Customer
         public bool IsEligibleForTWT { get; set; }
         [DataMember]
         public string Language { get; set; }
+            [DataMember]
+        public bool EnableMGM { get; set; }
     }
 
     [Serializable]

@@ -119,6 +119,7 @@ namespace LP.Micro.RewardEngine
         {
 
             RedeeemRewardResponse returnParam = new RedeeemRewardResponse();
+
             using (RewardEngineEntities db = new RewardEngineEntities())
             {
                 var lastRewardHistory = db.RewardHistories.OrderByDescending(x => x.RedeemDate).FirstOrDefault(x => x.MSISDN == MSISDN);
@@ -186,7 +187,17 @@ namespace LP.Micro.RewardEngine
                     return returnParam;
                 }
 
+                }
+                else
+                {
+                    returnParam.Response.Code = -3;
+                    returnParam.Response.IsSuccess = false;
+                    returnParam.Response.SuccessMessage = "";
+                    returnParam.Response.ErrorMessage = "NotEligableRightNow.";
+                    return returnParam;
+                }
             }
+
 
             returnParam.Response.Code = 8;
             returnParam.Response.IsSuccess = true;
@@ -678,5 +689,6 @@ namespace LP.Micro.RewardEngine
                 return RewardList;
             }
         }
+
     }
 }

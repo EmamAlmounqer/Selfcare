@@ -3305,6 +3305,34 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                     userOldPlan.ServicePaymentId = 7138;
 
                             }
+
+                            // migration change 
+                            else if (userOldPlan.BookedNumberId != null)
+                            {
+                                Booked_Numbers ActiveNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.ID == userOldPlan.BookedNumberId && x.BookingStatus ==1 && x.ReservationStatus==(int)ReservationType.commit);
+
+                                if(ActiveNumber!=null)
+                                {
+                                    userOldPlan.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
+                                    userOldPlan.IsDiscounted = DiscountFlag;
+                                    userOldPlan.CreationDate = DateTime.Now;
+                                    if (!string.IsNullOrEmpty(deviceId))
+                                    {
+                                        userOldPlan.DeviceId = deviceId;
+                                    }
+                                    userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
+                                    userOldPlan.PromotionIDs = PromotionCodes;
+                                    userOldPlan.ProductCode = productCode;
+                                    userOldPlan.IsPlanPaid = productCode == "7" ? true : false;
+                                    if (productCode == "7")
+                                        userOldPlan.ServicePaymentId = 7138;
+                                }
+                                else
+                                {
+                                    responseCode = 6;
+                                    return saveSelectedPlanResponse;
+                                }
+                            }
                             else
                             {
                                 responseCode = 6;
@@ -4068,32 +4096,32 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 db.SaveChanges();
                                 Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
 
-                                if (IseNET)
-                                {
-                                    using (var pay = new PaymentGateWayAPIs())
-                                    {
-                                        var paymentTransactions = pay.GetPaymentTransactionsAllStatusesWithDetailsByUID(user.AccountNumber, servicePayment.CreationDate.AddMinutes(-10), servicePayment.CreationDate.AddMinutes(30));
-                                        var transaction = paymentTransactions.FirstOrDefault(x => x.paymentTransactionID == servicePayment.PaymentTransactionId);
-                                        if (transaction != null)
-                                        {
-                                            if (number.IsMNP)
-                                            {
-                                                var payment = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding);
+                                //if (IseNET)
+                                //{
+                                //    using (var pay = new PaymentGateWayAPIs())
+                                //    {
+                                //        var paymentTransactions = pay.GetPaymentTransactionsAllStatusesWithDetailsByUID(user.AccountNumber, servicePayment.CreationDate.AddMinutes(-10), servicePayment.CreationDate.AddMinutes(30));
+                                //        var transaction = paymentTransactions.FirstOrDefault(x => x.paymentTransactionID == servicePayment.PaymentTransactionId);
+                                //        if (transaction != null)
+                                //        {
+                                //            if (number.IsMNP)
+                                //            {
+                                //                var payment = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding);
 
-                                                if (payment != null)
-                                                {
-                                                    var amount = payment.Amount;
-                                                    if (amount > 0)
-                                                    {
-                                                        string MSISDNWithoutCountry = number.BookedNumber;
+                                //                if (payment != null)
+                                //                {
+                                //                    var amount = payment.Amount;
+                                //                    if (amount > 0)
+                                //                    {
+                                //                        string MSISDNWithoutCountry = number.BookedNumber;
 
-                                                        if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
-                                                        {
-                                                            MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
-                                                        }
+                                //                        if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                //                        {
+                                //                            MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                //                        }
 
-                                                        List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
+                                //                        List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                //                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
 
                                                         //string OTP = "";
                                                         //Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == number.RegId && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
@@ -4121,14 +4149,14 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                                                 eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
                                                         //}
 
-                                                    }
+                                //                    }
 
-                                                }
-                                            }
+                                //                }
+                                //            }
 
-                                        }
-                                    }
-                                }
+                                //        }
+                                //    }
+                                //}
 
                                 if (number.ServicePayment == null || (number.ReservationStatus != (int)ReservationType.commit || number.ReservationStatus != (int)ReservationType.commitToChangeNumber))
                                 {

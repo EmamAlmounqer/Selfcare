@@ -2555,7 +2555,6 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 }
                                 break;
-
                             case (int)FlowStatusFlags.HasValidMNPOTP:
                                 if (SimActivated == true)
                                     break;
@@ -4214,14 +4213,9 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         plan_selection_started = 82,
         [EnumMember]
-        HasValidMNPOTP = 84,
-
-        [EnumMember]
         postpaid_eligible = 83,
-
-
         [EnumMember]
-        is_not_eligible_for_postpaid = 84,
+        HasValidMNPOTP = 84,
         [EnumMember]
         is_SEMA_data_updated = 85,
         [EnumMember]
@@ -4233,7 +4227,9 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         PaymentPendingForonboarding = 89,
         [EnumMember]
-        ShowCustomAccountCreationMessage = 90
+        ShowCustomAccountCreationMessage = 90,
+              [EnumMember]
+        is_not_eligible_for_postpaid = 91
     }
     public enum ScannedDocumentPageID
     {

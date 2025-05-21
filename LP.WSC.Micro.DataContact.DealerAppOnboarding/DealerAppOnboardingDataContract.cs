@@ -997,6 +997,8 @@ namespace LP.WSC.Micro.DataContact.DealerAppOnboarding
         [DataMember]
         public double AmountWithCharges { set; get; }
         [DataMember]
+        public string MobileType { set; get; }   
+        [DataMember]
         public string OperatorName { set; get; }
 
         [DataMember]
