@@ -75,12 +75,12 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         processDic.Add("OnBoardingSubflowName", UIProcess);
                         if (UIProcess.ToLower() == "family")
                         {
-                         
+
 
                             //if (oCustomerAgeRange != null)
                             //    ProductsCategory = oCustomerAgeRange.MainRegId == oCustomerAgeRange.SubRegId ? System.Configuration.ConfigurationManager.AppSettings["productAttribute"] : System.Configuration.ConfigurationManager.AppSettings["FamilyAttribute"];
-                            
-                            if(oCustomerAgeRange != null && RegId == oCustomerAgeRange.SubRegId) // same email
+
+                            if (oCustomerAgeRange != null && RegId == oCustomerAgeRange.SubRegId) // same email
                             {
                                 string ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["productAttribute"];
                                 string Products5GCategory = System.Configuration.ConfigurationManager.AppSettings["5GAttribute"];
@@ -110,7 +110,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 productcodes.AddRange(family5GProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
                                 productcodes.AddRange(familyPostpaidProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
                             }
-                          
+
                         }
                         else
                         {
@@ -179,7 +179,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     bool IsEsim = context.ESimDetails.Any(x => x.IsESIM == true && x.BookedNumberID == number.ID && x.IsValid == true);
                     bookedNumber.SimPrice = isPaid ? 0 : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);
                     if (IsEsim) bookedNumber.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]);
-               
+
                     bookedNumber.IsEsim = IsEsim;
                     bookedNumber.MSISDN = number.BookedNumber;
                     bookedNumber.BookingCode = number.NumberBookingCode;
@@ -420,7 +420,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         List<PromotionRequest> Promotions = new List<PromotionRequest>();
                         if (bookednumber != null)
                         {
-                            ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID && (x.BookedNumberId == bookednumber.ID|| x.BookedNumberId==null)).ToList();
+                            ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID && (x.BookedNumberId == bookednumber.ID || x.BookedNumberId == null)).ToList();
                             BTLPromotion = db.PromoForLater.Where(x => x.RegID == RegID && x.BookedNumberID == bookednumber.ID && x.IsReserved == true).ToList();
                             productCode = Convert.ToInt16(bookednumber.ProductCode);
 
@@ -449,7 +449,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                     //    PoPromo.PluginCode = Offerdetails.PluginCode;
                                     //    PoPromo.PromotionId = Offerdetails.PromotionId;
                                     //}
-                                     if (Promodetails != null)
+                                    if (Promodetails != null)
                                     {
 
 
@@ -527,7 +527,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             catch
                             {
 
-                            };
+                            }
+                            ;
 
                             result.DiscountedPrice = (float)planprice.NetCost;
                             result.DiscountPercentage = (float)planprice.DiscountPercent;
@@ -841,7 +842,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 ChargingType = item.ChargingType,
                                 IsChangeBase = false,
                                 SubscriptionID = 0,
-                                PlanValidity=item.planValidity
+                                PlanValidity = item.planValidity,
+                                Countries=item.Countries
                             });
                         }
 
@@ -866,6 +868,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
             List<PurchasablePlan> plans = new List<PurchasablePlan>();
             ResultCode resultCode = null;
             List<Core.POPlanServices.Service> AvailableService = null;
+
+            List<Core.ExternalProductAPIs.Country> CountriesWithOperators = new List<Core.ExternalProductAPIs.Country>();
             if (string.IsNullOrEmpty(ServiceIds) || ServiceIds.StartsWith(",") || !(Regex.Match(ServiceIds.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(ServiceIds.Trim(), @"([0-9]){1}$").Success))
             {
                 responseCode = "-1";
@@ -879,6 +883,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => serviceTypeIds.Contains(p.ID)).ToList();
                 using (POPlanServices client = new POPlanServices())
                 {
+                    CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, 1, out resultCode);
 
                     AvailableService = client.GetServices(new ServiceRequest { ServiceIds = ListIDs }, out resultCode);
                     responseCode = resultCode.ErrorCode;
@@ -910,6 +915,19 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             purchasablePlan.Unit = "milliseconds";
                         }
                         purchasablePlan.planValidity = service.DurationInDays;
+
+                        List<string> _countries = new List<string>();
+                        if (service.ZoneIds.Count > 0)
+                        {
+
+                            foreach (int Zones in service.ZoneIds)
+                            {
+
+                                string _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                _countries.Add(_CountryCodeISO3);
+                            }
+                        }
+                        purchasablePlan.Countries = _countries;
                         plans.Add(purchasablePlan);
                     }
                 }

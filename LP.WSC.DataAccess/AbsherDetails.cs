@@ -22,5 +22,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> Category { get; set; }
         public string transactionId { get; set; }
         public string AbsherToken { get; set; }
+    
+        public virtual AbsherCategory AbsherCategory { get; set; }
     }
 }

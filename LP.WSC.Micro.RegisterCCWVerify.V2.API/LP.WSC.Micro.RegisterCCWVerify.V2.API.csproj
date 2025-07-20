@@ -60,15 +60,15 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Caching, Version=5.0.414.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\LP.WSC.Micro.Offers.Api\bin\Microsoft.Practices.EnterpriseLibrary.Caching.dll</HintPath>
+      <HintPath>..\..\..\..\Downloads\Dlls\Microsoft.Practices.EnterpriseLibrary.Caching.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\LP.WSC.Micro.Offers.Api\bin\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+      <HintPath>..\..\..\..\Downloads\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\LP.WSC.Micro.Offers.Api\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+      <HintPath>..\..\..\..\Downloads\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
@@ -121,11 +121,31 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls.wsdl" />
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.disco" />
     <None Include="Connected Services\DeliveryCommunicator\configuration91.svcinfo" />
     <None Include="Connected Services\DeliveryCommunicator\configuration.svcinfo" />
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.V2.API.DeliveryCommunicator.activateOrderResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.V2.API.DeliveryCommunicator.BookingsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.V2.API.DeliveryCommunicator.BookingsResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.V2.API.DeliveryCommunicator.ProductsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.V2.API.DeliveryCommunicator.ResponseResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.V2.API.DeliveryCommunicator.TimeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.V2.API.DeliveryCommunicator.TrackInformationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.V2.API.DeliveryCommunicator.TripInformationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Connected Services\DeliveryCommunicator\Reference.svcmap">
@@ -165,6 +185,7 @@
     <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TimeResponse.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TrackInformationResponse.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse.datasource" />
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls.wsdl" />
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.xsd">
       <SubType>Designer</SubType>
     </None>

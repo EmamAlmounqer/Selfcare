@@ -10803,8 +10803,8 @@ namespace LP.WSC.Micro.Activation.V2.API.ActivationService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RatePlanField;
 
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AbsherTokenField;
+        //[System.Runtime.Serialization.OptionalFieldAttribute()]
+        //private string AbsherTokenField;
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -11035,22 +11035,22 @@ namespace LP.WSC.Micro.Activation.V2.API.ActivationService {
                 }
             }
         }
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AbsherToken
-        {
-            get
-            {
-                return this.AbsherTokenField;
-            }
-            set
-            {
-                if ((object.ReferenceEquals(this.AbsherTokenField, value) != true))
-                {
-                    this.AbsherTokenField = value;
-                    this.RaisePropertyChanged("AbsherToken");
-                }
-            }
-        }
+        //[System.Runtime.Serialization.DataMemberAttribute()]
+        //public string AbsherToken
+        //{
+        //    get
+        //    {
+        //        return this.AbsherTokenField;
+        //    }
+        //    set
+        //    {
+        //        if ((object.ReferenceEquals(this.AbsherTokenField, value) != true))
+        //        {
+        //            this.AbsherTokenField = value;
+        //            this.RaisePropertyChanged("AbsherToken");
+        //        }
+        //    }
+        //}
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {

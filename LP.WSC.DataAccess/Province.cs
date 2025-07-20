@@ -17,8 +17,9 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Province()
         {
+            this.Booked_Numbers_test = new HashSet<Booked_Numbers_test>();
+            this.Booked_Numbers_test123 = new HashSet<Booked_Numbers_test123>();
             this.Courier = new HashSet<Courier>();
-            this.Booked_Numbers = new HashSet<Booked_Numbers>();
         }
     
         public int Id { get; set; }
@@ -26,8 +27,10 @@ namespace LP.WSC.DataAccess
         public string EnglishDescription { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Courier> Courier { get; set; }
+        public virtual ICollection<Booked_Numbers_test> Booked_Numbers_test { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
+        public virtual ICollection<Booked_Numbers_test123> Booked_Numbers_test123 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Courier> Courier { get; set; }
     }
 }

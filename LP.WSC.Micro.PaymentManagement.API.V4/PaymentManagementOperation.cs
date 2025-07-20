@@ -300,7 +300,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                 else
                 {
                     PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
-                    if (paymentGateWayAPIs.PaymentResponseErrorMapping(resultCode) != null)
+                    if (!resultCode.ToString().Contains("-") && paymentGateWayAPIs.PaymentResponseErrorMapping(resultCode) != null)
                     {
                         result.Response = (new ValidationMsg())[(ResponseCode)Enum.ToObject(typeof(ResponseCode), resultCode)].Result;
                     }

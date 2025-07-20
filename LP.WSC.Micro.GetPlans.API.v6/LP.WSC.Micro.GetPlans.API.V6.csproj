@@ -197,8 +197,12 @@
       <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.GetPlans\LP.WSC.Micro.DataContract.GetPlans.csproj">
-      <Project>{ca53dd85-3624-4440-a37c-ea5bdfdac1ea}</Project>
+      <Project>{CA53DD85-3624-4440-A37C-EA5BDFDAC1EA}</Project>
       <Name>LP.WSC.Micro.DataContract.GetPlans</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.GetPlans.API\LP.WSC.Micro.GetPlans.API.csproj">
+      <Project>{73a7d15a-656c-41db-bb47-5d2a1040eaf2}</Project>
+      <Name>LP.WSC.Micro.GetPlans.API</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>

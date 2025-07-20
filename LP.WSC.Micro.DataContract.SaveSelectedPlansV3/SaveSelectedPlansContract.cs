@@ -87,6 +87,9 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public List<PriceDetailsObj> PriceDetails { get; set; }
         [DataMember]
         public int PlanValidity { set; get; }
+
+        [DataMember]
+        public List<string> Countries { get; set; }
     }
 
     [Serializable]

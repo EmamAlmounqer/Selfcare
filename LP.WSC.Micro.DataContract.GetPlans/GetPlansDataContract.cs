@@ -49,6 +49,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public bool canBoost { get; set; }
+
+        [DataMember]
+        public List<string> Countries { get; set; }
         public SubscribedPlan()
         {
             Region = new Region();
@@ -129,6 +132,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int PlanValidity { get; set; }    
         [DataMember]
         public string ExtendedValidityDate { get; set; }
+
+        [DataMember]
+        public List<string> Countries { get; set; }
     }
     [Serializable]
     [DataContract]
@@ -1405,4 +1411,4 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
 
     }
-}
+

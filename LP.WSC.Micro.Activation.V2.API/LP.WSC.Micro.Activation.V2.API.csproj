@@ -438,23 +438,43 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls1.wsdl" />
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.disco" />
     <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.BookingsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator4.xsd">
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls.wsdl" />
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator41.xsd">
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator42.xsd">
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator43.xsd">
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator3.xsd">
       <SubType>Designer</SubType>
     </None>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.activateOrderResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.BookingsResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.ProductsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.ResponseResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.TimeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.TrackInformationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.TripInformationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\DeliveryCommunicator\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -491,6 +511,13 @@
     <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TimeResponse.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TrackInformationResponse.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.activateOrderResult.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.BookingsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.ProductsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.ResponseResult.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.TimeResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.TrackInformationResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.TripInformationResponse.datasource" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -660,7 +687,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>52016</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:50248/</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.Activation.V2.API</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

@@ -3245,7 +3245,341 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7355")]
         AbsherUNMATCHED,
 
+        [Description("Header values are missing")]
+        [WSCEnumAttribute("-7356")]
+        HeaderValuesAreMissing,
 
+        [Description("Secret API Key and Environment are mismatched")]
+        [WSCEnumAttribute("-7357")]
+        SecretApiKeyAndEnvironmentAreMismatched,
+
+        [Description("Request values are empty")]
+        [WSCEnumAttribute("-7358")]
+        RequestValuesAreEmpty,
+
+        [Description("Required inputs are invalid")]
+        [WSCEnumAttribute("-7359")]
+        RequiredInputsAreInvalid,
+
+        [Description("Customer id is missing")]
+        [WSCEnumAttribute("-7360")]
+        CustomerIdIsMissing,
+
+        [Description("Customer id is invalid")]
+        [WSCEnumAttribute("-7361")]
+        CustomerIdIsInvalid,
+
+        [Description("Customer not found")]
+        [WSCEnumAttribute("-7362")]
+        CustomerNotFound,
+
+        [Description("Customer id is not matching with existing customer")]
+        [WSCEnumAttribute("-7363")]
+        CustomerIdIsNotMatchingWithExistingCustomer,
+
+        [Description("Save card features are not enabled")]
+        [WSCEnumAttribute("-7364")]
+        SaveCardFeaturesAreNotEnabled,
+
+        [Description("Non-3D secure transactions are not allowed")]
+        [WSCEnumAttribute("-7365")]
+        Non3DSecureTransactionsAreNotAllowed,
+
+        [Description("Redirect URL is missing")]
+        [WSCEnumAttribute("-7366")]
+        RedirectUrlIsMissing,
+
+        [Description("Redirect URL is invalid")]
+        [WSCEnumAttribute("-7367")]
+        RedirectUrlIsInvalid,
+
+        [Description("Authorize id is missing")]
+        [WSCEnumAttribute("-7368")]
+        AuthorizeIdIsMissing,
+
+        [Description("Authorize id is invalid")]
+        [WSCEnumAttribute("-7369")]
+        AuthorizeIdIsInvalid,
+
+        [Description("Please check the Authorize status")]
+        [WSCEnumAttribute("-7370")]
+        PleaseCheckTheAuthorizeStatus,
+
+        [Description("Authorize not found")]
+        [WSCEnumAttribute("-7371")]
+        AuthorizeNotFound,
+
+        [Description("Save card feature not supported for this transaction")]
+        [WSCEnumAttribute("-7372")]
+        SaveCardFeatureNotSupportedForThisTransaction,
+
+        [Description("Amount is invalid")]
+        [WSCEnumAttribute("-7373")]
+        AmountIsInvalid,
+
+        [Description("Currency code is invalid")]
+        [WSCEnumAttribute("-7374")]
+        CurrencyCodeIsInvalid,
+
+        [Description("Currency code not supported")]
+        [WSCEnumAttribute("-7375")]
+        CurrencyCodeNotSupported,
+
+        [Description("Statement descriptor is invalid or length should be less than 60 characters")]
+        [WSCEnumAttribute("-7376")]
+        StatementDescriptorInvalidOrTooLong,
+
+        [Description("The 'description' should be less than 1000 characters")]
+        [WSCEnumAttribute("-7377")]
+        DescriptionTooLong,
+
+        [Description("Merchant order reference length should be less than 100 characters")]
+        [WSCEnumAttribute("-7378")]
+        MerchantOrderReferenceTooLong,
+
+        [Description("Merchant transaction reference length should be less than 100 characters")]
+        [WSCEnumAttribute("-7379")]
+        MerchantTransactionReferenceTooLong,
+
+        [Description("Source id is missing")]
+        [WSCEnumAttribute("-7380")]
+        SourceIdIsMissing,
+
+        [Description("Source id is invalid")]
+        [WSCEnumAttribute("-7381")]
+        SourceIdIsInvalid,
+
+        [Description("Source already used, Please create the new source")]
+        [WSCEnumAttribute("-7382")]
+        SourceAlreadyUsedPleaseCreateNewSource,
+
+        [Description("The metadata key length should be less than 250 characters")]
+        [WSCEnumAttribute("-7383")]
+        MetadataKeyTooLong,
+
+        [Description("Metadata value length should be less than 1000 characters")]
+        [WSCEnumAttribute("-7384")]
+        MetadataValueTooLong,
+
+        [Description("Customer id or Customer information is required")]
+        [WSCEnumAttribute("-7385")]
+        CustomerIdOrInformationRequired,
+
+        [Description("Customer's first name is required")]
+        [WSCEnumAttribute("-7386")]
+        CustomerFirstNameRequired,
+
+        [Description("Customer's first name length should be less than 150 characters")]
+        [WSCEnumAttribute("-7387")]
+        CustomerFirstNameTooLong,
+
+        [Description("Customer last name is required")]
+        [WSCEnumAttribute("-7388")]
+        CustomerLastNameRequired,
+
+        [Description("Customer last name length should be less than 150 characters")]
+        [WSCEnumAttribute("-7389")]
+        CustomerLastNameTooLong,
+
+        [Description("Customer middle name length should be less than 150 characters")]
+        [WSCEnumAttribute("-7390")]
+        CustomerMiddleNameTooLong,
+
+        [Description("Phone number is required")]
+        [WSCEnumAttribute("-7391")]
+        PhoneNumberRequired,
+
+        [Description("Phone number country code is invalid")]
+        [WSCEnumAttribute("-7392")]
+        PhoneNumberCountryCodeInvalid,
+
+        [Description("Phone number is invalid")]
+        [WSCEnumAttribute("-7393")]
+        PhoneNumberInvalid,
+
+        [Description("Email Address is invalid")]
+        [WSCEnumAttribute("-7394")]
+        EmailAddressInvalid,
+
+        [Description("Customer phone number or email address is required")]
+        [WSCEnumAttribute("-7395")]
+        CustomerPhoneOrEmailRequired,
+
+        [Description("Card number is invalid")]
+        [WSCEnumAttribute("-7396")]
+        CardNumberInvalid,
+
+        [Description("Card expiry is invalid")]
+        [WSCEnumAttribute("-7397")]
+        CardExpiryInvalid,
+
+        [Description("Charge id is missing")]
+        [WSCEnumAttribute("-7398")]
+        ChargeIdMissing,
+
+        [Description("Charge id is invalid")]
+        [WSCEnumAttribute("-7399")]
+        ChargeIdInvalid,
+
+        [Description("Charge id not found")]
+        [WSCEnumAttribute("-7400")]
+        ChargeIdNotFound,
+
+        [Description("Authenticate type is missing")]
+        [WSCEnumAttribute("-7401")]
+        AuthenticateTypeMissing,
+
+        [Description("Authenticate type is invalid")]
+        [WSCEnumAttribute("-7402")]
+        AuthenticateTypeInvalid,
+
+        [Description("Confirmation code is missing")]
+        [WSCEnumAttribute("-7403")]
+        ConfirmationCodeMissing,
+
+        [Description("Confirmation code is invalid")]
+        [WSCEnumAttribute("-7404")]
+        ConfirmationCodeInvalid,
+
+        [Description("Currency code is not matching with existing currency code")]
+        [WSCEnumAttribute("-7405")]
+        CurrencyCodeNotMatching,
+
+        [Description("Capture amount exceeds with the outstanding authorized amount")]
+        [WSCEnumAttribute("-7406")]
+        CaptureAmountExceedsAuthorized,
+
+        [Description("Gateway timed out")]
+        [WSCEnumAttribute("-7407")]
+        GatewayTimedOut,
+
+        [Description("Invalid authorize auto schedule type")]
+        [WSCEnumAttribute("-7408")]
+        InvalidAuthorizeAutoScheduleType,
+
+        [Description("Invalid authorize auto schedule time")]
+        [WSCEnumAttribute("-7409")]
+        InvalidAuthorizeAutoScheduleTime,
+
+        [Description("BIN is missing")]
+        [WSCEnumAttribute("-7410")]
+        BinIsMissing,
+
+        [Description("BIN is invalid")]
+        [WSCEnumAttribute("-7411")]
+        BinIsInvalid,
+
+        [Description("Refund reason is missing")]
+        [WSCEnumAttribute("-7412")]
+        RefundReasonIsMissing,
+
+        [Description("Refund reason length should be less than 250 characters")]
+        [WSCEnumAttribute("-7413")]
+        RefundReasonTooLong,
+
+        [Description("Refund id is missing")]
+        [WSCEnumAttribute("-7414")]
+        RefundIdIsMissing,
+
+        [Description("Refund id is invalid")]
+        [WSCEnumAttribute("-7415")]
+        RefundIdIsInvalid,
+
+        [Description("Refund not found")]
+        [WSCEnumAttribute("-7416")]
+        RefundNotFound,
+
+        [Description("Requested refund amount exceeds")]
+        [WSCEnumAttribute("-7417")]
+        RequestedRefundAmountExceeds,
+
+        [Description("Invalid row count should be less than or equal to 50")]
+        [WSCEnumAttribute("-7418")]
+        InvalidRowCountTooLarge,
+
+        [Description("Provided card is not supported, Please try with another card")]
+        [WSCEnumAttribute("-7419")]
+        CardNotSupportedTryAnother,
+
+        [Description("Merchant id is invalid")]
+        [WSCEnumAttribute("-7420")]
+        MerchantIdInvalid,
+
+        [Description("Transfer id is missing")]
+        [WSCEnumAttribute("-7421")]
+        TransferIdMissing,
+
+        [Description("Transfer id is invalid")]
+        [WSCEnumAttribute("-7422")]
+        TransferIdInvalid,
+
+        [Description("Transfer not found")]
+        [WSCEnumAttribute("-7423")]
+        TransferNotFound,
+
+        [Description("Requested transfer amount exceeds with charge amount")]
+        [WSCEnumAttribute("-7424")]
+        RequestedTransferAmountExceedsChargeAmount,
+
+        [Description("Destination and Application cannot be applied in the same charge request")]
+        [WSCEnumAttribute("-7425")]
+        DestinationAndApplicationConflict,
+
+        [Description("Transfer Currency code is invalid")]
+        [WSCEnumAttribute("-7426")]
+        TransferCurrencyCodeInvalid,
+
+        [Description("Destination id cannot be duplicated")]
+        [WSCEnumAttribute("-7427")]
+        DestinationIdDuplicated,
+
+        [Description("Destination id invalid")]
+        [WSCEnumAttribute("-7428")]
+        DestinationIdInvalid,
+
+        [Description("Invalid JSON request")]
+        [WSCEnumAttribute("-7429")]
+        InvalidJsonRequest,
+
+        [Description("The server is currently unavailable (overloaded or down)")]
+        [WSCEnumAttribute("-7430")]
+        ServerUnavailable,
+
+        [Description("Request not found")]
+        [WSCEnumAttribute("-7431")]
+        RequestNotFound,
+
+        [Description("Application Required")]
+        [WSCEnumAttribute("-7432")]
+        ApplicationRequired,
+
+        [Description("Invalid API Key")]
+        [WSCEnumAttribute("-7433")]
+        InvalidApiKey,
+
+        [Description("API credentials are required")]
+        [WSCEnumAttribute("-7434")]
+        ApiCredentialsRequired,
+
+        [Description("Please use the secret key, the public key given")]
+        [WSCEnumAttribute("-7435")]
+        UseSecretKeyNotPublic,
+
+        [Description("Authorization Required")]
+        [WSCEnumAttribute("-7436")]
+        AuthorizationRequired,
+
+        [Description("It is likely that you need to grant permission_name")]
+        [WSCEnumAttribute("-7437")]
+        PermissionGrantRequired,
+
+        [Description("Required inputs are invalid. Please check the currency or amount")]
+        [WSCEnumAttribute("-7438")]
+        InvalidInputsCurrencyOrAmount,
+
+        [Description("Internal server error")]
+        [WSCEnumAttribute("-7439")]
+        InternalServerError
 
     }
 

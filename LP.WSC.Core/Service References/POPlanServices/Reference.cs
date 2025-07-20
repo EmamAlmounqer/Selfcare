@@ -3137,7 +3137,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         InvalidReceiverProductDataTransfer = 187,
-
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -11975,6 +11974,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnService", ReplyAction="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.AddOnEligibility> IsEligibleToPurchaseAddOnServiceAsync(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibility", ReplyAction="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibilityResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibilityResultCodeFa" +
+            "ult", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CheckSubscriptionThresholdEligibility(string msisdn, System.Collections.Generic.List<int> serviceids);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibility", ReplyAction="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibilityResponse")]
+        System.Threading.Tasks.Task<bool> CheckSubscriptionThresholdEligibilityAsync(string msisdn, System.Collections.Generic.List<int> serviceids);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -12882,6 +12889,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.AddOnEligibility> IsEligibleToPurchaseAddOnServiceAsync(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
             return base.Channel.IsEligibleToPurchaseAddOnServiceAsync(msisdn, serviceType);
+        }
+        
+        public bool CheckSubscriptionThresholdEligibility(string msisdn, System.Collections.Generic.List<int> serviceids) {
+            return base.Channel.CheckSubscriptionThresholdEligibility(msisdn, serviceids);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CheckSubscriptionThresholdEligibilityAsync(string msisdn, System.Collections.Generic.List<int> serviceids) {
+            return base.Channel.CheckSubscriptionThresholdEligibilityAsync(msisdn, serviceids);
         }
     }
 }

@@ -1,16 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
+using LP.WSC.Core.NotificationIntegration;
 using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.TraccarProxy;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.Customer;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
-using LP.WSC.Core.Utilites;
-using LP.WSC.DataAccess;
-using LP.WSC.Core.CRMIntegration;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
+using System.Web;
 
 namespace LP.WSC.Micro.Customer.API
 {
@@ -231,7 +233,7 @@ namespace LP.WSC.Micro.Customer.API
                         if (!string.IsNullOrEmpty(MSISDN))
                             primaryNumber = db.Booked_Numbers.FirstOrDefault(y => y.BookedNumber == MSISDN && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1);
                         else
-                            primaryNumber = db.Booked_Numbers.FirstOrDefault(y => y.RegId == regId && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1 && y.IsPrimary == true);
+                            primaryNumber = db.Booked_Numbers.OrderBy(x => x.ReservationTime).FirstOrDefault(y => y.RegId == regId && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1 && y.IsPrimary == true);
 
                         primaryNumber.Language = Lang.ToLower();
                         db.SaveChanges();
@@ -247,8 +249,19 @@ namespace LP.WSC.Micro.Customer.API
 
                             string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
 
-                            new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(regId, deviceId, primaryNumber.BookedNumber, "UpdateLang", lang: Lang)).Start();
-                            if (!string.IsNullOrEmpty(oRegistration.AccountNumber))
+                            Email = primaryNumber.Email;
+                            NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                            Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                            {
+                                Lang = Lang,//HttpClientContext.Get("Lang"),
+                                DeviceId = new List<string>() { deviceId/*(string)HttpClientContext.Get("Virgin-Device-Id")*/ },
+                                Email = Email,
+                                OperationType = "UPDATELANG",
+                                WaitResponse = false
+
+
+                            }
+                              )); if (!string.IsNullOrEmpty(oRegistration.AccountNumber))
                                 Task.Run(() => CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { contactid = oRegistration.CustomerID, LanguagePreference = Lang }));
 
                             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

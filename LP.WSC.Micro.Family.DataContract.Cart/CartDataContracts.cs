@@ -392,6 +392,9 @@ namespace LP.WSC.Micro.DataContract.Cart
 
         [DataMember]
         public int PlanValidity { get; set; }
+
+        [DataMember]
+        public List<string> Countries { get; set; }
     }
 
     //[Serializable]
@@ -576,6 +579,10 @@ namespace LP.WSC.Micro.DataContract.Cart
 
         [DataMember]
         public int planValidity { get; set; }
+
+
+        [DataMember]
+        public List<string> Countries { get; set; }
 
     }
 

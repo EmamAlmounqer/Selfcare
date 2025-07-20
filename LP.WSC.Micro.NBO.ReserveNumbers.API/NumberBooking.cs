@@ -465,7 +465,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
                 //--------------Check If A canceld Or expired Paied For the Customer ----------------------
                 int vanityId = vanityDetails == null ? 0 : vanityDetails.Id;
-                Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == vanityId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
+                Booked_Numbers paidNumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.IsPrimary && x.ServicePaymentId != null && x.ServicePayment.PaymentStatus!= (int)Core.Utilites.PaymentStatus.Void && x.VanityLevelId == vanityId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus != 1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
                 if (paidNumber != null && IsRandomOrResserveWitheNumber != "ReservRandomNumber")
                 {
 

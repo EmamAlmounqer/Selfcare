@@ -1,167 +1,160 @@
 <?xml version="1.0" encoding="utf-8"?>
-<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:complexType name="ProductsResponse">
-    <xs:complexContent mixed="false">
-      <xs:extension base="tns:ResponseResult">
-        <xs:sequence>
-          <xs:element minOccurs="0" name="products" nillable="true" type="tns:ArrayOfProduct" />
-        </xs:sequence>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:element name="ProductsResponse" nillable="true" type="tns:ProductsResponse" />
-  <xs:complexType name="ResponseResult">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="code" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="message" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ResponseResult" nillable="true" type="tns:ResponseResult" />
-  <xs:complexType name="ArrayOfProduct">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="Product" nillable="true" type="tns:Product" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ArrayOfProduct" nillable="true" type="tns:ArrayOfProduct" />
-  <xs:complexType name="Product">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="availibility_later" type="xs:boolean" />
-      <xs:element minOccurs="0" name="availibility_now" type="xs:boolean" />
-      <xs:element minOccurs="0" name="capacity" type="xs:int" />
-      <xs:element minOccurs="0" name="display_name" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="display_order" type="xs:int" />
-      <xs:element minOccurs="0" name="image" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="maximum_time_to_cancel_later" type="xs:int" />
-      <xs:element minOccurs="0" name="maximum_time_to_cancel_now" type="xs:int" />
-      <xs:element minOccurs="0" name="minimum_time_to_book" type="xs:int" />
-      <xs:element minOccurs="0" name="price_details" nillable="true" type="tns:PriceDetails" />
-      <xs:element minOccurs="0" name="product_id" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="Product" nillable="true" type="tns:Product" />
-  <xs:complexType name="PriceDetails">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="base_later" type="xs:int" />
-      <xs:element minOccurs="0" name="base_now" type="xs:int" />
-      <xs:element minOccurs="0" name="cancellation_fee_later" type="xs:int" />
-      <xs:element minOccurs="0" name="cancellation_fee_now" type="xs:int" />
-      <xs:element minOccurs="0" name="cost_per_distance" type="xs:int" />
-      <xs:element minOccurs="0" name="cost_per_hour" type="xs:int" />
-      <xs:element minOccurs="0" name="currency_code" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="distance_unit" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="minimum_later" type="xs:int" />
-      <xs:element minOccurs="0" name="minimum_now" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="PriceDetails" nillable="true" type="tns:PriceDetails" />
-  <xs:complexType name="BookingsResponse">
-    <xs:complexContent mixed="false">
-      <xs:extension base="tns:ResponseResult">
-        <xs:sequence>
-          <xs:element minOccurs="0" name="Courier" type="xs:int" />
-          <xs:element minOccurs="0" name="booking_id" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="surge_multiplier" nillable="true" type="xs:string" />
-        </xs:sequence>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:element name="BookingsResponse" nillable="true" type="tns:BookingsResponse" />
-  <xs:complexType name="TripInformationResponse">
-    <xs:complexContent mixed="false">
-      <xs:extension base="tns:ResponseResult">
-        <xs:sequence>
-          <xs:element minOccurs="0" name="booking_id" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="driver_details" nillable="true" type="tns:DriverDetails" />
-          <xs:element minOccurs="0" name="dropoff_details" nillable="true" type="tns:DropoffDetails" />
-          <xs:element minOccurs="0" name="pickup_details" nillable="true" type="tns:PickupDetails" />
-          <xs:element minOccurs="0" name="product_id" type="xs:int" />
-          <xs:element minOccurs="0" name="product_name" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="promo_code" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="status" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="vehicle_details" nillable="true" type="tns:VehicleDetails" />
-        </xs:sequence>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:element name="TripInformationResponse" nillable="true" type="tns:TripInformationResponse" />
-  <xs:complexType name="DriverDetails">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="driver_name" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="driver_number" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="driver_picture" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="notes_to_driver" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="DriverDetails" nillable="true" type="tns:DriverDetails" />
-  <xs:complexType name="DropoffDetails">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="latitude" type="xs:double" />
-      <xs:element minOccurs="0" name="longitude" type="xs:double" />
-      <xs:element minOccurs="0" name="nickname" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="DropoffDetails" nillable="true" type="tns:DropoffDetails" />
-  <xs:complexType name="PickupDetails">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="latitude" type="xs:double" />
-      <xs:element minOccurs="0" name="longitude" type="xs:double" />
-      <xs:element minOccurs="0" name="nickname" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="PickupDetails" nillable="true" type="tns:PickupDetails" />
-  <xs:complexType name="VehicleDetails">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="color" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="license_plate" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="make" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="model" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="VehicleDetails" nillable="true" type="tns:VehicleDetails" />
-  <xs:complexType name="TrackInformationResponse">
-    <xs:complexContent mixed="false">
-      <xs:extension base="tns:ResponseResult">
-        <xs:sequence>
-          <xs:element minOccurs="0" name="cancelation_reason" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="driver_details" nillable="true" type="tns:DriverDetails" />
-          <xs:element minOccurs="0" name="driver_location_details" nillable="true" type="tns:DriverLocationDetails" />
-          <xs:element minOccurs="0" name="eta" type="xs:int" />
-          <xs:element minOccurs="0" name="status" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="vehicle_details" nillable="true" type="tns:VehicleDetails" />
-        </xs:sequence>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:element name="TrackInformationResponse" nillable="true" type="tns:TrackInformationResponse" />
-  <xs:complexType name="DriverLocationDetails">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="latitude" type="xs:double" />
-      <xs:element minOccurs="0" name="longitude" type="xs:double" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="DriverLocationDetails" nillable="true" type="tns:DriverLocationDetails" />
-  <xs:complexType name="TimeResponse">
-    <xs:complexContent mixed="false">
-      <xs:extension base="tns:ResponseResult">
-        <xs:sequence>
-          <xs:element minOccurs="0" name="times" nillable="true" type="tns:ArrayOfTime" />
-        </xs:sequence>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:element name="TimeResponse" nillable="true" type="tns:TimeResponse" />
-  <xs:complexType name="ArrayOfTime">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="Time" nillable="true" type="tns:Time" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ArrayOfTime" nillable="true" type="tns:ArrayOfTime" />
-  <xs:complexType name="Time">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="display_name" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="eta" type="xs:int" />
-      <xs:element minOccurs="0" name="product_id" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="Time" nillable="true" type="tns:Time" />
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.4.25.39/SCAPI/DeliveryService/DeliveryCommunicator.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs" />
+  <xs:import schemaLocation="http://10.4.25.39/SCAPI/DeliveryService/DeliveryCommunicator.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs.CarryDataContracts" />
+  <xs:element name="GetAvaiableCars">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="longitude" type="xs:double" />
+        <xs:element minOccurs="0" name="latitude" type="xs:double" />
+        <xs:element minOccurs="0" name="regId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAvaiableCarsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs" minOccurs="0" name="GetAvaiableCarsResult" nillable="true" type="q1:ProductsResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Bookings">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="product_id" type="xs:int" />
+        <xs:element minOccurs="0" name="longitude" type="xs:double" />
+        <xs:element minOccurs="0" name="latitude" type="xs:double" />
+        <xs:element minOccurs="0" name="NavigationInstruction" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="MobileNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="RegId" type="xs:int" />
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="customerName" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="operation" type="xs:int" />
+        <xs:element minOccurs="0" name="bookingId" type="xs:int" />
+        <xs:element minOccurs="0" name="SaveDeliveryRequestId" type="xs:int" />
+        <xs:element minOccurs="0" name="CustomerID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="PackageDescription" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="PackageName" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="AmountToCollect" type="xs:decimal" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BookingsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs" minOccurs="0" name="BookingsResult" nillable="true" type="q2:BookingsResponse" />
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs" minOccurs="0" name="TripInformation" nillable="true" type="q3:TripInformationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTripInformation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="bookingId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="regId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTripInformationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs" minOccurs="0" name="GetTripInformationResult" nillable="true" type="q4:TripInformationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTrackInformation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="bookingId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="regId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTrackInformationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs" minOccurs="0" name="GetTrackInformationResult" nillable="true" type="q5:TrackInformationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetETAInformation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="start_latitude" type="xs:double" />
+        <xs:element minOccurs="0" name="start_longitude" type="xs:double" />
+        <xs:element minOccurs="0" name="product_id" type="xs:int" />
+        <xs:element minOccurs="0" name="regId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetETAInformationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs" minOccurs="0" name="GetETAInformationResult" nillable="true" type="q6:TimeResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BookingCancellation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="bookingId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="regId" type="xs:int" />
+        <xs:element minOccurs="0" name="cancellationReason" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BookingCancellationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs" minOccurs="0" name="BookingCancellationResult" nillable="true" type="q7:ResponseResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateOrder">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="bookingId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="regId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateOrderResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs.CarryDataContracts" minOccurs="0" name="ActivateOrderResult" nillable="true" type="q8:activateOrderResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsTripEnded">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="bookingId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="regId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsTripEndedResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IsTripEndedResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsTripCompleted">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="bookingId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="regId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsTripCompletedResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IsTripCompletedResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
 </xs:schema>

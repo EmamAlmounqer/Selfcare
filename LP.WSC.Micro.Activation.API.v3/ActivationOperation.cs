@@ -951,7 +951,7 @@ namespace LP.WSC.Micro.Activation.API.v3
                     AbsherDetails AbsherDetail = (new AbsherDetails
                     {
                         RegID = regId,
-                        Token = Token,
+                        Token = Token ,
                         ExpiryTime = ExpiryDate,
                         IsValid = true,
                         Category = Category
@@ -984,7 +984,7 @@ namespace LP.WSC.Micro.Activation.API.v3
                     var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Category == Category);
                     if (AbsherDetails != null)
                     {
-                        GettokenResult.Token = AbsherDetails.Token;
+                        GettokenResult.Token = string.IsNullOrEmpty(AbsherDetails.Token) ?AbsherDetails.AbsherToken : AbsherDetails.Token;
                         GettokenResult.ExpiryDate = AbsherDetails.ExpiryTime.ToWSCFormat();
 
                         GettokenResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1152,7 +1152,7 @@ namespace LP.WSC.Micro.Activation.API.v3
             {
                 using (WSCEntities db = new WSCEntities())
                 {
-                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Category == Category);
+                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId /*&& x.ExpiryTime >= DateTime.Now*/ && x.IsValid && x.Category == Category);
                     if (AbsherDetails != null)
                     {
                         GetStatusResonse = AbsherProxy.GetStatusJwtToken(new AbsherGetStatusJwtTokenRequest() { transactionId = AbsherDetails.transactionId, isDealerApp = false });
@@ -1172,11 +1172,11 @@ namespace LP.WSC.Micro.Activation.API.v3
                         }
 
                         else if (GetStatusResonse.requestStatus == "PENDING")
-
                         {
 
                             Response.Status = "PENDING";
-
+                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                           
                         }
 
                         else if (GetStatusResonse.requestStatus == "FAILED")

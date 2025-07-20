@@ -198,6 +198,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
             bool isGCCType = IDType == _GCCTypeId ? true : false;
             bool isPassportType = _passportTypeIds.Any(x=> x == IDType) ? true : false;
 
+
             using (WSCEntities db = new WSCEntities())
             {
                 try

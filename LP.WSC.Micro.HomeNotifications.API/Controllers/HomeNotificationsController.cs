@@ -570,7 +570,6 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
 
         [Route("PushOTP")]
         [HttpPost]
-        public booleanResult PushOTP(string MSISDN, int FlowType, string ServicesIDs="")
         public booleanResult PushOTP(string MSISDN, int FlowType, string ServicesIDs="", bool AutoRenew=false)
         {
             var outParam = new Dictionary<string, object>();

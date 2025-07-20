@@ -31,7 +31,9 @@ namespace LP.WSC.Micro.QuickTopUp.API
         private bool VirginIsAllowedBonus = Convert.ToBoolean(ConfigurationManager.AppSettings["VirginIsAllowedBonus"] ?? "false");
         private bool FRiENDiIsAllowedBonus = Convert.ToBoolean(ConfigurationManager.AppSettings["FRiENDiIsAllowedBonus"] ?? "false");
         private double _maxRechargeAmount = Convert.ToDouble(ConfigurationManager.AppSettings["MaxRechargeAmount"] ?? "0");
-        private double _vatPercentage = Convert.ToDouble(ConfigurationManager.AppSettings["VATAmount"]);
+
+        private double cashbackPercent = Convert.ToDouble(ConfigurationManager.AppSettings["cashbackPercent"] ?? "0");
+
         public PaymentOneTimeResults OnlineOneOff(string alias, LRechargeData RechargeData)
         {
             PaymentOneTimeResults result = new PaymentOneTimeResults();

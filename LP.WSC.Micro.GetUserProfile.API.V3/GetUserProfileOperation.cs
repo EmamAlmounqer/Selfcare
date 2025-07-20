@@ -234,14 +234,14 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                     ispostpaid = true;
 
 
-                            logindata.IdNumber = getUserIdNumber(Activaebookednumber, ispostpaid, HttpClientContext.Get("Lang").ToLower());
+                         //   logindata.IdNumber = getUserIdNumber(Activaebookednumber, ispostpaid, HttpClientContext.Get("Lang").ToLower());
                         }
                         else
                         {
-                            if (user.CustomerEligibililtyID != null && user.CustomerEligibililtyID != 0 && user.CustomerEligibililty != null)
-                                logindata.IdNumber = user.CustomerEligibililty.IDNumber;
-                            else
-                                logindata.IdNumber = null;
+                            //if (user.CustomerEligibililtyID != null && user.CustomerEligibililtyID != 0 && user.CustomerEligibililty != null)
+                            //    logindata.IdNumber = user.CustomerEligibililty.IDNumber;
+                            //else
+                            //    logindata.IdNumber = null;
                         }
                     }
                 }
@@ -565,7 +565,6 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
 
             if (result == 0)
             {
-                string accountNumber = subscribtionDetails.account_number;
                 using (LP.WSC.Micro.GetUserProfile.API.V3.ActivationService.ActivationServiceClient client = new LP.WSC.Micro.GetUserProfile.API.V3.ActivationService.ActivationServiceClient())
                 {
                     try
@@ -587,12 +586,13 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         var checkEligibilityServiceRequest = new LP.WSC.Micro.GetUserProfile.API.V3.ActivationService.CheckEligibilityServiceByMSISDNRequest
                         {
                             MSISDN = MSISDN,
-                            NobillAccountNumber = accountNumber,
+                            NobillAccountNumber = subscribtionDetails.account_number,
                             SubscriptionType = _SubscriptionType,
                             Language = language
                         };
+                       
                         LP.WSC.Micro.GetUserProfile.API.V3.ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityResponse = client.CheckEligibilityServiceByMSISDN(checkEligibilityServiceRequest);
-
+                       
                         if (CheckEligibilityResponse != null && CheckEligibilityResponse.IsEligible)
                             return CheckEligibilityResponse.IDNumber;
                         else

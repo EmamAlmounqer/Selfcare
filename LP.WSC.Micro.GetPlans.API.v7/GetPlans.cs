@@ -390,6 +390,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 services.Unit = UnitMaping(Service.Unit);
                                 services.CountryCode = Service.CountryCode;
                                 services.IsEligible = Service.IsEnabled;
+                                services.PausedRenewal = Service.ChargingType == eServiceChargingType.NonRenewableBundle;
+
                                 if (Service.ZoneIds != null && Service.ZoneIds.Count > 0)
                                 {
                                     services.Countries = new List<string>();
@@ -507,6 +509,10 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 var PredefinedPlanIDs = PredefinedPlan.ServiceList.Select(x => x.Id).ToList();
                                 pack.PausedRenewal = !client.CheckAutoRenewForLastSubscribtion(MSISDN, PredefinedPlanIDs, out resultCode);
                             }
+                            else
+                            {
+                                pack.PausedRenewal = PredefinedPlan.ServiceList.Any(x => x.ChargingType == eServiceChargingType.NonRenewableBundle);
+                            }
 
                             //pack.PausedRenewal = true;
                             pack.ID = PredefinedPlan.Id.ToString();
@@ -568,6 +574,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), availableService.ChargingType);
                                 services.TimeSegment = availableService.TimeSegment.ToString();
                                 services.IsEligible = availableService.IsEnabled;
+                                services.PausedRenewal = availableService.ChargingType == eServiceChargingType.NonRenewableBundle;
+
                                 if (availableService.PriceDetails == null || availableService.PriceDetails.Count == 0)
                                 {
                                     pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost } };
@@ -678,6 +686,10 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 if ((freePlan != null && freePlan.IsSmartBundle) || pack.AutoRenewDiscountPercentage > 0)
                                 {
                                     pack.PausedRenewal = !client.CheckAutoRenewForLastSubscribtion(MSISDN, new List<int>() { availableService.Id }, out resultCode);
+                                }
+                                else
+                                {
+                                    pack.PausedRenewal = availableService.ChargingType == eServiceChargingType.NonRenewableBundle;
                                 }
                                 pack.ValidityInDays = availableService.DurationInDays;
                                 pack.ChargingType = availableService.ChargingType.ToString();
@@ -1285,6 +1297,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             List<int> terminatedlist = new List<int>();
             AvailablePlansResponse availableAllPlans = new AvailablePlansResponse();
             AvailablePlansResponse availableAllPlansVanity = new AvailablePlansResponse();
+            List<Core.ExternalProductAPIs.Country> CountriesWithOperators = new List<Core.ExternalProductAPIs.Country>();
             bool IsChangeBase = false;
             bool IsPlanPaused = false;
             string Code = string.Empty;
@@ -1342,6 +1355,10 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             () =>
                             {
                                 IfCanBoost = client.CanBoost(MSISDN, out resultCode);
+                            },
+                            () =>
+                            {
+                                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, 1, out resultCode);
                             });
 
                             responseCode = resultCode.ErrorCode;
@@ -1399,7 +1416,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                             CurrentPlansResponseobj.Local.PlanVanity = (int)bookedNumber.VanityLevels.VanityID;
 
-                            plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL/*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/).ToList();
+                            plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL/*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/ || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_FLEXI).ToList();
                             IsPlanPaused = currents.IsHibernateRequested ? currents.IsHibernateRequested : currents.NextRenewalDetails.IsPaused;
                             if (currents.FUPDetails != null)
                             {
@@ -1478,6 +1495,25 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     listOfServices.Add(subscription.CurrentServiceID);
                                     //CanBoostByServes = client.CanBoostForServiceTypes(MSISDN, listOfServices,out resultCode);
                                     //bool _canBoost = CanBoostByServes.FirstOrDefault(item => item.Key==subscription.CurrentServiceID).Value;
+                                    List<string> _countries = new List<string>();
+                                    if (subscription.ZoneIds.Count > 0)
+                                    {
+                                        //List<string> _countries = new List<string>();
+                                        if (subscription.ZoneIds.Count > 0)
+                                        {
+
+                                            foreach (int Zones in subscription.ZoneIds)
+                                            {
+
+                                                string _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                                _countries.Add(_CountryCodeISO3);
+                                            }
+                                        }
+
+
+                                    }
+
+
                                     CurrentPlansObj.Add(new SubscribedPlan
                                     {
 
@@ -1507,7 +1543,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                         simType = _simType,
                                         PlanValidity = subscription.DurationInDays,
                                         SubscriptionID = subscription.SubscriptionId,
-                                        canBoost = IfCanBoost
+                                        canBoost = IfCanBoost,
+                                        Countries = _countries
                                     }
 
                                     );
@@ -1568,6 +1605,23 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                     NextPlansList.Add(subscription.FutureServiceID);
                                                     ObjPurchasablePlan.ZoneID = AvailableServiceByServiceID.ZoneId ?? 0;
                                                     ObjPurchasablePlan.simType = _simType;
+
+                                                    if (AvailableServiceByServiceID.ZoneIds.Count > 0 && ObjPurchasablePlan != new PurchasablePlan())
+                                                    {
+
+                                                        if (AvailableServiceByServiceID.ZoneIds.Count > 0)
+                                                        {
+
+                                                            foreach (int Zones in AvailableServiceByServiceID.ZoneIds)
+                                                            {
+
+                                                                string _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                                                _countries.Add(_CountryCodeISO3);
+                                                            }
+                                                        }
+                                                        ObjPurchasablePlan.Countries = _countries;
+
+                                                    }
                                                     subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
 
 
@@ -1603,6 +1657,24 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                         NextPlansList.Add(subscription.FutureServiceID);
                                                         ObjPurchasablePlan.simType = _simType;
 
+                                                        if (AvailableServiceByServiceID.ZoneIds.Count > 0 && ObjPurchasablePlan != new PurchasablePlan())
+                                                        {
+
+                                                            if (AvailableServiceByServiceID.ZoneIds.Count > 0)
+                                                            {
+
+                                                                foreach (int Zones in AvailableServiceByServiceID.ZoneIds)
+                                                                {
+
+                                                                    string _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                                                    _countries.Add(_CountryCodeISO3);
+                                                                }
+                                                            }
+                                                            ObjPurchasablePlan.Countries = _countries;
+
+                                                        }
+                                                        subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
+
                                                     }
                                                     else
                                                     {
@@ -1621,6 +1693,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                         NextPlansList.Add(subscription.FutureServiceID);
                                                         ObjPurchasablePlan.ZoneID = AvailablePlans.ZoneID;
                                                         ObjPurchasablePlan.simType = AvailablePlans.simType;
+
+
 
                                                     }
 
@@ -1652,6 +1726,24 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                 {
                                                     AvailablePlans = availableAllPlans.AvailablePlans.First(p => p.ID == subscription.CurrentServiceID);
                                                 }
+
+                                                if (subscription.ZoneIds.Count > 0 && ObjPurchasablePlan != new PurchasablePlan())
+                                                {
+
+                                                    if (subscription.ZoneIds.Count > 0)
+                                                    {
+
+                                                        foreach (int Zones in subscription.ZoneIds)
+                                                        {
+
+                                                            string _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                                            _countries.Add(_CountryCodeISO3);
+                                                        }
+                                                    }
+                                                    ObjPurchasablePlan.Countries = _countries;
+
+                                                }
+
 
                                                 NextPlansList.Add(subscription.CurrentServiceID);
                                                 subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
@@ -1851,7 +1943,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                                         }
                                     }
-                                };
+                                }
+                                ;
                             }
                         }
                     }

@@ -181,7 +181,11 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public int PlanID { get; set; }
         [DataMember]
         public string ChargingType { get; set; }
-        [DataMember] public int Validity { get; set; }
+        [DataMember]
+        public int Validity { get; set; }
+
+        [DataMember]
+        public List<string> Countries { get; set; }
     }
 
 

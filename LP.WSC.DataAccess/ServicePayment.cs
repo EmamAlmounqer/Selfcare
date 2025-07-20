@@ -18,10 +18,12 @@ namespace LP.WSC.DataAccess
         public ServicePayment()
         {
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
-            this.OneTimeRechargeByCardLog = new HashSet<OneTimeRechargeByCardLog>();
-            this.UserSelectedPlan = new HashSet<UserSelectedPlan>();
+            this.Booked_Numbers_test = new HashSet<Booked_Numbers_test>();
+            this.Booked_Numbers_test123 = new HashSet<Booked_Numbers_test123>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
+            this.OneTimeRechargeByCardLog = new HashSet<OneTimeRechargeByCardLog>();
             this.ServicePaymentRetryDetails = new HashSet<ServicePaymentRetryDetails>();
+            this.UserSelectedPlan = new HashSet<UserSelectedPlan>();
         }
     
         public int ID { get; set; }
@@ -46,14 +48,18 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers_test> Booked_Numbers_test { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers_test123> Booked_Numbers_test123 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OneTimeRechargeByCardLog> OneTimeRechargeByCardLog { get; set; }
         public virtual PaymentStatus PaymentStatus1 { get; set; }
         public virtual Services Services { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<UserSelectedPlan> UserSelectedPlan { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ServicePaymentRetryDetails> ServicePaymentRetryDetails { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<UserSelectedPlan> UserSelectedPlan { get; set; }
     }
 }

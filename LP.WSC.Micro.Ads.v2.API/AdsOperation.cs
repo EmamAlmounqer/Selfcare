@@ -551,11 +551,14 @@ namespace LP.WSC.Micro.Ads.v2.API
 
         string GetTWTDTO(string msisdn)
         {
+            string language = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
+
             GetTWTBannerRequest oGetTWTBannerRequest = new GetTWTBannerRequest()
             {
                 msisdn = msisdn,
                 transactionID = Guid.NewGuid().ToString(),
-                transactionTimestamp = GetTimestamp(DateTime.Now)
+                transactionTimestamp = GetTimestamp(DateTime.Now),
+                language = language
             };
             var client = new RestClient($"{_TWTbaseAddress}api/v1/twt/getBanner");
             var request = new RestRequest(Method.POST);

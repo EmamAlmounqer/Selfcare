@@ -37,8 +37,8 @@ namespace LP.WSC.Micro.Promotion.API.v3.Controllers
 
             List<ValidatePromoCodeV5> returnParam = new List<ValidatePromoCodeV5>();
             WebAPIResponse faildresponse;
-            using (Audit audit = new Audit(param, () => returnParam))
-            {
+            //using (Audit audit = new Audit(param, () => returnParam))
+            //{
                 ResponseResult ListResult = new ResponseResult();
                 try
                 {
@@ -46,7 +46,7 @@ namespace LP.WSC.Micro.Promotion.API.v3.Controllers
                     {
                         returnParam = opration.ValidatePromoCode(out ListResult, Is5G ?? false, MSISDN, Code);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "CheckPromoCodeV2");
+                       // audit.NotifyOutputParameters(outParam, "", "CheckPromoCodeV2");
 
                     }
                 }
@@ -102,7 +102,7 @@ namespace LP.WSC.Micro.Promotion.API.v3.Controllers
                     return returnParam;
                 }
             }
-        }
+        //}
 
 
     }

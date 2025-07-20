@@ -670,8 +670,8 @@ namespace LP.WSC.Micro.DataContact.Login
         [DataMember]
         public string IdNumber { get; set; }
 
-        [DataMember]
-        public string TypeId { get; set; }
+        //[DataMember]
+        //public string TypeId { get; set; }
 
         public LoginData()
         {

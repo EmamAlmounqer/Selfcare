@@ -523,6 +523,10 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.Customer\LP.WSC.Micro.DataContract.Customer.csproj">
       <Project>{2f5eb0c8-1da2-4e01-ab64-6927cad616c9}</Project>
       <Name>LP.WSC.Micro.DataContract.Customer</Name>
@@ -634,7 +638,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54556</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.Customer.API.V22</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.Customer.API.V2</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

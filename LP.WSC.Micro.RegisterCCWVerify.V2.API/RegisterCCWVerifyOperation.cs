@@ -238,7 +238,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
             string Status = "";
             using (WSCEntities db = new WSCEntities())
             {
-                var servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == RegId && x.IsConfirmed == false && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment));
+                var servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == RegId &&(x.IsConfirmed==null ||  x.IsConfirmed == false) && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment));
                 if (servicePayment != null)
                 {
                     orderId = servicePayment.OrderID;
@@ -255,6 +255,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
             {
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             }
+            else if (responseCode == -1)
+                Result.Response = (new ValidationMsg())[ResponseCode.Failed].Result;
             else if (responseCode == -2)
                 Result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardIsNotEligibile].Result;
             else if (responseCode == -30)

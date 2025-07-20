@@ -553,7 +553,7 @@ namespace LP.WSC.Micro.Login.API.V2
             logindata.Profile.UID = GetRegId(Email);
             logindata.SessionID = logindata.ValidationResponse.SessionID;
             logindata.IdNumber = logindata.ValidationResponse.IdNumber;
-            logindata.TypeId = logindata.ValidationResponse.TypeId;
+         //   logindata.TypeId = logindata.ValidationResponse.TypeId;
 
             string channelId = (string)HttpClientContext.Get("ChannelID") ?? "Web";
             if (logindata.ValidationResponse.loginStatus == LoginStatus.EmailAddressNotVerfied)

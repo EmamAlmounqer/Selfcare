@@ -53,7 +53,7 @@ namespace LP.WSC.Micro.TWT.API
                     transactionTimestamp = GetTimestamp(DateTime.Now),
                     language = language
                 };
-                var client = new RestClient($"{_baseAddress}");
+                var client = new RestClient($"{_baseAddress}/api/v1/twt/getWPUrl");
                 var request = new RestRequest(Method.POST);
                 request.AddHeader("Content-Type", "application/json");
                 request.AddHeader("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(TWTUserNameAndPassword)));
@@ -98,7 +98,7 @@ namespace LP.WSC.Micro.TWT.API
                     return oGetWPUrlResponse;
                 }
 
-                string language= !string.IsNullOrEmpty(ClientContext.Instance["Virgin-Lang"]) ? ClientContext.Instance["Virgin-Lang"] : "en";
+                string language = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
                 GetWPUrlRequest oGetWPUrlRequest = new GetWPUrlRequest()
                 {
                     msisdn = msisdn,

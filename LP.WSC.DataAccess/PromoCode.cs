@@ -18,6 +18,8 @@ namespace LP.WSC.DataAccess
         public PromoCode()
         {
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
+            this.Booked_Numbers_test = new HashSet<Booked_Numbers_test>();
+            this.Booked_Numbers_test123 = new HashSet<Booked_Numbers_test123>();
             this.CustomerPromoCodes = new HashSet<CustomerPromoCodes>();
             this.ExtraPromoCode = new HashSet<ExtraPromoCode>();
         }
@@ -39,6 +41,10 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
         public virtual Booked_Numbers Booked_Numbers1 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers_test> Booked_Numbers_test { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers_test123> Booked_Numbers_test123 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerPromoCodes> CustomerPromoCodes { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
