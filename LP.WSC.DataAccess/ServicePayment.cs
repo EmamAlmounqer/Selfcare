@@ -18,10 +18,9 @@ namespace LP.WSC.DataAccess
         public ServicePayment()
         {
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
+            this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.OneTimeRechargeByCardLog = new HashSet<OneTimeRechargeByCardLog>();
             this.UserSelectedPlan = new HashSet<UserSelectedPlan>();
-            this.DeliveryRequest = new HashSet<DeliveryRequest>();
-            this.ServicePaymentRetryDetails = new HashSet<ServicePaymentRetryDetails>();
         }
     
         public int ID { get; set; }
@@ -46,14 +45,12 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OneTimeRechargeByCardLog> OneTimeRechargeByCardLog { get; set; }
         public virtual PaymentStatus PaymentStatus1 { get; set; }
         public virtual Services Services { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserSelectedPlan> UserSelectedPlan { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<ServicePaymentRetryDetails> ServicePaymentRetryDetails { get; set; }
     }
 }

@@ -15,7 +15,6 @@ using LP.WSC.Core.Integration;
 using LP.Core.Utilities.Logging;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.PlanServices;
-//using System.Runtime.Reoting.Messaging;
 using RestSharp;
 using Newtonsoft.Json;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
@@ -25,8 +24,6 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.eNETIntegration;
 using LP.WSC.Micro.Family.DataContract.PaymentManagement;
 using LP.WSC.Micro.DataContract.Cart;
-using LP.WSC.Micro.DataContact.NBO.ReserveNumbers;
-using System.Web.UI;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
@@ -465,9 +462,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (summaryResponse.AdvancePayment == 0 && summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0)
                         {
                             decimal planCost = (decimal)summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
-                            decimal planFinalCost = Math.Ceiling((planCost * multiplier)) / multiplier;
-                            decimal plansVATAmount = Math.Ceiling(((planFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            decimal plansCostVatIncluded = Math.Ceiling((planFinalCost + plansVATAmount) * multiplier) / multiplier;
+                            decimal planFinalCost = Math.Round(planCost, 3); // Chaange for KWT
+                            decimal plansVATAmount = Math.Round((planFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                            decimal plansCostVatIncluded = Math.Round((planFinalCost + plansVATAmount), 3); // Chaange for KWT
 
                             if (plansCostVatIncluded > 0)
                             {
@@ -479,18 +476,18 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0)
                         {
                             decimal ExtrasCost = (decimal)summaryResponse.Extras.Sum(p => p.Price);
-                            decimal ExtrasFinalCost = Math.Ceiling((ExtrasCost * multiplier)) / multiplier;
-                            decimal ExtrasVATAmount = Math.Ceiling(((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            decimal ExtrasCostVatIncluded = Math.Ceiling((ExtrasFinalCost + ExtrasVATAmount) * multiplier) / multiplier;
+                            decimal ExtrasFinalCost = Math.Round(ExtrasCost, 3); // Chaange for KWT
+                            decimal ExtrasVATAmount = Math.Round((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                            decimal ExtrasCostVatIncluded = Math.Round((ExtrasFinalCost + ExtrasVATAmount), 3); // Chaange for KWT
 
                             lstpayment.Add(new PaymentItem() { Amount = ExtrasCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP, ExtraDetails = number.BookedNumber });
 
                         }
 
                         decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.DiscountedPrice; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
-                        decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
-                        decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                        decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
+                        decimal NumberFinalCost = Math.Round(NumberCost, 3); // Chaange for KWT
+                        decimal NumberVATAmount = Math.Round((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                        decimal NumberCostVatIncluded = Math.Round((NumberFinalCost + NumberVATAmount), 3); // Chaange for KWT
 
                         if (NumberCostVatIncluded > 0)
                             lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER, ExtraDetails = number.BookedNumber });
@@ -498,9 +495,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                         decimal SIMCost = !isPlansSelected ? (decimal)summaryResponse.NumberDetails.SimPrice : 0;
                         if (summaryResponse.NumberDetails.IsEsim) SIMCost = (decimal)summaryResponse.NumberDetails.SimPrice;
-                        decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
-                        decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                        decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
+                        decimal SIMFinalCost = Math.Round(SIMCost, 3); // Chaange for KWT
+                        decimal SIMVATAmount = Math.Round((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                        decimal SIMCostVatIncluded = Math.Round((SIMFinalCost + SIMVATAmount), 3); // Chaange for KWT
                         if (SIMCostVatIncluded > 0)
                             lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
 
@@ -2154,9 +2151,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             if (summaryResponse.AdvancePayment == 0 && summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0 && summaryResponse.isPlanPaid == false)
                             {
                                 decimal planCost = (decimal)summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
-                                decimal planFinalCost = Math.Ceiling((planCost * multiplier)) / multiplier;
-                                decimal plansVATAmount = Math.Ceiling(((planFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                decimal plansCostVatIncluded = Math.Ceiling((planFinalCost + plansVATAmount) * multiplier) / multiplier;
+                                decimal planFinalCost = Math.Round(planCost, 3); // Chaange for KWT
+                                decimal plansVATAmount = Math.Round((planFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                                decimal plansCostVatIncluded = Math.Round((planFinalCost + plansVATAmount), 3); // Chaange for KWT
 
                                 if (plansCostVatIncluded > 0)
                                 {
@@ -2182,9 +2179,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0 && summaryResponse.isPlanPaid == false)
                             {
                                 decimal ExtrasCost = (decimal)summaryResponse.Extras.Sum(p => p.Price);
-                                decimal ExtrasFinalCost = Math.Ceiling((ExtrasCost * multiplier)) / multiplier;
-                                decimal ExtrasVATAmount = Math.Ceiling(((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                decimal ExtrasCostVatIncluded = Math.Ceiling((ExtrasFinalCost + ExtrasVATAmount) * multiplier) / multiplier;
+                                decimal ExtrasFinalCost = Math.Round(ExtrasCost, 3); // Chaange for KWT
+                                decimal ExtrasVATAmount = Math.Round((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                                decimal ExtrasCostVatIncluded = Math.Round((ExtrasFinalCost + ExtrasVATAmount), 3); // Chaange for KWT
 
                                 lstpayment.Add(new PaymentItem() { Amount = ExtrasCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP, ExtraDetails = number.BookedNumber });
 
@@ -2193,9 +2190,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             if (summaryResponse.IsNumberPaid == false)
                             {
                                 decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.DiscountedPrice;//: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
-                                decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
-                                decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
+                                decimal NumberFinalCost = Math.Round(NumberCost, 3); // Chaange for KWT
+                                decimal NumberVATAmount = Math.Round((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                                decimal NumberCostVatIncluded = Math.Round((NumberFinalCost + NumberVATAmount), 3); // Chaange for KWT
 
                                 if (NumberCostVatIncluded > 0)
                                     lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER, ExtraDetails = number.BookedNumber });
@@ -2203,9 +2200,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                                 decimal SIMCost = !isPlansSelected ? (decimal)summaryResponse.NumberDetails.SimPrice : 0;
                                 if (summaryResponse.NumberDetails.IsEsim) SIMCost = (decimal)summaryResponse.NumberDetails.SimPrice;
-                                decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
-                                decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
+                                decimal SIMFinalCost = Math.Round(SIMCost, 3); // Chaange for KWT
+                                decimal SIMVATAmount = Math.Round((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                                decimal SIMCostVatIncluded = Math.Round((SIMFinalCost + SIMVATAmount), 3); // Chaange for KWT
                                 if (SIMCostVatIncluded > 0)
                                     lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
 
@@ -2419,9 +2416,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
                     }
                     decimal EsimPrice = decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]);
-                    decimal EsimSIMFinalCost = Math.Ceiling((EsimPrice * multiplier)) / multiplier;
-                    decimal EsimSIMVATAmount = Math.Ceiling(((EsimSIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                    decimal SIMCostVatIncluded = Math.Ceiling((EsimSIMFinalCost + EsimSIMVATAmount) * multiplier) / multiplier;
+                    decimal EsimSIMFinalCost = Math.Round(EsimPrice, 3); // change for KWT
+                    decimal EsimSIMVATAmount = Math.Round((EsimSIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                    decimal SIMCostVatIncluded = Math.Round((EsimSIMFinalCost + EsimSIMVATAmount), 3); // Chaange for KWT
+
                     var lstpayment = new List<PaymentItem>();
                     lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.ESIM_PRICE, ExtraDetails = numberDetails.BookedNumber });
                     if (string.IsNullOrEmpty(emailAddresss))
@@ -2626,9 +2624,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     }
 
                     decimal EsimPrice = decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]);
-                    decimal EsimSIMFinalCost = Math.Ceiling((EsimPrice * multiplier)) / multiplier;
-                    decimal EsimSIMVATAmount = Math.Ceiling(((EsimSIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                    decimal SIMCostVatIncluded = Math.Ceiling((EsimSIMFinalCost + EsimSIMVATAmount) * multiplier) / multiplier;
+                    decimal EsimSIMFinalCost = Math.Round(EsimPrice, 3); // change for KWT
+                    decimal EsimSIMVATAmount = Math.Round((EsimSIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                    decimal SIMCostVatIncluded = Math.Round((EsimSIMFinalCost + EsimSIMVATAmount), 3); // Chaange for KWT
 
 
 
@@ -3475,9 +3473,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (summaryResponse.AdvancePayment == 0 && summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0 && summaryResponse.isPlanPaid == false)
                         {
                             decimal planCost = (decimal)summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
-                            decimal planFinalCost = Math.Ceiling((planCost * multiplier)) / multiplier;
-                            decimal plansVATAmount = Math.Ceiling(((planFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            decimal plansCostVatIncluded = Math.Ceiling((planFinalCost + plansVATAmount) * multiplier) / multiplier;
+                            decimal planFinalCost = Math.Round(planCost, 3); // Chaange for KWT
+                            decimal plansVATAmount = Math.Round((planFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                            decimal plansCostVatIncluded = Math.Round((planFinalCost + plansVATAmount), 3); // Chaange for KWT
 
                             if (plansCostVatIncluded > 0)
                             {
@@ -3499,9 +3497,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0 && summaryResponse.isPlanPaid == false)
                         {
                             decimal ExtrasCost = (decimal)summaryResponse.Extras.Sum(p => p.Price);
-                            decimal ExtrasFinalCost = Math.Ceiling((ExtrasCost * multiplier)) / multiplier;
-                            decimal ExtrasVATAmount = Math.Ceiling(((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            decimal ExtrasCostVatIncluded = Math.Ceiling((ExtrasFinalCost + ExtrasVATAmount) * multiplier) / multiplier;
+                            decimal ExtrasFinalCost = Math.Round(ExtrasCost, 3); // Chaange for KWT
+                            decimal ExtrasVATAmount = Math.Round((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                            decimal ExtrasCostVatIncluded = Math.Round((ExtrasFinalCost + ExtrasVATAmount), 3); // Chaange for KWT
 
                             lstpayment.Add(new PaymentItem() { Amount = ExtrasCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP, ExtraDetails = number.BookedNumber });
 
@@ -3510,9 +3508,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (summaryResponse.IsNumberPaid == false)
                         {
                             decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.DiscountedPrice;//: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
-                            decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
-                            decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
+                            decimal NumberFinalCost = Math.Round(NumberCost, 3); // Chaange for KWT
+                            decimal NumberVATAmount = Math.Round((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                            decimal NumberCostVatIncluded = Math.Round((NumberFinalCost + NumberVATAmount), 3); // Chaange for KWT
 
                             if (NumberCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER, ExtraDetails = number.BookedNumber });
@@ -3520,9 +3518,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                             decimal SIMCost = !isPlansSelected ? (decimal)summaryResponse.NumberDetails.SimPrice : 0;
                             if (summaryResponse.NumberDetails.IsEsim) SIMCost = (decimal)summaryResponse.NumberDetails.SimPrice;
-                            decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
-                            decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
+                            decimal SIMFinalCost = Math.Round(SIMCost, 3); // Chaange for KWT
+                            decimal SIMVATAmount = Math.Round((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                            decimal SIMCostVatIncluded = Math.Round((SIMFinalCost + SIMVATAmount), 3); // Chaange for KWT
                             if (SIMCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
 
@@ -3867,9 +3865,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0 && summaryResponse.isPlanPaid == false)
                         {
                             decimal planCost = (decimal)summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
-                            decimal planFinalCost = Math.Ceiling((planCost * multiplier)) / multiplier;
-                            decimal plansVATAmount = Math.Ceiling(((planFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            decimal plansCostVatIncluded = Math.Ceiling((planFinalCost + plansVATAmount) * multiplier) / multiplier;
+                            decimal planFinalCost = Math.Round(planCost, 3); // Chaange for KWT
+                            decimal plansVATAmount = Math.Round((planFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                            decimal plansCostVatIncluded = Math.Round((planFinalCost + plansVATAmount), 3); // Chaange for KWT
 
                             if (plansCostVatIncluded > 0)
                             {
@@ -3881,9 +3879,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0 && summaryResponse.isPlanPaid == false)
                         {
                             decimal ExtrasCost = (decimal)summaryResponse.Extras.Sum(p => p.Price);
-                            decimal ExtrasFinalCost = Math.Ceiling((ExtrasCost * multiplier)) / multiplier;
-                            decimal ExtrasVATAmount = Math.Ceiling(((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            decimal ExtrasCostVatIncluded = Math.Ceiling((ExtrasFinalCost + ExtrasVATAmount) * multiplier) / multiplier;
+                            decimal ExtrasFinalCost = Math.Round(ExtrasCost, 3); // Chaange for KWT
+                            decimal ExtrasVATAmount = Math.Round((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                            decimal ExtrasCostVatIncluded = Math.Round((ExtrasFinalCost + ExtrasVATAmount), 3); // Chaange for KWT
 
                             lstpayment.Add(new PaymentItem() { Amount = ExtrasCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP, ExtraDetails = number.BookedNumber });
 
@@ -3892,9 +3890,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (summaryResponse.IsNumberPaid == false)
                         {
                             decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.DiscountedPrice; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
-                            decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
-                            decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
+                            decimal NumberFinalCost = Math.Round(NumberCost, 3); // Chaange for KWT
+                            decimal NumberVATAmount = Math.Round((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                            decimal NumberCostVatIncluded = Math.Round((NumberFinalCost + NumberVATAmount), 3); // Chaange for KWT
 
                             if (NumberCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER, ExtraDetails = number.BookedNumber });
@@ -3902,9 +3900,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                             decimal SIMCost = !isPlansSelected ? (decimal)summaryResponse.NumberDetails.SimPrice : 0;
                             if (summaryResponse.NumberDetails.IsEsim) SIMCost = (decimal)summaryResponse.NumberDetails.SimPrice;
-                            decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
-                            decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
+                            decimal SIMFinalCost = Math.Round(SIMCost, 3); // Chaange for KWT
+                            decimal SIMVATAmount = Math.Round((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                            decimal SIMCostVatIncluded = Math.Round((SIMFinalCost + SIMVATAmount), 3); // Chaange for KWT
                             if (SIMCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
 
@@ -4306,9 +4304,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     if (sim.PlanPrice != 0)
                                     {
                                         decimal planprice = (decimal)sim.PlanPrice;
-                                        decimal PlanPriceFinalCost = Math.Ceiling((planprice * multiplier)) / multiplier;
-                                        decimal PlanPriceVATAmount = Math.Ceiling(((PlanPriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                        decimal PlanPriceCostVatIncluded = Math.Ceiling((PlanPriceFinalCost + PlanPriceVATAmount) * multiplier) / multiplier;
+                                        decimal PlanPriceFinalCost = Math.Round(planprice, 3); // Chaange for KWT
+                                        decimal PlanPriceVATAmount = Math.Round((PlanPriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                                        decimal PlanPriceCostVatIncluded = Math.Round((PlanPriceFinalCost + PlanPriceVATAmount), 3); // Chaange for KWT
 
                                         lstpayment.Add(new PaymentItem() { Amount = PlanPriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = sim.MSISDN });
                                         amount += PlanPriceCostVatIncluded;
@@ -4326,9 +4324,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     }
 
                                     decimal NumberCost = sim.NumberDiscountedPrice;
-                                    decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
-                                    decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                    decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
+                                    decimal NumberFinalCost = Math.Round(NumberCost, 3); // Chaange for KWT
+                                    decimal NumberVATAmount = Math.Round((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                                    decimal NumberCostVatIncluded = Math.Round((NumberFinalCost + NumberVATAmount), 3); // Chaange for KWT
 
                                     if (NumberCostVatIncluded > 0)
                                         lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER, ExtraDetails = sim.MSISDN });
@@ -4336,9 +4334,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     if (sim.SimPrice != 0 && sim.DevicePrice == 0)
                                     {
                                         decimal SIMCost = !isPlansSelected ? (decimal)sim.SimPrice : 0;
-                                        decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
-                                        decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                        decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
+                                        decimal SIMFinalCost = Math.Round(SIMCost, 3); // Chaange for KWT
+                                        decimal SIMVATAmount = Math.Round((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                                        decimal SIMCostVatIncluded = Math.Round((SIMFinalCost + SIMVATAmount), 3); // Chaange for KWT
                                         if (SIMCostVatIncluded > 0)
                                             lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = sim.MSISDN });
                                         amount += SIMCost;
@@ -4748,9 +4746,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0)
                         {
                             decimal planCost = (decimal)summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
-                            decimal planFinalCost = Math.Ceiling((planCost * multiplier)) / multiplier;
-                            decimal plansVATAmount = Math.Ceiling(((planFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            decimal plansCostVatIncluded = Math.Ceiling((planFinalCost + plansVATAmount) * multiplier) / multiplier;
+                            decimal planFinalCost = Math.Round(planCost, 3); // Chaange for KWT
+                            decimal plansVATAmount = Math.Round((planFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                            decimal plansCostVatIncluded = Math.Round((planFinalCost + plansVATAmount), 3); // Chaange for KWT
 
                             if (plansCostVatIncluded > 0)
                             {
@@ -4762,9 +4760,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0)
                         {
                             decimal ExtrasCost = (decimal)summaryResponse.Extras.Sum(p => p.Price);
-                            decimal ExtrasFinalCost = Math.Ceiling((ExtrasCost * multiplier)) / multiplier;
-                            decimal ExtrasVATAmount = Math.Ceiling(((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            decimal ExtrasCostVatIncluded = Math.Ceiling((ExtrasFinalCost + ExtrasVATAmount) * multiplier) / multiplier;
+                            decimal ExtrasFinalCost = Math.Round(ExtrasCost, 3); // Chaange for KWT
+                            decimal ExtrasVATAmount = Math.Round((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                            decimal ExtrasCostVatIncluded = Math.Round((ExtrasFinalCost + ExtrasVATAmount), 3); // Chaange for KWT
 
                             lstpayment.Add(new PaymentItem() { Amount = ExtrasCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP, ExtraDetails = number.BookedNumber });
 
@@ -4773,9 +4771,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (summaryResponse.IsNumberPaid == false)
                         {
                             decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.DiscountedPrice; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
-                            decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
-                            decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
+                            decimal NumberFinalCost = Math.Round(NumberCost, 3); // Chaange for KWT
+                            decimal NumberVATAmount = Math.Round((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                            decimal NumberCostVatIncluded = Math.Round((NumberFinalCost + NumberVATAmount), 3); // Chaange for KWT
 
                             if (NumberCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER, ExtraDetails = number.BookedNumber });
@@ -4783,9 +4781,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                             decimal SIMCost = !isPlansSelected ? (decimal)summaryResponse.NumberDetails.SimPrice : 0;
                             if (summaryResponse.NumberDetails.IsEsim) SIMCost = (decimal)summaryResponse.NumberDetails.SimPrice;
-                            decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
-                            decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
+                            decimal SIMFinalCost = Math.Round(SIMCost, 3); // Chaange for KWT
+                            decimal SIMVATAmount = Math.Round((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3); // Chaange for KWT
+                            decimal SIMCostVatIncluded = Math.Round((SIMFinalCost + SIMVATAmount), 3); // Chaange for KWT
                             if (SIMCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
 

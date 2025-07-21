@@ -873,7 +873,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                             OutStandingtVerification.CurrentBalance = 0;
                         Result.Amount = OutStandingtVerification.CurrentBalance;
                         Result.ServiceCharge = OutStandingtVerification.ServiceCharge;
-                        Result.MobileType = OutStandingtVerification.MobileType;
+                        Result.LineType = OutStandingtVerification.MobileType?.ToUpper();
                         Result.OperatorName = donor.CompanyName;
                         Result.OperatorId = donor.CompanyID.ToString();
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

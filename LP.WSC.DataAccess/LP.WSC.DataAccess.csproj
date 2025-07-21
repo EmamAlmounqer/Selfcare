@@ -116,9 +116,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AbsherCategory.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="AbsherDetails.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -263,16 +260,10 @@
     <Compile Include="ClosingReasons.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="CNCounterOfRetry.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="connected.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ConnectedUsers.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ContactNumberValidation.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ContentManagementModel.Context.cs">
@@ -354,9 +345,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CustomerIdUpdate.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CustomerMigrationDetails.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CustomerPreferencesLogs.cs">
@@ -465,9 +453,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="FulfillmentPreRequisites.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Genders.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="GetAdjustmentDetails_Result.cs">
@@ -605,9 +590,6 @@
     <Compile Include="LostSIMsLogs.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="MaritalStatuses.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="MessagesTemplates.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -684,9 +666,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="OperationType.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="OTP.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="OTPMonitoredProcess.cs">
@@ -894,9 +873,6 @@
     <Compile Include="ServicePayment.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="ServicePaymentRetryDetails.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="Services.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -914,12 +890,6 @@
     </Compile>
     <Compile Include="simbox.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SIMDeliveryOption.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SIMDeliveryOptionMapping.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="SimReplacement.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>

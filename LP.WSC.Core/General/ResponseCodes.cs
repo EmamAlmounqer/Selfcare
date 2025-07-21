@@ -3240,7 +3240,6 @@ namespace LP.WSC.Core.General
         [Description("Absher EXPIRED.")]
         [WSCEnumAttribute("-7354")]
         AbsherEXPIRED,
-
         [Description("Absher UNMATCHED.")]
         [WSCEnumAttribute("-7355")]
         AbsherUNMATCHED,

@@ -12,6 +12,7 @@ namespace LP.WSC.Micro.DataContract.TWT
     [Serializable]
     public class GetWPUrlResponse : ReturnResponse
     {
+        [DataMember]
         public string webviewUrl { get; set; }
     }
 
@@ -34,5 +35,14 @@ namespace LP.WSC.Micro.DataContract.TWT
         public string msisdn { get; set; }
         public string transactionID { get; set; }
         public string transactionTimestamp { get; set; }
+        public string language { get; set; }
+    }  
+    
+    [DataContract]
+    [Serializable]
+    public class GetTWTeligibilityResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool isEligible { get; set; }
     }
 }

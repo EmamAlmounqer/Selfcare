@@ -175,10 +175,6 @@
     <Folder Include="Models\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\..\..\TWT\LP.WSC.Micro.DataContract.TWT\LP.WSC.Micro.DataContract.TWT.csproj">
-      <Project>{409DA692-69EC-457C-A92D-AB06D01ED672}</Project>
-      <Name>LP.WSC.Micro.DataContract.TWT</Name>
-    </ProjectReference>
     <ProjectReference Include="..\3.Common\VMSA.Common\VMSA.Common.csproj">
       <Project>{7409e0bf-8328-41e6-977d-e2e9d87ec980}</Project>
       <Name>VMSA.Common</Name>
@@ -190,6 +186,10 @@
     <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
       <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.TWT\LP.WSC.Micro.DataContract.TWT.csproj">
+      <Project>{409da692-69ec-457c-a92d-ab06d01ed672}</Project>
+      <Name>LP.WSC.Micro.DataContract.TWT</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

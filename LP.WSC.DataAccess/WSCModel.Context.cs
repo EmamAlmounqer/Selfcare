@@ -31,6 +31,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CVMPromo> CVMPromo { get; set; }
         public virtual DbSet<SimReplacement> SimReplacement { get; set; }
         public virtual DbSet<CustomerContactInfo> CustomerContactInfo { get; set; }
+        public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
         public virtual DbSet<Access> Access { get; set; }
         public virtual DbSet<AccessOption> AccessOption { get; set; }
         public virtual DbSet<AccessType> AccessType { get; set; }
@@ -73,6 +74,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomerAdsConsumption> CustomerAdsConsumption { get; set; }
         public virtual DbSet<CustomerAgeRange> CustomerAgeRange { get; set; }
         public virtual DbSet<CustomerDelivaryErrors> CustomerDelivaryErrors { get; set; }
+        public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
         public virtual DbSet<CustomerFlowStatusFlags> CustomerFlowStatusFlags { get; set; }
         public virtual DbSet<CustomerIdUpdate> CustomerIdUpdate { get; set; }
         public virtual DbSet<CustomerPreferencesLogs> CustomerPreferencesLogs { get; set; }
@@ -85,6 +87,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<DeepLinkingParams> DeepLinkingParams { get; set; }
         public virtual DbSet<DeliveryCancellationReason> DeliveryCancellationReason { get; set; }
         public virtual DbSet<DeliveryLookUPs> DeliveryLookUPs { get; set; }
+        public virtual DbSet<DeliveryRequest> DeliveryRequest { get; set; }
         public virtual DbSet<DeliveryRequestStatus> DeliveryRequestStatus { get; set; }
         public virtual DbSet<DeliveryRequestTracking> DeliveryRequestTracking { get; set; }
         public virtual DbSet<DeliveryServiceTransactionLog> DeliveryServiceTransactionLog { get; set; }
@@ -258,22 +261,9 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<UsersAppRate> UsersAppRate { get; set; }
         public virtual DbSet<UsersAppRatingTransactions> UsersAppRatingTransactions { get; set; }
         public virtual DbSet<OffersDetail_preprod> OffersDetail_preprod { get; set; }
-        public virtual DbSet<ContactNumberValidation> ContactNumberValidation { get; set; }
-        public virtual DbSet<DeliveryMethods> DeliveryMethods { get; set; }
-        public virtual DbSet<OTP> OTP { get; set; }
         public virtual DbSet<PACIRequests> PACIRequests { get; set; }
         public virtual DbSet<UserIdentity> UserIdentity { get; set; }
-        public virtual DbSet<CNCounterOfRetry> CNCounterOfRetry { get; set; }
-        public virtual DbSet<MaritalStatuses> MaritalStatuses { get; set; }
-        public virtual DbSet<Genders> Genders { get; set; }
         public virtual DbSet<OTPMonitoredProcess> OTPMonitoredProcess { get; set; }
-        public virtual DbSet<SIMDeliveryOption> SIMDeliveryOption { get; set; }
-        public virtual DbSet<SIMDeliveryOptionMapping> SIMDeliveryOptionMapping { get; set; }
-        public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
-        public virtual DbSet<CustomerMigrationDetails> CustomerMigrationDetails { get; set; }
-        public virtual DbSet<DeliveryRequest> DeliveryRequest { get; set; }
-        public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
-        public virtual DbSet<AbsherCategory> AbsherCategory { get; set; }
-        public virtual DbSet<ServicePaymentRetryDetails> ServicePaymentRetryDetails { get; set; }
+        public virtual DbSet<DeliveryMethods> DeliveryMethods { get; set; }
     }
 }
