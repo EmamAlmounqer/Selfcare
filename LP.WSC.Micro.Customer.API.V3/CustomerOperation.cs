@@ -12,7 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Web;
+using LP.WSC.Core.NotificationIntegration;
 
 namespace LP.WSC.Micro.Customer.API
 {
@@ -263,6 +263,7 @@ namespace LP.WSC.Micro.Customer.API
                             }
                               )); if (!string.IsNullOrEmpty(oRegistration.AccountNumber))
                                 Task.Run(() => CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { contactid = oRegistration.CustomerID, LanguagePreference = Lang }));
+                            Task.Run(() => CRMWrapper.UpdateCustomer(new UpdateCustomerRequest() { contactid = oRegistration.CustomerID, LanguagePreference = Lang }));
 
                             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Response;
@@ -304,18 +305,18 @@ namespace LP.WSC.Micro.Customer.API
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 using (WSCEntities db = new WSCEntities())
                 {
-                    CustomerMigrationDetails details = db.CustomerMigrationDetails.Where(y => y.RegId == regId).OrderByDescending(x => x.ID).FirstOrDefault();
-                    if (details != null)
-                    {
-                        response.PreviousProductCode = details.PreviousProductCode;
-                        response.NewProductCode = details.NewProductCode;
-                    }
-                    else
-                    {
-                        Booked_Numbers number = db.Booked_Numbers.Where(x => x.RegId == regId && x.BookedNumber == MSISDN).FirstOrDefault();
-                        response.PreviousProductCode = number?.ProductCode;
-                        response.NewProductCode = number?.ProductCode;
-                    }
+                    //CustomerMigrationDetails details = db.CustomerMigrationDetails.Where(y => y.RegId == regId).OrderByDescending(x => x.ID).FirstOrDefault();
+                    //if (details != null)
+                    //{
+                    //    response.PreviousProductCode = details.PreviousProductCode;
+                    //    response.NewProductCode = details.NewProductCode;
+                    //}
+                    //else
+                    //{
+                    //    Booked_Numbers number = db.Booked_Numbers.Where(x => x.RegId == regId && x.BookedNumber == MSISDN).FirstOrDefault();
+                    //    response.PreviousProductCode = number?.ProductCode;
+                    //    response.NewProductCode = number?.ProductCode;
+                    //}
                 }
             }
             else

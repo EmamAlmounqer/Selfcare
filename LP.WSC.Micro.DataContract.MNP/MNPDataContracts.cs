@@ -159,7 +159,7 @@ namespace LP.WSC.Micro.DataContract.MNP
         [DataMember]
         public string OperatorName { set; get; }  
         [DataMember]
-        public string MobileType { set; get; }
+        public string LineType { set; get; }
 
         [DataMember]
         public string OperatorId { set; get; }

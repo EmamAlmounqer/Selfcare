@@ -266,8 +266,8 @@ namespace LP.WSC.Micro.DataContract.Customer
 
         [DataMember]
         public string JoiningDate { get; set; }
-        [DataMember]
-        public bool IsEligibleForTWT { get; set; }
+        //[DataMember]
+        //public bool IsEligibleForTWT { get; set; }
         [DataMember]
         public string Language { get; set; }
             [DataMember]

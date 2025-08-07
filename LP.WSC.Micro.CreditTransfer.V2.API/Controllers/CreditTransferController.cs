@@ -10,6 +10,7 @@ using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.CreditTransfer.V2;
 using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Micro.DataContract.CreditTransfer;
 namespace LP.WSC.Micro.CreditTransfer.V2.API.Controllers
 {
     [RoutePrefix("")]

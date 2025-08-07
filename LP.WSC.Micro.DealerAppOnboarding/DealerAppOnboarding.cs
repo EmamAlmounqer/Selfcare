@@ -3309,9 +3309,9 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                             // migration change 
                             else if (userOldPlan.BookedNumberId != null)
                             {
-                                Booked_Numbers ActiveNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.ID == userOldPlan.BookedNumberId && x.BookingStatus ==1 && x.ReservationStatus==(int)ReservationType.commit);
+                                Booked_Numbers ActiveNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.ID == userOldPlan.BookedNumberId && x.BookingStatus == 1 && x.ReservationStatus == (int)ReservationType.commit);
 
-                                if(ActiveNumber!=null)
+                                if (ActiveNumber != null)
                                 {
                                     userOldPlan.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
                                     userOldPlan.IsDiscounted = DiscountFlag;
@@ -4096,67 +4096,63 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                 db.SaveChanges();
                                 Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
 
-                                //if (IseNET)
-                                //{
-                                //    using (var pay = new PaymentGateWayAPIs())
-                                //    {
-                                //        var paymentTransactions = pay.GetPaymentTransactionsAllStatusesWithDetailsByUID(user.AccountNumber, servicePayment.CreationDate.AddMinutes(-10), servicePayment.CreationDate.AddMinutes(30));
-                                //        var transaction = paymentTransactions.FirstOrDefault(x => x.paymentTransactionID == servicePayment.PaymentTransactionId);
-                                //        if (transaction != null)
-                                //        {
-                                //            if (number.IsMNP)
-                                //            {
-                                //                var payment = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding);
+                                if (IseNET)
+                                {
+                                    using (var pay = new PaymentGateWayAPIs())
+                                    {
+                                        var paymentTransactions = pay.GetPaymentTransactionsAllStatusesWithDetailsByUID(user.AccountNumber, servicePayment.CreationDate.AddMinutes(-10), servicePayment.CreationDate.AddMinutes(30));
+                                        var transaction = paymentTransactions.FirstOrDefault(x => x.paymentTransactionID == servicePayment.PaymentTransactionId);
+                                        if (transaction != null)
+                                        {
+                                            if (number.IsMNP)
+                                            {
+                                                var payment = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding);
 
-                                //                if (payment != null)
-                                //                {
-                                //                    var amount = payment.Amount;
-                                //                    if (amount > 0)
-                                //                    {
-                                //                        string MSISDNWithoutCountry = number.BookedNumber;
+                                                if (payment != null)
+                                                {
+                                                    var amount = payment.Amount;
+                                                    if (amount > 0)
+                                                    {
+                                                        string MSISDNWithoutCountry = number.BookedNumber;
 
-                                //                        if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
-                                //                        {
-                                //                            MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
-                                //                        }
+                                                        if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                                        {
+                                                            MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                                        }
 
-                                //                        List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
-                                //                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
+                                                        List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == number.MNP_Details.Operator);
 
-                                                        //string OTP = "";
-                                                        //Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == number.RegId && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
-                                                        //if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
-                                                        //{
-                                                        //    OTP = ExistVerification.Code;
-                                                        //}
-                                                        //else
-                                                        //{
-                                                        //    responseCodeOut = -3;
-                                                        //    return PaymentResponseobj;
-                                                        //}
+                                                        string OTP = "";
+                                                        Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == number.RegId && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                                        if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
+                                                        {
+                                                            OTP = ExistVerification.Code;
+                                                        }
 
 
-                                                        //eNETAccountVerificationResponse accountVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString(), OTP = OTP });
+                                                        eNETAccountVerificationResponse accountVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString(), OTP = OTP });
                                                         //eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
-
-                                                        //if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
-                                                        //    accountVerification.CurrentBalance = 0;
-
-                                                        //if (Convert.ToDecimal(accountVerification.AmountWithCharges) > 0)
+                                                        //if (accountVerification.MobileType == "PostPaid")
                                                         //{
+                                                        if (accountVerification.CurrentBalance < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                                            accountVerification.CurrentBalance = 0;
+
+                                                        if (accountVerification.CurrentBalance > 0)
+                                                        {
                                                             string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
                                                             if (!string.IsNullOrEmpty(transactionId))
                                                                 eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+                                                        }
                                                         //}
+                                                    }
 
-                                //                    }
+                                                }
+                                            }
 
-                                //                }
-                                //            }
-
-                                //        }
-                                //    }
-                                //}
+                                        }
+                                    }
+                                }
 
                                 if (number.ServicePayment == null || (number.ReservationStatus != (int)ReservationType.commit || number.ReservationStatus != (int)ReservationType.commitToChangeNumber))
                                 {
@@ -4235,6 +4231,7 @@ namespace LP.WSC.Micro.DealerAppOnboarding
             using (WSCEntities db = new WSCEntities())
             {
                 var user = db.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
+                var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.IsPrimary == true && x.ReservationStatus == 3 && x.BookingStatus == 1);
 
                 if (user != null)
                 {
@@ -4364,7 +4361,46 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                         db.SaveChanges();
                     }
 
+                    string subscriptionType = String.Empty;
+                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(oBooked_Numbers.BookedNumber, out subscriptionType);
+                    string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+                    if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                    {
+                        List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+                        List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+                        string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
+                        if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                        {
+                            subscriptionType = NotificationBrandFriendi;
+                        }
+                        else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                        {
+                            subscriptionType = NotificationBrandVirgin;
+                        }
 
+                    }
+                    else
+                    {
+                        subscriptionType = NotificationBrandVirgin;
+                    }
+                    var SendInDayes = ConfigurationManager.AppSettings["SendInDayes"]?.Split(',').ToList();
+                    NotificationEngine notification = new NotificationEngine();
+                    notification.CallNotification("Cancel/Identity/Update", oBooked_Numbers.BookedNumber, new PostEventData() { EventParam = new List<EventParam>() }, "8", subscriptionType).GetAwaiter().GetResult();
+                    System.Threading.Thread.Sleep(500);
+                    foreach (string Days in SendInDayes)
+                    {
+                        int NoOfDays = Convert.ToInt16(Days);
+                        string date = Convert.ToDateTime(ExpiryDate).AddDays(-NoOfDays).AddHours(DateTime.Now.Hour).AddMinutes(DateTime.Now.Minute).ToWSCFormat();
+                        date = date.Remove(date.Length - 1);
+                        List<EventParam> parameterList = new List<EventParam>
+                                            {
+                                                new EventParam() { Name = "scheduledDate", Value =date },
+                                                new EventParam() { Name = "ExpiryDate", Value =Convert.ToDateTime(ExpiryDate).ToString("dd-MM-yyyy") },
+                                                new EventParam() { Name = "IDNumber", Value =IDNumber},
+                                                new EventParam() { Name = "MSISDN", Value = oBooked_Numbers.BookedNumber}
+                                            };
+                        notification.CallNotification("Identity/Update", oBooked_Numbers.BookedNumber, new PostEventData() { EventParam = parameterList }, Days, subscriptionType).GetAwaiter().GetResult();
+                    }
                     //#region Update Customer CRM
                     //if (!string.IsNullOrEmpty(user.CustomerID))
                     //{

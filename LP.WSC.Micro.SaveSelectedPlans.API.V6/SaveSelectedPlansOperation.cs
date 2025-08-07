@@ -25,6 +25,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
     {
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
         private static decimal CreditLimitRatio = Convert.ToDecimal(ConfigurationManager.AppSettings["CreditLimitRatio"]);
+        private static bool IsOutStandingOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["IsOutStandingOTP"] ?? "false");
 
         private static string _summaryAPIURL = ConfigurationManager.AppSettings["SummaryAPIURL"];
         public ConfirmationResponse Confirmation(string deliveryMethod, bool isIncludePromotion)
@@ -40,13 +41,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
 
-            //else
-            //{
-            //    Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-            //    return Response;
-            //}
-
-
             SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
             int responseCode = -1;
             bool isPlansPaid;
@@ -61,19 +55,15 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             if (Response.NumberDetails == null)
             {
                 Response.NumberDetails = new BookedNumber();
-                //Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-                //return Response;
             }
             if (Response != null && responseCode == 0)
             {
                 string prodCode = (Response.SavedPlans.Any() ? (Response.SavedPlans.FirstOrDefault().ProductCode != null ? Response.SavedPlans.FirstOrDefault().ProductCode : "1") : "1"); ;
                 decimal planCost = 0;
                 decimal OriginalplanCost = 0;
-                //if (!isPlanPaid || (isPlanPaid && Response.NumberDetails.IsNumberPaid))
                 planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
                 OriginalplanCost = (decimal)Response.SavedPlans.Sum(p => p.OriginalPriceVATExc);
 
-                // we need to add flge to return the price in ksa and not kwat Afer the payment 
                 if (postpaidproducts.Contains(prodCode))
                 {
                     planCost = 0;
@@ -83,32 +73,28 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 Response.TotalAmountVatExcluded = 0;
                 if (!Response.NumberDetails.IsNumberPaid)
                 {
-                    Response.TotalAmountVatExcluded += Math.Ceiling(Response.NumberDetails.DiscountedPrice * multiplier) / multiplier;
-                    Response.TotalOriginalAmountVatExcluded += Math.Ceiling(((planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier) / multiplier;
+                    Response.TotalAmountVatExcluded += Math.Round(Response.NumberDetails.DiscountedPrice * multiplier, 3) / multiplier;
+                    Response.TotalOriginalAmountVatExcluded += Math.Round(((planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier, 3) / multiplier;
                 }
                 if (!isPlanPaid)
                 {
-                   // Response.TotalAmountVatExcluded += (Math.Ceiling(((decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc))) * multiplier) / multiplier;
                     Response.TotalAmountVatExcluded += ((planCost) * multiplier) / multiplier;
-                    Response.TotalOriginalAmountVatExcluded += Math.Ceiling(OriginalplanCost * multiplier) / multiplier;
+                    Response.TotalOriginalAmountVatExcluded += Math.Round(OriginalplanCost * multiplier, 3) / multiplier;
                 }
-
                 else
                 {
-                    Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (planCost == 0 ? (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.DiscountedPrice) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.DiscountedPrice)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
-                    Response.TotalOriginalAmountVatExcluded = Math.Ceiling(((OriginalplanCost + (planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier)) / multiplier;
+                    Response.TotalAmountVatExcluded = Math.Round(((planCost + (planCost == 0 ? (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.DiscountedPrice) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.DiscountedPrice)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier), 3) / multiplier;
+                    Response.TotalOriginalAmountVatExcluded = Math.Round(((OriginalplanCost + (planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier), 3) / multiplier;
                 }
-                Response.VATAmount = Math.Ceiling(((Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                Response.VATAmount = Math.Round((Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3);
                 if (postpaidproducts.Contains(prodCode))
                 {
-                   // Response.VATAmount = Math.Ceiling(Response.VATAmount - ((Math.Ceiling(planCost * multiplier) / multiplier) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])));
-                    Response.VATAmount = Response.VATAmount - ((Math.Ceiling(planCost * multiplier) / multiplier) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]));
-
+                    Response.VATAmount = Response.VATAmount - ((Math.Round(planCost * multiplier, 3) / multiplier) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]));
                 }
-                Response.TotalAmountVatIncluded = Math.Ceiling((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
-                Response.TotalOriginalAmountVatIncluded = Math.Ceiling((Response.TotalOriginalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
+                Response.TotalAmountVatIncluded = Math.Round((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier, 3) / multiplier;
+                Response.TotalOriginalAmountVatIncluded = Math.Round((Response.TotalOriginalAmountVatExcluded + Response.VATAmount) * multiplier, 3) / multiplier;
                 Response.TotalDiscountAmount = Response.TotalOriginalAmountVatIncluded - Response.TotalAmountVatIncluded;
-                // fix to return the full Amount After Success Payment for display purposes
+
                 if (planCost == 0 && Response.NumberDetails.IsNumberPaid)
                 {
                     using (WSCEntities context = new WSCEntities())
@@ -119,12 +105,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
                         if (PaymentDetails != null && userSelectedPlan != null && userSelectedPlan.ServicePayment != null && userSelectedPlan.ServicePaymentId == PaymentDetails.ID)
                         {
-                            Response.VATAmount = Math.Ceiling(((PaymentDetails.Amount ?? 0 * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            Response.TotalAmountVatIncluded = Math.Ceiling((PaymentDetails.Amount ?? 0 + Response.VATAmount) * multiplier) / multiplier;
-                            Response.TotalAmountVatExcluded = Math.Ceiling((PaymentDetails.Amount ?? 0 - Response.VATAmount) * multiplier) / multiplier;
-
+                            Response.VATAmount = Math.Round(((PaymentDetails.Amount ?? 0) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3);
+                            Response.TotalAmountVatIncluded = Math.Round((PaymentDetails.Amount ?? 0 + Response.VATAmount) * multiplier, 3) / multiplier;
+                            Response.TotalAmountVatExcluded = Math.Round((PaymentDetails.Amount ?? 0 - Response.VATAmount) * multiplier, 3) / multiplier;
                         }
-
                     }
                 }
 
@@ -133,22 +117,16 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     Response.NumberDetails = null;
                 }
 
-                //Response.NumberDetails.Price = Response.NumberDetails.Price;
-                //Response.NumberDetails.SimPrice = (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : 0);
-                // Get Extras
-
                 var summary = GetSummary();
                 if (summary != null)
                 {
                     Response.Extras = summary.Extras;
                     if (summary.CostVATex + summary.VATAmount > 0)
                     {
-                     //   Response.TotalAmountVatExcluded += summary.CostVATex;
-                        Response.VATAmount += Math.Ceiling((summary.VATAmount * multiplier)) / multiplier;
-                        Response.TotalAmountVatIncluded += Math.Ceiling((summary.TotalCost * multiplier)) / multiplier;
+                        Response.VATAmount += Math.Round((summary.VATAmount * multiplier), 3) / multiplier;
+                        Response.TotalAmountVatIncluded += Math.Round((summary.TotalCost * multiplier), 3) / multiplier;
                     }
                 }
-
 
                 if (Response.NumberDetails != null)
                 {
@@ -182,7 +160,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
                                 var donor = donorsList.FirstOrDefault(x => x.CompanyName == dict[Response.NumberDetails.MSISDN[3].ToString()]);
 
-
                                 MNPBroadcastResponse broadcast = MNPWrapper.Broadcast(new MNPBroadcastRequest { msisdn = MSISDNWithoutCountry });
                                 if (broadcast.recipientId != null)
                                 {
@@ -202,37 +179,56 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                     donorID = donor.DonorId.ToString();
                                 }
                                 string OTP = "";
-                                using (WSCEntities db = new WSCEntities())
+                                if (IsOutStandingOTP)
                                 {
-
-                                    Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == RegID && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
-                                    if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
+                                    using (WSCEntities db = new WSCEntities())
                                     {
-                                        OTP = ExistVerification.Code;
-                                    }
-                                    else
-                                    {
-                                        Response.Response = (new ValidationMsg())[ResponseCode.MNPOTPExpired].Result;
-                                        return Response;
+                                        Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == RegID && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.MNP_OTP);
+                                        if (ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now && !string.IsNullOrEmpty(ExistVerification.Code))
+                                        {
+                                            OTP = ExistVerification.Code;
+                                        }
+                                        else
+                                        {
+                                            Response.Response = (new ValidationMsg())[ResponseCode.MNPOTPExpired].Result;
+                                            return Response;
+                                        }
                                     }
                                 }
-
-
-
-
-                                eNETAccountVerificationResponse accountVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString(), OTP = OTP });
-
-                                if (accountVerification.MobileType == "PostPaid")
+                                if (!string.IsNullOrEmpty(OTP) && IsOutStandingOTP)
                                 {
+                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.OutStanding(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString(), OTP = OTP });
                                     Response.OutstandingAmount = accountVerification.CurrentBalance;
+                                    Response.MNPServiceCharge = accountVerification.ServiceCharge;
+                                    Response.MNPOperatorName = accountVerification.Company;
                                     if (Response.OutstandingAmount < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
                                         Response.OutstandingAmount = 0;
 
                                     if (!Response.IsNumberPaid)
                                     {
-                                        Response.TotalAmountVatExcluded += (decimal)Response.OutstandingAmount;
-                                        Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                        Response.TotalAmountVatIncluded += Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
+                                        Response.TotalAmountVatExcluded += (decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge;
+                                        Response.VATAmount = Math.Round(((((decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier), 3) / multiplier;
+                                        Response.TotalAmountVatIncluded += Math.Round(((decimal)Response.OutstandingAmount + +(decimal)Response.MNPServiceCharge + Response.VATAmount) * multiplier, 3) / multiplier;
+                                        Response.TotalOriginalAmountVatExcluded += (decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge;
+                                        Response.TotalOriginalAmountVatIncluded = Math.Round((Response.TotalOriginalAmountVatExcluded + Response.VATAmount) * multiplier, 3) / multiplier;
+                                    }
+                                }
+                                else if (!IsOutStandingOTP)
+                                {
+                                    eNETAccountVerificationResponse accountVerification = eNetWrapper.AccountVerification(new eNETAccountVerificationRequest { MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId.ToString() });
+                                    Response.OutstandingAmount = accountVerification.CurrentBalance;
+                                    Response.MNPServiceCharge = accountVerification.ServiceCharge;
+                                    Response.MNPOperatorName = accountVerification.Company;
+                                    if (Response.OutstandingAmount < Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["OutstandingValue"]))
+                                        Response.OutstandingAmount = 0;
+
+                                    if (!Response.IsNumberPaid)
+                                    {
+                                        Response.TotalAmountVatExcluded += (decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge;
+                                        Response.VATAmount = Math.Round(((((decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier), 3) / multiplier;
+                                        Response.TotalAmountVatIncluded += Math.Round(((decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge + Response.VATAmount) * multiplier, 3) / multiplier;
+                                        Response.TotalOriginalAmountVatExcluded += (decimal)Response.OutstandingAmount + (decimal)Response.MNPServiceCharge;
+                                        Response.TotalOriginalAmountVatIncluded = Math.Round((Response.TotalOriginalAmountVatExcluded + Response.VATAmount) * multiplier, 3) / multiplier;
                                     }
                                 }
                             }
@@ -240,11 +236,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     }
                 }
 
-
-
                 using (POPlanServices client = new POPlanServices())
                 {
-
                     ResultCode Result;
                     List<PlanPrice> packagePriceList = client.GetPackagePriceList(int.Parse(prodCode), isIncludePromotion, out Result);
 
@@ -252,15 +245,13 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     {
                         if (packagePriceList.Count() > 0)
                             Response.PlanCommitmentPeriod = packagePriceList.FirstOrDefault().CommitmentPeriod;
-
-
                     }
                 }
 
                 if (postpaidproducts.Contains(prodCode))
                 {
                     ResultCode resultCode;
-                    if (Response.SavedPlans.Any(x=>x.Plans!=null))
+                    if (Response.SavedPlans.Any(x => x.Plans != null))
                     {
                         List<int> planIds = Response.SavedPlans.FirstOrDefault().Plans.Select(x => x.ID).ToList();
                         WSCEntities context = new WSCEntities();
@@ -278,36 +269,20 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                             Response.Deposit = evaluateCustomerResponse.DepositAmount;
                             Response.CreditLimit = (evaluateCustomerResponse.AdvancePaymentAmount * CreditLimitRatio) / 100;
 
-                            //if (Response.Deposit != 0)
-                            //{
-                            //    Response.TotalAmountVatExcluded += (decimal)Response.Deposit;
-                            //    //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                            //    Response.TotalAmountVatIncluded += (decimal)Response.Deposit;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
-                            //}
                             if (Response.AdvancePayment != 0)
                             {
-
-                              
                                 Response.TotalAmountVatExcluded = (decimal)Response.AdvancePayment;
-                                //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                Response.TotalAmountVatIncluded = (decimal)Response.AdvancePayment;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
-
-
+                                Response.TotalAmountVatIncluded = (decimal)Response.AdvancePayment;
                                 Response.TotalOriginalAmountVatExcluded = (decimal)Response.AdvancePayment;
-                                //Response.VATAmount = Math.Ceiling((((decimal)Response.OutstandingAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                                Response.TotalOriginalAmountVatIncluded = (decimal)Response.AdvancePayment;//+= Math.Ceiling(((decimal)Response.OutstandingAmount + Response.VATAmount) * multiplier) / multiplier;
-
+                                Response.TotalOriginalAmountVatIncluded = (decimal)Response.AdvancePayment;
                                 if (!Response.NumberDetails.IsNumberPaid)
                                 {
-                                    Response.TotalAmountVatExcluded += Math.Ceiling(Response.NumberDetails.DiscountedPrice * multiplier) / multiplier;
-                                    Response.TotalOriginalAmountVatExcluded += Math.Ceiling(((planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier) / multiplier;
+                                    Response.TotalAmountVatExcluded += Math.Round(Response.NumberDetails.DiscountedPrice * multiplier, 3) / multiplier;
+                                    Response.TotalOriginalAmountVatExcluded += Math.Round(((planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier, 3) / multiplier;
                                 }
                             }
-
-
                         }
                     }
-
                 }
 
                 using (WSCEntities context = new WSCEntities())
@@ -325,7 +300,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         Response.EnablePayNow = false;
                     }
                 }
-
 
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
@@ -345,8 +319,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                 return Response;
             }
-
-
         }
 
         private SummaryResult GetSummary()
@@ -368,6 +340,5 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             }
             return summaryResult;
         }
-
     }
 }

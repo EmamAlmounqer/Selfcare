@@ -16,8 +16,9 @@ namespace LP.WSC.Micro.GetCurrentBalance.V2.API
         private string AggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["AggWalletCounter"];
         private string BalanceCurrency = System.Configuration.ConfigurationManager.AppSettings["BalanceCurrency"];
         private string BounceCounter = System.Configuration.ConfigurationManager.AppSettings["BounceCounter"];
+        private string _MVIVACashBackCounter = System.Configuration.ConfigurationManager.AppSettings["MVIVACashBackCounter"];
         private static List<string> ListOfRestrictedProcess = System.Configuration.ConfigurationManager.AppSettings["ListOfRestrictedProcess"]?.Split(',').ToList();
-        private decimal BonusPercentage= Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["BonusPercentage"]);
+        private decimal BonusPercentage = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["BonusPercentage"]);
         /// <summary>
         /// Get Current Balance
         /// </summary>
@@ -83,14 +84,18 @@ namespace LP.WSC.Micro.GetCurrentBalance.V2.API
                         {
                             var aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == aggCounterID.ToString());
                             var BonusWalletCounter = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString());
+                            var MVIVACashBackCounter = counterStrike.FirstOrDefault(x => x.ID == _MVIVACashBackCounter.ToString());
                             if (aggWalletCounter != null)
                             {
-                                if (!ListOfRestrictedProcess.Contains(process) && BonusWalletCounter != null)
+                                if (!ListOfRestrictedProcess.Contains(process) && (BonusWalletCounter != null || MVIVACashBackCounter != null))
 
                                 {
                                     result.RemainingBalance =/* (*/Convert.ToDecimal(aggWalletCounter.CounterValue) /*+ Convert.ToDecimal(BonusWalletCounter.CounterValue)).ToString()*/ + " " + BalanceCurrency;
                                     result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue) /*+ Convert.ToDecimal(BonusWalletCounter.CounterValue)*/;
-                                    result.BounsWallet = Convert.ToDecimal(BonusWalletCounter.CounterValue);
+                                    if (BonusWalletCounter.CounterValue != null)
+                                        result.BounsWallet = Convert.ToDecimal(BonusWalletCounter.CounterValue);  
+                                    if (MVIVACashBackCounter.CounterValue != null)
+                                        result.BounsWallet += Convert.ToDecimal(MVIVACashBackCounter.CounterValue);
                                 }
                                 else
                                 {
