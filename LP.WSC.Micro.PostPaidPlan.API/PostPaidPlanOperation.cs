@@ -623,7 +623,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                         decimal AmountWithVat = amount;
 
-                        PaymentClientResponse paymentresponse;
+                        AuthorizeClientResponse paymentresponse;
                         var paymentgateway = new PaymentGateWayAPIs();
 
                         var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN, ExtraDetails = MSISDN } };
@@ -661,7 +661,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 MainUaid = bookednumber.CRMAccountID;
                             }
 
-                            PaymentRequest paymentRequest = new PaymentRequest();
+                            AuthorizeRequest paymentRequest = new AuthorizeRequest();
                             paymentRequest.Items = lstpayment.ToArray();
                             paymentRequest.EmailAddresss = emailAddresss;
                             paymentRequest.UserIp = userIp;
@@ -671,13 +671,13 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                             if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                             else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Number_" + MSISDN + "_PPLCode_" + PPLCode;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Number_" + MSISDN + "_PPLCode_" + PPLCode + "_Auth";
                             paymentRequest.CardId = userCreditCard.CreditID;
                             paymentRequest.PaymentTransActionId = -1;
                             paymentRequest.IsOnlinePayment = false;
                             paymentRequest.Benefited_UID = BenefitedUID;
 
-                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
                             //-------------------------------------------------------------------------
                             //paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
                             if (Convert.ToInt32(paymentresponse.Status) == -100)
@@ -719,6 +719,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 db.SaveChanges();
                                 if (Convert.ToInt32(paymentresponse.Status) == 9 || Convert.ToInt32(paymentresponse.Status) == 14 || paymentresponse.Status == "CAPTURED")
                                 {
+                                    string authid = paymentresponse.PAYID;
+                                    int AuthPaymentTransactionsId = paymentresponse.PaymentTransactionsId;
 
                                     paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
                                     //DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
@@ -741,29 +743,69 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                                     if (ExchangePricePlanRequest.ErrorCode == "0")//  "0" Success reponce from nobil
                                     {
+                                        UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                                        UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                        UpdateAuthorizeRequest.AuthID = authid;
+                                        UpdateAuthorizeRequest.Subscribername = null;
+                                        UpdateAuthorizeRequest.UserIp = userIp;
+                                        UpdateAuthorizeRequest.Channel = ChannelID;
+                                        UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Number_" + MSISDN + "_PPLCode_" + PPLCode + "_Charge";
+                                        UpdateAuthorizeRequest.Ownertelno = null;
+                                        UpdateAuthorizeRequest.Ownertown = null;
+                                        UpdateAuthorizeRequest.Device = null;
+                                        UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                        UpdateAuthorizeRequest.IsSuccess = true;
 
 
-                                        if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
+                                        UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+
+                                        if (UpdateAuthorizeResponse.response.IsSuccess)
                                         {
 
+                                            if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
+                                            {
 
-                                            result = true;
-                                            db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
-                                            userCreditCard.IsDefultforRecurringPayment = true;
-                                            db.SaveChanges();
-                                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            return Result;
+
+                                                result = true;
+                                                db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
+                                                userCreditCard.IsDefultforRecurringPayment = true;
+                                                db.SaveChanges();
+                                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                return Result;
+                                            }
+                                            else
+                                            {
+                                                Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
+                                                return Result;
+                                            }
                                         }
                                         else
                                         {
                                             Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
                                             return Result;
                                         }
-
                                     }
                                     else
                                     {
 
+
+                                        UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                                        UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                        UpdateAuthorizeRequest.AuthID = authid;
+                                        UpdateAuthorizeRequest.Subscribername = null;
+                                        UpdateAuthorizeRequest.UserIp = userIp;
+                                        UpdateAuthorizeRequest.Channel = ChannelID;
+                                        UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Number_" + MSISDN + "_PPLCode_" + PPLCode + "_Void";
+                                        UpdateAuthorizeRequest.Ownertelno = null;
+                                        UpdateAuthorizeRequest.Ownertown = null;
+                                        UpdateAuthorizeRequest.Device = null;
+                                        UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                        UpdateAuthorizeRequest.IsSuccess = false;
+
+
+                                        UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
                                         HttpClientContext.Add("ResponseCode", "TechnicalError");
                                         Result.Response = (new ValidationMsg())[ResponseCode.MigrationFailed].Result;
                                         return Result;
@@ -805,7 +847,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 CRMAccountNumber = bookednumber.CRMAccountID;
                             }
                             //--------------------------------------------------------------------------
-                            PaymentRequest paymentRequest = new PaymentRequest();
+                            AuthorizeRequest paymentRequest = new AuthorizeRequest();
                             paymentRequest.Items = lstpaymentForSubAccont.ToArray();
                             paymentRequest.EmailAddresss = emailAddresss;
                             paymentRequest.UserIp = userIp;
@@ -815,13 +857,13 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                             if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                             else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Family_Number_" + MSISDN + "_" + "_PPLCode_" + PPLCode;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Family_Number_" + MSISDN + "_" + "_PPLCode_" + PPLCode + "_Auth";
                             paymentRequest.CardId = userCreditCard.CreditID;
                             paymentRequest.PaymentTransActionId = -1;
                             paymentRequest.IsOnlinePayment = false;
                             paymentRequest.Benefited_UID = CRMAccountNumber;
 
-                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
                             //paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
                             if (Convert.ToInt32(paymentresponse.Status) == -100)
                             {
@@ -862,6 +904,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 db.SaveChanges();
                                 if (Convert.ToInt32(paymentresponse.Status) == 9)
                                 {
+                                    string authid = paymentresponse.PAYID;
+                                    int AuthPaymentTransactionsId = paymentresponse.PaymentTransactionsId;
                                     paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
                                     //var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                     //DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
@@ -886,30 +930,69 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                                         if (ExchangePricePlanRequest.ErrorCode == "0")//  "0" Success reponce from nobil
                                         {
+                                            UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
 
-                                            if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
+                                            UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                            UpdateAuthorizeRequest.AuthID = authid;
+                                            UpdateAuthorizeRequest.Subscribername = null;
+                                            UpdateAuthorizeRequest.UserIp = userIp;
+                                            UpdateAuthorizeRequest.Channel = ChannelID;
+                                            UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Family_Number_" + MSISDN + "_" + "_PPLCode_" + PPLCode + "_Charge";
+                                            UpdateAuthorizeRequest.Ownertelno = null;
+                                            UpdateAuthorizeRequest.Ownertown = null;
+                                            UpdateAuthorizeRequest.Device = null;
+                                            UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                            UpdateAuthorizeRequest.IsSuccess = true;
+
+
+                                            UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+
+                                            if (UpdateAuthorizeResponse.response.IsSuccess)
                                             {
 
+                                                if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
+                                                {
 
-                                                result = true;
-                                                db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
-                                                userCreditCard.IsDefultforRecurringPayment = true;
-                                                db.SaveChanges();
-                                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                                return Result;
+
+                                                    result = true;
+                                                    db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
+                                                    userCreditCard.IsDefultforRecurringPayment = true;
+                                                    db.SaveChanges();
+                                                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                    return Result;
+                                                }
+                                                else
+                                                {
+                                                    Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
+                                                    return Result;
+                                                }
                                             }
                                             else
                                             {
                                                 Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
                                                 return Result;
                                             }
-
                                         }
                                         else
                                         {
 
 
+                                            UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
 
+                                            UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                            UpdateAuthorizeRequest.AuthID = authid;
+                                            UpdateAuthorizeRequest.Subscribername = null;
+                                            UpdateAuthorizeRequest.UserIp = userIp;
+                                            UpdateAuthorizeRequest.Channel = ChannelID;
+                                            UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Family_Number_" + MSISDN + "_" + "_PPLCode_" + PPLCode + "_Void";
+                                            UpdateAuthorizeRequest.Ownertelno = null;
+                                            UpdateAuthorizeRequest.Ownertown = null;
+                                            UpdateAuthorizeRequest.Device = null;
+                                            UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                            UpdateAuthorizeRequest.IsSuccess = false;
+
+
+                                            UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
                                             HttpClientContext.Add("ResponseCode", "TechnicalError");
                                             Result.Response = (new ValidationMsg())[ResponseCode.MigrationFailed].Result;
                                             return Result;
@@ -996,7 +1079,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             string emailAddresss = ClientContext.Instance["Email"];
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             SubscribtionData subscribtionDetails = null;
-            PaymentClientResponse paymentresponse;
+            AuthorizeClientResponse paymentresponse;
             PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
             PaymentsManagement paymentsmanagement = new PaymentsManagement();
 
@@ -1075,7 +1158,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                             if (SaveCard)
                             {
-                                RegisterPaymentRequest paymentRequest = new RegisterPaymentRequest();
+                                AuthorizeRequest paymentRequest = new AuthorizeRequest();
                                 paymentRequest.Items = lstpayment.ToArray();
                                 paymentRequest.EmailAddresss = emailAddresss;
                                 paymentRequest.UserIp = userIp;
@@ -1083,11 +1166,12 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
                                 paymentRequest.CardAlias = Alias;
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Number_" + MSISDN + "_PPLCode_" + PPLCode;
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Number_" + MSISDN + "_PPLCode_" + PPLCode + "_Auth";
                                 //paymentRequest.PaymentTransActionId = -1;
                                 //paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = BenefitedUID;
                                 paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                paymentRequest.rememberCard = true;
 
                                 //paymentRequest.CVV = "";
 
@@ -1095,14 +1179,14 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
 
 
-                                paymentresponse = paymentgateway.RegisterWithPayment(paymentRequest);
+                                paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
 
                                 //paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
                             }
 
                             else
                             {
-                                PaymentRequest paymentRequest = new PaymentRequest();
+                                AuthorizeRequest paymentRequest = new AuthorizeRequest();
                                 paymentRequest.Items = lstpayment.ToArray();
                                 paymentRequest.EmailAddresss = emailAddresss;
                                 paymentRequest.UserIp = userIp;
@@ -1110,7 +1194,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                                 paymentRequest.CardAlias = Alias;
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Number_" + MSISDN + "_PPLCode_" + PPLCode;
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Number_" + MSISDN + "_PPLCode_" + PPLCode + "_Auth";
                                 paymentRequest.PaymentTransActionId = -1;
                                 paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = BenefitedUID;
@@ -1121,7 +1205,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
 
 
-                                paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                                paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
                                 //paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", "", emailAddresss, userIp,  Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
                             }
                             //--------------------------------------------------------------------------
@@ -1219,7 +1303,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                             if (SaveCard)
                             {
-                                RegisterPaymentRequest paymentRequest = new RegisterPaymentRequest();
+                                AuthorizeRequest paymentRequest = new AuthorizeRequest();
                                 paymentRequest.Items = lstpayment.ToArray();
                                 paymentRequest.EmailAddresss = emailAddresss;
                                 paymentRequest.UserIp = userIp;
@@ -1227,14 +1311,14 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
                                 paymentRequest.CardAlias = Alias;
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + "Family_Number_" + MSISDN + "_" + Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_PPLCode_" + PPLCode; ;
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + "Family_Number_" + MSISDN + "_" + Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_PPLCode_" + PPLCode + "_Auth";
                                 //paymentRequest.PaymentTransActionId = -1;
                                 //paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = UserRegistration.AccountNumber;
                                 paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                                 //paymentRequest.CVV = "";
 
-                                paymentresponse = paymentgateway.RegisterWithPayment(paymentRequest);
+                                paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
 
 
                             }
@@ -1242,7 +1326,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             {
 
 
-                                PaymentRequest paymentRequest = new PaymentRequest();
+                                AuthorizeRequest paymentRequest = new AuthorizeRequest();
                                 paymentRequest.Items = lstpaymentForSubAccont.ToArray();
                                 paymentRequest.EmailAddresss = emailAddresss;
                                 paymentRequest.UserIp = userIp;
@@ -1250,7 +1334,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
                                 paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
-                                paymentRequest.COM = "Family_Number_" + MSISDN + "_" + Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_PPLCode_" + PPLCode; ;
+                                paymentRequest.COM = "Family_Number_" + MSISDN + "_" + Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_PPLCode_" + PPLCode + "_Auth";
                                 paymentRequest.PaymentTransActionId = -1;
                                 paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = CRMAccountNumber;
@@ -1259,7 +1343,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
 
 
-                                paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                                paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
                             }
                             //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
 
@@ -1530,27 +1614,44 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 //{
                                 //    comment = "ApplePay;" + servicepayment.PAYID;
                                 //}
-                                if (payment.StatusID == (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed)
+
+                                ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
+
+                                if (ODowngradeDetailsResponse.ID != null)
                                 {
-                                    ODowngradeDetailsResponse = CRMWrapper.GetDowngradeDetails(new GetDowngradeDetailsRequest() { MSISDN = MSISDN });
 
-                                    if (ODowngradeDetailsResponse.ID != null)
+                                    OCancelDowngradeResponse = CRMWrapper.CancelDowngrade(new CancelDowngradeRequest() { TransactionNumber = ODowngradeDetailsResponse.ID });
+
+
+                                }
+                                bool isvanity = false;
+
+                                var bookednumberdetails = servicepayment.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == servicepayment.MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+
+                                if (bookednumberdetails != null && bookednumberdetails.VanityLevelId > 0)
+                                    isvanity = true;
+                                ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(servicepayment.Amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = servicepayment.MSISDN, ReceiptNumber = servicepayment.PaymentTransactionId.ToString() });
+                                if (ExchangePricePlanRequest.ErrorCode == "0")
+                                {
+                                    UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                                    UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                    UpdateAuthorizeRequest.AuthID = servicepayment.PAYID;
+                                    UpdateAuthorizeRequest.Subscribername = null;
+                                    UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                                    UpdateAuthorizeRequest.Channel = null;
+                                    UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "PPLCode_" + PPLCode + "_Charge";
+                                    UpdateAuthorizeRequest.Ownertelno = null;
+                                    UpdateAuthorizeRequest.Ownertown = null;
+                                    UpdateAuthorizeRequest.Device = null;
+                                    UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                    UpdateAuthorizeRequest.IsSuccess = true;
+
+
+                                    UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+
+                                    if (UpdateAuthorizeResponse.response.IsSuccess)
                                     {
-
-                                        OCancelDowngradeResponse = CRMWrapper.CancelDowngrade(new CancelDowngradeRequest() { TransactionNumber = ODowngradeDetailsResponse.ID });
-
-
-                                    }
-                                    bool isvanity = false;
-
-                                    var bookednumberdetails = servicepayment.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == servicepayment.MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
-
-                                    if (bookednumberdetails != null && bookednumberdetails.VanityLevelId > 0)
-                                        isvanity = true;
-                                    ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(servicepayment.Amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = isvanity, PaymentMethod = 3, PhoneNo = servicepayment.MSISDN, ReceiptNumber = servicepayment.PaymentTransactionId.ToString() });
-                                    if (ExchangePricePlanRequest.ErrorCode == "0")
-                                    {
-
                                         servicepayment.UpdateStatusDate = DateTime.Now;
                                         servicepayment.Status = (int)status;
                                         servicepayment.IsConfirmed = true;
@@ -1559,23 +1660,34 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                                         db.SaveChanges();
                                         return true;
-
-                                    }
-                                    else
-                                    {
-
-
-                                        servicepayment.UpdateStatusDate = DateTime.Now;
-                                        servicepayment.Status = (int)status;
-                                        servicepayment.IsConfirmed = true;
-                                        servicepayment.IsServiceDelivered = false;
-                                        db.SaveChanges();
                                     }
                                 }
                                 else
                                 {
-                                    responseCode = -2;
-                                    return false;
+
+                                    UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                                    UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                    UpdateAuthorizeRequest.AuthID = servicepayment.PAYID;
+                                    UpdateAuthorizeRequest.Subscribername = null;
+                                    UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                                    UpdateAuthorizeRequest.Channel = null;
+                                    UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "PPLCode_" + PPLCode + "_Void";
+                                    UpdateAuthorizeRequest.Ownertelno = null;
+                                    UpdateAuthorizeRequest.Ownertown = null;
+                                    UpdateAuthorizeRequest.Device = null;
+                                    UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                    UpdateAuthorizeRequest.IsSuccess = false;
+
+
+                                    UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+
+
+                                    servicepayment.UpdateStatusDate = DateTime.Now;
+                                    servicepayment.Status = (int)status;
+                                    servicepayment.IsConfirmed = true;
+                                    servicepayment.IsServiceDelivered = false;
+                                    db.SaveChanges();
                                 }
                             }
                             else
@@ -1624,7 +1736,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             string emailAddresss = ClientContext.Instance["Email"];
             SubscribtionData subscribtionDetails = null;
-            PaymentClientResponse paymentresponse = new PaymentClientResponse();
+            AuthorizeClientResponse paymentresponse = new AuthorizeClientResponse();
             PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
             PaymentsManagement paymentsmanagement = new PaymentsManagement();
             if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
@@ -1691,7 +1803,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             {
                                 MainUaid = bookednumber.CRMAccountID;
                             }
-                            PaymentRequest paymentRequest = new PaymentRequest();
+                            AuthorizeRequest paymentRequest = new AuthorizeRequest();
                             paymentRequest.Apple_Header = new AppleHeader();
                             paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
                             paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
@@ -1708,17 +1820,17 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             paymentRequest.UserIp = userIp;
                             paymentRequest.UID = MainUaid;
                             paymentRequest.Channel = ChannelID;
-                            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                            paymentRequest.PaymentMethodID = eMethodID.AUTH_To_Capture;
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_MSISDN_" + MSISDN + "_PPLCode_" + PPLCode;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_MSISDN_" + MSISDN + "_PPLCode_" + PPLCode + "_Auth";
                             paymentRequest.IsOnlinePayment = false;
                             paymentRequest.Benefited_UID = BenefitedUID;
 
 
-                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
                             try
                             {
-                                if (paymentresponse.Status.ToLower() != "CAPTURED".ToLower() && paymentresponse.Status.ToLower() != "VALID".ToLower())
+                                if (paymentresponse.Status.ToLower() != "Authorised".ToLower())
                                 {
 
                                     if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
@@ -1848,7 +1960,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             }
 
                             //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
-                            PaymentRequest paymentRequest = new PaymentRequest();
+                            AuthorizeRequest paymentRequest = new AuthorizeRequest();
                             paymentRequest.Apple_Header = new AppleHeader();
                             paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
                             paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
@@ -1865,18 +1977,17 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             paymentRequest.UserIp = userIp;
                             paymentRequest.UID = UserRegistration.AccountNumber; // Father CrmAccount
                             paymentRequest.Channel = ChannelID;
-                            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Family_Number_" + MSISDN + "_PPLCode_" + PPLCode;
+                            paymentRequest.PaymentMethodID = eMethodID.AUTH_To_Capture;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.EXCHANGE_PRICE_PLAN.ToString() + "_Family_Number_" + MSISDN + "_PPLCode_" + PPLCode + "_Auth";
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
                             paymentRequest.Benefited_UID = CRMAccountNumber; // Sub Account CrmAccount 
                             paymentRequest.IsOnlinePayment = false;
 
-                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
                             try
                             {
-
-                                if (paymentresponse.Status.ToLower() != "CAPTURED".ToLower() && paymentresponse.Status.ToLower() != "VALID".ToLower())
+                                if (paymentresponse.Status.ToLower() != "Authorised".ToLower())
                                 {
 
                                     if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
@@ -3622,7 +3733,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                         decimal AmountWithVat = amount;
 
-                        PaymentClientResponse paymentresponse;
+                        AuthorizeClientResponse paymentresponse;
                         var paymentgateway = new PaymentGateWayAPIs();
 
                         var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.subscribBilling, ExtraDetails = MSISDN } };
@@ -3661,7 +3772,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 MainUaid = bookednumber.CRMAccountID;
                             }
 
-                            PaymentRequest paymentRequest = new PaymentRequest();
+                            AuthorizeRequest paymentRequest = new AuthorizeRequest();
                             paymentRequest.Items = lstpayment.ToArray();
                             paymentRequest.EmailAddresss = emailAddresss;
                             paymentRequest.UserIp = userIp;
@@ -3671,15 +3782,15 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                             if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                             else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "PPLCode_" + PPLCode;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "PPLCode_" + PPLCode + "_Auth";
                             paymentRequest.CardId = userCreditCard.CreditID;
                             paymentRequest.PaymentTransActionId = -1;
                             paymentRequest.IsOnlinePayment = false;
                             paymentRequest.Benefited_UID = BenefitedUID;
 
-                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
                             //-------------------------------------------------------------------------
-                            //paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
+
                             if (Convert.ToInt32(paymentresponse.Status) == -100)
                             {
                                 Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
@@ -3717,6 +3828,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 db.SaveChanges();
                                 if (Convert.ToInt32(paymentresponse.Status) == 9 || Convert.ToInt32(paymentresponse.Status) == 14 || paymentresponse.Status == "CAPTURED")
                                 {
+                                    string authid = paymentresponse.PAYID;
+                                    int AuthPaymentTransactionsId = paymentresponse.PaymentTransactionsId;
 
                                     string subscriptionType = null;
                                     string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
@@ -3731,23 +3844,47 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     {
                                         MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = MSISDN, PPLCode = PPLCode, IsVanity = true, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString() });
                                     }
-
-
                                     if (MigratePlanRequest.ErrorCode == "0")//  "0" Success reponce from nobil
                                     {
-                                        if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
+                                        UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                                        UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                        UpdateAuthorizeRequest.AuthID = authid;
+                                        UpdateAuthorizeRequest.Subscribername = null;
+                                        UpdateAuthorizeRequest.UserIp = userIp;
+                                        UpdateAuthorizeRequest.Channel = ChannelID;
+                                        UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "PPLCode_" + PPLCode + "_Charge";
+                                        UpdateAuthorizeRequest.Ownertelno = null;
+                                        UpdateAuthorizeRequest.Ownertown = null;
+                                        UpdateAuthorizeRequest.Device = null;
+                                        UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                        UpdateAuthorizeRequest.IsSuccess = true;
+
+
+                                        UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+
+                                        if (UpdateAuthorizeResponse.response.IsSuccess)
                                         {
+                                            if (UpdateserviceAndConfirmDelivery(AuthPaymentTransactionsId, db, (int)ServiceStatus.Success))
+                                            {
 
-                                            AbsherDetails.IsValid = false;
-                                            result = true;
-                                            db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
-                                            userCreditCard.IsDefultforRecurringPayment = true;
+                                                AbsherDetails.IsValid = false;
+                                                result = true;
+                                                db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
+                                                userCreditCard.IsDefultforRecurringPayment = true;
 
-                                            db.SaveChanges();
+                                                db.SaveChanges();
 
-                                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            return Result;
+                                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                return Result;
+                                            }
+                                            else
+                                            {
+                                                Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
+                                                return Result;
+                                            }
                                         }
+                                        //-----------we need to add roll bake methode then call paymnet to roll bake the paymnet 
                                         else
                                         {
                                             Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
@@ -3757,7 +3894,22 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     else
                                     {
 
+                                        UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
 
+                                        UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                        UpdateAuthorizeRequest.AuthID = authid;
+                                        UpdateAuthorizeRequest.Subscribername = null;
+                                        UpdateAuthorizeRequest.UserIp = userIp;
+                                        UpdateAuthorizeRequest.Channel = ChannelID;
+                                        UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "PPLCode_" + PPLCode + "_Void";
+                                        UpdateAuthorizeRequest.Ownertelno = null;
+                                        UpdateAuthorizeRequest.Ownertown = null;
+                                        UpdateAuthorizeRequest.Device = null;
+                                        UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                        UpdateAuthorizeRequest.IsSuccess = false;
+
+
+                                        UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
                                         HttpClientContext.Add("ResponseCode", "TechnicalError");
                                         Result.Response = (new ValidationMsg())[ResponseCode.MigrationFailed].Result;
                                         return Result;
@@ -3796,7 +3948,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 CRMAccountNumber = bookednumber.CRMAccountID;
                             }
                             //-----------------------need to call new api authorization--------------------------------------------
-                            PaymentRequest paymentRequest = new PaymentRequest();
+                            AuthorizeRequest paymentRequest = new AuthorizeRequest();
                             paymentRequest.Items = lstpaymentForSubAccont.ToArray();
                             paymentRequest.EmailAddresss = emailAddresss;
                             paymentRequest.UserIp = userIp;
@@ -3806,13 +3958,13 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                             if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                             else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_Family_Numbe_" + MSISDN + "_PPLCode_" + PPLCode;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_Family_Numbe_" + MSISDN + "_PPLCode_" + PPLCode + "_Auth";
                             paymentRequest.CardId = userCreditCard.CreditID;
                             paymentRequest.PaymentTransActionId = -1;
                             paymentRequest.IsOnlinePayment = false;
                             paymentRequest.Benefited_UID = CRMAccountNumber;
 
-                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
 
 
 
@@ -3854,6 +4006,8 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 db.SaveChanges();
                                 if (Convert.ToInt32(paymentresponse.Status) == 9)
                                 {
+                                    string authid = paymentresponse.PAYID;
+                                    int AuthPaymentTransactionsId = paymentresponse.PaymentTransactionsId;
                                     string subscriptionType = null;
                                     if (subscriptionType != null && subscriptionType == "Virgin_Postpaid_Basic_Voice_Digital_Cust")
                                     {
@@ -3867,29 +4021,69 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                     if (MigratePlanRequest.ErrorCode == "0")//  "0" Success reponce from nobil
                                     {
 
+                                        //----------need to call new api from paymnet capture //---------------------
+                                        UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
 
-                                        if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
+                                        UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                        UpdateAuthorizeRequest.AuthID = authid;
+                                        UpdateAuthorizeRequest.Subscribername = null;
+                                        UpdateAuthorizeRequest.UserIp = userIp;
+                                        UpdateAuthorizeRequest.Channel = ChannelID;
+                                        UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_Family_Numbe_" + MSISDN + "_PPLCode_" + PPLCode + "_Charge";
+                                        UpdateAuthorizeRequest.Ownertelno = null;
+                                        UpdateAuthorizeRequest.Ownertown = null;
+                                        UpdateAuthorizeRequest.Device = null;
+                                        UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                        UpdateAuthorizeRequest.IsSuccess = true;
+
+
+                                        UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+
+                                        if (UpdateAuthorizeResponse.response.IsSuccess)
                                         {
+                                            if (UpdateserviceAndConfirmDelivery(AuthPaymentTransactionsId, db, (int)ServiceStatus.Success))
+                                            {
 
 
-                                            result = true;
-                                            AbsherDetails.IsValid = false;
-                                            db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
-                                            userCreditCard.IsDefultforRecurringPayment = true;
-                                            db.SaveChanges();
-                                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            return Result;
+                                                result = true;
+                                                AbsherDetails.IsValid = false;
+                                                db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
+                                                userCreditCard.IsDefultforRecurringPayment = true;
+                                                db.SaveChanges();
+                                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                return Result;
+                                            }
+                                            else
+                                            {
+                                                Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
+                                                return Result;
+                                            }
                                         }
                                         else
                                         {
                                             Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
                                             return Result;
                                         }
-
                                     }
                                     else
                                     {
-                                        
+                                        UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                                        UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                        UpdateAuthorizeRequest.AuthID = authid;
+                                        UpdateAuthorizeRequest.Subscribername = null;
+                                        UpdateAuthorizeRequest.UserIp = userIp;
+                                        UpdateAuthorizeRequest.Channel = ChannelID;
+                                        UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_Family_Numbe_" + MSISDN + "_PPLCode_" + PPLCode + "_Void"; ;
+                                        UpdateAuthorizeRequest.Ownertelno = null;
+                                        UpdateAuthorizeRequest.Ownertown = null;
+                                        UpdateAuthorizeRequest.Device = null;
+                                        UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                        UpdateAuthorizeRequest.IsSuccess = false;
+
+
+                                        UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+
                                         Result.Response = (new ValidationMsg())[ResponseCode.MigrationFailed].Result;
                                         return Result;
                                     }
@@ -3946,7 +4140,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             string emailAddresss = ClientContext.Instance["Email"];
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             SubscribtionData subscribtionDetails = null;
-            PaymentClientResponse paymentresponse;
+            AuthorizeClientResponse paymentresponse;
             PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
             PaymentsManagement paymentsmanagement = new PaymentsManagement();
 
@@ -4032,7 +4226,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                             if (SaveCard)
                             {
-                                RegisterPaymentRequest paymentRequest = new RegisterPaymentRequest();
+                                AuthorizeRequest paymentRequest = new AuthorizeRequest();
                                 paymentRequest.Items = lstpayment.ToArray();
                                 paymentRequest.EmailAddresss = emailAddresss;
                                 paymentRequest.UserIp = userIp;
@@ -4040,11 +4234,12 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
                                 paymentRequest.CardAlias = Alias;
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_MSISDN_" + MSISDN + "_PPLCode_" + PPLCode;
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_MSISDN_" + MSISDN + "_PPLCode_" + PPLCode + "_Auth";
                                 //paymentRequest.PaymentTransActionId = -1;
                                 //paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = BenefitedUID;
                                 paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                paymentRequest.rememberCard = true;
 
                                 //paymentRequest.CVV = "";
 
@@ -4052,14 +4247,14 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
 
 
-                                paymentresponse = paymentgateway.RegisterWithPayment(paymentRequest);
+                                paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
 
                                 //paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
                             }
 
                             else
                             {
-                                PaymentRequest paymentRequest = new PaymentRequest();
+                                AuthorizeRequest paymentRequest = new AuthorizeRequest();
                                 paymentRequest.Items = lstpayment.ToArray();
                                 paymentRequest.EmailAddresss = emailAddresss;
                                 paymentRequest.UserIp = userIp;
@@ -4067,7 +4262,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                                 paymentRequest.CardAlias = Alias;
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_MSISDN_" + MSISDN + "_PPLCode_" + PPLCode;
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_MSISDN_" + MSISDN + "_PPLCode_" + PPLCode + "_Auth";
                                 paymentRequest.PaymentTransActionId = -1;
                                 paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = BenefitedUID;
@@ -4078,7 +4273,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
 
 
-                                paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                                paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
                                 //paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", "", emailAddresss, userIp,  Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
                             }
                             //--------------------------------------------------------------------------
@@ -4176,7 +4371,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                             if (SaveCard)
                             {
-                                RegisterPaymentRequest paymentRequest = new RegisterPaymentRequest();
+                                AuthorizeRequest paymentRequest = new AuthorizeRequest();
                                 paymentRequest.Items = lstpayment.ToArray();
                                 paymentRequest.EmailAddresss = emailAddresss;
                                 paymentRequest.UserIp = userIp;
@@ -4184,14 +4379,14 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
                                 paymentRequest.CardAlias = Alias;
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + "Family_Number_" + MSISDN + "_" + Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_PPLCode_" + PPLCode; ;
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + "Family_Number_" + MSISDN + "_" + Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_PPLCode_" + PPLCode + "_Auth";
                                 //paymentRequest.PaymentTransActionId = -1;
                                 //paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = UserRegistration.AccountNumber;
                                 paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                                 //paymentRequest.CVV = "";
 
-                                paymentresponse = paymentgateway.RegisterWithPayment(paymentRequest);
+                                paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
 
 
                             }
@@ -4199,7 +4394,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             {
 
 
-                                PaymentRequest paymentRequest = new PaymentRequest();
+                                AuthorizeRequest paymentRequest = new AuthorizeRequest();
                                 paymentRequest.Items = lstpaymentForSubAccont.ToArray();
                                 paymentRequest.EmailAddresss = emailAddresss;
                                 paymentRequest.UserIp = userIp;
@@ -4207,7 +4402,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
                                 paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
-                                paymentRequest.COM = "Family_Number_" + MSISDN + "_" + Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_PPLCode_" + PPLCode; ;
+                                paymentRequest.COM = "Family_Number_" + MSISDN + "_" + Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_PPLCode_" + PPLCode + "_Auth";
                                 paymentRequest.PaymentTransActionId = -1;
                                 paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = CRMAccountNumber;
@@ -4216,7 +4411,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
 
 
-                                paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                                paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
                             }
 
 
@@ -4440,18 +4635,36 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                 //{
                                 //    comment = "ApplePay;" + servicepayment.PAYID;
                                 //}
-                                if (payment.StatusID == (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed)
+
+                                string subscriptionType = null;
+                                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(servicepayment.MSISDN, out subscriptionType);
+
+                                if (subscriptionType != null && subscriptionType == "Virgin_Postpaid_Basic_Voice_Digital_Cust")
                                 {
-                                    string subscriptionType = null;
-                                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(servicepayment.MSISDN, out subscriptionType);
-
-                                    if (subscriptionType != null && subscriptionType == "Virgin_Postpaid_Basic_Voice_Digital_Cust")
+                                    MigrateResponse ExchangePricePlanRequest = new MigrateResponse();
+                                    ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(servicepayment.Amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = true, PaymentMethod = 3, PhoneNo = servicepayment.MSISDN, ReceiptNumber = servicepayment.PaymentTransactionId.ToString() });
+                                    if (ExchangePricePlanRequest.ErrorCode == "0")
                                     {
-                                        MigrateResponse ExchangePricePlanRequest = new MigrateResponse();
-                                        ExchangePricePlanRequest = CRMWrapper.ExchangePricePlan(new Core.CRMIntegration.ExchangePricePlanRequest() { PPLCode = PPLCode, AdvancedPaymentAmount = Convert.ToInt16(servicepayment.Amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), IsVanity = true, PaymentMethod = 3, PhoneNo = servicepayment.MSISDN, ReceiptNumber = servicepayment.PaymentTransactionId.ToString() });
-                                        if (ExchangePricePlanRequest.ErrorCode == "0")
-                                        {
 
+                                        UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                                        UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                        UpdateAuthorizeRequest.AuthID = servicepayment.PAYID;
+                                        UpdateAuthorizeRequest.Subscribername = null;
+                                        UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                                        UpdateAuthorizeRequest.Channel = null;
+                                        UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "PPLCode_" + PPLCode + "_Charge";
+                                        UpdateAuthorizeRequest.Ownertelno = null;
+                                        UpdateAuthorizeRequest.Ownertown = null;
+                                        UpdateAuthorizeRequest.Device = null;
+                                        UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                        UpdateAuthorizeRequest.IsSuccess = true;
+
+
+                                        UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+
+                                        if (UpdateAuthorizeResponse.response.IsSuccess)
+                                        {
                                             servicepayment.UpdateStatusDate = DateTime.Now;
                                             servicepayment.Status = (int)status;
                                             servicepayment.IsConfirmed = true;
@@ -4460,23 +4673,61 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                                             db.SaveChanges();
                                             return true;
-                                        }
-                                        else
-                                        {
-
-                                            servicepayment.UpdateStatusDate = DateTime.Now;
-                                            servicepayment.Status = (int)status;
-                                            servicepayment.IsConfirmed = true;
-                                            servicepayment.IsServiceDelivered = false;
-                                            db.SaveChanges();
                                         }
                                     }
                                     else
                                     {
-                                        MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = servicepayment.MSISDN, PPLCode = PPLCode, IsVanity = true, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(servicepayment.Amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = servicepayment.PaymentTransactionId.ToString() });
-                                        if (MigratePlanRequest.ErrorCode == "0")
-                                        {
 
+                                        UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                                        UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                        UpdateAuthorizeRequest.AuthID = servicepayment.PAYID;
+                                        UpdateAuthorizeRequest.Subscribername = null;
+                                        UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                                        UpdateAuthorizeRequest.Channel = null;
+                                        UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "PPLCode_" + PPLCode + "_Void";
+                                        UpdateAuthorizeRequest.Ownertelno = null;
+                                        UpdateAuthorizeRequest.Ownertown = null;
+                                        UpdateAuthorizeRequest.Device = null;
+                                        UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                        UpdateAuthorizeRequest.IsSuccess = false;
+
+
+                                        UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+
+
+                                        servicepayment.UpdateStatusDate = DateTime.Now;
+                                        servicepayment.Status = (int)status;
+                                        servicepayment.IsConfirmed = true;
+                                        servicepayment.IsServiceDelivered = false;
+                                        db.SaveChanges();
+                                    }
+                                }
+                                else
+                                {
+                                    MigratePlanRequest = CRMWrapper.MigratePreToPost(new Core.CRMIntegration.SecondaryMigrateRequest() { PhoneNo = servicepayment.MSISDN, PPLCode = PPLCode, IsVanity = true, AbshirOTP = AbshirOTP, AdvancedPaymentAmount = Convert.ToInt16(servicepayment.Amount), PricePlanDeposit = Convert.ToInt16(DepositAmount), PaymentMethod = 3, ReceiptNumber = servicepayment.PaymentTransactionId.ToString() });
+                                    if (MigratePlanRequest.ErrorCode == "0")
+                                    {
+
+                                        UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                                        UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                        UpdateAuthorizeRequest.AuthID = servicepayment.PAYID;
+                                        UpdateAuthorizeRequest.Subscribername = null;
+                                        UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                                        UpdateAuthorizeRequest.Channel = null;
+                                        UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "PPLCode_" + PPLCode + "_Void";
+                                        UpdateAuthorizeRequest.Ownertelno = null;
+                                        UpdateAuthorizeRequest.Ownertown = null;
+                                        UpdateAuthorizeRequest.Device = null;
+                                        UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                        UpdateAuthorizeRequest.IsSuccess = true;
+
+
+                                        UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+
+                                        if (UpdateAuthorizeResponse.response.IsSuccess)
+                                        {
                                             servicepayment.UpdateStatusDate = DateTime.Now;
                                             servicepayment.Status = (int)status;
                                             servicepayment.IsConfirmed = true;
@@ -4485,28 +4736,43 @@ namespace LP.WSC.Micro.PostPaidPlan.API
 
                                             db.SaveChanges();
                                             return true;
-
                                         }
-                                        else
-                                        {
-                                            servicepayment.UpdateStatusDate = DateTime.Now;
-                                            servicepayment.Status = (int)status;
-                                            servicepayment.IsConfirmed = true;
-                                            servicepayment.IsServiceDelivered = false;
-                                            db.SaveChanges();
-                                            return true;
 
-                                        }
+
+
+                                    }
+                                    else
+                                    {
+                                        UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                                        UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                        UpdateAuthorizeRequest.AuthID = servicepayment.PAYID;
+                                        UpdateAuthorizeRequest.Subscribername = null;
+                                        UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                                        UpdateAuthorizeRequest.Channel = null;
+                                        UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "PPLCode_" + PPLCode + "_Void";
+                                        UpdateAuthorizeRequest.Ownertelno = null;
+                                        UpdateAuthorizeRequest.Ownertown = null;
+                                        UpdateAuthorizeRequest.Device = null;
+                                        UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                        UpdateAuthorizeRequest.IsSuccess = false;
+
+
+                                        UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+
+                                        servicepayment.UpdateStatusDate = DateTime.Now;
+                                        servicepayment.Status = (int)status;
+                                        servicepayment.IsConfirmed = true;
+                                        servicepayment.IsServiceDelivered = false;
+                                        db.SaveChanges();
+                                        return true;
 
                                     }
 
+                                }
 
-                                }
-                                else
-                                {
-                                    responseCode = -2;
-                                    return false;
-                                }
+
+
 
                             }
                             else
@@ -4555,7 +4821,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
             MigrateResponse MigratePlanRequest = new MigrateResponse();
             string emailAddresss = ClientContext.Instance["Email"];
             SubscribtionData subscribtionDetails = null;
-            PaymentClientResponse paymentresponse = new PaymentClientResponse();
+            AuthorizeClientResponse paymentresponse = new AuthorizeClientResponse();
             PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
             PaymentsManagement paymentsmanagement = new PaymentsManagement();
             if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
@@ -4627,7 +4893,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             {
                                 MainUaid = bookednumber.CRMAccountID;
                             }
-                            PaymentRequest paymentRequest = new PaymentRequest();
+                            AuthorizeRequest paymentRequest = new AuthorizeRequest();
                             paymentRequest.Apple_Header = new AppleHeader();
                             paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
                             paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
@@ -4644,19 +4910,18 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             paymentRequest.UserIp = userIp;
                             paymentRequest.UID = MainUaid;
                             paymentRequest.Channel = ChannelID;
-                            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                            paymentRequest.PaymentMethodID = eMethodID.AUTH_To_Capture;
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_MSISDN_" + MSISDN + "_PPLCode_" + PPLCode;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_MSISDN_" + MSISDN + "_PPLCode_" + PPLCode + "_Auth";
                             paymentRequest.IsOnlinePayment = false;
                             paymentRequest.Benefited_UID = BenefitedUID;
 
 
-                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
                             try
                             {
-                                if (paymentresponse.Status.ToLower() != "CAPTURED".ToLower() && paymentresponse.Status.ToLower() != "VALID".ToLower())
+                                if (paymentresponse.Status.ToLower() != "Authorised".ToLower())
                                 {
-
                                     if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
                                     {
                                         Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
@@ -4770,7 +5035,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             }
 
 
-                            PaymentRequest paymentRequest = new PaymentRequest();
+                            AuthorizeRequest paymentRequest = new AuthorizeRequest();
                             paymentRequest.Apple_Header = new AppleHeader();
                             paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
                             paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
@@ -4787,29 +5052,22 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                             paymentRequest.UserIp = userIp;
                             paymentRequest.UID = UserRegistration.AccountNumber; // Father CrmAccount
                             paymentRequest.Channel = ChannelID;
-                            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_Family_Number_" + MSISDN + "_PPLCode_" + PPLCode;
+                            paymentRequest.PaymentMethodID = eMethodID.AUTH_To_Capture;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.subscribBilling.ToString() + "_Family_Number_" + MSISDN + "_PPLCode_" + PPLCode + "_Auth";
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
                             paymentRequest.Benefited_UID = CRMAccountNumber; // Sub Account CrmAccount 
                             paymentRequest.IsOnlinePayment = false;
 
-                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
                             try
                             {
-
-                                if (paymentresponse.Status.ToLower() != "CAPTURED".ToLower() && paymentresponse.Status.ToLower() != "VALID".ToLower())
+                                if (paymentresponse.Status.ToLower() != "Authorised".ToLower())
                                 {
 
                                     if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
                                     {
                                         Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
-                                        return Result;
-                                    }
-                                    else if ((paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == 5) || paymentresponse.Status.ToLower() == "paymenterror")
-                                    {
-                                        HttpClientContext.Add("ResponseCode", "PaymentFailure");
-                                        Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
                                         return Result;
                                     }
                                     else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
@@ -4824,6 +5082,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                         Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
                                         return Result;
                                     }
+
                                     else
                                     {
                                         HttpClientContext.Add("ResponseCode", "PaymentFailure");
@@ -4831,7 +5090,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                                         return Result;
                                     }
                                 }
-                            }
+                                }
                             catch (Exception ex)
                             {
                                 HttpClientContext.Add("ResponseCode", "PaymentFailure");

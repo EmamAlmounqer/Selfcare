@@ -142,10 +142,21 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
     {
         public bool IsSuccess { get; set; }
         public string Message { get; set; }
-       
+        public string OperatorTCN { get; set; }
 
     }
+    public class BaseResponse
+    {
+        public bool IsSuccess { get; set; }
+        public string Message { get; set; }
+    }
 
+    public class SubmitFraudSurveyFeedbackRequest
+    {
+        public string OperatorTCN { get; set; }
+        public string ServiceRating { get; set; }
+        public string ServiceFeedback { get; set; }
+    }
 
     public class InsertFraudRequest
     {

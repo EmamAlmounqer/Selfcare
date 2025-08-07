@@ -3579,8 +3579,27 @@ namespace LP.WSC.Core.General
 
         [Description("Internal server error")]
         [WSCEnumAttribute("-7439")]
-        InternalServerError
+        InternalServerError,
 
+        [Description("Reports not delivered to TCC")]
+        [WSCEnumAttribute("-7440")]
+        ReportsnotdeliveredtoTCC,
+
+        
+        [Description("Invalid Operator Tcn")]
+        [WSCEnumAttribute("-7441")]
+        InvalidOperatorTcn,
+
+        
+        [Description("No compliance record for reporter number")]
+        [WSCEnumAttribute("-7442")]
+        Nocompliancerecordforreporternumber,
+
+        
+
+        [Description("Error with submit feedback, please try again")]
+        [WSCEnumAttribute("-7443")]
+        Errorwithsubmitfeedback,
     }
 
 

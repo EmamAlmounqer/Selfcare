@@ -210,7 +210,7 @@ namespace LP.WSC.Micro.FraudManagement.API.v2
             {
                 ReportingChannel = 4;
             }
-            if (!ReportedMSISDN.StartsWith(COUNTRY_CODE) && !ReportedMSISDN.StartsWith("+") && ChannelID.ToLower() == "web" && !ReportedMSISDN.StartsWith("00"))
+            if (!ReportedMSISDN.StartsWith(COUNTRY_CODE) && !ReportedMSISDN.StartsWith("+") && /*ChannelID.ToLower() == "web" &&*/ !ReportedMSISDN.StartsWith("00"))
                 ReportedMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportedMSISDN);
             if (ReportedMSISDN.StartsWith("+"))
             {
@@ -277,7 +277,7 @@ namespace LP.WSC.Micro.FraudManagement.API.v2
 
             if (InsertFraud.IsSuccess == true)
             {
-
+                Results.OperatorTCN = InsertFraud.OperatorTCN;
 
                 if (ExistVerification != null)
                 {
@@ -301,9 +301,41 @@ namespace LP.WSC.Micro.FraudManagement.API.v2
 
         public booleanResult SubmitFraudSurveyFeedback(string ServiceRating, string ServiceFeedback, string OperatorTCN)
         {
+            SubmitFraudSurveyFeedbackRequest request = new SubmitFraudSurveyFeedbackRequest()
+            {
+                ServiceRating = ServiceRating,
+                ServiceFeedback = ServiceFeedback,
+                OperatorTCN = OperatorTCN
+            };
+
+            var fraudResponse = FraudmanagmentWrapper.SubmitFraudSurveyFeedback(request);
+            
             booleanResult Results = new booleanResult();
-            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return Results;
+            if (fraudResponse.Message == "Reports not delivered to TCC")
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.ReportsnotdeliveredtoTCC].Result;
+            }
+            else if (fraudResponse.Message == "Invalid Operator Tcn")
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.InvalidOperatorTcn].Result;
+
+            }
+            else if (fraudResponse.Message == "No compliance record for reporter number")
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.Nocompliancerecordforreporternumber].Result;
+
+            }
+            else if (fraudResponse.Message == "Error with submit feedback, please try again")
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.Errorwithsubmitfeedback].Result;
+
+            }
+            else 
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+
+                return Results;
 
         }
     }

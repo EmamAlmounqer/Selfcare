@@ -4706,7 +4706,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
                     outParam.Add("returnParam", returnParam);
-                    returnParam = opration.GetVanityDetails();
+                   // returnParam = opration.GetVanityDetails();
                     audit.NotifyOutputParameters(outParam, "", "GetVanityDetails");
                     return returnParam;
                 }

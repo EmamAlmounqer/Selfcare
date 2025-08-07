@@ -1767,72 +1767,72 @@ namespace LP.WSC.Micro.Activation.API
                                 }
                                 db.SaveChanges();
 
-                                #region Capturepayment
-                                if (!string.IsNullOrEmpty(PAYID))
-                                {
-                                    PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
-                                    UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+                                //#region Capturepayment
+                                //if (!string.IsNullOrEmpty(PAYID))
+                                //{
+                                //    PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+                                //    UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
 
-                                    UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
-                                    UpdateAuthorizeRequest.AuthID = PAYID;
-                                    UpdateAuthorizeRequest.Subscribername = null;
-                                    UpdateAuthorizeRequest.UserIp = "10.10.10.10";
-                                    UpdateAuthorizeRequest.Channel = null;
-                                    UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + BookedNumber.BookedNumber + "_Charge";
-                                    UpdateAuthorizeRequest.Ownertelno = null;
-                                    UpdateAuthorizeRequest.Ownertown = null;
-                                    UpdateAuthorizeRequest.Device = null;
-                                    UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
-                                    UpdateAuthorizeRequest.IsSuccess = true;
+                                //    UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                //    UpdateAuthorizeRequest.AuthID = PAYID;
+                                //    UpdateAuthorizeRequest.Subscribername = null;
+                                //    UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                                //    UpdateAuthorizeRequest.Channel = null;
+                                //    UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + BookedNumber.BookedNumber + "_Charge";
+                                //    UpdateAuthorizeRequest.Ownertelno = null;
+                                //    UpdateAuthorizeRequest.Ownertown = null;
+                                //    UpdateAuthorizeRequest.Device = null;
+                                //    UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                //    UpdateAuthorizeRequest.IsSuccess = true;
 
 
-                                    UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
-                                    var AuthPayment = db.ServicePayment.FirstOrDefault(x => x.PAYID == PAYID && x.RegId == regId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard));
-                                    if (UpdateAuthorizeResponse.response.IsSuccess)
-                                    {
-                                        var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.SuccessMessage);
-                                        var servicePayment = new ServicePayment
-                                        {
-                                            PaymentTransactionId = strData.PaymentTransactionsId,
-                                            ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
-                                            MSISDN = AuthPayment.MSISDN,
-                                            CreationDate = DateTime.Now,
-                                            RegId = regId,
-                                            PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
-                                            Amount = AuthPayment.Amount,
-                                            PAYID = PAYID,
-                                            OrderID = strData.OrderId,
-                                            IsConfirmed = true,
-                                            IsServiceDelivered = true,
-                                            PaymentStatus = (int)PaymentStatus.PaymentConfirmed,
-                                        };
-                                        db.ServicePayment.Add(servicePayment);
-                                        db.SaveChanges();
-                                        //service payment
-                                    }
-                                    else
-                                    {
-                                        var PaymentStatus = paymentgateway.CheckPaymentStatusV3((int)AuthPayment.PaymentTransactionId);
-                                        var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.ErrorMessage);
-                                        var servicePayment = new ServicePayment
-                                        {
-                                            PaymentTransactionId = strData.PaymentTransactionsId,
-                                            ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
-                                            MSISDN = AuthPayment.MSISDN,
-                                            CreationDate = DateTime.Now,
-                                            RegId = regId,
-                                            PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
-                                            Amount = AuthPayment.Amount,
-                                            PAYID = PAYID,
-                                            OrderID = strData.OrderId,
-                                            PaymentStatus = PaymentStatus.Status
-                                        };
-                                        db.ServicePayment.Add(servicePayment);
-                                        db.SaveChanges();
-                                        //add new table to retry capture
-                                    }
-                                }
-                                #endregion
+                                //    UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+                                //    var AuthPayment = db.ServicePayment.FirstOrDefault(x => x.PAYID == PAYID && x.RegId == regId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard));
+                                //    if (UpdateAuthorizeResponse.response.IsSuccess)
+                                //    {
+                                //        var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.SuccessMessage);
+                                //        var servicePayment = new ServicePayment
+                                //        {
+                                //            PaymentTransactionId = strData.PaymentTransactionsId,
+                                //            ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
+                                //            MSISDN = AuthPayment.MSISDN,
+                                //            CreationDate = DateTime.Now,
+                                //            RegId = regId,
+                                //            PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                                //            Amount = AuthPayment.Amount,
+                                //            PAYID = PAYID,
+                                //            OrderID = strData.OrderId,
+                                //            IsConfirmed = true,
+                                //            IsServiceDelivered = true,
+                                //            PaymentStatus = (int)PaymentStatus.PaymentConfirmed,
+                                //        };
+                                //        db.ServicePayment.Add(servicePayment);
+                                //        db.SaveChanges();
+                                //        //service payment
+                                //    }
+                                //    else
+                                //    {
+                                //        var PaymentStatus = paymentgateway.CheckPaymentStatusV3((int)AuthPayment.PaymentTransactionId);
+                                //        var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.ErrorMessage);
+                                //        var servicePayment = new ServicePayment
+                                //        {
+                                //            PaymentTransactionId = strData.PaymentTransactionsId,
+                                //            ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
+                                //            MSISDN = AuthPayment.MSISDN,
+                                //            CreationDate = DateTime.Now,
+                                //            RegId = regId,
+                                //            PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                                //            Amount = AuthPayment.Amount,
+                                //            PAYID = PAYID,
+                                //            OrderID = strData.OrderId,
+                                //            PaymentStatus = PaymentStatus.Status
+                                //        };
+                                //        db.ServicePayment.Add(servicePayment);
+                                //        db.SaveChanges();
+                                //        //add new table to retry capture
+                                //    }
+                                //}
+                                //#endregion
                             }
                         }
                         else

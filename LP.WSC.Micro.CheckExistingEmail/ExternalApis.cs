@@ -2018,9 +2018,14 @@ namespace LP.WSC.Micro.ExternalApis
                     //-------------------------------chargeAuthorizedAmount
                     try
                     {
-                        var AuthPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == number.RegId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding|| x.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard));
+                        var AuthPayment = db.ServicePayment.Where(x => x.RegId == number.RegId && x.PaymentStatus!= (int)Core.wsPaymentGateWay.PaymentStatus.Void && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding|| x.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard|| x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(x => x.ID).FirstOrDefault();
                         if (AuthPayment != null)
                         {
+                            var isforFamily = false;
+                            if(AuthPayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || AuthPayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)
+                            {
+                                isforFamily = true;
+                            }
                             UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
 
                             UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
@@ -2029,6 +2034,9 @@ namespace LP.WSC.Micro.ExternalApis
                             UpdateAuthorizeRequest.UserIp = "10.10.10.10";
                             UpdateAuthorizeRequest.Channel = null;
                             UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_Charge";
+                            if(isforFamily)
+                            UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString() + "_" + number.BookedNumber + "_Charge";
+                            
                             UpdateAuthorizeRequest.Ownertelno = null;
                             UpdateAuthorizeRequest.Ownertown = null;
                             UpdateAuthorizeRequest.Device = null;
@@ -2043,7 +2051,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 var servicePayment = new ServicePayment
                                 {
                                     PaymentTransactionId = strData.PaymentTransactionsId,
-                                    ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
+                                    ServiceId = isforFamily? (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment: (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
                                     MSISDN = AuthPayment.MSISDN,
                                     CreationDate = DateTime.Now,
                                     RegId = number.RegId,
@@ -2061,12 +2069,12 @@ namespace LP.WSC.Micro.ExternalApis
                             }
                             else
                             {
-
+                                var PaymentStatus = paymentGateWayAPIs.CheckPaymentStatusV3((int)AuthPayment.PaymentTransactionId);
                                 var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.ErrorMessage);
                                 var servicePayment = new ServicePayment
                                 {
                                     PaymentTransactionId = strData.PaymentTransactionsId,
-                                    ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
+                                    ServiceId = isforFamily ? (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment : (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
                                     MSISDN = AuthPayment.MSISDN,
                                     CreationDate = DateTime.Now,
                                     RegId = number.RegId,
@@ -2074,13 +2082,12 @@ namespace LP.WSC.Micro.ExternalApis
                                     Amount = AuthPayment.Amount,
                                     PAYID = AuthPayment.PAYID,
                                     OrderID = strData.OrderId,
-                                    PaymentStatus = (int)Core.wsPaymentGateWay.PaymentStatus.PaymentError
+                                    PaymentStatus = PaymentStatus.Status
                                 };
                                 db.ServicePayment.Add(servicePayment);
                                 db.SaveChanges();
 
                                 //-------------------------------chargeAuthorizedAmount
-
                             }
                         }
                     }
@@ -7193,7 +7200,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         }
 
-        public bool ReplaceNumberForMNP(string TempMSISDN, string MNPMSISDN, string Email, bool IsPortIn)
+      /*  public bool ReplaceNumberForMNP(string TempMSISDN, string MNPMSISDN, string Email, bool IsPortIn)
         {
 
             using (WSCEntities db = new WSCEntities())
@@ -7259,7 +7266,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
 
-        }
+        }*/
         public List<BookedNumber> GetMainUserBookedNumbers(string Email, out int result)
         {
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();

@@ -99,6 +99,47 @@ namespace LP.WSC.Micro.FraudManagement.API.v2
             return oInsertFraudResponse;
         }
 
+
+        public static BaseResponse SubmitFraudSurveyFeedback(SubmitFraudSurveyFeedbackRequest Surveyrequest)
+        {
+            BaseResponse FraudResponse = new BaseResponse();
+            booleanResult Results = new booleanResult();
+            HttpClient client = new HttpClient(new FMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "FraudManagementService/SubmitFraudSurveyFeedback");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(Surveyrequest);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    FraudResponse = JsonConvert.DeserializeObject<BaseResponse>(result);
+                    if (!FraudResponse.IsSuccess) 
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("FM-SubmitFraudSurveyFeedback", "StatusCode: " + response.StatusCode + "Message :" + FraudResponse.Message);
+                    }
+                }
+                else
+                {
+
+                    LP.WSC.Core.Logs.Logs.IntegrationError("FM-SubmitFraudSurveyFeedback", "StatusCode: " + response.StatusCode);
+                }
+
+            }
+            catch (Exception ex)
+            {
+
+                LP.WSC.Core.Logs.Logs.IntegrationError("FM-InsertFraud", "ex: " + ex);
+            }
+            return FraudResponse;
+        }
+
         public class FMHandler : HttpClientHandler
         {
             protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
