@@ -20,6 +20,7 @@ using Newtonsoft.Json;
 using System.Net;
 using System.Text;
 using RestSharp;
+using System.Security.Cryptography;
 
 namespace LP.WSC.Micro.Customer.API
 {
@@ -29,10 +30,7 @@ namespace LP.WSC.Micro.Customer.API
         private decimal MGMInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"]);
         private decimal RecurringInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["RecurringInitialValue"]);
         private List<string> productcategoryfor5G = (System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"]).ToStringList() ?? null;
-        //private List<string> TWTEligibleProductsCode = (System.Configuration.ConfigurationManager.AppSettings["TWTEligibleProductsCode"]).ToStringList() ?? null;
-        //private string TWTUserNameAndPassword = System.Configuration.ConfigurationManager.AppSettings["TWTUserNameAndPassword"] ?? "";
-        //private string TWTeligibilityService = System.Configuration.ConfigurationManager.AppSettings["TWTeligibilityServiceURL"] ?? "";
-
+        private string CasServiceBaseURL = (System.Configuration.ConfigurationManager.AppSettings["CasServiceBaseURL"]);
         public void SaveVATDetails(string companyName, string companyAddress, string taxRegistrationNumber, int regId, out ResponseCode responseCode)
         {
 
@@ -236,8 +234,6 @@ namespace LP.WSC.Micro.Customer.API
                                 numberwithfamilyDetails.Token = null;
                             }
                         }
-                        //if (TWTEligibleProductsCode.Contains(number.ProductCode))
-                        //    numberwithfamilyDetails.IsEligibleForTWT = GetTWTeligibility(number.BookedNumber);
 
                         numberwithfamilyDetails.Status = GetStatus(number);
                         Numbers.Add(numberwithfamilyDetails);
@@ -508,34 +504,32 @@ namespace LP.WSC.Micro.Customer.API
             return ViewPUKcode;
         }
 
-        //public bool GetTWTeligibility(string msisdn)
-        //{
-        //    var client = new RestClient(string.Format(TWTeligibilityService, msisdn));
-        //    var request = new RestRequest(Method.POST);
-        //    request.AddHeader("Content-Type", "application/json");
-        //    request.AddHeader("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(TWTUserNameAndPassword)));
-        //    IRestResponse response = client.Execute(request);
-        //    if (response.StatusCode == HttpStatusCode.OK)
-        //    {
-        //        var statusCode = JsonConvert.DeserializeObject<dynamic>(response.Content).statusCode;
-        //        if (statusCode == 0)
-        //        {
-        //            Core.Logs.Logs.IntegrationError("GetTWTeligibility", "TWT Response: " + response.Content);
-        //            return JsonConvert.DeserializeObject<dynamic>(response.Content).eligibleForGame;
-        //        }
-        //        else
-        //        {
-        //            Core.Logs.Logs.IntegrationError("GetTWTeligibility", "TWT Response: " + response.Content);
-        //            return false;
-        //        }
-        //    }
-        //    else
-        //    {
-        //        Core.Logs.Logs.IntegrationError("GetTWTeligibility", "TWT Response: " + response.Content);
-        //        return false;
-        //    }
+        public LinesByCustomerIdResponse LinesByCustomerId(string MSISDN)
+        {
+            LinesByCustomerIdResponse linesByCustomerIdResponse = new LinesByCustomerIdResponse();
+            var client = new RestClient($"{CasServiceBaseURL}api/customer/msisdns/byMSISDN/{MSISDN}");
+            var request = new RestRequest(Method.GET);
+            request.AddHeader("Content-Type", "application/json");
+            IRestResponse response = client.Execute(request);
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                var cASMsisdnsResponse = JsonConvert.DeserializeObject<CASMsisdnsResponse>(response.Content);
+                linesByCustomerIdResponse.msisdns = cASMsisdnsResponse.msisdns.Select(x => new LinesDetails
+                {
+                    brandId = x.brandId,
+                    msisdn = x.msisdn,
+                    isPrepaid = x.isPrepaid
+                }).ToList();
 
-        //}
+                linesByCustomerIdResponse.maxNumberOfMSISDNs = cASMsisdnsResponse.maxNumberOfMSISDNs;
+                linesByCustomerIdResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                linesByCustomerIdResponse.Response = (new ValidationMsg())[ResponseCode.ThisMSISDNDoesnNotExist].Result;
+            }
+            return linesByCustomerIdResponse;
+        }
 
     }
 }

@@ -350,4 +350,48 @@ namespace LP.WSC.Micro.DataContract.Customer
         [DataMember]
         public string NewProductCode { get; set; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class LinesByCustomerIdResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<LinesDetails> msisdns { get; set; }
+        [DataMember]
+        public int maxNumberOfMSISDNs { get; set; }
+        
+    }
+
+    [Serializable]
+    [DataContract]
+    public class LinesDetails
+    {
+        [DataMember]
+        public string msisdn { get; set; }
+
+        [DataMember]
+        public int isPrepaid { get; set; }
+
+        [DataMember]
+        public int brandId { get; set; }
+    }
+   
+    
+    public class CASMsisdnsResponse
+    {
+        public List<msisdns> msisdns { get; set; }
+        public int maxNumberOfMSISDNs { get; set; }
+    }
+
+    public class msisdns
+    {
+        
+        public string msisdn { get; set; }
+
+        
+        public int isPrepaid { get; set; }
+
+        
+        public int brandId { get; set; }
+    }
 }

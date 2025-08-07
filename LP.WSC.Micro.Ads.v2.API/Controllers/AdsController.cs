@@ -102,10 +102,10 @@ namespace LP.WSC.Micro.Ads.v2.API.Controllers
         #endregion
         [HttpGet]
         [Route("Available")]
-        public GetListOfAdSResponse GetAds(string MSISDN, bool CheckTWT = false)
+        public GetListOfAdSResponse GetAds(string MSISDN, bool CheckTWT = false, bool IsEligibleForMviva = false)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN },{ "CheckTWT", CheckTWT },{ "IsEligibleForMviva", IsEligibleForMviva } };
             GetListOfAdSResponse returnParam = new GetListOfAdSResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -114,7 +114,7 @@ namespace LP.WSC.Micro.Ads.v2.API.Controllers
                 {
                     using (AdsOperation adsOperation = new AdsOperation())
                     {
-                        returnParam = adsOperation.GetAds(MSISDN, CheckTWT);
+                        returnParam = adsOperation.GetAds(MSISDN, CheckTWT, IsEligibleForMviva);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "AvailableAds");
                     }

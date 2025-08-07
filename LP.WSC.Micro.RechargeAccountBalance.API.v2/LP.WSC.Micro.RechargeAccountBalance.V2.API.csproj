@@ -68,7 +68,6 @@
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\Downloads\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
-
       <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
@@ -306,10 +305,6 @@
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
-      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
-      <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.RechargeAccountBalance\LP.WSC.Micro.DataContract.RechargeAccountBalance.csproj">
       <Project>{c2a86888-c539-4ff1-a188-6312975096db}</Project>

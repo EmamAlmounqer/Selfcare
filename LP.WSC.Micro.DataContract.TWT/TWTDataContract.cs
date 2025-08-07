@@ -24,8 +24,14 @@ namespace LP.WSC.Micro.DataContract.TWT
         public int statusCode { get; set; }
         public string description { get; set; }
         public string webviewUrl { get; set; }
-        public string transactionID { get; set; }
-        public string transactionTimestamp { get; set; }
+    }
+
+    [DataContract]
+    [Serializable]
+    public class GetTWTeligibilityResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool isEligible { get; set; }
     }
 
     [DataContract]

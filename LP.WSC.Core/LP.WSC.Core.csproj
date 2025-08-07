@@ -113,7 +113,7 @@
       <HintPath>..\External\Dlls\Facebook.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Core">
-      <HintPath>..\..\..\..\..\pam_lp_4\Downloads\Dlls\Genesyslab.Core.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Core.dll</HintPath>
     </Reference>
     <Reference Include="Gma.QrCodeNet.Encoding, Version=0.4.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\QrCode.Net.0.4.0.0\lib\net45\Gma.QrCodeNet.Encoding.dll</HintPath>
@@ -234,6 +234,8 @@
     <Compile Include="NotificationIntegration\NotificationWrapper.cs" />
     <Compile Include="PACIIntegration\PACIContract.cs" />
     <Compile Include="PACIIntegration\PACIWrapper.cs" />
+    <Compile Include="PelatroIntergration\PelatroContract.cs" />
+    <Compile Include="PelatroIntergration\PelatroWrapper.cs" />
     <Compile Include="PlanServices\PlanServices.cs" />
     <Compile Include="POPlanServices\POPlanServices.cs" />
     <Compile Include="POPlanServices\POPlanServicesDataContract.cs" />

@@ -3244,7 +3244,13 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7355")]
         AbsherUNMATCHED,
 
+        [Description("No offers available for this customer.")]
+        [WSCEnumAttribute("-7356")]
+        NoOffersAvailableForThisCustomer,
 
+        [Description("This MSISDN doesn’t exist")]
+        [WSCEnumAttribute("-7357")]
+        ThisMSISDNDoesnNotExist,
 
     }
 

@@ -263,42 +263,6 @@ warning 6002: The table/view 'DWHStagingData.dbo.CallZones' does not have a prim
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'DWHStagingData.dbo.lastDaysPadsDeatils' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="lastDaysPadsDeatils">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="internalreferenceid" />
-          </Key>
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="calltype" Type="int" />
-          <Property Name="timestamp" Type="datetime" />
-          <Property Name="localtimestamp" Type="datetime" />
-          <Property Name="timezoneid" Type="nvarchar" MaxLength="50" />
-          <Property Name="ano" Type="nvarchar" MaxLength="20" />
-          <Property Name="imsi" Type="nvarchar" MaxLength="20" />
-          <Property Name="serviceid" Type="int" />
-          <Property Name="duration" Type="int" />
-          <Property Name="usedquota" Type="bigint" />
-          <Property Name="quotaunit" Type="int" />
-          <Property Name="amount" Type="decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="nvarchar" MaxLength="10" />
-          <Property Name="orig_zone" Type="nvarchar" MaxLength="50" />
-          <Property Name="tariff" Type="nvarchar" MaxLength="50" />
-          <Property Name="sgsnaddress" Type="nvarchar" MaxLength="50" />
-          <Property Name="mobilecountrycode" Type="int" />
-          <Property Name="mobilenetworkcode" Type="int" />
-          <Property Name="locationareacode" Type="int" />
-          <Property Name="cellidentity" Type="int" />
-          <Property Name="deviation_keys" Type="nvarchar" MaxLength="50" />
-          <Property Name="additional_info" Type="nvarchar" MaxLength="200" />
-          <Property Name="additionalinfo2" Type="nvarchar" MaxLength="200" />
-          <Property Name="additionalinfo3" Type="nvarchar" MaxLength="200" />
-          <Property Name="internalreferenceid" Type="nvarchar" MaxLength="100" Nullable="false" />
-          <Property Name="CallZone" Type="int" />
-          <Property Name="usedcounterdetails" Type="varchar" MaxLength="200" />
-          <Property Name="taxamount" Type="decimal" Precision="18" Scale="3" />
-          <Property Name="accountnum" Type="nvarchar" MaxLength="30" />
-          <Property Name="countertypename" Type="varchar" MaxLength="1000" />
-        </EntityType>
         <EntityType Name="pads_details">
           <Key>
             <PropertyRef Name="ID" />
@@ -594,40 +558,6 @@ warning 6002: The table/view 'DWHStagingData.dbo.simbox' does not have a primary
     [CallZones].[Zone] AS [Zone]
     FROM [dbo].[CallZones] AS [CallZones]</DefiningQuery>
           </EntitySet>
-          <EntitySet Name="lastDaysPadsDeatils" EntityType="Self.lastDaysPadsDeatils" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [lastDaysPadsDeatils].[ID] AS [ID], 
-    [lastDaysPadsDeatils].[calltype] AS [calltype], 
-    [lastDaysPadsDeatils].[timestamp] AS [timestamp], 
-    [lastDaysPadsDeatils].[localtimestamp] AS [localtimestamp], 
-    [lastDaysPadsDeatils].[timezoneid] AS [timezoneid], 
-    [lastDaysPadsDeatils].[ano] AS [ano], 
-    [lastDaysPadsDeatils].[imsi] AS [imsi], 
-    [lastDaysPadsDeatils].[serviceid] AS [serviceid], 
-    [lastDaysPadsDeatils].[duration] AS [duration], 
-    [lastDaysPadsDeatils].[usedquota] AS [usedquota], 
-    [lastDaysPadsDeatils].[quotaunit] AS [quotaunit], 
-    [lastDaysPadsDeatils].[amount] AS [amount], 
-    [lastDaysPadsDeatils].[currency] AS [currency], 
-    [lastDaysPadsDeatils].[orig_zone] AS [orig_zone], 
-    [lastDaysPadsDeatils].[tariff] AS [tariff], 
-    [lastDaysPadsDeatils].[sgsnaddress] AS [sgsnaddress], 
-    [lastDaysPadsDeatils].[mobilecountrycode] AS [mobilecountrycode], 
-    [lastDaysPadsDeatils].[mobilenetworkcode] AS [mobilenetworkcode], 
-    [lastDaysPadsDeatils].[locationareacode] AS [locationareacode], 
-    [lastDaysPadsDeatils].[cellidentity] AS [cellidentity], 
-    [lastDaysPadsDeatils].[deviation_keys] AS [deviation_keys], 
-    [lastDaysPadsDeatils].[additional_info] AS [additional_info], 
-    [lastDaysPadsDeatils].[additionalinfo2] AS [additionalinfo2], 
-    [lastDaysPadsDeatils].[additionalinfo3] AS [additionalinfo3], 
-    [lastDaysPadsDeatils].[internalreferenceid] AS [internalreferenceid], 
-    [lastDaysPadsDeatils].[CallZone] AS [CallZone], 
-    [lastDaysPadsDeatils].[usedcounterdetails] AS [usedcounterdetails], 
-    [lastDaysPadsDeatils].[taxamount] AS [taxamount], 
-    [lastDaysPadsDeatils].[accountnum] AS [accountnum], 
-    [lastDaysPadsDeatils].[countertypename] AS [countertypename]
-    FROM [dbo].[lastDaysPadsDeatils] AS [lastDaysPadsDeatils]</DefiningQuery>
-          </EntitySet>
           <EntitySet Name="simbox" EntityType="Self.simbox" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [simbox].[msisdn] AS [msisdn], 
@@ -787,8 +717,6 @@ warning 6002: The table/view 'DWHStagingData.dbo.simbox' does not have a primary
             <Parameter Name="fromDate" Mode="In" Type="DateTime" />
             <Parameter Name="toDate" Mode="In" Type="DateTime" />
           </FunctionImport>
-          <EntitySet Name="C_adjustment_details_old1_" EntityType="DWHStagingDataModel.C_adjustment_details_old1_" />
-          <EntitySet Name="C_dbo___adjustment_details_old_" EntityType="DWHStagingDataModel.C_dbo___adjustment_details_old_" />
           <EntitySet Name="adjustment_details" EntityType="DWHStagingDataModel.adjustment_details" />
           <EntitySet Name="call_details" EntityType="DWHStagingDataModel.call_details" />
           <EntitySet Name="call_details_Freindi" EntityType="DWHStagingDataModel.call_details_Freindi" />
@@ -805,7 +733,6 @@ warning 6002: The table/view 'DWHStagingData.dbo.simbox' does not have a primary
           <EntitySet Name="sms_details" EntityType="DWHStagingDataModel.sms_details" />
           <EntitySet Name="SMSIndex" EntityType="DWHStagingDataModel.SMSIndex" />
           <EntitySet Name="CallZones" EntityType="DWHStagingDataModel.CallZones" />
-          <EntitySet Name="lastDaysPadsDeatils" EntityType="DWHStagingDataModel.lastDaysPadsDeatils" />
           <EntitySet Name="simbox" EntityType="DWHStagingDataModel.simbox" />
           <FunctionImport Name="GetNumberChangeHistory" IsComposable="true" ReturnType="Collection(String)">
             <Parameter Name="msisdn" Mode="In" Type="String" />
@@ -1217,44 +1144,6 @@ warning 6002: The table/view 'DWHStagingData.dbo.simbox' does not have a primary
           <Property Type="String" Name="accountnum" Nullable="true" MaxLength="30" />
           <Property Type="String" Name="countertypename" Nullable="true" MaxLength="100" />
         </ComplexType>
-        <EntityType Name="C_adjustment_details_old1_">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="adjustmenttype" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="adjustment_reason" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="reasonproductname" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="additional_info" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="admin_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="accessmethod" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="vouchertype" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="serialno" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="msisdn" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="C_dbo___adjustment_details_old_">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="adjustmenttype" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="adjustment_reason" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="reasonproductname" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="additional_info" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="admin_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="accessmethod" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="vouchertype" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="serialno" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="msisdn" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="adjustment_details">
           <Key>
             <PropertyRef Name="ID" />
@@ -1613,42 +1502,6 @@ warning 6002: The table/view 'DWHStagingData.dbo.simbox' does not have a primary
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" />
           <Property Name="Zone" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="lastDaysPadsDeatils">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="internalreferenceid" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="calltype" Type="Int32" />
-          <Property Name="timestamp" Type="DateTime" Precision="3" />
-          <Property Name="localtimestamp" Type="DateTime" Precision="3" />
-          <Property Name="timezoneid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ano" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="imsi" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="serviceid" Type="Int32" />
-          <Property Name="duration" Type="Int32" />
-          <Property Name="usedquota" Type="Int64" />
-          <Property Name="quotaunit" Type="Int32" />
-          <Property Name="amount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="currency" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="orig_zone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="tariff" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="sgsnaddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="mobilecountrycode" Type="Int32" />
-          <Property Name="mobilenetworkcode" Type="Int32" />
-          <Property Name="locationareacode" Type="Int32" />
-          <Property Name="cellidentity" Type="Int32" />
-          <Property Name="deviation_keys" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="additional_info" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="additionalinfo2" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="additionalinfo3" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="internalreferenceid" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="CallZone" Type="Int32" />
-          <Property Name="usedcounterdetails" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="taxamount" Type="Decimal" Precision="18" Scale="3" />
-          <Property Name="accountnum" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
-          <Property Name="countertypename" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="simbox">
           <Key>
@@ -2466,42 +2319,6 @@ warning 6002: The table/view 'DWHStagingData.dbo.simbox' does not have a primary
               <MappingFragment StoreEntitySet="CallZones">
                 <ScalarProperty Name="Zone" ColumnName="Zone" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="lastDaysPadsDeatils">
-            <EntityTypeMapping TypeName="DWHStagingDataModel.lastDaysPadsDeatils">
-              <MappingFragment StoreEntitySet="lastDaysPadsDeatils">
-                <ScalarProperty Name="countertypename" ColumnName="countertypename" />
-                <ScalarProperty Name="accountnum" ColumnName="accountnum" />
-                <ScalarProperty Name="taxamount" ColumnName="taxamount" />
-                <ScalarProperty Name="usedcounterdetails" ColumnName="usedcounterdetails" />
-                <ScalarProperty Name="CallZone" ColumnName="CallZone" />
-                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
-                <ScalarProperty Name="additionalinfo3" ColumnName="additionalinfo3" />
-                <ScalarProperty Name="additionalinfo2" ColumnName="additionalinfo2" />
-                <ScalarProperty Name="additional_info" ColumnName="additional_info" />
-                <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
-                <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
-                <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
-                <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
-                <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
-                <ScalarProperty Name="sgsnaddress" ColumnName="sgsnaddress" />
-                <ScalarProperty Name="tariff" ColumnName="tariff" />
-                <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
-                <ScalarProperty Name="currency" ColumnName="currency" />
-                <ScalarProperty Name="amount" ColumnName="amount" />
-                <ScalarProperty Name="quotaunit" ColumnName="quotaunit" />
-                <ScalarProperty Name="usedquota" ColumnName="usedquota" />
-                <ScalarProperty Name="duration" ColumnName="duration" />
-                <ScalarProperty Name="serviceid" ColumnName="serviceid" />
-                <ScalarProperty Name="imsi" ColumnName="imsi" />
-                <ScalarProperty Name="ano" ColumnName="ano" />
-                <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
-                <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
-                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
-                <ScalarProperty Name="calltype" ColumnName="calltype" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -27,8 +27,7 @@ namespace LP.WSC.DataAccess
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<C_adjustment_details_old1_> C_adjustment_details_old1_ { get; set; }
-        public virtual DbSet<C_dbo___adjustment_details_old_> C_dbo___adjustment_details_old_ { get; set; }
+       
         public virtual DbSet<adjustment_details> adjustment_details { get; set; }
         public virtual DbSet<call_details> call_details { get; set; }
         public virtual DbSet<call_details_Freindi> call_details_Freindi { get; set; }

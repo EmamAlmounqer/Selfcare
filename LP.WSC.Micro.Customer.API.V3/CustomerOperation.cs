@@ -327,5 +327,21 @@ namespace LP.WSC.Micro.Customer.API
             return response;
         }
 
+        public LinesByCustomerIdResponse LinesByCustomerId(string MSISDN)
+        {
+            LinesByCustomerIdResponse Response = new LinesByCustomerIdResponse();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Customer _customerObj = new Customer();
+                Response = _customerObj.LinesByCustomerId(MSISDN);
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
     }
 }

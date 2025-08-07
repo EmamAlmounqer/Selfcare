@@ -18,7 +18,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
 
 
-        public availablePacksResponse AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort)
+        public availablePacksResponse AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort, bool IsEligibleForMviva)
         {
             availablePacksResponse Response = new availablePacksResponse();
             string Email = null;
@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             }
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response.Packs = getPlansObj.AvailablePacks(MSISDN, producCodes, ServiceTypes, packType, filter, sort, regId, out responseCode);
+            Response.Packs = getPlansObj.AvailablePacks(MSISDN, producCodes, ServiceTypes, packType, filter, sort, regId, IsEligibleForMviva, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;

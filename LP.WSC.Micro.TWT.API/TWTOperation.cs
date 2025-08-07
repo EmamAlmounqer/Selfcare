@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.TWT.API
 
         private static string TWTUserNameAndPassword = ConfigurationManager.AppSettings["TWTUserNameAndPassword"];
 
-        
+
         public GetWPUrlResponse GetTWTWebUrl(string msisdn)
         {
             GetWPUrlResponse oGetWPUrlResponse = new GetWPUrlResponse();
@@ -53,7 +53,7 @@ namespace LP.WSC.Micro.TWT.API
                     transactionTimestamp = GetTimestamp(DateTime.Now),
                     language = language
                 };
-                var client = new RestClient($"{_baseAddress}");
+                var client = new RestClient($"{_baseAddress}/api/v1/twt/getWPUrl");
                 var request = new RestRequest(Method.POST);
                 request.AddHeader("Content-Type", "application/json");
                 request.AddHeader("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(TWTUserNameAndPassword)));
@@ -63,7 +63,7 @@ namespace LP.WSC.Micro.TWT.API
                 if (response.StatusCode == HttpStatusCode.OK)
                 {
                     var statusCode = JsonConvert.DeserializeObject<dynamic>(response.Content).statusCode;
-                    if(statusCode == 0)
+                    if (statusCode == 0)
                     {
                         oGetWPUrlResponse.webviewUrl = JsonConvert.DeserializeObject<dynamic>(response.Content).webviewUrl;
                         oGetWPUrlResponse.Response = new ValidationMsg()[ResponseCode.Success].Result;
@@ -98,7 +98,7 @@ namespace LP.WSC.Micro.TWT.API
                     return oGetWPUrlResponse;
                 }
 
-                string language= !string.IsNullOrEmpty(ClientContext.Instance["Virgin-Lang"]) ? ClientContext.Instance["Virgin-Lang"] : "en";
+                string language = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
                 GetWPUrlRequest oGetWPUrlRequest = new GetWPUrlRequest()
                 {
                     msisdn = msisdn,

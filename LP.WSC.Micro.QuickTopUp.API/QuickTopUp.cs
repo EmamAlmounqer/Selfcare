@@ -56,7 +56,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 int NumberDetails = NobillCustomerDetails.GetSubscribtionData(data.Number, out subscribtionDetails);
                 if (NumberDetails == 0)
                 {
-                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
+                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                     {
                         responseCode = 28;
                         reCodee = 28;
@@ -331,7 +331,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 int NumberDetails = NobillCustomerDetails.GetSubscribtionData(data.Number, out subscribtionDetails);
                 if (NumberDetails == 0)
                 {
-                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
+                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                     {
                         responseCode = 28;
                         return paymentonetimeresults;
@@ -578,7 +578,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 int NumberDetails = NobillCustomerDetails.GetSubscribtionData(data.Number, out subscribtionDetails);
                 if (NumberDetails == 0)
                 {
-                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
+                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                     {
                         responseCode = 28;
                         _BalanceData = new List<BalanceData>();
@@ -856,7 +856,10 @@ namespace LP.WSC.Micro.QuickTopUp.API
 
                                 if (!payment.IsServiceDelivered)
                                 {
-                                    ModifyCustomerStatus(payment.MSISDN);
+                                    //-------------------- modify from Qadri at 2025/06/29 for oman not needed
+                                    //ModifyCustomerStatus(payment.MSISDN);
+                                    //-------------------- modify from Qadri at 2025/06/29 for oman not needed
+
                                     responseCode = CreditManagementAPIs.AccountAdjustment(payment.MSISDN, Convert.ToDecimal(payment.Amount),/* orderID/**/Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                     if (responseCode == 0 || responseCode == 15)
                                     {
@@ -891,7 +894,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                                         try
                                         {
                                             if (onetimerechargebycardlog != null)
-                                        onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
+                                                onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
                                         }
                                         catch
                                         {
@@ -1028,25 +1031,63 @@ namespace LP.WSC.Micro.QuickTopUp.API
             }
             return RemainingBalanceValue;
         }
-        public bool ModifyCustomerStatus(string MSISDN)
+        public booleanResult ModifySubscription(string MSISDN, string PropertyName, string PropertyValue)
+        {
+            booleanResult Response = new booleanResult();
+            try
+            {
+
+                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                {
+                    if (MSISDN != null && !string.IsNullOrEmpty(MSISDN))
+                    {
+                        if (!MSISDN.StartsWith(COUNTRY_CODE))
+                        {
+                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                        }
+                        SubscribtionData subscribtionDetails = null;
+                        int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                        if (NobillResult == 0)
+                        {
+                            if (subscribtionDetails.status == NobillCommunicator.VMNobillAPIs.status.activeForzen)
+                            {
+
+                                int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.status, SubscibtionPropertyValue.Cooling);
+                                if (result == 0)
+                                {
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Response;
+                                }
+                                else
+                                {
+                                    Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                    return Response;
+                                }
+                            }
+                        }
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Response;
+                    }
+                    else
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        return Response;
+                    }
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return Response;
+                }
+            }
+            catch (Exception ex)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.NobillReturnedErrCode].Result;
+                return Response;
+            }
+        }
         public PaymentOneTimeResults DebitOnlineOneOff(LRechargeData RechargeData, out int responseCode)
         {
-            #region Check nobill status
-            IRestResponse response = null;
-            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseModifyStatusURL"]);
-            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ModifyStatusApiURL"], Method.POST);
-            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-            request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-            request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
-            response = client1.Execute(request);
-            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
-            dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
-            if (!response.IsSuccessful)
             PaymentOneTimeResults paymentonetimeresults = new PaymentOneTimeResults();
             NotificationEngine notification = new NotificationEngine();
             string ChannelID = "WebTopup";
@@ -1064,10 +1105,9 @@ namespace LP.WSC.Micro.QuickTopUp.API
             PaymentsManagement paymentsmanagement = new PaymentsManagement();
             if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
             {
-                return false;
+                ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
+                userIp = HttpContext.Current.Items["UserIP"].ToString();
             }
-            return true;
-            #endregion
             string brand = HttpClientContext.Get("Virgin-Brand");
             var lstpayment = new List<PaymentItem>();
             foreach (var data in RechargeData.RechargesData)
@@ -1247,7 +1287,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                             else
                                 NobillCustomerDetails.AddCustomerService(_data.Number, FriendiFreeDataCS);
 
-                            // add delay to be sure that the service is added 
+                            // add delay to be sure that the service is added
                             System.Threading.Thread.Sleep(2000);
 
                             //return paymentonetimeresults;
@@ -1274,6 +1314,33 @@ namespace LP.WSC.Micro.QuickTopUp.API
             }
             responseCode = 0;
             return paymentonetimeresults;
+        }
+
+
+
+        public bool ModifyCustomerStatus(string MSISDN)
+        {
+            #region Check nobill status
+            IRestResponse response = null;
+            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseModifyStatusURL"]);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ModifyStatusApiURL"], Method.POST);
+            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+            request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+            request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
+            response = client1.Execute(request);
+            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+            dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+            if (!response.IsSuccessful)
+            {
+                return false;
+            }
+            return true;
+            #endregion
         }
 
     }

@@ -62,7 +62,6 @@ namespace LP.WSC.DataAccess
         public string PackageDescription { get; set; }
         public string PackageName { get; set; }
         public Nullable<decimal> AmountToCollect { get; set; }
-        public Nullable<bool> IsSimAttached { get; set; }
     
         public virtual Booked_Numbers Booked_Numbers { get; set; }
         public virtual DeliveryRequest DeliveryRequest1 { get; set; }

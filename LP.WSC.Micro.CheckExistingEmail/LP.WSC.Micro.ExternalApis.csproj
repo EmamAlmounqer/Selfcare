@@ -1128,10 +1128,6 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
-      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
-      <Name>LP.WSC.DataAccess</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.CheckExistingEmail\LP.WSC.Micro.DataContact.ExternalApis.csproj">
       <Project>{dc8272d5-3ba4-4f39-af6a-9cba8cfad409}</Project>
       <Name>LP.WSC.Micro.DataContact.ExternalApis</Name>
