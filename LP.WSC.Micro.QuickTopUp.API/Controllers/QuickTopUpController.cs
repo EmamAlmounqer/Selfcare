@@ -302,9 +302,6 @@ namespace LP.WSC.Micro.QuickTopUp.API.Controllers
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
-
-               
-
                 if (returnParam.Response.IsSuccess)
                 {
                     faildresponse = new WebAPIResponse();

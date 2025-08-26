@@ -1070,6 +1070,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 var customerEligibility = db.CustomerEligibililty.Where(x => x.ID == customerEligibilityId).FirstOrDefault();
 
                 customerIDType = isCustomerHasActiveAccount ? customerEligibility?.IDType : "";
+                customerIDType = string.IsNullOrEmpty(customerIDType) ? string.Empty : customerIDType;
 
                 // determine the product codes depend on the process
                 if (isFamily)

@@ -130,7 +130,7 @@ namespace LP.WSC.Micro.DataContract.Offers
         [DataMember]
         public int group_id { get; set; }
         [DataMember]
-        public string offerCategory { get; set; } 
+        public string offerCategory { get; set; }
         [DataMember]
         public string categoryName { get; set; }
         [DataMember]
@@ -166,33 +166,47 @@ namespace LP.WSC.Micro.DataContract.Offers
         [DataMember]
         public string validity { get; set; }
         [DataMember]
+        public string validityPlan { get; set; }
+        [DataMember]
         public string remainingEffort { get; set; }
         [DataMember]
-        public string blueStrip { get; set; }  
+        public string blueStrip { get; set; }
         [DataMember]
         public string blueStrip2 { get; set; }
         [DataMember]
-        public string offerCategory { get; set; }           
+        public string offerCategory { get; set; }
         [DataMember]
-        public string categoryName { get; set; }  
+        public string categoryName { get; set; }
         [DataMember]
-        public string offerName { get; set; }      
+        public string offerName { get; set; }
         [DataMember]
         public string offerStartDate { get; set; }
         [DataMember]
         public string offerEndDate { get; set; }
         [DataMember]
-        public string planPriceDiscounted { get; set; }  
+        public string planPriceDiscounted { get; set; }
         [DataMember]
         public string planPriceOriginal { get; set; }
         [DataMember]
-        public string bonusAllowanceDataSocialData { get; set; } 
+        public string bonusAllowanceDataSocialData { get; set; }
         [DataMember]
         public string bonusAllowanceMin { get; set; }
         [DataMember]
         public string bonusValidity { get; set; }
         [DataMember]
         public string bonusContentDescription { get; set; }
+        [DataMember]
+        public string bonusAllowanceDiscount { get; set; }
+        [DataMember]
+        public string planIdEventId { get; set; }
+        [DataMember]
+        public string blueStripIconsUrl1 { get; set; }
+        [DataMember]
+        public string blueStripIconsUrl2 { get; set; }
+        [DataMember]
+        public string navigationId5 { get; set; }
+        [DataMember]
+        public string bannerFlag { get; set; }
     }
 
     public class ThirdPartyResponse
@@ -251,14 +265,21 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string bonusAllowanceMin { get; set; }
         public string bonusValidity { get; set; }
         public string bonusContentDescription { get; set; }
+        public string bonusAllowanceDiscount { get; set; }
+        public string planIdEventId { get; set; }
+        public string blueStripIconsUrl1 { get; set; }
+        public string blueStripIconsUrl2 { get; set; }
+        public string navigationId5 { get; set; }
+        public string bannerFlag { get; set; }
         // Other properties as needed...
     }
 
-    public class OfferCategoryConfig
+    [Serializable]
+    [DataContract]
+    public class IsEligibleForMvivaResponse : ReturnResponse
     {
-        public string CategoryName { get; set; }
-        public int ShowMaxOffer { get; set; }
-        public bool ShowViewAll { get; set; }
+        [DataMember]
+        public bool IsEligible { get; set; }
     }
 
 }

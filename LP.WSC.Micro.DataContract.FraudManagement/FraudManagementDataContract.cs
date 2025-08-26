@@ -175,7 +175,7 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
         public string Notes { get; set; }
         public int reportingChannel { get; set; }
         public string SMSContent { get; set; }
-
+        public string Lang { get; set; }
     }
 
 
@@ -208,7 +208,9 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
     public enum FraudGenericType
     {
         Call = 1,
-        SMS = 2
+        SMS = 2,
+        LandLine = 3,
+        SenderName = 4
     }
 
 

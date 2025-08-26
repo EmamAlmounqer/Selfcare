@@ -11,7 +11,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetPlans;
 using VMSA.Common.AuditLog;
 
-namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
+namespace LP.WSC.Micro.GetPlans.API.V6.Controllers
 {
 
     [RoutePrefix("")]
@@ -1022,7 +1022,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        /returnParam = opration.AvailablePacks(MSISDN, producCodes, ServiceTypes, packType, filter, sort);
+                        //returnParam = opration.AvailablePacks(MSISDN, producCodes, ServiceTypes, packType, filter, sort);
                         outParam.Add("returnParam", returnParam);
                         // audit.NotifyOutputParameters(outParam, "", "AvailablePacks");
                         returnParam.Packs = new List<availablePacks>
@@ -1267,10 +1267,10 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
         #endregion
         [Route("PackDetails")]
         [HttpGet]
-        public PackDetailsResponse PackDetails(string MSISDN, string SeviceIds)
+        public PackDetailsResponse PackDetails(string MSISDN, string SeviceIds, bool includingMVIVA = false)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "SeviceIds", SeviceIds } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "SeviceIds", SeviceIds }, { "includingMVIVA", includingMVIVA } };
             PackDetailsResponse returnParam = new PackDetailsResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -1279,7 +1279,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.PackDetails(MSISDN, SeviceIds);
+                        returnParam = opration.PackDetails(MSISDN, SeviceIds, includingMVIVA);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PackDetails");
                     }

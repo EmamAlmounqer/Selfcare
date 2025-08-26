@@ -103,12 +103,12 @@ namespace LP.WSC.Micro.GetPlans.API.V7.Controllers
         #endregion
         [Route("AvailablePacks")]
         [HttpGet]
-        public availablePacksResponse AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort)
+        public availablePacksResponse AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort, bool IsEligibleForMviva = false)
         {
 
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "producCodes", producCodes },{ "ServiceTypes", ServiceTypes },
-            {"packType",packType },{"filter",filter },{"sort",sort } };
+            {"packType",packType },{"filter",filter },{"sort",sort },{"IsEligibleForMviva",IsEligibleForMviva } };
 
             availablePacksResponse returnParam = new availablePacksResponse();
             WebAPIResponse faildresponse;
@@ -118,7 +118,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.AvailablePacks(MSISDN, producCodes, ServiceTypes, packType, filter, sort);
+                        returnParam = opration.AvailablePacks(MSISDN, producCodes, ServiceTypes, packType, filter, sort, IsEligibleForMviva);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "AvailablePacks");
                         //returnParam.Packs = new List<availablePacks>

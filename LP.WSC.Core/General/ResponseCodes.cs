@@ -3244,6 +3244,9 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7355")]
         AbsherUNMATCHED,
 
+        [Description("No offers available for this customer.")]
+        [WSCEnumAttribute("-7356")]
+        NoOffersAvailableForThisCustomer,
         [Description("Header values are missing")]
         [WSCEnumAttribute("-7356")]
         HeaderValuesAreMissing,
@@ -3252,6 +3255,9 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7357")]
         SecretApiKeyAndEnvironmentAreMismatched,
 
+        [Description("This MSISDN doesn’t exist")]
+        [WSCEnumAttribute("-7357")]
+        ThisMSISDNDoesnNotExist,
         [Description("Request values are empty")]
         [WSCEnumAttribute("-7358")]
         RequestValuesAreEmpty,
@@ -3599,6 +3605,10 @@ namespace LP.WSC.Core.General
         [Description("Error with submit feedback, please try again")]
         [WSCEnumAttribute("-7443")]
         Errorwithsubmitfeedback,
+
+        [Description("Phone number is not eligible for the selected plan")]
+        [WSCEnumAttribute("-7444")]
+        MSISDNNOTELIGIBLE,
     }
 
 

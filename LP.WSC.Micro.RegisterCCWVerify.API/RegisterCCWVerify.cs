@@ -329,7 +329,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 if (BlockPaymentAfterDelivery)
                 {
                     bool IsTripCompleted = false;
-                    LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
+                    DeliveryCommunicator.TripInformationResponse tripInfo = new DeliveryCommunicator.TripInformationResponse();
                     DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
 
                     using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
@@ -1542,7 +1542,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 if (BlockPaymentAfterDelivery)
                 {
                     bool IsTripCompleted = false;
-                    LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
+                    DeliveryCommunicator.TripInformationResponse tripInfo = new DeliveryCommunicator.TripInformationResponse();
                     DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
 
                     using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
@@ -2002,7 +2002,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 if (BlockPaymentAfterDelivery)
                 {
                     bool IsTripCompleted = false;
-                    LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
+                    DeliveryCommunicator.TripInformationResponse tripInfo = new DeliveryCommunicator.TripInformationResponse();
                     DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
 
                     using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
@@ -2225,8 +2225,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     //    responseCode = ResponseCode.NoPlansSelected;
                     //    return CreditCard;
                     //}
-                    
-                    
+
+
                     //fix for amount that inserted to ServicePayment
                     paymentAmount = lstpayment.Sum(x => x.Amount);
                     //fix for amount that inserted to ServicePayment
@@ -3337,7 +3337,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 if (BlockPaymentAfterDelivery)
                 {
                     bool IsTripCompleted = false;
-                    LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
+                    DeliveryCommunicator.TripInformationResponse tripInfo = new DeliveryCommunicator.TripInformationResponse();
                     DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
 
                     using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
@@ -3764,7 +3764,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 if (BlockPaymentAfterDelivery)
                 {
                     bool IsTripCompleted = false;
-                    LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
+                    DeliveryCommunicator.TripInformationResponse tripInfo = new DeliveryCommunicator.TripInformationResponse();
                     DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
 
                     using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
@@ -3911,7 +3911,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                             if (summaryResponse.NumberDetails.IsMNP && (summaryResponse.OutstandingAmount > 0 || summaryResponse.MNPServiceCharge > 0))
                             {
-                                lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount+ (decimal)summaryResponse.MNPServiceCharge, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
+                                lstpayment.Add(new PaymentItem() { Amount = (decimal)summaryResponse.OutstandingAmount + (decimal)summaryResponse.MNPServiceCharge, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding, ExtraDetails = number.BookedNumber });
                             }
                         }
 
@@ -4625,7 +4625,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 if (BlockPaymentAfterDelivery)
                 {
                     bool IsTripCompleted = false;
-                    LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
+                    DeliveryCommunicator.TripInformationResponse tripInfo = new DeliveryCommunicator.TripInformationResponse();
                     DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
 
                     using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
@@ -5034,7 +5034,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
         //    }
         //}
-      public DataContact.RegisterCCWVerify.checkAuthorizeStatusResponse checkAuthorizeStatus(int regId)
+        public DataContact.RegisterCCWVerify.checkAuthorizeStatusResponse checkAuthorizeStatus(int regId)
         {
 
             string deviceId = string.Empty;
@@ -5060,14 +5060,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     if (Payment != null && Payment.PaymentStatus != (int)Core.Utilites.PaymentStatus.Void)
                     {
                         //var id = 72372;
-                        var PaymentStatus=paymentgateway.CheckPaymentStatusV3(Payment.PaymentTransactionId??0);
+                        var PaymentStatus = paymentgateway.CheckPaymentStatusV3(Payment.PaymentTransactionId ?? 0);
                         if (PaymentStatus.Status == 21)
                         {
-                            var customerAgeRange=db.CustomerAgeRange.Where(x => x.MainRegId == regId).ToList();
+                            var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == regId).ToList();
                             if (customerAgeRange != null && customerAgeRange.Count() > 0)
                             {
-                               List<int> SubRegID= customerAgeRange.Select(x => (int)x.SubRegId).ToList();
-                                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(x => SubRegID.Any(y=> y == x.RegId) && (x.ReservationStatus == 3 || x.ReservationStatus == 1) && x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
+                                List<int> SubRegID = customerAgeRange.Select(x => (int)x.SubRegId).ToList();
+                                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(x => SubRegID.Any(y => y == x.RegId) && (x.ReservationStatus == 3 || x.ReservationStatus == 1) && x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
 
                                 if (number != null)
                                 {
@@ -5106,7 +5106,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 }
                             }
                             result.IsExpired = true;
-                        }else if (PaymentStatus.Status == 20)
+                        }
+                        else if (PaymentStatus.Status == 20)
                         {
                             result.IsExpired = false;
                         }
@@ -5168,7 +5169,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 catch (Exception ex)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                    result.Response.ErrorMessage=ex.Message;
+                    result.Response.ErrorMessage = ex.Message;
                     return result;
                 }
 
@@ -5195,7 +5196,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 try
                 {
                     Registration UserRegistrationDetails = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
-                    Booked_Numbers UserCommitNumber = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && 
+                    Booked_Numbers UserCommitNumber = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == regId &&
                     (x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) && x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
                     if (UserCommitNumber != null)
                     {

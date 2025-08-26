@@ -1,14 +1,15 @@
-﻿using System;
+﻿using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContract.FraudManagement;
+using LP.WSC.NobillCommunicator;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Web;
-using LP.WSC.Core.General;
-using LP.WSC.Core.Utilites;
-using LP.WSC.DataAccess;
-using LP.WSC.Micro.DataContract.FraudManagement;
-using LP.WSC.NobillCommunicator;
 
 namespace LP.WSC.Micro.FraudManagement.API.v2
 {
@@ -49,9 +50,7 @@ namespace LP.WSC.Micro.FraudManagement.API.v2
                             NameAR = lookupitem.NameAR,
                             NameEN = lookupitem.NameEN,
                             RequestTypeID = lookupitem.RequestTypeID ?? 0,
-                            FraudGenericType = Convert.ToInt16(lookupitem.FraudGenericType) == (int)FraudGenericType.Call
-                                ? FraudGenericType.Call.ToString()
-                                : FraudGenericType.SMS.ToString(),
+                            FraudGenericType = GetFraudGenericTypeNameById(Convert.ToInt16(lookupitem.FraudGenericType)) ,
                             LookupSubItems = new List<LookupSubItem>()
                         };
 
@@ -70,9 +69,7 @@ namespace LP.WSC.Micro.FraudManagement.API.v2
                                     NameAR = sub.NameAR,
                                     NameEN = sub.NameEN,
                                     RequestTypeID = sub.RequestTypeID ?? 0,
-                                    FraudGenericType = Convert.ToInt16(sub.FraudGenericType) == (int)FraudGenericType.Call
-                                        ? FraudGenericType.Call.ToString()
-                                        : FraudGenericType.SMS.ToString()
+                                    FraudGenericType = GetFraudGenericTypeNameById(Convert.ToInt16(sub.FraudGenericType))
                                 };
 
                                 parentItem.LookupSubItems.Add(child);
@@ -96,7 +93,14 @@ namespace LP.WSC.Micro.FraudManagement.API.v2
 
 
         }
-
+        public static string GetFraudGenericTypeNameById(int id)
+        {
+            if (Enum.IsDefined(typeof(FraudGenericType), id))
+            {
+                return Enum.GetName(typeof(FraudGenericType), id);
+            }
+            return null; // or throw an exception
+        }
         public booleanResult CheckCustomerWithOTP(string MSISDN, string FraudType)
         {
 
@@ -210,26 +214,39 @@ namespace LP.WSC.Micro.FraudManagement.API.v2
             {
                 ReportingChannel = 4;
             }
-            if (!ReportedMSISDN.StartsWith(COUNTRY_CODE) && !ReportedMSISDN.StartsWith("+") && /*ChannelID.ToLower() == "web" &&*/ !ReportedMSISDN.StartsWith("00"))
-                ReportedMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportedMSISDN);
-            if (ReportedMSISDN.StartsWith("+"))
+            if (!ReportingMSISDN.StartsWith(COUNTRY_CODE) && !ReportingMSISDN.StartsWith("+") && /*ChannelID.ToLower() == "web" &&*/ !ReportingMSISDN.StartsWith("00"))
+                ReportingMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportingMSISDN);
+            if (ReportingMSISDN.StartsWith("+"))
+            {
+                // Remove the "+" by taking a substring starting from the 1st index
+                ReportingMSISDN = ReportingMSISDN.Substring(1);
+            }
+            else if (ReportingMSISDN.StartsWith("00"))
+            {
+                // Remove the "00" by taking a substring starting from the 2nd index
+                ReportingMSISDN = ReportingMSISDN.Substring(2);
+            }
+
+            if (ReportingMSISDN.StartsWith("9660"))
+            {
+                ReportingMSISDN = ReportingMSISDN.Substring(4);
+                ReportingMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportingMSISDN);
+            }
+
+            if (!string.IsNullOrEmpty(ReportedMSISDN) && ReportedMSISDN.StartsWith("+"))
             {
                 // Remove the "+" by taking a substring starting from the 1st index
                 ReportedMSISDN = ReportedMSISDN.Substring(1);
             }
-            else if (ReportedMSISDN.StartsWith("00"))
+            else if (!string.IsNullOrEmpty(ReportedMSISDN) && ReportedMSISDN.StartsWith("00"))
             {
                 // Remove the "00" by taking a substring starting from the 2nd index
                 ReportedMSISDN = ReportedMSISDN.Substring(2);
             }
+            if (!string.IsNullOrEmpty(ReportedMSISDN))
+                ReportedMSISDN = Regex.Replace(ReportedMSISDN, @"\s+", "");
 
-            if (ReportedMSISDN.StartsWith("9660"))
-            {
-                ReportedMSISDN = ReportedMSISDN.Substring(4);
-                ReportedMSISDN = CommonUtilites.AddCountryCodeToMSISDN(ReportedMSISDN);
-            }
-
-            ReportedMSISDN = Regex.Replace(ReportedMSISDN, @"\s+", "");
+            ReportingMSISDN = Regex.Replace(ReportingMSISDN, @"\s+", "");
 
 
             if (ReportedMSISDN == ReportingMSISDN)
@@ -238,7 +255,7 @@ namespace LP.WSC.Micro.FraudManagement.API.v2
                 return Results;
             }
 
-            VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == ReportedMSISDN && p.Code == OTP && p.Status == 1);
+            VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == ReportingMSISDN && p.Code == OTP && p.Status == 1);
             if (ChannelID.ToLower() == "web")
             {
                 if (ExistVerification != null || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
@@ -259,20 +276,23 @@ namespace LP.WSC.Micro.FraudManagement.API.v2
             }
 
 
-
+            string APPlanguage = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
             FraudmanagmentWrapper FraudmanagmentWrapperObj = new FraudmanagmentWrapper();
 
             InsertFraudResponse InsertFraud = FraudmanagmentWrapper.InsertFraud(new InsertFraudRequest()
             {
                 ReportingMSISDN = ReportingMSISDN,
                 ReportedMSISDN = ReportedMSISDN,
-                UserName = UserName,
+                UserName = string.Empty,
                 IsReportedByOtherOperator = false,
                 FraudRequestTypeID = FraudRequestTypeID,
                 ReceivedDate = DateTime.Now,
-                FraudRequestSubTypeID= fraudSubTypeID,
+                FraudRequestSubTypeID = fraudSubTypeID,
                 reportingChannel = ReportingChannel,
-                SMSContent = Notes
+                SMSContent = Notes,
+                Lang = APPlanguage
+
+
             });
 
             if (InsertFraud.IsSuccess == true)
@@ -291,6 +311,7 @@ namespace LP.WSC.Micro.FraudManagement.API.v2
             else
             {
                 // ---------- i need error code 
+                LP.WSC.Core.Logs.Logs.IntegrationError("InsertFraud", "MSISDN=" + ReportingMSISDN + ",Message=" + InsertFraud.Message);
                 Results.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                 return Results;
             }
@@ -309,7 +330,7 @@ namespace LP.WSC.Micro.FraudManagement.API.v2
             };
 
             var fraudResponse = FraudmanagmentWrapper.SubmitFraudSurveyFeedback(request);
-            
+
             booleanResult Results = new booleanResult();
             if (fraudResponse.Message == "Reports not delivered to TCC")
             {
@@ -330,12 +351,12 @@ namespace LP.WSC.Micro.FraudManagement.API.v2
                 Results.Response = (new ValidationMsg())[ResponseCode.Errorwithsubmitfeedback].Result;
 
             }
-            else 
+            else
             {
                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             }
 
-                return Results;
+            return Results;
 
         }
     }

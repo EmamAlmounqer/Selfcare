@@ -68,6 +68,42 @@ namespace LP.WSC.Core.POPlanServices
             return predefinedPlan;
         }
 
+
+        public PredefinedPlan GetPredefinedPlanById(int productCode, int id , out ResultCode resultCode)
+        {
+
+            resultCode = _resultCode;
+            PredefinedPlan predefinedPlan = new PredefinedPlan();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        predefinedPlan = client.GetPredefinedPlanById(productCode,id);
+                    }
+
+
+                }
+
+            }
+
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPredefinedPlanById", id.ToString(), ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPredefinedPlanById", "", ex);
+            }
+            return predefinedPlan;
+        }
+
         public List<Service> GetServices(ServiceRequest serviceRequest, out ResultCode resultCode)
         {
             resultCode = _resultCode;

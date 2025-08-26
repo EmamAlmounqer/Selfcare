@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.TWT.API
 
         private static string TWTUserNameAndPassword = ConfigurationManager.AppSettings["TWTUserNameAndPassword"];
 
-        
+
         public GetWPUrlResponse GetTWTWebUrl(string msisdn)
         {
             GetWPUrlResponse oGetWPUrlResponse = new GetWPUrlResponse();
@@ -63,7 +63,7 @@ namespace LP.WSC.Micro.TWT.API
                 if (response.StatusCode == HttpStatusCode.OK)
                 {
                     var statusCode = JsonConvert.DeserializeObject<dynamic>(response.Content).statusCode;
-                    if(statusCode == 0)
+                    if (statusCode == 0)
                     {
                         oGetWPUrlResponse.webviewUrl = JsonConvert.DeserializeObject<dynamic>(response.Content).webviewUrl;
                         oGetWPUrlResponse.Response = new ValidationMsg()[ResponseCode.Success].Result;

@@ -408,7 +408,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                         {
                             numberData.cashback = (Convert.ToDouble(denomination.Value) * Convert.ToDouble(denomination.OneOffTopUpInPeriodPromotion ?? 0));
                         }
-                        else if(_isAllowedBonus)
+                        else if (_isAllowedBonus)
                         {
                             if (process.ToLower() == "friendi" && FRiENDiIsAllowedBonus)
                             {

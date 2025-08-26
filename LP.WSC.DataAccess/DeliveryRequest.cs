@@ -64,7 +64,6 @@ namespace LP.WSC.DataAccess
         public Nullable<decimal> AmountToCollect { get; set; }
         public Nullable<bool> IsSimAttached { get; set; }
     
-        public virtual Booked_Numbers Booked_Numbers { get; set; }
         public virtual DeliveryRequest DeliveryRequest1 { get; set; }
         public virtual DeliveryRequest DeliveryRequest2 { get; set; }
         public virtual Registration Registration { get; set; }
@@ -73,5 +72,6 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<DeliveryRequestTracking> DeliveryRequestTracking { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DeliveryTrackingStatus> DeliveryTrackingStatus { get; set; }
+        public virtual Booked_Numbers Booked_Numbers { get; set; }
     }
 }

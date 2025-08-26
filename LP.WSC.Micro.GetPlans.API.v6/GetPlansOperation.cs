@@ -771,7 +771,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             return oAvaliableContentServicesResponse;
         }
-        public PackDetailsResponse PackDetails(string MSISDN, string SeviceIds)
+        public PackDetailsResponse PackDetails(string MSISDN, string SeviceIds, bool includingMVIVA)
         {
             PackDetailsResponse Results = new PackDetailsResponse();
 
@@ -810,7 +810,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Results = getPlansObj.GetPackDetails(MSISDN, SeviceIds, regId, number.ProductCode, out responseCode);
+            Results = getPlansObj.GetPackDetails(MSISDN, SeviceIds, regId, number.ProductCode, includingMVIVA, out responseCode);
             if (Results != null && responseCode == "000")
                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             if (responseCode == "-1")

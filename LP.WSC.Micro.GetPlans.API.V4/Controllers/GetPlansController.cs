@@ -13,7 +13,7 @@ using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
 {
-
+    
     [RoutePrefix("")]
     public class GetPlansController : ApiControllerMaster
     {

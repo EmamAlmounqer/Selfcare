@@ -3119,18 +3119,26 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
+                            case (int)FlowStatusFlags.onboardingChargeCaptured:
                                 ServicePayment AuthorizeForOnboardingPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == RegId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment);
-
                                 if (AuthorizeForOnboardingPayment != null && AuthorizeForOnboardingPayment.PaymentTransactionId != null
                                     && AuthorizeForOnboardingPayment.PaymentStatus == (int)Core.Utilites.PaymentStatus.PaymentConfirmed)
                                 {
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 }
                                 else
-                                {
                                     flowStatusFlags.Add(item.FlagsName, false);
-                                }
                                 break;
+                            //if (AuthorizeForOnboardingPayment != null && AuthorizeForOnboardingPayment.PaymentTransactionId != null
+                            //    && AuthorizeForOnboardingPayment.PaymentStatus == (int)Core.Utilites.PaymentStatus.PaymentConfirmed)
+                            //{
+                            //    flowStatusFlags.Add(item.FlagsName, true);
+                            //}
+                            //else
+                            //{
+                            //    flowStatusFlags.Add(item.FlagsName, false);
+                            //}
+                            //break;
                             case (int)FlowStatusFlags.PaymentPendingForonboarding:
                                 if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 0))
                                 {

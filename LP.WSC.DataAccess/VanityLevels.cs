@@ -17,10 +17,8 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public VanityLevels()
         {
-            this.Booked_Numbers = new HashSet<Booked_Numbers>();
-            this.Booked_Numbers_test = new HashSet<Booked_Numbers_test>();
-            this.Booked_Numbers_test123 = new HashSet<Booked_Numbers_test123>();
             this.VanityLevelPromotions = new HashSet<VanityLevelPromotions>();
+            this.Booked_Numbers = new HashSet<Booked_Numbers>();
         }
     
         public int Id { get; set; }
@@ -49,14 +47,10 @@ namespace LP.WSC.DataAccess
         public string Version { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers_test> Booked_Numbers_test { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers_test123> Booked_Numbers_test123 { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VanityLevelPromotions> VanityLevelPromotions { get; set; }
         public virtual VanityLevels VanityLevels1 { get; set; }
         public virtual VanityLevels VanityLevels2 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
     }
 }

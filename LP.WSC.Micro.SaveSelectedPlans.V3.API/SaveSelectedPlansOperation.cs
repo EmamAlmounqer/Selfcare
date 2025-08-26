@@ -732,7 +732,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         ResultCode Plansresult = new ResultCode();
                         if (PromoDetailsList[0] == "Mix" || PromoDetailsList[0] == "Pack")
                         {
-                            var lstGetPredefinedPlans = Client.GetPredefinedPlans(new ServiceRequest() { ProductCode = Convert.ToInt32(bookednumber.ProductCode), PackageTypeID = 7 }, out Plansresult);
+                            var lstGetPredefinedPlans = Client.GetPredefinedPlans(new ServiceRequest() { ProductCode = Convert.ToInt32(bookednumber.ProductCode), PackageTypeID = 7,ChannelID=99 }, out Plansresult);
                             var Plan = lstGetPredefinedPlans.FirstOrDefault(x => x.Code == Code);
                             var lstChargingType = Plan.ServiceList.Select(x => x.ChargingType);
                             if (!lstChargingType.All(x => x == eServiceChargingType.StandaloneRenewable || x == eServiceChargingType.ConsumptionBasedRenewable))

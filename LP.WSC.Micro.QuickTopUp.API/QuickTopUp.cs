@@ -56,7 +56,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 int NumberDetails = NobillCustomerDetails.GetSubscribtionData(data.Number, out subscribtionDetails);
                 if (NumberDetails == 0)
                 {
-                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
+                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                     {
                         responseCode = 28;
                         reCodee = 28;
@@ -331,7 +331,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 int NumberDetails = NobillCustomerDetails.GetSubscribtionData(data.Number, out subscribtionDetails);
                 if (NumberDetails == 0)
                 {
-                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
+                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                     {
                         responseCode = 28;
                         return paymentonetimeresults;
@@ -578,7 +578,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 int NumberDetails = NobillCustomerDetails.GetSubscribtionData(data.Number, out subscribtionDetails);
                 if (NumberDetails == 0)
                 {
-                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked )
+                    if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked)
                     {
                         responseCode = 28;
                         _BalanceData = new List<BalanceData>();
@@ -856,7 +856,10 @@ namespace LP.WSC.Micro.QuickTopUp.API
 
                                 if (!payment.IsServiceDelivered)
                                 {
-                                    ModifyCustomerStatus(payment.MSISDN);
+                                    //-------------------- modify from Qadri at 2025/06/29 for oman not needed
+                                    //ModifyCustomerStatus(payment.MSISDN);
+                                    //-------------------- modify from Qadri at 2025/06/29 for oman not needed
+
                                     responseCode = CreditManagementAPIs.AccountAdjustment(payment.MSISDN, Convert.ToDecimal(payment.Amount),/* orderID/**/Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                     if (responseCode == 0 || responseCode == 15)
                                     {
@@ -891,7 +894,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                                         try
                                         {
                                             if (onetimerechargebycardlog != null)
-                                        onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
+                                                onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
                                         }
                                         catch
                                         {

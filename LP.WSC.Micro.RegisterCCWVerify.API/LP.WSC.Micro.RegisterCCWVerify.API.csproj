@@ -64,14 +64,14 @@
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Downloads\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+      <HintPath>..\External\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Downloads\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+      <HintPath>..\External\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.Design">
-      <HintPath>..\..\..\..\Downloads\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.Design.dll</HintPath>
+      <HintPath>..\External\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.Design.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
@@ -121,35 +121,43 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls.wsdl" />
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls1.wsdl" />
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.disco" />
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.API.DeliveryCommunicator.BookingsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator3.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator41.xsd">
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator5.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator42.xsd">
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator6.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator43.xsd">
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator7.xsd">
       <SubType>Designer</SubType>
     </None>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.API.DeliveryCommunicator.ResponseResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <None Include="Connected Services\ExternalApis\ExternalApis.disco" />
     <None Include="Connected Services\ExternalApis\configuration91.svcinfo" />
     <None Include="Connected Services\ExternalApis\configuration.svcinfo" />
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.disco" />
     <None Include="Connected Services\DeliveryCommunicator\configuration91.svcinfo" />
     <None Include="Connected Services\DeliveryCommunicator\configuration.svcinfo" />
     <None Include="Connected Services\DeliveryCommunicator\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.disco" />
     <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.BookedNumberResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -361,10 +369,6 @@
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
-      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
-      <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.NBO.ReserveNumbers\LP.WSC.Micro.DataContact.NBO.ReserveNumbers.csproj">
       <Project>{3e785c79-aee7-40f2-aa05-10904aa20bf7}</Project>

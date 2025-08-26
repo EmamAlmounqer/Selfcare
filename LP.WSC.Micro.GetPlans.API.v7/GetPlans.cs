@@ -1,24 +1,30 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using LP.WSC.Micro.DataContract.GetPlans;
-using LP.WSC.Core.Utilites;
-using System.Text.RegularExpressions;
-using LP.WSC.DataAccess;
-using System.Configuration;
-using LP.WSC.Core.SessionsManagement;
+﻿using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
-using LP.WSC.Core.CRMIntegration;
-using System.Threading.Tasks;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.PricingServices;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
 using LP.WSC.Core.wsPaymentGateWay;
-using System.ServiceModel;
-using System.ServiceModel.Channels;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContract.GetPlans;
 using LP.WSC.NobillCommunicator;
 using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
-using System.Globalization;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using RestSharp;
+using RestSharp.Extensions;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Globalization;
+using System.Linq;
+using System.ServiceModel;
+using System.ServiceModel.Channels;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Web;
+
 
 namespace LP.WSC.Micro.GetPlans.API.V7
 {
@@ -69,7 +75,13 @@ namespace LP.WSC.Micro.GetPlans.API.V7
         private static List<string> SocialChannelsForPostpaid = ConfigurationManager.AppSettings["SocialChannelsForPostpaid"]?.Split(',').ToList();
         private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
         private List<int> _excludedCodesFromVAT = System.Configuration.ConfigurationManager.AppSettings["ExcludedCodesFromVAT"].ToIntegerList();
-
+        private static List<string> GCCzones = ConfigurationManager.AppSettings["GCCzones"]?.Split(',').ToList();
+        private string _MvivabaseUrl = System.Configuration.ConfigurationManager.AppSettings["MvivabaseUrl"];
+        private string TestNumber = System.Configuration.ConfigurationManager.AppSettings["TestNumber"];
+        private string _offerCategory = System.Configuration.ConfigurationManager.AppSettings["offerCategory"];
+        private string _channel_name = System.Configuration.ConfigurationManager.AppSettings["channel_name"];
+        private bool EnableTestNumber = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableTestNumber"] ?? "false");
+        private List<int> PAYGIds = System.Configuration.ConfigurationManager.AppSettings["PAYGIds"].ToIntegerList();
 
         /// <summary>
         /// Get Package Price
@@ -165,13 +177,14 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             }
         }
 
-        public List<availablePacks> AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort, int regId, out string responseCode)
+        public List<availablePacks> AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort, int regId, bool IsEligibleForMviva, out string responseCode)
         {
             LP.WSC.Micro.DataContract.GetPlans.Services Services = new LP.WSC.Micro.DataContract.GetPlans.Services();
             List<availablePacks> AvailablePacks = new List<availablePacks>();
-            List<PlanPrice> packagePriceTables = new List<PlanPrice>();
+            List<Core.POPlanServices.PlanPrice> packagePriceTables = new List<Core.POPlanServices.PlanPrice>();
             var mappingList = SRE_PromotionClass.Split(new[] { ',' }).Select(s => s.Split(new[] { '|' }));
-
+            string MVIVAOffersResponse = "";
+            string APPlanguage = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
             responseCode = "0";
 
             List<PredefinedPlan> PredefinedPlanService = null;
@@ -199,6 +212,14 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                     Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                     if (NumberDetails != null && NumberDetails.BookingStatus == 1)
                     {
+                        if (IsEligibleForMviva)
+                        {
+                            var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage);
+                            if (mVivaOffersReponse == null)
+                                MVIVAOffersResponse = string.Empty;
+                            else
+                                MVIVAOffersResponse = mVivaOffersReponse.Content;
+                        }
                         Channel = 4;
                     }
                     else
@@ -392,23 +413,45 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 services.IsEligible = Service.IsEnabled;
                                 services.PausedRenewal = Service.ChargingType == eServiceChargingType.NonRenewableBundle;
 
+                                if (Service.Zones != null && Service.Zones.Count > 0)
+                                {
+                                    bool isGCC = false;
+                                    isGCC = Service.Zones.Any(x => GCCzones.Contains(x.Name));
+                                    services.IsGCC = isGCC;
+                                }
                                 if (Service.ZoneIds != null && Service.ZoneIds.Count > 0)
                                 {
                                     services.Countries = new List<string>();
-                                    foreach (int Zones in Service.ZoneIds)
+                                    services.Zones = new List<string>();
+                                    List<Core.ExternalProductAPIs.Country> CountriesAndZonesDetails = new List<Core.ExternalProductAPIs.Country>();
+                                    foreach (int zone in Service.ZoneIds)
                                     {
+                                        List<Core.ExternalProductAPIs.Country> CountriesAndZonesDetail = CountriesWithOperators.Where(x => x.ZoneIds.Contains(zone)).ToList();
+                                        CountriesAndZonesDetails.AddRange(CountriesAndZonesDetail);
 
-                                        string _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
-                                        services.Countries.Add(_CountryCodeISO3);
                                     }
                                     //services.Countries = CountriesWithOperators.Where(x => Service.ZoneIds==x.ZoneIds).Select(x => x.CountryCodeISO3).ToList();
 
-
-                                    foreach (string Countrie in services.Countries)
+                                    foreach (var Countrie in CountriesAndZonesDetails)
                                     {
-                                        PacksCountries.Add(Countrie);
+                                        services.Countries.Add(Countrie.CountryCodeISO3);
+                                        PacksCountries.Add(Countrie.CountryCodeISO3);
                                     }
-
+                                    foreach (var Zones in CountriesAndZonesDetails)
+                                    {
+                                        services.Zones.Add(Zones.Zones.Select(x => x.Name).FirstOrDefault());
+                                    }
+                                    // Move "OMN" to the first position if it exists
+                                    if (services.Countries.Contains("OMN"))
+                                    {
+                                        services.Countries.Remove("OMN"); // Remove "OMN" from its current position
+                                        services.Countries.Insert(0, "OMN"); // Insert "OMN" at the first position
+                                    }
+                                    if (PacksCountries.Contains("OMN"))
+                                    {
+                                        PacksCountries.Remove("OMN"); // Remove "OMN" from its current position
+                                        PacksCountries.Insert(0, "OMN"); // Insert "OMN" at the first position
+                                    }
 
                                 }
                                 if (Service.QuotaInfo != null)
@@ -422,7 +465,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
                                 services.TimeSegment = Service.TimeSegment.ToString();
-
+                                pack.Services.Add(services);
                                 var freePlan = AvailableService.FirstOrDefault(x => x.Promotions != null && x.Id == Convert.ToInt16(Service.Id));
                                 if (freePlan != null)
                                 {
@@ -492,7 +535,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                         else
                                         {
                                             var PromoService = client.GetServices(new ServiceRequest { ServiceIds = new List<int>() { Promo.FreePlan.ID }, ProductCode = productCodes, MSISDN = MSISDN }, out resultCode);
-                                            if (PromoService != null)
+                                            if (PromoService != null && PromoService.Count > 0)
                                             {
                                                 AddFreeservices(PromoService.FirstOrDefault(), Promo, AvailableService, pack);
                                             }
@@ -500,7 +543,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     }
                                     if (Promo.PluginCode == SmartBundlePluginCode && Promo.PromotionDTO != null)
                                     {
-                                        pack.AutoRenewDiscountPercentage = Convert.ToDecimal(Promo.PromotionDTO.Value);
+                                        pack.AutoRenewDiscountPercentage = decimal.Parse(Promo.PromotionDTO.Value);
+
                                     }
                                 }
                             }
@@ -520,6 +564,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             pack.PackageType = PredefinedPlan.PackageType;
                             pack.Price = PredefinedPlan.PlanPrice.NetCost;
                             pack.OriginalPrice = PredefinedPlan.PlanPrice.MonthlyNetCost;
+                            pack.DiscountAmount = PredefinedPlan.PlanPrice.PromotionDiscountAmount;
                             pack.EligibleToAutoRenew = (PredefinedPlan.PlanPrice != null && PredefinedPlan.PlanPrice.IsSmartBundle);
                             if (pack.EligibleToAutoRenew)
                             {
@@ -535,10 +580,26 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             if (PredefinedPlan.PlanPrice?.PriceDetails == null)
                             {
                                 pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = PredefinedPlan.PlanPrice.NetCost } };
+                                if (PredefinedPlan.PlanPrice.TotalPromotionDiscountAmount > 0)
+                                {
+                                    pack.PriceDetails.Add(new PriceDetailsObj { Type = "Discount", Value = PredefinedPlan.PlanPrice.TotalPromotionDiscountAmount });
+                                }
                             }
                             else
                             {
                                 pack.PriceDetails = PredefinedPlan.PlanPrice.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                                if (PredefinedPlan.PlanPrice.TotalPromotionDiscountAmount > 0)
+                                {
+                                    pack.PriceDetails.Add(new PriceDetailsObj { Type = "Discount", Value = PredefinedPlan.PlanPrice.TotalPromotionDiscountAmount });
+                                }
+                            }
+                            pack.Services = pack.Services.OrderBy(x => x.Weight).ToList();
+                            //var Ids = PredefinedPlan.ServiceList.Select(x => x.Id).ToList();
+                            string Ids = string.Join(",", PredefinedPlan.ServiceList.Select(x => x.Id).ToList());
+                            if (!string.IsNullOrEmpty(MVIVAOffersResponse))
+                            {
+                                string FilterResponse = FilterMVIVAOffers(MVIVAOffersResponse, Ids);
+                                AddCVMBonuses(FilterResponse, pack);
                             }
                             AvailablePacks.Add(pack);
                         }
@@ -592,18 +653,25 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                         Limit = availableService.QuotaInfo.Limit,
                                     };
                                 }
-
+                                if (availableService.Zones != null && availableService.Zones.Count > 0)
+                                {
+                                    Services.IsGCC = availableService.Zones.Any(x => GCCzones.Contains(x.Name));
+                                }
                                 if (availableService.ZoneIds != null)
                                 {
                                     services.Countries = new List<string>();
                                     services.Zones = new List<string>();
                                     string ISO3 = null;
+                                    if (availableService.Zones != null && availableService.Zones.Count > 0)
+                                    {
+                                        Services.IsGCC = availableService.Zones.Any(x => GCCzones.Contains(x.Name));
+                                    }
                                     foreach (int ZoneId in availableService.ZoneIds)
                                     {
 
 
                                         List<Core.ExternalProductAPIs.Country> CountriesAndZonesDetails = CountriesWithOperators.Where(x => x.ZoneIds.Contains(ZoneId)).ToList();
-
+                                        CountriesAndZonesDetails.AddRange(CountriesAndZonesDetails);
                                         //ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).CountryCodeISO3;
                                         //Zone = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).Zones.Select(x=>x.Name).FirstOrDefault();
 
@@ -612,6 +680,18 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                             services.Countries.Add(Countrie.CountryCodeISO3);
                                             PackCountries.Add(Countrie.CountryCodeISO3);
                                         }
+                                        // Move "OMN" to the first position if it exists
+                                        if (services.Countries.Contains("OMN"))
+                                        {
+                                            services.Countries.Remove("OMN"); // Remove "OMN" from its current position
+                                            services.Countries.Insert(0, "OMN"); // Insert "OMN" at the first position
+                                        }
+                                        if (PackCountries.Contains("OMN"))
+                                        {
+                                            PackCountries.Remove("OMN"); // Remove "OMN" from its current position
+                                            PackCountries.Insert(0, "OMN"); // Insert "OMN" at the first position
+                                        }
+
 
                                         foreach (var Zones in CountriesAndZonesDetails)
                                         {
@@ -629,7 +709,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 }
                                 pack.Services.Add(services);
                                 //------------------------------------Free plans -------------------------------------------------------------
-                                PlanPrice freePlan = packagePriceTables.FirstOrDefault(x => x.Promotions != null && x.ServiceIds.Contains(availableService.Id));
+                                Core.POPlanServices.PlanPrice freePlan = packagePriceTables.FirstOrDefault(x => x.Promotions != null && x.ServiceIds.Contains(availableService.Id));
                                 if (freePlan != null)
                                 {
                                     var freeContentPromotion = packagePriceTables.FirstOrDefault(x => x.ServiceIds.Contains(availableService.Id)).Promotions?.FirstOrDefault(x => x.FreePlan?.PromotionClass == PromotionContentPromotionClass);
@@ -677,6 +757,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 pack.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;
                                 pack.Price = freePlan != null ? freePlan.NetCost : availableService.Cost;
                                 pack.OriginalPrice = freePlan != null ? freePlan.MonthlyNetCost : availableService.Cost;
+                                pack.DiscountAmount = freePlan != null ? freePlan.PromotionDiscountAmount : 0;
                                 pack.EligibleToAutoRenew = (SmartBundle != null && SmartBundle.IsSmartBundle);
                                 if (pack.EligibleToAutoRenew)
                                 {
@@ -696,13 +777,36 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 pack.packCode = "Single" + "_" + availableService.Id;
                                 pack.IsEligible = availableService.IsEnabled;
                                 pack.Weight = availableService.Weight;
-                                if (availableService.PriceDetails == null || availableService.PriceDetails.Count == 0)
+                                if (pack.EligibleToAutoRenew)
+                                {
+                                    pack.PriceDetails = SmartBundle.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                                    if (freePlan != null && freePlan.PromotionDiscountAmount > 0)
+                                    {
+                                        pack.PriceDetails.Add(new PriceDetailsObj { Type = "Discount", Value = freePlan.PromotionDiscountAmount });
+                                    }
+                                }
+                                else if (availableService.PriceDetails == null || availableService.PriceDetails.Count == 0)
                                 {
                                     pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost } };
+                                    if (freePlan != null && freePlan.PromotionDiscountAmount > 0)
+                                    {
+                                        pack.PriceDetails.Add(new PriceDetailsObj { Type = "Discount", Value = freePlan.PromotionDiscountAmount });
+                                    }
                                 }
                                 else
                                 {
                                     pack.PriceDetails = availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                                    if (freePlan != null && freePlan.PromotionDiscountAmount > 0)
+                                    {
+                                        pack.PriceDetails.Add(new PriceDetailsObj { Type = "Discount", Value = freePlan.PromotionDiscountAmount });
+                                    }
+                                }
+                                pack.Services = pack.Services.OrderBy(x => x.Weight).ToList();
+                                pack.Services = pack.Services.OrderBy(x => x.Weight).ToList();
+                                if (!string.IsNullOrEmpty(MVIVAOffersResponse))
+                                {
+                                    string FilterResponse = FilterMVIVAOffers(MVIVAOffersResponse, availableService.Id.ToString());
+                                    AddCVMBonuses(FilterResponse, pack);
                                 }
                                 AvailablePacks.Add(pack);
                             }
@@ -832,7 +936,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             List<int> RecommendedPlans = new List<int>();
             DateTime PlanRecommendationDate = DateTime.MinValue;
             ResultCode resultCode;
-            List<PlanPrice> packagePriceTables = new List<PlanPrice>();
+            List<Core.POPlanServices.PlanPrice> packagePriceTables = new List<Core.POPlanServices.PlanPrice>();
             List<Service> AvailableService = null;
             List<Service> AvailableAngamiService = null;
             List<Service> AvailableSTARZPLAYService = null;
@@ -1159,7 +1263,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                         result.PackagesPricingTable = new List<PackagesPricingTable>();
 
                         List<Service> services = client.GetServices(new ServiceRequest { ProductCode = productCode, ServiceTypes = new List<int> { (int)eServiceType.SERVICE_CHARGE } }, out resultCode);
-                        foreach (PlanPrice item in packagePriceTables)
+                        foreach (Core.POPlanServices.PlanPrice item in packagePriceTables)
                         {
                             // code to fix IOT to be removed later -- Adham 
 
@@ -1289,7 +1393,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             List<SubscribedPlan> CurrentPlansObj = new List<SubscribedPlan>();
             SubscribedPlan SubscribedPlanObj = new SubscribedPlan();
             PurchasablePlan NextRenew = new PurchasablePlan();
-            PlanPrice planPrice = null;
+            Core.POPlanServices.PlanPrice planPrice = null;
             ResultCode resultCode = new ResultCode();
             CustomerSubscriptionInfo currents = null;
             List<int> IsChangeBaseList = new List<int>();
@@ -1308,7 +1412,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             List<DataAccess.PlanType> plantypes = null;
             string RemainingUnit = string.Empty;
             string orignalUnit = string.Empty;
-            PlanPrice nextRenewalPrice = null;
+            Core.POPlanServices.PlanPrice nextRenewalPrice = null;
             string _simType = "both";
             List<PromotionBenefit> scheduledPromotions = new List<PromotionBenefit>();
 
@@ -1488,7 +1592,9 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     }
                                     if (subscription.ServiceChargingType == eServiceChargingType.Promotion)
                                     {
-                                        IsChangeBase = false;
+                                        if (subscription.FutureServiceID != 0 && subscription.FutureServiceID != subscription.CurrentServiceID)
+                                            IsChangeBase = true;
+                                        else IsChangeBase = false;
 
 
                                     }
@@ -1543,7 +1649,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                         simType = _simType,
                                         PlanValidity = subscription.DurationInDays,
                                         SubscriptionID = subscription.SubscriptionId,
-                                        canBoost = IfCanBoost,
+                                        canBoost = planType.Name == "VOICE-FLEXI" ? false : IfCanBoost,
                                         Countries = _countries
                                     }
 
@@ -1566,7 +1672,10 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                                     if (IsChangeBase)
                                     {
-                                        subscriptionPlan.IsNextRenewalPlanSameToCurrent = subscription.IsNextRenewalPlanSameCurrentPlan;
+                                        if (subscription.FutureServiceID != 0 && subscription.FutureServiceID != subscription.CurrentServiceID)
+                                            subscriptionPlan.IsNextRenewalPlanSameToCurrent = false;
+                                        else
+                                            subscriptionPlan.IsNextRenewalPlanSameToCurrent = true;
                                     }
                                     subscriptionPlan.ServiceType = planType.Name;
                                     if (IsChangeBase)
@@ -1577,54 +1686,60 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                             subscriptionPlan.NextRenew = new List<PurchasablePlan>();
                                             PurchasablePlan ObjPurchasablePlan = new PurchasablePlan();
                                             ObjPurchasablePlan.SubscriptionID = subscription.Id;
+
                                             if (subscription.CurrentServiceID != subscription.FutureServiceID)
                                             {
                                                 ObjPurchasablePlan.ID = subscription.FutureServiceID;
                                                 if (subscription.FutureServiceID == 0)
                                                 {
-                                                    POPlanServices client1 = new POPlanServices();
-                                                    List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
-                                                    AvailableService = client1.GetServices(new ServiceRequest { ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.PAYG } }, out resultCode);
-                                                    string _serviceType = subscriptionPlan.ServiceType.Replace("-", "_");
-                                                    eServiceType eserviceType = (eServiceType)Enum.Parse(typeof(eServiceType), _serviceType);
-
-
-                                                    Service AvailableServiceByServiceID = AvailableService.FirstOrDefault(p => p.ServiceType == eserviceType);
-
-                                                    ObjPurchasablePlan.Name = AvailableServiceByServiceID.Name;
-                                                    ObjPurchasablePlan.Price = (float)AvailableServiceByServiceID.Cost;
-                                                    ObjPurchasablePlan.Type = (int)AvailableServiceByServiceID.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)AvailableServiceByServiceID.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)AvailableServiceByServiceID.ServiceType).Name.ToString() : AvailableServiceByServiceID.ServiceType.ToString();
-                                                    ObjPurchasablePlan.Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToWSCFormat();
-                                                    ObjPurchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? AvailableServiceByServiceID.InitialValue : orignalSize;
-                                                    ObjPurchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(subscription.MeasurementUnit) : orignalUnit;
-                                                    ObjPurchasablePlan.IsChangeBase = false;
-                                                    ObjPurchasablePlan.VATPercentage = AvailableServiceByServiceID.VATPercentage;
-                                                    ObjPurchasablePlan.PriceVATExc = AvailableServiceByServiceID.CostVATExc; ;
-                                                    ObjPurchasablePlan.PriceDetails = AvailableServiceByServiceID.PriceDetails == null ? null : AvailableServiceByServiceID.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
-                                                    ObjPurchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), AvailableServiceByServiceID.ChargingType);
-                                                    NextPlansList.Add(subscription.FutureServiceID);
-                                                    ObjPurchasablePlan.ZoneID = AvailableServiceByServiceID.ZoneId ?? 0;
-                                                    ObjPurchasablePlan.simType = _simType;
-
-                                                    if (AvailableServiceByServiceID.ZoneIds.Count > 0 && ObjPurchasablePlan != new PurchasablePlan())
+                                                    if (!PAYGIds.Any(x => nextRenewalPrice.ServiceIds.Contains(x)))
                                                     {
+                                                        POPlanServices client1 = new POPlanServices();
+                                                        List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
+                                                        AvailableService = client1.GetServices(new ServiceRequest { ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.PAYG } }, out resultCode);
+                                                        string _serviceType = subscriptionPlan.ServiceType.Replace("-", "_");
+                                                        eServiceType eserviceType = (eServiceType)Enum.Parse(typeof(eServiceType), _serviceType);
 
-                                                        if (AvailableServiceByServiceID.ZoneIds.Count > 0)
+
+                                                        Service AvailableServiceByServiceID = AvailableService.FirstOrDefault(p => p.ServiceType == eserviceType);
+                                                        if (AvailableServiceByServiceID != null)
                                                         {
+                                                            ObjPurchasablePlan.Name = AvailableServiceByServiceID.Name;
+                                                            ObjPurchasablePlan.Price = (float)AvailableServiceByServiceID.Cost;
+                                                            ObjPurchasablePlan.Type = (int)AvailableServiceByServiceID.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)AvailableServiceByServiceID.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)AvailableServiceByServiceID.ServiceType).Name.ToString() : AvailableServiceByServiceID.ServiceType.ToString();
+                                                            ObjPurchasablePlan.Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToWSCFormat();
+                                                            ObjPurchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? AvailableServiceByServiceID.InitialValue : orignalSize;
+                                                            ObjPurchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(subscription.MeasurementUnit) : orignalUnit;
+                                                            ObjPurchasablePlan.IsChangeBase = false;
+                                                            ObjPurchasablePlan.VATPercentage = AvailableServiceByServiceID.VATPercentage;
+                                                            ObjPurchasablePlan.PriceVATExc = AvailableServiceByServiceID.CostVATExc; ;
+                                                            ObjPurchasablePlan.PriceDetails = AvailableServiceByServiceID.PriceDetails == null ? null : AvailableServiceByServiceID.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                                                            ObjPurchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), AvailableServiceByServiceID.ChargingType);
+                                                            NextPlansList.Add(subscription.FutureServiceID);
+                                                            ObjPurchasablePlan.ZoneID = AvailableServiceByServiceID.ZoneId ?? 0;
+                                                            ObjPurchasablePlan.simType = _simType;
 
-                                                            foreach (int Zones in AvailableServiceByServiceID.ZoneIds)
+                                                            if (AvailableServiceByServiceID.ZoneIds.Count > 0 && ObjPurchasablePlan != new PurchasablePlan())
                                                             {
 
-                                                                string _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
-                                                                _countries.Add(_CountryCodeISO3);
+                                                                if (AvailableServiceByServiceID.ZoneIds.Count > 0)
+                                                                {
+
+                                                                    foreach (int Zones in AvailableServiceByServiceID.ZoneIds)
+                                                                    {
+
+                                                                        string _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                                                        _countries.Add(_CountryCodeISO3);
+                                                                    }
+                                                                }
+                                                                ObjPurchasablePlan.Countries = _countries;
+
                                                             }
+                                                            subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
                                                         }
-                                                        ObjPurchasablePlan.Countries = _countries;
+
 
                                                     }
-                                                    subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
-
-
                                                 }
 
 
@@ -1641,7 +1756,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                         if (AvailableService.Count == 0) { AvailableService = client1.GetServices(new ServiceRequest { ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.PAYG } }, out resultCode); }
                                                         string _serviceType = subscriptionPlan.ServiceType.Replace("-", "_");
                                                         eServiceType eserviceType = (eServiceType)Enum.Parse(typeof(eServiceType), _serviceType);
-                                                        Service AvailableServiceByServiceID = AvailableService.FirstOrDefault(p => p.ServiceType == eserviceType);
+                                                        Service AvailableServiceByServiceID = AvailableService.FirstOrDefault(p => p.Id == subscription.FutureServiceID);
 
                                                         ObjPurchasablePlan.Name = AvailableServiceByServiceID.Name;
                                                         ObjPurchasablePlan.Price = (float)AvailableServiceByServiceID.Cost;
@@ -1694,11 +1809,12 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                         ObjPurchasablePlan.ZoneID = AvailablePlans.ZoneID;
                                                         ObjPurchasablePlan.simType = AvailablePlans.simType;
 
+                                                        subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
 
 
                                                     }
 
-                                                    subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
+                                                    //   subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
 
                                                 }
 
@@ -1948,7 +2064,92 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             }
                         }
                     }
+                    #region checking nextrenew
 
+
+                    if (nextRenewalPrice.ServiceIds.Count > currents.CustomerServices.Count)
+                    {
+                        var readyNextIds = CurrentPlansResponseobj.Local.SubscriptionPlans
+        .SelectMany(x => x.NextRenew)
+        .Select(renew => renew.ID)
+        .ToList();
+
+
+                        POPlanServices planServices = new POPlanServices();
+                        List<Service> list = planServices.GetServices(new ServiceRequest { ServiceIds = nextRenewalPrice.ServiceIds }, out resultCode);
+                        // comparing service types
+
+                        var servicesToBeAdded = nextRenewalPrice.ServiceIds.Except(readyNextIds).ToList();
+                        List<Service> newList = planServices.GetServices(new ServiceRequest { ServiceIds = servicesToBeAdded }, out resultCode);
+
+
+
+                        SubscriptionPlanV2 newPlan = new SubscriptionPlanV2();
+                        SubscribedPlan nextCurrent = new SubscribedPlan();
+                        PurchasablePlan newNext = new PurchasablePlan();
+                        foreach (var service in newList)
+                        {
+
+                            if (!PAYGIds.Any(x => nextRenewalPrice.ServiceIds.Contains(x)))
+                            {
+                                //POPlanServices client1 = new POPlanServices();
+                                //List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
+                                //AvailableService = client1.GetServices(new ServiceRequest { ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.PAYG } }, out resultCode);
+                                //Service AvailableServiceByServiceID = AvailableService.FirstOrDefault(p => p.ServiceType == service.ServiceType);
+
+
+                                newNext.Name = service.Name;
+                                newNext.Price = (float)service.Cost;
+                                newNext.Type = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString();
+                                newNext.IsChangeBase = true;
+                                newNext.VATPercentage = service.VATPercentage;
+                                newNext.PriceVATExc = service.CostVATExc; ;
+                                newNext.PriceDetails = service.PriceDetails == null ? null : service.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                                newNext.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType);
+                                newNext.ZoneID = service.ZoneId ?? 0;
+                                newNext.simType = _simType;
+                                newNext.IsChangeBase = true;
+
+                                newNext.ID = service.Id;
+                                newNext.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : service.InitialValue;
+                                newNext.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
+
+                                if (CurrentPlansResponseobj?.Local?.SubscriptionPlans != null)
+                                {
+                                    var Cservice = CurrentPlansResponseobj.Local.SubscriptionPlans
+                                        .FirstOrDefault(x =>
+                                            x.CurrentPlans != null &&
+                                            x.CurrentPlans.Any(current => current.ChargingType == "RenewableBundle")
+                                        );
+
+                                    if (Cservice != null)
+                                    {
+                                        newNext.Validity = Cservice.CurrentPlans.FirstOrDefault().Validity;
+                                    }
+                                    else
+                                    {
+                                        newNext.Validity = null;
+                                    }
+                                }
+                                else
+                                {
+                                    newNext.Validity = null;
+                                }
+
+
+                                newPlan.ServiceType = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString();
+
+                                newPlan.NextRenew = new List<PurchasablePlan>();
+                                newPlan.NextRenew.Add(newNext);
+                            }
+
+                        }
+
+
+                        CurrentPlansResponseobj.Local.SubscriptionPlans.Add(newPlan);
+
+                    }
+                    #endregion
 
                     #region AggregateFreePlanPromotionWithNextRenew
                     if (AggregateFreePlanPromotionWithNextRenew)
@@ -2060,6 +2261,10 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                     #endregion
                     responseCode = resultCode.ErrorCode;
                     CurrentPlansResponseobj.Local.IsPlanPaused = IsPlanPaused;
+
+
+
+
 
                     return CurrentPlansResponseobj;
                 }
@@ -2703,7 +2908,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             List<DataAccess.PlanType> plantypes = null;
             string RemainingUnit = string.Empty;
             string orignalUnit = string.Empty;
-            PlanPrice nextRenewalPrice = null;
+            Core.POPlanServices.PlanPrice nextRenewalPrice = null;
             string _simType = "both";
             ResultCode _resultCode;
             try
@@ -3600,6 +3805,264 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             .FirstOrDefault();
 
             return nextHigherPlan ?? null;
+        }
+
+        public string FilterMVIVAOffers(string MvivaInAppOffers, string SeviceIds)
+        {
+
+            try
+            {
+
+                string json = MvivaInAppOffers; // complete JSON here
+
+                // Define the target planIdEventId values
+                var targetPlanIds = SeviceIds;
+
+                // Parse the JSON
+                var root = JObject.Parse(json);
+                var mVivaOffers = root["mVivaOffers"] as JObject;
+                var originalOffers = mVivaOffers["offers"] as JArray;
+
+                // Filter offers while keeping the full structure
+                var filteredOffers = new JArray();
+                foreach (var offer in originalOffers)
+                {
+                    var primaryMessages = offer["channels"]?["primaryMessage"] as JArray;
+                    if (primaryMessages == null) continue;
+
+                    bool hasMatch = false;
+                    foreach (var message in primaryMessages)
+                    {
+                        var planIdEventId = message["message"]?["planIdEventId"]?.ToString();
+                        if (planIdEventId != null)
+                        {
+                            var lstplanIdEventId = planIdEventId.ToStringList();
+                            var lstSeviceIds = SeviceIds.ToStringList();
+                            if (lstSeviceIds.All(x => lstplanIdEventId.Contains(x)))
+                            {
+                                hasMatch = true;
+                                break; // No need to check other messages for this offer
+                            }
+                        }
+                    }
+
+                    if (hasMatch)
+                    {
+                        // Add the complete offer object
+                        filteredOffers.Add(offer.DeepClone());
+                    }
+                }
+
+                // Create the filtered result with all original fields
+                var filteredResult = new JObject
+                {
+                    ["mVivaOffers"] = new JObject
+                    {
+                        ["lookbackPeriodInDays"] = mVivaOffers["lookbackPeriodInDays"],
+                        ["offers"] = filteredOffers,
+                        ["msisdn"] = mVivaOffers["msisdn"]
+                    }
+                };
+
+                return filteredResult.ToString();
+            }
+            catch (Exception ex)
+            {
+
+                return "";
+            }
+        }
+
+        public string GetMvivaInAppOffers(string MSISDN, string APPlanguage)
+        {
+
+            try
+            {
+                // 1. Validate and format MSISDN
+                if (!MSISDN.StartsWith(COUNTRY_CODE))
+                {
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                }
+                if (EnableTestNumber)
+                    MSISDN = TestNumber;
+
+                // 2. Prepare API request
+                var client = new RestClient(_MvivabaseUrl);
+                var request = new RestRequest("Pelatro/MvivaInAppOffers", Method.POST);
+                request.AddHeader("Content-Type", "application/json");
+                request.AddJsonBody(new
+                {
+                    owner = MSISDN,
+                    channel_name = _channel_name,
+                    language = GetLanguageName(APPlanguage)
+                    //offerCategory = _offerCategory
+                });
+
+                // 3. Execute request
+                var response = client.Execute(request);
+
+                if (!response.IsSuccessful)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("MvivaInAppOffers", "ErrorCode: " + response.StatusCode + " message: " + response.ErrorMessage);
+                    return "";
+                }
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("MvivaInAppOffers", response.Content);
+                }
+
+                return response.Content;
+
+
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("SC GetMvivaInAppOffers", "Exception: " + ex.InnerException + " message: " + ex.Message);
+                return "";
+
+            }
+        }
+        string GetLanguageName(string code)
+        {
+            switch (code)
+            {
+                case "en":
+                    return "English";
+                case "ar":
+                    return "Arabic";
+                case "hi":
+                    return "Hindi";
+                case "bn":
+                    return "Bengali";
+                default:
+                    return "English";
+            }
+        }
+
+        public static DataContract.GetPlans.Services FromBonusItem(BonusItem bonus)
+        {
+            var Service = new DataContract.GetPlans.Services
+            {
+                Validity = bonus.validity,
+                Name = bonus.text,
+                Unit = bonus.unit,
+                TimeSegment = !string.IsNullOrEmpty(bonus.timeSegment) ? bonus.timeSegment : "All",
+                Value = !string.IsNullOrEmpty(bonus.value) ? Convert.ToDecimal(bonus.value) : 0,
+                Type = bonus.icon?.ToUpper() ?? string.Empty,
+                Countries = bonus.flags ?? new List<string>(),
+                ValidityInDays = Convert.ToDouble(ParseValidityToDays(bonus.validity)),
+                ChargingType = "Promotion"
+            };
+
+            if (bonus.social != null)
+            {
+                Service.SocialChannels = new List<SocialChannels>();
+                foreach (var socialCode in bonus.social)
+                {
+                    Service.SocialChannels.Add(new SocialChannels { Code = socialCode.ToUpper(), IsLimited = true });
+                }
+            }
+
+
+            return Service;
+        }
+
+        private static decimal ParseValidityToDays(string validity)
+        {
+            decimal days;
+            if (string.IsNullOrEmpty(validity))
+                return 0;
+
+            var match = System.Text.RegularExpressions.Regex.Match(
+                validity,
+                @"(\d+)\s*(?:day|days)",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+            return match.Success && decimal.TryParse(match.Groups[1].Value, out days)
+                ? days
+                : 0;
+        }
+
+        private static void ProcessBonusJson(string json, List<DataContract.GetPlans.Services> servicesList)
+        {
+            if (string.IsNullOrWhiteSpace(json)) return;
+            json = json.Replace('“', '"').Replace('”', '"');
+            try
+            {
+                if (json.Trim().StartsWith("["))
+                {
+                    var bonuses = JsonConvert.DeserializeObject<List<BonusItem>>(json);
+                    foreach (var bonus in bonuses)
+                    {
+                        servicesList.Add(FromBonusItem(bonus));
+                    }
+                }
+                else
+                {
+                    var bonus = JsonConvert.DeserializeObject<BonusItem>(json);
+                    servicesList.Add(FromBonusItem(bonus));
+                }
+            }
+            catch (Exception ex)
+            {
+
+            }
+        }
+
+        public void AddCVMBonuses(string MVIVAOffersResponse, availablePacks PackDetailsResponseObj)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(MVIVAOffersResponse))
+                {
+                    var root = JsonConvert.DeserializeObject<RootObject>(MVIVAOffersResponse);
+
+                    var allServices = new List<DataContract.GetPlans.Services>();
+                    string blueStrip = "";
+                    string blueStrip2 = "";
+                    string blueStripIconsUrl1 = "";
+                    string blueStripIconsUrl2 = "";
+                    string offerStartDate = root.mVivaOffers.offers.FirstOrDefault()?.offerStartDate ?? "";
+                    string offerEndDate = root.mVivaOffers.offers.FirstOrDefault()?.offerEndDate ?? "";
+                    string navigationId5 = "";
+                    foreach (var offer in root.mVivaOffers.offers)
+                    {
+                        if (offer.channels?.primaryMessage?.Count == 0) continue;
+
+                        var message = offer.channels.primaryMessage[0].message;
+                        blueStrip = message.blueStrip1;
+                        blueStrip2 = message.blueStrip2;
+                        blueStripIconsUrl1 = message.blueStripIconsUrl1;
+                        blueStripIconsUrl2 = message.blueStripIconsUrl2;
+                        navigationId5 = message.navigationId5;
+                        // Process bonusContentDescription
+                        ProcessBonusJson(message.bonusContentDescription, allServices);
+
+                        // Process bonusAllowanceDataSocialData
+                        ProcessBonusJson(message.bonusAllowanceDataSocialData, allServices);
+
+                        // Process bonusAllowanceMin
+                        ProcessBonusJson(message.bonusAllowanceMin, allServices);
+
+                        ProcessBonusJson(message.bonusAllowanceDiscount, allServices);
+
+                    }
+                    if (allServices.Count > 0)
+                        PackDetailsResponseObj.Services.AddRange(allServices);
+
+                    PackDetailsResponseObj.MVIVAblueStrip = blueStrip ?? "";
+                    PackDetailsResponseObj.MVIVAblueStrip2 = blueStrip2 ?? "";
+                    PackDetailsResponseObj.MVIVAblueStripIconsUrl1 = blueStripIconsUrl1 ?? "";
+                    PackDetailsResponseObj.MVIVAblueStripIconsUrl2 = blueStripIconsUrl2 ?? "";
+                    PackDetailsResponseObj.MVIVAofferStartDate = offerStartDate;
+                    PackDetailsResponseObj.MVIVAofferEndDate = offerEndDate;
+                    PackDetailsResponseObj.MVIVAnavigationId5 = navigationId5 ?? "";
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("AddCVMBonuses", "Error: " + ex.Message);
+            }
         }
     }
 }

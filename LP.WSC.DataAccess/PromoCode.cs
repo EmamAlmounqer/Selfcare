@@ -17,11 +17,11 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public PromoCode()
         {
-            this.Booked_Numbers = new HashSet<Booked_Numbers>();
-            this.Booked_Numbers_test = new HashSet<Booked_Numbers_test>();
-            this.Booked_Numbers_test123 = new HashSet<Booked_Numbers_test123>();
             this.CustomerPromoCodes = new HashSet<CustomerPromoCodes>();
             this.ExtraPromoCode = new HashSet<ExtraPromoCode>();
+            this.PromotionHistory = new HashSet<PromotionHistory>();
+            this.Registration = new HashSet<Registration>();
+            this.Booked_Numbers = new HashSet<Booked_Numbers>();
         }
     
         public int ID { get; set; }
@@ -39,16 +39,16 @@ namespace LP.WSC.DataAccess
         public string Permission { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
-        public virtual Booked_Numbers Booked_Numbers1 { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers_test> Booked_Numbers_test { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers_test123> Booked_Numbers_test123 { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerPromoCodes> CustomerPromoCodes { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ExtraPromoCode> ExtraPromoCode { get; set; }
         public virtual PromoType PromoType { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<PromotionHistory> PromotionHistory { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Registration> Registration { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
+        public virtual Booked_Numbers Booked_Numbers1 { get; set; }
     }
 }

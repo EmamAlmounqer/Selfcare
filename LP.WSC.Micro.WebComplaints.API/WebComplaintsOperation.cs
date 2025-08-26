@@ -322,7 +322,11 @@ namespace LP.WSC.Micro.WebComplaints.API
             List<SubCategory> listofsubCategory = new List<SubCategory>();
             CategoiresResponse mainCategoires = new CategoiresResponse();
             SubCategory subCategory = new SubCategory();
-
+            string Language = HttpClientContext.Get("Lang");
+            if (string.IsNullOrEmpty(Language))
+            {
+                Language = "en";
+            }
             List<TicketCategories> GetTicketLookups = CRMWrapper.GetTicketLookups(2);
 
             if (GetTicketLookups.Count > 0)
@@ -333,7 +337,7 @@ namespace LP.WSC.Micro.WebComplaints.API
                     mainCategoires.SubCategory = new List<SubCategory>();
 
                     mainCategoires.Id = Ticket.TicketCategory.ID.ToString();
-                    mainCategoires.Category = Ticket.TicketCategory.Name;
+                    mainCategoires.Category = Language.ToLower() == "ar"? Ticket.TicketCategory.NameAr: Ticket.TicketCategory.Name;
                     listofsubCategory = new List<SubCategory>();
                     if (Ticket.TicketSubCategories.Count > 0)
                     {
@@ -342,7 +346,7 @@ namespace LP.WSC.Micro.WebComplaints.API
                             subCategory = new SubCategory()
                             {
                                 Id = subCategories.ID.ToString(),
-                                Category = subCategories.Name
+                                Category = Language.ToLower() == "ar" ? subCategories.NameAr : subCategories.Name
 
                             };
                             listofsubCategory.Add(subCategory);
