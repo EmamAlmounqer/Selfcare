@@ -450,11 +450,13 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 if (!db.Booked_Numbers.Any(x => x.RegId == booked_numbers.RegId && x.BookingStatus == 1))
                 {
                     List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = null });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = null });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = null });
+                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = data });
+                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = voice_INT==null? "0 Min": voice_INT });
+                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = voice_LCL == null ? "0 Min" : voice_LCL });
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DevicePrice", Value = null });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DATA_SOCIAL", Value = null });
+                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DATA_SOCIAL", Value = data_SOCIAL });
+                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "VOICE_FLEXI", Value = voice_FLIXE == null ? "0 Min" : voice_FLIXE });
+
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = null });
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
