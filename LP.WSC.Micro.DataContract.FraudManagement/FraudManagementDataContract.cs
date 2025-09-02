@@ -210,7 +210,8 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
         Call = 1,
         SMS = 2,
         LandLine = 3,
-        SenderName = 4
+        SenderName = 4,
+        International=5
     }
 
 

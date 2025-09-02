@@ -61,8 +61,8 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                     //bookingCode = bookingNumber.NumberBookingCode;
                     //if (bookingNumber == null)
                     //{
-                        responseCode = 2;
-                        return commitResult;
+                    responseCode = 2;
+                    return commitResult;
                     //}
 
                 }
@@ -370,6 +370,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             string voice_LCL = null;
             string voice_INT = null;
             string data_SOCIAL = null;
+            string voice_FLIXE = null;
             decimal totalamount = 0;
             decimal DevicePrice;
             string price = "0";
@@ -447,18 +448,69 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
 
             if (notificationResponse == "Digital")
             {
+                ResultCode resultCode;
                 if (!db.Booked_Numbers.Any(x => x.RegId == booked_numbers.RegId && x.BookingStatus == 1))
                 {
+                    try
+                    {
+                        var planId = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == booked_numbers.ID)?.SubscriptionTypeIDs ?? null;
+
+                        if ((planId != null))
+                        {
+                            List<int> intPlanID = planId.ToIntegerList();
+
+                            using (PlanServiceClient client = new PlanServiceClient())
+                            {
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceIds = intPlanID, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle }, IncludeDisabledServices = true });
+                            }
+
+                            if (AvailableService != null && AvailableService.Count > 0)
+                            {
+                                foreach (var subscription in AvailableService)
+                                {
+
+                                    if (subscription.ServiceType.ToString() == "DATA")
+                                    {
+                                        data = subscription.NotificationName;
+                                    }
+                                    else if (subscription.ServiceType.ToString() == "VOICE_INT")
+                                    {
+                                        voice_INT = subscription.NotificationName;
+                                    }
+                                    else if (subscription.ServiceType.ToString() == "VOICE_LCL")
+                                    {
+                                        voice_LCL = subscription.NotificationName;
+                                    }
+                                    else if (subscription.ServiceType.ToString() == "DATA_SOCIAL")
+                                    {
+                                        data_SOCIAL = subscription.NotificationName;
+                                    }
+                                    else if (subscription.ServiceType.ToString() == "VOICE_FLEXI")
+                                    {
+                                        voice_FLIXE = subscription.NotificationName;
+                                    }
+
+
+
+                                    totalamount = totalamount + subscription.CostVATExc;
+
+                                }
+                            }
+
+
+                        }
+                    }
+                    catch { }
                     List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = data });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = voice_INT==null? "0 Min": voice_INT });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = voice_LCL == null ? "0 Min" : voice_LCL });
+                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = voice_INT });
+                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = voice_LCL });
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DevicePrice", Value = null });
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DATA_SOCIAL", Value = data_SOCIAL });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "VOICE_FLEXI", Value = voice_FLIXE == null ? "0 Min" : voice_FLIXE });
+                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "VOICE_FLEXI", Value = voice_FLIXE });
 
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = null });
+                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN_Price", Value = price });
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "NE_UserIdentifier_Email", Value = booked_numbers.Email });
@@ -504,6 +556,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                     //notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child").GetAwaiter().GetResult();
                 }
             }
+
             else
             {
 
@@ -549,7 +602,8 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
 
                     NotificationEngine notification = new NotificationEngine();
                     notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child").GetAwaiter().GetResult();
-                };
+                }
+                ;
 
             }
 
