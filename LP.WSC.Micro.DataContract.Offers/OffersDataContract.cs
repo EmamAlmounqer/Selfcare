@@ -196,6 +196,8 @@ namespace LP.WSC.Micro.DataContract.Offers
         [DataMember]
         public string bonusContentDescription { get; set; }
         [DataMember]
+        public string bonusAllowanceDiscount { get; set; }
+        [DataMember]
         public string planIdEventId { get; set; }
         [DataMember]
         public string blueStripIconsUrl1 { get; set; }
@@ -263,6 +265,7 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string bonusAllowanceMin { get; set; }
         public string bonusValidity { get; set; }
         public string bonusContentDescription { get; set; }
+        public string bonusAllowanceDiscount { get; set; }
         public string planIdEventId { get; set; }
         public string blueStripIconsUrl1 { get; set; }
         public string blueStripIconsUrl2 { get; set; }

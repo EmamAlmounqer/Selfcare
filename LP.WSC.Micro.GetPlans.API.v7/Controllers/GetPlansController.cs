@@ -536,7 +536,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7.Controllers
         #endregion
         [Route("OutOfBundlePlan")]
         [HttpGet]
-        public OutOfBundelResponse OutOfBundlePlan(string MSISDN, bool IncludeExpiredPromo, bool? isIncludePromotion = false)
+        public OutOfBundelResponse OutOfBundlePlan(string MSISDN, bool IncludeExpiredPromo = false, bool? isIncludePromotion = false)
         {
 
             var outParam = new Dictionary<string, object>();

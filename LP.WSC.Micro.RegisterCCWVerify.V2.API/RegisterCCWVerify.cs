@@ -583,7 +583,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                 if (BlockPaymentAfterDelivery)
                 {
                     bool IsTripCompleted = false;
-                    LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
+                    DeliveryCommunicator.TripInformationResponse tripInfo = new DeliveryCommunicator.TripInformationResponse();
                     DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
 
                     using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
@@ -619,7 +619,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                 {
 
                     ////----------------------Check for Anouther Payment For done For The Same Type ------------------------------
-                    ServicePayment oldPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard));
+                    ServicePayment oldPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard) && x.PaymentStatus!= (int)Core.Utilites.PaymentStatus.Void);
                     if (oldPayment != null)
                     {
                         if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(CheckOldPaymentperiod) > DateTime.Now)
@@ -889,7 +889,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
                         Amount = paymentAmount,
                         PAYID = paymentresponse.PAYID,
-                        OrderID = paymentresponse.OrderId
+                        OrderID = paymentresponse.OrderId,
+                        IsConfirmed = false
                     };
                     db.ServicePayment.Add(servicePayment);
                     db.SaveChanges();
@@ -1099,7 +1100,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                     PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
                     Amount = paymentAmount,
                     PAYID = paymentresponse.PAYID,
-                    OrderID = paymentresponse.OrderId
+                    OrderID = paymentresponse.OrderId,
+                    IsConfirmed = false
                 };
                 db.ServicePayment.Add(servicePayment);
                 db.SaveChanges();
@@ -1232,7 +1234,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                 if (BlockPaymentAfterDelivery)
                 {
                     bool IsTripCompleted = false;
-                    LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
+                    DeliveryCommunicator.TripInformationResponse tripInfo = new DeliveryCommunicator.TripInformationResponse();
                     DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
 
                     using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
@@ -1272,7 +1274,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                     //----------------------Check for Another Payment done or in process ------------------------------
 
 
-                    ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard);
+                    ServicePayment oldPayment = db.ServicePayment.FirstOrDefault(x => x.RegId == regId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard) && x.PaymentStatus!= (int)Core.Utilites.PaymentStatus.Void);
                     if (oldPayment != null)
                     {
                         if (oldPayment.IsServiceDelivered == true && oldPayment.IsConfirmed == true && oldPayment.CreationDate.AddMinutes(CheckOldPaymentperiod) > DateTime.Now)
@@ -1605,7 +1607,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                 paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
                 paymentRequest.IsOnlinePayment = false;
                 paymentRequest.Benefited_UID = userReg.AccountNumber;
-                paymentRequest.PaymentMethodID = (eMethodID)paymentOperation;
+                paymentRequest.PaymentMethodID = eMethodID.AUTH_To_Capture;
                 paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_APPLEPAY_WITH_PLAN_PAYMENT.ToString() + "_" + number.BookedNumber + "_" + plansList + "_Auth";
                 var paymentresponse = paymentgateway.Authorize(paymentRequest, number.BookedNumber);
                 var servicePayment = new ServicePayment
@@ -1825,6 +1827,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
 
                             return true;
                         }
+                        else if (!string.IsNullOrEmpty(Response.Processor_Response_Code))
+                        {
+                            responseCode = (int)paymentGateWayAPIs.ErrorMapping(int.Parse(Response.Processor_Response_Code));
+                            return false;
+                        }
                         else
                         {
                             responseCode = -30;
@@ -1833,13 +1840,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                     }
                     else
                     {
-                        if (Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds || Convert.ToInt32(status) == 3029)
+                        var intStatus = 0;
+                        if (int.TryParse(status,out intStatus) && Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds || Convert.ToInt32(status) == 3029)
                         {
                             responseCode = -10;
                             HttpClientContext.Add("ResponseCode", "InsufficientFunds");
                             return false;
                         }
-                        else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                        else if (int.TryParse(status, out intStatus) && Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
                         {
                             responseCode = -8;
                             HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
@@ -2248,7 +2256,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
 
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
 
-                var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
+                var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
 
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
 

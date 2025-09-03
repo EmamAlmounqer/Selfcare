@@ -21,10 +21,10 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
         #endregion
         [Route("CheckEligibility")]
         [HttpPost]
-        public CheckEligibilityV2Response CheckEligibilityV2(string IDNumber, string IDType, string NationalityID, string CityId, string ContactNumber, string PassportID, string iSOCode)
+        public CheckEligibilityV2Response CheckEligibilityV2(string IDNumber, string IDType, string NationalityID, string CityId, string ContactNumber, string PassportID, string iSOCode/*, string borderID*/)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "IDNumber", IDNumber }, { "IDType", IDType }, { "NationalityID", NationalityID }, { "CityId", CityId }, { "ContactNumber", ContactNumber }, { "PassportID", PassportID }, { "iSOCode", iSOCode } };
+            var param = new Dictionary<string, object> { { "IDNumber", IDNumber }, { "IDType", IDType }, { "NationalityID", NationalityID }, { "CityId", CityId }, { "ContactNumber", ContactNumber }, { "PassportID", PassportID }, { "iSOCode", iSOCode }/*, { "borderID", borderID } */};
             CheckEligibilityV2Response returnParam = new CheckEligibilityV2Response();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -417,10 +417,10 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
         #endregion
         [Route("IsEligibleForPostpaid")]
         [HttpPost]
-        public IsEligibleForPostpaidResponse IsEligibleForPostpaid(string MSISDN = "", string PPLCode = "", string FirstName = null, string LastName = null, DateTime? DateOfBirth = null, int? MaritalStatus = null, int? Gender = null, string Residence = null,  string Nationality = null , string PhoneNumber = null )
+        public IsEligibleForPostpaidResponse IsEligibleForPostpaid(string MSISDN = "", string PPLCode = "", string FirstName = null, string LastName = null, DateTime? DateOfBirth = null, int? MaritalStatus = null, int? Gender = null, string Residence = null, string Nationality = null, string PhoneNumber = null)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN" , MSISDN },{ "PPLCode" , PPLCode },{ "FirstName" , FirstName } ,{ "LastName", LastName }, { "DateOfBirth", DateOfBirth },{ "MaritalStatus", MaritalStatus }, { "Gender", Gender }, { "Residence", Residence }, { "Nationality", Nationality }, { "PhoneNumber", PhoneNumber } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PPLCode", PPLCode }, { "FirstName", FirstName }, { "LastName", LastName }, { "DateOfBirth", DateOfBirth }, { "MaritalStatus", MaritalStatus }, { "Gender", Gender }, { "Residence", Residence }, { "Nationality", Nationality }, { "PhoneNumber", PhoneNumber } };
             IsEligibleForPostpaidResponse returnParam = new IsEligibleForPostpaidResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -429,7 +429,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
                 {
                     using (CheckEligibilitOperation activationOperation = new CheckEligibilitOperation())
                     {
-                        returnParam = activationOperation.IsEligibleForPostPaid(MSISDN, PPLCode, FirstName, LastName, DateOfBirth?? DateTime.Now, MaritalStatus, Gender, Residence, Nationality, PhoneNumber);
+                        returnParam = activationOperation.IsEligibleForPostPaid(MSISDN, PPLCode, FirstName, LastName, DateOfBirth ?? DateTime.Now, MaritalStatus, Gender, Residence, Nationality, PhoneNumber);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "IsEligibleForPostpaid");
 

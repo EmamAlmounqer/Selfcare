@@ -21,7 +21,7 @@ namespace LP.WSC.DataAccess
         public string TagName { get; set; }
     
         public virtual AccessType AccessType { get; set; }
-        public virtual Booked_Numbers Booked_Numbers { get; set; }
         public virtual Registration Registration { get; set; }
+        public virtual Booked_Numbers Booked_Numbers { get; set; }
     }
 }

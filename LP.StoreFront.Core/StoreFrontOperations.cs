@@ -1799,7 +1799,7 @@ namespace LP.Storefront.Core
             
             using (SFEntities db = new SFEntities())
             {
-                var result = db.Database.SqlQuery<StoreFrontTree_Result>("exec StoreFrontTree @ChannelId,@BrandId,@IsSupportTool, @NONLoggedInUsers, @ProductCodes, @VisibilityTypeForCard, @TypeCode WITH RECOMPILE ", new SqlParameter("ChannelId", channelId), new SqlParameter("BrandId", brandId), new SqlParameter("IsSupportTool", isSupportTool), new SqlParameter("NONLoggedInUsers", displayToNonLoggedInUsers), new SqlParameter("@ProductCodes", codes), new SqlParameter("@VisibilityTypeForCard", visibilityType), new SqlParameter("@TypeCode", TypeCodes )).ToList();
+                var result = db.Database.SqlQuery<StoreFrontTree_Result>("exec StoreFrontTree @ChannelId,@BrandId,@IsSupportTool, @NONLoggedInUsers, @ProductCodes, @VisibilityTypeForCard, @TypeCode  ", new SqlParameter("ChannelId", channelId), new SqlParameter("BrandId", brandId), new SqlParameter("IsSupportTool", isSupportTool), new SqlParameter("NONLoggedInUsers", displayToNonLoggedInUsers), new SqlParameter("@ProductCodes", codes), new SqlParameter("@VisibilityTypeForCard", visibilityType), new SqlParameter("@TypeCode", TypeCodes )).ToList();
                 response.MainCategory = result.Where(x => x.IsMain.HasValue && x.IsMain.Value).OrderBy(x => x.Main_Order.Value).Select(x => new Tree.MainCategory()
                 {
                     Id = x.Main_Id.Value,

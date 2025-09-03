@@ -86,8 +86,8 @@ namespace LP.WSC.Core.Utilites
         private static int NumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings["NumberOfRetries"]);
         private static bool IsKSA = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKSA"]);
         private static string _customerTagName = ConfigurationManager.AppSettings["CustomerTagName"];
-        private static List<string> _eligibilieTypesCreationMessage = System.Configuration.ConfigurationManager.AppSettings["EligibilieTypesCreationMessage"].ToStringList();
-
+        private static List<int> _MBBproductCodes = System.Configuration.ConfigurationManager.AppSettings["MBBProductCodes"].ToIntegerList();
+        private static List<string> _eligibileTypesForCustomCreatonMeassage = System.Configuration.ConfigurationManager.AppSettings["EligibileTypesForCustomCreatonMeassage"].ToStringList();
         #region =============== Members ================
 
         // private string htmlpathEn = ConfigurationManager.AppSettings.Get(@"htmlpathEn");
@@ -2261,7 +2261,7 @@ namespace LP.WSC.Core.Utilites
                                     break;
                                 if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.IsMNP == false))
                                     flowStatusFlags.Add(item.FlagsName, false);
-                                else if (number.Any(x => ((x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.IsMNP == true)))
+                                else if (number.Any(x => ((/*x.ReservationStatus == (int)ReservationType.cancel ||*/ x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.IsMNP == true)))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2422,7 +2422,7 @@ namespace LP.WSC.Core.Utilites
 
                             case (int)FlowStatusFlags.AbsherNeeded:
 
-                                if (!db.AbsherDetails.Any(p => p.RegID == RegId && p.IsValid == true && p.Token != null && p.ExpiryTime > DateTime.Now) && (user.CustomerEligibililtyID != null && user.CustomerEligibililtyID != 0 && user.CustomerEligibililty.IsEligibleForAbsher == true))
+                                if (!db.AbsherDetails.Any(p => p.RegID == RegId && p.IsValid == true && (p.Token != null && p.AbsherToken != null) && p.ExpiryTime > DateTime.Now) && (user.CustomerEligibililtyID != null && user.CustomerEligibililtyID != 0 && user.CustomerEligibililty.IsEligibleForAbsher == true))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2570,8 +2570,7 @@ namespace LP.WSC.Core.Utilites
                                 }
                                 break;
                             case (int)FlowStatusFlags.onboardingChargeCaptured:
-                                if (SimActivated == true)
-                                    break;
+                               
                                 ServicePayment AuthorizeForOnboardingPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == RegId && x.ServiceId == (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding);
 
                                 if (AuthorizeForOnboardingPayment != null && AuthorizeForOnboardingPayment.PaymentTransactionId != null
@@ -2589,7 +2588,7 @@ namespace LP.WSC.Core.Utilites
                                     break;
                                 if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 0))
                                 {
-                                    if (db.ServicePayment.Any(x => x.RegId == RegId && x.IsConfirmed == false && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)))
+                                    if (db.ServicePayment.Any(x => x.RegId == RegId &&  x.PaymentStatus != (int)Core.Utilites.PaymentStatus.Void && (x.IsConfirmed == false || x.IsConfirmed == null) && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)))
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
@@ -2598,6 +2597,55 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
+                            case (int)FlowStatusFlags.onboardingPaymentExpired:
+                                if (SimActivated == true)
+                                    break;
+                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit) && p.BookingStatus == 0))
+                                {
+                                    var AuthorizePayment=db.ServicePayment.Where(x => x.RegId == RegId && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding
+                                    || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard
+                                    || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding
+                                    || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)).OrderByDescending(x => x.ID).FirstOrDefault();
+
+                                    if(AuthorizePayment!=null && AuthorizePayment.PaymentStatus==(int)Core.Utilites.PaymentStatus.Void)
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+
+                                }
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.ActivationContactMemberCareButton:
+                                if (SimActivated == true)
+                                    break;
+                                var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus==0);
+                                if (BookedNumber != null)
+                                {
+                                    if (BookedNumber.ActivationState == 2)
+                                    {
+                                        break;
+                                    }
+                                    else if (BookedNumber.ActivationState == 3)
+                                    {
+                                        var RetryActivationCount = int.Parse(System.Configuration.ConfigurationManager.AppSettings["RetryActivationCount"]??"0");
+                                        if(RetryActivationCount==0 || BookedNumber.RetryActivationCount >= RetryActivationCount)
+                                        {
+                                            flowStatusFlags.Add(item.FlagsName, true);
+                                        }
+                                        else
+                                        {
+                                            flowStatusFlags.Add(item.FlagsName, false);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                    }
+                                }
+                                   
+                                break;
+                                
                             //case (int)FlowStatusFlags.Tahaqoq_Reached_max_number_of_retries:
                             //    if (SimActivated == true && IsKSA==true)
                             //        break;
@@ -2607,7 +2655,7 @@ namespace LP.WSC.Core.Utilites
                             //        flowStatusFlags.Add(item.FlagsName, false);
                             //    break;
                             case (int)FlowStatusFlags.ShowCustomAccountCreationMessage:
-                                if (_eligibilieTypesCreationMessage.Any(value => value == IdType))
+                                if ((_MBBproductCodes.Any(value => value == Convert.ToInt32(db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == (int)ReservationType.initial).FirstOrDefault().ProductCode))) && _eligibileTypesForCustomCreatonMeassage.Any(value=> value == IdType))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -3094,7 +3142,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.PaymentPendingForonboarding:
                                 if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 0))
                                 {
-                                    if (db.ServicePayment.Any(x => x.RegId == RegId && x.IsConfirmed == false && (x.ServiceId == (int)Services.FamilyPayment || x.ServiceId == (int)Services.VerifyCCWithPayment || x.ServiceId == (int)Services.AuthorizeForFamilyPayment || x.ServiceId == (int)Services.AuthorizeForFamilyPaymentWithSaveCard)))
+                                    if (db.ServicePayment.Any(x => x.RegId == RegId && x.PaymentStatus != (int)Core.Utilites.PaymentStatus.Void && x.IsConfirmed == false && (x.ServiceId == (int)Services.FamilyPayment || x.ServiceId == (int)Services.VerifyCCWithPayment || x.ServiceId == (int)Services.AuthorizeForFamilyPayment || x.ServiceId == (int)Services.AuthorizeForFamilyPaymentWithSaveCard)))
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
@@ -3103,6 +3151,46 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
+
+                            case (int)FlowStatusFlags.onboardingPaymentExpired:
+
+                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit) && p.BookingStatus == 0))
+                                {
+                                    var AuthorizePayment = db.ServicePayment.Where(x => x.RegId == RegId && (x.ServiceId == (int)Services.FamilyPayment 
+                                    || x.ServiceId == (int)Services.VerifyCCWithPayment 
+                                    || x.ServiceId == (int)Services.AuthorizeForFamilyPayment 
+                                    || x.ServiceId == (int)Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(x => x.ID).FirstOrDefault();
+
+                                    if (AuthorizePayment != null && AuthorizePayment.PaymentStatus == (int)Core.Utilites.PaymentStatus.Void)
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+
+                                }
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.ActivationContactMemberCareButton:
+                                var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus==0 && x.ActivationState == 3);
+                                if (BookedNumber != null)
+                                {
+                                    var RetryActivationCount = int.Parse(System.Configuration.ConfigurationManager.AppSettings["RetryActivationCount"] ?? "0");
+                                    if (RetryActivationCount == 0 ||BookedNumber.RetryActivationCount >= RetryActivationCount)
+                                        {
+                                            flowStatusFlags.Add(item.FlagsName, true);
+                                        }
+                                        else
+                                        {
+                                            flowStatusFlags.Add(item.FlagsName, false);
+                                        }
+
+                                }
+                                else
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                }
+
+                                    break;
                             default:
                                 if (CustomerFlowStatusFlagList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -4237,7 +4325,11 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         ShowCustomAccountCreationMessage = 90,
         [EnumMember]
-        is_not_eligible_for_postpaid = 91
+        is_not_eligible_for_postpaid = 91,
+        [EnumMember]
+        onboardingPaymentExpired = 92,
+        [EnumMember]
+        ActivationContactMemberCareButton = 93,
     }
     public enum ScannedDocumentPageID
     {
@@ -4728,6 +4820,7 @@ namespace LP.WSC.Core.Utilites
         UFC = 26,
         Discovery = 27,
         BluTV = 28,
+        VOICE_FLEXI=29,
         STC = 35,
 
     }

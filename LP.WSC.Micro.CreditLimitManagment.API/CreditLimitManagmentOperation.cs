@@ -206,7 +206,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                             if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                             else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString()+"_Auth";
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString() + "_Auth";
                             paymentRequest.CardId = userCreditCard.CreditID;
                             paymentRequest.PaymentTransActionId = -1;
                             paymentRequest.IsOnlinePayment = false;
@@ -265,22 +265,22 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
 
                                     if (updateOOBUAResponse.ErrorCode == "0")//  "0" Success reponce from nobil
                                     {
-                                            UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+                                        UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
 
-                                            UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
-                                            UpdateAuthorizeRequest.AuthID = authid;
-                                            UpdateAuthorizeRequest.Subscribername = null;
-                                            UpdateAuthorizeRequest.UserIp = userIp;
-                                            UpdateAuthorizeRequest.Channel = ChannelID;
-                                            UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString() + "_Charge";
+                                        UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                        UpdateAuthorizeRequest.AuthID = authid;
+                                        UpdateAuthorizeRequest.Subscribername = null;
+                                        UpdateAuthorizeRequest.UserIp = userIp;
+                                        UpdateAuthorizeRequest.Channel = ChannelID;
+                                        UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString() + "_Charge";
                                         UpdateAuthorizeRequest.Ownertelno = null;
-                                            UpdateAuthorizeRequest.Ownertown = null;
-                                            UpdateAuthorizeRequest.Device = null;
-                                            UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                        UpdateAuthorizeRequest.Ownertown = null;
+                                        UpdateAuthorizeRequest.Device = null;
+                                        UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                                         UpdateAuthorizeRequest.IsSuccess = true;
 
 
-                                            UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+                                        UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
 
                                         if (UpdateAuthorizeResponse.response.IsSuccess)
                                         {
@@ -314,31 +314,31 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                                             Result.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
                                             return Result;
                                         }
-                                        
-                                        
+
+
                                     }
                                     else
                                     {
 
-                                            UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+                                        UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
 
-                                            UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
-                                            UpdateAuthorizeRequest.AuthID = authid;
-                                            UpdateAuthorizeRequest.Subscribername = null;
-                                            UpdateAuthorizeRequest.UserIp = userIp;
-                                            UpdateAuthorizeRequest.Channel = ChannelID;
-                                            UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString()+ "_Void";
-                                            UpdateAuthorizeRequest.Ownertelno = null;
-                                            UpdateAuthorizeRequest.Ownertown = null;
-                                            UpdateAuthorizeRequest.Device = null;
-                                            UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                        UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                        UpdateAuthorizeRequest.AuthID = authid;
+                                        UpdateAuthorizeRequest.Subscribername = null;
+                                        UpdateAuthorizeRequest.UserIp = userIp;
+                                        UpdateAuthorizeRequest.Channel = ChannelID;
+                                        UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString() + "_Void";
+                                        UpdateAuthorizeRequest.Ownertelno = null;
+                                        UpdateAuthorizeRequest.Ownertown = null;
+                                        UpdateAuthorizeRequest.Device = null;
+                                        UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                                         UpdateAuthorizeRequest.IsSuccess = false;
 
 
-                                            UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
-                                            HttpClientContext.Add("ResponseCode", "TechnicalError");
-                                            Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
-                                            return Result;
+                                        UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+                                        HttpClientContext.Add("ResponseCode", "TechnicalError");
+                                        Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                        return Result;
 
 
                                     }
@@ -387,7 +387,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                             if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                             else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString() + "_Family_Numbe_" + MSISDN+"_Auth";
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString() + "_Family_Numbe_" + MSISDN + "_Auth";
                             paymentRequest.CardId = userCreditCard.CreditID;
                             paymentRequest.PaymentTransActionId = -1;
                             paymentRequest.IsOnlinePayment = false;
@@ -764,7 +764,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             try
                             {
 
-                               
+
                                 //if (paymentresponse.Acquirer_Response_Code != null && (paymentresponse.Acquirer_Response_Code == "00" || paymentresponse.Acquirer_Response_Code == "0"))
                                 //{
 
@@ -861,7 +861,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                                             paymentonetimeresults.Response = (new ValidationMsg())[ResponseCode.PaymentPending].Result;
                                             return paymentonetimeresults;
                                         }
-                                        
+
                                     }
                                     else
                                     {
@@ -942,14 +942,14 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                                 paymentRequest.Channel = ChannelID;
                                 paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
                                 paymentRequest.CardAlias = Alias;
-                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + "Family_Number_" + MSISDN + "_" + Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString()+"_Auth";
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + "Family_Number_" + MSISDN + "_" + Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString() + "_Auth";
                                 //paymentRequest.PaymentTransActionId = -1;
                                 //paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = UserRegistration.AccountNumber;
                                 paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                                 //paymentRequest.CVV = "";
                                 paymentRequest.rememberCard = true;
-                                paymentresponse = paymentgateway.Authorize(paymentRequest,MSISDN);
+                                paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
 
 
                             }
@@ -1112,7 +1112,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge)
                         {
-                           
+
                             ConfirmRegisterCCWVerifyPaymentCallBackPayFort(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
                         }
                         ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
@@ -1412,7 +1412,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             paymentRequest.UserIp = userIp;
                             paymentRequest.UID = MainUaid;
                             paymentRequest.Channel = ChannelID;
-                            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                            paymentRequest.PaymentMethodID = eMethodID.AUTH_To_Capture;
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
                             paymentRequest.COM = Services.IncreaseCreditLimit.ToString() + "_Auth";
                             paymentRequest.IsOnlinePayment = false;
@@ -1422,33 +1422,44 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
                             try
                             {
-                                if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
+                                if (paymentresponse.Status.ToLower() != "Authorised".ToLower())
                                 {
-                                    Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
-                                    return Result;
-                                }
-                                else if ((paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == 5)|| paymentresponse.Status.ToLower()== "paymenterror")
-                                {
-                                    HttpClientContext.Add("ResponseCode", "PaymentFailure");
-                                    Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
-                                    return Result;
-                                }
-                                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
-                                {
-                                    HttpClientContext.Add("ResponseCode", "InsufficientFunds");
-                                    Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
-                                    return Result;
-                                }
-                                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
-                                {
-                                    HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
-                                    Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
-                                    return Result;
+                                    if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
+                                    {
+                                        Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                                        return Result;
+                                    }
+                                    else if ((paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == 5) || paymentresponse.Status.ToLower() == "paymenterror")
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                        Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                                        return Result;
+                                    }
+                                    else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "InsufficientFunds");
+                                        Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                                        return Result;
+                                    }
+                                    else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
+                                        Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                                        return Result;
+                                    }
+                                    else
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                        Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                                        return Result;
+                                    }
                                 }
                             }
                             catch (Exception ex)
                             {
-
+                                HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                                return Result;
                             }
                             var servicepayment = new ServicePayment
                             {
@@ -1544,7 +1555,7 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             paymentRequest.UserIp = userIp;
                             paymentRequest.UID = UserRegistration.AccountNumber; // Father CrmAccount
                             paymentRequest.Channel = ChannelID;
-                            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                            paymentRequest.PaymentMethodID = eMethodID.AUTH_To_Capture;
                             paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.INCREASE_CREDIT_LIMIT.ToString() + "_Family_Numbe_" + MSISDN + "_Auth";
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
@@ -1554,34 +1565,44 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             paymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
                             try
                             {
-
-                                if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
+                                if (paymentresponse.Status.ToLower() != "Authorised".ToLower())
                                 {
-                                    Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
-                                    return Result;
-                                }
-                                else if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == 5)
-                                {
-                                    HttpClientContext.Add("ResponseCode", "PaymentFailure");
-                                    Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
-                                    return Result;
-                                }
-                                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
-                                {
-                                    HttpClientContext.Add("ResponseCode", "InsufficientFunds");
-                                    Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
-                                    return Result;
-                                }
-                                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
-                                {
-                                    HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
-                                    Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
-                                    return Result;
+                                    if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
+                                    {
+                                        Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                                        return Result;
+                                    }
+                                    else if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == 5)
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                        Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                                        return Result;
+                                    }
+                                    else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "InsufficientFunds");
+                                        Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                                        return Result;
+                                    }
+                                    else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
+                                        Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                                        return Result;
+                                    }
+                                    else
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                        Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                                        return Result;
+                                    }
                                 }
                             }
                             catch (Exception ex)
                             {
-
+                                HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                                return Result;
                             }
                             var servicepayment = new ServicePayment
                             {
@@ -1604,12 +1625,12 @@ namespace LP.WSC.Micro.CreditLimitManagment.API
                             //return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
                             if (ConfirmOneTimeRecharge(paymentresponse.PaymentTransactionsId, paymentresponse.OrderId, ePaymentStatus.COMPLETED, out responseCode))
                             {
-                               //// updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = amount, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), PaymentMethod = 3 });
-                               // if (updateOOBUAResponse.ErrorCode != "0")//  "0" Success reponce from nobil
-                               // {
-                               //     Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
-                               //     return Result;
-                               // }
+                                //// updateOOBUAResponse = CRMWrapper.UpdateOOBUA(new UpdateOOBUARequest() { PhoneNo = MSISDN, Amount = amount, ReceiptNumber = paymentresponse.PaymentTransactionsId.ToString(), PaymentMethod = 3 });
+                                // if (updateOOBUAResponse.ErrorCode != "0")//  "0" Success reponce from nobil
+                                // {
+                                //     Result.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                                //     return Result;
+                                // }
                                 RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
                                 RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
                                 PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));

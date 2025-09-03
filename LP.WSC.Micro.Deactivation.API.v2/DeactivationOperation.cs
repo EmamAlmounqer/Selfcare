@@ -87,7 +87,9 @@ namespace LP.WSC.Micro.Deactivation.API.v2
                                             {
                                                 NotificationEngine notification = new NotificationEngine();
                                                 List<EventParam> parameterList = new List<EventParam>();
+
                                                 parameterList = new List<EventParam>();
+                                                parameterList.Add(new EventParam() { Name='MSISDN',Value= MSISDN })
                                                 notification.CallNotification("Deactivation/Confirm", oBooked_Numbers.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
 
                                                 if (!(db.Booked_Numbers.Any(x => x.RegId == oBooked_Numbers.RegId && x.BookedNumber != MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) || db.Access.Any(e => e.RegID == oBooked_Numbers.RegId)))

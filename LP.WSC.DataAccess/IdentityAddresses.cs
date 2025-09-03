@@ -25,8 +25,6 @@ namespace LP.WSC.DataAccess
         public string Floor { get; set; }
         public string Direction { get; set; }
     
-        public virtual GovernorateAreas GovernorateAreas { get; set; }
-        public virtual Governorates Governorates { get; set; }
         public virtual UserIdentity UserIdentity { get; set; }
     }
 }

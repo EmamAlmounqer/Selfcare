@@ -318,7 +318,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     {
                         bookedNumber.BookingExpiryDate = InitialexpiryDate;
 
-                        Booked_Numbers paidNumber = context.Booked_Numbers.Where(x => x.RegId == RegistrationDetails.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == bookedNumber.VanityLevelId && (x.ReservationStatus == (int)ReservationType.cancel|| x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus!=1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
+                        Booked_Numbers paidNumber = context.Booked_Numbers.Where(x => x.RegId == RegistrationDetails.ID && x.IsPrimary && x.ServicePaymentId != null && x.ServicePayment.PaymentStatus!=(int)Core.Utilites.PaymentStatus.Void && x.VanityLevelId == bookedNumber.VanityLevelId && (x.ReservationStatus == (int)ReservationType.cancel|| x.ReservationStatus == (int)ReservationType.autoCancel) && x.BookingStatus!=1).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
                         if (paidNumber != null)
                         {
                             VanityLevels vanityDetails = context.VanityLevels.FirstOrDefault(x => x.VanityID == bookedNumber.VanityLevelId && (x.Version == VanityVersion || x.Version == null));
@@ -345,7 +345,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     {
                         bookedNumber.BookingExpiryDate = InitialexpiryDate;
 
-                        Booked_Numbers paidNumber = context.Booked_Numbers.Where(x => x.RegId == RegistrationDetails.ID && x.IsPrimary && x.ServicePaymentId != null && x.VanityLevelId == bookedNumber.VanityLevelId && x.ReservationStatus != (int)ReservationType.Termination).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
+                        Booked_Numbers paidNumber = context.Booked_Numbers.Where(x => x.RegId == RegistrationDetails.ID && x.IsPrimary && x.ServicePaymentId != null && x.ServicePayment.PaymentStatus != (int)Core.Utilites.PaymentStatus.Void && x.VanityLevelId == bookedNumber.VanityLevelId && x.ReservationStatus != (int)ReservationType.Termination).OrderByDescending(y => y.ReservationTime).FirstOrDefault();
                         if (paidNumber != null)
                         {
                             VanityLevels vanityDetails = context.VanityLevels.FirstOrDefault(x => x.VanityID == bookedNumber.VanityLevelId && (x.Version == VanityVersion || x.Version == null));

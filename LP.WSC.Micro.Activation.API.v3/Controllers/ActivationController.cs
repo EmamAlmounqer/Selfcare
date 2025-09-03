@@ -251,7 +251,7 @@ namespace LP.WSC.Micro.Activation.API.v3.Controllers
         public booleanResult token(string Token, String CreationDate,int Category)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "Token", Token }, { "CreationDate", CreationDate } };
+            var param = new Dictionary<string, object> { { "Token", Token }, { "CreationDate", CreationDate }, { "Category", Category } };
 
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;

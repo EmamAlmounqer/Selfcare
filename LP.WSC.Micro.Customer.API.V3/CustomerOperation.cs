@@ -1,15 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
+using LP.WSC.Core.NotificationIntegration;
 using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.TraccarProxy;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.Customer;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
-using LP.WSC.Core.Utilites;
-using LP.WSC.DataAccess;
-using LP.WSC.Core.CRMIntegration;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using LP.WSC.Core.NotificationIntegration;
 

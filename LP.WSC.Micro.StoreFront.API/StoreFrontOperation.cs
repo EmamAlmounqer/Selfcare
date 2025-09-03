@@ -194,10 +194,16 @@ namespace LP.WSC.Micro.StoreFront.API
                 // is primary equal to true
 
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
+                
                 ResultCode resultCode;
+                List<Core.ExternalProductAPIs.Country> CountriesWithOperators = new List<Core.ExternalProductAPIs.Country>();
+
                 using (POPlanServices client = new POPlanServices())
                 {
+                    ResultCode ResultCode;
                     productCode = productCode <= 0 ? client.GetProductCode(regId) : productCode;
+                    CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, productCode, out ResultCode);
+
                     string free_balance_flag = db.BusinessSettings.FirstOrDefault(x => x.Key == "free_balance_flag").Value;
                     if (free_balance_flag == "True")
                     {
@@ -382,8 +388,8 @@ namespace LP.WSC.Micro.StoreFront.API
                                 else
                                 {
                                     PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotion = null }, out resultCode);
-                                    var virgin150 = JsonConvert.SerializeObject(PredefinedPlanService.Where(x => x.PredefinedPlanNameEn == "Virgin150").FirstOrDefault());
-                                    var virgin200 = JsonConvert.SerializeObject(PredefinedPlanService.Where(x => x.PredefinedPlanNameEn == "Virgin200").FirstOrDefault());
+                                   // var virgin150 = JsonConvert.SerializeObject(PredefinedPlanService.Where(x => x.PredefinedPlanNameEn == "Virgin150").FirstOrDefault());
+                                   // var virgin200 = JsonConvert.SerializeObject(PredefinedPlanService.Where(x => x.PredefinedPlanNameEn == "Virgin200").FirstOrDefault());
 
                                 }
                             }
@@ -535,13 +541,23 @@ namespace LP.WSC.Micro.StoreFront.API
                                 orignalSize = ConvertMillisecondsToMinutes(plan.InitialValue);
 
                             }
+                            List<string> _countries = new List<string>();
+                            if (plan.ZoneIds.Count > 0)
+                            {
 
+                                foreach (int Zones in plan.ZoneIds)
+                                {
+
+                                    string _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                    _countries.Add(_CountryCodeISO3);
+                                }
+                            }
                             plans.Add(new PreDefinedPlan()
                             {
                                 Name = plan.Name,
                                 Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
                                 Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
-                                Value = ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_INT || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_IN_ROM) ? plan.InitialValue : string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
+                                Value = ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_INT || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_IN_ROM || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_FLEXI) ? plan.InitialValue : string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
                                 PlanID = (int)plan.Id,
                                 ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
                                 Validity = plan.DurationInDays
@@ -1054,6 +1070,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 var customerEligibility = db.CustomerEligibililty.Where(x => x.ID == customerEligibilityId).FirstOrDefault();
 
                 customerIDType = isCustomerHasActiveAccount ? customerEligibility?.IDType : "";
+                customerIDType = string.IsNullOrEmpty(customerIDType) ? string.Empty : customerIDType;
 
                 // determine the product codes depend on the process
                 if (isFamily)

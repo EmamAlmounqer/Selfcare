@@ -34,7 +34,11 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
         {
             ScoringResponse scoringResponse = new ScoringResponse();
             var Customer = new Customer_Rating();
-
+            //scoringResponse.Scoring = new Scoring();
+            //scoringResponse.Scoring.score = 5;
+            //scoringResponse.Scoring.SimaScore = 0;
+            //scoringResponse.Scoring.source = "DWH";
+            //return scoringResponse;
             using (CreditScoringEntities db = new CreditScoringEntities())
             {
                 Customer = db.Customer_Rating.Where(x => x.CustIDNo == CustomerID).OrderByDescending(x => x.Timestamp).FirstOrDefault();
@@ -50,6 +54,7 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
                     return scoringResponse;
 
                 }
+                
                 var DwhScore = 0;
                 #region DWH
                 VerticaConnection DWHConnection = new VerticaConnection();

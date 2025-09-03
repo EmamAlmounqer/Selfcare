@@ -951,6 +951,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
             }
             catch (Exception ex)
             {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ProcessPaymentResponseFromExternalPartySync", ex.Message + (ex.InnerException!=null ?" || "+ ex.InnerException.Message: ""));
                 PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ProcessPaymentResponseFromExternalPartySync, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
                 return new CreditCardRegistrationResponse();
             }

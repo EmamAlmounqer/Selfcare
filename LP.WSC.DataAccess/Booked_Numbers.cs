@@ -21,12 +21,12 @@ namespace LP.WSC.DataAccess
             this.ChangeOwnerHistory = new HashSet<ChangeOwnerHistory>();
             this.CustomerAdsConsumption = new HashSet<CustomerAdsConsumption>();
             this.CustomerAgeRange = new HashSet<CustomerAgeRange>();
+            this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.LostSIMsLogs = new HashSet<LostSIMsLogs>();
             this.MNPStaging = new HashSet<MNPStaging>();
             this.PromoCode1 = new HashSet<PromoCode>();
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.Threshold = new HashSet<Threshold>();
-            this.DeliveryRequest = new HashSet<DeliveryRequest>();
         }
     
         public int ID { get; set; }
@@ -83,6 +83,7 @@ namespace LP.WSC.DataAccess
         public string Avatar { get; set; }
         public bool IsMainPlanShare { get; set; }
         public Nullable<int> MNPDetailsID { get; set; }
+        public Nullable<int> RetryActivationCount { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }
@@ -101,6 +102,8 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerAgeRange> CustomerAgeRange { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<LostSIMsLogs> LostSIMsLogs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MNPStaging> MNPStaging { get; set; }
@@ -110,8 +113,5 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<ShipmentDetails> ShipmentDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Threshold> Threshold { get; set; }
-        public virtual Province Province1 { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
     }
 }

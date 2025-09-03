@@ -1114,7 +1114,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                         IsDefaultSubscription = true,
                                         Language = language,
                                         KitID = userIMSI ?? null,
-                                        AbsherToken=NewAbsherToken,
+                                        //AbsherToken=NewAbsherToken,
                                         MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn
                                         {
                                             ContactNumber = UserCommitNumber.MNPContactNumber,
@@ -1816,7 +1816,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     using (WSCEntities db = new WSCEntities())
                     {
                         bool IsTripCompleted = false;
-                        LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
+                       DeliveryCommunicator.TripInformationResponse tripInfo = new DeliveryCommunicator.TripInformationResponse();
                         DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
 
                         using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
@@ -1885,8 +1885,13 @@ namespace LP.WSC.Micro.Activation.V2.API
                             try
                             {
                                 string Results;
-                                LP.WSC.Micro.NBO.DeliveryInformation.API.DeliveryInformation clent = new NBO.DeliveryInformation.API.DeliveryInformation();
-                                clent.GetDeliverSIMTripTracking(delivery.CareemBookingID, regId, out Results);
+
+                                //LP.WSC.Micro.NBO.DeliveryInformation.API.DeliveryInformation clent = new NBO.DeliveryInformation.API.DeliveryInformation();
+                                //clent.GetDeliverSIMTripTracking(delivery.CareemBookingID, regId, out Results);
+                                using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
+                                {
+                                    var TripInformationResponseobj = Client.GetTripInformation(delivery.CareemBookingID, regId);
+                                }
                                 isPlansPaid = true;
                             }
                             catch (Exception ex)
@@ -2514,7 +2519,7 @@ namespace LP.WSC.Micro.Activation.V2.API
             using (WSCEntities db = new WSCEntities())
             {
                 bool IsTripEnded = false;
-                LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
+                DeliveryCommunicator.TripInformationResponse tripInfo = new DeliveryCommunicator.TripInformationResponse();
                 DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(deliveryRequest => deliveryRequest.RequestDateTime)
                     .FirstOrDefault(deliveryRequest => deliveryRequest.RegID == regId && (deliveryRequest.RequestStatus == (int)eDeliveryRequestStatus.WaitingToAssignToDelivery || deliveryRequest.RequestStatus == (int)eDeliveryRequestStatus.Confirmed) && !string.IsNullOrEmpty(deliveryRequest.CareemBookingID));
 
@@ -2884,7 +2889,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     IsDefaultSubscription = true,
                     Language = language,
                     KitID = userIMSI ?? null,
-                    AbsherToken = NewAbsherToken,
+                   // AbsherToken = NewAbsherToken,
                     MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn
                     {
                         ContactNumber = UserCommitNumber.MNPContactNumber,
@@ -2905,6 +2910,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                         var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => /*x.RegId == regId&&*/ x.BookedNumber == UserCommitNumber.BookedNumber && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
                         if (BookedNumber != null)
                         {
+                            BookedNumber.RetryActivationCount = (BookedNumber.RetryActivationCount == null ? 0 : (BookedNumber.RetryActivationCount + 1));
                             if (!BookedNumber.IsMNP)
                                 BookedNumber.ActivationState = 2;
                             //else
@@ -2924,70 +2930,70 @@ namespace LP.WSC.Micro.Activation.V2.API
                             db.SaveChanges();
 
                             #region Capturepayment
-                            if (!string.IsNullOrEmpty(PAYID))
-                            {
-                                PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
-                                UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+                            //if (!string.IsNullOrEmpty(PAYID))
+                            //{
+                            //    PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+                            //    UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
 
-                                UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
-                                UpdateAuthorizeRequest.AuthID = PAYID;
-                                UpdateAuthorizeRequest.Subscribername = null;
-                                UpdateAuthorizeRequest.UserIp = "10.10.10.10";
-                                UpdateAuthorizeRequest.Channel = null;
-                                UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString() + "_" + BookedNumber.BookedNumber + "_Charge";
-                                UpdateAuthorizeRequest.Ownertelno = null;
-                                UpdateAuthorizeRequest.Ownertown = null;
-                                UpdateAuthorizeRequest.Device = null;
-                                UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
-                                UpdateAuthorizeRequest.IsSuccess = true;
+                            //    UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                            //    UpdateAuthorizeRequest.AuthID = PAYID;
+                            //    UpdateAuthorizeRequest.Subscribername = null;
+                            //    UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                            //    UpdateAuthorizeRequest.Channel = null;
+                            //    UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString() + "_" + BookedNumber.BookedNumber + "_Charge";
+                            //    UpdateAuthorizeRequest.Ownertelno = null;
+                            //    UpdateAuthorizeRequest.Ownertown = null;
+                            //    UpdateAuthorizeRequest.Device = null;
+                            //    UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                            //    UpdateAuthorizeRequest.IsSuccess = true;
 
 
-                                UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
-                                var AuthPayment = db.ServicePayment.FirstOrDefault(x => x.PAYID == PAYID && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard));
-                                if (UpdateAuthorizeResponse.response.IsSuccess)
-                                {
-                                    var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.SuccessMessage);
-                                    var servicePayment = new ServicePayment
-                                    {
-                                        PaymentTransactionId = strData.PaymentTransactionsId,
-                                        ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment,
-                                        MSISDN = AuthPayment.MSISDN,
-                                        CreationDate = DateTime.Now,
-                                        RegId = regId,
-                                        PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
-                                        Amount = AuthPayment.Amount,
-                                        PAYID = PAYID,
-                                        OrderID = strData.OrderId,
-                                        IsConfirmed = true,
-                                        IsServiceDelivered = true,
-                                        PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed,
-                                    };
-                                    db.ServicePayment.Add(servicePayment);
-                                    db.SaveChanges();
-                                    //service payment
-                                }
-                                else
-                                {
-                                    var PaymentStatus = paymentgateway.CheckPaymentStatusV3((int)AuthPayment.PaymentTransactionId);
-                                    var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.ErrorMessage);
-                                    var servicePayment = new ServicePayment
-                                    {
-                                        PaymentTransactionId = strData.PaymentTransactionsId,
-                                        ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment,
-                                        MSISDN = AuthPayment.MSISDN,
-                                        CreationDate = DateTime.Now,
-                                        RegId = regId,
-                                        PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
-                                        Amount = AuthPayment.Amount,
-                                        PAYID = PAYID,
-                                        OrderID = strData.OrderId,
-                                        PaymentStatus = PaymentStatus.Status
-                                    };
-                                    db.ServicePayment.Add(servicePayment);
-                                    db.SaveChanges();
-                                    //add new table to retry capture
-                                }
-                            }
+                            //    UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+                            //    var AuthPayment = db.ServicePayment.FirstOrDefault(x => x.PAYID == PAYID && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard));
+                            //    if (UpdateAuthorizeResponse.response.IsSuccess)
+                            //    {
+                            //        var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.SuccessMessage);
+                            //        var servicePayment = new ServicePayment
+                            //        {
+                            //            PaymentTransactionId = strData.PaymentTransactionsId,
+                            //            ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment,
+                            //            MSISDN = AuthPayment.MSISDN,
+                            //            CreationDate = DateTime.Now,
+                            //            RegId = regId,
+                            //            PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                            //            Amount = AuthPayment.Amount,
+                            //            PAYID = PAYID,
+                            //            OrderID = strData.OrderId,
+                            //            IsConfirmed = true,
+                            //            IsServiceDelivered = true,
+                            //            PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed,
+                            //        };
+                            //        db.ServicePayment.Add(servicePayment);
+                            //        db.SaveChanges();
+                            //        //service payment
+                            //    }
+                            //    else
+                            //    {
+                            //        var PaymentStatus = paymentgateway.CheckPaymentStatusV3((int)AuthPayment.PaymentTransactionId);
+                            //        var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.ErrorMessage);
+                            //        var servicePayment = new ServicePayment
+                            //        {
+                            //            PaymentTransactionId = strData.PaymentTransactionsId,
+                            //            ServiceId = (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment,
+                            //            MSISDN = AuthPayment.MSISDN,
+                            //            CreationDate = DateTime.Now,
+                            //            RegId = regId,
+                            //            PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                            //            Amount = AuthPayment.Amount,
+                            //            PAYID = PAYID,
+                            //            OrderID = strData.OrderId,
+                            //            PaymentStatus = PaymentStatus.Status
+                            //        };
+                            //        db.ServicePayment.Add(servicePayment);
+                            //        db.SaveChanges();
+                            //        //add new table to retry capture
+                            //    }
+                            //}
                             #endregion
                         }
 
@@ -2998,6 +3004,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                         var BookedNumber = db.Booked_Numbers.FirstOrDefault(x =>/* x.RegId == regId &&*/x.BookedNumber == UserCommitNumber.BookedNumber && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
                         if (BookedNumber != null)
                         {
+                            BookedNumber.RetryActivationCount = (BookedNumber.RetryActivationCount == null ? 0 : (BookedNumber.RetryActivationCount + 1));
                             BookedNumber.ActivationState = 3;
                             var AbsherCategory = db.AbsherCategory.FirstOrDefault(x => x.Category.ToLower() == "activation");
                             if (absherToken != null)

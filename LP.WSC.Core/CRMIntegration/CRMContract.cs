@@ -569,6 +569,9 @@ namespace LP.WSC.Core.CRMIntegration
         [JsonProperty("Name")]
         public string Name { get; set; }
 
+        [JsonProperty("NameAr")]
+        public string NameAr { get; set; }
+
         [JsonProperty("RefundMethods")]
         public List<RefundMethods> RefundMethods { get; set; }
     }
@@ -580,6 +583,11 @@ namespace LP.WSC.Core.CRMIntegration
 
         [JsonProperty("Name")]
         public string Name { get; set; }
+
+        [JsonProperty("NameAr")]
+        public string NameAr { get; set; }
+
+
     }
 
 
@@ -590,6 +598,8 @@ namespace LP.WSC.Core.CRMIntegration
 
         [JsonProperty("Name")]
         public string Name { get; set; }
+        [JsonProperty("NameAr")]
+        public string NameAr { get; set; }
     }
 
 

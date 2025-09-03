@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.eNETIntegration;
 using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
@@ -438,7 +439,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         responseCode = (int)ResponseCode.CardIsRemoved;
                         return paymentonetimeresults;
                     }
-                    else if (string.IsNullOrWhiteSpace(Acquirer_Response_Code))
+                    else if (!string.IsNullOrWhiteSpace(Acquirer_Response_Code))
                     {
                         paymentonetimeresults.Response.ErrorMessage = Acquirer_Response_Code;
                         db.SaveChanges();
@@ -981,9 +982,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                             UserPlan.ServicePayment = servicePayment;
                     }
                     db.SaveChanges();
-                    LP.WSC.Micro.PaymentManagement.API.PaymentManagement paymentManagement = new LP.WSC.Micro.PaymentManagement.API.PaymentManagement();
+                    //LP.WSC.Micro.PaymentManagement.API.PaymentManagement paymentManagement = new LP.WSC.Micro.PaymentManagement.API.PaymentManagement();
                     //bool confirmationResult = ConfirmOnlinePaymentTransaction(OrderId, Status, out responseCode);
-                    bool confirmationResult = paymentManagement.ConfirmOnlinePaymentTransaction(OrderId, Status, out responseCode);
+                    bool confirmationResult = ConfirmOnlinePaymentTransactionApplePay(OrderId, Status, out responseCode);
+                    
                     return (new SubmitFamilyTransOnlinePaymentResponse { Response = new Core.General.ResponseResult { Code = responseCode, IsSuccess = confirmationResult } });
 
                     //if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
@@ -1548,7 +1550,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         responseCode = (int)ResponseCode.Thecardisalreadyinuse;
                         return paymentonetimeresults;
                     }
-                    else if (string.IsNullOrWhiteSpace(Acquirer_Response_Code))
+                    else if (!string.IsNullOrWhiteSpace(Acquirer_Response_Code))
                     {
                         paymentonetimeresults.Response.ErrorMessage = Acquirer_Response_Code;
                         db.SaveChanges();
@@ -1823,7 +1825,171 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                 }
             }
         }
-       
+        public bool ConfirmOnlinePaymentTransactionApplePay(string orderId, string status, out int responseCode)
+        {
+            PaymentsManagement paymentsManagement = new PaymentsManagement();
+            NotificationEngine notification = new NotificationEngine();
+            List<EventParam> parameterList = new List<EventParam>();
+            PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+            POPlanServices planservices = new POPlanServices();
+            ResultCode resultCode = null;
+            CreditCardRegistrationResponse result = paymentGateWayAPIs.ConfirmUIPaymentAsync(orderId, status);
+            if (result.ID != 0)
+            {
+
+                using (WSCEntities db = new WSCEntities())
+                {
+                    ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.OrderID == orderId);
+
+                    if (servicepayment != null)
+                    {
+
+                        servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
+
+                      
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)
+                        {
+                            servicepayment.IsConfirmed = true;
+                            servicepayment.IsServiceDelivered = true;
+                            List<OneTimeRechargeByCardLog> recharges = db.OneTimeRechargeByCardLog.Where(r => r.ServicePaymentId == servicepayment.ID).ToList();
+                            foreach (var recharge in recharges)
+                            {
+                                recharge.Status = 3;
+                            }
+                            Boolean IseNET = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IseNET"]);
+
+                            if (IseNET)
+                            {
+                                var user = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId);
+                                var CustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == servicepayment.RegId);
+                                var number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == CustomerAgeRange.SubRegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0);
+
+                                if (number != null)
+                                {
+                                    using (var pay = new PaymentGateWayAPIs())
+                                    {
+                                        var paymentTransactions = pay.GetPaymentTransactionsAllStatusesWithDetailsByUID(user.AccountNumber, servicepayment.CreationDate.AddMinutes(-10), servicepayment.CreationDate.AddMinutes(30));
+                                        var transaction = paymentTransactions.FirstOrDefault(x => x.paymentTransactionID == servicepayment.PaymentTransactionId);
+                                        if (transaction != null)
+                                        {
+                                            if (number.IsMNP)
+                                            {
+
+                                                var payment = transaction.PaymentItems.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.wsPaymentGateWay.eServiceTypes.MNPOutstanding);
+
+                                                if (payment != null)
+                                                {
+                                                    var amount = payment.Amount;
+                                                    if (amount > 0)
+                                                    {
+
+                                                        string MSISDNWithoutCountry = number.BookedNumber;
+
+                                                        if (MSISDNWithoutCountry.StartsWith(COUNTRY_CODE))
+                                                        {
+                                                            MSISDNWithoutCountry = MSISDNWithoutCountry.Remove(0, 3);
+                                                        }
+
+                                                        List<eNETDonorsResponse> donorsList = eNetWrapper.DonorsList();
+                                                        var donor = donorsList.FirstOrDefault(x => x.CompanyName == "");
+
+
+                                                        string transactionId = eNetWrapper.TransactionInitial(new eNETTransactionInitialRequest() { Amount = amount, MSISDN = MSISDNWithoutCountry, DonorId = donor.DonorId });
+                                                        if (!string.IsNullOrEmpty(transactionId))
+                                                            eNetWrapper.TransactionConfirmation(new eNETTransactionConfirmationRequest() { TransactionId = transactionId });
+
+
+
+                                                    }
+
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+
+                        PlanTransactionHistory PlanTransactionHistory = db.PlanTransactionHistory.FirstOrDefault(x => x.PaymentTransactionsID == servicepayment.PaymentTransactionId);
+                        using (POPlanServices POPlanServices = new POPlanServices())
+                        {
+                            planservices.NotifyOnlinePaymentSREProcessStartAsync(servicepayment.MSISDN, servicepayment.ServiceId, PlanTransactionHistory?.PlanID?.ToIntegerList(), out resultCode);
+                            if (PlanTransactionHistory != null)
+                            {
+                                switch (servicepayment.ServiceId)
+                                {
+                                    case (int)eTransactionType.Booster:
+                                        //serviceType = Core.wsPaymentGateWay.eServiceTypes.SubscribeBooster;
+                                        break;
+                                    case (int)eTransactionType.ResumePlan:
+                                        //serviceType = Core.wsPaymentGateWay.eServiceTypes.SubscribeResumePlan;
+                                        break;
+                                    case (int)eTransactionType.Roaming:
+                                        //POPlanServices.Subscribe(new SubscribeRequest {PayId= PlanTransactionHistory.PAYID,ServiceIds=PlanTransactionHistory.PlanID.ToIntegerList(),ProcessAction=eProcessAction.Subscribe,TransactionId=(int)PlanTransactionHistory.PaymentTransactionsID,CustomerInfo=new SRECustomerInfo { UID=PlanTransactionHistory.Registration.AccountNumber,ProductCode= Convert.ToInt32(PlanTransactionHistory.Registration.ProductCode),MSISDN=PlanTransactionHistory.MSISDN} }, out resultCode);
+                                        break;
+                                    case (int)eTransactionType.RetryRenewal:
+                                        //serviceType = Core.wsPaymentGateWay.eServiceTypes.RetryRenewal;
+                                        break;
+
+                                }
+
+                            }
+
+                            db.SaveChanges();
+                        }
+
+
+                    }
+                }
+                responseCode = 0;
+                return true;
+            }
+            else
+            {
+                if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
+                {
+                    //if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
+                    //{
+                    if (result?.Acquirer_Response_Code != "00")
+                    {
+                        responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(result.Acquirer_Response_Code);
+                        return false;
+                    }
+                    else
+                    {
+                        responseCode = 0;
+                        return true;
+                    }
+                }
+                else
+                {
+                    if (Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds)
+                        responseCode = -10;
+                    else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                        responseCode = -8;
+                    else if (!string.IsNullOrEmpty(result?.Processor_Response_Code) || result.response?.Code != null)
+                    {
+                        int Response_Code = 0;
+                        if (!string.IsNullOrEmpty(result?.Processor_Response_Code))
+                        {
+                            Response_Code = int.Parse(result.Processor_Response_Code);
+                        }
+                        else
+                        {
+                            Response_Code = result.response.Code;
+
+                        }
+                        responseCode = (int)paymentGateWayAPIs.ErrorMapping(Response_Code);
+                    }
+                    else
+                        responseCode = -70;
+                    return false;
+                }
+
+            }
+        }
+
         [Serializable]
         public enum Services
         {

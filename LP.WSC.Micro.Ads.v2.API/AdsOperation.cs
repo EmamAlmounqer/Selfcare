@@ -20,6 +20,7 @@ using System.Net;
 using System.Text;
 using Newtonsoft.Json;
 using RestSharp.Serialization.Json;
+using PromotionBenefit = LP.WSC.Micro.Ads.v2.API.PromotionService.PromotionBenefit;
 
 namespace LP.WSC.Micro.Ads.v2.API
 {
@@ -138,25 +139,14 @@ namespace LP.WSC.Micro.Ads.v2.API
                 List<int> consumedAds = db.CustomerAdsConsumption.Where(conAds => conAds.RegID == RegId && conAds.BookedNumberID == number.ID).Select(p => p.ProAdID).ToList();
                 List<PromotionalAds> ads = null;
 
-                if (CheckVirginBrand)
-                {
-                    if (productcategoryfor5G.Contains(number.ProductCode))
-                        ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand && (p.PlanType == "Both" || p.PlanType == "5G")).OrderByDescending(p => p.ID).ToList();
-                    else if (postpaidproducts.Contains(number.ProductCode))
-                        ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand && (p.PlanType == "Both" || p.PlanType == "PostPaid")).OrderByDescending(p => p.ID).ToList();
-                    else
-                        ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand && (p.PlanType == "Both" || p.PlanType == "NormalPlan")).OrderByDescending(p => p.ID).ToList();
-                }
-                else
-                {
-                    if (productcategoryfor5G.Contains(number.ProductCode))
-                        ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && (p.PlanType == "Both" || p.PlanType == "5G")).OrderByDescending(p => p.ID).ToList();
-                    else if (postpaidproducts.Contains(number.ProductCode))
-                        ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && (p.PlanType == "Both" || p.PlanType == "PostPaid")).OrderByDescending(p => p.ID).ToList();
-                    else
-                        ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && (p.PlanType == "Both" || p.PlanType == "NormalPlan")).OrderByDescending(p => p.ID).ToList();
 
-                }
+                if (productcategoryfor5G.Contains(number.ProductCode))
+                    ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand && (p.PlanType == "Both" || p.PlanType == "5G")).OrderByDescending(p => p.ID).ToList();
+                else if (postpaidproducts.Contains(number.ProductCode))
+                    ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand && (p.PlanType == "Both" || p.PlanType == "PostPaid")).OrderByDescending(p => p.ID).ToList();
+                else
+                    ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID) && p.Brand == brand && (p.PlanType == "Both" || p.PlanType == "NormalPlan")).OrderByDescending(p => p.ID).ToList();
+
 
                 Dictionary<string, string> NextRenewalParams = new Dictionary<string, string>();
                 Results.ListOfAds = new List<GetAdS>();
@@ -325,7 +315,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                             }
                         }
                         promotion = null;
-                        if (ad.PromotionId != null)
+                        if (ad.PromotionId != null && ad.PromoNature != "Platro")
                         {
                             ESimDetails SimTypeDetail = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == number.ID && x.IsValid == true);
                             System.Collections.Generic.Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
@@ -464,6 +454,25 @@ namespace LP.WSC.Micro.Ads.v2.API
                                 continue;
                                 //}
                             }
+
+
+                            if (ad.PromoNature == "Platro")
+                            {
+                                int[] Serviceid = new int[0];
+                                PromotionBenefit results = new PromotionService.PromotionBenefit();
+                                using (PromotionService.PromotionServiceClient promoClient = new PromotionService.PromotionServiceClient())
+                                {
+                                    results = promoClient.HasPromotion(Convert.ToInt16(number.ProductCode), ad.PromotionId ?? 0, ad.PluginCode, MSISDN, Serviceid, null);
+                                    if (results == null || results.ExtraPromotionDetails==null)
+                                    {
+                                        continue;
+                                    }
+
+                                }
+                            }
+
+
+
                             Params = new Dictionary<string, string>();
                             foreach (ProAdsParams Param in ad.ProAdsParams)
                             {
@@ -518,11 +527,14 @@ namespace LP.WSC.Micro.Ads.v2.API
 
         string GetTWTDTO(string msisdn)
         {
+            string language = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
+
             GetTWTBannerRequest oGetTWTBannerRequest = new GetTWTBannerRequest()
             {
                 msisdn = msisdn,
                 transactionID = Guid.NewGuid().ToString(),
-                transactionTimestamp = GetTimestamp(DateTime.Now)
+                transactionTimestamp = GetTimestamp(DateTime.Now),
+                language = language
             };
             var client = new RestClient($"{_TWTbaseAddress}api/v1/twt/getBanner");
             var request = new RestRequest(Method.POST);

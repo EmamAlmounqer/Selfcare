@@ -20,6 +20,9 @@ namespace LP.WSC.Micro.HomeNotifications.API
         private static bool AllowTestEnviromentOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentOTP"]);
         private static int RetryRequestOTPCount = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPCount"] ?? "5");
         private static int RetryRequestOTPBlockTime = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPBlockTime"] ?? "30");
+
+        private static int PausePlanProccessID = Convert.ToInt16(ConfigurationManager.AppSettings["PausePlanProccessID"] ?? "26");
+        private static int PausePlanServiceID = Convert.ToInt16(ConfigurationManager.AppSettings["PausePlanServiceID"] ?? "449");
         public GetHomeNotificationsList GetHomeNotifications()
         {
             GetHomeNotificationsList Result = new GetHomeNotificationsList();
@@ -354,17 +357,17 @@ namespace LP.WSC.Micro.HomeNotifications.API
                         VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1);
                         if (ExistVerification != null)
                         {
-                            if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
-                            {
-                                Result.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
-                                return Result;
-                            }
-                            ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
-                            if (ExistVerification.RetryCount > RetryRequestOTPCount)
-                            {
-                                ExistVerification.RetryCount = 1;
-                            }
-                            ExistVerification.LastRetryDatetime = DateTime.Now;
+                            //if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                            //{
+                            //    Result.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                            //    return Result;
+                            //}
+                            //ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
+                            //if (ExistVerification.RetryCount > RetryRequestOTPCount)
+                            //{
+                            //    ExistVerification.RetryCount = 1;
+                            //}
+                            //ExistVerification.LastRetryDatetime = DateTime.Now;
                             verficationCode = ExistVerification.Code;
                             db.SaveChanges();
 
@@ -372,21 +375,21 @@ namespace LP.WSC.Micro.HomeNotifications.API
 
                         else
                         {
-                            int retryCount = 1;
-                            VerificationOTP oldVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.Status == 1);
-                            if (oldVerification != null)
-                            {
-                                if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
-                                {
-                                    Result.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
-                                    return Result;
-                                }
-                                retryCount = (oldVerification.RetryCount ?? 1) + 1;
-                                if (retryCount > RetryRequestOTPCount)
-                                {
-                                    retryCount = 1;
-                                }
-                            }
+                            //int retryCount = 1;
+                            //VerificationOTP oldVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.Status == 1);
+                            //if (oldVerification != null)
+                            //{
+                            //    if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                            //    {
+                            //        Result.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                            //        return Result;
+                            //    }
+                            //    retryCount = (oldVerification.RetryCount ?? 1) + 1;
+                            //    if (retryCount > RetryRequestOTPCount)
+                            //    {
+                            //        retryCount = 1;
+                            //    }
+                            //}
 
                             verficationCode = CommonUtilites.GeneratePin();
                             //ADD RECORD TO VERFICATION TABLE
@@ -396,9 +399,9 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                 Code = verficationCode,
                                 CodeDateTime = DateTime.Now,
                                 ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(OTPExpiryInMin)),
-                                Status = 1,
-                                RetryCount = retryCount,
-                                LastRetryDatetime = DateTime.Now
+                                Status = 1
+                                //RetryCount = retryCount,
+                                //LastRetryDatetime = DateTime.Now
 
                             });
                             db.VerificationOTP.Add(verficationOTPTbl);
@@ -410,38 +413,38 @@ namespace LP.WSC.Micro.HomeNotifications.API
                         Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == oBooked_Numbers.RegId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == MonitoredProcessID);
                         if (ExistVerification != null)
                         {
-                            if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
-                            {
-                                Result.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
-                                return Result;
-                            }
-                            ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
-                            if (ExistVerification.RetryCount > RetryRequestOTPCount)
-                            {
-                                ExistVerification.RetryCount = 1;
-                            }
-                            ExistVerification.LastRetryDatetime = DateTime.Now;
+                            //if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                            //{
+                            //    Result.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                            //    return Result;
+                            //}
+                            //ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
+                            //if (ExistVerification.RetryCount > RetryRequestOTPCount)
+                            //{
+                            //    ExistVerification.RetryCount = 1;
+                            //}
+                            //ExistVerification.LastRetryDatetime = DateTime.Now;
                             verficationCode = ExistVerification.Code;
                             db.SaveChanges();
 
                         }
                         else
                         {
-                            int retryCount = 1;
-                            Verification oldVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == oBooked_Numbers.RegId && p.Status == 1 && p.MonitoredProcessID == MonitoredProcessID);
-                            if (oldVerification != null)
-                            {
-                                if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
-                                {
-                                    Result.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
-                                    return Result;
-                                }
-                                retryCount = (oldVerification.RetryCount ?? 1) + 1;
-                                if (retryCount > RetryRequestOTPCount)
-                                {
-                                    retryCount = 1;
-                                }
-                            }
+                            //int retryCount = 1;
+                            //Verification oldVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == oBooked_Numbers.RegId && p.Status == 1 && p.MonitoredProcessID == MonitoredProcessID);
+                            //if (oldVerification != null)
+                            //{
+                            //    if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                            //    {
+                            //        Result.Response = (new ValidationMsg())[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                            //        return Result;
+                            //    }
+                            //    retryCount = (oldVerification.RetryCount ?? 1) + 1;
+                            //    if (retryCount > RetryRequestOTPCount)
+                            //    {
+                            //        retryCount = 1;
+                            //    }
+                            //}
                             verficationCode = CommonUtilites.GeneratePin();
                             Verification verficationTbl = (new Verification
                             {
@@ -450,9 +453,9 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                 CodeDateTime = DateTime.Now,
                                 MonitoredProcessID = MonitoredProcess.ID,
                                 ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(OTPExpiryInMin)),
-                                Status = 1,
-                                RetryCount = retryCount,
-                                LastRetryDatetime = DateTime.Now
+                                Status = 1
+                                //RetryCount = retryCount,
+                                //LastRetryDatetime = DateTime.Now
 
                             });
                             db.Verification.Add(verficationTbl);
@@ -473,24 +476,27 @@ namespace LP.WSC.Micro.HomeNotifications.API
 
                         using (POPlanServices client = new POPlanServices())
                         {
-                            ResultCode ResultCode;
+                            ResultCode ResultCode2;
                             List<int> ListIDs = ServicesIDs.ToIntegerList();
                             if (MonitoredProcess.ValidateSubscription)
                             {
-                                ResultCode resultCode;
-                                CustomerSubscriptionInfo _customerSubscriptionInfo = new CustomerSubscriptionInfo();
-                                List<LP.WSC.Core.POPlanServices.CustomerService> ListOfCustomerServices = new List<LP.WSC.Core.POPlanServices.CustomerService>();
-                                _customerSubscriptionInfo = client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                                ListOfCustomerServices = _customerSubscriptionInfo.CustomerServices.Where(x => ListIDs.Contains(x.CurrentServiceID)).ToList<CustomerService>();
-                                if (ListOfCustomerServices != null && ListOfCustomerServices.Count > 0)
+                                ResultCode resultCode1;
+                                //CustomerSubscriptionInfo _customerSubscriptionInfo = new CustomerSubscriptionInfo();
+                                //List<LP.WSC.Core.POPlanServices.CustomerService> ListOfCustomerServices = new List<LP.WSC.Core.POPlanServices.CustomerService>();
+                                //_customerSubscriptionInfo = client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                                //ListOfCustomerServices = _customerSubscriptionInfo.CustomerServices.Where(x => ListIDs.Contains(x.CurrentServiceID)).ToList<CustomerService>();
+
+                                if (!client.CheckSubscriptionThresholdEligibility(MSISDN, ListIDs, out resultCode1))
                                 {
                                     Result.Response = (new ValidationMsg())[ResponseCode.CustomerPlanHasActivePlan].Result;
                                     return Result;
                                 }
                             }
-                            var AvailableService = client.GetServices(new ServiceRequest { ServiceIds = ListIDs, ProductCode = 0 }, out ResultCode);
-                            string Services = "";
                             decimal Price = 0;
+
+                            var AvailableService = client.GetServices(new ServiceRequest { ServiceIds = ListIDs, ProductCode = 0 }, out ResultCode2);
+                            string Services = "";
+
                             int Validity = 0;
                             foreach (var item in AvailableService)
                             {
@@ -501,6 +507,17 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                     if (item.AccurateDurationInDays > Validity)
                                         Validity = Convert.ToInt16(item.AccurateDurationInDays);
                                 }
+                            }
+                            if (ListIDs.Count > 1 && MonitoredProcessID != PausePlanProccessID)
+                            {
+                                ResultCode resultCode3;
+                                var planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode((int)oBooked_Numbers.RegId) } }, true, out resultCode3);
+                                Price = planPrice.NetCost;
+                            }
+                            if (MonitoredProcessID == PausePlanProccessID)
+                            {
+                                var PausePlanService = client.GetServices(new ServiceRequest { ServiceIds = new List<int> { PausePlanServiceID }, ProductCode = 0 }, out ResultCode2);
+                                Price = PausePlanService.FirstOrDefault().Cost;
                             }
                             if (AvailableService != null && AvailableService.Count > 0)
                             {

@@ -49,6 +49,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public bool canBoost { get; set; }
+
+        [DataMember]
+        public List<string> Countries { get; set; }
         public SubscribedPlan()
         {
             Region = new Region();
@@ -126,9 +129,12 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string simType { get; set; }
 
         [DataMember]
-        public int PlanValidity { get; set; }    
+        public int PlanValidity { get; set; }
         [DataMember]
         public string ExtendedValidityDate { get; set; }
+
+        [DataMember]
+        public List<string> Countries { get; set; }
     }
     [Serializable]
     [DataContract]
@@ -450,7 +456,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     }
     [Serializable]
     [DataContract]
-    public class UpgradePlanDetails 
+    public class UpgradePlanDetails
     {
         [DataMember]
         public decimal amountToBePaid { set; get; }
@@ -480,7 +486,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string Unit { set; get; }
     }
 
-    
+
 
 
     [Serializable]
@@ -689,6 +695,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public decimal OriginalPrice { set; get; }
         [DataMember]
+        public decimal DiscountAmount { set; get; }
+        [DataMember]
         public string MVIVAblueStrip { get; set; }
         [DataMember]
         public string MVIVAblueStrip2 { get; set; }
@@ -791,10 +799,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public RepurchaseBonus RepurchaseBonus { get; set; }
 
         [DataMember]
-        public string PromotionCode { get; set; } 
+        public string PromotionCode { get; set; }
         [DataMember]
         public int? Weight { get; set; }
-       
+
 
     }
 
@@ -1323,6 +1331,14 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     //}
 
+    [Serializable]
+    [DataContract]
+    public class EvaluateContentServicesResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsEligible { get; set; }
+    }
+
 
     [Serializable]
     [DataContract]
@@ -1370,8 +1386,31 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal AutoRenewDiscountPercentage { set; get; }
         [DataMember]
         public decimal OriginalPrice { set; get; }
+
+        [DataMember]
+        public decimal DiscountAmount { set; get; }
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
+        [DataMember]
+        public string MVIVAblueStrip { get; set; }
+
+        [DataMember]
+        public string MVIVAblueStrip2 { get; set; }
+
+        [DataMember]
+        public string MVIVAblueStripIconsUrl1 { get; set; }
+
+        [DataMember]
+        public string MVIVAblueStripIconsUrl2 { get; set; }
+
+        [DataMember]
+        public string MVIVAofferStartDate { get; set; }
+
+        [DataMember]
+        public string MVIVAofferEndDate { get; set; }
+
+        [DataMember]
+        public string MVIVAnavigationId5 { get; set; }
     }
 
     [Serializable]
@@ -1417,7 +1456,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     }
 
 
-    }
+}
 
 public class Message
 {
@@ -1427,6 +1466,7 @@ public class Message
     public string bonusValidity { get; set; }
     public string bonusAllowanceDataSocialData { get; set; }
     public string bonusAllowanceMin { get; set; }
+    public string bonusAllowanceDiscount { get; set; }
     public string blueStrip1 { get; set; }
     public string blueStrip2 { get; set; }
     public string blueStripIconsUrl1 { get; set; }

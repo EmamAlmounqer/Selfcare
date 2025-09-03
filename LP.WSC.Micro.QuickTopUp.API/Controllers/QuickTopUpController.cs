@@ -10,6 +10,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.QuickTopUp;
 using VMSA.Common.AuditLog;
 
+
 namespace LP.WSC.Micro.QuickTopUp.API.Controllers
 {
     [RoutePrefix("")]
@@ -257,27 +258,7 @@ namespace LP.WSC.Micro.QuickTopUp.API.Controllers
                         returnParam = opration.OnlineOneOffApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, RechargeData);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "OnlineOneOffApplePayv2");
-                        //returnParam.ConfirmationList = new List<OnlineOneOffConfirmation>()
-                        //{
-                        //    new OnlineOneOffConfirmation()
-                        //    {
-                        //        Number = "966573999711",
-                        //        RechargeAmount = 10,
-                        //        RechargeAmountWithVat = 10.5,
-                        //        Balance = 110,
-                        //    },
-                        //     new OnlineOneOffConfirmation()
-                        //     {
-                        //         Number = "966573999744",
-                        //         RechargeAmount = 100,
-                        //         RechargeAmountWithVat = 100.5,
-                        //         Balance = 210,
-                        //     },
-
-                        //};
-
-                        //returnParam.Response.Code = 8;
-                        //return returnParam;
+                       
 
                     }
                 }

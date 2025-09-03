@@ -4407,7 +4407,6 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
         }
 
-
         #region Methods :: OffersDetails
         public booleanResult AddOfferDetails(int PromotionId, string PluginCode, string OfferType, string GroupName, string PreRequisite, bool IsAdvertising, string NavigationKey)
         {
@@ -4551,8 +4550,6 @@ namespace LP.WSC.Micro.ExternalApisV2
         }
         #endregion
 
-
-
         public booleanResult BlockSIM(string MSISDN, bool block)
         {
             var outParam = new Dictionary<string, object>();
@@ -4647,9 +4644,6 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
         }
 
-
-
-
         public DeepLinkingGeneratorByIdResponse DeepLinkingGeneratorForSupportTool(string screenName, string operationType, List<@params> Param)
         {
             var outParam = new Dictionary<string, object>();
@@ -4712,7 +4706,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
                     outParam.Add("returnParam", returnParam);
-                    returnParam = opration.GetVanityDetails();
+                   // returnParam = opration.GetVanityDetails();
                     audit.NotifyOutputParameters(outParam, "", "GetVanityDetails");
                     return returnParam;
                 }

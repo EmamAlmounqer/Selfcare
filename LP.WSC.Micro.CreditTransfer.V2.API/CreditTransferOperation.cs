@@ -364,11 +364,16 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> ProductFeaturesTree = new List<Core.ExternalProductAPIs.Feature>();
                     ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(UserReg.ProductCode));
                     var ProductFeatures = ProductFeaturesTree.FirstOrDefault(x => x.Code == "otp_credit_transfer_verification");
+
+                    if (!request.TransferFrom.StartsWith(COUNTRY_CODE))
+                    {
+                        request.TransferFrom = CommonUtilites.AddCountryCodeToMSISDN(request.TransferFrom);
+                    }
                     if (ProductFeatures != null && ProductFeatures.Enabled == true)
                     {
                         if (!(AllowTestEnviromentRegisterationOTP == true && request.VerificationCode == TestEnviromentRegisterationOTP))
                         {
-                            Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1 && regId == UserReg.ID).FirstOrDefault();
+                            Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.RegID == regId).FirstOrDefault();
                             if (verficationTbl == null)
                             {
                                 transferResult.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
@@ -383,10 +388,6 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     }
 
 
-                    if (!request.TransferFrom.StartsWith(COUNTRY_CODE))
-                    {
-                        request.TransferFrom = CommonUtilites.AddCountryCodeToMSISDN(request.TransferFrom);
-                    }
                     var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == request.TransferFrom && p.ReservationStatus == 3 && p.BookingStatus == 1);
                     if (bookedNumber != null)
                     {

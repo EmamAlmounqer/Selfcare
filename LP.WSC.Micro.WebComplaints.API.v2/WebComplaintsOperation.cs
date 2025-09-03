@@ -184,7 +184,7 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
                         FileName = "",
                         Brand = Brand,
                         Email = Email,
-                        RefundMethod= Method
+                        RefundMethod = Method
 
 
 
@@ -256,6 +256,8 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
             SubCategory subCategory = new SubCategory();
             Method subMethod = new Method();
             int Brand = 0;
+            string Language = HttpClientContext.Get("Lang");
+
             SubscribtionData subscriptionType = null;
             if (!string.IsNullOrEmpty(MSISDN))
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
@@ -284,6 +286,11 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
 
             List<TicketCategories> GetTicketLookups = CRMWrapper.GetTicketLookups(Brand);
 
+            if (string.IsNullOrEmpty(Language))
+            {
+                Language = "en";
+            }
+
             if (GetTicketLookups.Count > 0)
             {
                 foreach (var Ticket in GetTicketLookups)
@@ -292,7 +299,11 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
                     mainCategoires.SubCategory = new List<SubCategory>();
 
                     mainCategoires.Id = Ticket.TicketCategory.ID.ToString();
+                    if(Language.ToLower()!="ar")
                     mainCategoires.Category = Ticket.TicketCategory.Name;
+                    else
+                        mainCategoires.Category = Ticket.TicketCategory.NameAr;
+
                     listofsubCategory = new List<SubCategory>();
                     listofMethod = new List<Method>();
                     if (Ticket.TicketSubCategories.Count > 0)
@@ -302,7 +313,7 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
                             subCategory = new SubCategory()
                             {
                                 Id = subCategories.ID.ToString(),
-                                Category = subCategories.Name,
+                                Category = Language.ToLower() != "ar" ?subCategories.Name: subCategories.NameAr,
 
                             };
                             if (subCategories.RefundMethods != null && subCategories.RefundMethods.Count > 0)
@@ -312,7 +323,7 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
                                     subMethod = new Method()
                                     {
                                         Id = SubMethod.ID.ToString(),
-                                        Category = SubMethod.Name
+                                        Category = Language.ToLower() != "ar" ? SubMethod.Name: SubMethod.NameAr,
                                     };
                                     listofMethod.Add(subMethod);
 

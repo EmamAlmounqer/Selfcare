@@ -519,12 +519,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                     PoPromo.PromotionId = Promodetails.PromoID;
                                 }
 
-
-
-
-
-
-
                                 if (simDetails != null && simDetails.IsESIM == true)
                                 {
                                     _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
@@ -800,7 +794,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 ChargingType = item.ChargingType,
                                 IsChangeBase = false,
                                 SubscriptionID = 0,
-                                PlanValidity = item.PlanValidity
+                                PlanValidity = item.PlanValidity,
+                                Countries=item.Countries
                             });
                         }
 
@@ -821,8 +816,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
         {
             responseCode = "0";
             AvailablePlansResponse result = new AvailablePlansResponse();
+            List<Core.ExternalProductAPIs.Country> CountriesWithOperators = new List<Core.ExternalProductAPIs.Country>();
             List<PurchasablePlan> plans = new List<PurchasablePlan>();
             ResultCode resultCode = null;
+           
             List<Service> AvailableService = null;
             if (string.IsNullOrEmpty(ServiceIds) || ServiceIds.StartsWith(",") || !(Regex.Match(ServiceIds.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(ServiceIds.Trim(), @"([0-9]){1}$").Success))
             {
@@ -837,7 +834,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
                 using (POPlanServices client = new POPlanServices())
                 {
-
+                    CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, 1, out resultCode);
                     AvailableService = client.GetServices(new ServiceRequest { ServiceIds = ListIDs }, out resultCode);
                     responseCode = resultCode.ErrorCode;
 
@@ -869,6 +866,24 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                             purchasablePlan.Unit = "milliseconds";
                         }
                         purchasablePlan.PriceDetails = service.PriceDetails == null ? null : service.PriceDetails.Select(x => new DataContract.GetPlans.PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
+                      
+                        if(service.ZoneIds.Count>0)
+                        {
+                            List<string> _countries = new List<string>();
+                            if (service.ZoneIds.Count > 0)
+                            {
+
+                                foreach (int Zones in service.ZoneIds)
+                                {
+
+                                    string _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                    _countries.Add(_CountryCodeISO3);
+                                }
+                            }
+                            purchasablePlan.Countries = _countries;
+
+                        }
+
                         plans.Add(purchasablePlan);
                     }
                 }

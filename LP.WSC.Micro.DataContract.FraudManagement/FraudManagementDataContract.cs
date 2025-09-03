@@ -19,6 +19,15 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
 
     [Serializable]
     [DataContract]
+    public class InsertFraudResult : ReturnResponse
+    {
+        [DataMember]
+        public string OperatorTCN { get; set; }
+    }
+
+
+    [Serializable]
+    [DataContract]
     public class GetLookupsResponse : ReturnResponse
     {
         [DataMember]
@@ -32,6 +41,75 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
         [DataMember]
         public List<LookupItem> LookupItems { set; get; }
        
+
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class GetLookupsV2Response : ReturnResponse
+    {
+        [DataMember]
+        public string LookupID { set; get; }
+        [DataMember]
+        public string LookupNameEN { set; get; }
+
+        [DataMember]
+        public string LookupNameAR { set; get; }
+
+        [DataMember]
+        public List<LookupItemV2> LookupItems { set; get; }
+
+
+
+    }
+
+
+
+
+    [Serializable]
+    [DataContract]
+    public class LookupItemV2
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string NameAR { set; get; }
+
+        [DataMember]
+        public string NameEN { set; get; }
+
+        [DataMember]
+        public int RequestTypeID { set; get; }
+
+        [DataMember]
+        public string FraudGenericType { set; get; }
+
+        [DataMember]
+        public List<LookupSubItem> LookupSubItems { set; get; }
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class LookupSubItem
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string NameAR { set; get; }
+
+        [DataMember]
+        public string NameEN { set; get; }
+
+        [DataMember]
+        public int RequestTypeID { set; get; }
+
+        [DataMember]
+        public string FraudGenericType { set; get; }
+
 
 
     }
@@ -64,10 +142,21 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
     {
         public bool IsSuccess { get; set; }
         public string Message { get; set; }
-       
+        public string OperatorTCN { get; set; }
 
     }
+    public class BaseResponse
+    {
+        public bool IsSuccess { get; set; }
+        public string Message { get; set; }
+    }
 
+    public class SubmitFraudSurveyFeedbackRequest
+    {
+        public string OperatorTCN { get; set; }
+        public string ServiceRating { get; set; }
+        public string ServiceFeedback { get; set; }
+    }
 
     public class InsertFraudRequest
     {
@@ -79,14 +168,14 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
         public bool IsReportedByOtherOperator { get; set; }
         public int FraudRequestTypeID { get; set; }
 
-     //   public int FraudRequestSubTypeID { get; set; }
+        public int FraudRequestSubTypeID { get; set; }
     //    public int CategoryID { get; set; }
         public DateTime ReceivedDate { get; set; }
 
         public string Notes { get; set; }
         public int reportingChannel { get; set; }
         public string SMSContent { get; set; }
-
+        public string Lang { get; set; }
     }
 
 
@@ -119,7 +208,9 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
     public enum FraudGenericType
     {
         Call = 1,
-        SMS = 2
+        SMS = 2,
+        LandLine = 3,
+        SenderName = 4
     }
 
 

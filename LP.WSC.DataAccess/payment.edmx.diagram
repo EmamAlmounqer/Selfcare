@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="ec616908a04a45799510e02996f7021f" Name="Diagram1" ZoomLevel="66">
+      <Diagram DiagramId="ec616908a04a45799510e02996f7021f" Name="Diagram1" ZoomLevel="63">
         <EntityTypeShape EntityType="PaymentModel.PaymentTransaction" Width="1.5" PointX="0.75" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>

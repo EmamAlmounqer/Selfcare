@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
 
 
-        public GetPreDefinedBundlesByProductCodeV3Response GetPreDefinedBundlesByProductCode(string productCodes, string MSISDN)
+        public GetPreDefinedBundlesByProductCodeV3Response GetPreDefinedBundlesByProductCode(string productCodes, string MSISDN, List<PluginInfo> plugins)
         {
             //List<int> zonesIds_int = zonesIds.ConvertAll(int.Parse);
             GetPreDefinedBundle GetPreDefinedBundleObj = new GetPreDefinedBundle();
@@ -51,7 +51,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             {
                 RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
-            Response.PreDefinedBundles = GetPreDefinedBundleObj.GetPreDefinedBundlesByProductCodeAsync(productCodes, RegId, MSISDN, out responseCode);
+            Response.PreDefinedBundles = GetPreDefinedBundleObj.GetPreDefinedBundlesByProductCodeAsync(productCodes, RegId, MSISDN, plugins, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
@@ -79,6 +79,40 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             }
             oGetUpsellingPlanResponse.ProductCode = productCodes;
             oGetUpsellingPlanResponse.Plan = oGetPreDefinedBundle.GetUpsellingPlan(productCodes, nRegId, MSISDN, out responseCode);
+            if (responseCode == "-1")
+            {
+                oGetUpsellingPlanResponse.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
+            }
+            if (responseCode == "-2")
+            {
+                oGetUpsellingPlanResponse.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            if (oGetUpsellingPlanResponse != null && responseCode == "000")
+                oGetUpsellingPlanResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else
+                oGetUpsellingPlanResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return oGetUpsellingPlanResponse;
+        }
+
+
+
+
+        public GetPreDefinedBundlesByProductCodeV3Response PreDefinedByID(int productCode, string MSISDN, string SeviceIds)
+        {
+            //List<int> zonesIds_int = zonesIds.ConvertAll(int.Parse);
+            GetPreDefinedBundle oGetPreDefinedBundle = new GetPreDefinedBundle();
+            GetPreDefinedBundlesByProductCodeV3Response oGetUpsellingPlanResponse = new GetPreDefinedBundlesByProductCodeV3Response();
+            int nRegId = -1;
+            string responseCode = "-1";
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                nRegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            else
+            {
+                oGetUpsellingPlanResponse.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return oGetUpsellingPlanResponse;
+            }
+           
+            oGetUpsellingPlanResponse.PreDefinedBundles = oGetPreDefinedBundle.PreDefinedByID(productCode, nRegId,MSISDN, SeviceIds, out responseCode);
             if (responseCode == "-1")
             {
                 oGetUpsellingPlanResponse.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;

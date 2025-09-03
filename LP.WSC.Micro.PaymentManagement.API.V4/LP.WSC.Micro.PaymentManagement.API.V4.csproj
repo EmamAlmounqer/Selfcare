@@ -158,6 +158,10 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.Family.DataContract.Cart\LP.WSC.Micro.Family.DataContract.Cart.csproj">
       <Project>{b6e5d33c-9ff3-4800-bf69-516189d9ef04}</Project>
       <Name>LP.WSC.Micro.Family.DataContract.Cart</Name>
@@ -165,10 +169,6 @@
     <ProjectReference Include="..\LP.WSC.Micro.Family.DataContract.PaymentManagement\LP.WSC.Micro.DataContract.PaymentManagement.csproj">
       <Project>{94b352d0-3d6e-417a-92bb-80bd8e7eea3d}</Project>
       <Name>LP.WSC.Micro.DataContract.PaymentManagement</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.PaymentManagement.API\LP.WSC.Micro.PaymentManagement.API.csproj">
-      <Project>{6b0a856f-6952-4671-8ca8-fca8878af375}</Project>
-      <Name>LP.WSC.Micro.PaymentManagement.API</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>

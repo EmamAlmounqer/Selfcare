@@ -33,6 +33,15 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
     }
     [Serializable]
     [DataContract]
+    public class PluginInfo
+    {
+        [DataMember]
+        public string PluginCode { get; set; }
+        [DataMember]
+        public int PluginId { get; set; }
+    }
+    [Serializable]
+    [DataContract]
     public class GetPreDefinedBundlesByProductCodeV3
     {
         [DataMember]
@@ -181,7 +190,11 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public int PlanID { get; set; }
         [DataMember]
         public string ChargingType { get; set; }
-        [DataMember] public int Validity { get; set; }
+        [DataMember]
+        public int Validity { get; set; }
+
+        [DataMember]
+        public List<string> Countries { get; set; }
     }
 
 

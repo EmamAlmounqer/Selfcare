@@ -90,6 +90,8 @@ namespace LP.WSC.Micro.DataContract.Ads
         public string msisdn { get; set; }
         public string transactionID { get; set; }
         public string transactionTimestamp { get; set; }
+        public string language { get; set; }
+
     }
 
     public class MappedOffer

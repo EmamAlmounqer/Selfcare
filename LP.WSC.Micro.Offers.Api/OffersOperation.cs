@@ -1559,6 +1559,7 @@ namespace LP.WSC.Micro.Offers.Api
                 bonusAllowanceDataSocialData = primaryMessage?.message?.bonusAllowanceDataSocialData ?? string.Empty,
                 bonusAllowanceMin = primaryMessage?.message?.bonusAllowanceMin ?? string.Empty,
                 bonusContentDescription = primaryMessage?.message?.bonusContentDescription ?? string.Empty,
+                bonusAllowanceDiscount = primaryMessage?.message?.bonusAllowanceDiscount ?? string.Empty,
                 bonusValidity = primaryMessage?.message?.bonusValidity ?? string.Empty,
                 planPriceDiscounted = primaryMessage?.message?.planPriceDiscounted ?? string.Empty,
                 planPriceOriginal = primaryMessage?.message?.planPriceOriginal ?? string.Empty,
@@ -1569,24 +1570,6 @@ namespace LP.WSC.Micro.Offers.Api
                 bannerFlag = primaryMessage?.message?.bannerFlag ?? string.Empty
             };
         }
-
-        string GetLanguageName(string code)
-        {
-            switch (code)
-            {
-                case "en":
-                    return "English";
-                case "ar":
-                    return "Arabic";
-                case "hi":
-                    return "Hindi";
-                case "bn":
-                    return "Bengali";
-                default:
-                    return "English";
-            }
-        }
-
 
         public IsEligibleForMvivaResponse IsEligibleForMviva(string MSISDN)
         {

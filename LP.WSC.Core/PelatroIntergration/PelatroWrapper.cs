@@ -1,11 +1,12 @@
 ﻿using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
-using RestSharp.Serialization.Json;
 using RestSharp;
+using RestSharp.Serialization.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -55,7 +56,8 @@ namespace LP.WSC.Core.PelatroIntergration
                     language = GetLanguageName(APPlanguage)
 
                 });
-
+                ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
+                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
                 // 3. Execute request
                 var response = client.Execute(request);
 

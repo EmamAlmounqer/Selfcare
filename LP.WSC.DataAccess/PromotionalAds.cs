@@ -25,9 +25,9 @@ namespace LP.WSC.DataAccess
         public string Action { get; set; }
         public System.DateTime StartDate { get; set; }
         public System.DateTime EndDate { get; set; }
-        public string Brand { get; set; }
         public Nullable<int> PromotionId { get; set; }
         public string PluginCode { get; set; }
+        public string Brand { get; set; }
         public string PromoNature { get; set; }
         public string PlanType { get; set; }
     

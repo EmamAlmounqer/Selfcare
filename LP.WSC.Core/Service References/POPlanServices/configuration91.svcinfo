@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Version="9.1" CheckSum="+SQgvcWjwBOIE2lZNN1L8sve18kT4nSlILDywBFhHqI=">
+<SavedWcfConfigurationInformation xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Version="9.1" CheckSum="0fTMStSi2QtxpMATJCfvzEuviobbSKK6eXIAfJ9Bx34=">
   <bindingConfigurations>
-    <bindingConfiguration bindingType="wsHttpBinding" name="WSHttpBinding_IPlanService4">
+    <bindingConfiguration bindingType="wsHttpBinding" name="WSHttpBinding_IPlanService5">
       <properties>
         <property path="/name" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>WSHttpBinding_IPlanService4</serializedValue>
+          <serializedValue>WSHttpBinding_IPlanService5</serializedValue>
         </property>
         <property path="/closeTimeout" isComplexType="false" isExplicitlyDefined="true" clrType="System.TimeSpan, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
@@ -125,10 +125,10 @@
         </property>
       </properties>
     </bindingConfiguration>
-    <bindingConfiguration bindingType="wsHttpBinding" name="WSHttpBinding_IPlanService11">
+    <bindingConfiguration bindingType="wsHttpBinding" name="WSHttpBinding_IPlanService12">
       <properties>
         <property path="/name" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>WSHttpBinding_IPlanService11</serializedValue>
+          <serializedValue>WSHttpBinding_IPlanService12</serializedValue>
         </property>
         <property path="/closeTimeout" isComplexType="false" isExplicitlyDefined="true" clrType="System.TimeSpan, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
@@ -251,10 +251,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="WSHttpBinding_IPlanService4" contract="POPlanServices.IPlanService" bindingType="wsHttpBinding" address="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc" bindingConfiguration="WSHttpBinding_IPlanService4">
+    <endpoint name="WSHttpBinding_IPlanService5" contract="POPlanServices.IPlanService" bindingType="wsHttpBinding" address="http://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc" bindingConfiguration="WSHttpBinding_IPlanService5">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.4.25.38/Virgin.SRE.Services/PlanService.svc</serializedValue>
+          <serializedValue>http://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
@@ -263,7 +263,7 @@
           <serializedValue>wsHttpBinding</serializedValue>
         </property>
         <property path="/bindingConfiguration" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>WSHttpBinding_IPlanService4</serializedValue>
+          <serializedValue>WSHttpBinding_IPlanService5</serializedValue>
         </property>
         <property path="/contract" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue>POPlanServices.IPlanService</serializedValue>
@@ -326,7 +326,7 @@
           <serializedValue>False</serializedValue>
         </property>
         <property path="/name" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>WSHttpBinding_IPlanService4</serializedValue>
+          <serializedValue>WSHttpBinding_IPlanService5</serializedValue>
         </property>
         <property path="/kind" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
@@ -336,7 +336,7 @@
         </property>
       </properties>
     </endpoint>
-    <endpoint name="WSHttpBinding_IPlanService11" contract="POPlanServices.IPlanService" bindingType="wsHttpBinding" address="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc" bindingConfiguration="WSHttpBinding_IPlanService11">
+    <endpoint name="WSHttpBinding_IPlanService12" contract="POPlanServices.IPlanService" bindingType="wsHttpBinding" address="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc" bindingConfiguration="WSHttpBinding_IPlanService12">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue>https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc</serializedValue>
@@ -348,7 +348,7 @@
           <serializedValue>wsHttpBinding</serializedValue>
         </property>
         <property path="/bindingConfiguration" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>WSHttpBinding_IPlanService11</serializedValue>
+          <serializedValue>WSHttpBinding_IPlanService12</serializedValue>
         </property>
         <property path="/contract" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue>POPlanServices.IPlanService</serializedValue>
@@ -411,7 +411,7 @@
           <serializedValue>False</serializedValue>
         </property>
         <property path="/name" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>WSHttpBinding_IPlanService11</serializedValue>
+          <serializedValue>WSHttpBinding_IPlanService12</serializedValue>
         </property>
         <property path="/kind" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

@@ -78,10 +78,14 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
                     {
                         if (!(productCode == "10" && selectedSubscriptionTypeIDs.Split(',').Count() > NumberPlansCanBeSelectedFromUser))
                         {
-                            responseCode = 5;
-                            LP.WSC.Core.Logs.Logs.Error(null, string.Format("Invalid Number Of selectedSubscriptionTypeIDs regId={0},Plans={1},deviceId={2}", RegID.ToString(), selectedSubscriptionTypeIDs, deviceId));
-                            return saveSelectedPlanResponse;
+                            if (!(productCode == "1" && selectedSubscriptionTypeIDs.Split(',').Count() < NumberPlansCanBeSelectedFromUser))
+                            {
+                                responseCode = 5;
+                                LP.WSC.Core.Logs.Logs.Error(null, string.Format("Invalid Number Of selectedSubscriptionTypeIDs regId={0},Plans={1},deviceId={2}", RegID.ToString(), selectedSubscriptionTypeIDs, deviceId));
+                                return saveSelectedPlanResponse;
+                            }
                         }
+
                     }
 
                 }
@@ -301,7 +305,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
                                     POPlanServices POclient = new POPlanServices();
 
                                     PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(productCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
-                                    if (resultCode.ErrorCode == "000" && predefinedPlan != null )
+                                    if (resultCode.ErrorCode == "000" && predefinedPlan != null)
                                     {
 
                                         evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = UserDetails.CustomerEligibililty.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
