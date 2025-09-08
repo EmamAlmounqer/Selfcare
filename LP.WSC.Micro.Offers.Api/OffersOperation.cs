@@ -1534,7 +1534,7 @@ namespace LP.WSC.Micro.Offers.Api
             {
                 return new MappedOffer();
             }
-
+            List<PackagePromotion> Promotions = new List<PackagePromotion>();
             return new MappedOffer
             {
                 Id = sourceOffer.Id,
@@ -1567,7 +1567,9 @@ namespace LP.WSC.Micro.Offers.Api
                 blueStripIconsUrl1 = primaryMessage?.message?.blueStripIconsUrl1 ?? string.Empty,
                 blueStripIconsUrl2 = primaryMessage?.message?.blueStripIconsUrl2 ?? string.Empty,
                 navigationId5 = primaryMessage?.message?.navigationId5 ?? string.Empty,
-                bannerFlag = primaryMessage?.message?.bannerFlag ?? string.Empty
+                bannerFlag = primaryMessage?.message?.bannerFlag ?? string.Empty,
+                Plans = GetPlans(primaryMessage?.message?.planIdEventId ?? string.Empty, out Promotions),
+                Promotions = Promotions
             };
         }
 
@@ -1619,5 +1621,163 @@ namespace LP.WSC.Micro.Offers.Api
 
             return OffersResponse;
         }
+
+
+        public List<PreDefinedPlan> GetPlans(string PlansIDs, out List<PackagePromotion> Promotions)
+        {
+            string Brand = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Brand")) ? (string)HttpClientContext.Get("Virgin-Brand") : "friendi";
+
+            List<PreDefinedPlan> Plans = new List<PreDefinedPlan>();
+            var Promotion = new List<PackagePromotion>();
+            if (!string.IsNullOrEmpty(PlansIDs) && Brand.ToLower() == "virgin")
+            {
+                int RegId = -1;
+                string responseCode = "-1";
+                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                {
+                    RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                }
+                List<LP.WSC.DataAccess.PlanType> plantypes;
+                using (WSCEntities db = new WSCEntities())
+                {
+                    plantypes = db.PlanType.ToList();
+
+                    using (POPlanServices client = new POPlanServices())
+                    {
+                        int productCode = client.GetProductCode(RegId);
+                        ResultCode resultCode;
+                        List<int> lstIDs = PlansIDs.ToIntegerList();
+                        var PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ServiceIds = lstIDs, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Booster, eServiceChargingType.SharedData, eServiceChargingType.PausePlan, eServiceChargingType.DoublePlanPromotion, eServiceChargingType.Promotion, eServiceChargingType.DoublePlanCVMPromotion, eServiceChargingType.StandaloneRenewable, eServiceChargingType.ConsumptionBasedOnetime, eServiceChargingType.ConsumptionBasedRenewable, eServiceChargingType.DoublePlanPromotion, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Other, eServiceChargingType.Rollover, eServiceChargingType.RenewableBundle } }, out resultCode);
+                        //var PredefinedPlanService = client.GetServices(new ServiceRequest { ServiceIds = lstIDs,ServiceChargingType= new List<eServiceChargingType>() {eServiceChargingType.Booster,eServiceChargingType.SharedData,eServiceChargingType.PausePlan,eServiceChargingType.DoublePlanPromotion,eServiceChargingType.Promotion,eServiceChargingType.DoublePlanCVMPromotion,eServiceChargingType.StandaloneRenewable,eServiceChargingType.ConsumptionBasedOnetime,eServiceChargingType.ConsumptionBasedRenewable,eServiceChargingType.DoublePlanPromotion,eServiceChargingType.NonRenewableBundle,eServiceChargingType.Other,eServiceChargingType.Rollover,eServiceChargingType.RenewableBundle } }, out resultCode);
+                        foreach (PredefinedPlan service in PredefinedPlanService)
+                        {
+                            foreach (Service plan in service.ServiceList)
+                            {
+                                double orignalSize = 0;
+                                string orignalUnit = string.Empty;
+                                if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
+                                {
+                                    orignalSize = GetSizeType(plan.InitialValue).Size;
+                                    orignalUnit = GetSizeType(plan.InitialValue).Type;
+                                }
+                                if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                                {
+                                    orignalSize = ConvertMillisecondsToMinutes(plan.InitialValue);
+
+                                }
+                                Plans.Add(new PreDefinedPlan()
+                                {
+                                    Name = plan.Name,
+                                    Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                    Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
+                                    Value = string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
+                                    PlanID = (int)plan.Id,
+                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
+                                    Validity = plan.DurationInDays
+
+                                });
+
+
+                                if (service.PlanPrice.Promotions != null && service.PlanPrice.Promotions.Count > 0)
+                                {
+
+                                    service.PlanPrice.Promotions.ForEach(p =>
+                                    {
+                                        if (p.IsAllowed && p.PromotionDTO != null)
+                                        {
+                                            Promotion.Add(new PackagePromotion()
+                                            {
+                                                Type = p.PromotionDTO?.Type,
+                                                Value = p.PromotionDTO?.Value == null ? null : p.PromotionDTO.Value.Replace("_", "-"),
+                                                PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                                IsMetrics = p.FreePlan?.IsMetrics ?? false,
+                                                Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
+                                                ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
+                                            });
+                                        }
+                                        else if (p.IsAllowed && p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
+                                        {
+                                            Promotion.Add(new PackagePromotion()
+                                            {
+
+                                                Type = null,
+                                                Value = null,
+                                                PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                                IsMetrics = false,
+
+                                            });
+                                        }
+                                    });
+
+                                    if (Promotion.FirstOrDefault(x => x.PromotionCode == "36_") != null)
+                                    {
+                                        OffersDetail _offersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == 36);
+                                        if (_offersDetail != null)
+                                            Promotion.FirstOrDefault(x => x.PromotionCode == "36_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
+
+
+                                    }
+
+                                    if (Promotion.FirstOrDefault(x => x.PromotionCode == "25_") != null)
+                                    {
+                                        OffersDetail _offersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == 25);
+                                        if (_offersDetail != null)
+                                            Promotion.FirstOrDefault(x => x.PromotionCode == "25_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
+                                    }
+
+
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Promotions = Promotion;
+            return Plans;
+        }
+
+        /// <summary>
+        /// Convert Milli seconds To Minutes
+        /// </summary>
+        /// <param name="milliseconds"></param>
+        /// <returns></returns>
+        private long ConvertMillisecondsToMinutes(double milliseconds)
+        {
+            return Convert.ToInt64(milliseconds);
+        }
+        /// <summary>
+        /// GetSizeType
+        /// </summary>
+        /// <param name="byteCount"></param>
+        /// <returns></returns>
+        private SizeType GetSizeType(double byteCount)
+        {
+            SizeType data = new SizeType() { Type = "GB", Size = 0 };
+            data.Size = byteCount;
+            data.Type = "bytes";
+            return data;
+        }
+        /// <summary>
+        /// Unit Maping
+        /// </summary>
+        /// <param name="unit"></param>
+        /// <returns></returns>
+        private string UnitMaping(eMeasurementUnit unit)
+        {
+            if (unit == eMeasurementUnit.MilliSeconds)
+            {
+                return "milliseconds";
+            }
+            else if (unit == eMeasurementUnit.SMSs)
+            {
+                return "sms";
+            }
+            else if (unit == eMeasurementUnit.BYTES)
+            {
+                return "bytes";
+            }
+            return string.Empty;
+        }
+
     }
 }
