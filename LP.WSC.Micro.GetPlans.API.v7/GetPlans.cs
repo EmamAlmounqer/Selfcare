@@ -465,7 +465,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
                                 services.TimeSegment = Service.TimeSegment.ToString();
-                                pack.Services.Add(services);
+                            //    pack.Services.Add(services);
                                 var freePlan = AvailableService.FirstOrDefault(x => x.Promotions != null && x.Id == Convert.ToInt16(Service.Id));
                                 if (freePlan != null)
                                 {

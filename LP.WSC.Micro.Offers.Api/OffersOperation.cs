@@ -1567,7 +1567,7 @@ namespace LP.WSC.Micro.Offers.Api
                 blueStripIconsUrl1 = primaryMessage?.message?.blueStripIconsUrl1 ?? string.Empty,
                 blueStripIconsUrl2 = primaryMessage?.message?.blueStripIconsUrl2 ?? string.Empty,
                 navigationId5 = primaryMessage?.message?.navigationId5 ?? string.Empty,
-                bannerFlag = primaryMessage?.message?.bannerFlag ?? string.Empty
+                bannerFlag = primaryMessage?.message?.bannerFlag ?? string.Empty,
             };
         }
 
@@ -1619,5 +1619,6 @@ namespace LP.WSC.Micro.Offers.Api
 
             return OffersResponse;
         }
+
     }
 }

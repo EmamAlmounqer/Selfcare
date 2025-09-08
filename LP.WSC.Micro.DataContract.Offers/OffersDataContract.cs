@@ -68,7 +68,7 @@ namespace LP.WSC.Micro.DataContract.Offers
         public int eligiblePlanIds { set; get; }
 
         [DataMember]
-        public int [][] PlanIds { set; get; }
+        public int[][] PlanIds { set; get; }
 
     }
 
@@ -207,6 +207,31 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string navigationId5 { get; set; }
         [DataMember]
         public string bannerFlag { get; set; }
+        [DataMember]
+        public List<PreDefinedPlan> Plans { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PreDefinedPlan
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public int PlanID { get; set; }
+        [DataMember]
+        public string ChargingType { get; set; }
+        [DataMember]
+        public int Validity { get; set; }
+
+        [DataMember]
+        public List<string> Countries { get; set; }
     }
 
     public class ThirdPartyResponse
@@ -221,6 +246,11 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string msisdn { get; set; }
     }
 
+    public class SizeType
+    {
+        public string Type { set; get; }
+        public double Size { set; get; }
+    }
     public class ThirdPartyOffer
     {
         public string campaignName { get; set; }
