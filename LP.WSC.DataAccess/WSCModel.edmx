@@ -8298,7 +8298,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <NavigationProperty Name="UserSelectedAddOns" Relationship="WSCModel.FK_UserSelectedAddOns_Registration" FromRole="Registration" ToRole="UserSelectedAddOns" />
           <NavigationProperty Name="UserSignature" Relationship="WSCModel.FK_UserSignature_Registration" FromRole="Registration" ToRole="UserSignature" />
           <NavigationProperty Name="Verification" Relationship="WSCModel.FK_Verification_Registration" FromRole="Registration" ToRole="Verification" />
-          <NavigationProperty Name="VerifyEmail" Relationship="WSCModel.FK_VerifyEmail_Registration" FromRole="Registration" ToRole="VerifyEmail" />
+         <NavigationProperty Name="VerifyEmail" Relationship="WSCModel.FK_VerifyEmail_Registration" FromRole="Registration" ToRole="VerifyEmail" />
           <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_Registration_PromoCode" FromRole="Registration" ToRole="PromoCode" />
           <NavigationProperty Name="Registration1" Relationship="WSCModel.FK_Registration_Registration" FromRole="Registration" ToRole="Registration1" />
           <NavigationProperty Name="Registration2" Relationship="WSCModel.FK_Registration_Registration" FromRole="Registration1" ToRole="Registration" />

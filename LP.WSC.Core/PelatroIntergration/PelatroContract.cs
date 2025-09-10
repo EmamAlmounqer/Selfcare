@@ -32,15 +32,7 @@ namespace LP.WSC.Core.PelatroIntergration
         // Other properties as needed...
     }
 
-    public class Channels
-    {
-        public List<PrimaryMessage> primaryMessage { get; set; }
-    }
 
-    public class PrimaryMessage
-    {
-        public Message message { get; set; }
-    }
 
     public class Message
     {
@@ -60,6 +52,7 @@ namespace LP.WSC.Core.PelatroIntergration
         public string planPriceOriginal { get; set; }
         public string bonusAllowanceDataSocialData { get; set; }
         public string bonusAllowanceMin { get; set; }
+        public string bonusAllowanceDiscount { get; set; }
         public string bonusValidity { get; set; }
         public string bonusContentDescription { get; set; }
         public string planIdEventId { get; set; }
@@ -68,5 +61,55 @@ namespace LP.WSC.Core.PelatroIntergration
         public string navigationId5 { get; set; }
         public string bannerFlag { get; set; }
         // Other properties as needed...
+    }
+
+
+
+    public class PrimaryMessage
+    {
+        public string channelName { get; set; }
+        public string language { get; set; }
+        public Message message { get; set; }
+    }
+
+    public class Channels
+    {
+        public List<object> secondaryMessage { get; set; }
+        public List<PrimaryMessage> primaryMessage { get; set; }
+    }
+
+    public class Offer
+    {
+        public string campaignName { get; set; }
+        public string offerName { get; set; }
+        public Channels channels { get; set; }
+        public string offerStartDate { get; set; }
+        public string offerEndDate { get; set; }
+        // Add other properties as needed
+    }
+
+    public class MVivaOffers
+    {
+        public int lookbackPeriodInDays { get; set; }
+        public List<Offer> offers { get; set; }
+        public string msisdn { get; set; }
+    }
+
+    public class RootObject
+    {
+        public MVivaOffers mVivaOffers { get; set; }
+    }
+
+    // Classes for the nested JSON properties
+    public class BonusItem
+    {
+        public string icon { get; set; }
+        public string text { get; set; }
+        public string validity { get; set; }
+        public string unit { get; set; }
+        public string timeSegment { get; set; }
+        public string value { get; set; }
+        public List<string> flags { get; set; }
+        public List<string> social { get; set; }
     }
 }

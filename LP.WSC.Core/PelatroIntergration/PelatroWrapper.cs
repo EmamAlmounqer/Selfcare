@@ -1,5 +1,6 @@
 ﻿using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
+using Newtonsoft.Json.Linq;
 using RestSharp;
 using RestSharp.Serialization.Json;
 using System;
@@ -94,6 +95,72 @@ namespace LP.WSC.Core.PelatroIntergration
                     return "Bengali";
                 default:
                     return "English";
+            }
+        }
+
+        public string FilterMVIVAOffers(string MvivaInAppOffers, string SeviceIds)
+        {
+
+            try
+            {
+
+                string json = MvivaInAppOffers; // complete JSON here
+
+                // Define the target planIdEventId values
+                var targetPlanIds = SeviceIds;
+
+                // Parse the JSON
+                var root = JObject.Parse(json);
+                var mVivaOffers = root["mVivaOffers"] as JObject;
+                var originalOffers = mVivaOffers["offers"] as JArray;
+
+                // Filter offers while keeping the full structure
+                var filteredOffers = new JArray();
+                foreach (var offer in originalOffers)
+                {
+                    var primaryMessages = offer["channels"]?["primaryMessage"] as JArray;
+                    if (primaryMessages == null) continue;
+
+                    bool hasMatch = false;
+                    foreach (var message in primaryMessages)
+                    {
+                        var planIdEventId = message["message"]?["planIdEventId"]?.ToString();
+                        if (planIdEventId != null)
+                        {
+                            var lstplanIdEventId = planIdEventId.ToStringList();
+                            var lstSeviceIds = SeviceIds.ToStringList();
+                            if (lstSeviceIds.All(x => lstplanIdEventId.Contains(x)))
+                            {
+                                hasMatch = true;
+                                break; // No need to check other messages for this offer
+                            }
+                        }
+                    }
+
+                    if (hasMatch)
+                    {
+                        // Add the complete offer object
+                        filteredOffers.Add(offer.DeepClone());
+                    }
+                }
+
+                // Create the filtered result with all original fields
+                var filteredResult = new JObject
+                {
+                    ["mVivaOffers"] = new JObject
+                    {
+                        ["lookbackPeriodInDays"] = mVivaOffers["lookbackPeriodInDays"],
+                        ["offers"] = filteredOffers,
+                        ["msisdn"] = mVivaOffers["msisdn"]
+                    }
+                };
+
+                return filteredResult.ToString();
+            }
+            catch (Exception ex)
+            {
+
+                return "";
             }
         }
     }
