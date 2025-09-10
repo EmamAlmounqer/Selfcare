@@ -821,6 +821,7 @@
     </Compile>
     <Compile Include="SMSIndex.cs">
       <DependentUpon>DWHStagingDataEntities.tt</DependentUpon>
+    </Compile>
     <Compile Include="SimReplacement.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
