@@ -114,6 +114,75 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
 
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class GetLookupsV2Response : ReturnResponse
+    {
+        [DataMember]
+        public string LookupID { set; get; }
+        [DataMember]
+        public string LookupNameEN { set; get; }
+
+        [DataMember]
+        public string LookupNameAR { set; get; }
+
+        [DataMember]
+        public List<LookupItemV2> LookupItems { set; get; }
+
+
+
+    }
+
+
+
+
+    [Serializable]
+    [DataContract]
+    public class LookupItemV2
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string NameAR { set; get; }
+
+        [DataMember]
+        public string NameEN { set; get; }
+
+        [DataMember]
+        public int RequestTypeID { set; get; }
+
+        [DataMember]
+        public string FraudGenericType { set; get; }
+
+        [DataMember]
+        public List<LookupSubItem> LookupSubItems { set; get; }
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class LookupSubItem
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string NameAR { set; get; }
+
+        [DataMember]
+        public string NameEN { set; get; }
+
+        [DataMember]
+        public int RequestTypeID { set; get; }
+
+        [DataMember]
+        public string FraudGenericType { set; get; }
+
+
+
+    }
+
     [Serializable]
     [DataContract]
     public class LookupItem
@@ -157,6 +226,12 @@ namespace LP.WSC.Micro.DataContract.FraudManagement
         public string ServiceRating { get; set; }
         public string ServiceFeedback { get; set; }
     }
+    public class BaseResponse
+    {
+        public bool IsSuccess { get; set; }
+        public string Message { get; set; }
+    }
+
 
     public class InsertFraudRequest
     {

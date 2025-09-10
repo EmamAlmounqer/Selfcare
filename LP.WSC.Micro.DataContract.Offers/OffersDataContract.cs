@@ -209,6 +209,10 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string bannerFlag { get; set; }
         [DataMember]
         public List<PreDefinedPlan> Plans { get; set; }
+
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
+        
     }
 
     [Serializable]
@@ -234,6 +238,19 @@ namespace LP.WSC.Micro.DataContract.Offers
         public List<string> Countries { get; set; }
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class PackagePromotion
+    {
+        [DataMember] public string Type { get; set; }
+        [DataMember] public string Value { get; set; }
+        [DataMember] public string PromotionCode { get; set; }
+        [DataMember] public bool IsMetrics { get; set; }
+        [DataMember] public int ExtendedValidity { get; set; }
+        [DataMember] public int Validity { get; set; }
+
+    }
     public class ThirdPartyResponse
     {
         public mVivaOffers mVivaOffers { get; set; }

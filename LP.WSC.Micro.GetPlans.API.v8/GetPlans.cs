@@ -337,6 +337,7 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                         else
                         {
                             ResultCode resultCode;
+
                             List<Service> AvailableService = client.GetServices(new ServiceRequest { ServiceIds = new List<int> { int.Parse(SeviceIds) } }, out resultCode);
                             var planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = new List<int> { int.Parse(SeviceIds) }, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId), MSISDN = MSISDN } }, true, out resultCode);
 
