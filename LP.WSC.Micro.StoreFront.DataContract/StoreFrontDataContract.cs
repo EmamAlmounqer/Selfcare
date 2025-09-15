@@ -768,6 +768,29 @@ namespace LP.WSC.Micro.StoreFront.DataContract
 
     }
 
+    [Serializable]
+    [DataContract]
+    public class PlanData
+    {
+
+        [DataMember(EmitDefaultValue = false)]
+
+        public int ProductCode { get; set; }
+
+        [DataMember]
+
+        public decimal? PlanCardPrice { get; set; }
+    }
+
+    [DataContract]
+    [Serializable]
+    public class BrowsePlansResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<PlanData> BrowsePlanList { get; set; }
+
+    }
+
     #region Enums
     public enum Brands
     {
