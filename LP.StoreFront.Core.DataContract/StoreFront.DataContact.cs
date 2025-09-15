@@ -852,6 +852,14 @@ namespace LP.StoreFront.Core.DataContract
 
     }
 
+    [Serializable]
+    [DataContract]
+    public class GetBannersResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<BannerDTO> BannerList { get; set; }
+    }
+
     #region Tree
     [Serializable]
     [DataContract]

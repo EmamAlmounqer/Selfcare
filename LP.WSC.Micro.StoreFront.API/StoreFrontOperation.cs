@@ -1,5 +1,4 @@
-﻿using LP.Storefront.Core;
-using LP.WSC.Core.General;
+﻿using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
@@ -19,6 +18,7 @@ using System.Configuration;
 using System.Diagnostics;
 using System.Linq;
 using System.Net.Http;
+using System.Runtime.Serialization;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
 using System.Threading.Tasks;
@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.StoreFront.API
 {/// <summary>
  /// 
  /// </summary>
-    public class StoreFrontOperation : IDisposable//: OperationBase
+    public class StoreFrontOperation : OperationBase
     {
         #region Keys
         private static readonly string systemName = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("System.Name")) ? "SelfCare" : ConfigurationManager.AppSettings.Get("System.Name");
@@ -1869,17 +1869,52 @@ namespace LP.WSC.Micro.StoreFront.API
         public BannersResponse GetBannersList()
         {
             BannersResponse response = new BannersResponse();
-            using (StoreFrontOperations storefrontOperation = new StoreFrontOperations())
-            {
-                response.BannerList = storefrontOperation.GetBannerList();
-                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
+            GetBannersResponse bannersResponse = new GetBannersResponse();
+            string channel = HttpClientContext.Get("ChannelID");
+            // calling StoreFront to get tree
+            using (var client = new StoreFrontServicesClient())
+            {
+                using (new OperationContextScope(client.InnerChannel))
+                {
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
+                    bannersResponse = client.GetBannersList();
+                    if (bannersResponse.Response.Code == -811)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                        return response;
+                    }
+                }
             }
+
+            response = new BannersResponse()
+            {
+                Response = (new ValidationMsg())[ResponseCode.Success].Result,
+                BannerList = bannersResponse.BannerList.Select(x => new DataContract.BannerDTO()
+                {
+                    UID = x.UID,
+                    Action = x.Action,
+                    Extras = GetBannerDetails(x.Extras)
+                }).ToList()
+            };
             return response;
         }
 
-        public void Dispose()
+        public DataContract.BannerDetailsDTO GetBannerDetails(LP.WSC.Micro.StoreFront.API.StoreFrontReference.BannerDetailsDTO extras)
         {
-        }
+            DataContract.BannerDetailsDTO data = new DataContract.BannerDetailsDTO();
+            data.ValidTill = extras.ValidTill;
+            data.CampaignId = extras.CampaignId;
+            data.HighlightColor = extras.HighlightColor;
+            data.ReferralBonus = extras.ReferralBonus;
+            data.Limit = extras.Limit;
+            data.TermsUrl = extras.TermsUrl;
+            data.Category = extras.Category;
+            data.Tag = extras.Tag;
+            data.AvailableFrom = extras.AvailableFrom;
+
+            return data;
+        }       
     }
 }

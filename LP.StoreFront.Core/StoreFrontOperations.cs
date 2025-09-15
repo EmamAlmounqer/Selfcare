@@ -21,7 +21,7 @@ namespace LP.Storefront.Core
     /// <summary>
     /// 
     /// </summary>
-    public class StoreFrontOperations : OperationBase
+    public class StoreFrontOperations
     {
         #region readonly fields
         private static readonly string _homePageCardsSub = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Sub.WebHomePage")) ? "WebHomePage" : ConfigurationManager.AppSettings.Get("Sub.WebHomePage");
@@ -2318,14 +2318,15 @@ namespace LP.Storefront.Core
             return response;
         }
 
-        public List<BannerDTO> GetBannerList()
+        public static GetBannersResponse GetBannerList()
         {
-            List<BannerDTO> response = new List<BannerDTO>();
+            GetBannersResponse response = new GetBannersResponse();
+            List<BannerDTO> banners = new List<BannerDTO>();
 
             using (SFEntities db = new SFEntities())
             {
 
-                var bannerList = db
+                banners = db
                     .Banners
                     .Select(x => new BannerDTO()
                     {
@@ -2343,8 +2344,8 @@ namespace LP.Storefront.Core
                             Tag = d.Tag,
                             AvailableFrom = d.AvailableFrom
                         }).FirstOrDefault()
-                    }).ToList();
-                response = bannerList;
+                    }).ToList();                
+            response.BannerList = banners;
             }
 
             return response;

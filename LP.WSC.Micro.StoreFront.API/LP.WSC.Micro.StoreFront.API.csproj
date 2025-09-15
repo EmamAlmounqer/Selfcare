@@ -324,6 +324,9 @@
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Connected Services\PromotionService\PromotionService1.disco" />
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.booleanResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -333,16 +336,49 @@
     <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.DeleteSubCategoryResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.EligibleProductCodesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetAttachedListByIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetBannersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetCardShapesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetCardsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChangePlanCardsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelConfigurationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetLastMainIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetMainCategoriesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPostpaidPlanCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPrepaidPlanCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoriesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetVanityDetailsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetWebHomePageCardsResponse.datasource">
@@ -354,46 +390,13 @@
     <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.StoreFrontTreeResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelConfigurationsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
+    <None Include="Connected Services\StoreFrontReference\StoreFront.disco" />
     <None Include="Connected Services\StoreFrontReference\configuration91.svcinfo" />
     <None Include="Connected Services\StoreFrontReference\configuration.svcinfo" />
-    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetVanityDetailsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetCardShapesResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetAttachedListByIdResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetLastMainIdResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetChannelsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPrepaidPlanCardsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.EligibleProductCodesResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPostpaidPlanCardsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <None Include="Connected Services\StoreFrontReference\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront.disco" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -402,22 +405,44 @@
     <Content Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
-    <None Include="Connected Services\StoreFrontReference\StoreFront5.xsd">
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.AddResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.booleanResult.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.DeleteMainCategoriesResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.DeleteSubCategoryResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.EligibleProductCodesResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetAttachedListByIdResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetBannersResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetCardShapesResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetCardsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetChangePlanCardsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetChannelConfigurationsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetChannelsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetLastMainIdResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetMainCategoriesResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetPostpaidPlanCardsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetPrepaidPlanCardsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetSubCategoriesResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetSubCategoryByIdResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetVanityDetailsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetWebHomePageCardsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.LookupsReponse.datasource" />
+    <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.StoreFrontTreeResponse.datasource" />
+    <None Include="Connected Services\StoreFrontReference\StoreFront.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront51.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront52.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront53.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront3.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront54.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFrontServices1.wsdl" />
+    <None Include="Connected Services\StoreFrontReference\StoreFrontServices.wsdl" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -433,14 +458,6 @@
     <ProjectReference Include="..\3.Common\VMSA.Common\VMSA.Common.csproj">
       <Project>{7409E0BF-8328-41E6-977D-E2E9D87EC980}</Project>
       <Name>VMSA.Common</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.StoreFront.Core.DataContract\LP.StoreFront.Core.DataContract.csproj">
-      <Project>{53b7b808-f367-4f7b-9292-53c7bc270f55}</Project>
-      <Name>LP.StoreFront.Core.DataContract</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.Storefront.Core\LP.StoreFront.Core.csproj">
-      <Project>{6633de03-baeb-457a-8267-5fe7218ce210}</Project>
-      <Name>LP.StoreFront.Core</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
       <Project>{31E06681-30A3-422C-8760-B9EF7EF49947}</Project>

@@ -1,6 +1,4 @@
-﻿using LP.Storefront.Core;
-using LP.StoreFront.Core.DataContract;
-using LP.WSC.Core.General;
+﻿using LP.WSC.Core.General;
 using LP.WSC.Micro.StoreFront.DataContract;
 using System;
 using System.Collections.Generic;
