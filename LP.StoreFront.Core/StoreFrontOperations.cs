@@ -21,7 +21,7 @@ namespace LP.Storefront.Core
     /// <summary>
     /// 
     /// </summary>
-    public class StoreFrontOperations : IDisposable
+    public class StoreFrontOperations : OperationBase
     {
         #region readonly fields
         private static readonly string _homePageCardsSub = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Sub.WebHomePage")) ? "WebHomePage" : ConfigurationManager.AppSettings.Get("Sub.WebHomePage");
@@ -2348,10 +2348,6 @@ namespace LP.Storefront.Core
             }
 
             return response;
-        }
-
-        public void Dispose()
-        {
-        }
+        }       
     }
 }
