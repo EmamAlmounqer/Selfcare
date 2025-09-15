@@ -21,7 +21,7 @@ namespace LP.Storefront.Core
     /// <summary>
     /// 
     /// </summary>
-    public class StoreFrontOperations
+    public class StoreFrontOperations : IDisposable
     {
         #region readonly fields
         private static readonly string _homePageCardsSub = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("Sub.WebHomePage")) ? "WebHomePage" : ConfigurationManager.AppSettings.Get("Sub.WebHomePage");
@@ -2316,6 +2316,42 @@ namespace LP.Storefront.Core
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
+        }
+
+        public List<BannerDTO> GetBannerList()
+        {
+            List<BannerDTO> response = new List<BannerDTO>();
+
+            using (SFEntities db = new SFEntities())
+            {
+
+                var bannerList = db
+                    .Banners
+                    .Select(x => new BannerDTO()
+                    {
+                        UID = x.UId,
+                        Action = x.CTA,
+                        Extras = x.BannerDetails.Where(d => d.BannerId == x.Id).Select(d => new BannerDetailsDTO()
+                        {
+                            ValidTill = d.ValidTill,
+                            CampaignId = d.CampaignId,
+                            HighlightColor = d.HighlightColor,
+                            ReferralBonus = d.ReferralBonus,
+                            Limit = d.Limit,
+                            TermsUrl = d.TermsUrl,
+                            Category = d.Category,
+                            Tag = d.Tag,
+                            AvailableFrom = d.AvailableFrom
+                        }).FirstOrDefault()
+                    }).ToList();
+                response = bannerList;
+            }
+
+            return response;
+        }
+
+        public void Dispose()
+        {
         }
     }
 }

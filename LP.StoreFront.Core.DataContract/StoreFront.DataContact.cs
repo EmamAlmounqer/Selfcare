@@ -811,6 +811,45 @@ namespace LP.StoreFront.Core.DataContract
 
         [DataMember(EmitDefaultValue = false)]
         public string Value { get; set; }
+    }   
+
+    [Serializable]
+    [DataContract]
+    public class BannerDTO
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public string UID { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string Action { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public BannerDetailsDTO Extras { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class BannerDetailsDTO
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public Nullable<System.DateTime> ValidTill { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string CampaignId { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string HighlightColor { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string ReferralBonus { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public Nullable<int> Limit { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string TermsUrl { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Category { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Tag { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public Nullable<System.DateTime> AvailableFrom { get; set; }
+
     }
 
     #region Tree

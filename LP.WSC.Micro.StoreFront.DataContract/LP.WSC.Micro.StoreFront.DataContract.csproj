@@ -46,6 +46,10 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\LP.StoreFront.Core.DataContract\LP.StoreFront.Core.DataContract.csproj">
+      <Project>{53b7b808-f367-4f7b-9292-53c7bc270f55}</Project>
+      <Name>LP.StoreFront.Core.DataContract</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>

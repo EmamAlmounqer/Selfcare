@@ -4,7 +4,31 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="StoreFrontModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="SFModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="BannerDetails">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BannerId" Type="int" Nullable="false" />
+          <Property Name="ValidTill" Type="datetime" />
+          <Property Name="CampaignId" Type="nvarchar" MaxLength="500" />
+          <Property Name="HighlightColor" Type="nvarchar" MaxLength="10" />
+          <Property Name="ReferralBonus" Type="nvarchar" MaxLength="500" />
+          <Property Name="Limit" Type="int" />
+          <Property Name="TermsUrl" Type="nvarchar" MaxLength="2000" />
+          <Property Name="Category" Type="nvarchar" MaxLength="500" />
+          <Property Name="Tag" Type="nvarchar" MaxLength="500" />
+          <Property Name="AvailableFrom" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Banners">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UId" Type="nvarchar" MaxLength="40" />
+          <Property Name="CTA" Type="nvarchar" MaxLength="500" />
+        </EntityType>
         <EntityType Name="Brands">
           <Key>
             <PropertyRef Name="Id" />
@@ -151,6 +175,18 @@ warning 6002: The table/view 'StoreFront.dbo.CardVisibilityByType' does not have
           <Property Name="ItemId" Type="int" Nullable="false" />
           <Property Name="IsDeleted" Type="bit" Nullable="false" />
         </EntityType>
+        <EntityType Name="DealersActionLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="DealerId" Type="int" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="256" />
+          <Property Name="Code" Type="nvarchar" MaxLength="256" />
+          <Property Name="Action" Type="int" Nullable="false" />
+          <Property Name="CreateUser" Type="nvarchar" MaxLength="256" />
+          <Property Name="CreateDate" Type="datetime" />
+        </EntityType>
         <EntityType Name="DigitalServices">
           <Key>
             <PropertyRef Name="Id" />
@@ -258,6 +294,16 @@ warning 6002: The table/view 'StoreFront.dbo.CardVisibilityByType' does not have
           <Property Name="IsDeleted" Type="bit" Nullable="false" />
           <Property Name="DeletionDate" Type="datetime" />
         </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
         <EntityType Name="Systems">
           <Key>
             <PropertyRef Name="Id" />
@@ -300,6 +346,18 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
         </EntityType>
+        <Association Name="FK__BannerDetail__BannerId">
+          <End Role="Banners" Type="Self.Banners" Multiplicity="1" />
+          <End Role="BannerDetails" Type="Self.BannerDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Banners">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="BannerDetails">
+              <PropertyRef Name="BannerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__CardDetai__CardI__4E53A1AA">
           <End Role="Cards" Type="Self.Cards" Multiplicity="1" />
           <End Role="CardDetails" Type="Self.CardDetails" Multiplicity="*" />
@@ -708,6 +766,48 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
+        <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_creatediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_dropdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagramdefinition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_renamediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SplitString" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="String" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="Delimiter" Type="nvarchar" Mode="In" />
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="Part" Type="nvarchar(max)" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
         <Function Name="StoreFrontTree" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ChannelId" Type="int" Mode="In" />
           <Parameter Name="BrandId" Type="int" Mode="In" />
@@ -717,7 +817,9 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <Parameter Name="VisibilityTypeForCard" Type="int" Mode="In" />
           <Parameter Name="TypeCode" Type="nvarchar" Mode="In" />
         </Function>
-        <EntityContainer Name="StoreFrontModelStoreContainer">
+        <EntityContainer Name="SFModelStoreContainer">
+          <EntitySet Name="BannerDetails" EntityType="Self.BannerDetails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Banners" EntityType="Self.Banners" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Brands" EntityType="Self.Brands" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CardDetails" EntityType="Self.CardDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Cards" EntityType="Self.Cards" Schema="dbo" store:Type="Tables" />
@@ -729,6 +831,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <EntitySet Name="ChannelsConfiguration" EntityType="Self.ChannelsConfiguration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ChannelShapeAssociation" EntityType="Self.ChannelShapeAssociation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CTAValues" EntityType="Self.CTAValues" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DealersActionLog" EntityType="Self.DealersActionLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DigitalServices" EntityType="Self.DigitalServices" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DigitalServicesForCards" EntityType="Self.DigitalServicesForCards" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="EligibleProductCodes" EntityType="Self.EligibleProductCodes" Schema="dbo" store:Type="Tables" />
@@ -739,6 +842,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <EntitySet Name="ShapeTypeAssociation" EntityType="Self.ShapeTypeAssociation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubCategories" EntityType="Self.SubCategories" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubCategoryOrdering" EntityType="Self.SubCategoryOrdering" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Systems" EntityType="Self.Systems" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TreeItems" EntityType="Self.TreeItems" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Types" EntityType="Self.Types" Schema="dbo" store:Type="Tables" />
@@ -759,6 +863,10 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
     [VanityDetails].[Price] AS [Price]
     FROM [dbo].[VanityDetails] AS [VanityDetails]</DefiningQuery>
           </EntitySet>
+          <AssociationSet Name="FK__BannerDetail__BannerId" Association="Self.FK__BannerDetail__BannerId">
+            <End Role="Banners" EntitySet="Banners" />
+            <End Role="BannerDetails" EntitySet="BannerDetails" />
+          </AssociationSet>
           <AssociationSet Name="FK__CardDetai__CardI__4E53A1AA" Association="Self.FK__CardDetai__CardI__4E53A1AA">
             <End Role="Cards" EntitySet="Cards" />
             <End Role="CardDetails" EntitySet="CardDetails" />
@@ -896,24 +1004,119 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
             <End Role="CardVisibility" EntitySet="CardVisibility" />
           </AssociationSet>
         </EntityContainer>
-      </Schema></edmx:StorageModels>
+      </Schema>
+    </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
-      <Schema Namespace="StoreFrontModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+      <Schema Namespace="SFModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <ComplexType Name="SplitString_Result">
+          <Property Name="Part" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </ComplexType>
+        <EntityType Name="BannerDetails">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BannerId" Type="Int32" Nullable="false" />
+          <Property Name="ValidTill" Type="DateTime" Precision="3" />
+          <Property Name="CampaignId" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="HighlightColor" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ReferralBonus" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Limit" Type="Int32" />
+          <Property Name="TermsUrl" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="Category" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Tag" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="AvailableFrom" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Banners" Relationship="Self.FK__BannerDetail__BannerId" FromRole="BannerDetails" ToRole="Banners" />
+        </EntityType>
+        <EntityType Name="Banners">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UId" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="CTA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BannerDetails" Relationship="Self.FK__BannerDetail__BannerId" FromRole="Banners" ToRole="BannerDetails" />
+        </EntityType>
         <EntityType Name="Brands">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Brand" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Cards" Relationship="Self.FK__Cards__BrandId__267ABA7A" FromRole="Brands" ToRole="Cards" />
           <NavigationProperty Name="CardShapes" Relationship="Self.FK__CardShape__Brand__22AA2996" FromRole="Brands" ToRole="CardShapes" />
           <NavigationProperty Name="CardTypes" Relationship="Self.FK__CardTypes__Brand__25869641" FromRole="Brands" ToRole="CardTypes" />
           <NavigationProperty Name="ChannelsConfiguration" Relationship="Self.FK__ChannelsC__Brand__4BAC3F29" FromRole="Brands" ToRole="ChannelsConfiguration" />
-          <NavigationProperty Name="ImageSize" Relationship="StoreFrontModel.FK__ImageSize__Brand__531856C7" FromRole="Brands" ToRole="ImageSize" />
-          <NavigationProperty Name="ChannelShapeAssociation" Relationship="StoreFrontModel.FK__ChannelSh__Brand__5A846E65" FromRole="Brands" ToRole="ChannelShapeAssociation" />
-          <NavigationProperty Name="MainCategories" Relationship="StoreFrontModel.FK__MainCateg__Brand__182C9B23" FromRole="Brands" ToRole="MainCategories" />
-          <NavigationProperty Name="SubCategories" Relationship="StoreFrontModel.FK__SubCatego__Brand__1920BF5C" FromRole="Brands" ToRole="SubCategories" />
-          <NavigationProperty Name="Cards" Relationship="StoreFrontModel.FK__Cards__BrandId__267ABA7A" FromRole="Brands" ToRole="Cards" />
+          <NavigationProperty Name="ChannelShapeAssociation" Relationship="Self.FK__ChannelSh__Brand__5A846E65" FromRole="Brands" ToRole="ChannelShapeAssociation" />
+          <NavigationProperty Name="ImageSize" Relationship="Self.FK__ImageSize__Brand__531856C7" FromRole="Brands" ToRole="ImageSize" />
+          <NavigationProperty Name="ImageSize1" Relationship="Self.FK__ImageSize__Brand__540C7B00" FromRole="Brands" ToRole="ImageSize" />
+          <NavigationProperty Name="MainCategories" Relationship="Self.FK__MainCateg__Brand__182C9B23" FromRole="Brands" ToRole="MainCategories" />
+          <NavigationProperty Name="SubCategories" Relationship="Self.FK__SubCatego__Brand__1920BF5C" FromRole="Brands" ToRole="SubCategories" />
+        </EntityType>
+        <EntityType Name="CardDetails">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PlanName" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ImageSizeId" Type="Int32" />
+          <Property Name="IsWebImage" Type="Boolean" />
+          <Property Name="Minutes" Type="Double" />
+          <Property Name="GBs" Type="Double" />
+          <Property Name="SubscriptionPeriod" Type="Int32" />
+          <Property Name="Order" Type="Int32" />
+          <Property Name="IsEsim" Type="Boolean" />
+          <Property Name="CTA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Title" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Description1" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="Description2" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="Vanity" Type="Int32" />
+          <Property Name="Number" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="PlanType" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <Property Name="DeletionDate" Type="DateTime" Precision="3" />
+          <Property Name="IsHidden" Type="Boolean" Nullable="false" />
+          <Property Name="ProductCode" Type="Int32" />
+          <Property Name="PackCode" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ServiceIds" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="CardTypeId" Type="Int32" Nullable="false" />
+          <Property Name="CardId" Type="Int32" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="DiscountedPrice" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="DiscountedPercent" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="DiscountedAmount" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="CTAId" Type="Int32" />
+          <Property Name="PredefinedAmount" Type="Int32" />
+          <Property Name="EnableOptima" Type="Boolean" />
+          <NavigationProperty Name="Cards" Relationship="Self.FK__CardDetai__CardI__4E53A1AA" FromRole="CardDetails" ToRole="Cards" />
+          <NavigationProperty Name="CardTypes" Relationship="Self.FK__CardDetai__CardT__489AC854" FromRole="CardDetails" ToRole="CardTypes" />
+          <NavigationProperty Name="CTAValues" Relationship="Self.FK__CardDetai__CTAId__0D44F85C" FromRole="CardDetails" ToRole="CTAValues" />
+          <NavigationProperty Name="ImageSize" Relationship="Self.FK__CardDetai__Image__2D27B809" FromRole="CardDetails" ToRole="ImageSize" />
+          <NavigationProperty Name="DigitalServicesForCards" Relationship="Self.FK__DigitalSe__CardD__4F47C5E3" FromRole="CardDetails" ToRole="DigitalServicesForCards" />
+          <NavigationProperty Name="OffersForCards" Relationship="Self.FK_OffersForCards_CardDetails" FromRole="CardDetails" ToRole="OffersForCards" />
+        </EntityType>
+        <EntityType Name="Cards">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IsHidden" Type="Boolean" Nullable="false" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <Property Name="DeletionDate" Type="DateTime" Precision="3" />
+          <Property Name="CardShapId" Type="Int32" Nullable="false" />
+          <Property Name="BrandId" Type="Int32" Nullable="false" />
+          <Property Name="IsWebHomePageCard" Type="Boolean" Nullable="false" />
+          <Property Name="IsChangePlanCard" Type="Boolean" Nullable="false" />
+          <Property Name="ChannelId" Type="Int32" Nullable="false" />
+          <Property Name="IsSuggestedPrepaidPlan" Type="Boolean" />
+          <Property Name="IsSuggestedPostpaidPlan" Type="Boolean" />
+          <NavigationProperty Name="Brands" Relationship="Self.FK__Cards__BrandId__267ABA7A" FromRole="Cards" ToRole="Brands" />
+          <NavigationProperty Name="CardDetails" Relationship="Self.FK__CardDetai__CardI__4E53A1AA" FromRole="Cards" ToRole="CardDetails" />
+          <NavigationProperty Name="CardShapes" Relationship="Self.FK__Cards__CardShapI__276EDEB3" FromRole="Cards" ToRole="CardShapes" />
+          <NavigationProperty Name="CardsOrdering" Relationship="Self.FK__CardsOrde__CardI__33D4B598" FromRole="Cards" ToRole="CardsOrdering" />
+          <NavigationProperty Name="CardVisibility" Relationship="Self.fk_Card" FromRole="Cards" ToRole="CardVisibility" />
+          <NavigationProperty Name="CardVisibilityByType" Relationship="Self.FK_CardVisibilityByType_Cards" FromRole="Cards" ToRole="CardVisibilityByType" />
         </EntityType>
         <EntityType Name="CardShapes">
           <Key>
@@ -924,9 +1127,23 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
           <Property Name="BrandId" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Brands" Relationship="Self.FK__CardShape__Brand__22AA2996" FromRole="CardShapes" ToRole="Brands" />
-          <NavigationProperty Name="ShapeTypeAssociation" Relationship="StoreFrontModel.FK__ShapeType__Shape__2BC97F7C" FromRole="CardShapes" ToRole="ShapeTypeAssociation" />
-          <NavigationProperty Name="ChannelShapeAssociation" Relationship="StoreFrontModel.FK__ChannelSh__Shape__5C6CB6D7" FromRole="CardShapes" ToRole="ChannelShapeAssociation" />
-          <NavigationProperty Name="Cards" Relationship="StoreFrontModel.FK__Cards__CardShapI__276EDEB3" FromRole="CardShapes" ToRole="Cards" />
+          <NavigationProperty Name="Cards" Relationship="Self.FK__Cards__CardShapI__276EDEB3" FromRole="CardShapes" ToRole="Cards" />
+          <NavigationProperty Name="ChannelShapeAssociation" Relationship="Self.FK__ChannelSh__Shape__5C6CB6D7" FromRole="CardShapes" ToRole="ChannelShapeAssociation" />
+          <NavigationProperty Name="ShapeTypeAssociation" Relationship="Self.FK__ShapeType__Shape__2BC97F7C" FromRole="CardShapes" ToRole="ShapeTypeAssociation" />
+        </EntityType>
+        <EntityType Name="CardsOrdering">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CardId" Type="Int32" Nullable="false" />
+          <Property Name="SubCategoryId" Type="Int32" Nullable="false" />
+          <Property Name="Order" Type="Int32" Nullable="false" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <Property Name="DeletionDate" Type="DateTime" Precision="3" />
+          <Property Name="IsHidden" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Cards" Relationship="Self.FK__CardsOrde__CardI__33D4B598" FromRole="CardsOrdering" ToRole="Cards" />
+          <NavigationProperty Name="SubCategories" Relationship="Self.FK__CardsOrde__SubCa__34C8D9D1" FromRole="CardsOrdering" ToRole="SubCategories" />
         </EntityType>
         <EntityType Name="CardTypes">
           <Key>
@@ -937,8 +1154,18 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
           <Property Name="BrandId" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Brands" Relationship="Self.FK__CardTypes__Brand__25869641" FromRole="CardTypes" ToRole="Brands" />
-          <NavigationProperty Name="ShapeTypeAssociation" Relationship="StoreFrontModel.FK__ShapeType__TypeI__2AD55B43" FromRole="CardTypes" ToRole="ShapeTypeAssociation" />
-          <NavigationProperty Name="CardDetails" Relationship="StoreFrontModel.FK__CardDetai__CardT__489AC854" FromRole="CardTypes" ToRole="CardDetails" />
+          <NavigationProperty Name="CardDetails" Relationship="Self.FK__CardDetai__CardT__489AC854" FromRole="CardTypes" ToRole="CardDetails" />
+          <NavigationProperty Name="ShapeTypeAssociation" Relationship="Self.FK__ShapeType__TypeI__2AD55B43" FromRole="CardTypes" ToRole="ShapeTypeAssociation" />
+        </EntityType>
+        <EntityType Name="CardVisibility">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CardId" Type="Int32" Nullable="false" />
+          <Property Name="VisibilityTypeId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Cards" Relationship="Self.fk_Card" FromRole="CardVisibility" ToRole="Cards" />
+          <NavigationProperty Name="VisibilityTypesForCards" Relationship="Self.fk_VisibilityTypes" FromRole="CardVisibility" ToRole="VisibilityTypesForCards" />
         </EntityType>
         <EntityType Name="Channels">
           <Key>
@@ -947,7 +1174,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Channel" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="ChannelsConfiguration" Relationship="Self.FK__ChannelsC__Chann__4D94879B" FromRole="Channels" ToRole="ChannelsConfiguration" />
-          <NavigationProperty Name="ChannelShapeAssociation" Relationship="StoreFrontModel.FK__ChannelSh__Chann__5B78929E" FromRole="Channels" ToRole="ChannelShapeAssociation" />
+          <NavigationProperty Name="ChannelShapeAssociation" Relationship="Self.FK__ChannelSh__Chann__5B78929E" FromRole="Channels" ToRole="ChannelShapeAssociation" />
         </EntityType>
         <EntityType Name="ChannelsConfiguration">
           <Key>
@@ -961,6 +1188,42 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <NavigationProperty Name="Brands" Relationship="Self.FK__ChannelsC__Brand__4BAC3F29" FromRole="ChannelsConfiguration" ToRole="Brands" />
           <NavigationProperty Name="Channels" Relationship="Self.FK__ChannelsC__Chann__4D94879B" FromRole="ChannelsConfiguration" ToRole="Channels" />
         </EntityType>
+        <EntityType Name="ChannelShapeAssociation">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ChannelId" Type="Int32" Nullable="false" />
+          <Property Name="ShapeId" Type="Int32" Nullable="false" />
+          <Property Name="BrandId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Brands" Relationship="Self.FK__ChannelSh__Brand__5A846E65" FromRole="ChannelShapeAssociation" ToRole="Brands" />
+          <NavigationProperty Name="CardShapes" Relationship="Self.FK__ChannelSh__Shape__5C6CB6D7" FromRole="ChannelShapeAssociation" ToRole="CardShapes" />
+          <NavigationProperty Name="Channels" Relationship="Self.FK__ChannelSh__Chann__5B78929E" FromRole="ChannelShapeAssociation" ToRole="Channels" />
+        </EntityType>
+        <EntityType Name="CTAValues">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CTA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ItemId" Type="Int32" Nullable="false" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="CardDetails" Relationship="Self.FK__CardDetai__CTAId__0D44F85C" FromRole="CTAValues" ToRole="CardDetails" />
+          <NavigationProperty Name="TreeItems" Relationship="Self.FK__CTAValues__ItemI__2057CCD0" FromRole="CTAValues" ToRole="TreeItems" />
+          <NavigationProperty Name="SubCategories" Relationship="Self.FK__SubCatego__CTAId__0E391C95" FromRole="CTAValues" ToRole="SubCategories" />
+        </EntityType>
+        <EntityType Name="DealersActionLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="DealerId" Type="Int32" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="256" FixedLength="false" Unicode="true" />
+          <Property Name="Code" Type="String" MaxLength="256" FixedLength="false" Unicode="true" />
+          <Property Name="Action" Type="Int32" Nullable="false" />
+          <Property Name="CreateUser" Type="String" MaxLength="256" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+        </EntityType>
         <EntityType Name="DigitalServices">
           <Key>
             <PropertyRef Name="Id" />
@@ -968,7 +1231,135 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Service" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="DigitalServicesForCards" Relationship="StoreFrontModel.FK__DigitalSe__Digit__3C69FB99" FromRole="DigitalServices" ToRole="DigitalServicesForCards" />
+          <NavigationProperty Name="DigitalServicesForCards" Relationship="Self.FK__DigitalSe__Digit__3C69FB99" FromRole="DigitalServices" ToRole="DigitalServicesForCards" />
+        </EntityType>
+        <EntityType Name="DigitalServicesForCards">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CardDetailId" Type="Int32" Nullable="false" />
+          <Property Name="DigitalServiceId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CardDetails" Relationship="Self.FK__DigitalSe__CardD__4F47C5E3" FromRole="DigitalServicesForCards" ToRole="CardDetails" />
+          <NavigationProperty Name="DigitalServices" Relationship="Self.FK__DigitalSe__Digit__3C69FB99" FromRole="DigitalServicesForCards" ToRole="DigitalServices" />
+        </EntityType>
+        <EntityType Name="EligibleProductCodes">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Key" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Value" Type="Int32" Nullable="false" />
+          <Property Name="Codes" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ImageSize">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Size" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <Property Name="BrandId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Brands" Relationship="Self.FK__ImageSize__Brand__531856C7" FromRole="ImageSize" ToRole="Brands" />
+          <NavigationProperty Name="Brands1" Relationship="Self.FK__ImageSize__Brand__540C7B00" FromRole="ImageSize" ToRole="Brands" />
+          <NavigationProperty Name="CardDetails" Relationship="Self.FK__CardDetai__Image__2D27B809" FromRole="ImageSize" ToRole="CardDetails" />
+        </EntityType>
+        <EntityType Name="MainCategories">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BrandId" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayInStoreFront" Type="Boolean" Nullable="false" />
+          <Property Name="DisplayInChangePlan" Type="Boolean" Nullable="false" />
+          <Property Name="IsHidden" Type="Boolean" Nullable="false" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <Property Name="DeletionDate" Type="DateTime" Precision="3" />
+          <Property Name="Order" Type="Int32" Nullable="false" />
+          <Property Name="DeepLink" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayForNONLoggedInUsers" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Brands" Relationship="Self.FK__MainCateg__Brand__182C9B23" FromRole="MainCategories" ToRole="Brands" />
+          <NavigationProperty Name="SubCategoryOrdering" Relationship="Self.FK__SubCatego__MainC__1A14E395" FromRole="MainCategories" ToRole="SubCategoryOrdering" />
+          <NavigationProperty Name="MainCategoryVisibilityByType" Relationship="Self.FK_MainCategoryVisibilityByType_MainCategories" FromRole="MainCategories" ToRole="MainCategoryVisibilityByType" />
+        </EntityType>
+        <EntityType Name="MainCategoryVisibilityByType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MainCategoryId" Type="Int32" Nullable="false" />
+          <Property Name="TypeId" Type="Int32" Nullable="false" />
+          <Property Name="IsVisible" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="MainCategories" Relationship="Self.FK_MainCategoryVisibilityByType_MainCategories" FromRole="MainCategoryVisibilityByType" ToRole="MainCategories" />
+          <NavigationProperty Name="Types" Relationship="Self.FK_MainCategoryVisibilityByType_Types" FromRole="MainCategoryVisibilityByType" ToRole="Types" />
+        </EntityType>
+        <EntityType Name="OffersForCards">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CardDetailId" Type="Int32" Nullable="false" />
+          <Property Name="OfferDetail" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="CardDetails" Relationship="Self.FK_OffersForCards_CardDetails" FromRole="OffersForCards" ToRole="CardDetails" />
+        </EntityType>
+        <EntityType Name="ShapeTypeAssociation">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ShapeId" Type="Int32" Nullable="false" />
+          <Property Name="TypeId" Type="Int32" Nullable="false" />
+          <Property Name="BrandId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CardShapes" Relationship="Self.FK__ShapeType__Shape__2BC97F7C" FromRole="ShapeTypeAssociation" ToRole="CardShapes" />
+          <NavigationProperty Name="CardTypes" Relationship="Self.FK__ShapeType__TypeI__2AD55B43" FromRole="ShapeTypeAssociation" ToRole="CardTypes" />
+        </EntityType>
+        <EntityType Name="SubCategories">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="IsCTAEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="CTA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="BrandId" Type="Int32" Nullable="false" />
+          <Property Name="DisplayInStoreFront" Type="Boolean" Nullable="false" />
+          <Property Name="NumberOfCardsForWeb" Type="Int32" Nullable="false" />
+          <Property Name="NumberOfCardsForApp" Type="Int32" Nullable="false" />
+          <Property Name="IsHidden" Type="Boolean" Nullable="false" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <Property Name="DeletionDate" Type="DateTime" Precision="3" />
+          <Property Name="CTAId" Type="Int32" />
+          <Property Name="DeepLink" Type="String" MaxLength="225" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Brands" Relationship="Self.FK__SubCatego__Brand__1920BF5C" FromRole="SubCategories" ToRole="Brands" />
+          <NavigationProperty Name="CardsOrdering" Relationship="Self.FK__CardsOrde__SubCa__34C8D9D1" FromRole="SubCategories" ToRole="CardsOrdering" />
+          <NavigationProperty Name="CTAValues" Relationship="Self.FK__SubCatego__CTAId__0E391C95" FromRole="SubCategories" ToRole="CTAValues" />
+          <NavigationProperty Name="SubCategoryOrdering" Relationship="Self.FK__SubCatego__SubCa__1B0907CE" FromRole="SubCategories" ToRole="SubCategoryOrdering" />
+        </EntityType>
+        <EntityType Name="SubCategoryOrdering">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MainCategoryId" Type="Int32" Nullable="false" />
+          <Property Name="SubCategoryId" Type="Int32" Nullable="false" />
+          <Property Name="Order" Type="Int32" Nullable="false" />
+          <Property Name="IsHidden" Type="Boolean" Nullable="false" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <Property Name="DeletionDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="MainCategories" Relationship="Self.FK__SubCatego__MainC__1A14E395" FromRole="SubCategoryOrdering" ToRole="MainCategories" />
+          <NavigationProperty Name="SubCategories" Relationship="Self.FK__SubCatego__SubCa__1B0907CE" FromRole="SubCategoryOrdering" ToRole="SubCategories" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
         </EntityType>
         <EntityType Name="Systems">
           <Key>
@@ -977,6 +1368,81 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Name" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
         </EntityType>
+        <EntityType Name="TreeItems">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Item" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="CTAValues" Relationship="Self.FK__CTAValues__ItemI__2057CCD0" FromRole="TreeItems" ToRole="CTAValues" />
+        </EntityType>
+        <EntityType Name="Types">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="MainCategoryVisibilityByType" Relationship="Self.FK_MainCategoryVisibilityByType_Types" FromRole="Types" ToRole="MainCategoryVisibilityByType" />
+          <NavigationProperty Name="CardVisibilityByType" Relationship="Self.FK_CardVisibilityByType_Types" FromRole="Types" ToRole="CardVisibilityByType" />
+        </EntityType>
+        <EntityType Name="VisibilityTypesForCards">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="250" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="CardVisibility" Relationship="Self.fk_VisibilityTypes" FromRole="VisibilityTypesForCards" ToRole="CardVisibility" />
+        </EntityType>
+        <EntityType Name="CardVisibilityByType">
+          <Key>
+            <PropertyRef Name="Id" />
+            <PropertyRef Name="CardId" />
+            <PropertyRef Name="TypeId" />
+            <PropertyRef Name="IsVisible" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CardId" Type="Int32" Nullable="false" />
+          <Property Name="TypeId" Type="Int32" Nullable="false" />
+          <Property Name="IsVisible" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Cards" Relationship="Self.FK_CardVisibilityByType_Cards" FromRole="CardVisibilityByType" ToRole="Cards" />
+          <NavigationProperty Name="Types" Relationship="Self.FK_CardVisibilityByType_Types" FromRole="CardVisibilityByType" ToRole="Types" />
+        </EntityType>
+        <EntityType Name="VanityDetails">
+          <Key>
+            <PropertyRef Name="VanityID" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="Price" />
+          </Key>
+          <Property Name="Id" Type="Int32" />
+          <Property Name="VanityID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__BannerDetail__BannerId">
+          <End Role="Banners" Type="Self.Banners" Multiplicity="1" />
+          <End Role="BannerDetails" Type="Self.BannerDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Banners">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="BannerDetails">
+              <PropertyRef Name="BannerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Cards__BrandId__267ABA7A">
+          <End Role="Brands" Type="Self.Brands" Multiplicity="1" />
+          <End Role="Cards" Type="Self.Cards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brands">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Cards">
+              <PropertyRef Name="BrandId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__CardShape__Brand__22AA2996">
           <End Role="Brands" Type="Self.Brands" Multiplicity="1" />
           <End Role="CardShapes" Type="Self.CardShapes" Multiplicity="*" />
@@ -1013,6 +1479,246 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK__ChannelSh__Brand__5A846E65">
+          <End Role="Brands" Type="Self.Brands" Multiplicity="1" />
+          <End Role="ChannelShapeAssociation" Type="Self.ChannelShapeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brands">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChannelShapeAssociation">
+              <PropertyRef Name="BrandId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ImageSize__Brand__531856C7">
+          <End Role="Brands" Type="Self.Brands" Multiplicity="1" />
+          <End Role="ImageSize" Type="Self.ImageSize" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brands">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ImageSize">
+              <PropertyRef Name="BrandId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ImageSize__Brand__540C7B00">
+          <End Role="Brands" Type="Self.Brands" Multiplicity="1" />
+          <End Role="ImageSize" Type="Self.ImageSize" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brands">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ImageSize">
+              <PropertyRef Name="BrandId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MainCateg__Brand__182C9B23">
+          <End Role="Brands" Type="Self.Brands" Multiplicity="1" />
+          <End Role="MainCategories" Type="Self.MainCategories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brands">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="MainCategories">
+              <PropertyRef Name="BrandId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SubCatego__Brand__1920BF5C">
+          <End Role="Brands" Type="Self.Brands" Multiplicity="1" />
+          <End Role="SubCategories" Type="Self.SubCategories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brands">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SubCategories">
+              <PropertyRef Name="BrandId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CardDetai__CardI__4E53A1AA">
+          <End Role="Cards" Type="Self.Cards" Multiplicity="1" />
+          <End Role="CardDetails" Type="Self.CardDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Cards">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CardDetails">
+              <PropertyRef Name="CardId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CardDetai__CardT__489AC854">
+          <End Role="CardTypes" Type="Self.CardTypes" Multiplicity="1" />
+          <End Role="CardDetails" Type="Self.CardDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CardTypes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CardDetails">
+              <PropertyRef Name="CardTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CardDetai__CTAId__0D44F85C">
+          <End Role="CTAValues" Type="Self.CTAValues" Multiplicity="0..1" />
+          <End Role="CardDetails" Type="Self.CardDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CTAValues">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CardDetails">
+              <PropertyRef Name="CTAId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CardDetai__Image__2D27B809">
+          <End Role="ImageSize" Type="Self.ImageSize" Multiplicity="0..1" />
+          <End Role="CardDetails" Type="Self.CardDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ImageSize">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CardDetails">
+              <PropertyRef Name="ImageSizeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DigitalSe__CardD__4F47C5E3">
+          <End Role="CardDetails" Type="Self.CardDetails" Multiplicity="1" />
+          <End Role="DigitalServicesForCards" Type="Self.DigitalServicesForCards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CardDetails">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DigitalServicesForCards">
+              <PropertyRef Name="CardDetailId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OffersForCards_CardDetails">
+          <End Role="CardDetails" Type="Self.CardDetails" Multiplicity="1" />
+          <End Role="OffersForCards" Type="Self.OffersForCards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CardDetails">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="OffersForCards">
+              <PropertyRef Name="CardDetailId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Cards__CardShapI__276EDEB3">
+          <End Role="CardShapes" Type="Self.CardShapes" Multiplicity="1" />
+          <End Role="Cards" Type="Self.Cards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CardShapes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Cards">
+              <PropertyRef Name="CardShapId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CardsOrde__CardI__33D4B598">
+          <End Role="Cards" Type="Self.Cards" Multiplicity="1" />
+          <End Role="CardsOrdering" Type="Self.CardsOrdering" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Cards">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CardsOrdering">
+              <PropertyRef Name="CardId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Card">
+          <End Role="Cards" Type="Self.Cards" Multiplicity="1" />
+          <End Role="CardVisibility" Type="Self.CardVisibility" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Cards">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CardVisibility">
+              <PropertyRef Name="CardId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CardVisibilityByType_Cards">
+          <End Role="Cards" Type="Self.Cards" Multiplicity="1" />
+          <End Role="CardVisibilityByType" Type="Self.CardVisibilityByType" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Cards">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CardVisibilityByType">
+              <PropertyRef Name="CardId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ChannelSh__Shape__5C6CB6D7">
+          <End Role="CardShapes" Type="Self.CardShapes" Multiplicity="1" />
+          <End Role="ChannelShapeAssociation" Type="Self.ChannelShapeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CardShapes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChannelShapeAssociation">
+              <PropertyRef Name="ShapeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ShapeType__Shape__2BC97F7C">
+          <End Role="CardShapes" Type="Self.CardShapes" Multiplicity="1" />
+          <End Role="ShapeTypeAssociation" Type="Self.ShapeTypeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CardShapes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ShapeTypeAssociation">
+              <PropertyRef Name="ShapeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CardsOrde__SubCa__34C8D9D1">
+          <End Role="SubCategories" Type="Self.SubCategories" Multiplicity="1" />
+          <End Role="CardsOrdering" Type="Self.CardsOrdering" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SubCategories">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CardsOrdering">
+              <PropertyRef Name="SubCategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ShapeType__TypeI__2AD55B43">
+          <End Role="CardTypes" Type="Self.CardTypes" Multiplicity="1" />
+          <End Role="ShapeTypeAssociation" Type="Self.ShapeTypeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CardTypes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ShapeTypeAssociation">
+              <PropertyRef Name="TypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_VisibilityTypes">
+          <End Role="VisibilityTypesForCards" Type="Self.VisibilityTypesForCards" Multiplicity="1" />
+          <End Role="CardVisibility" Type="Self.CardVisibility" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VisibilityTypesForCards">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CardVisibility">
+              <PropertyRef Name="VisibilityTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__ChannelsC__Chann__4D94879B">
           <End Role="Channels" Type="Self.Channels" Multiplicity="1" />
           <End Role="ChannelsConfiguration" Type="Self.ChannelsConfiguration" Multiplicity="*" />
@@ -1025,14 +1731,154 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK__ChannelSh__Chann__5B78929E">
+          <End Role="Channels" Type="Self.Channels" Multiplicity="1" />
+          <End Role="ChannelShapeAssociation" Type="Self.ChannelShapeAssociation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Channels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChannelShapeAssociation">
+              <PropertyRef Name="ChannelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CTAValues__ItemI__2057CCD0">
+          <End Role="TreeItems" Type="Self.TreeItems" Multiplicity="1" />
+          <End Role="CTAValues" Type="Self.CTAValues" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TreeItems">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CTAValues">
+              <PropertyRef Name="ItemId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SubCatego__CTAId__0E391C95">
+          <End Role="CTAValues" Type="Self.CTAValues" Multiplicity="0..1" />
+          <End Role="SubCategories" Type="Self.SubCategories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CTAValues">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SubCategories">
+              <PropertyRef Name="CTAId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DigitalSe__Digit__3C69FB99">
+          <End Role="DigitalServices" Type="Self.DigitalServices" Multiplicity="1" />
+          <End Role="DigitalServicesForCards" Type="Self.DigitalServicesForCards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DigitalServices">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DigitalServicesForCards">
+              <PropertyRef Name="DigitalServiceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SubCatego__MainC__1A14E395">
+          <End Role="MainCategories" Type="Self.MainCategories" Multiplicity="1" />
+          <End Role="SubCategoryOrdering" Type="Self.SubCategoryOrdering" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MainCategories">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SubCategoryOrdering">
+              <PropertyRef Name="MainCategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MainCategoryVisibilityByType_MainCategories">
+          <End Role="MainCategories" Type="Self.MainCategories" Multiplicity="1" />
+          <End Role="MainCategoryVisibilityByType" Type="Self.MainCategoryVisibilityByType" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MainCategories">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="MainCategoryVisibilityByType">
+              <PropertyRef Name="MainCategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MainCategoryVisibilityByType_Types">
+          <End Role="Types" Type="Self.Types" Multiplicity="1" />
+          <End Role="MainCategoryVisibilityByType" Type="Self.MainCategoryVisibilityByType" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Types">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="MainCategoryVisibilityByType">
+              <PropertyRef Name="TypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SubCatego__SubCa__1B0907CE">
+          <End Role="SubCategories" Type="Self.SubCategories" Multiplicity="1" />
+          <End Role="SubCategoryOrdering" Type="Self.SubCategoryOrdering" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SubCategories">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SubCategoryOrdering">
+              <PropertyRef Name="SubCategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CardVisibilityByType_Types">
+          <End Role="Types" Type="Self.Types" Multiplicity="1" />
+          <End Role="CardVisibilityByType" Type="Self.CardVisibilityByType" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Types">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CardVisibilityByType">
+              <PropertyRef Name="TypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="SFEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BannerDetails" EntityType="Self.BannerDetails" />
+          <EntitySet Name="Banners" EntityType="Self.Banners" />
           <EntitySet Name="Brands" EntityType="Self.Brands" />
+          <EntitySet Name="CardDetails" EntityType="Self.CardDetails" />
+          <EntitySet Name="Cards" EntityType="Self.Cards" />
           <EntitySet Name="CardShapes" EntityType="Self.CardShapes" />
+          <EntitySet Name="CardsOrdering" EntityType="Self.CardsOrdering" />
           <EntitySet Name="CardTypes" EntityType="Self.CardTypes" />
+          <EntitySet Name="CardVisibility" EntityType="Self.CardVisibility" />
           <EntitySet Name="Channels" EntityType="Self.Channels" />
           <EntitySet Name="ChannelsConfiguration" EntityType="Self.ChannelsConfiguration" />
+          <EntitySet Name="ChannelShapeAssociation" EntityType="Self.ChannelShapeAssociation" />
+          <EntitySet Name="CTAValues" EntityType="Self.CTAValues" />
+          <EntitySet Name="DealersActionLog" EntityType="Self.DealersActionLog" />
           <EntitySet Name="DigitalServices" EntityType="Self.DigitalServices" />
+          <EntitySet Name="DigitalServicesForCards" EntityType="Self.DigitalServicesForCards" />
+          <EntitySet Name="EligibleProductCodes" EntityType="Self.EligibleProductCodes" />
+          <EntitySet Name="ImageSize" EntityType="Self.ImageSize" />
+          <EntitySet Name="MainCategories" EntityType="Self.MainCategories" />
+          <EntitySet Name="MainCategoryVisibilityByType" EntityType="Self.MainCategoryVisibilityByType" />
+          <EntitySet Name="OffersForCards" EntityType="Self.OffersForCards" />
+          <EntitySet Name="ShapeTypeAssociation" EntityType="Self.ShapeTypeAssociation" />
+          <EntitySet Name="SubCategories" EntityType="Self.SubCategories" />
+          <EntitySet Name="SubCategoryOrdering" EntityType="Self.SubCategoryOrdering" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
           <EntitySet Name="Systems" EntityType="Self.Systems" />
+          <EntitySet Name="TreeItems" EntityType="Self.TreeItems" />
+          <EntitySet Name="Types" EntityType="Self.Types" />
+          <EntitySet Name="VisibilityTypesForCards" EntityType="Self.VisibilityTypesForCards" />
+          <EntitySet Name="CardVisibilityByType" EntityType="Self.CardVisibilityByType" />
+          <EntitySet Name="VanityDetails" EntityType="Self.VanityDetails" />
+          <AssociationSet Name="FK__BannerDetail__BannerId" Association="Self.FK__BannerDetail__BannerId">
+            <End Role="Banners" EntitySet="Banners" />
+            <End Role="BannerDetails" EntitySet="BannerDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Cards__BrandId__267ABA7A" Association="Self.FK__Cards__BrandId__267ABA7A">
+            <End Role="Brands" EntitySet="Brands" />
+            <End Role="Cards" EntitySet="Cards" />
+          </AssociationSet>
           <AssociationSet Name="FK__CardShape__Brand__22AA2996" Association="Self.FK__CardShape__Brand__22AA2996">
             <End Role="Brands" EntitySet="Brands" />
             <End Role="CardShapes" EntitySet="CardShapes" />
@@ -1045,147 +1891,161 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
             <End Role="Brands" EntitySet="Brands" />
             <End Role="ChannelsConfiguration" EntitySet="ChannelsConfiguration" />
           </AssociationSet>
+          <AssociationSet Name="FK__ChannelSh__Brand__5A846E65" Association="Self.FK__ChannelSh__Brand__5A846E65">
+            <End Role="Brands" EntitySet="Brands" />
+            <End Role="ChannelShapeAssociation" EntitySet="ChannelShapeAssociation" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ImageSize__Brand__531856C7" Association="Self.FK__ImageSize__Brand__531856C7">
+            <End Role="Brands" EntitySet="Brands" />
+            <End Role="ImageSize" EntitySet="ImageSize" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ImageSize__Brand__540C7B00" Association="Self.FK__ImageSize__Brand__540C7B00">
+            <End Role="Brands" EntitySet="Brands" />
+            <End Role="ImageSize" EntitySet="ImageSize" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MainCateg__Brand__182C9B23" Association="Self.FK__MainCateg__Brand__182C9B23">
+            <End Role="Brands" EntitySet="Brands" />
+            <End Role="MainCategories" EntitySet="MainCategories" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SubCatego__Brand__1920BF5C" Association="Self.FK__SubCatego__Brand__1920BF5C">
+            <End Role="Brands" EntitySet="Brands" />
+            <End Role="SubCategories" EntitySet="SubCategories" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CardDetai__CardI__4E53A1AA" Association="Self.FK__CardDetai__CardI__4E53A1AA">
+            <End Role="Cards" EntitySet="Cards" />
+            <End Role="CardDetails" EntitySet="CardDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CardDetai__CardT__489AC854" Association="Self.FK__CardDetai__CardT__489AC854">
+            <End Role="CardTypes" EntitySet="CardTypes" />
+            <End Role="CardDetails" EntitySet="CardDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CardDetai__CTAId__0D44F85C" Association="Self.FK__CardDetai__CTAId__0D44F85C">
+            <End Role="CTAValues" EntitySet="CTAValues" />
+            <End Role="CardDetails" EntitySet="CardDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CardDetai__Image__2D27B809" Association="Self.FK__CardDetai__Image__2D27B809">
+            <End Role="ImageSize" EntitySet="ImageSize" />
+            <End Role="CardDetails" EntitySet="CardDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DigitalSe__CardD__4F47C5E3" Association="Self.FK__DigitalSe__CardD__4F47C5E3">
+            <End Role="CardDetails" EntitySet="CardDetails" />
+            <End Role="DigitalServicesForCards" EntitySet="DigitalServicesForCards" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OffersForCards_CardDetails" Association="Self.FK_OffersForCards_CardDetails">
+            <End Role="CardDetails" EntitySet="CardDetails" />
+            <End Role="OffersForCards" EntitySet="OffersForCards" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Cards__CardShapI__276EDEB3" Association="Self.FK__Cards__CardShapI__276EDEB3">
+            <End Role="CardShapes" EntitySet="CardShapes" />
+            <End Role="Cards" EntitySet="Cards" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CardsOrde__CardI__33D4B598" Association="Self.FK__CardsOrde__CardI__33D4B598">
+            <End Role="Cards" EntitySet="Cards" />
+            <End Role="CardsOrdering" EntitySet="CardsOrdering" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Card" Association="Self.fk_Card">
+            <End Role="Cards" EntitySet="Cards" />
+            <End Role="CardVisibility" EntitySet="CardVisibility" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CardVisibilityByType_Cards" Association="Self.FK_CardVisibilityByType_Cards">
+            <End Role="Cards" EntitySet="Cards" />
+            <End Role="CardVisibilityByType" EntitySet="CardVisibilityByType" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ChannelSh__Shape__5C6CB6D7" Association="Self.FK__ChannelSh__Shape__5C6CB6D7">
+            <End Role="CardShapes" EntitySet="CardShapes" />
+            <End Role="ChannelShapeAssociation" EntitySet="ChannelShapeAssociation" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ShapeType__Shape__2BC97F7C" Association="Self.FK__ShapeType__Shape__2BC97F7C">
+            <End Role="CardShapes" EntitySet="CardShapes" />
+            <End Role="ShapeTypeAssociation" EntitySet="ShapeTypeAssociation" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CardsOrde__SubCa__34C8D9D1" Association="Self.FK__CardsOrde__SubCa__34C8D9D1">
+            <End Role="SubCategories" EntitySet="SubCategories" />
+            <End Role="CardsOrdering" EntitySet="CardsOrdering" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ShapeType__TypeI__2AD55B43" Association="Self.FK__ShapeType__TypeI__2AD55B43">
+            <End Role="CardTypes" EntitySet="CardTypes" />
+            <End Role="ShapeTypeAssociation" EntitySet="ShapeTypeAssociation" />
+          </AssociationSet>
+          <AssociationSet Name="fk_VisibilityTypes" Association="Self.fk_VisibilityTypes">
+            <End Role="VisibilityTypesForCards" EntitySet="VisibilityTypesForCards" />
+            <End Role="CardVisibility" EntitySet="CardVisibility" />
+          </AssociationSet>
           <AssociationSet Name="FK__ChannelsC__Chann__4D94879B" Association="Self.FK__ChannelsC__Chann__4D94879B">
             <End Role="Channels" EntitySet="Channels" />
             <End Role="ChannelsConfiguration" EntitySet="ChannelsConfiguration" />
           </AssociationSet>
-          <EntitySet Name="SubCategoryOrdering" EntityType="StoreFrontModel.SubCategoryOrdering" />
-          <EntitySet Name="ImageSize" EntityType="StoreFrontModel.ImageSize" />
-          <AssociationSet Name="FK__ImageSize__Brand__531856C7" Association="StoreFrontModel.FK__ImageSize__Brand__531856C7">
-            <End Role="Brands" EntitySet="Brands" />
-            <End Role="ImageSize" EntitySet="ImageSize" />
-          </AssociationSet>
-          <EntitySet Name="DigitalServicesForCards" EntityType="StoreFrontModel.DigitalServicesForCards" />
-          <AssociationSet Name="FK__DigitalSe__Digit__3C69FB99" Association="StoreFrontModel.FK__DigitalSe__Digit__3C69FB99">
-            <End Role="DigitalServices" EntitySet="DigitalServices" />
-            <End Role="DigitalServicesForCards" EntitySet="DigitalServicesForCards" />
-          </AssociationSet>
-          <EntitySet Name="OffersForCards" EntityType="StoreFrontModel.OffersForCards" />
-          <EntitySet Name="CardsOrdering" EntityType="StoreFrontModel.CardsOrdering" />
-          <EntitySet Name="CTAValues" EntityType="StoreFrontModel.CTAValues" />
-          <EntitySet Name="TreeItems" EntityType="StoreFrontModel.TreeItems" />
-          <AssociationSet Name="FK__CTAValues__ItemI__2057CCD0" Association="StoreFrontModel.FK__CTAValues__ItemI__2057CCD0">
-            <End Role="TreeItems" EntitySet="TreeItems" />
-            <End Role="CTAValues" EntitySet="CTAValues" />
-          </AssociationSet>
-          <EntitySet Name="VanityDetails" EntityType="StoreFrontModel.VanityDetails" />
-          <EntitySet Name="ShapeTypeAssociation" EntityType="StoreFrontModel.ShapeTypeAssociation" />
-          <AssociationSet Name="FK__ShapeType__Shape__2BC97F7C" Association="StoreFrontModel.FK__ShapeType__Shape__2BC97F7C">
-            <End Role="CardShapes" EntitySet="CardShapes" />
-            <End Role="ShapeTypeAssociation" EntitySet="ShapeTypeAssociation" />
-          </AssociationSet>
-          <AssociationSet Name="FK__ShapeType__TypeI__2AD55B43" Association="StoreFrontModel.FK__ShapeType__TypeI__2AD55B43">
-            <End Role="CardTypes" EntitySet="CardTypes" />
-            <End Role="ShapeTypeAssociation" EntitySet="ShapeTypeAssociation" />
-          </AssociationSet>
-          <EntitySet Name="ChannelShapeAssociation" EntityType="StoreFrontModel.ChannelShapeAssociation" />
-          <AssociationSet Name="FK__ChannelSh__Brand__5A846E65" Association="StoreFrontModel.FK__ChannelSh__Brand__5A846E65">
-            <End Role="Brands" EntitySet="Brands" />
-            <End Role="ChannelShapeAssociation" EntitySet="ChannelShapeAssociation" />
-          </AssociationSet>
-          <AssociationSet Name="FK__ChannelSh__Shape__5C6CB6D7" Association="StoreFrontModel.FK__ChannelSh__Shape__5C6CB6D7">
-            <End Role="CardShapes" EntitySet="CardShapes" />
-            <End Role="ChannelShapeAssociation" EntitySet="ChannelShapeAssociation" />
-          </AssociationSet>
-          <AssociationSet Name="FK__ChannelSh__Chann__5B78929E" Association="StoreFrontModel.FK__ChannelSh__Chann__5B78929E">
+          <AssociationSet Name="FK__ChannelSh__Chann__5B78929E" Association="Self.FK__ChannelSh__Chann__5B78929E">
             <End Role="Channels" EntitySet="Channels" />
             <End Role="ChannelShapeAssociation" EntitySet="ChannelShapeAssociation" />
           </AssociationSet>
-          <EntitySet Name="MainCategories" EntityType="StoreFrontModel.MainCategories" />
-          <AssociationSet Name="FK__MainCateg__Brand__182C9B23" Association="StoreFrontModel.FK__MainCateg__Brand__182C9B23">
-            <End Role="Brands" EntitySet="Brands" />
-            <End Role="MainCategories" EntitySet="MainCategories" />
-          </AssociationSet>
-          <AssociationSet Name="FK__SubCatego__MainC__1A14E395" Association="StoreFrontModel.FK__SubCatego__MainC__1A14E395">
-            <End Role="MainCategories" EntitySet="MainCategories" />
-            <End Role="SubCategoryOrdering" EntitySet="SubCategoryOrdering" />
-          </AssociationSet>
-          <EntitySet Name="CardDetails" EntityType="StoreFrontModel.CardDetails" />
-          <AssociationSet Name="FK__CardDetai__CardT__489AC854" Association="StoreFrontModel.FK__CardDetai__CardT__489AC854">
-            <End Role="CardTypes" EntitySet="CardTypes" />
-            <End Role="CardDetails" EntitySet="CardDetails" />
-          </AssociationSet>
-          <AssociationSet Name="FK__CardDetai__CTAId__0D44F85C" Association="StoreFrontModel.FK__CardDetai__CTAId__0D44F85C">
+          <AssociationSet Name="FK__CTAValues__ItemI__2057CCD0" Association="Self.FK__CTAValues__ItemI__2057CCD0">
+            <End Role="TreeItems" EntitySet="TreeItems" />
             <End Role="CTAValues" EntitySet="CTAValues" />
-            <End Role="CardDetails" EntitySet="CardDetails" />
           </AssociationSet>
-          <AssociationSet Name="FK__CardDetai__Image__2D27B809" Association="StoreFrontModel.FK__CardDetai__Image__2D27B809">
-            <End Role="ImageSize" EntitySet="ImageSize" />
-            <End Role="CardDetails" EntitySet="CardDetails" />
+          <AssociationSet Name="FK__SubCatego__CTAId__0E391C95" Association="Self.FK__SubCatego__CTAId__0E391C95">
+            <End Role="CTAValues" EntitySet="CTAValues" />
+            <End Role="SubCategories" EntitySet="SubCategories" />
           </AssociationSet>
-          <AssociationSet Name="FK__DigitalSe__CardD__4F47C5E3" Association="StoreFrontModel.FK__DigitalSe__CardD__4F47C5E3">
-            <End Role="CardDetails" EntitySet="CardDetails" />
+          <AssociationSet Name="FK__DigitalSe__Digit__3C69FB99" Association="Self.FK__DigitalSe__Digit__3C69FB99">
+            <End Role="DigitalServices" EntitySet="DigitalServices" />
             <End Role="DigitalServicesForCards" EntitySet="DigitalServicesForCards" />
           </AssociationSet>
-          <AssociationSet Name="FK_OffersForCards_CardDetails" Association="StoreFrontModel.FK_OffersForCards_CardDetails">
-            <End Role="CardDetails" EntitySet="CardDetails" />
-            <End Role="OffersForCards" EntitySet="OffersForCards" />
-          </AssociationSet>
-          <EntitySet Name="SubCategories" EntityType="StoreFrontModel.SubCategories" />
-          <AssociationSet Name="FK__SubCatego__Brand__1920BF5C" Association="StoreFrontModel.FK__SubCatego__Brand__1920BF5C">
-            <End Role="Brands" EntitySet="Brands" />
-            <End Role="SubCategories" EntitySet="SubCategories" />
-          </AssociationSet>
-          <AssociationSet Name="FK__CardsOrde__SubCa__34C8D9D1" Association="StoreFrontModel.FK__CardsOrde__SubCa__34C8D9D1">
-            <End Role="SubCategories" EntitySet="SubCategories" />
-            <End Role="CardsOrdering" EntitySet="CardsOrdering" />
-          </AssociationSet>
-          <AssociationSet Name="FK__SubCatego__CTAId__0E391C95" Association="StoreFrontModel.FK__SubCatego__CTAId__0E391C95">
-            <End Role="CTAValues" EntitySet="CTAValues" />
-            <End Role="SubCategories" EntitySet="SubCategories" />
-          </AssociationSet>
-          <AssociationSet Name="FK__SubCatego__SubCa__1B0907CE" Association="StoreFrontModel.FK__SubCatego__SubCa__1B0907CE">
-            <End Role="SubCategories" EntitySet="SubCategories" />
+          <AssociationSet Name="FK__SubCatego__MainC__1A14E395" Association="Self.FK__SubCatego__MainC__1A14E395">
+            <End Role="MainCategories" EntitySet="MainCategories" />
             <End Role="SubCategoryOrdering" EntitySet="SubCategoryOrdering" />
           </AssociationSet>
-          <EntitySet Name="VisibilityTypesForCards" EntityType="StoreFrontModel.VisibilityTypesForCards" />
-          <EntitySet Name="EligibleProductCodes" EntityType="StoreFrontModel.EligibleProductCodes" />
-          <EntitySet Name="CardVisibility" EntityType="StoreFrontModel.CardVisibility" />
-          <AssociationSet Name="fk_VisibilityTypes" Association="StoreFrontModel.fk_VisibilityTypes">
-            <End Role="VisibilityTypesForCards" EntitySet="VisibilityTypesForCards" />
-            <End Role="CardVisibility" EntitySet="CardVisibility" />
-          </AssociationSet>
-          <EntitySet Name="Cards" EntityType="StoreFrontModel.Cards" />
-          <AssociationSet Name="FK__Cards__BrandId__267ABA7A" Association="StoreFrontModel.FK__Cards__BrandId__267ABA7A">
-            <End Role="Brands" EntitySet="Brands" />
-            <End Role="Cards" EntitySet="Cards" />
-          </AssociationSet>
-          <AssociationSet Name="FK__CardDetai__CardI__4E53A1AA" Association="StoreFrontModel.FK__CardDetai__CardI__4E53A1AA">
-            <End Role="Cards" EntitySet="Cards" />
-            <End Role="CardDetails" EntitySet="CardDetails" />
-          </AssociationSet>
-          <AssociationSet Name="FK__Cards__CardShapI__276EDEB3" Association="StoreFrontModel.FK__Cards__CardShapI__276EDEB3">
-            <End Role="CardShapes" EntitySet="CardShapes" />
-            <End Role="Cards" EntitySet="Cards" />
-          </AssociationSet>
-          <AssociationSet Name="FK__CardsOrde__CardI__33D4B598" Association="StoreFrontModel.FK__CardsOrde__CardI__33D4B598">
-            <End Role="Cards" EntitySet="Cards" />
-            <End Role="CardsOrdering" EntitySet="CardsOrdering" />
-          </AssociationSet>
-          <AssociationSet Name="fk_Card" Association="StoreFrontModel.fk_Card">
-            <End Role="Cards" EntitySet="Cards" />
-            <End Role="CardVisibility" EntitySet="CardVisibility" />
-          </AssociationSet>
-          <EntitySet Name="MainCategoryVisibilityByType" EntityType="StoreFrontModel.MainCategoryVisibilityByType" />
-          <EntitySet Name="Types" EntityType="StoreFrontModel.Types" />
-          <EntitySet Name="CardVisibilityByType" EntityType="StoreFrontModel.CardVisibilityByType" />
-          <AssociationSet Name="FK_CardVisibilityByType_Cards" Association="StoreFrontModel.FK_CardVisibilityByType_Cards">
-            <End Role="Cards" EntitySet="Cards" />
-            <End Role="CardVisibilityByType" EntitySet="CardVisibilityByType" />
-          </AssociationSet>
-          <AssociationSet Name="FK_MainCategoryVisibilityByType_MainCategories" Association="StoreFrontModel.FK_MainCategoryVisibilityByType_MainCategories">
+          <AssociationSet Name="FK_MainCategoryVisibilityByType_MainCategories" Association="Self.FK_MainCategoryVisibilityByType_MainCategories">
             <End Role="MainCategories" EntitySet="MainCategories" />
             <End Role="MainCategoryVisibilityByType" EntitySet="MainCategoryVisibilityByType" />
           </AssociationSet>
-          <AssociationSet Name="FK_MainCategoryVisibilityByType_Types" Association="StoreFrontModel.FK_MainCategoryVisibilityByType_Types">
+          <AssociationSet Name="FK_MainCategoryVisibilityByType_Types" Association="Self.FK_MainCategoryVisibilityByType_Types">
             <End Role="Types" EntitySet="Types" />
             <End Role="MainCategoryVisibilityByType" EntitySet="MainCategoryVisibilityByType" />
           </AssociationSet>
-          <AssociationSet Name="FK_CardVisibilityByType_Types" Association="StoreFrontModel.FK_CardVisibilityByType_Types">
+          <AssociationSet Name="FK__SubCatego__SubCa__1B0907CE" Association="Self.FK__SubCatego__SubCa__1B0907CE">
+            <End Role="SubCategories" EntitySet="SubCategories" />
+            <End Role="SubCategoryOrdering" EntitySet="SubCategoryOrdering" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CardVisibilityByType_Types" Association="Self.FK_CardVisibilityByType_Types">
             <End Role="Types" EntitySet="Types" />
             <End Role="CardVisibilityByType" EntitySet="CardVisibilityByType" />
           </AssociationSet>
-          <FunctionImport Name="StoreFrontTree" ReturnType="Collection(StoreFrontModel.StoreFrontTree_Result)">
+          <FunctionImport Name="SplitString" IsComposable="true" ReturnType="Collection(SFModel.SplitString_Result)">
+            <Parameter Name="String" Mode="In" Type="String" />
+            <Parameter Name="Delimiter" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_alterdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_creatediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_dropdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(SFModel.sp_helpdiagramdefinition_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(SFModel.sp_helpdiagrams_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_renamediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="new_diagramname" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_upgraddiagrams" />
+          <FunctionImport Name="StoreFrontTree" ReturnType="Collection(SFModel.StoreFrontTree_Result)">
             <Parameter Name="ChannelId" Mode="In" Type="Int32" />
             <Parameter Name="BrandId" Mode="In" Type="Int32" />
             <Parameter Name="IsSupportTool" Mode="In" Type="Boolean" />
@@ -1194,635 +2054,18 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
             <Parameter Name="VisibilityTypeForCard" Mode="In" Type="Int32" />
             <Parameter Name="TypeCode" Mode="In" Type="String" />
           </FunctionImport>
-          </EntityContainer>
-        <EntityType Name="SubCategoryOrdering">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="MainCategoryId" Type="Int32" Nullable="false" />
-          <Property Name="SubCategoryId" Type="Int32" Nullable="false" />
-          <Property Name="Order" Type="Int32" Nullable="false" />
-          <Property Name="IsHidden" Type="Boolean" Nullable="false" />
-          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
-          <Property Name="DeletionDate" Type="DateTime" Precision="3" />
-          <NavigationProperty Name="MainCategories" Relationship="StoreFrontModel.FK__SubCatego__MainC__1A14E395" FromRole="SubCategoryOrdering" ToRole="MainCategories" />
-          <NavigationProperty Name="SubCategories" Relationship="StoreFrontModel.FK__SubCatego__SubCa__1B0907CE" FromRole="SubCategoryOrdering" ToRole="SubCategories" />
-        </EntityType>
-        <EntityType Name="ImageSize">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Size" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
-          <Property Name="BrandId" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="Brands" Relationship="StoreFrontModel.FK__ImageSize__Brand__531856C7" FromRole="ImageSize" ToRole="Brands" />
-          <NavigationProperty Name="CardDetails" Relationship="StoreFrontModel.FK__CardDetai__Image__2D27B809" FromRole="ImageSize" ToRole="CardDetails" />
-        </EntityType>
-        <Association Name="FK__ImageSize__Brand__531856C7">
-          <End Type="StoreFrontModel.Brands" Role="Brands" Multiplicity="1" />
-          <End Type="StoreFrontModel.ImageSize" Role="ImageSize" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Brands">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="ImageSize">
-              <PropertyRef Name="BrandId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="DigitalServicesForCards">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="CardDetailId" Type="Int32" Nullable="false" />
-          <Property Name="DigitalServiceId" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="DigitalServices" Relationship="StoreFrontModel.FK__DigitalSe__Digit__3C69FB99" FromRole="DigitalServicesForCards" ToRole="DigitalServices" />
-          <NavigationProperty Name="CardDetails" Relationship="StoreFrontModel.FK__DigitalSe__CardD__4F47C5E3" FromRole="DigitalServicesForCards" ToRole="CardDetails" />
-        </EntityType>
-        <Association Name="FK__DigitalSe__Digit__3C69FB99">
-          <End Type="StoreFrontModel.DigitalServices" Role="DigitalServices" Multiplicity="1" />
-          <End Type="StoreFrontModel.DigitalServicesForCards" Role="DigitalServicesForCards" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="DigitalServices">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="DigitalServicesForCards">
-              <PropertyRef Name="DigitalServiceId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="OffersForCards">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="CardDetailId" Type="Int32" Nullable="false" />
-          <Property Name="OfferDetail" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="CardDetails" Relationship="StoreFrontModel.FK_OffersForCards_CardDetails" FromRole="OffersForCards" ToRole="CardDetails" />
-        </EntityType>
-        <EntityType Name="CardsOrdering">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="CardId" Type="Int32" Nullable="false" />
-          <Property Name="SubCategoryId" Type="Int32" Nullable="false" />
-          <Property Name="Order" Type="Int32" Nullable="false" />
-          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
-          <Property Name="DeletionDate" Type="DateTime" Precision="3" />
-          <Property Name="IsHidden" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="SubCategories" Relationship="StoreFrontModel.FK__CardsOrde__SubCa__34C8D9D1" FromRole="CardsOrdering" ToRole="SubCategories" />
-          <NavigationProperty Name="Cards" Relationship="StoreFrontModel.FK__CardsOrde__CardI__33D4B598" FromRole="CardsOrdering" ToRole="Cards" />
-        </EntityType>
-        <EntityType Name="CTAValues">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="CTA" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="ItemId" Type="Int32" Nullable="false" />
-          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="TreeItems" Relationship="StoreFrontModel.FK__CTAValues__ItemI__2057CCD0" FromRole="CTAValues" ToRole="TreeItems" />
-          <NavigationProperty Name="CardDetails" Relationship="StoreFrontModel.FK__CardDetai__CTAId__0D44F85C" FromRole="CTAValues" ToRole="CardDetails" />
-          <NavigationProperty Name="SubCategories" Relationship="StoreFrontModel.FK__SubCatego__CTAId__0E391C95" FromRole="CTAValues" ToRole="SubCategories" />
-        </EntityType>
-        <EntityType Name="TreeItems">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Item" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="CTAValues" Relationship="StoreFrontModel.FK__CTAValues__ItemI__2057CCD0" FromRole="TreeItems" ToRole="CTAValues" />
-        </EntityType>
-        <Association Name="FK__CTAValues__ItemI__2057CCD0">
-          <End Type="StoreFrontModel.TreeItems" Role="TreeItems" Multiplicity="1" />
-          <End Type="StoreFrontModel.CTAValues" Role="CTAValues" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TreeItems">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="CTAValues">
-              <PropertyRef Name="ItemId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="VanityDetails">
-          <Key>
-            <PropertyRef Name="VanityID" />
-            <PropertyRef Name="Name" />
-            <PropertyRef Name="Price" />
-          </Key>
-          <Property Name="Id" Type="Int32" />
-          <Property Name="VanityID" Type="Int32" Nullable="false" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-        </EntityType>
-        <EntityType Name="ShapeTypeAssociation">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="ShapeId" Type="Int32" Nullable="false" />
-          <Property Name="TypeId" Type="Int32" Nullable="false" />
-          <Property Name="BrandId" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="CardShapes" Relationship="StoreFrontModel.FK__ShapeType__Shape__2BC97F7C" FromRole="ShapeTypeAssociation" ToRole="CardShapes" />
-          <NavigationProperty Name="CardTypes" Relationship="StoreFrontModel.FK__ShapeType__TypeI__2AD55B43" FromRole="ShapeTypeAssociation" ToRole="CardTypes" />
-        </EntityType>
-        <Association Name="FK__ShapeType__Shape__2BC97F7C">
-          <End Type="StoreFrontModel.CardShapes" Role="CardShapes" Multiplicity="1" />
-          <End Type="StoreFrontModel.ShapeTypeAssociation" Role="ShapeTypeAssociation" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CardShapes">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="ShapeTypeAssociation">
-              <PropertyRef Name="ShapeId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__ShapeType__TypeI__2AD55B43">
-          <End Type="StoreFrontModel.CardTypes" Role="CardTypes" Multiplicity="1" />
-          <End Type="StoreFrontModel.ShapeTypeAssociation" Role="ShapeTypeAssociation" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CardTypes">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="ShapeTypeAssociation">
-              <PropertyRef Name="TypeId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="ChannelShapeAssociation">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="ChannelId" Type="Int32" Nullable="false" />
-          <Property Name="ShapeId" Type="Int32" Nullable="false" />
-          <Property Name="BrandId" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="Brands" Relationship="StoreFrontModel.FK__ChannelSh__Brand__5A846E65" FromRole="ChannelShapeAssociation" ToRole="Brands" />
-          <NavigationProperty Name="CardShapes" Relationship="StoreFrontModel.FK__ChannelSh__Shape__5C6CB6D7" FromRole="ChannelShapeAssociation" ToRole="CardShapes" />
-          <NavigationProperty Name="Channels" Relationship="StoreFrontModel.FK__ChannelSh__Chann__5B78929E" FromRole="ChannelShapeAssociation" ToRole="Channels" />
-        </EntityType>
-        <Association Name="FK__ChannelSh__Brand__5A846E65">
-          <End Type="StoreFrontModel.Brands" Role="Brands" Multiplicity="1" />
-          <End Type="StoreFrontModel.ChannelShapeAssociation" Role="ChannelShapeAssociation" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Brands">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="ChannelShapeAssociation">
-              <PropertyRef Name="BrandId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__ChannelSh__Shape__5C6CB6D7">
-          <End Type="StoreFrontModel.CardShapes" Role="CardShapes" Multiplicity="1" />
-          <End Type="StoreFrontModel.ChannelShapeAssociation" Role="ChannelShapeAssociation" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CardShapes">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="ChannelShapeAssociation">
-              <PropertyRef Name="ShapeId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__ChannelSh__Chann__5B78929E">
-          <End Type="StoreFrontModel.Channels" Role="Channels" Multiplicity="1" />
-          <End Type="StoreFrontModel.ChannelShapeAssociation" Role="ChannelShapeAssociation" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Channels">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="ChannelShapeAssociation">
-              <PropertyRef Name="ChannelId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="MainCategories">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="BrandId" Type="Int32" Nullable="false" />
-          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="DisplayInStoreFront" Type="Boolean" Nullable="false" />
-          <Property Name="DisplayInChangePlan" Type="Boolean" Nullable="false" />
-          <Property Name="IsHidden" Type="Boolean" Nullable="false" />
-          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
-          <Property Name="DeletionDate" Type="DateTime" Precision="3" />
-          <Property Name="Order" Type="Int32" Nullable="false" />
-          <Property Name="DeepLink" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="DisplayForNONLoggedInUsers" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="Brands" Relationship="StoreFrontModel.FK__MainCateg__Brand__182C9B23" FromRole="MainCategories" ToRole="Brands" />
-          <NavigationProperty Name="SubCategoryOrdering" Relationship="StoreFrontModel.FK__SubCatego__MainC__1A14E395" FromRole="MainCategories" ToRole="SubCategoryOrdering" />
-          <NavigationProperty Name="MainCategoryVisibilityByType" Relationship="StoreFrontModel.FK_MainCategoryVisibilityByType_MainCategories" FromRole="MainCategories" ToRole="MainCategoryVisibilityByType" />
-        </EntityType>
-        <Association Name="FK__MainCateg__Brand__182C9B23">
-          <End Type="StoreFrontModel.Brands" Role="Brands" Multiplicity="1" />
-          <End Type="StoreFrontModel.MainCategories" Role="MainCategories" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Brands">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="MainCategories">
-              <PropertyRef Name="BrandId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__SubCatego__MainC__1A14E395">
-          <End Type="StoreFrontModel.MainCategories" Role="MainCategories" Multiplicity="1" />
-          <End Type="StoreFrontModel.SubCategoryOrdering" Role="SubCategoryOrdering" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="MainCategories">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="SubCategoryOrdering">
-              <PropertyRef Name="MainCategoryId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="CardDetails">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="PlanName" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="ImageSizeId" Type="Int32" />
-          <Property Name="IsWebImage" Type="Boolean" />
-          <Property Name="Minutes" Type="Double" />
-          <Property Name="GBs" Type="Double" />
-          <Property Name="SubscriptionPeriod" Type="Int32" />
-          <Property Name="Order" Type="Int32" />
-          <Property Name="IsEsim" Type="Boolean" />
-          <Property Name="CTA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="Title" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="Description1" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
-          <Property Name="Description2" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
-          <Property Name="Vanity" Type="Int32" />
-          <Property Name="Number" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="PlanType" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
-          <Property Name="DeletionDate" Type="DateTime" Precision="3" />
-          <Property Name="IsHidden" Type="Boolean" Nullable="false" />
-          <Property Name="ProductCode" Type="Int32" />
-          <Property Name="PackCode" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="ServiceIds" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
-          <Property Name="CardTypeId" Type="Int32" Nullable="false" />
-          <Property Name="CardId" Type="Int32" Nullable="false" />
-          <Property Name="Price" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="DiscountedPrice" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="DiscountedPercent" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="DiscountedAmount" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="CTAId" Type="Int32" />
-          <Property Name="PredefinedAmount" Type="Int32" />
-          <Property Name="EnableOptima" Type="Boolean" />
-          <NavigationProperty Name="CardTypes" Relationship="StoreFrontModel.FK__CardDetai__CardT__489AC854" FromRole="CardDetails" ToRole="CardTypes" />
-          <NavigationProperty Name="CTAValues" Relationship="StoreFrontModel.FK__CardDetai__CTAId__0D44F85C" FromRole="CardDetails" ToRole="CTAValues" />
-          <NavigationProperty Name="ImageSize" Relationship="StoreFrontModel.FK__CardDetai__Image__2D27B809" FromRole="CardDetails" ToRole="ImageSize" />
-          <NavigationProperty Name="DigitalServicesForCards" Relationship="StoreFrontModel.FK__DigitalSe__CardD__4F47C5E3" FromRole="CardDetails" ToRole="DigitalServicesForCards" />
-          <NavigationProperty Name="OffersForCards" Relationship="StoreFrontModel.FK_OffersForCards_CardDetails" FromRole="CardDetails" ToRole="OffersForCards" />
-          <NavigationProperty Name="Cards" Relationship="StoreFrontModel.FK__CardDetai__CardI__4E53A1AA" FromRole="CardDetails" ToRole="Cards" />
-        </EntityType>
-        <Association Name="FK__CardDetai__CardT__489AC854">
-          <End Type="StoreFrontModel.CardTypes" Role="CardTypes" Multiplicity="1" />
-          <End Type="StoreFrontModel.CardDetails" Role="CardDetails" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CardTypes">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="CardDetails">
-              <PropertyRef Name="CardTypeId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__CardDetai__CTAId__0D44F85C">
-          <End Type="StoreFrontModel.CTAValues" Role="CTAValues" Multiplicity="0..1" />
-          <End Type="StoreFrontModel.CardDetails" Role="CardDetails" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CTAValues">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="CardDetails">
-              <PropertyRef Name="CTAId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__CardDetai__Image__2D27B809">
-          <End Type="StoreFrontModel.ImageSize" Role="ImageSize" Multiplicity="0..1" />
-          <End Type="StoreFrontModel.CardDetails" Role="CardDetails" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ImageSize">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="CardDetails">
-              <PropertyRef Name="ImageSizeId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__DigitalSe__CardD__4F47C5E3">
-          <End Type="StoreFrontModel.CardDetails" Role="CardDetails" Multiplicity="1" />
-          <End Type="StoreFrontModel.DigitalServicesForCards" Role="DigitalServicesForCards" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CardDetails">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="DigitalServicesForCards">
-              <PropertyRef Name="CardDetailId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_OffersForCards_CardDetails">
-          <End Type="StoreFrontModel.CardDetails" Role="CardDetails" Multiplicity="1" />
-          <End Type="StoreFrontModel.OffersForCards" Role="OffersForCards" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CardDetails">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="OffersForCards">
-              <PropertyRef Name="CardDetailId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="SubCategories">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="IsCTAEnabled" Type="Boolean" Nullable="false" />
-          <Property Name="CTA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="BrandId" Type="Int32" Nullable="false" />
-          <Property Name="DisplayInStoreFront" Type="Boolean" Nullable="false" />
-          <Property Name="NumberOfCardsForWeb" Type="Int32" Nullable="false" />
-          <Property Name="NumberOfCardsForApp" Type="Int32" Nullable="false" />
-          <Property Name="IsHidden" Type="Boolean" Nullable="false" />
-          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
-          <Property Name="DeletionDate" Type="DateTime" Precision="3" />
-          <Property Name="CTAId" Type="Int32" />
-          <Property Name="DeepLink" Type="String" MaxLength="225" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Brands" Relationship="StoreFrontModel.FK__SubCatego__Brand__1920BF5C" FromRole="SubCategories" ToRole="Brands" />
-          <NavigationProperty Name="CardsOrdering" Relationship="StoreFrontModel.FK__CardsOrde__SubCa__34C8D9D1" FromRole="SubCategories" ToRole="CardsOrdering" />
-          <NavigationProperty Name="CTAValues" Relationship="StoreFrontModel.FK__SubCatego__CTAId__0E391C95" FromRole="SubCategories" ToRole="CTAValues" />
-          <NavigationProperty Name="SubCategoryOrdering" Relationship="StoreFrontModel.FK__SubCatego__SubCa__1B0907CE" FromRole="SubCategories" ToRole="SubCategoryOrdering" />
-        </EntityType>
-        <Association Name="FK__SubCatego__Brand__1920BF5C">
-          <End Type="StoreFrontModel.Brands" Role="Brands" Multiplicity="1" />
-          <End Type="StoreFrontModel.SubCategories" Role="SubCategories" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Brands">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="SubCategories">
-              <PropertyRef Name="BrandId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__CardsOrde__SubCa__34C8D9D1">
-          <End Type="StoreFrontModel.SubCategories" Role="SubCategories" Multiplicity="1" />
-          <End Type="StoreFrontModel.CardsOrdering" Role="CardsOrdering" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="SubCategories">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="CardsOrdering">
-              <PropertyRef Name="SubCategoryId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__SubCatego__CTAId__0E391C95">
-          <End Type="StoreFrontModel.CTAValues" Role="CTAValues" Multiplicity="0..1" />
-          <End Type="StoreFrontModel.SubCategories" Role="SubCategories" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CTAValues">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="SubCategories">
-              <PropertyRef Name="CTAId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__SubCatego__SubCa__1B0907CE">
-          <End Type="StoreFrontModel.SubCategories" Role="SubCategories" Multiplicity="1" />
-          <End Type="StoreFrontModel.SubCategoryOrdering" Role="SubCategoryOrdering" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="SubCategories">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="SubCategoryOrdering">
-              <PropertyRef Name="SubCategoryId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="VisibilityTypesForCards">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="CardVisibility" Relationship="StoreFrontModel.fk_VisibilityTypes" FromRole="VisibilityTypesForCards" ToRole="CardVisibility" />
-        </EntityType>
-        <EntityType Name="EligibleProductCodes">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Key" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="Value" Type="Int32" Nullable="false" />
-          <Property Name="Codes" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="CardVisibility">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="CardId" Type="Int32" Nullable="false" />
-          <Property Name="VisibilityTypeId" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="VisibilityTypesForCards" Relationship="StoreFrontModel.fk_VisibilityTypes" FromRole="CardVisibility" ToRole="VisibilityTypesForCards" />
-          <NavigationProperty Name="Cards" Relationship="StoreFrontModel.fk_Card" FromRole="CardVisibility" ToRole="Cards" />
-        </EntityType>
-        <Association Name="fk_VisibilityTypes">
-          <End Type="StoreFrontModel.VisibilityTypesForCards" Role="VisibilityTypesForCards" Multiplicity="1" />
-          <End Type="StoreFrontModel.CardVisibility" Role="CardVisibility" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="VisibilityTypesForCards">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="CardVisibility">
-              <PropertyRef Name="VisibilityTypeId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="Cards">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="IsHidden" Type="Boolean" Nullable="false" />
-          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
-          <Property Name="DeletionDate" Type="DateTime" Precision="3" />
-          <Property Name="CardShapId" Type="Int32" Nullable="false" />
-          <Property Name="BrandId" Type="Int32" Nullable="false" />
-          <Property Name="IsWebHomePageCard" Type="Boolean" Nullable="false" />
-          <Property Name="IsChangePlanCard" Type="Boolean" Nullable="false" />
-          <Property Name="ChannelId" Type="Int32" Nullable="false" />
-          <Property Name="IsSuggestedPrepaidPlan" Type="Boolean" />
-          <Property Name="IsSuggestedPostpaidPlan" Type="Boolean" />
-          <NavigationProperty Name="Brands" Relationship="StoreFrontModel.FK__Cards__BrandId__267ABA7A" FromRole="Cards" ToRole="Brands" />
-          <NavigationProperty Name="CardDetails" Relationship="StoreFrontModel.FK__CardDetai__CardI__4E53A1AA" FromRole="Cards" ToRole="CardDetails" />
-          <NavigationProperty Name="CardShapes" Relationship="StoreFrontModel.FK__Cards__CardShapI__276EDEB3" FromRole="Cards" ToRole="CardShapes" />
-          <NavigationProperty Name="CardsOrdering" Relationship="StoreFrontModel.FK__CardsOrde__CardI__33D4B598" FromRole="Cards" ToRole="CardsOrdering" />
-          <NavigationProperty Name="CardVisibility" Relationship="StoreFrontModel.fk_Card" FromRole="Cards" ToRole="CardVisibility" />
-          <NavigationProperty Name="CardVisibilityByType" Relationship="StoreFrontModel.FK_CardVisibilityByType_Cards" FromRole="Cards" ToRole="CardVisibilityByType" />
-        </EntityType>
-        <Association Name="FK__Cards__BrandId__267ABA7A">
-          <End Type="StoreFrontModel.Brands" Role="Brands" Multiplicity="1" />
-          <End Type="StoreFrontModel.Cards" Role="Cards" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Brands">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Cards">
-              <PropertyRef Name="BrandId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__CardDetai__CardI__4E53A1AA">
-          <End Type="StoreFrontModel.Cards" Role="Cards" Multiplicity="1" />
-          <End Type="StoreFrontModel.CardDetails" Role="CardDetails" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Cards">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="CardDetails">
-              <PropertyRef Name="CardId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__Cards__CardShapI__276EDEB3">
-          <End Type="StoreFrontModel.CardShapes" Role="CardShapes" Multiplicity="1" />
-          <End Type="StoreFrontModel.Cards" Role="Cards" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CardShapes">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Cards">
-              <PropertyRef Name="CardShapId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__CardsOrde__CardI__33D4B598">
-          <End Type="StoreFrontModel.Cards" Role="Cards" Multiplicity="1" />
-          <End Type="StoreFrontModel.CardsOrdering" Role="CardsOrdering" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Cards">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="CardsOrdering">
-              <PropertyRef Name="CardId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="fk_Card">
-          <End Type="StoreFrontModel.Cards" Role="Cards" Multiplicity="1" />
-          <End Type="StoreFrontModel.CardVisibility" Role="CardVisibility" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Cards">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="CardVisibility">
-              <PropertyRef Name="CardId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="MainCategoryVisibilityByType">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="MainCategoryId" Type="Int32" Nullable="false" />
-          <Property Name="TypeId" Type="Int32" Nullable="false" />
-          <Property Name="IsVisible" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="MainCategories" Relationship="StoreFrontModel.FK_MainCategoryVisibilityByType_MainCategories" FromRole="MainCategoryVisibilityByType" ToRole="MainCategories" />
-          <NavigationProperty Name="Types" Relationship="StoreFrontModel.FK_MainCategoryVisibilityByType_Types" FromRole="MainCategoryVisibilityByType" ToRole="Types" />
-        </EntityType>
-        <EntityType Name="Types">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="MainCategoryVisibilityByType" Relationship="StoreFrontModel.FK_MainCategoryVisibilityByType_Types" FromRole="Types" ToRole="MainCategoryVisibilityByType" />
-          <NavigationProperty Name="CardVisibilityByType" Relationship="StoreFrontModel.FK_CardVisibilityByType_Types" FromRole="Types" ToRole="CardVisibilityByType" />
-        </EntityType>
-        <EntityType Name="CardVisibilityByType">
-          <Key>
-            <PropertyRef Name="Id" />
-            <PropertyRef Name="CardId" />
-            <PropertyRef Name="TypeId" />
-            <PropertyRef Name="IsVisible" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="CardId" Type="Int32" Nullable="false" />
-          <Property Name="TypeId" Type="Int32" Nullable="false" />
-          <Property Name="IsVisible" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="Cards" Relationship="StoreFrontModel.FK_CardVisibilityByType_Cards" FromRole="CardVisibilityByType" ToRole="Cards" />
-          <NavigationProperty Name="Types" Relationship="StoreFrontModel.FK_CardVisibilityByType_Types" FromRole="CardVisibilityByType" ToRole="Types" />
-        </EntityType>
-        <Association Name="FK_CardVisibilityByType_Cards">
-          <End Type="StoreFrontModel.Cards" Role="Cards" Multiplicity="1" />
-          <End Type="StoreFrontModel.CardVisibilityByType" Role="CardVisibilityByType" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Cards">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="CardVisibilityByType">
-              <PropertyRef Name="CardId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_MainCategoryVisibilityByType_MainCategories">
-          <End Type="StoreFrontModel.MainCategories" Role="MainCategories" Multiplicity="1" />
-          <End Type="StoreFrontModel.MainCategoryVisibilityByType" Role="MainCategoryVisibilityByType" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="MainCategories">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="MainCategoryVisibilityByType">
-              <PropertyRef Name="MainCategoryId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_MainCategoryVisibilityByType_Types">
-          <End Type="StoreFrontModel.Types" Role="Types" Multiplicity="1" />
-          <End Type="StoreFrontModel.MainCategoryVisibilityByType" Role="MainCategoryVisibilityByType" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Types">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="MainCategoryVisibilityByType">
-              <PropertyRef Name="TypeId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_CardVisibilityByType_Types">
-          <End Type="StoreFrontModel.Types" Role="Types" Multiplicity="1" />
-          <End Type="StoreFrontModel.CardVisibilityByType" Role="CardVisibilityByType" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Types">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="CardVisibilityByType">
-              <PropertyRef Name="TypeId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
+        </EntityContainer>
+        <ComplexType Name="sp_helpdiagramdefinition_Result">
+          <Property Type="Int32" Name="version" Nullable="true" />
+          <Property Type="Binary" Name="definition" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_helpdiagrams_Result">
+          <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
+          <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
+          <Property Type="Int32" Name="OwnerID" Nullable="false" />
+        </ComplexType>
         <ComplexType Name="StoreFrontTree_Result">
           <Property Type="Boolean" Name="IsMain" Nullable="true" />
           <Property Type="Int32" Name="Main_Id" Nullable="true" />
@@ -1909,22 +2152,102 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <Property Type="Int32" Name="Offer_CardDetailId" Nullable="true" />
           <Property Type="String" Name="Offer" Nullable="true" MaxLength="500" />
         </ComplexType>
-        </Schema>
+      </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="StoreFrontModelStoreContainer" CdmEntityContainer="SFEntities">
+        <EntityContainerMapping StorageEntityContainer="SFModelStoreContainer" CdmEntityContainer="SFEntities">
+          <EntitySetMapping Name="BannerDetails">
+            <EntityTypeMapping TypeName="SFModel.BannerDetails">
+              <MappingFragment StoreEntitySet="BannerDetails">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="BannerId" ColumnName="BannerId" />
+                <ScalarProperty Name="ValidTill" ColumnName="ValidTill" />
+                <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+                <ScalarProperty Name="HighlightColor" ColumnName="HighlightColor" />
+                <ScalarProperty Name="ReferralBonus" ColumnName="ReferralBonus" />
+                <ScalarProperty Name="Limit" ColumnName="Limit" />
+                <ScalarProperty Name="TermsUrl" ColumnName="TermsUrl" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="Tag" ColumnName="Tag" />
+                <ScalarProperty Name="AvailableFrom" ColumnName="AvailableFrom" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Banners">
+            <EntityTypeMapping TypeName="SFModel.Banners">
+              <MappingFragment StoreEntitySet="Banners">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="UId" ColumnName="UId" />
+                <ScalarProperty Name="CTA" ColumnName="CTA" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Brands">
-            <EntityTypeMapping TypeName="StoreFrontModel.Brands">
+            <EntityTypeMapping TypeName="SFModel.Brands">
               <MappingFragment StoreEntitySet="Brands">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Brand" ColumnName="Brand" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="CardDetails">
+            <EntityTypeMapping TypeName="SFModel.CardDetails">
+              <MappingFragment StoreEntitySet="CardDetails">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="PlanName" ColumnName="PlanName" />
+                <ScalarProperty Name="ImageSizeId" ColumnName="ImageSizeId" />
+                <ScalarProperty Name="IsWebImage" ColumnName="IsWebImage" />
+                <ScalarProperty Name="Minutes" ColumnName="Minutes" />
+                <ScalarProperty Name="GBs" ColumnName="GBs" />
+                <ScalarProperty Name="SubscriptionPeriod" ColumnName="SubscriptionPeriod" />
+                <ScalarProperty Name="Order" ColumnName="Order" />
+                <ScalarProperty Name="IsEsim" ColumnName="IsEsim" />
+                <ScalarProperty Name="CTA" ColumnName="CTA" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Description1" ColumnName="Description1" />
+                <ScalarProperty Name="Description2" ColumnName="Description2" />
+                <ScalarProperty Name="Vanity" ColumnName="Vanity" />
+                <ScalarProperty Name="Number" ColumnName="Number" />
+                <ScalarProperty Name="PlanType" ColumnName="PlanType" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="DeletionDate" ColumnName="DeletionDate" />
+                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="PackCode" ColumnName="PackCode" />
+                <ScalarProperty Name="ServiceIds" ColumnName="ServiceIds" />
+                <ScalarProperty Name="CardTypeId" ColumnName="CardTypeId" />
+                <ScalarProperty Name="CardId" ColumnName="CardId" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="DiscountedPrice" ColumnName="DiscountedPrice" />
+                <ScalarProperty Name="DiscountedPercent" ColumnName="DiscountedPercent" />
+                <ScalarProperty Name="DiscountedAmount" ColumnName="DiscountedAmount" />
+                <ScalarProperty Name="CTAId" ColumnName="CTAId" />
+                <ScalarProperty Name="PredefinedAmount" ColumnName="PredefinedAmount" />
+                <ScalarProperty Name="EnableOptima" ColumnName="EnableOptima" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Cards">
+            <EntityTypeMapping TypeName="SFModel.Cards">
+              <MappingFragment StoreEntitySet="Cards">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="DeletionDate" ColumnName="DeletionDate" />
+                <ScalarProperty Name="CardShapId" ColumnName="CardShapId" />
+                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+                <ScalarProperty Name="IsWebHomePageCard" ColumnName="IsWebHomePageCard" />
+                <ScalarProperty Name="IsChangePlanCard" ColumnName="IsChangePlanCard" />
+                <ScalarProperty Name="ChannelId" ColumnName="ChannelId" />
+                <ScalarProperty Name="IsSuggestedPrepaidPlan" ColumnName="IsSuggestedPrepaidPlan" />
+                <ScalarProperty Name="IsSuggestedPostpaidPlan" ColumnName="IsSuggestedPostpaidPlan" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="CardShapes">
-            <EntityTypeMapping TypeName="StoreFrontModel.CardShapes">
+            <EntityTypeMapping TypeName="SFModel.CardShapes">
               <MappingFragment StoreEntitySet="CardShapes">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Shape" ColumnName="Shape" />
@@ -1933,8 +2256,21 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="CardsOrdering">
+            <EntityTypeMapping TypeName="SFModel.CardsOrdering">
+              <MappingFragment StoreEntitySet="CardsOrdering">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="CardId" ColumnName="CardId" />
+                <ScalarProperty Name="SubCategoryId" ColumnName="SubCategoryId" />
+                <ScalarProperty Name="Order" ColumnName="Order" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="DeletionDate" ColumnName="DeletionDate" />
+                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="CardTypes">
-            <EntityTypeMapping TypeName="StoreFrontModel.CardTypes">
+            <EntityTypeMapping TypeName="SFModel.CardTypes">
               <MappingFragment StoreEntitySet="CardTypes">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Type" ColumnName="Type" />
@@ -1943,8 +2279,17 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="CardVisibility">
+            <EntityTypeMapping TypeName="SFModel.CardVisibility">
+              <MappingFragment StoreEntitySet="CardVisibility">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="CardId" ColumnName="CardId" />
+                <ScalarProperty Name="VisibilityTypeId" ColumnName="VisibilityTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Channels">
-            <EntityTypeMapping TypeName="StoreFrontModel.Channels">
+            <EntityTypeMapping TypeName="SFModel.Channels">
               <MappingFragment StoreEntitySet="Channels">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Channel" ColumnName="Channel" />
@@ -1952,7 +2297,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="ChannelsConfiguration">
-            <EntityTypeMapping TypeName="StoreFrontModel.ChannelsConfiguration">
+            <EntityTypeMapping TypeName="SFModel.ChannelsConfiguration">
               <MappingFragment StoreEntitySet="ChannelsConfiguration">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="ChannelId" ColumnName="ChannelId" />
@@ -1962,8 +2307,41 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="ChannelShapeAssociation">
+            <EntityTypeMapping TypeName="SFModel.ChannelShapeAssociation">
+              <MappingFragment StoreEntitySet="ChannelShapeAssociation">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ChannelId" ColumnName="ChannelId" />
+                <ScalarProperty Name="ShapeId" ColumnName="ShapeId" />
+                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CTAValues">
+            <EntityTypeMapping TypeName="SFModel.CTAValues">
+              <MappingFragment StoreEntitySet="CTAValues">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="CTA" ColumnName="CTA" />
+                <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DealersActionLog">
+            <EntityTypeMapping TypeName="SFModel.DealersActionLog">
+              <MappingFragment StoreEntitySet="DealersActionLog">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="DealerId" ColumnName="DealerId" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Action" ColumnName="Action" />
+                <ScalarProperty Name="CreateUser" ColumnName="CreateUser" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="DigitalServices">
-            <EntityTypeMapping TypeName="StoreFrontModel.DigitalServices">
+            <EntityTypeMapping TypeName="SFModel.DigitalServices">
               <MappingFragment StoreEntitySet="DigitalServices">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Service" ColumnName="Service" />
@@ -1971,266 +2349,212 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="DigitalServicesForCards">
+            <EntityTypeMapping TypeName="SFModel.DigitalServicesForCards">
+              <MappingFragment StoreEntitySet="DigitalServicesForCards">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="CardDetailId" ColumnName="CardDetailId" />
+                <ScalarProperty Name="DigitalServiceId" ColumnName="DigitalServiceId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EligibleProductCodes">
+            <EntityTypeMapping TypeName="SFModel.EligibleProductCodes">
+              <MappingFragment StoreEntitySet="EligibleProductCodes">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Key" ColumnName="Key" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Codes" ColumnName="Codes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ImageSize">
+            <EntityTypeMapping TypeName="SFModel.ImageSize">
+              <MappingFragment StoreEntitySet="ImageSize">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Size" ColumnName="Size" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MainCategories">
+            <EntityTypeMapping TypeName="SFModel.MainCategories">
+              <MappingFragment StoreEntitySet="MainCategories">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="DisplayInStoreFront" ColumnName="DisplayInStoreFront" />
+                <ScalarProperty Name="DisplayInChangePlan" ColumnName="DisplayInChangePlan" />
+                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="DeletionDate" ColumnName="DeletionDate" />
+                <ScalarProperty Name="Order" ColumnName="Order" />
+                <ScalarProperty Name="DeepLink" ColumnName="DeepLink" />
+                <ScalarProperty Name="DisplayForNONLoggedInUsers" ColumnName="DisplayForNONLoggedInUsers" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MainCategoryVisibilityByType">
+            <EntityTypeMapping TypeName="SFModel.MainCategoryVisibilityByType">
+              <MappingFragment StoreEntitySet="MainCategoryVisibilityByType">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="MainCategoryId" ColumnName="MainCategoryId" />
+                <ScalarProperty Name="TypeId" ColumnName="TypeId" />
+                <ScalarProperty Name="IsVisible" ColumnName="IsVisible" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OffersForCards">
+            <EntityTypeMapping TypeName="SFModel.OffersForCards">
+              <MappingFragment StoreEntitySet="OffersForCards">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="CardDetailId" ColumnName="CardDetailId" />
+                <ScalarProperty Name="OfferDetail" ColumnName="OfferDetail" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ShapeTypeAssociation">
+            <EntityTypeMapping TypeName="SFModel.ShapeTypeAssociation">
+              <MappingFragment StoreEntitySet="ShapeTypeAssociation">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ShapeId" ColumnName="ShapeId" />
+                <ScalarProperty Name="TypeId" ColumnName="TypeId" />
+                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SubCategories">
+            <EntityTypeMapping TypeName="SFModel.SubCategories">
+              <MappingFragment StoreEntitySet="SubCategories">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="IsCTAEnabled" ColumnName="IsCTAEnabled" />
+                <ScalarProperty Name="CTA" ColumnName="CTA" />
+                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+                <ScalarProperty Name="DisplayInStoreFront" ColumnName="DisplayInStoreFront" />
+                <ScalarProperty Name="NumberOfCardsForWeb" ColumnName="NumberOfCardsForWeb" />
+                <ScalarProperty Name="NumberOfCardsForApp" ColumnName="NumberOfCardsForApp" />
+                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="DeletionDate" ColumnName="DeletionDate" />
+                <ScalarProperty Name="CTAId" ColumnName="CTAId" />
+                <ScalarProperty Name="DeepLink" ColumnName="DeepLink" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SubCategoryOrdering">
+            <EntityTypeMapping TypeName="SFModel.SubCategoryOrdering">
+              <MappingFragment StoreEntitySet="SubCategoryOrdering">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="MainCategoryId" ColumnName="MainCategoryId" />
+                <ScalarProperty Name="SubCategoryId" ColumnName="SubCategoryId" />
+                <ScalarProperty Name="Order" ColumnName="Order" />
+                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="DeletionDate" ColumnName="DeletionDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="SFModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Systems">
-            <EntityTypeMapping TypeName="StoreFrontModel.Systems">
+            <EntityTypeMapping TypeName="SFModel.Systems">
               <MappingFragment StoreEntitySet="Systems">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="SubCategoryOrdering">
-            <EntityTypeMapping TypeName="StoreFrontModel.SubCategoryOrdering">
-              <MappingFragment StoreEntitySet="SubCategoryOrdering">
-                <ScalarProperty Name="DeletionDate" ColumnName="DeletionDate" />
-                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
-                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
-                <ScalarProperty Name="Order" ColumnName="Order" />
-                <ScalarProperty Name="SubCategoryId" ColumnName="SubCategoryId" />
-                <ScalarProperty Name="MainCategoryId" ColumnName="MainCategoryId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="ImageSize">
-            <EntityTypeMapping TypeName="StoreFrontModel.ImageSize">
-              <MappingFragment StoreEntitySet="ImageSize">
-                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
-                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
-                <ScalarProperty Name="Size" ColumnName="Size" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="DigitalServicesForCards">
-            <EntityTypeMapping TypeName="StoreFrontModel.DigitalServicesForCards">
-              <MappingFragment StoreEntitySet="DigitalServicesForCards">
-                <ScalarProperty Name="DigitalServiceId" ColumnName="DigitalServiceId" />
-                <ScalarProperty Name="CardDetailId" ColumnName="CardDetailId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OffersForCards">
-            <EntityTypeMapping TypeName="StoreFrontModel.OffersForCards">
-              <MappingFragment StoreEntitySet="OffersForCards">
-                <ScalarProperty Name="OfferDetail" ColumnName="OfferDetail" />
-                <ScalarProperty Name="CardDetailId" ColumnName="CardDetailId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="CardsOrdering">
-            <EntityTypeMapping TypeName="StoreFrontModel.CardsOrdering">
-              <MappingFragment StoreEntitySet="CardsOrdering">
-                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
-                <ScalarProperty Name="DeletionDate" ColumnName="DeletionDate" />
-                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
-                <ScalarProperty Name="Order" ColumnName="Order" />
-                <ScalarProperty Name="SubCategoryId" ColumnName="SubCategoryId" />
-                <ScalarProperty Name="CardId" ColumnName="CardId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="CTAValues">
-            <EntityTypeMapping TypeName="StoreFrontModel.CTAValues">
-              <MappingFragment StoreEntitySet="CTAValues">
-                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
-                <ScalarProperty Name="ItemId" ColumnName="ItemId" />
-                <ScalarProperty Name="CTA" ColumnName="CTA" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="TreeItems">
-            <EntityTypeMapping TypeName="StoreFrontModel.TreeItems">
+            <EntityTypeMapping TypeName="SFModel.TreeItems">
               <MappingFragment StoreEntitySet="TreeItems">
+                <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Item" ColumnName="Item" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="VanityDetails">
-            <EntityTypeMapping TypeName="StoreFrontModel.VanityDetails">
-              <MappingFragment StoreEntitySet="VanityDetails">
-                <ScalarProperty Name="Price" ColumnName="Price" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="VanityID" ColumnName="VanityID" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="ShapeTypeAssociation">
-            <EntityTypeMapping TypeName="StoreFrontModel.ShapeTypeAssociation">
-              <MappingFragment StoreEntitySet="ShapeTypeAssociation">
-                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
-                <ScalarProperty Name="TypeId" ColumnName="TypeId" />
-                <ScalarProperty Name="ShapeId" ColumnName="ShapeId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="ChannelShapeAssociation">
-            <EntityTypeMapping TypeName="StoreFrontModel.ChannelShapeAssociation">
-              <MappingFragment StoreEntitySet="ChannelShapeAssociation">
-                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
-                <ScalarProperty Name="ShapeId" ColumnName="ShapeId" />
-                <ScalarProperty Name="ChannelId" ColumnName="ChannelId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="MainCategories">
-            <EntityTypeMapping TypeName="StoreFrontModel.MainCategories">
-              <MappingFragment StoreEntitySet="MainCategories">
-                <ScalarProperty Name="DisplayForNONLoggedInUsers" ColumnName="DisplayForNONLoggedInUsers" />
-                <ScalarProperty Name="DeepLink" ColumnName="DeepLink" />
-                <ScalarProperty Name="Order" ColumnName="Order" />
-                <ScalarProperty Name="DeletionDate" ColumnName="DeletionDate" />
-                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
-                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
-                <ScalarProperty Name="DisplayInChangePlan" ColumnName="DisplayInChangePlan" />
-                <ScalarProperty Name="DisplayInStoreFront" ColumnName="DisplayInStoreFront" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="CardDetails">
-            <EntityTypeMapping TypeName="StoreFrontModel.CardDetails">
-              <MappingFragment StoreEntitySet="CardDetails">
-                <ScalarProperty Name="EnableOptima" ColumnName="EnableOptima" />
-                <ScalarProperty Name="PredefinedAmount" ColumnName="PredefinedAmount" />
-                <ScalarProperty Name="CTAId" ColumnName="CTAId" />
-                <ScalarProperty Name="DiscountedAmount" ColumnName="DiscountedAmount" />
-                <ScalarProperty Name="DiscountedPercent" ColumnName="DiscountedPercent" />
-                <ScalarProperty Name="DiscountedPrice" ColumnName="DiscountedPrice" />
-                <ScalarProperty Name="Price" ColumnName="Price" />
-                <ScalarProperty Name="CardId" ColumnName="CardId" />
-                <ScalarProperty Name="CardTypeId" ColumnName="CardTypeId" />
-                <ScalarProperty Name="ServiceIds" ColumnName="ServiceIds" />
-                <ScalarProperty Name="PackCode" ColumnName="PackCode" />
-                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
-                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
-                <ScalarProperty Name="DeletionDate" ColumnName="DeletionDate" />
-                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
-                <ScalarProperty Name="PlanType" ColumnName="PlanType" />
-                <ScalarProperty Name="Number" ColumnName="Number" />
-                <ScalarProperty Name="Vanity" ColumnName="Vanity" />
-                <ScalarProperty Name="Description2" ColumnName="Description2" />
-                <ScalarProperty Name="Description1" ColumnName="Description1" />
-                <ScalarProperty Name="Title" ColumnName="Title" />
-                <ScalarProperty Name="CTA" ColumnName="CTA" />
-                <ScalarProperty Name="IsEsim" ColumnName="IsEsim" />
-                <ScalarProperty Name="Order" ColumnName="Order" />
-                <ScalarProperty Name="SubscriptionPeriod" ColumnName="SubscriptionPeriod" />
-                <ScalarProperty Name="GBs" ColumnName="GBs" />
-                <ScalarProperty Name="Minutes" ColumnName="Minutes" />
-                <ScalarProperty Name="IsWebImage" ColumnName="IsWebImage" />
-                <ScalarProperty Name="ImageSizeId" ColumnName="ImageSizeId" />
-                <ScalarProperty Name="PlanName" ColumnName="PlanName" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="SubCategories">
-            <EntityTypeMapping TypeName="StoreFrontModel.SubCategories">
-              <MappingFragment StoreEntitySet="SubCategories">
-                <ScalarProperty Name="DeepLink" ColumnName="DeepLink" />
-                <ScalarProperty Name="CTAId" ColumnName="CTAId" />
-                <ScalarProperty Name="DeletionDate" ColumnName="DeletionDate" />
-                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
-                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
-                <ScalarProperty Name="NumberOfCardsForApp" ColumnName="NumberOfCardsForApp" />
-                <ScalarProperty Name="NumberOfCardsForWeb" ColumnName="NumberOfCardsForWeb" />
-                <ScalarProperty Name="DisplayInStoreFront" ColumnName="DisplayInStoreFront" />
-                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
-                <ScalarProperty Name="CTA" ColumnName="CTA" />
-                <ScalarProperty Name="IsCTAEnabled" ColumnName="IsCTAEnabled" />
-                <ScalarProperty Name="Description" ColumnName="Description" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="VisibilityTypesForCards">
-            <EntityTypeMapping TypeName="StoreFrontModel.VisibilityTypesForCards">
-              <MappingFragment StoreEntitySet="VisibilityTypesForCards">
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="EligibleProductCodes">
-            <EntityTypeMapping TypeName="StoreFrontModel.EligibleProductCodes">
-              <MappingFragment StoreEntitySet="EligibleProductCodes">
-                <ScalarProperty Name="Codes" ColumnName="Codes" />
-                <ScalarProperty Name="Value" ColumnName="Value" />
-                <ScalarProperty Name="Key" ColumnName="Key" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="CardVisibility">
-            <EntityTypeMapping TypeName="StoreFrontModel.CardVisibility">
-              <MappingFragment StoreEntitySet="CardVisibility">
-                <ScalarProperty Name="VisibilityTypeId" ColumnName="VisibilityTypeId" />
-                <ScalarProperty Name="CardId" ColumnName="CardId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Cards">
-            <EntityTypeMapping TypeName="StoreFrontModel.Cards">
-              <MappingFragment StoreEntitySet="Cards">
-                <ScalarProperty Name="IsSuggestedPostpaidPlan" ColumnName="IsSuggestedPostpaidPlan" />
-                <ScalarProperty Name="IsSuggestedPrepaidPlan" ColumnName="IsSuggestedPrepaidPlan" />
-                <ScalarProperty Name="ChannelId" ColumnName="ChannelId" />
-                <ScalarProperty Name="IsChangePlanCard" ColumnName="IsChangePlanCard" />
-                <ScalarProperty Name="IsWebHomePageCard" ColumnName="IsWebHomePageCard" />
-                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
-                <ScalarProperty Name="CardShapId" ColumnName="CardShapId" />
-                <ScalarProperty Name="DeletionDate" ColumnName="DeletionDate" />
-                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
-                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="MainCategoryVisibilityByType">
-            <EntityTypeMapping TypeName="StoreFrontModel.MainCategoryVisibilityByType">
-              <MappingFragment StoreEntitySet="MainCategoryVisibilityByType">
-                <ScalarProperty Name="IsVisible" ColumnName="IsVisible" />
-                <ScalarProperty Name="TypeId" ColumnName="TypeId" />
-                <ScalarProperty Name="MainCategoryId" ColumnName="MainCategoryId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Types">
-            <EntityTypeMapping TypeName="StoreFrontModel.Types">
+            <EntityTypeMapping TypeName="SFModel.Types">
               <MappingFragment StoreEntitySet="Types">
-                <ScalarProperty Name="Code" ColumnName="Code" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VisibilityTypesForCards">
+            <EntityTypeMapping TypeName="SFModel.VisibilityTypesForCards">
+              <MappingFragment StoreEntitySet="VisibilityTypesForCards">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="CardVisibilityByType">
-            <EntityTypeMapping TypeName="StoreFrontModel.CardVisibilityByType">
+            <EntityTypeMapping TypeName="SFModel.CardVisibilityByType">
               <MappingFragment StoreEntitySet="CardVisibilityByType">
-                <ScalarProperty Name="IsVisible" ColumnName="IsVisible" />
-                <ScalarProperty Name="TypeId" ColumnName="TypeId" />
-                <ScalarProperty Name="CardId" ColumnName="CardId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="CardId" ColumnName="CardId" />
+                <ScalarProperty Name="TypeId" ColumnName="TypeId" />
+                <ScalarProperty Name="IsVisible" ColumnName="IsVisible" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <FunctionImportMapping FunctionImportName="StoreFrontTree" FunctionName="StoreFrontModel.Store.StoreFrontTree">
+          <EntitySetMapping Name="VanityDetails">
+            <EntityTypeMapping TypeName="SFModel.VanityDetails">
+              <MappingFragment StoreEntitySet="VanityDetails">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="VanityID" ColumnName="VanityID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionName="SFModel.Store.SplitString" FunctionImportName="SplitString">
             <ResultMapping>
-              <ComplexTypeMapping TypeName="StoreFrontModel.StoreFrontTree_Result">
+              <ComplexTypeMapping TypeName="SFModel.SplitString_Result">
+                <ScalarProperty Name="Part" ColumnName="Part" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="SFModel.Store.sp_alterdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="SFModel.Store.sp_creatediagram" />
+          <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="SFModel.Store.sp_dropdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="SFModel.Store.sp_helpdiagramdefinition">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="SFModel.sp_helpdiagramdefinition_Result">
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="SFModel.Store.sp_helpdiagrams">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="SFModel.sp_helpdiagrams_Result">
+                <ScalarProperty Name="Database" ColumnName="Database" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Owner" ColumnName="Owner" />
+                <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="SFModel.Store.sp_renamediagram" />
+          <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="SFModel.Store.sp_upgraddiagrams" />
+          <FunctionImportMapping FunctionImportName="StoreFrontTree" FunctionName="SFModel.Store.StoreFrontTree">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="SFModel.StoreFrontTree_Result">
                 <ScalarProperty Name="IsMain" ColumnName="IsMain" />
                 <ScalarProperty Name="Main_Id" ColumnName="Main_Id" />
                 <ScalarProperty Name="Main_Order" ColumnName="Main_Order" />
@@ -2334,7 +2658,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
         <DesignerProperty Name="ValidateOnBuild" Value="true" />
         <DesignerProperty Name="EnablePluralization" Value="false" />
         <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
-        <DesignerProperty Name="UseLegacyProvider" Value="False" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
         <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
       </DesignerInfoPropertySet>
     </Options>

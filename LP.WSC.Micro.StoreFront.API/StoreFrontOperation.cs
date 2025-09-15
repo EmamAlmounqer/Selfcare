@@ -1,4 +1,5 @@
-﻿using LP.WSC.Core.General;
+﻿using LP.Storefront.Core;
+using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
@@ -31,7 +32,7 @@ namespace LP.WSC.Micro.StoreFront.API
 {/// <summary>
  /// 
  /// </summary>
-    public class StoreFrontOperation : OperationBase
+    public class StoreFrontOperation : IDisposable//: OperationBase
     {
         #region Keys
         private static readonly string systemName = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("System.Name")) ? "SelfCare" : ConfigurationManager.AppSettings.Get("System.Name");
@@ -1865,5 +1866,20 @@ namespace LP.WSC.Micro.StoreFront.API
         }
 
 
+        public BannersResponse GetBannersList()
+        {
+            BannersResponse response = new BannersResponse();
+            using (StoreFrontOperations storefrontOperation = new StoreFrontOperations())
+            {
+                response.BannerList = storefrontOperation.GetBannerList();
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            }
+            return response;
+        }
+
+        public void Dispose()
+        {
+        }
     }
 }

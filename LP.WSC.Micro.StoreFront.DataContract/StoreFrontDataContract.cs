@@ -1,4 +1,5 @@
-﻿using LP.WSC.Core.General;
+﻿using LP.StoreFront.Core.DataContract;
+using LP.WSC.Core.General;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -717,6 +718,15 @@ namespace LP.WSC.Micro.StoreFront.DataContract
 
         public List<Details> OfferDetails { get; set; }
         public List<Details> DigitalServices { get; set; }
+    }    
+
+    [DataContract]
+    [Serializable]
+    public class BannersResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<BannerDTO> BannerList { get; set; }
+
     }
 
     #region Enums
