@@ -95,13 +95,13 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="aspsnippets.facebookapi">
-      <HintPath>..\External\Dlls\aspsnippets.facebookapi.dll</HintPath>
+      <HintPath>C:\Dlls\aspsnippets.facebookapi.dll</HintPath>
     </Reference>
     <Reference Include="ASPSnippets.GoogleAPI">
-      <HintPath>..\External\Dlls\ASPSnippets.GoogleAPI.dll</HintPath>
+      <HintPath>C:\Dlls\ASPSnippets.GoogleAPI.dll</HintPath>
     </Reference>
     <Reference Include="BasicAuthenticationUsingWCF">
-      <HintPath>..\..\..\..\Documents\New folder\BasicAuthenticationUsingWCF.dll</HintPath>
+      <HintPath>C:\Dlls\BasicAuthenticationUsingWCF.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
@@ -110,10 +110,10 @@
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Facebook">
-      <HintPath>..\External\Dlls\Facebook.dll</HintPath>
+      <HintPath>C:\Dlls\Facebook.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Core">
-      <HintPath>..\External\Dlls\Genesyslab.Core.dll</HintPath>
+      <HintPath>C:\Dlls\Genesyslab.Core.dll</HintPath>
     </Reference>
     <Reference Include="Gma.QrCodeNet.Encoding, Version=0.4.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\QrCode.Net.0.4.0.0\lib\net45\Gma.QrCodeNet.Encoding.dll</HintPath>
@@ -123,7 +123,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.ServiceModel.Web">
-      <HintPath>..\..\..\..\Documents\New folder\Microsoft.ServiceModel.Web.dll</HintPath>
+      <HintPath>C:\Dlls\Microsoft.ServiceModel.Web.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
@@ -136,7 +136,7 @@
       <HintPath>..\packages\RestSharp.106.6.10\lib\net452\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core">
-      <HintPath>..\..\..\..\Documents\New folder\Swashbuckle.Core.dll</HintPath>
+      <HintPath>C:\Dlls\Swashbuckle.Core.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Activities" />
@@ -164,13 +164,11 @@
     <Reference Include="System.Web.ApplicationServices" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.Extensions" />
-    <Reference Include="System.Web.Http, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\LP.WSC.Micro.Deactivation.API\bin\System.Web.Http.dll</HintPath>
+    <Reference Include="System.Web.Http">
+      <HintPath>C:\Dlls\System.Web.Http.dll</HintPath>
     </Reference>
-    <Reference Include="System.Web.Http.WebHost, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\pam_lp_6\SFF\System.Web.Http.WebHost.dll</HintPath>
+    <Reference Include="System.Web.Http.WebHost">
+      <HintPath>C:\Dlls\System.Web.Http.WebHost.dll</HintPath>
     </Reference>
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />

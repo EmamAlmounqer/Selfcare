@@ -4,68 +4,74 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="884a9ad2dea44b95bd9efcd724292733" Name="Diagram1" ZoomLevel="74">
-        <EntityTypeShape EntityType="StoreFrontModel.Brands" Width="1.5" PointX="4.875" PointY="14.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="StoreFrontModel.CardShapes" Width="1.5" PointX="5.75" PointY="12" IsExpanded="true" />
-        <EntityTypeShape EntityType="StoreFrontModel.CardTypes" Width="1.5" PointX="1.625" PointY="15.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="StoreFrontModel.Channels" Width="1.5" PointX="0.75" PointY="11.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="StoreFrontModel.ChannelsConfiguration" Width="1.5" PointX="3" PointY="11" IsExpanded="true" />
-        <EntityTypeShape EntityType="StoreFrontModel.DigitalServices" Width="1.5" PointX="14.125" PointY="12.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="StoreFrontModel.Systems" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
-        <AssociationConnector Association="StoreFrontModel.FK__CardShape__Brand__22AA2996" ManuallyRouted="false" />
-        <AssociationConnector Association="StoreFrontModel.FK__CardTypes__Brand__25869641" ManuallyRouted="false" />
-        <AssociationConnector Association="StoreFrontModel.FK__ChannelsC__Brand__4BAC3F29" ManuallyRouted="false" />
-        <AssociationConnector Association="StoreFrontModel.FK__ChannelsC__Chann__4D94879B" ManuallyRouted="false" />
-        <EntityTypeShape EntityType="StoreFrontModel.SubCategoryOrdering" Width="3.375" PointX="7" PointY="19.125" />
-        <EntityTypeShape EntityType="StoreFrontModel.ImageSize" Width="1.5" PointX="3" PointY="7.125" />
-        <AssociationConnector Association="StoreFrontModel.FK__ImageSize__Brand__531856C7" />
-        <EntityTypeShape EntityType="StoreFrontModel.DigitalServicesForCards" Width="1.5" PointX="13.5" PointY="7.125" />
-        <AssociationConnector Association="StoreFrontModel.FK__DigitalSe__Digit__3C69FB99" />
-        <EntityTypeShape EntityType="StoreFrontModel.OffersForCards" Width="1.5" PointX="19.5" PointY="11.625" />
-        <EntityTypeShape EntityType="StoreFrontModel.CardsOrdering" Width="1.5" PointX="13.25" PointY="15.75" />
-        <EntityTypeShape EntityType="StoreFrontModel.CTAValues" Width="1.5" PointX="5.625" PointY="1" />
-        <EntityTypeShape EntityType="StoreFrontModel.TreeItems" Width="1.5" PointX="3.375" PointY="1.375" />
-        <AssociationConnector Association="StoreFrontModel.FK__CTAValues__ItemI__2057CCD0" />
-        <EntityTypeShape EntityType="StoreFrontModel.VanityDetails" Width="1.5" PointX="0.75" PointY="3.75" />
-        <EntityTypeShape EntityType="StoreFrontModel.ShapeTypeAssociation" Width="1.5" PointX="8" PointY="9.875" />
-        <AssociationConnector Association="StoreFrontModel.FK__ShapeType__Shape__2BC97F7C" />
-        <AssociationConnector Association="StoreFrontModel.FK__ShapeType__TypeI__2AD55B43" />
-        <EntityTypeShape EntityType="StoreFrontModel.ChannelShapeAssociation" Width="1.5" PointX="11" PointY="9.375" />
-        <AssociationConnector Association="StoreFrontModel.FK__ChannelSh__Brand__5A846E65" />
-        <AssociationConnector Association="StoreFrontModel.FK__ChannelSh__Shape__5C6CB6D7" />
-        <AssociationConnector Association="StoreFrontModel.FK__ChannelSh__Chann__5B78929E" />
-        <EntityTypeShape EntityType="StoreFrontModel.MainCategories" Width="1.5" PointX="7.125" PointY="23.5" />
-        <AssociationConnector Association="StoreFrontModel.FK__MainCateg__Brand__182C9B23" />
-        <AssociationConnector Association="StoreFrontModel.FK__SubCatego__MainC__1A14E395" />
-        <EntityTypeShape EntityType="StoreFrontModel.CardDetails" Width="1.5" PointX="16.25" PointY="3.375" />
-        <AssociationConnector Association="StoreFrontModel.FK__CardDetai__CardT__489AC854" />
-        <AssociationConnector Association="StoreFrontModel.FK__CardDetai__CTAId__0D44F85C" />
-        <AssociationConnector Association="StoreFrontModel.FK__CardDetai__Image__2D27B809" />
-        <AssociationConnector Association="StoreFrontModel.FK__DigitalSe__CardD__4F47C5E3" />
-        <AssociationConnector Association="StoreFrontModel.FK_OffersForCards_CardDetails" />
-        <EntityTypeShape EntityType="StoreFrontModel.SubCategories" Width="1.5" PointX="7.875" PointY="4.125" />
-        <AssociationConnector Association="StoreFrontModel.FK__SubCatego__Brand__1920BF5C" />
-        <AssociationConnector Association="StoreFrontModel.FK__CardsOrde__SubCa__34C8D9D1" />
-        <AssociationConnector Association="StoreFrontModel.FK__SubCatego__CTAId__0E391C95" />
-        <AssociationConnector Association="StoreFrontModel.FK__SubCatego__SubCa__1B0907CE" />
-        <EntityTypeShape EntityType="StoreFrontModel.VisibilityTypesForCards" Width="1.5" PointX="5.75" PointY="28" />
-        <EntityTypeShape EntityType="StoreFrontModel.EligibleProductCodes" Width="1.5" PointX="8.375" PointY="0.75" />
-        <EntityTypeShape EntityType="StoreFrontModel.CardVisibility" Width="1.5" PointX="11.25" PointY="20.25" />
-        <AssociationConnector Association="StoreFrontModel.fk_VisibilityTypes" />
-        <EntityTypeShape EntityType="StoreFrontModel.Cards" Width="1.5" PointX="8" PointY="12.75" />
-        <AssociationConnector Association="StoreFrontModel.FK__Cards__BrandId__267ABA7A" />
-        <AssociationConnector Association="StoreFrontModel.FK__CardDetai__CardI__4E53A1AA" />
-        <AssociationConnector Association="StoreFrontModel.FK__Cards__CardShapI__276EDEB3" />
-        <AssociationConnector Association="StoreFrontModel.FK__CardsOrde__CardI__33D4B598" />
-        <AssociationConnector Association="StoreFrontModel.fk_Card" />
-        <EntityTypeShape EntityType="StoreFrontModel.MainCategoryVisibilityByType" Width="1.5" PointX="9.375" PointY="24.25" />
-        <EntityTypeShape EntityType="StoreFrontModel.Types" Width="1.5" PointX="8" PointY="29.875" />
-        <EntityTypeShape EntityType="StoreFrontModel.CardVisibilityByType" Width="1.5" PointX="10.25" PointY="13.75" />
-        <AssociationConnector Association="StoreFrontModel.FK_CardVisibilityByType_Cards" />
-        <AssociationConnector Association="StoreFrontModel.FK_MainCategoryVisibilityByType_MainCategories" />
-        <AssociationConnector Association="StoreFrontModel.FK_MainCategoryVisibilityByType_Types" />
-        <AssociationConnector Association="StoreFrontModel.FK_CardVisibilityByType_Types" />
-        </Diagram>
+      <Diagram DiagramId="5cfa7a5c22de4ea59f3e0cbd1607d8e3" Name="Diagram1">
+        <EntityTypeShape EntityType="SFModel.BannerDetails" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.Banners" Width="1.5" PointX="0.75" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.Brands" Width="1.5" PointX="0.75" PointY="23.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.CardDetails" Width="1.5" PointX="7.5" PointY="27.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.Cards" Width="1.5" PointX="5.25" PointY="23" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.CardShapes" Width="1.5" PointX="3" PointY="23.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.CardsOrdering" Width="1.5" PointX="10.25" PointY="20.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.CardTypes" Width="1.5" PointX="3" PointY="26.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.CardVisibility" Width="1.5" PointX="10.5" PointY="24.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.Channels" Width="1.5" PointX="0.75" PointY="20.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.ChannelsConfiguration" Width="1.5" PointX="3" PointY="20" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.ChannelShapeAssociation" Width="1.5" PointX="8.25" PointY="24" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.CTAValues" Width="1.5" PointX="5.75" PointY="16" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.DealersActionLog" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.DigitalServices" Width="1.5" PointX="7.5" PointY="44.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.DigitalServicesForCards" Width="1.5" PointX="9.75" PointY="30.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.EligibleProductCodes" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.ImageSize" Width="1.5" PointX="3" PointY="33.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.MainCategories" Width="1.5" PointX="3" PointY="36.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.MainCategoryVisibilityByType" Width="1.5" PointX="5.25" PointY="37" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.OffersForCards" Width="1.5" PointX="9.75" PointY="33.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.ShapeTypeAssociation" Width="1.5" PointX="5.25" PointY="28.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.SubCategories" Width="1.5" PointX="8" PointY="18" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.SubCategoryOrdering" Width="1.5" PointX="8.25" PointY="36.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.sysdiagrams" Width="1.5" PointX="2.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.Systems" Width="1.5" PointX="5.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.TreeItems" Width="1.5" PointX="3.5" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.Types" Width="1.5" PointX="8.25" PointY="41.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.VisibilityTypesForCards" Width="1.5" PointX="8.25" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.CardVisibilityByType" Width="1.5" PointX="10.5" PointY="27.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.VanityDetails" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="SFModel.FK__BannerDetail__BannerId" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__Cards__BrandId__267ABA7A" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__CardShape__Brand__22AA2996" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__CardTypes__Brand__25869641" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__ChannelsC__Brand__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__ChannelSh__Brand__5A846E65" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__ImageSize__Brand__531856C7" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__ImageSize__Brand__540C7B00" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__MainCateg__Brand__182C9B23" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__SubCatego__Brand__1920BF5C" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__CardDetai__CardI__4E53A1AA" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__CardDetai__CardT__489AC854" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__CardDetai__CTAId__0D44F85C" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__CardDetai__Image__2D27B809" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__DigitalSe__CardD__4F47C5E3" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK_OffersForCards_CardDetails" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__Cards__CardShapI__276EDEB3" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__CardsOrde__CardI__33D4B598" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.fk_Card" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK_CardVisibilityByType_Cards" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__ChannelSh__Shape__5C6CB6D7" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__ShapeType__Shape__2BC97F7C" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__CardsOrde__SubCa__34C8D9D1" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__ShapeType__TypeI__2AD55B43" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.fk_VisibilityTypes" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__ChannelsC__Chann__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__ChannelSh__Chann__5B78929E" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__CTAValues__ItemI__2057CCD0" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__SubCatego__CTAId__0E391C95" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__DigitalSe__Digit__3C69FB99" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__SubCatego__MainC__1A14E395" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK_MainCategoryVisibilityByType_MainCategories" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK_MainCategoryVisibilityByType_Types" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK__SubCatego__SubCa__1B0907CE" ManuallyRouted="false" />
+        <AssociationConnector Association="SFModel.FK_CardVisibilityByType_Types" ManuallyRouted="false" />
+      </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
 </edmx:Edmx>

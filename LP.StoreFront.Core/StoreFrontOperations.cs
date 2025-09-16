@@ -2317,5 +2317,38 @@ namespace LP.Storefront.Core
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
+
+        public static GetBannersResponse GetBannerList()
+        {
+            GetBannersResponse response = new GetBannersResponse();
+            List<BannerDTO> banners = new List<BannerDTO>();
+
+            using (SFEntities db = new SFEntities())
+            {
+
+                banners = db
+                    .Banners
+                    .Select(x => new BannerDTO()
+                    {
+                        UID = x.UId,
+                        Action = x.CTA,
+                        Extras = x.BannerDetails.Where(d => d.BannerId == x.Id).Select(d => new BannerDetailsDTO()
+                        {
+                            ValidTill = d.ValidTill,
+                            CampaignId = d.CampaignId,
+                            HighlightColor = d.HighlightColor,
+                            ReferralBonus = d.ReferralBonus,
+                            Limit = d.Limit,
+                            TermsUrl = d.TermsUrl,
+                            Category = d.Category,
+                            Tag = d.Tag,
+                            AvailableFrom = d.AvailableFrom
+                        }).FirstOrDefault()
+                    }).ToList();                
+            response.BannerList = banners;
+            }
+
+            return response;
+        }       
     }
 }

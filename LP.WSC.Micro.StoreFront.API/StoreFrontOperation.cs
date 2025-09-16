@@ -18,9 +18,11 @@ using System.Configuration;
 using System.Diagnostics;
 using System.Linq;
 using System.Net.Http;
+using System.Runtime.Serialization;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
 using System.Threading.Tasks;
+using System.Web;
 using WebGrease.Css.Extensions;
 using static ServiceStack.Diagnostics.Events;
 using Card = LP.WSC.Micro.StoreFront.DataContract.Card;
@@ -1865,5 +1867,185 @@ namespace LP.WSC.Micro.StoreFront.API
         }
 
 
+        public BannersResponse GetBannersList()
+        {
+            BannersResponse response = new BannersResponse();
+
+            GetBannersResponse bannersResponse = new GetBannersResponse();
+            string channel = HttpClientContext.Get("ChannelID");
+            // calling StoreFront to get tree
+            using (var client = new StoreFrontServicesClient())
+            {
+                using (new OperationContextScope(client.InnerChannel))
+                {
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
+                    bannersResponse = client.GetBannersList();
+                    if (bannersResponse.Response.Code == -811)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                        return response;
+                    }
+                }
+            }
+
+            response = new BannersResponse()
+            {
+                Response = (new ValidationMsg())[ResponseCode.Success].Result,
+                BannerList = bannersResponse.BannerList.Select(x => new DataContract.BannerDTO()
+                {
+                    UID = x.UID,
+                    Action = x.Action,
+                    Extras = GetBannerDetails(x.Extras)
+                }).ToList()
+            };
+            return response;
+        }
+
+        public DataContract.BannerDetailsDTO GetBannerDetails(LP.WSC.Micro.StoreFront.API.StoreFrontReference.BannerDetailsDTO extras)
+        {
+            DataContract.BannerDetailsDTO data = new DataContract.BannerDetailsDTO();
+            data.ValidTill = extras.ValidTill;
+            data.CampaignId = extras.CampaignId;
+            data.HighlightColor = extras.HighlightColor;
+            data.ReferralBonus = extras.ReferralBonus;
+            data.Limit = extras.Limit;
+            data.TermsUrl = extras.TermsUrl;
+            data.Category = extras.Category;
+            data.Tag = extras.Tag;
+            data.AvailableFrom = extras.AvailableFrom;
+
+            return data;
+        }
+
+        private GetPrepaidPlanCardsResponse GetPrepaidPlanCards(int brandId, string productCodeList, string channel)
+        {
+            GetPrepaidPlanCardsResponse prepaidCardsResponse = new GetPrepaidPlanCardsResponse();
+            using (var client = new StoreFrontServicesClient())
+            {
+                using (new OperationContextScope(client.InnerChannel))
+                {
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
+                    prepaidCardsResponse = client.GetPrepaidPlans(brandId, productCodeList);
+                }
+            }
+
+            return prepaidCardsResponse;
+        }
+
+        private GetPostpaidPlanCardsResponse GetPostpaidPlanCards(int brandId, string productCodeList, string channel)
+        {
+            GetPostpaidPlanCardsResponse postpaidCardsResponse = new GetPostpaidPlanCardsResponse();
+            using (var client = new StoreFrontServicesClient())
+            {
+                using (new OperationContextScope(client.InnerChannel))
+                {
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
+                    postpaidCardsResponse = client.GetPostpaidPlans(brandId, productCodeList);
+                }
+            }
+
+            return postpaidCardsResponse;
+        }
+
+        public static string GetHeaderValue(string key)
+        {
+            if (HttpContext.Current != null)
+            {
+                string headerValue = (HttpContext.Current.Items[key] != null ? HttpContext.Current.Items[key] : "").ToString();
+                if (headerValue == null || headerValue == "")
+                    headerValue = (HttpContext.Current.Request.Headers[key] != null ? HttpContext.Current.Request.Headers[key] : "").ToString();
+                return headerValue;
+            }
+            else
+                return "";
+        }
+
+        public static List<PlanData> ExtractPlanData<TCard, TDetail>(
+            IEnumerable<TCard> cards,
+            Func<TCard, IEnumerable<TDetail>> cardListSelector,
+            Func<TDetail, int> productCodeSelector,
+            Func<TDetail, decimal?> priceSelector)
+        {
+            return cards
+                .SelectMany(card => cardListSelector(card))
+                .Select(detail => new PlanData
+                {
+                    ProductCode = productCodeSelector(detail),
+                    PlanCardPrice = priceSelector(detail)
+                })
+                .ToList();
+        }
+
+        public BrowsePlansResponse GetBrowsePlanList()
+        {
+            BrowsePlansResponse response = new BrowsePlansResponse();
+
+            int RegId = -1;
+            bool isFamily = false;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+
+            string brand = GetHeaderValue("Virgin-Brand");
+            string channel = GetHeaderValue("ChannelID");
+            string process = GetHeaderValue("Virgin-Process");
+
+            if (brand != null && brand.ToLower() == "friendi") brand = "friendi";
+            else if (brand != null && brand.ToLower() == "virgin") brand = "Virgin";
+            else
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidBrand].Result;
+                return response;
+            }
+            int brandId = Brands.Virgin.ToString() == brand ? (int)Brands.Virgin : (int)Brands.Friendi;
+            isFamily = !string.IsNullOrEmpty(process) && process.ToLower() == _familyProcess.ToLower() ? true : false;
+
+            string productCodeList = GetEligibleProductCodeList(isFamily, RegId, brand);
+
+            GetPrepaidPlanCardsResponse prepaidCardsResponse = new GetPrepaidPlanCardsResponse();
+            GetPostpaidPlanCardsResponse postpaidCardsResponse = new GetPostpaidPlanCardsResponse();
+
+            prepaidCardsResponse = GetPrepaidPlanCards(brandId, productCodeList, channel);
+            if (prepaidCardsResponse.Response.Code == -811)
+            {
+                postpaidCardsResponse = GetPostpaidPlanCards(brandId, productCodeList, channel);
+                response.Response.Code = prepaidCardsResponse.Response.Code;
+            }
+            if (postpaidCardsResponse.Response != null && postpaidCardsResponse.Response.Code == -811)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidSystem].Result;
+                prepaidCardsResponse.Response.Code = postpaidCardsResponse.Response.Code;
+                return response;
+            }
+
+            List<PlanData> planDataList = new List<PlanData>();
+            if (prepaidCardsResponse.Cards != null && prepaidCardsResponse.Cards.Count() > 0)
+            {
+                planDataList = ExtractPlanData(
+                prepaidCardsResponse.Cards,
+                card => card.CardList,
+                detail => detail.ProductCode,
+                detail => detail.Price
+                );
+            }
+
+            if (postpaidCardsResponse.Cards != null && postpaidCardsResponse.Cards.Count() > 0)
+            {
+                planDataList = ExtractPlanData(
+                postpaidCardsResponse.Cards,
+                card => card.CardList,
+                detail => detail.ProductCode,
+                detail => detail.Price
+                );
+            }
+
+            response.BrowsePlanList = planDataList;
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }        
     }
 }

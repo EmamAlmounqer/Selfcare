@@ -719,6 +719,78 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public List<Details> DigitalServices { get; set; }
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class BannerDTO
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public string UID { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string Action { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public BannerDetailsDTO Extras { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class BannerDetailsDTO
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public Nullable<System.DateTime> ValidTill { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string CampaignId { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string HighlightColor { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string ReferralBonus { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public Nullable<int> Limit { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string TermsUrl { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Category { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string Tag { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public Nullable<System.DateTime> AvailableFrom { get; set; }
+
+    }
+
+    [DataContract]
+    [Serializable]
+    public class BannersResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<BannerDTO> BannerList { get; set; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PlanData
+    {
+
+        [DataMember(EmitDefaultValue = false)]
+
+        public int ProductCode { get; set; }
+
+        [DataMember]
+
+        public decimal? PlanCardPrice { get; set; }
+    }
+
+    [DataContract]
+    [Serializable]
+    public class BrowsePlansResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<PlanData> BrowsePlanList { get; set; }
+
+    }
+
     #region Enums
     public enum Brands
     {
