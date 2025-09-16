@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.General;
+using LP.WSC.Core.PelatroIntergration;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
@@ -60,7 +61,7 @@ namespace LP.WSC.Micro.StoreFront.API
         private bool isFamily = false;
         #region Calling Predefined Service
         // getting all productcodes in store front tree and calling predefined service for each of them
-        private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForHomePageCards(int regId, GetWebHomePageCardsResponse tree, int predefinedTypeId)
+        private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForHomePageCards(int regId, GetWebHomePageCardsResponse tree, int predefinedTypeId, bool IsEligibleForMviva)
         {
             List<int> productCodes = new List<int>();
             productCodes = tree.Cards.SelectMany(x => x.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n => n.ProductCode > 0).Select(v => v.ProductCode)).ToList();
@@ -68,7 +69,7 @@ namespace LP.WSC.Micro.StoreFront.API
             List<GetPreDefinedBundlesByProductCodeV3> results = new List<GetPreDefinedBundlesByProductCodeV3>();
             var tasks = productCodes.Select(async item =>
             {
-                var result = await CallPredefinedService(regId, item);
+                var result = await CallPredefinedService(regId, item, IsEligibleForMviva);
                 results.Add(result);
                 return result;
             }).ToList();
@@ -77,7 +78,7 @@ namespace LP.WSC.Micro.StoreFront.API
 
             return results;
         }
-        private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForChangePlansCards(int regId, GetChangePlanCardsResponse tree, int predefinedTypeId)
+        private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForChangePlansCards(int regId, GetChangePlanCardsResponse tree, int predefinedTypeId, bool IsEligibleForMviva)
         {
             List<int> productCodes = new List<int>();
             productCodes = tree.Cards.SelectMany(x => x.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n => n.ProductCode > 0).Select(v => v.ProductCode)).ToList();
@@ -85,7 +86,7 @@ namespace LP.WSC.Micro.StoreFront.API
             List<GetPreDefinedBundlesByProductCodeV3> results = new List<GetPreDefinedBundlesByProductCodeV3>();
             var tasks = productCodes.Select(async item =>
             {
-                var result = await CallPredefinedService(regId, item);
+                var result = await CallPredefinedService(regId, item, IsEligibleForMviva);
                 results.Add(result);
                 return result;
             }).ToList();
@@ -95,7 +96,7 @@ namespace LP.WSC.Micro.StoreFront.API
             return results;
         }
 
-        private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForPrepaidPlansCards(int regId, GetPrepaidPlanCardsResponse tree, int predefinedTypeId)
+        private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForPrepaidPlansCards(int regId, GetPrepaidPlanCardsResponse tree, int predefinedTypeId, bool IsEligibleForMviva)
         {
             List<int> productCodes = new List<int>();
             productCodes = tree.Cards.SelectMany(x => x.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n => n.ProductCode > 0).Select(v => v.ProductCode)).ToList();
@@ -103,7 +104,7 @@ namespace LP.WSC.Micro.StoreFront.API
             List<GetPreDefinedBundlesByProductCodeV3> results = new List<GetPreDefinedBundlesByProductCodeV3>();
             var tasks = productCodes.Select(async item =>
             {
-                var result = await CallPredefinedService(regId, item);
+                var result = await CallPredefinedService(regId, item, IsEligibleForMviva);
                 results.Add(result);
                 return result;
             }).ToList();
@@ -112,7 +113,7 @@ namespace LP.WSC.Micro.StoreFront.API
 
             return results;
         }
-        private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForPostpaidPlansCards(int regId, GetPostpaidPlanCardsResponse tree, int predefinedTypeId)
+        private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForPostpaidPlansCards(int regId, GetPostpaidPlanCardsResponse tree, int predefinedTypeId, bool IsEligibleForMviva)
         {
             List<int> productCodes = new List<int>();
             productCodes = tree.Cards.SelectMany(x => x.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n => n.ProductCode > 0).Select(v => v.ProductCode)).ToList();
@@ -120,7 +121,7 @@ namespace LP.WSC.Micro.StoreFront.API
             List<GetPreDefinedBundlesByProductCodeV3> results = new List<GetPreDefinedBundlesByProductCodeV3>();
             var tasks = productCodes.Select(async item =>
             {
-                var result = await CallPredefinedService(regId, item);
+                var result = await CallPredefinedService(regId, item, IsEligibleForMviva);
                 results.Add(result);
                 return result;
             }).ToList();
@@ -129,7 +130,7 @@ namespace LP.WSC.Micro.StoreFront.API
 
             return results;
         }
-        private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForCategory(int regId, StoreFrontTreeResponse tree, int predefinedTypeId)
+        private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForCategory(int regId, StoreFrontTreeResponse tree, int predefinedTypeId, bool IsEligibleForMviva)
         {
             List<int> productCodes = new List<int>();
             productCodes = tree.MainCategory.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == predefinedTypeId).Where(n => n.ProductCode > 0).Select(v => v.ProductCode)))).Distinct().ToList();
@@ -137,7 +138,7 @@ namespace LP.WSC.Micro.StoreFront.API
             List<GetPreDefinedBundlesByProductCodeV3> results = new List<GetPreDefinedBundlesByProductCodeV3>();
             var tasks = productCodes.Select(async item =>
            {
-               var plans = await CallPredefinedService(regId, item);
+               var plans = await CallPredefinedService(regId, item, IsEligibleForMviva);
                results.Add(plans);
                return plans;
            }).ToList();
@@ -146,14 +147,14 @@ namespace LP.WSC.Micro.StoreFront.API
             return results;
         }
 
-        private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForSubCategory(int regId, GetSubCategoryByIdResponse subData, int predefinedTypeId)
+        private async Task<List<GetPreDefinedBundlesByProductCodeV3>> GetPredefinedPlansListByProductCodesForSubCategory(int regId, GetSubCategoryByIdResponse subData, int predefinedTypeId, bool IsEligibleForMviva)
         {
             List<int> productCodes = new List<int>();
             productCodes = subData.Cards.SelectMany(d => d.CardList.Where(b => b.CardTypeId == predefinedTypeId)).Where(b => b.ProductCode > 0).Select(b => b.ProductCode).Distinct().ToList();
             List<GetPreDefinedBundlesByProductCodeV3> results = new List<GetPreDefinedBundlesByProductCodeV3>();
             var tasks = productCodes.Select(async item =>
            {
-               var plans = await CallPredefinedService(regId, item);
+               var plans = await CallPredefinedService(regId, item, IsEligibleForMviva);
                results.Add(plans);
                return plans;
            }).ToList();
@@ -163,12 +164,13 @@ namespace LP.WSC.Micro.StoreFront.API
         }
 
 
-        private async Task<GetPreDefinedBundlesByProductCodeV3> CallPredefinedService(int regId, int productCode)
+        private async Task<GetPreDefinedBundlesByProductCodeV3> CallPredefinedService(int regId, int productCode, bool IsEligibleForMviva = false)
         {
             string theProcess = HttpClientContext.Get("Virgin-Process");
 
             bool isFamilyProcess = !string.IsNullOrEmpty(theProcess) && theProcess.ToLower() == _familyProcess.ToLower() ? true : false;
-
+            string MVIVAOffersResponse = "";
+            string APPlanguage = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
             Booked_Numbers NumberDetails = null;
             string MSISDN = null;
             int Channel = 1;
@@ -187,6 +189,14 @@ namespace LP.WSC.Micro.StoreFront.API
                 if (NumberDetails != null && NumberDetails.BookedNumber != null && NumberDetails.BookingStatus == 1)
                 {
                     MSISDN = NumberDetails.BookedNumber;
+                    if (IsEligibleForMviva)
+                    {
+                        var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage);
+                        if (mVivaOffersReponse == null)
+                            MVIVAOffersResponse = string.Empty;
+                        else
+                            MVIVAOffersResponse = mVivaOffersReponse.Content;
+                    }
                     Channel = 4;
                 }
                 else
@@ -196,7 +206,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 // is primary equal to true
 
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
-                
+
                 ResultCode resultCode;
                 List<Core.ExternalProductAPIs.Country> CountriesWithOperators = new List<Core.ExternalProductAPIs.Country>();
 
@@ -390,8 +400,8 @@ namespace LP.WSC.Micro.StoreFront.API
                                 else
                                 {
                                     PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotion = null }, out resultCode);
-                                   // var virgin150 = JsonConvert.SerializeObject(PredefinedPlanService.Where(x => x.PredefinedPlanNameEn == "Virgin150").FirstOrDefault());
-                                   // var virgin200 = JsonConvert.SerializeObject(PredefinedPlanService.Where(x => x.PredefinedPlanNameEn == "Virgin200").FirstOrDefault());
+                                    // var virgin150 = JsonConvert.SerializeObject(PredefinedPlanService.Where(x => x.PredefinedPlanNameEn == "Virgin150").FirstOrDefault());
+                                    // var virgin200 = JsonConvert.SerializeObject(PredefinedPlanService.Where(x => x.PredefinedPlanNameEn == "Virgin200").FirstOrDefault());
 
                                 }
                             }
@@ -616,6 +626,16 @@ namespace LP.WSC.Micro.StoreFront.API
                                     Promotion.FirstOrDefault(x => x.PromotionCode == "25_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
                             }
                         }
+
+                        string Ids = string.Join(",", service.ServiceList.Select(x => x.Id).ToList());
+
+                        if (!string.IsNullOrEmpty(MVIVAOffersResponse))
+                        {
+                            PelatroWrapper oPelatroWrapper = new PelatroWrapper();
+                            string FilterResponse = oPelatroWrapper.FilterMVIVAOffers(MVIVAOffersResponse, Ids);
+                            AddCVMBonuses(FilterResponse, Promotion);
+                        }
+
                         getPreDefinedBundlesResponse.PreDefinedBundle.Add(
                         new PreDefinedBundleV3()
                         {
@@ -660,6 +680,100 @@ namespace LP.WSC.Micro.StoreFront.API
             }
         }
 
+        public static PackagePromotion FromBonusItem(string json)
+        {
+            var Service = new PackagePromotion
+            {
+                Type = "FreePlan",
+                Value = json.Replace("_", "-"),
+                PromotionCode = "",
+                IsMetrics = false,
+            };
+            return Service;
+        }
+
+
+        private static void ProcessBonusJson(string json, List<PackagePromotion> servicesList)
+        {
+            if (string.IsNullOrWhiteSpace(json)) return;
+            json = json.Replace('“', '"').Replace('”', '"');
+            try
+            {
+                if (json.Trim().StartsWith("["))
+                {
+                    var bonuses = JsonConvert.DeserializeObject<List<BonusItem>>(json);
+                    foreach (var bonus in bonuses)
+                    {
+                        servicesList.Add(FromBonusItem(json));
+                    }
+                }
+                else
+                {
+                    var bonus = JsonConvert.DeserializeObject<BonusItem>(json);
+                    servicesList.Add(FromBonusItem(json));
+                }
+            }
+            catch (Exception ex)
+            {
+
+            }
+        }
+
+        public void AddCVMBonuses(string MVIVAOffersResponse, List<PackagePromotion> lstPackagePromotion)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(MVIVAOffersResponse))
+                {
+                    var root = JsonConvert.DeserializeObject<RootObject>(MVIVAOffersResponse);
+
+                    var allServices = new List<PackagePromotion>();
+                    string blueStrip = "";
+                    string blueStrip2 = "";
+                    string blueStripIconsUrl1 = "";
+                    string blueStripIconsUrl2 = "";
+                    string offerStartDate = root.mVivaOffers.offers.FirstOrDefault()?.offerStartDate ?? "";
+                    string offerEndDate = root.mVivaOffers.offers.FirstOrDefault()?.offerEndDate ?? "";
+                    string navigationId5 = "";
+                    foreach (var offer in root.mVivaOffers.offers)
+                    {
+                        if (offer.channels?.primaryMessage?.Count == 0) continue;
+
+                        var message = offer.channels.primaryMessage[0].message;
+                        blueStrip = message.blueStrip1;
+                        blueStrip2 = message.blueStrip2;
+                        blueStripIconsUrl1 = message.blueStripIconsUrl1;
+                        blueStripIconsUrl2 = message.blueStripIconsUrl2;
+                        navigationId5 = message.navigationId5;
+                        // Process bonusContentDescription
+                        ProcessBonusJson(message.bonusContentDescription, allServices);
+
+                        // Process bonusAllowanceDataSocialData
+                        ProcessBonusJson(message.bonusAllowanceDataSocialData, allServices);
+
+                        // Process bonusAllowanceMin
+                        ProcessBonusJson(message.bonusAllowanceMin, allServices);
+
+                        ProcessBonusJson(message.bonusAllowanceDiscount, allServices);
+
+                    }
+                    if (allServices.Count > 0)
+                        lstPackagePromotion.AddRange(allServices);
+
+                    //PackDetailsResponseObj.MVIVAblueStrip = blueStrip ?? "";
+                    //PackDetailsResponseObj.MVIVAblueStrip2 = blueStrip2 ?? "";
+                    //PackDetailsResponseObj.MVIVAblueStripIconsUrl1 = blueStripIconsUrl1 ?? "";
+                    //PackDetailsResponseObj.MVIVAblueStripIconsUrl2 = blueStripIconsUrl2 ?? "";
+                    //PackDetailsResponseObj.MVIVAofferStartDate = offerStartDate;
+                    //PackDetailsResponseObj.MVIVAofferEndDate = offerEndDate;
+                    //PackDetailsResponseObj.MVIVAnavigationId5 = navigationId5 ?? "";
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("AddCVMBonuses", "Error: " + ex.Message);
+            }
+        }
         private long ConvertMillisecondsToMinutes(double milliseconds)
         {
             return Convert.ToInt64(milliseconds);
@@ -799,7 +913,7 @@ namespace LP.WSC.Micro.StoreFront.API
         {
             AvaiableNumbersWithDetails withDetails = new AvaiableNumbersWithDetails();
             var result = GetAvailableNumbersByVanityAndNumberOfCards(item.Vanity, item.NumberOfCards);
-        repeat:
+            repeat:
             if (result.IsCompleted == false) goto repeat;
 
             withDetails.Vanity = item.Vanity;
@@ -888,9 +1002,9 @@ namespace LP.WSC.Micro.StoreFront.API
         }
         #endregion
         #region parallel invoke
-        async Task<(List<GetPreDefinedBundlesByProductCodeV3>, List<AvaiableNumbersWithDetails>)> ParallelInvokeAsync(int RegId, StoreFrontTreeResponse storeFrontTreeResponse, int predefindType, int numberCardTypeId, bool pre, bool num, VanityDetailsResponse vanityDetails)
+        async Task<(List<GetPreDefinedBundlesByProductCodeV3>, List<AvaiableNumbersWithDetails>)> ParallelInvokeAsync(int RegId, StoreFrontTreeResponse storeFrontTreeResponse, int predefindType, int numberCardTypeId, bool pre, bool num, VanityDetailsResponse vanityDetails, bool? IsEligibleForMviva = false)
         {
-            var task1 = GetPredefinedPlansListByProductCodesForCategory(RegId, storeFrontTreeResponse, predefindType);
+            var task1 = GetPredefinedPlansListByProductCodesForCategory(RegId, storeFrontTreeResponse, predefindType, (bool)IsEligibleForMviva);
             var task2 = GetAvailableNumbersAndVanityDetailsForCategory(RegId, storeFrontTreeResponse, numberCardTypeId, vanityDetails);
 
             await Task.WhenAll(task1, task2);
@@ -903,9 +1017,9 @@ namespace LP.WSC.Micro.StoreFront.API
 
             return (predefinedResult, numbersData);
         }
-        async Task<(List<GetPreDefinedBundlesByProductCodeV3>, List<AvaiableNumbersWithDetails>)> ParallelInvokeForSubCategoryAsync(int RegId, GetSubCategoryByIdResponse subResponse, int predefindType, int numberCardTypeId, bool pre, bool num, VanityDetailsResponse vanityDetails)
+        async Task<(List<GetPreDefinedBundlesByProductCodeV3>, List<AvaiableNumbersWithDetails>)> ParallelInvokeForSubCategoryAsync(int RegId, GetSubCategoryByIdResponse subResponse, int predefindType, int numberCardTypeId, bool pre, bool num, VanityDetailsResponse vanityDetails, bool? IsEligibleForMviva = false)
         {
-            var task1 = GetPredefinedPlansListByProductCodesForSubCategory(RegId, subResponse, predefindType);
+            var task1 = GetPredefinedPlansListByProductCodesForSubCategory(RegId, subResponse, predefindType, (bool)IsEligibleForMviva);
             var task2 = GetAvailableNumbersAndVanityDetailsForSubCategory(RegId, subResponse, numberCardTypeId, vanityDetails);
 
 
@@ -919,10 +1033,10 @@ namespace LP.WSC.Micro.StoreFront.API
 
             return (predefinedResult, numbersData);
         }
-        async Task<List<GetPreDefinedBundlesByProductCodeV3>> ParallelInvokeForHomePageWebCardsAsync(int RegId, GetWebHomePageCardsResponse homePageCardsResponse, int numberCardTypeId, bool pre, bool num, int predefindType, VanityDetailsResponse vanityDetails)
+        async Task<List<GetPreDefinedBundlesByProductCodeV3>> ParallelInvokeForHomePageWebCardsAsync(int RegId, GetWebHomePageCardsResponse homePageCardsResponse, int numberCardTypeId, bool pre, bool num, int predefindType, VanityDetailsResponse vanityDetails, bool? IsEligibleForMviva = false)
         {
 
-            var task1 = GetPredefinedPlansListByProductCodesForHomePageCards(RegId, homePageCardsResponse, predefindType);
+            var task1 = GetPredefinedPlansListByProductCodesForHomePageCards(RegId, homePageCardsResponse, predefindType, (bool)IsEligibleForMviva);
 
             await Task.WhenAll(task1);
 
@@ -933,10 +1047,10 @@ namespace LP.WSC.Micro.StoreFront.API
             return (predefinedResult);
 
         }
-        async Task<List<GetPreDefinedBundlesByProductCodeV3>> ParallelInvokeForChangePlanCardsAsync(int RegId, int predefinedTypeId, GetChangePlanCardsResponse getChangePlan, int numberCardTypeId, bool pre, bool num, VanityDetailsResponse vanityDetails)
+        async Task<List<GetPreDefinedBundlesByProductCodeV3>> ParallelInvokeForChangePlanCardsAsync(int RegId, int predefinedTypeId, GetChangePlanCardsResponse getChangePlan, int numberCardTypeId, bool pre, bool num, VanityDetailsResponse vanityDetails, bool? IsEligibleForMviva = false)
         {
 
-            var task1 = GetPredefinedPlansListByProductCodesForChangePlansCards(RegId, getChangePlan, predefinedTypeId);
+            var task1 = GetPredefinedPlansListByProductCodesForChangePlansCards(RegId, getChangePlan, predefinedTypeId, (bool)IsEligibleForMviva);
 
             await Task.WhenAll(task1);
 
@@ -946,10 +1060,10 @@ namespace LP.WSC.Micro.StoreFront.API
 
             return (predefinedResult);
         }
-        async Task<List<GetPreDefinedBundlesByProductCodeV3>> ParallelInvokeForPrepaidPlanCardsAsync(int RegId, int predefinedTypeId, GetPrepaidPlanCardsResponse getPrrpaidPlan, int numberCardTypeId, bool pre, bool num, VanityDetailsResponse vanityDetails)
+        async Task<List<GetPreDefinedBundlesByProductCodeV3>> ParallelInvokeForPrepaidPlanCardsAsync(int RegId, int predefinedTypeId, GetPrepaidPlanCardsResponse getPrrpaidPlan, int numberCardTypeId, bool pre, bool num, VanityDetailsResponse vanityDetails, bool? IsEligibleForMviva = false)
         {
 
-            var task1 = GetPredefinedPlansListByProductCodesForPrepaidPlansCards(RegId, getPrrpaidPlan, predefinedTypeId);
+            var task1 = GetPredefinedPlansListByProductCodesForPrepaidPlansCards(RegId, getPrrpaidPlan, predefinedTypeId, (bool)IsEligibleForMviva);
 
             await Task.WhenAll(task1);
 
@@ -959,10 +1073,10 @@ namespace LP.WSC.Micro.StoreFront.API
 
             return (predefinedResult);
         }
-        async Task<List<GetPreDefinedBundlesByProductCodeV3>> ParallelInvokeForPostpaidpaidPlanCardsAsync(int RegId, int predefinedTypeId, GetPostpaidPlanCardsResponse getPrrpaidPlan, int numberCardTypeId, bool pre, bool num, VanityDetailsResponse vanityDetails)
+        async Task<List<GetPreDefinedBundlesByProductCodeV3>> ParallelInvokeForPostpaidpaidPlanCardsAsync(int RegId, int predefinedTypeId, GetPostpaidPlanCardsResponse getPrrpaidPlan, int numberCardTypeId, bool pre, bool num, VanityDetailsResponse vanityDetails, bool? IsEligibleForMviva = false)
         {
 
-            var task1 = GetPredefinedPlansListByProductCodesForPostpaidPlansCards(RegId, getPrrpaidPlan, predefinedTypeId);
+            var task1 = GetPredefinedPlansListByProductCodesForPostpaidPlansCards(RegId, getPrrpaidPlan, predefinedTypeId, (bool)IsEligibleForMviva);
 
             await Task.WhenAll(task1);
 
@@ -1021,7 +1135,7 @@ namespace LP.WSC.Micro.StoreFront.API
         /// <summary>
         /// 
         /// </summary>
-        public CategoryListResponse CategoryList(string msisdn)
+        public CategoryListResponse CategoryList(string msisdn, bool IsEligibleForMviva)
         {
             CategoryListResponse response = new CategoryListResponse();
 
@@ -1137,50 +1251,50 @@ namespace LP.WSC.Micro.StoreFront.API
                     return response;
                 }
 
-            //int userProductCode = 0;
-            //bool isChangePlanFlow = false;
+                //int userProductCode = 0;
+                //bool isChangePlanFlow = false;
 
-            //if (isFamily || _allowToChangeProductCode) goto StartMapping;
-            //List<Booked_Numbers> booked = null;
-            //if (string.IsNullOrEmpty(msisdn)) // normal onboarding
-            //    booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
-            //else if (!string.IsNullOrEmpty(msisdn)) // change plan for child
-            //    booked = db.Booked_Numbers.Where(x => x.BookedNumber == msisdn && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
-            //else if (string.IsNullOrEmpty(msisdn)) // change plan for parent
-            //{
-            //    // allow change plan for prepaid and postpaid
-            //    booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
-            //    if (booked != null && booked.Count() > 0)
-            //        userProductCode = Convert.ToInt16(booked.FirstNonDefault().ProductCode);
-            //}
+                //if (isFamily || _allowToChangeProductCode) goto StartMapping;
+                //List<Booked_Numbers> booked = null;
+                //if (string.IsNullOrEmpty(msisdn)) // normal onboarding
+                //    booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
+                //else if (!string.IsNullOrEmpty(msisdn)) // change plan for child
+                //    booked = db.Booked_Numbers.Where(x => x.BookedNumber == msisdn && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
+                //else if (string.IsNullOrEmpty(msisdn)) // change plan for parent
+                //{
+                //    // allow change plan for prepaid and postpaid
+                //    booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
+                //    if (booked != null && booked.Count() > 0)
+                //        userProductCode = Convert.ToInt16(booked.FirstNonDefault().ProductCode);
+                //}
 
-            //if (booked != null && booked.Count() > 0)
-            //    userProductCode = Convert.ToInt16(booked.FirstOrDefault().ProductCode);
+                //if (booked != null && booked.Count() > 0)
+                //    userProductCode = Convert.ToInt16(booked.FirstOrDefault().ProductCode);
 
-            //if (userProductCode > 0)
-            //{
-            //    isChangePlanFlow = true;
-            //    var idToBeDeleted = storeFrontTreeResponse.MainCategory.Where(x => x.DisplayInChangePlan).SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards).SelectMany(v => v.CardList).Where(u => u.ProductCode > 0 && u.ProductCode != userProductCode).Select(q => q.Id).ToList();
-            //    if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
-            //    {
-            //        foreach (var cards in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards))
-            //        {
-            //            cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
-            //        }
-            //        foreach (var sub in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList))
-            //        {
-            //            sub.Cards = sub.Cards.Where(card => card.CardList.Count() != 0).ToArray();
-            //        }
-            //        foreach (var main in storeFrontTreeResponse.MainCategory)
-            //        {
-            //            main.SubCategoryList = main.SubCategoryList.Where(x => x.Cards.Count() != 0).ToArray();
-            //        }
-            //    }
-            //}
+                //if (userProductCode > 0)
+                //{
+                //    isChangePlanFlow = true;
+                //    var idToBeDeleted = storeFrontTreeResponse.MainCategory.Where(x => x.DisplayInChangePlan).SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards).SelectMany(v => v.CardList).Where(u => u.ProductCode > 0 && u.ProductCode != userProductCode).Select(q => q.Id).ToList();
+                //    if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
+                //    {
+                //        foreach (var cards in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards))
+                //        {
+                //            cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
+                //        }
+                //        foreach (var sub in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList))
+                //        {
+                //            sub.Cards = sub.Cards.Where(card => card.CardList.Count() != 0).ToArray();
+                //        }
+                //        foreach (var main in storeFrontTreeResponse.MainCategory)
+                //        {
+                //            main.SubCategoryList = main.SubCategoryList.Where(x => x.Cards.Count() != 0).ToArray();
+                //        }
+                //    }
+                //}
 
 
-            //      }
-            StartMapping:
+                //      }
+                StartMapping:
                 //if (!isChangePlanFlow)
                 //{
                 //    var idToBeDeleted = storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards).SelectMany(v => v.CardList).Where(u => u.ProductCode > 0 && !productCodeList.Contains(u.ProductCode)).Select(q => q.Id).ToList();
@@ -1210,7 +1324,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 if (isTreeHasNumberCard)
                     detailsResponse = GetVanityDetails(RegId);
 
-                var result = ParallelInvokeAsync(RegId, storeFrontTreeResponse, preCardTypeId, numberCardTypeId, isTreeHasPlanCard, isTreeHasNumberCard, detailsResponse);
+                var result = ParallelInvokeAsync(RegId, storeFrontTreeResponse, preCardTypeId, numberCardTypeId, isTreeHasPlanCard, isTreeHasNumberCard, detailsResponse, IsEligibleForMviva);
                 var data = JsonConvert.SerializeObject(storeFrontTreeResponse.MainCategory);
                 response.MainCategoryList = JsonConvert.DeserializeObject<List<MainCategory>>(data);
 
@@ -1240,7 +1354,7 @@ namespace LP.WSC.Micro.StoreFront.API
         /// <summary>
         /// /
         /// </summary>
-        public HomePageCardsResponse HomePageCards()
+        public HomePageCardsResponse HomePageCards(bool IsEligibleForMviva)
         {
             HomePageCardsResponse response = new HomePageCardsResponse();
 
@@ -1337,7 +1451,7 @@ namespace LP.WSC.Micro.StoreFront.API
         /// will call only by app for now, but will swprnd on channel and brand
         /// </summary>
         /// <returns></returns>
-        public ChangePlanCardsResponse ChangePlanCards(string msisdn)
+        public ChangePlanCardsResponse ChangePlanCards(string msisdn, bool IsEligibleForMviva)
         {
             ChangePlanCardsResponse response = new ChangePlanCardsResponse();
 
@@ -1417,7 +1531,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 if (isThereNumberCard)
                     detailsResponse = GetVanityDetails(RegId);
 
-                var result = ParallelInvokeForChangePlanCardsAsync(RegId, preCardTypeId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, detailsResponse);
+                var result = ParallelInvokeForChangePlanCardsAsync(RegId, preCardTypeId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, detailsResponse, IsEligibleForMviva);
 
                 return new ChangePlanCardsResponse()
                 {
@@ -1505,7 +1619,7 @@ namespace LP.WSC.Micro.StoreFront.API
             }
             return result;
         }
-        public DataContract.GetSubCategoryByIdResponse GetSubCategoryById(int id, string msisdn)
+        public DataContract.GetSubCategoryByIdResponse GetSubCategoryById(int id, string msisdn, bool IsEligibleForMviva)
         {
             DataContract.GetSubCategoryByIdResponse response = new DataContract.GetSubCategoryByIdResponse();
 
@@ -1595,35 +1709,35 @@ namespace LP.WSC.Micro.StoreFront.API
                         }
                     }
                 }
-            //if (!isFamily && !_allowToChangeProductCode)
-            //{
-            //    int userProductCode = 0;
+                //if (!isFamily && !_allowToChangeProductCode)
+                //{
+                //    int userProductCode = 0;
 
-            //        if (isFamily) goto StartMapping;
-            //        Booked_Numbers booked = null;
-            //        if (string.IsNullOrEmpty(msisdn)) // normal onboarding
-            //            booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
-            //        else if (!string.IsNullOrEmpty(msisdn)) // change plan for child
-            //            booked = db.Booked_Numbers.Where(x => x.BookedNumber == msisdn && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
-            //        else if (string.IsNullOrEmpty(msisdn)) // change plan for parent
-            //            booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
-            //        if (booked != null)
-            //            userProductCode = Convert.ToInt16(booked.ProductCode);
-            //        //if (userProductCode > 0)
-            //        //{
-            //        //    isChangePlanFlow = true;
-            //        //    var idToBeDeleted = subResponse.Cards.SelectMany(v => v.CardList).Where(a => a.ProductCode > 0 && a.ProductCode != userProductCode).Select(q => q.Id).ToList();
-            //        //    if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
-            //        //    {
-            //        //        foreach (var cards in subResponse.Cards)
-            //        //        {
-            //        //            cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
-            //        //        }
-            //        //        subResponse.Cards = subResponse.Cards.Where(x => x.CardList.Count() > 0).ToArray();
-            //        //    }
-            //        //}
-            //}
-            StartMapping:
+                //        if (isFamily) goto StartMapping;
+                //        Booked_Numbers booked = null;
+                //        if (string.IsNullOrEmpty(msisdn)) // normal onboarding
+                //            booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
+                //        else if (!string.IsNullOrEmpty(msisdn)) // change plan for child
+                //            booked = db.Booked_Numbers.Where(x => x.BookedNumber == msisdn && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
+                //        else if (string.IsNullOrEmpty(msisdn)) // change plan for parent
+                //            booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
+                //        if (booked != null)
+                //            userProductCode = Convert.ToInt16(booked.ProductCode);
+                //        //if (userProductCode > 0)
+                //        //{
+                //        //    isChangePlanFlow = true;
+                //        //    var idToBeDeleted = subResponse.Cards.SelectMany(v => v.CardList).Where(a => a.ProductCode > 0 && a.ProductCode != userProductCode).Select(q => q.Id).ToList();
+                //        //    if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
+                //        //    {
+                //        //        foreach (var cards in subResponse.Cards)
+                //        //        {
+                //        //            cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
+                //        //        }
+                //        //        subResponse.Cards = subResponse.Cards.Where(x => x.CardList.Count() > 0).ToArray();
+                //        //    }
+                //        //}
+                //}
+                StartMapping:
                 //if (!isChangePlanFlow)
                 //{
                 //    var idToBeDeleted = subResponse.Cards.SelectMany(v => v.CardList).Where(a => a.ProductCode > 0 && !productCodeList.Contains(a.ProductCode)).Select(q => q.Id).ToList();
@@ -1647,7 +1761,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 if (isThereNumberCard)
                     detailsResponse = GetVanityDetails(RegId);
 
-                var result = ParallelInvokeForSubCategoryAsync(RegId, subResponse, preCardTypeId, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, detailsResponse);
+                var result = ParallelInvokeForSubCategoryAsync(RegId, subResponse, preCardTypeId, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, detailsResponse, IsEligibleForMviva);
                 var data = JsonConvert.SerializeObject(subResponse);
                 response = JsonConvert.DeserializeObject<DataContract.GetSubCategoryByIdResponse>(data);
 
@@ -1672,7 +1786,7 @@ namespace LP.WSC.Micro.StoreFront.API
             return response;
         }
 
-        public PrepaidPlansExplorerResponse PrepaidPlanCards()
+        public PrepaidPlansExplorerResponse PrepaidPlanCards(bool IsEligibleForMviva)
         {
             PrepaidPlansExplorerResponse response = new PrepaidPlansExplorerResponse();
 
@@ -1740,7 +1854,7 @@ namespace LP.WSC.Micro.StoreFront.API
             //    //    cardsResponse.Cards = cardsResponse.Cards.Where(x => x.CardList.Count() > 0).ToArray();
             //    //}
             //}
-            var result = ParallelInvokeForPrepaidPlanCardsAsync(RegId, preCardTypeId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, null);
+            var result = ParallelInvokeForPrepaidPlanCardsAsync(RegId, preCardTypeId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, null, IsEligibleForMviva);
 
             return new PrepaidPlansExplorerResponse()
             {
@@ -1776,7 +1890,7 @@ namespace LP.WSC.Micro.StoreFront.API
         }
 
 
-        public PostpaidPlansExplorerResponse PostpaidPlanCards()
+        public PostpaidPlansExplorerResponse PostpaidPlanCards(bool IsEligibleForMviva)
         {
             PostpaidPlansExplorerResponse response = new PostpaidPlansExplorerResponse();
 
@@ -1831,7 +1945,7 @@ namespace LP.WSC.Micro.StoreFront.API
             bool isThereNumberCard = cardsResponse.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == numberCardTypeId));
             bool isTherePredefinedCard = cardsResponse.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == preCardTypeId));
 
-            var result = ParallelInvokeForPostpaidpaidPlanCardsAsync(RegId, preCardTypeId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, null);
+            var result = ParallelInvokeForPostpaidpaidPlanCardsAsync(RegId, preCardTypeId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, null, IsEligibleForMviva);
 
             return new PostpaidPlansExplorerResponse()
             {

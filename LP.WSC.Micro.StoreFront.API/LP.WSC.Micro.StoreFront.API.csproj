@@ -87,7 +87,7 @@
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.1.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\pam_lp_6\SFF\Newtonsoft.Json.dll</HintPath>
+      <HintPath>..\..\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="Pipelines.Sockets.Unofficial, Version=1.0.0.0, Culture=neutral, PublicKeyToken=42ea0a778e13fbe2, processorArchitecture=MSIL">
       <HintPath>..\packages\Pipelines.Sockets.Unofficial.2.2.8\lib\net461\Pipelines.Sockets.Unofficial.dll</HintPath>
@@ -149,7 +149,7 @@
     </Reference>
     <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\pam_lp_6\SFF\System.Net.Http.Formatting.dll</HintPath>
+      <HintPath>..\..\System.Net.Http.Formatting.dll</HintPath>
     </Reference>
     <Reference Include="System.Net.NameResolution, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Net.NameResolution.4.3.0\lib\net46\System.Net.NameResolution.dll</HintPath>
@@ -462,6 +462,10 @@
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
       <Project>{31E06681-30A3-422C-8760-B9EF7EF49947}</Project>
       <Name>LP.WSC.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.StoreFront.DataContract\LP.WSC.Micro.StoreFront.DataContract.csproj">
       <Project>{D7EE3096-0895-45CD-9E88-30A8652CA409}</Project>

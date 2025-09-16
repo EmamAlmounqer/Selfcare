@@ -12,6 +12,11 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Web;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
+using System.Configuration;
+using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.Utilites;
 using System.Web.Mvc;
 
 namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
@@ -186,8 +191,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             return string.Empty;
         }
 
-
-
         public List<GetPreDefinedBundlesByProductCodeV3> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, string MSISDN, string plugins, bool IsEligibleForMviva, out string responseCode)
         {
             string responseCode1 = "000";
@@ -200,6 +203,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             responseCode = responseCode1;
             return PreDefinedBundlesByProductCode;
         }
+
+
 
 
         //public GetUpsellingPlan GetUpsellingPlan(string productCodes, int regId, string MSISDN, out string responseCode)
@@ -218,7 +223,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
         /// <param name="MSISDN">optional</param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public GetPreDefinedBundlesByProductCodeV3 GetPreDefinedBundlesByProductCode(int productCode, int regId, string MSISDN, string plugins, bool IsEligibleForMviva, out string responseCode1)
+        public GetPreDefinedBundlesByProductCodeV3 GetPreDefinedBundlesByProductCode(int productCode, int regId, string MSISDN, string plugins,bool IsEligibleForMviva, out string responseCode1)
+
         {
             Booked_Numbers NumberDetails = null;
             int Channel = 1;
@@ -842,7 +848,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                     }
 
-                    //Add hidden BTL plan for eligible customers 
+                    //Add hidden BTL plan for eligible customers
+
                     if (plugins != null)
                     {
 
@@ -954,9 +961,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                                                     Type = p.PromotionDTO.Type,
                                                                     Value = p.PromotionDTO.Value.Replace("_", "-"),
                                                                     PromotionCode = p.PromotionId + "_" + p.PluginCode,
-                                                                    IsMetrics = false,
+                                                                    IsMetrics = false
                                                                     CustomerPromotionDurationCurrentCycle=Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x=>x.Type== "CustomerPromotionDurationCurrentCycle")?.Value?? "0")
-
                                                                 });
                                                             }
                                                         });
@@ -972,7 +978,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                                         DiscountPercentage = BTLPredefinedPlanService.PlanPrice.DiscountPercent,
                                                         ID = BTLPredefinedPlanService.Id,
                                                         Name = BTLPredefinedPlanService.PredefinedPlanNameEn,
-
                                                         OriginalPrice = BTLPredefinedPlanService.PlanPrice.TotalCost,
                                                         DiscountValue = BTLPredefinedPlanService.PlanPrice.DiscountAmount,
                                                         DiscountedPriceVATExc = BTLPredefinedPlanService.PlanPrice.NetCostVATExc,
@@ -992,9 +997,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                                         //    PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                                                         PlanCardPrice = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount))),
                                                         OriginalPriceVATIncl = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount))),
-                                                      
-
-                                                    };
+                                                                                                          };
 
 
                                                     getPreDefinedBundlesResponse.PreDefinedBundle.Add(oPreDefinedBundleV3);
@@ -1272,6 +1275,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
         {
             var Service = new PackagePromotion
             {
+
                 Type = "FreePlan",
                 Value = json.Replace("_", "-"),
                 PromotionCode = "",
@@ -1322,7 +1326,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             }
         }
 
-        public void AddCVMBonuses(string MVIVAOffersResponse, List<PackagePromotion> lstPackagePromotion)
+        public void AddCVMBonuses(string MVIVAOffersResponse,List<PackagePromotion> lstPackagePromotion)
         {
             try
             {
@@ -1377,7 +1381,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                 LP.WSC.Core.Logs.Logs.IntegrationError("AddCVMBonuses", "Error: " + ex.Message);
             }
         }
-
     }
 }
 

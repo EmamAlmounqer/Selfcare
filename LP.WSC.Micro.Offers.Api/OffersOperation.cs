@@ -13,6 +13,8 @@ using System.Configuration;
 using System.Text.RegularExpressions;
 using RestSharp.Serialization.Json;
 using RestSharp;
+using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
+using OfferListOb = LP.WSC.Micro.DataContract.Offers.OfferListOb;
 
 namespace LP.WSC.Micro.Offers.Api
 {
@@ -32,7 +34,8 @@ namespace LP.WSC.Micro.Offers.Api
         private string TestNumber = System.Configuration.ConfigurationManager.AppSettings["TestNumber"];
         private bool EnableTestNumber = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableTestNumber"] ?? "false");
         private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
-
+        private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
+        private List<int> _excludedCodesFromVAT = System.Configuration.ConfigurationManager.AppSettings["ExcludedCodesFromVAT"].ToIntegerList();
         public OffersListResponse OffersList(string MSISDN, bool Is5G)
         {
             bool isApplied = false;
@@ -799,7 +802,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                         if (oBooked_Numbers != null)
                         {
-                            List<OfferListOb> OffersList = new List<OfferListOb>();
+                            List<DataContract.Offers.OfferListOb> OffersList = new List<OfferListOb>();
                             List<OffersDetail> DBOffer = db.OffersDetail.ToList();
                             foreach (var Offer in DBOffer)
                             {
@@ -1443,8 +1446,9 @@ namespace LP.WSC.Micro.Offers.Api
                 }
                 if (EnableTestNumber)
                     MSISDN = TestNumber;
+                int nResponseCode = 0;
                 string APPlanguage = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
-                var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, _offerCategory, APPlanguage);
+                var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, _offerCategory, APPlanguage,out nResponseCode);
                 if (mVivaOffersReponse == null)
                 {
                     OffersResponse.Response = (new ValidationMsg())[ResponseCode.NoOffersAvailableForThisCustomer].Result;
@@ -1534,6 +1538,8 @@ namespace LP.WSC.Micro.Offers.Api
             {
                 return new MappedOffer();
             }
+            int productCode;
+
             List<PackagePromotion> Promotions = new List<PackagePromotion>();
             return new MappedOffer
             {
@@ -1555,6 +1561,7 @@ namespace LP.WSC.Micro.Offers.Api
                 remainingEffort = primaryMessage?.message?.remainingEffort ?? string.Empty,
                 blueStrip = primaryMessage?.message?.blueStrip1 ?? string.Empty,
                 blueStrip2 = primaryMessage?.message?.blueStrip2 ?? string.Empty,
+                blueStrip3 = primaryMessage?.message?.blueStrip3 ?? string.Empty,
                 categoryName = primaryMessage?.message?.categoryName ?? string.Empty,
                 bonusAllowanceDataSocialData = primaryMessage?.message?.bonusAllowanceDataSocialData ?? string.Empty,
                 bonusAllowanceMin = primaryMessage?.message?.bonusAllowanceMin ?? string.Empty,
@@ -1563,13 +1570,16 @@ namespace LP.WSC.Micro.Offers.Api
                 bonusValidity = primaryMessage?.message?.bonusValidity ?? string.Empty,
                 planPriceDiscounted = primaryMessage?.message?.planPriceDiscounted ?? string.Empty,
                 planPriceOriginal = primaryMessage?.message?.planPriceOriginal ?? string.Empty,
+                planPriceOriginalVATIncl = !string.IsNullOrEmpty(primaryMessage?.message?.planPriceOriginal) ? (Convert.ToDecimal(primaryMessage?.message?.planPriceOriginal) + (Convert.ToDecimal(primaryMessage?.message?.planPriceOriginal) * _vATPercent)) : 0,
+                planPriceDiscountedVATIncl = !string.IsNullOrEmpty(primaryMessage?.message?.planPriceDiscounted) ? (Convert.ToDecimal(primaryMessage?.message?.planPriceDiscounted) + (Convert.ToDecimal(primaryMessage?.message?.planPriceDiscounted) * _vATPercent)) : 0,
                 planIdEventId = primaryMessage?.message?.planIdEventId ?? string.Empty,
                 blueStripIconsUrl1 = primaryMessage?.message?.blueStripIconsUrl1 ?? string.Empty,
                 blueStripIconsUrl2 = primaryMessage?.message?.blueStripIconsUrl2 ?? string.Empty,
+                blueStripIconsUrl3 = primaryMessage?.message?.blueStripIconsUrl3 ?? string.Empty,
                 navigationId5 = primaryMessage?.message?.navigationId5 ?? string.Empty,
                 bannerFlag = primaryMessage?.message?.bannerFlag ?? string.Empty,
-                Plans = GetPlans(primaryMessage?.message?.planIdEventId ?? string.Empty, out Promotions),
-                Promotions = Promotions
+                PreDefinedBundle = GetPlans(primaryMessage?.message?.planIdEventId ?? string.Empty, out productCode),
+                ProductCode = productCode
             };
         }
 
@@ -1586,12 +1596,12 @@ namespace LP.WSC.Micro.Offers.Api
                 }
                 if (EnableTestNumber)
                     MSISDN = TestNumber;
+                int nResponseCode = 0;
                 string APPlanguage = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
-                var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage);
-                if (mVivaOffersReponse == null)
+                var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage, out nResponseCode);
+                if (mVivaOffersReponse == null && nResponseCode != 0)
                 {
-                    OffersResponse.IsEligible = false;
-                    OffersResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    OffersResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                     return OffersResponse;
                 }
 
@@ -1623,118 +1633,177 @@ namespace LP.WSC.Micro.Offers.Api
         }
 
 
-        public List<PreDefinedPlan> GetPlans(string PlansIDs, out List<PackagePromotion> Promotions)
-        {
-            string Brand = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Brand")) ? (string)HttpClientContext.Get("Virgin-Brand") : "friendi";
+            public List<PreDefinedBundleV3> GetPlans(string PlansIDs, out int _ProductCode)
+      {
+          string Brand = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Brand")) ? (string)HttpClientContext.Get("Virgin-Brand") : "friendi";
 
-            List<PreDefinedPlan> Plans = new List<PreDefinedPlan>();
-            var Promotion = new List<PackagePromotion>();
-            if (!string.IsNullOrEmpty(PlansIDs) && Brand.ToLower() == "virgin")
-            {
-                int RegId = -1;
-                string responseCode = "-1";
-                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
-                {
-                    RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                }
-                List<LP.WSC.DataAccess.PlanType> plantypes;
-                using (WSCEntities db = new WSCEntities())
-                {
-                    plantypes = db.PlanType.ToList();
+          List<PreDefinedBundleV3> lstPreDefinedBundle = new List<PreDefinedBundleV3>();
+          int productCode = 0;
 
-                    using (POPlanServices client = new POPlanServices())
-                    {
-                        int productCode = client.GetProductCode(RegId);
-                        ResultCode resultCode;
-                        List<int> lstIDs = PlansIDs.ToIntegerList();
-                        var PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ServiceIds = lstIDs, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Booster, eServiceChargingType.SharedData, eServiceChargingType.PausePlan, eServiceChargingType.DoublePlanPromotion, eServiceChargingType.Promotion, eServiceChargingType.DoublePlanCVMPromotion, eServiceChargingType.StandaloneRenewable, eServiceChargingType.ConsumptionBasedOnetime, eServiceChargingType.ConsumptionBasedRenewable, eServiceChargingType.DoublePlanPromotion, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Other, eServiceChargingType.Rollover, eServiceChargingType.RenewableBundle } }, out resultCode);
-                        //var PredefinedPlanService = client.GetServices(new ServiceRequest { ServiceIds = lstIDs,ServiceChargingType= new List<eServiceChargingType>() {eServiceChargingType.Booster,eServiceChargingType.SharedData,eServiceChargingType.PausePlan,eServiceChargingType.DoublePlanPromotion,eServiceChargingType.Promotion,eServiceChargingType.DoublePlanCVMPromotion,eServiceChargingType.StandaloneRenewable,eServiceChargingType.ConsumptionBasedOnetime,eServiceChargingType.ConsumptionBasedRenewable,eServiceChargingType.DoublePlanPromotion,eServiceChargingType.NonRenewableBundle,eServiceChargingType.Other,eServiceChargingType.Rollover,eServiceChargingType.RenewableBundle } }, out resultCode);
-                        foreach (PredefinedPlan service in PredefinedPlanService)
-                        {
-                            foreach (Service plan in service.ServiceList)
-                            {
-                                double orignalSize = 0;
-                                string orignalUnit = string.Empty;
-                                if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
-                                {
-                                    orignalSize = GetSizeType(plan.InitialValue).Size;
-                                    orignalUnit = GetSizeType(plan.InitialValue).Type;
-                                }
-                                if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
-                                {
-                                    orignalSize = ConvertMillisecondsToMinutes(plan.InitialValue);
+          if (!string.IsNullOrEmpty(PlansIDs) && Brand.ToLower() == "virgin")
+          {
+              var Promotion = new List<PackagePromotion>();
+              var plans = new List<PreDefinedPlan>();
+              int RegId = -1;
+              string responseCode = "-1";
+              if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+              {
+                  RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+              }
+              List<LP.WSC.DataAccess.PlanType> plantypes;
+              using (WSCEntities db = new WSCEntities())
+              {
+                  plantypes = db.PlanType.ToList();
 
-                                }
-                                Plans.Add(new PreDefinedPlan()
-                                {
-                                    Name = plan.Name,
-                                    Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
-                                    Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
-                                    Value = string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
-                                    PlanID = (int)plan.Id,
-                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
-                                    Validity = plan.DurationInDays
+                  using (POPlanServices client = new POPlanServices())
+                  {
+                      List<Core.ExternalProductAPIs.Country> CountriesWithOperators = new List<Core.ExternalProductAPIs.Country>();
+                      productCode = client.GetProductCode(RegId);
+                      ResultCode resultCode;
+                      ResultCode eResultCode;
+                      List<int> lstIDs = PlansIDs.ToIntegerList();
+                      var PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ServiceIds = lstIDs, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Booster, eServiceChargingType.SharedData, eServiceChargingType.PausePlan, eServiceChargingType.DoublePlanPromotion, eServiceChargingType.Promotion, eServiceChargingType.DoublePlanCVMPromotion, eServiceChargingType.StandaloneRenewable, eServiceChargingType.ConsumptionBasedOnetime, eServiceChargingType.ConsumptionBasedRenewable, eServiceChargingType.DoublePlanPromotion, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Other, eServiceChargingType.Rollover, eServiceChargingType.RenewableBundle } }, out resultCode);
+                      //var PredefinedPlanService = client.GetServices(new ServiceRequest { ServiceIds = lstIDs,ServiceChargingType= new List<eServiceChargingType>() {eServiceChargingType.Booster,eServiceChargingType.SharedData,eServiceChargingType.PausePlan,eServiceChargingType.DoublePlanPromotion,eServiceChargingType.Promotion,eServiceChargingType.DoublePlanCVMPromotion,eServiceChargingType.StandaloneRenewable,eServiceChargingType.ConsumptionBasedOnetime,eServiceChargingType.ConsumptionBasedRenewable,eServiceChargingType.DoublePlanPromotion,eServiceChargingType.NonRenewableBundle,eServiceChargingType.Other,eServiceChargingType.Rollover,eServiceChargingType.RenewableBundle } }, out resultCode);
+                      CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, productCode, out eResultCode);
 
-                                });
+                      foreach (PredefinedPlan service in PredefinedPlanService)
+                      {
+                          plans = new List<PreDefinedPlan>();
 
+                          foreach (Service plan in service.ServiceList)
+                          {
+                              double orignalSize = 0;
+                              string orignalUnit = string.Empty;
+                              if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
+                              {
+                                  orignalSize = GetSizeType(plan.InitialValue).Size;
+                                  orignalUnit = GetSizeType(plan.InitialValue).Type;
+                              }
+                              if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                              {
+                                  orignalSize = ConvertMillisecondsToMinutes(plan.InitialValue);
 
-                                if (service.PlanPrice.Promotions != null && service.PlanPrice.Promotions.Count > 0)
-                                {
-
-                                    service.PlanPrice.Promotions.ForEach(p =>
-                                    {
-                                        if (p.IsAllowed && p.PromotionDTO != null)
-                                        {
-                                            Promotion.Add(new PackagePromotion()
-                                            {
-                                                Type = p.PromotionDTO?.Type,
-                                                Value = p.PromotionDTO?.Value == null ? null : p.PromotionDTO.Value.Replace("_", "-"),
-                                                PromotionCode = p.PromotionId + "_" + p.PluginCode,
-                                                IsMetrics = p.FreePlan?.IsMetrics ?? false,
-                                                Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
-                                                ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
-                                            });
-                                        }
-                                        else if (p.IsAllowed && p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
-                                        {
-                                            Promotion.Add(new PackagePromotion()
-                                            {
-
-                                                Type = null,
-                                                Value = null,
-                                                PromotionCode = p.PromotionId + "_" + p.PluginCode,
-                                                IsMetrics = false,
-
-                                            });
-                                        }
-                                    });
-
-                                    if (Promotion.FirstOrDefault(x => x.PromotionCode == "36_") != null)
-                                    {
-                                        OffersDetail _offersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == 36);
-                                        if (_offersDetail != null)
-                                            Promotion.FirstOrDefault(x => x.PromotionCode == "36_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
+                              }
+                              List<string> _countries = new List<string>();
+                              if (plan.ZoneIds.Count > 0)
+                              {
 
 
-                                    }
+                                  foreach (int Zones in plan.ZoneIds)
+                                  {
 
-                                    if (Promotion.FirstOrDefault(x => x.PromotionCode == "25_") != null)
-                                    {
-                                        OffersDetail _offersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == 25);
-                                        if (_offersDetail != null)
-                                            Promotion.FirstOrDefault(x => x.PromotionCode == "25_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
-                                    }
+                                      string _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                      _countries.Add(_CountryCodeISO3);
+                                  }
+                              }
 
 
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            Promotions = Promotion;
-            return Plans;
-        }
+                              plans.Add(new PreDefinedPlan()
+                              {
+                                  Name = plan.Name,
+                                  Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                  Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
+                                  Value = ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_INT || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_IN_ROM || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_FLEXI) ? plan.InitialValue : string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
+                                  PlanID = (int)plan.Id,
+                                  ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
+                                  Validity = plan.DurationInDays,
+                                  Countries = _countries
+
+
+
+                              });
+
+
+                          }
+
+                          Promotion = new List<PackagePromotion>();
+
+                          if (service.PlanPrice.Promotions != null && service.PlanPrice.Promotions.Count > 0)
+                          {
+
+                              service.PlanPrice.Promotions.ForEach(p =>
+                              {
+                                  if (p.IsAllowed && p.PromotionDTO != null)
+                                  {
+                                      Promotion.Add(new PackagePromotion()
+                                      {
+                                          Type = p.PromotionDTO?.Type,
+                                          Value = p.PromotionDTO?.Value == null ? null : p.PromotionDTO.Value.Replace("_", "-"),
+                                          PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                          IsMetrics = p.FreePlan?.IsMetrics ?? false,
+                                          Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
+                                          ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
+                                      });
+                                  }
+                                  else if (p.IsAllowed && p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
+                                  {
+                                      Promotion.Add(new PackagePromotion()
+                                      {
+
+                                          Type = null,
+                                          Value = null,
+                                          PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                          IsMetrics = false,
+
+                                      });
+                                  }
+                              });
+
+                              if (Promotion.FirstOrDefault(x => x.PromotionCode == "36_") != null)
+                              {
+                                  OffersDetail _offersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == 36);
+                                  if (_offersDetail != null)
+                                      Promotion.FirstOrDefault(x => x.PromotionCode == "36_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
+
+
+                              }
+
+                              if (Promotion.FirstOrDefault(x => x.PromotionCode == "25_") != null)
+                              {
+                                  OffersDetail _offersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == 25);
+                                  if (_offersDetail != null)
+                                      Promotion.FirstOrDefault(x => x.PromotionCode == "25_").PromotionCode = _offersDetail.PromotionId + "_" + _offersDetail.PluginCode;
+                              }
+
+
+                          }
+
+
+
+
+
+                          lstPreDefinedBundle.Add(
+                          new PreDefinedBundleV3()
+                          {
+                              IsPopular = service.IsPopular,
+                              DiscountPercentage = service.PlanPrice.DiscountPercent,
+                              ID = service.Id,
+                              Name = service.PredefinedPlanNameEn,
+                              OriginalPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount),
+                              DiscountedPrice = service.PlanPrice.NetCost, //((service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) - service.PlanPrice.PromotionDiscountAmount),
+                              DiscountValue = service.PlanPrice.PromotionDiscountAmount,
+                              DiscountedPriceVATExc = service.PlanPrice.NetCostVATExc,
+                              OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
+                              VATPercentage = service.PlanPrice.VATPercentage,
+                              Plan = plans,
+                              Promotions = Promotion,
+                              PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
+                              PlanCode = service.PredefinedPlanNameEn,
+                              MonthlyNetCost = service.PlanPrice.MonthlyNetCost,
+                              MonthlyDiscountedPrice = service.PlanPrice.NetCost / service.PlanPrice.CommitmentPeriod,
+                              MonthlyDiscountedPriceVATIncl = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
+                              DiscountedPriceVATIncl = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
+                              PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
+                              PlanCardPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
+                              OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount)))
+                          });
+                      }
+                  }
+              }
+          }
+          _ProductCode = productCode;
+          return lstPreDefinedBundle;
+      }
 
         /// <summary>
         /// Convert Milli seconds To Minutes

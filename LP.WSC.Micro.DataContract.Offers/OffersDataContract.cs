@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Runtime.Serialization;
 using LP.WSC.Core.General;
+using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
 
 namespace LP.WSC.Micro.DataContract.Offers
 {
@@ -174,6 +175,8 @@ namespace LP.WSC.Micro.DataContract.Offers
         [DataMember]
         public string blueStrip2 { get; set; }
         [DataMember]
+        public string blueStrip3 { get; set; }
+        [DataMember]
         public string offerCategory { get; set; }
         [DataMember]
         public string categoryName { get; set; }
@@ -187,6 +190,10 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string planPriceDiscounted { get; set; }
         [DataMember]
         public string planPriceOriginal { get; set; }
+        [DataMember]
+        public decimal planPriceOriginalVATIncl { get; set; }
+        [DataMember]
+        public decimal planPriceDiscountedVATIncl { get; set; }
         [DataMember]
         public string bonusAllowanceDataSocialData { get; set; }
         [DataMember]
@@ -204,12 +211,13 @@ namespace LP.WSC.Micro.DataContract.Offers
         [DataMember]
         public string blueStripIconsUrl2 { get; set; }
         [DataMember]
+        public string blueStripIconsUrl3 { get; set; }
+        [DataMember]
         public string navigationId5 { get; set; }
         [DataMember]
         public string bannerFlag { get; set; }
         [DataMember]
-        public List<PreDefinedPlan> Plans { get; set; }
-
+        public List<PreDefinedBundleV3> PreDefinedBundle { set; get; }
         [DataMember]
         public List<PackagePromotion> Promotions { get; set; }
         
@@ -222,20 +230,8 @@ namespace LP.WSC.Micro.DataContract.Offers
         [DataMember]
         public string Name { get; set; }
         [DataMember]
-        public string Type { get; set; }
-        [DataMember]
-        public double Value { get; set; }
-        [DataMember]
-        public string Unit { get; set; }
-        [DataMember]
-        public int PlanID { get; set; }
-        [DataMember]
-        public string ChargingType { get; set; }
-        [DataMember]
-        public int Validity { get; set; }
+        public int ProductCode { set; get; }
 
-        [DataMember]
-        public List<string> Countries { get; set; }
     }
 
 
@@ -263,11 +259,7 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string msisdn { get; set; }
     }
 
-    public class SizeType
-    {
-        public string Type { set; get; }
-        public double Size { set; get; }
-    }
+
     public class ThirdPartyOffer
     {
         public string campaignName { get; set; }
@@ -303,6 +295,7 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string validityPlan { get; set; }
         public string blueStrip1 { get; set; }
         public string blueStrip2 { get; set; }
+        public string blueStrip3 { get; set; }
         public string remainingEffort { get; set; }
         public string categoryPriority { get; set; }
         public string categoryName { get; set; }
@@ -316,6 +309,7 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string planIdEventId { get; set; }
         public string blueStripIconsUrl1 { get; set; }
         public string blueStripIconsUrl2 { get; set; }
+        public string blueStripIconsUrl3 { get; set; }
         public string navigationId5 { get; set; }
         public string bannerFlag { get; set; }
         // Other properties as needed...

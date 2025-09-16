@@ -1814,7 +1814,7 @@ warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a p
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="ProAdID" Type="int" Nullable="false" />
           <Property Name="ParamKey" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="ParamValue" Type="nvarchar" MaxLength="100" />
+          <Property Name="ParamValue" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="ProAdsParams_Preprod">
           <Key>
@@ -8010,7 +8010,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="ProAdID" Type="Int32" Nullable="false" />
           <Property Name="ParamKey" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ParamValue" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ParamValue" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="PromotionalAds" Relationship="WSCModel.FK_ProAdsParams_PromotionalAds" FromRole="ProAdsParams" ToRole="PromotionalAds" />
         </EntityType>
         <EntityType Name="ProAdsParams_Preprod">
@@ -14273,6 +14273,67 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <EntityTypeMapping TypeName="WSCModel.IdentityProviders">
               <MappingFragment StoreEntitySet="IdentityProviders">
                 <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Booked_Numbers">
+            <EntityTypeMapping TypeName="WSCModel.Booked_Numbers">
+              <MappingFragment StoreEntitySet="Booked_Numbers">
+                <ScalarProperty Name="RetryActivationCount" ColumnName="RetryActivationCount" />
+                <ScalarProperty Name="MNPDetailsID" ColumnName="MNPDetailsID" />
+                <ScalarProperty Name="IsMainPlanShare" ColumnName="IsMainPlanShare" />
+                <ScalarProperty Name="Avatar" ColumnName="Avatar" />
+                <ScalarProperty Name="ActivationState" ColumnName="ActivationState" />
+                <ScalarProperty Name="SimReplacementId" ColumnName="SimReplacementId" />
+                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
+                <ScalarProperty Name="DeliveryRequestId" ColumnName="DeliveryRequestId" />
+                <ScalarProperty Name="MNPContactNumber" ColumnName="MNPContactNumber" />
+                <ScalarProperty Name="MNPStatusUpdateTime" ColumnName="MNPStatusUpdateTime" />
+                <ScalarProperty Name="MNPStatusID" ColumnName="MNPStatusID" />
+                <ScalarProperty Name="IsMNP" ColumnName="IsMNP" />
+                <ScalarProperty Name="IsDealerReg" ColumnName="IsDealerReg" />
+                <ScalarProperty Name="DeviceIdentifier" ColumnName="DeviceIdentifier" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="IsPrimary" ColumnName="IsPrimary" />
+                <ScalarProperty Name="CRMAccountID" ColumnName="CRMAccountID" />
+                <ScalarProperty Name="IsExtended" ColumnName="IsExtended" />
+                <ScalarProperty Name="PromotionID" ColumnName="PromotionID" />
+                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+                <ScalarProperty Name="MNPReferenceId" ColumnName="MNPReferenceId" />
+                <ScalarProperty Name="TagName" ColumnName="TagName" />
+                <ScalarProperty Name="PaymentStatus" ColumnName="PaymentStatus" />
+                <ScalarProperty Name="ExpectedSubscriptionType" ColumnName="ExpectedSubscriptionType" />
+                <ScalarProperty Name="TerminationTime" ColumnName="TerminationTime" />
+                <ScalarProperty Name="RedemptionChannel" ColumnName="RedemptionChannel" />
+                <ScalarProperty Name="RedeemBy" ColumnName="RedeemBy" />
+                <ScalarProperty Name="CancellationReason" ColumnName="CancellationReason" />
+                <ScalarProperty Name="CancellationUser" ColumnName="CancellationUser" />
+                <ScalarProperty Name="RedemptionTime" ColumnName="RedemptionTime" />
+                <ScalarProperty Name="CancelReservationTime" ColumnName="CancelReservationTime" />
+                <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
+                <ScalarProperty Name="UserIP" ColumnName="UserIP" />
+                <ScalarProperty Name="Province" ColumnName="Province" />
+                <ScalarProperty Name="Nationality" ColumnName="Nationality" />
+                <ScalarProperty Name="ExtendReservationTime" ColumnName="ExtendReservationTime" />
+                <ScalarProperty Name="CommitReservationTime" ColumnName="CommitReservationTime" />
+                <ScalarProperty Name="Language" ColumnName="Language" />
+                <ScalarProperty Name="BookingExpiryDate" ColumnName="BookingExpiryDate" />
+                <ScalarProperty Name="VanityLevelId" ColumnName="VanityLevelId" />
+                <ScalarProperty Name="NumberBookingCode" ColumnName="NumberBookingCode" />
+                <ScalarProperty Name="BookingStatus" ColumnName="BookingStatus" />
+                <ScalarProperty Name="ReservationTime" ColumnName="ReservationTime" />
+                <ScalarProperty Name="ReservationStatus" ColumnName="ReservationStatus" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="CurrentMSISDN" ColumnName="CurrentMSISDN" />
+                <ScalarProperty Name="IDType" ColumnName="IDType" />
+                <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Salutation" ColumnName="Salutation" />
+                <ScalarProperty Name="BookedNumber" ColumnName="BookedNumber" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

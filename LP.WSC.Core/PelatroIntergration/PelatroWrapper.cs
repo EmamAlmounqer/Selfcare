@@ -21,6 +21,8 @@ namespace LP.WSC.Core.PelatroIntergration
         private static bool EnableTestNumber = false;
         private static bool EnableLogs = false;
         private static string TestNumber = string.Empty;
+        private static string TimeOutValue = string.Empty;
+
 
         static PelatroWrapper()
         {
@@ -30,9 +32,10 @@ namespace LP.WSC.Core.PelatroIntergration
             EnableTestNumber = Convert.ToBoolean(ConfigurationManager.AppSettings["EnableTestNumber"] ?? "false");
             EnableLogs = Convert.ToBoolean(ConfigurationManager.AppSettings["EnableLogs"] ?? "false");
             TestNumber = ConfigurationManager.AppSettings["TestNumber"];
+            TimeOutValue = ConfigurationManager.AppSettings["TimeOutValue"] ?? "3000";
         }
 
-        public static IRestResponse GetMvivaInAppOffers(string MSISDN, string _offerCategory, string APPlanguage)
+        public static IRestResponse GetMvivaInAppOffers(string MSISDN, string _offerCategory, string APPlanguage, out int ResponseCode)
         {
 
             try
@@ -44,9 +47,10 @@ namespace LP.WSC.Core.PelatroIntergration
                 }
                 if (EnableTestNumber)
                     MSISDN = TestNumber;
-
+                ResponseCode = 0;
                 // 2. Prepare API request
                 var client = new RestClient(_MvivabaseUrl);
+                client.Timeout = Convert.ToInt32(TimeOutValue); // 30 seconds (in milliseconds)
                 var request = new RestRequest("Pelatro/MvivaInAppOffers", Method.POST);
                 request.AddHeader("Content-Type", "application/json");
                 request.AddJsonBody(new
@@ -61,24 +65,30 @@ namespace LP.WSC.Core.PelatroIntergration
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
                 // 3. Execute request
                 var response = client.Execute(request);
-
                 if (!response.IsSuccessful)
                 {
+                    ResponseCode = -1;
                     LP.WSC.Core.Logs.Logs.IntegrationError("MvivaInAppOffers", "ErrorCode: " + response.StatusCode + " message: " + response.ErrorMessage);
                     return null;
                 }
-                else if(EnableLogs)
+                if (EnableLogs)
                 {
                     LP.WSC.Core.Logs.Logs.IntegrationError("MvivaInAppOffers", response.Content);
                 }
                 return response;
             }
+            catch (TaskCanceledException ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("SC GetMvivaInAppOffers", "Exception: " + ex.InnerException + " message: " + ex.Message);
+                ResponseCode = -2;
+                return null;
+            }
             catch (Exception ex)
             {
                 LP.WSC.Core.Logs.Logs.IntegrationError("SC GetMvivaInAppOffers", "Exception: " + ex.InnerException + " message: " + ex.Message);
+                ResponseCode = -3;
                 return null;
             }
-
         }
 
         static string GetLanguageName(string code)

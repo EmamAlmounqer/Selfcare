@@ -20,13 +20,15 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
         #endregion
         [Route("PreDefined")]
         [HttpGet]
-        public GetPreDefinedBundlesByProductCodeV3Response PreDefined(string productCodes, string MSISDN, bool? isIncludePromotion = false, bool? IsEligibleForMviva = false, bool? iS5GPlan = false, string plugins = null)
+        public GetPreDefinedBundlesByProductCodeV3Response PreDefined(string productCodes, string MSISDN, bool? isIncludePromotion = false,bool? IsEligibleForMviva=false, bool? iS5GPlan = false, string plugins = null)
         {
             var param = new Dictionary<string, object>();
 
             param.Add("productCode", productCodes);
             param.Add("MSISDN", MSISDN);
             param.Add("IsEligibleForMviva", IsEligibleForMviva);
+            param.Add("plugins", plugins);
+  
             var outParam = new Dictionary<string, object>();
             GetPreDefinedBundlesByProductCodeV3Response getPreDefinedBundlesResponse = new GetPreDefinedBundlesByProductCodeV3Response();
             WebAPIResponse faildresponse;
@@ -90,8 +92,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
                 return getPreDefinedBundlesResponse;
             }
 
-            // }
         }
+
 
         [Route("UpsellingPlan")]
         [HttpGet]

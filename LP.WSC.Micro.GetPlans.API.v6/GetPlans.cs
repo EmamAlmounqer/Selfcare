@@ -2994,7 +2994,16 @@ namespace LP.WSC.Micro.GetPlans.API
                                         Services.Countries.Add(Countrie.CountryCodeISO3);
                                         PackCountries.Add(Countrie.CountryCodeISO3);
                                     }
-
+                                    if (Services.Countries.Contains("OMN"))
+                                    {
+                                        Services.Countries.Remove("OMN"); // Remove "OMN" from its current position
+                                        Services.Countries.Insert(0, "OMN"); // Insert "OMN" at the first position
+                                    }
+                                    if (PackCountries.Contains("OMN"))
+                                    {
+                                        PackCountries.Remove("OMN"); // Remove "OMN" from its current position
+                                        PackCountries.Insert(0, "OMN"); // Insert "OMN" at the first position
+                                    }
                                     foreach (var Zones in CountriesAndZonesDetails)
                                     {
                                         Services.Zones.Add(Zones.Zones.Select(x => x.Name).FirstOrDefault());

@@ -39,8 +39,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
         }
 
 
-
-        public GetPreDefinedBundlesByProductCodeV3Response GetPreDefinedBundlesByProductCode(string productCodes, string MSISDN, string plugins, bool IsEligibleForMviva)
+        public GetPreDefinedBundlesByProductCodeV3Response GetPreDefinedBundlesByProductCode(string productCodes, string MSISDN, string plugins,bool IsEligibleForMviva)
         {
             //List<int> zonesIds_int = zonesIds.ConvertAll(int.Parse);
             GetPreDefinedBundle GetPreDefinedBundleObj = new GetPreDefinedBundle();
@@ -62,6 +61,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
+
 
         public GetUpsellingPlanResponse Upselling(int productCodes, string MSISDN)
         {
@@ -111,7 +111,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                 oGetUpsellingPlanResponse.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return oGetUpsellingPlanResponse;
             }
-           
+
             oGetUpsellingPlanResponse.PreDefinedBundles = oGetPreDefinedBundle.PreDefinedByID(productCode, nRegId,MSISDN, SeviceIds, out responseCode);
             if (responseCode == "-1")
             {

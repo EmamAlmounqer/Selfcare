@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
         [APIResponse(-29, "General error.")]
         [HttpGet]
         [Route("Categories")]
-        public CategoryListResponse CategoryList(string msisdn)
+        public CategoryListResponse CategoryList(string msisdn, bool? IsEligibleForMviva = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -34,7 +34,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                 {
                     using (StoreFrontOperation frontOperation = new StoreFrontOperation())
                     {
-                        CategoryListResponse result = frontOperation.CategoryList(msisdn);
+                        CategoryListResponse result = frontOperation.CategoryList(msisdn, (bool)IsEligibleForMviva);
                         returnParam = result;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CategoryList");
@@ -97,7 +97,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
         [APIResponse(-29, "General error.")]
         [HttpGet]
         [Route("HomePageCards")]
-        public HomePageCardsResponse HomePageCards()
+        public HomePageCardsResponse HomePageCards(bool? IsEligibleForMviva = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -109,7 +109,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                 {
                     using (StoreFrontOperation frontOperation = new StoreFrontOperation())
                     {
-                        returnParam = frontOperation.HomePageCards();
+                        returnParam = frontOperation.HomePageCards((bool)IsEligibleForMviva);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "HomePageCards");
 
@@ -172,7 +172,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
         [APIResponse(-29, "General error.")]
         [HttpGet]
         [Route("ChangePlanCards")]
-        public ChangePlanCardsResponse ChangePlanCards(string msisdn)
+        public ChangePlanCardsResponse ChangePlanCards(string msisdn, bool? IsEligibleForMviva = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -184,7 +184,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                 {
                     using (StoreFrontOperation frontOperation = new StoreFrontOperation())
                     {
-                        returnParam = frontOperation.ChangePlanCards(msisdn);
+                        returnParam = frontOperation.ChangePlanCards(msisdn, (bool)IsEligibleForMviva);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ChangePlanCards");
 
@@ -247,7 +247,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
         [APIResponse(-29, "General error.")]
         [HttpGet]
         [Route("GetSubCategoryById")]
-        public LP.WSC.Micro.StoreFront.DataContract.GetSubCategoryByIdResponse GetSubCategoryById(int id, string msisdn)
+        public GetSubCategoryByIdResponse GetSubCategoryById(int id, string msisdn, bool? IsEligibleForMviva = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "subCategoryId", id } };
@@ -259,7 +259,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                 {
                     using (StoreFrontOperation frontOperation = new StoreFrontOperation())
                     {
-                        returnParam = frontOperation.GetSubCategoryById(id, msisdn);
+                        returnParam = frontOperation.GetSubCategoryById(id, msisdn, (bool)IsEligibleForMviva);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetSubCategoryById");
 
@@ -322,7 +322,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
         [APIResponse(-29, "General error.")]
         [HttpGet]
         [Route("PrepaidPlans")]
-        public PrepaidPlansExplorerResponse PrepaidPlans()
+        public PrepaidPlansExplorerResponse PrepaidPlans(bool? IsEligibleForMviva = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -334,7 +334,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                 {
                     using (StoreFrontOperation storefrontOperation = new StoreFrontOperation())
                     {
-                        returnParam = storefrontOperation.PrepaidPlanCards();
+                        returnParam = storefrontOperation.PrepaidPlanCards((bool)IsEligibleForMviva);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PrepaidPlansExplorer");
 
@@ -397,7 +397,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
         [APIResponse(-29, "General error.")]
         [HttpGet]
         [Route("PostpaidPlans")]
-        public PostpaidPlansExplorerResponse PostpaidPlans()
+        public PostpaidPlansExplorerResponse PostpaidPlans(bool? IsEligibleForMviva = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -409,7 +409,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                 {
                     using (StoreFrontOperation storefrontOperation = new StoreFrontOperation())
                     {
-                        returnParam = storefrontOperation.PostpaidPlanCards();
+                        returnParam = storefrontOperation.PostpaidPlanCards((bool)IsEligibleForMviva);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PostpaidPlansExplorer");
 

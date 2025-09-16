@@ -32,8 +32,12 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
         private int MNPRejected = (int)ReservationType.MNPRejected;
         private static string VATApplied = ConfigurationManager.AppSettings["VATApplied"];
         private string DoubleDataIDs = System.Configuration.ConfigurationManager.AppSettings["DoubleDataIDs"];
+        private bool _enableVatCalculation = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableVatCalculation"]);
+        private decimal _vatPercentage = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VatPercentage"]);
+        private List<int> _eligibleCodesForVAT = System.Configuration.ConfigurationManager.AppSettings["EligibleCodesForVAT"].ToIntegerList();
         bool VatCalculation = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableVatCalculation"]);
-        public CommitResult commitReservation(string bookingCode, out int responseCode)
+
+      public CommitResult commitReservation(string bookingCode, out int responseCode)
         {
             #region ----------- members ----------
             CommitResult commitResult = new CommitResult();
@@ -491,15 +495,14 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                                         voice_FLIXE = subscription.NotificationName;
                                     }
 
-
-
                                     totalamount = totalamount + subscription.CostVATExc;
 
                              
                                 }
                             }
 
-
+                            if (_enableVatCalculation && _eligibleCodesForVAT.Any(x => x == Convert.ToInt16(booked_numbers.ProductCode)))
+                                totalamount = totalamount + (totalamount * _vatPercentage);
                         }
                     }
                     catch { }
