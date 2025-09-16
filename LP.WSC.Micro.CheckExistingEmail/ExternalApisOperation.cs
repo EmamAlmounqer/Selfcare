@@ -1614,7 +1614,7 @@ namespace LP.WSC.Micro.ExternalApis
             payids = PaymentTransactionid.ToIntegerList();
             WSCEntities context = new WSCEntities();
             PaymentEntities db = new PaymentEntities();
-            List<DataAccess.PaymentTransaction> paymentT = db.PaymentTransactions.Where(x => payids.Contains(x.ID)).ToList();
+            List<DataAccess.PaymentTransaction> paymentT = db.PaymentTransaction.Where(x => payids.Contains(x.ID)).ToList();
             List<ServicePayment> userSerPayRecords = context.ServicePayment.Where(x => payids.Contains(x.PaymentTransactionId ?? 0)).ToList();
             foreach (int payid in payids)
             {

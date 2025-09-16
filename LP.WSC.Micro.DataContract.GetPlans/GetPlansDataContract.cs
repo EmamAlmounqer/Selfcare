@@ -710,6 +710,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string MVIVAofferEndDate { get; set; }
         [DataMember]
         public string MVIVAnavigationId5 { get; set; }
+
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
     }
 
 
@@ -923,7 +926,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember] public string Type { get; set; }
         [DataMember] public string Value { get; set; }
         [DataMember] public string PromotionCode { get; set; }
+        [DataMember] public bool IsMetrics { get; set; }
         [DataMember] public int ExtendedValidity { get; set; }
+        [DataMember] public int Validity { get; set; }
+        [DataMember] public decimal CustomerPromotionDurationCurrentCycle { get; set; }
     }
     [Serializable]
     [DataContract]
@@ -1411,6 +1417,11 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public string MVIVAnavigationId5 { get; set; }
+
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
+
+
     }
 
     [Serializable]

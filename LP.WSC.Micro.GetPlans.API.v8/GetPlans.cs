@@ -124,6 +124,7 @@ namespace LP.WSC.Micro.GetPlans.API.V8
         {
             PackDetailsResponse PackDetailsResponseObj = new PackDetailsResponse();
             string MVIVAOffersResponse = "";
+            List<PackagePromotion> Promotion = null;
 
             using (POPlanServices client = new POPlanServices())
             {
@@ -132,6 +133,7 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                     var mappingList = SRE_PromotionClass.Split(new[] { ',' }).Select(s => s.Split(new[] { '|' }));
                     ResultCode ResultCode;
                     ResultCode AvailableServiceResultCode;
+                    List<PromotionRequest> Promotions = new List<PromotionRequest>();
                     var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, 1, out ResultCode);
 
                     if (pluginId == 0)
@@ -185,6 +187,35 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                             {
                                 PackDetailsResponseObj.EligibleToAutoRenew = false;
                                 PackDetailsResponseObj.PausedRenewal = false;
+
+                                Promotion = new List<PackagePromotion>();
+
+                                if (PredefinedPlan.PlanPrice.Promotions != null && PredefinedPlan.PlanPrice.Promotions.Count > 0)
+                                {
+
+                                    PredefinedPlan.PlanPrice.Promotions.ForEach(p =>
+                                    {
+                                        if (p.IsAllowed && p.PromotionDTO != null)
+                                        {
+                                            Promotion.Add(new PackagePromotion()
+                                            {
+                                                Type = p.PromotionDTO?.Type,
+                                                Value = p.PromotionDTO?.Value == null ? null : p.PromotionDTO.Value.Replace("_", "-"),
+                                                PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                                IsMetrics = p.FreePlan?.IsMetrics ?? false,
+                                                Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
+                                                ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0,
+                                                CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0")
+                                            });
+                                        }
+
+                                    });
+
+                                    PackDetailsResponseObj.Promotions = Promotion;
+
+                                }
+
+
                             }
 
                             PackDetailsResponseObj.Services = new List<DataContract.GetPlans.Services>();

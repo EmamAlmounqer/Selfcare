@@ -750,7 +750,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         PromotionCode = p.PromotionId + "_" + p.PluginCode,
                                         IsMetrics = p.FreePlan?.IsMetrics ?? false,
                                         Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
-                                        ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
+                                        ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0,
+                                        CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0")
                                     });
                                 }
                                 else if (p.IsAllowed && p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
@@ -830,7 +831,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             //    PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             PlanCardPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
-                            OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount)))
+                            OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
+                            
 
 
                         });
@@ -952,7 +954,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                                                     Type = p.PromotionDTO.Type,
                                                                     Value = p.PromotionDTO.Value.Replace("_", "-"),
                                                                     PromotionCode = p.PromotionId + "_" + p.PluginCode,
-                                                                    IsMetrics = false
+                                                                    IsMetrics = false,
+                                                                    CustomerPromotionDurationCurrentCycle=Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x=>x.Type== "CustomerPromotionDurationCurrentCycle")?.Value?? "0")
 
                                                                 });
                                                             }
@@ -988,7 +991,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                                         PlanCardDiscountedPrice = BTLPredefinedPlanService.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * BTLPredefinedPlanService.PlanPrice.NetCost)),
                                                         //    PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                                                         PlanCardPrice = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount))),
-                                                        OriginalPriceVATIncl = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount)))
+                                                        OriginalPriceVATIncl = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount))),
+                                                      
+
                                                     };
 
 
