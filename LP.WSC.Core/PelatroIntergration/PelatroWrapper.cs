@@ -65,6 +65,7 @@ namespace LP.WSC.Core.PelatroIntergration
                 // 3. Execute request
                 var response = client.Execute(request);
 
+
                 if (!response.IsSuccessful)
                 {
                     ResponseCode = -1;

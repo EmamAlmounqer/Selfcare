@@ -639,6 +639,17 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string PromotionCode { set; get; }
     }
+    public class DiscountPromotionDTO
+    {
+        public string Type { get; set; }
+        public string Value { get; set; }  // JSON string
+    }
+
+    public class PromotionValue
+    {
+        public double DiscountAmount { get; set; }
+        public string Type { get; set; }
+    }
 
 
     [Serializable]
@@ -710,7 +721,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string MVIVAofferEndDate { get; set; }
         [DataMember]
         public string MVIVAnavigationId5 { get; set; }
-
         [DataMember]
         public List<PackagePromotion> Promotions { get; set; }
     }
@@ -1417,11 +1427,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public string MVIVAnavigationId5 { get; set; }
-
         [DataMember]
         public List<PackagePromotion> Promotions { get; set; }
-
-
     }
 
     [Serializable]

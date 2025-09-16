@@ -1803,7 +1803,6 @@ namespace LP.WSC.Micro.Offers.Api
             return lstPreDefinedBundle;
         }
 
-
         /// <summary>
         /// Convert Milli seconds To Minutes
         /// </summary>

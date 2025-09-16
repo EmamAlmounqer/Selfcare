@@ -1,4 +1,5 @@
-﻿using LP.WSC.Core.CRMIntegration;
+﻿using LP.Utilities;
+using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.PricingServices;
@@ -217,7 +218,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                     {
                         if (IsEligibleForMviva)
                         {
-                            var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage);
+                            int nReponseCode = 0;
+                            var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage, out nReponseCode);
                             if (mVivaOffersReponse == null)
                                 MVIVAOffersResponse = string.Empty;
                             else
@@ -543,12 +545,16 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                 AddFreeservices(PromoService.FirstOrDefault(), Promo, AvailableService, pack);
                                             }
                                         }
+                                        if (Promo.FreePlan.Type == "PercentDiscount")
+                                        {
+                                            pack.AutoRenewDiscountPercentage = Promo.FreePlan.DiscountAmount;
+                                        }
                                     }
                                     if (Promo.PluginCode == SmartBundlePluginCode && Promo.PromotionDTO != null)
                                     {
                                         pack.AutoRenewDiscountPercentage = decimal.Parse(Promo.PromotionDTO.Value);
-
                                     }
+
                                 }
                             }
                             if (PredefinedPlan.PlanPrice != null && PredefinedPlan.PlanPrice.IsSmartBundle)
@@ -604,11 +610,6 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 string FilterResponse = FilterMVIVAOffers(MVIVAOffersResponse, Ids);
                                 AddCVMBonuses(FilterResponse, pack);
                             }
-
-
-
-
-
                             Promotion = new List<PackagePromotion>();
 
                             if (PredefinedPlan.PlanPrice.Promotions != null && PredefinedPlan.PlanPrice.Promotions.Count > 0)
@@ -635,9 +636,6 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 pack.Promotions = Promotion;
 
                             }
-
-
-
                             AvailablePacks.Add(pack);
                         }
                     }
@@ -784,8 +782,15 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 }
 
                                 var SmartBundle = packagePriceTables.FirstOrDefault(x => x.ServiceIds.Contains(availableService.Id));
+                                var CVMDiscountPromotion = client.GetPackagePrice(new SubscribeRequest { ServiceIds = new List<int>() { availableService.Id }, CustomerInfo = new SRECustomerInfo { MSISDN = MSISDN, ProductCode = productCodes } }, true, out resultCode);
+                                if (CVMDiscountPromotion != null && CVMDiscountPromotion.Promotions != null && CVMDiscountPromotion.Promotions.Count > 0)
+                                {
+                                    var DiscountPromotion = CVMDiscountPromotion.Promotions.FirstOrDefault(x => x.FreePlan?.Type == "PercentDiscount");
+                                    if(DiscountPromotion != null && DiscountPromotion.FreePlan != null)
+                                    pack.AutoRenewDiscountPercentage = DiscountPromotion.FreePlan?.DiscountAmount ?? 0;
+                                }
 
-                                //---------------------------------------------------------------------------------------------------------------------------------
+                                //-------------------------s--------------------------------------------------------------------------------------------------------
                                 // pack.Services.Add(services);
                                 //pack.PausedRenewal = true;
                                 pack.ID = availableService.Id.ToString();

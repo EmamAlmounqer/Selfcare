@@ -224,7 +224,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
         /// <param name="responseCode"></param>
         /// <returns></returns>
         public GetPreDefinedBundlesByProductCodeV3 GetPreDefinedBundlesByProductCode(int productCode, int regId, string MSISDN, string plugins,bool IsEligibleForMviva, out string responseCode1)
-
         {
             Booked_Numbers NumberDetails = null;
             int Channel = 1;
@@ -849,7 +848,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     }
 
                     //Add hidden BTL plan for eligible customers
-
                     if (plugins != null)
                     {
                         List<PluginInfo> Listofplugins = plugins.Split(new[] { "||" }, StringSplitOptions.RemoveEmptyEntries)
@@ -995,13 +993,15 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                                         //    PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                                                         PlanCardPrice = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount))),
                                                         OriginalPriceVATIncl = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount)))
-                                                    };
-                                                        OriginalPriceVATIncl = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount))),
-                                                                                                          };
+                                                   
+                                                                });
+                                                            }
+                                                        });
 
+                                                    }
+                                               
                                                     getPreDefinedBundlesResponse.PreDefinedBundle.Add(oPreDefinedBundleV3);
                                                 }
-
 
                                                 }
 
@@ -1012,7 +1012,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                                     }
 
-
                                 }
                             }
 
@@ -1021,8 +1020,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                     getPreDefinedBundlesResponse.ProductCode = productCode;
                 }
-
-
 
                 return getPreDefinedBundlesResponse;
             }
