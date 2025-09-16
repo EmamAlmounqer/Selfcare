@@ -24,6 +24,7 @@ using System.ServiceModel.Channels;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web;
+using System.Web.Http.Filters;
 
 
 namespace LP.WSC.Micro.GetPlans.API.V7
@@ -184,6 +185,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             List<Core.POPlanServices.PlanPrice> packagePriceTables = new List<Core.POPlanServices.PlanPrice>();
             var mappingList = SRE_PromotionClass.Split(new[] { ',' }).Select(s => s.Split(new[] { '|' }));
             string MVIVAOffersResponse = "";
+            List<PromotionRequest> Promotions = new List<PromotionRequest>();
+            List<PackagePromotion> Promotion = null;
             string APPlanguage = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
             responseCode = "0";
 
@@ -465,7 +468,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
                                 services.TimeSegment = Service.TimeSegment.ToString();
-                                pack.Services.Add(services);
+                                //    pack.Services.Add(services);
                                 var freePlan = AvailableService.FirstOrDefault(x => x.Promotions != null && x.Id == Convert.ToInt16(Service.Id));
                                 if (freePlan != null)
                                 {
@@ -601,6 +604,40 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 string FilterResponse = FilterMVIVAOffers(MVIVAOffersResponse, Ids);
                                 AddCVMBonuses(FilterResponse, pack);
                             }
+
+
+
+
+
+                            Promotion = new List<PackagePromotion>();
+
+                            if (PredefinedPlan.PlanPrice.Promotions != null && PredefinedPlan.PlanPrice.Promotions.Count > 0)
+                            {
+
+                                PredefinedPlan.PlanPrice.Promotions.ForEach(p =>
+                                {
+                                    if (p.IsAllowed && p.PromotionDTO != null)
+                                    {
+                                        Promotion.Add(new PackagePromotion()
+                                        {
+                                            Type = p.PromotionDTO?.Type,
+                                            Value = p.PromotionDTO?.Value == null ? null : p.PromotionDTO.Value.Replace("_", "-"),
+                                            PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                            IsMetrics = p.FreePlan?.IsMetrics ?? false,
+                                            Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
+                                            ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0,
+                                            CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0")
+                                        });
+                                    }
+
+                                });
+
+                                pack.Promotions = Promotion;
+
+                            }
+
+
+
                             AvailablePacks.Add(pack);
                         }
                     }
@@ -2830,7 +2867,9 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                     if (!string.IsNullOrEmpty(MSISDN))
                     {
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                        AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId), IncludeDisabledServices = true }, out resultCode);
+                        Dictionary<string, string> filters = new Dictionary<string, string>();
+                        filters.Add("IncludeNextServices", "true");
+                        AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId), IncludeDisabledServices = true, Filters = filters }, out resultCode);
                         responseCode = resultCode.ErrorCode;
                     }
                     else

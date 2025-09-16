@@ -1114,7 +1114,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                         IsDefaultSubscription = true,
                                         Language = language,
                                         KitID = userIMSI ?? null,
-                                        //AbsherToken=NewAbsherToken,
+                                        AbsherToken=NewAbsherToken,
                                         MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn
                                         {
                                             ContactNumber = UserCommitNumber.MNPContactNumber,
@@ -2889,7 +2889,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     IsDefaultSubscription = true,
                     Language = language,
                     KitID = userIMSI ?? null,
-                   // AbsherToken = NewAbsherToken,
+                    AbsherToken = NewAbsherToken,
                     MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn
                     {
                         ContactNumber = UserCommitNumber.MNPContactNumber,

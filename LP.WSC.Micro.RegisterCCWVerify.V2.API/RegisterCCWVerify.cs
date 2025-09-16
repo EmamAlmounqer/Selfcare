@@ -1901,10 +1901,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                                     //Registration user = db.Registration.FirstOrDefault(p => p.ID == (int)paymenttransaction.RegId);
                                     Booked_Numbers bookednumber = user.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3 || x.ReservationStatus == 10 || x.ReservationStatus == 15));
                                     UserSelectedPlan userselectedplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == servicePayment.RegId);
-                                    using (PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs())
-                                    {
+                                   
                                         decimal SpendLimit = Convert.ToDecimal(DefaultSpendLimit);
-                                        paymentgateway.UpdateCardLimit(cardid.ID, Convert.ToDecimal(SpendLimit), Core.wsPaymentGateWay.eSetLimitPeriod.MONTHLY);
+                                    pay.UpdateCardLimit(cardid.ID, Convert.ToDecimal(SpendLimit), Core.wsPaymentGateWay.eSetLimitPeriod.MONTHLY);
                                         if (oldCreditCard == null)
                                         {
                                             db.ChangeSpendingLimitLog.Add(new ChangeSpendingLimitLog() { CardId = cardid.ID, DateTime = DateTime.Now, RegId = Convert.ToInt32(paymenttransaction.RegId), OldSpendLimit = 0, NewSpendLimit = Convert.ToDecimal(SpendLimit) });
@@ -1912,7 +1911,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                                         }
                                         if (oldCreditCard != null)
                                         {
-                                            paymentgateway.ReplaceCreditCard(oldCreditCard.CreditID, cardid.ID);
+                                        pay.ReplaceCreditCard(oldCreditCard.CreditID, cardid.ID);
                                             if (userselectedplan != null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.KNetOnboarding || servicePayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding || servicePayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard))
                                             {
                                                 if (userselectedplan.IsPlanPaid == false)
@@ -1978,7 +1977,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                                             CCRegistrationSacleCompletion(servicePayment, user.ChannelID.ToUpper());
 
                                         }
-                                    }
+                                    
 
                                     //new chnage for svaed creditcard 
                                     if (IsSavedCardId == false && (servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCC || servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || servicePayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard))
@@ -1994,7 +1993,16 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                                     Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "Card_No" + " " + cardid.CARDNO, customerjourneystatus = customerjourneystatus_CCregistration, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
                                     Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "CreditCard", customerjourneystatus = customerjourneystatus_PaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
                                     Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "Amount paid" + servicePayment.Amount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+                                    if(servicePayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding || servicePayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard)
+                                    {
+                                        var parameterList = new List<EventParam>();
+                                        var ContactNumber = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == paymenttransaction.RegId)?.ContactNumber;
 
+                                        parameterList.Add(new EventParam() { Name = "ContactNumber", Value = ContactNumber??"" });
+                                        parameterList.Add(new EventParam() { Name = "Amount", Value = servicePayment.Amount.ToString() });
+                                        NotificationEngine notification = new NotificationEngine();
+                                        notification.CallNotification("ConfirmRegistration/OnboardingPaymentAuthorize", bookednumber.Registration.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                                    }
 
                                     if (user != null)
                                     {

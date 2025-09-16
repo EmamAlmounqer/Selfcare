@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
 
 
-        public GetPreDefinedBundlesByProductCodeV3Response GetPreDefinedBundlesByProductCode(string productCodes, string MSISDN, List<PluginInfo> plugins)
+        public GetPreDefinedBundlesByProductCodeV3Response GetPreDefinedBundlesByProductCode(string productCodes, string MSISDN, string plugins, bool IsEligibleForMviva)
         {
             //List<int> zonesIds_int = zonesIds.ConvertAll(int.Parse);
             GetPreDefinedBundle GetPreDefinedBundleObj = new GetPreDefinedBundle();
@@ -51,7 +51,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             {
                 RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
-            Response.PreDefinedBundles = GetPreDefinedBundleObj.GetPreDefinedBundlesByProductCodeAsync(productCodes, RegId, MSISDN, plugins, out responseCode);
+            Response.PreDefinedBundles = GetPreDefinedBundleObj.GetPreDefinedBundlesByProductCodeAsync(productCodes, RegId, MSISDN, plugins, IsEligibleForMviva, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;

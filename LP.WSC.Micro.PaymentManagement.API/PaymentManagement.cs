@@ -1,20 +1,21 @@
-﻿using System;
+﻿using LP.Core.Utilities.Logging;
+using LP.WSC.Core.eNETIntegration;
+using LP.WSC.Core.General;
+using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
+using LP.WSC.Core.wsPaymentGateWay;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContract.PaymentManagement;
+using LP.WSC.Micro.RechargeAccountBalance;
+using LP.WSC.Micro.RegisterCCWVerify;
+using LP.WSC.NobillCommunicator;
+using LP.WSC.NobillCommunicator.NumberManagementCalls;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using LP.WSC.NobillCommunicator;
-using LP.WSC.NobillCommunicator.VMNobillAPIs;
-using LP.WSC.DataAccess;
-using LP.WSC.Micro.DataContract.PaymentManagement;
-using LP.WSC.Core.General;
-using LP.WSC.Core.SessionsManagement;
-using LP.WSC.Core.wsPaymentGateWay;
-using LP.Core.Utilities.Logging;
-using LP.WSC.Core.Utilites;
-using LP.WSC.Core.POPlanServices;
-using LP.WSC.Micro.RechargeAccountBalance;
-using LP.WSC.Micro.RegisterCCWVerify;
-using LP.WSC.Core.eNETIntegration;
 
 namespace LP.WSC.Micro.PaymentManagement.API
 {
@@ -322,6 +323,18 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         }
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment|| servicepayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPayment|| servicepayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)
                         {
+                            if(servicepayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)
+                            {
+                                Registration userRegistration = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId);
+                                parameterList = new List<EventParam>();
+
+                                parameterList.Add(new EventParam() { Name = "MSISDN", Value = servicepayment.MSISDN });
+                                parameterList.Add(new EventParam() { Name = "Amount", Value = servicepayment.Amount.ToString() });
+                                
+                                notification.CallNotification("ConfirmRegistration/OnboardingPaymentAuthorize", userRegistration.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                            }
+                                
+
                             servicepayment.IsConfirmed = true;
                             servicepayment.IsServiceDelivered = true;
                             List<OneTimeRechargeByCardLog> recharges = db.OneTimeRechargeByCardLog.Where(r => r.ServicePaymentId == servicepayment.ID).ToList();

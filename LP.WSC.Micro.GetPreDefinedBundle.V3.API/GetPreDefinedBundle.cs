@@ -1,8 +1,12 @@
-﻿using LP.WSC.Core.General;
+﻿using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.General;
+using LP.WSC.Core.PelatroIntergration;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -184,14 +188,14 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
 
 
-        public List<GetPreDefinedBundlesByProductCodeV3> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, string MSISDN, string pluginCode, int pluginId, out string responseCode)
+        public List<GetPreDefinedBundlesByProductCodeV3> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, string MSISDN, string plugins, bool IsEligibleForMviva, out string responseCode)
         {
             string responseCode1 = "000";
             List<GetPreDefinedBundlesByProductCodeV3> PreDefinedBundlesByProductCode = new List<GetPreDefinedBundlesByProductCodeV3>();
 
             foreach (var item in productCodes.Split(','))
             {
-                PreDefinedBundlesByProductCode.Add(GetPreDefinedBundlesByProductCode(int.Parse(item), regId, MSISDN, pluginCode, pluginId, out responseCode1));
+                PreDefinedBundlesByProductCode.Add(GetPreDefinedBundlesByProductCode(int.Parse(item), regId, MSISDN, plugins, IsEligibleForMviva, out responseCode1));
             }
             responseCode = responseCode1;
             return PreDefinedBundlesByProductCode;
@@ -214,11 +218,13 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
         /// <param name="MSISDN">optional</param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public GetPreDefinedBundlesByProductCodeV3 GetPreDefinedBundlesByProductCode(int productCode, int regId, string MSISDN, string pluginCode, int pluginId, out string responseCode1)
+        public GetPreDefinedBundlesByProductCodeV3 GetPreDefinedBundlesByProductCode(int productCode, int regId, string MSISDN, string plugins, bool IsEligibleForMviva, out string responseCode1)
         {
             Booked_Numbers NumberDetails = null;
             int Channel = 1;
             responseCode1 = "000";
+            string MVIVAOffersResponse = "";
+            string APPlanguage = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
             List<LP.WSC.Core.POPlanServices.PredefinedPlan> PredefinedPlanService = null;
             GetPreDefinedBundlesByProductCodeV3 getPreDefinedBundlesResponse = new GetPreDefinedBundlesByProductCodeV3();
             getPreDefinedBundlesResponse.PreDefinedBundle = new List<PreDefinedBundleV3>();
@@ -234,6 +240,14 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                     if (NumberDetails != null && NumberDetails.BookingStatus == 1)
                     {
+                        if (IsEligibleForMviva)
+                        {
+                            var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage);
+                            if (mVivaOffersReponse == null)
+                                MVIVAOffersResponse = string.Empty;
+                            else
+                                MVIVAOffersResponse = mVivaOffersReponse.Content;
+                        }
                         Channel = 4;
                     }
                     else
@@ -736,7 +750,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         PromotionCode = p.PromotionId + "_" + p.PluginCode,
                                         IsMetrics = p.FreePlan?.IsMetrics ?? false,
                                         Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
-                                        ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
+                                        ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0,
+                                        CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0")
                                     });
                                 }
                                 else if (p.IsAllowed && p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
@@ -779,8 +794,14 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                         }
 
+                        string Ids = string.Join(",", service.ServiceList.Select(x => x.Id).ToList());
 
-
+                        if (!string.IsNullOrEmpty(MVIVAOffersResponse))
+                        {
+                            PelatroWrapper oPelatroWrapper = new PelatroWrapper();
+                            string FilterResponse = oPelatroWrapper.FilterMVIVAOffers(MVIVAOffersResponse, Ids);
+                            AddCVMBonuses(FilterResponse, Promotion);
+                        }
 
 
                         getPreDefinedBundlesResponse.PreDefinedBundle.Add(
@@ -810,7 +831,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             //    PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             PlanCardPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
-                            OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount)))
+                            OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
+                            
 
 
                         });
@@ -821,157 +843,185 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     }
 
                     //Add hidden BTL plan for eligible customers 
-                    if (pluginId != 0)
+                    if (plugins != null)
                     {
 
-                        int[] Serviceid = new int[0];
+                        List<PluginInfo> Listofplugins = plugins.Split(new[] { "||" }, StringSplitOptions.RemoveEmptyEntries)
+                                                          .Select(x =>
+                                                          {
+                                                              var parts = x.Split(',');
+                                                              return new PluginInfo
+                                                              {
+                                                                  PluginId = int.Parse(parts[0].Trim()),
+                                                                  PluginCode = parts[1].Trim()
+                                                              };
+                                                          })
+                                                         .ToList();
 
-                        LP.WSC.Micro.GetPreDefinedBundle.V3.API.PromotionService.PromotionBenefit results = new LP.WSC.Micro.GetPreDefinedBundle.V3.API.PromotionService.PromotionBenefit();
-                        using (LP.WSC.Micro.GetPreDefinedBundle.V3.API.PromotionService.PromotionServiceClient promoClient = new LP.WSC.Micro.GetPreDefinedBundle.V3.API.PromotionService.PromotionServiceClient())
+                        foreach (var plugin in Listofplugins)
                         {
-                            results = promoClient.HasPromotion(productCode, pluginId, pluginCode, MSISDN, Serviceid, null);
+                            int[] Serviceid = new int[0];
 
-                            if (results != null && results.ExtraPromotionDetails != null)
+                            LP.WSC.Micro.GetPreDefinedBundle.V3.API.PromotionService.PromotionBenefit results = new LP.WSC.Micro.GetPreDefinedBundle.V3.API.PromotionService.PromotionBenefit();
+                            using (LP.WSC.Micro.GetPreDefinedBundle.V3.API.PromotionService.PromotionServiceClient promoClient = new LP.WSC.Micro.GetPreDefinedBundle.V3.API.PromotionService.PromotionServiceClient())
                             {
-                                LP.WSC.Micro.GetPreDefinedBundle.V3.API.PromotionService.PromotionDTO[] dTOs = results.ExtraPromotionDetails;
-                                if (dTOs.FirstOrDefault(x => x.Type == "AllowedPackages") != null)
+                                results = promoClient.HasPromotion(productCode, plugin.PluginId, plugin.PluginCode, MSISDN, Serviceid, null);
+
+                                if (results != null && results.ExtraPromotionDetails != null)
                                 {
-                                    string raw = dTOs.FirstOrDefault(x => x.Type == "AllowedPackages").Value;
-
-                                    List<int> serviceIds = new List<int>();
-
-                                    if (!string.IsNullOrWhiteSpace(raw))
+                                    LP.WSC.Micro.GetPreDefinedBundle.V3.API.PromotionService.PromotionDTO[] dTOs = results.ExtraPromotionDetails;
+                                    if (dTOs.FirstOrDefault(x => x.Type == "AllowedPackages") != null)
                                     {
-                                        // remove outer [ ] brackets
-                                        raw = raw.Trim();
+                                        string raw = dTOs.FirstOrDefault(x => x.Type == "AllowedPackages").Value;
 
-                                        // remove all [ ] so we only have numbers and commas
-                                        raw = raw.Replace("[", "").Replace("]", "");
+                                        List<int> serviceIds = new List<int>();
 
-                                        // split by comma and parse numbers
-                                        serviceIds = raw
-                                            .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
-                                            .Select(x => int.Parse(x.Trim()))
-                                            .ToList();
-                                    }
-
-                                    using (POPlanServices client = new POPlanServices())
-                                    {
-                                        if (serviceIds.Count > 0)
+                                        if (!string.IsNullOrWhiteSpace(raw))
                                         {
-                                            string Planserviceid = string.Join(",", serviceIds);
+                                            // remove outer [ ] brackets
+                                            raw = raw.Trim();
 
-                                            List<int> intPServicesID = Planserviceid.ToIntegerList();
+                                            // remove all [ ] so we only have numbers and commas
+                                            raw = raw.Replace("[", "").Replace("]", "");
 
-                                            LP.WSC.Core.POPlanServices.PredefinedPlan BTLPredefinedPlanService = null;
-                                            BTLPredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { MSISDN = MSISDN, ProductCode = client.GetProductCode(regId), ServiceIds = intPServicesID, PackageTypeID = 1, ChannelID = 99 }, out resultCode).FirstOrDefault();
+                                            // split by comma and parse numbers
+                                            serviceIds = raw
+                                                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                                                .Select(x => int.Parse(x.Trim()))
+                                                .ToList();
+                                        }
 
-
-                                            if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && BTLPredefinedPlanService != null)
+                                        using (POPlanServices client = new POPlanServices())
+                                        {
+                                            if (serviceIds.Count > 0)
                                             {
+                                                string Planserviceid = string.Join(",", serviceIds);
+
+                                                List<int> intPServicesID = Planserviceid.ToIntegerList();
+
+                                                LP.WSC.Core.POPlanServices.PredefinedPlan BTLPredefinedPlanService = null;
+                                                BTLPredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { MSISDN = MSISDN, ProductCode = client.GetProductCode(regId), ServiceIds = intPServicesID, PackageTypeID = 1, ChannelID = 99 }, out resultCode).FirstOrDefault();
 
 
-                                                plans = new List<PreDefinedPlan>();
-
-                                                foreach (Service plan in BTLPredefinedPlanService.ServiceList)
+                                                if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && BTLPredefinedPlanService != null)
                                                 {
-                                                    double orignalSize = 0;
-                                                    string orignalUnit = string.Empty;
-                                                    if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
+
+
+                                                    plans = new List<PreDefinedPlan>();
+
+                                                    foreach (Service plan in BTLPredefinedPlanService.ServiceList)
                                                     {
-                                                        orignalSize = GetSizeType(plan.InitialValue).Size;
-                                                        orignalUnit = GetSizeType(plan.InitialValue).Type;
-                                                    }
-                                                    if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
-                                                    {
-                                                        orignalSize = ConvertMillisecondsToMinutes(plan.InitialValue);
-
-                                                    }
-                                                    plans.Add(new PreDefinedPlan()
-                                                    {
-                                                        Name = plan.Name,
-                                                        Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
-                                                        Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
-                                                        Value = string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
-                                                        PlanID = (int)plan.Id,
-                                                        ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType)
-
-                                                    });
-
-
-                                                }
-
-
-
-                                                if (BTLPredefinedPlanService.PlanPrice.Promotions != null && BTLPredefinedPlanService.PlanPrice.Promotions.Count > 0)
-                                                {
-                                                    Promotion = new List<PackagePromotion>();
-                                                    BTLPredefinedPlanService.PlanPrice.Promotions.ForEach(p =>
-                                                    {
-                                                        if (p.PromotionDTO != null)
+                                                        double orignalSize = 0;
+                                                        string orignalUnit = string.Empty;
+                                                        if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
                                                         {
-                                                            Promotion.Add(new PackagePromotion()
-                                                            {
-
-                                                                Type = p.PromotionDTO.Type,
-                                                                Value = p.PromotionDTO.Value.Replace("_", "-"),
-                                                                PromotionCode = p.PromotionId + "_" + p.PluginCode,
-                                                                IsMetrics = false
-
-                                                            });
+                                                            orignalSize = GetSizeType(plan.InitialValue).Size;
+                                                            orignalUnit = GetSizeType(plan.InitialValue).Type;
                                                         }
-                                                    });
+                                                        if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                                                        {
+                                                            orignalSize = ConvertMillisecondsToMinutes(plan.InitialValue);
+
+                                                        }
+                                                        plans.Add(new PreDefinedPlan()
+                                                        {
+                                                            Name = plan.Name,
+                                                            Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                                            Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
+                                                            Value = string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
+                                                            PlanID = (int)plan.Id,
+                                                            ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
+                                                            Validity = plan.DurationInDays,
+
+
+                                                        });
+
+
+                                                    }
+
+
+
+                                                    if (BTLPredefinedPlanService.PlanPrice.Promotions != null && BTLPredefinedPlanService.PlanPrice.Promotions.Count > 0)
+                                                    {
+                                                        Promotion = new List<PackagePromotion>();
+                                                        BTLPredefinedPlanService.PlanPrice.Promotions.ForEach(p =>
+                                                        {
+                                                            if (p.PromotionDTO != null)
+                                                            {
+                                                                Promotion.Add(new PackagePromotion()
+                                                                {
+
+                                                                    Type = p.PromotionDTO.Type,
+                                                                    Value = p.PromotionDTO.Value.Replace("_", "-"),
+                                                                    PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                                                    IsMetrics = false,
+                                                                    CustomerPromotionDurationCurrentCycle=Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x=>x.Type== "CustomerPromotionDurationCurrentCycle")?.Value?? "0")
+
+                                                                });
+                                                            }
+                                                        });
+
+                                                    }
+
+
+
+                                                    PreDefinedBundleV3 oPreDefinedBundleV3 = new PreDefinedBundleV3()
+                                                    {
+                                                        IsPopular = BTLPredefinedPlanService.IsPopular,
+                                                        DiscountedPrice = BTLPredefinedPlanService.PlanPrice.NetCost,
+                                                        DiscountPercentage = BTLPredefinedPlanService.PlanPrice.DiscountPercent,
+                                                        ID = BTLPredefinedPlanService.Id,
+                                                        Name = BTLPredefinedPlanService.PredefinedPlanNameEn,
+
+                                                        OriginalPrice = BTLPredefinedPlanService.PlanPrice.TotalCost,
+                                                        DiscountValue = BTLPredefinedPlanService.PlanPrice.DiscountAmount,
+                                                        DiscountedPriceVATExc = BTLPredefinedPlanService.PlanPrice.NetCostVATExc,
+                                                        OriginalPriceVATExc = BTLPredefinedPlanService.PlanPrice.TotalCostVATExc,
+                                                        VATPercentage = BTLPredefinedPlanService.PlanPrice.VATPercentage,
+                                                        Plan = plans,
+                                                        Promotions = Promotion,
+                                                        PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
+                                                        PlanCode = BTLPredefinedPlanService.PredefinedPlanNameEn,
+
+                                                        MonthlyNetCost = BTLPredefinedPlanService.PlanPrice.MonthlyNetCost,
+                                                        MonthlyDiscountedPrice = BTLPredefinedPlanService.PlanPrice.NetCost / BTLPredefinedPlanService.PlanPrice.CommitmentPeriod,
+                                                        simType = _simType,
+                                                        MonthlyDiscountedPriceVATIncl = BTLPredefinedPlanService.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * BTLPredefinedPlanService.PlanPrice.NetCost)),
+                                                        DiscountedPriceVATIncl = BTLPredefinedPlanService.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * BTLPredefinedPlanService.PlanPrice.NetCost)),
+                                                        PlanCardDiscountedPrice = BTLPredefinedPlanService.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * BTLPredefinedPlanService.PlanPrice.NetCost)),
+                                                        //    PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
+                                                        PlanCardPrice = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount))),
+                                                        OriginalPriceVATIncl = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount))),
+                                                      
+
+                                                    };
+
+
+                                                    getPreDefinedBundlesResponse.PreDefinedBundle.Add(oPreDefinedBundleV3);
+
+
+
 
                                                 }
-
-
-
-                                                PreDefinedBundleV3 oPreDefinedBundleV3 = new PreDefinedBundleV3()
-                                                {
-                                                    IsPopular = BTLPredefinedPlanService.IsPopular,
-                                                    DiscountedPrice = BTLPredefinedPlanService.PlanPrice.NetCost,
-                                                    DiscountPercentage = BTLPredefinedPlanService.PlanPrice.DiscountPercent,
-                                                    ID = BTLPredefinedPlanService.Id,
-                                                    Name = BTLPredefinedPlanService.PredefinedPlanNameEn,
-
-                                                    OriginalPrice = BTLPredefinedPlanService.PlanPrice.TotalCost,
-                                                    DiscountValue = BTLPredefinedPlanService.PlanPrice.DiscountAmount,
-                                                    DiscountedPriceVATExc = BTLPredefinedPlanService.PlanPrice.NetCostVATExc,
-                                                    OriginalPriceVATExc = BTLPredefinedPlanService.PlanPrice.TotalCostVATExc,
-                                                    VATPercentage = BTLPredefinedPlanService.PlanPrice.VATPercentage,
-                                                    Plan = plans,
-                                                    Promotions = Promotion,
-                                                    PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
-                                                    PlanCode = BTLPredefinedPlanService.PredefinedPlanNameEn
-                                                };
-
-
-                                                getPreDefinedBundlesResponse.PreDefinedBundle.Add(oPreDefinedBundleV3);
-
-
-
 
                                             }
 
-                                        }
 
+                                        }
 
                                     }
 
+
                                 }
-
-
                             }
+
                         }
                     }
 
                     getPreDefinedBundlesResponse.ProductCode = productCode;
                 }
 
-                //if(AllowPlanCodeChange && MSISDN == null)
-                //{
-                //    getPreDefinedBundlesResponse.PreDefinedBundle.ForEach(x => x.PlanCode = x.PlanCode + _PlanCode);
-                //}
+
 
                 return getPreDefinedBundlesResponse;
             }
@@ -1215,6 +1265,116 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                 }
                 return ListOfPreDefinedBundleV3;
+            }
+        }
+
+        public static PackagePromotion FromBonusItem(string json)
+        {
+            var Service = new PackagePromotion
+            {
+                Type = "FreePlan",
+                Value = json.Replace("_", "-"),
+                PromotionCode = "",
+                IsMetrics = false,
+            };
+            return Service;
+        }
+
+        private static decimal ParseValidityToDays(string validity)
+        {
+            decimal days;
+            if (string.IsNullOrEmpty(validity))
+                return 0;
+
+            var match = System.Text.RegularExpressions.Regex.Match(
+                validity,
+                @"(\d+)\s*(?:day|days)",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+            return match.Success && decimal.TryParse(match.Groups[1].Value, out days)
+                ? days
+                : 0;
+        }
+
+        private static void ProcessBonusJson(string json, List<PackagePromotion> servicesList)
+        {
+            if (string.IsNullOrWhiteSpace(json)) return;
+            json = json.Replace('“', '"').Replace('”', '"');
+            try
+            {
+                if (json.Trim().StartsWith("["))
+                {
+                    var bonuses = JsonConvert.DeserializeObject<List<BonusItem>>(json);
+                    foreach (var bonus in bonuses)
+                    {
+                        servicesList.Add(FromBonusItem(json));
+                    }
+                }
+                else
+                {
+                    var bonus = JsonConvert.DeserializeObject<BonusItem>(json);
+                    servicesList.Add(FromBonusItem(json));
+                }
+            }
+            catch (Exception ex)
+            {
+
+            }
+        }
+
+        public void AddCVMBonuses(string MVIVAOffersResponse, List<PackagePromotion> lstPackagePromotion)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(MVIVAOffersResponse))
+                {
+                    var root = JsonConvert.DeserializeObject<RootObject>(MVIVAOffersResponse);
+
+                    var allServices = new List<PackagePromotion>();
+                    string blueStrip = "";
+                    string blueStrip2 = "";
+                    string blueStripIconsUrl1 = "";
+                    string blueStripIconsUrl2 = "";
+                    string offerStartDate = root.mVivaOffers.offers.FirstOrDefault()?.offerStartDate ?? "";
+                    string offerEndDate = root.mVivaOffers.offers.FirstOrDefault()?.offerEndDate ?? "";
+                    string navigationId5 = "";
+                    foreach (var offer in root.mVivaOffers.offers)
+                    {
+                        if (offer.channels?.primaryMessage?.Count == 0) continue;
+
+                        var message = offer.channels.primaryMessage[0].message;
+                        blueStrip = message.blueStrip1;
+                        blueStrip2 = message.blueStrip2;
+                        blueStripIconsUrl1 = message.blueStripIconsUrl1;
+                        blueStripIconsUrl2 = message.blueStripIconsUrl2;
+                        navigationId5 = message.navigationId5;
+                        // Process bonusContentDescription
+                        ProcessBonusJson(message.bonusContentDescription, allServices);
+
+                        // Process bonusAllowanceDataSocialData
+                        ProcessBonusJson(message.bonusAllowanceDataSocialData, allServices);
+
+                        // Process bonusAllowanceMin
+                        ProcessBonusJson(message.bonusAllowanceMin, allServices);
+
+                        ProcessBonusJson(message.bonusAllowanceDiscount, allServices);
+
+                    }
+                    if (allServices.Count > 0)
+                        lstPackagePromotion.AddRange(allServices);
+
+                    //PackDetailsResponseObj.MVIVAblueStrip = blueStrip ?? "";
+                    //PackDetailsResponseObj.MVIVAblueStrip2 = blueStrip2 ?? "";
+                    //PackDetailsResponseObj.MVIVAblueStripIconsUrl1 = blueStripIconsUrl1 ?? "";
+                    //PackDetailsResponseObj.MVIVAblueStripIconsUrl2 = blueStripIconsUrl2 ?? "";
+                    //PackDetailsResponseObj.MVIVAofferStartDate = offerStartDate;
+                    //PackDetailsResponseObj.MVIVAofferEndDate = offerEndDate;
+                    //PackDetailsResponseObj.MVIVAnavigationId5 = navigationId5 ?? "";
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("AddCVMBonuses", "Error: " + ex.Message);
             }
         }
 

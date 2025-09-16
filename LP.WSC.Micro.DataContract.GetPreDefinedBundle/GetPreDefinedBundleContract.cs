@@ -157,6 +157,8 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember]
         public decimal OriginalPriceVATIncl { get; set; }
 
+        
+
 
     }
 
@@ -171,6 +173,8 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember] public bool IsMetrics { get; set; }
         [DataMember] public int ExtendedValidity { get; set; }
         [DataMember] public int Validity { get; set; }
+        [DataMember] public decimal CustomerPromotionDurationCurrentCycle { get; set; }
+      
 
     }
 

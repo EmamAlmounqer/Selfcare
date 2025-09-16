@@ -996,7 +996,7 @@ namespace LP.WSC.Micro.Activation.API
                                                 IsDefaultSubscription = true,
                                                 Language = language,
                                                 KitID = userIMSI ?? null,
-                                                //AbsherToken = NewAbsherToken,
+                                                AbsherToken = NewAbsherToken,
                                                 MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn
                                                 {
                                                     ContactNumber = UserCommitNumber.MNPContactNumber,
@@ -1613,7 +1613,7 @@ namespace LP.WSC.Micro.Activation.API
 
                                         absherToken = CheckIdentity.AbsherToken;
 
-                                       /* Task.Run(() =>*/ ActivationServiceClient(UserRegistrationDetails, customerEligibililtyDetails, UserCommitNumber, absherToken, CheckIdentity.transactionId, isESIM, userIMSI, regId, PAYID)/*)*/;
+                                        Task.Run(() => ActivationServiceClient(UserRegistrationDetails, customerEligibililtyDetails, UserCommitNumber, absherToken, CheckIdentity.transactionId, isESIM, userIMSI, regId, PAYID));
                                         requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
                                         if (UserCommitNumber.IsMNP)
@@ -1722,7 +1722,7 @@ namespace LP.WSC.Micro.Activation.API
                         IsDefaultSubscription = true,
                         Language = language,
                         KitID = userIMSI ?? null,
-                        //AbsherToken = NewAbsherToken,
+                        AbsherToken = NewAbsherToken,
                         MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn
                         {
                             ContactNumber = UserCommitNumber.MNPContactNumber,

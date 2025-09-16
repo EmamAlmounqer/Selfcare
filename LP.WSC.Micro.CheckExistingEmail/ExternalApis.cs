@@ -2042,11 +2042,36 @@ namespace LP.WSC.Micro.ExternalApis
                             UpdateAuthorizeRequest.Device = null;
                             UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                             UpdateAuthorizeRequest.IsSuccess = true;
+                            var parameterList = new List<EventParam>();
 
+                            parameterList.Add(new EventParam() { Name = "MSISDN", Value = number.BookedNumber });
+                            parameterList.Add(new EventParam() { Name = "Amount", Value = AuthPayment.Amount.ToString() });
+                            if (postpaidproducts.Contains(number.ProductCode))
+                            {
+                                parameterList.Add(new EventParam() { Name = "Product", Value = "Postpaid" });
+                            }
+                            else
+                            {
+                                parameterList.Add(new EventParam() { Name = "Product", Value = "Prepaid" });
+                            }
 
+                            if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                            {
+                                if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                {
+                                    subscriptionType = NotificationBrandFriendi;
+                                }
+                                else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                {
+                                    subscriptionType = NotificationBrandVirgin;
+                                }
+
+                            }
+                            
                             UpdateAuthorizeResponse = paymentGateWayAPIs.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
                             if (UpdateAuthorizeResponse.response.IsSuccess)
                             {
+                                parameterList.Add(new EventParam() { Name = "PaymentCapture", Value = "Success" });
                                 var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.SuccessMessage);
                                 var servicePayment = new ServicePayment
                                 {
@@ -2069,6 +2094,7 @@ namespace LP.WSC.Micro.ExternalApis
                             }
                             else
                             {
+                                parameterList.Add(new EventParam() { Name = "PaymentCapture", Value = "Failure" });
                                 var PaymentStatus = paymentGateWayAPIs.CheckPaymentStatusV3((int)AuthPayment.PaymentTransactionId);
                                 var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.ErrorMessage);
                                 var servicePayment = new ServicePayment
@@ -2089,6 +2115,9 @@ namespace LP.WSC.Micro.ExternalApis
 
                                 //-------------------------------chargeAuthorizedAmount
                             }
+                            NotificationEngine notification = new NotificationEngine();
+                            notification.CallNotification("Redeemnumber/OnboardingPaymentCapture", number.Registration.Email, new PostEventData() { EventParam = parameterList }, "8", subscriptionType).GetAwaiter().GetResult();
+
                         }
                     }
                     catch

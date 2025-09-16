@@ -139,10 +139,6 @@
       <Project>{088e8ed4-502b-43cb-90f5-1735258243d3}</Project>
       <Name>LP.WSC.Micro.DataContract.Extras</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.Extras\LP.WSC.Micro.Extras.API.csproj">
-      <Project>{b6d17344-86b0-4142-8328-396c661518d8}</Project>
-      <Name>LP.WSC.Micro.Extras.API</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
