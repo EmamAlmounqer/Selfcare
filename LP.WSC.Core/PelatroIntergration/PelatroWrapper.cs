@@ -23,7 +23,6 @@ namespace LP.WSC.Core.PelatroIntergration
         private static string TestNumber = string.Empty;
         private static string TimeOutValue = string.Empty;
 
-
         static PelatroWrapper()
         {
             _MvivabaseUrl = ConfigurationManager.AppSettings["MvivabaseUrl"];
@@ -65,6 +64,7 @@ namespace LP.WSC.Core.PelatroIntergration
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
                 // 3. Execute request
                 var response = client.Execute(request);
+
                 if (!response.IsSuccessful)
                 {
                     ResponseCode = -1;
@@ -173,5 +173,6 @@ namespace LP.WSC.Core.PelatroIntergration
                 return "";
             }
         }
+
     }
 }

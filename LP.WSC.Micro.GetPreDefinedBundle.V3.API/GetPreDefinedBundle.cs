@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
 using LP.WSC.Core.PelatroIntergration;
 using LP.WSC.Core.POPlanServices;
@@ -191,7 +191,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             return string.Empty;
         }
 
-        public List<GetPreDefinedBundlesByProductCodeV3> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, string MSISDN, string plugins, bool IsEligibleForMviva, out string responseCode)
+        public List<GetPreDefinedBundlesByProductCodeV3> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, string MSISDN, string plugins,bool IsEligibleForMviva, out string responseCode)
         {
             string responseCode1 = "000";
             List<GetPreDefinedBundlesByProductCodeV3> PreDefinedBundlesByProductCode = new List<GetPreDefinedBundlesByProductCodeV3>();
@@ -852,7 +852,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                     if (plugins != null)
                     {
-
                         List<PluginInfo> Listofplugins = plugins.Split(new[] { "||" }, StringSplitOptions.RemoveEmptyEntries)
                                                           .Select(x =>
                                                           {
@@ -957,12 +956,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                                             {
                                                                 Promotion.Add(new PackagePromotion()
                                                                 {
-
                                                                     Type = p.PromotionDTO.Type,
                                                                     Value = p.PromotionDTO.Value.Replace("_", "-"),
                                                                     PromotionCode = p.PromotionId + "_" + p.PluginCode,
                                                                     IsMetrics = false
-                                                                    CustomerPromotionDurationCurrentCycle=Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x=>x.Type== "CustomerPromotionDurationCurrentCycle")?.Value?? "0")
+
                                                                 });
                                                             }
                                                         });
@@ -978,6 +976,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                                         DiscountPercentage = BTLPredefinedPlanService.PlanPrice.DiscountPercent,
                                                         ID = BTLPredefinedPlanService.Id,
                                                         Name = BTLPredefinedPlanService.PredefinedPlanNameEn,
+
                                                         OriginalPrice = BTLPredefinedPlanService.PlanPrice.TotalCost,
                                                         DiscountValue = BTLPredefinedPlanService.PlanPrice.DiscountAmount,
                                                         DiscountedPriceVATExc = BTLPredefinedPlanService.PlanPrice.NetCostVATExc,
@@ -987,7 +986,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                                         Promotions = Promotion,
                                                         PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
                                                         PlanCode = BTLPredefinedPlanService.PredefinedPlanNameEn,
-
                                                         MonthlyNetCost = BTLPredefinedPlanService.PlanPrice.MonthlyNetCost,
                                                         MonthlyDiscountedPrice = BTLPredefinedPlanService.PlanPrice.NetCost / BTLPredefinedPlanService.PlanPrice.CommitmentPeriod,
                                                         simType = _simType,
@@ -996,13 +994,13 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                                         PlanCardDiscountedPrice = BTLPredefinedPlanService.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * BTLPredefinedPlanService.PlanPrice.NetCost)),
                                                         //    PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                                                         PlanCardPrice = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount))),
+                                                        OriginalPriceVATIncl = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount)))
+                                                    };
                                                         OriginalPriceVATIncl = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount))),
                                                                                                           };
 
-
                                                     getPreDefinedBundlesResponse.PreDefinedBundle.Add(oPreDefinedBundleV3);
-
-
+                                                }
 
 
                                                 }
@@ -1275,10 +1273,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
         {
             var Service = new PackagePromotion
             {
-
-                Type = "FreePlan",
+                Type ="FreePlan",
                 Value = json.Replace("_", "-"),
-                PromotionCode = "",
+                PromotionCode ="",
                 IsMetrics = false,
             };
             return Service;

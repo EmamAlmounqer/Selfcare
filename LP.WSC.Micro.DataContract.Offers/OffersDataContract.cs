@@ -218,9 +218,6 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string bannerFlag { get; set; }
         [DataMember]
         public List<PreDefinedBundleV3> PreDefinedBundle { set; get; }
-        [DataMember]
-        public List<PackagePromotion> Promotions { get; set; }
-        
     }
 
     [Serializable]
