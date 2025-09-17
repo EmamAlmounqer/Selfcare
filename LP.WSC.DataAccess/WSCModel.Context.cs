@@ -258,21 +258,17 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<SIMDeliveryOptionMapping> SIMDeliveryOptionMapping { get; set; }
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
-        public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
-        public virtual DbSet<ConfigurationKey> ConfigurationKey { get; set; }
-        public virtual DbSet<methodtrace_2> methodtrace_2 { get; set; }
-        public virtual DbSet<MethodTrace_Archive> MethodTrace_Archive { get; set; }
-        public virtual DbSet<ReplaceNumberLogs> ReplaceNumberLogs { get; set; }
-        public virtual DbSet<MethodTrace_Archive_1> MethodTrace_Archive_1 { get; set; }
-        public virtual DbSet<Methodtrace_archive1> Methodtrace_archive1 { get; set; }
-        public virtual DbSet<WSCAPISession_19April> WSCAPISession_19April { get; set; }
-        public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
-        public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
-        public virtual DbSet<DeliveryRequest> DeliveryRequest { get; set; }
-        public virtual DbSet<OffersDetail> OffersDetail { get; set; }
-        public virtual DbSet<OTPMonitoredProcess> OTPMonitoredProcess { get; set; }
-        public virtual DbSet<PromotionalAds> PromotionalAds { get; set; }
-        public virtual DbSet<Verification> Verification { get; set; }
-        public virtual DbSet<VerificationOTP> VerificationOTP { get; set; }
+        public virtual DbSet<AdvanceCreditFeeLookups> AdvanceCreditFeeLookups { get; set; }
+        public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
+        public virtual DbSet<CallMeBackHistory> CallMeBackHistory { get; set; }
+        public virtual DbSet<CVMPromo> CVMPromo { get; set; }
+        public virtual DbSet<IdentityAddresses> IdentityAddresses { get; set; }
+        public virtual DbSet<PACIRequests> PACIRequests { get; set; }
+        public virtual DbSet<Product> Product { get; set; }
+        public virtual DbSet<ProductSelling> ProductSelling { get; set; }
+        public virtual DbSet<ProductSellingException> ProductSellingException { get; set; }
+        public virtual DbSet<ServicePaymentRetryDetails> ServicePaymentRetryDetails { get; set; }
+        public virtual DbSet<VanityLevelsWithNoPromo> VanityLevelsWithNoPromo { get; set; }
+        public virtual DbSet<IdentityProviders> IdentityProviders { get; set; }
     }
 }

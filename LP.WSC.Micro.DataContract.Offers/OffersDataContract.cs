@@ -218,33 +218,11 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string bannerFlag { get; set; }
         [DataMember]
         public List<PreDefinedBundleV3> PreDefinedBundle { set; get; }
-
-    }
-
-    [Serializable]
-    [DataContract]
-    public class PreDefinedPlan
-    {
         [DataMember]
-        public string Name { get; set; }
-        [DataMember]
-        public int ProductCode { set; get; }
+        public int ProductCode { get; set; }
 
     }
 
-
-    [Serializable]
-    [DataContract]
-    public class PackagePromotion
-    {
-        [DataMember] public string Type { get; set; }
-        [DataMember] public string Value { get; set; }
-        [DataMember] public string PromotionCode { get; set; }
-        [DataMember] public bool IsMetrics { get; set; }
-        [DataMember] public int ExtendedValidity { get; set; }
-        [DataMember] public int Validity { get; set; }
-
-    }
     public class ThirdPartyResponse
     {
         public mVivaOffers mVivaOffers { get; set; }

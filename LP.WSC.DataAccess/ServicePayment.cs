@@ -20,9 +20,8 @@ namespace LP.WSC.DataAccess
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.OneTimeRechargeByCardLog = new HashSet<OneTimeRechargeByCardLog>();
             this.UserSelectedPlan = new HashSet<UserSelectedPlan>();
-            this.ServicePaymentRetryDetails = new HashSet<ServicePaymentRetryDetails>();
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
-            this.DeliveryRequest = new HashSet<DeliveryRequest>();
+            this.ServicePaymentRetryDetails = new HashSet<ServicePaymentRetryDetails>();
         }
     
         public int ID { get; set; }

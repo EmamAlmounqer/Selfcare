@@ -46,10 +46,8 @@ namespace LP.WSC.DataAccess
             this.UserSignature = new HashSet<UserSignature>();
             this.Verification = new HashSet<Verification>();
             this.VerifyEmail = new HashSet<VerifyEmail>();
-            this.PACIRequests = new HashSet<PACIRequests>();
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
-            this.DeliveryRequest = new HashSet<DeliveryRequest>();
-            this.Verification = new HashSet<Verification>();
+            this.PACIRequests = new HashSet<PACIRequests>();
         }
     
         public int ID { get; set; }
@@ -148,10 +146,7 @@ namespace LP.WSC.DataAccess
         public virtual Registration Registration11 { get; set; }
         public virtual Registration Registration3 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<PACIRequests> PACIRequests { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
-        public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PACIRequests> PACIRequests { get; set; }
     }

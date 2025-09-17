@@ -191,7 +191,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             return string.Empty;
         }
 
-        public List<GetPreDefinedBundlesByProductCodeV3> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, string MSISDN, string plugins,bool IsEligibleForMviva, out string responseCode)
+        public List<GetPreDefinedBundlesByProductCodeV3> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, string MSISDN, string plugins, bool IsEligibleForMviva, out string responseCode)
         {
             string responseCode1 = "000";
             List<GetPreDefinedBundlesByProductCodeV3> PreDefinedBundlesByProductCode = new List<GetPreDefinedBundlesByProductCodeV3>();
@@ -223,7 +223,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
         /// <param name="MSISDN">optional</param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public GetPreDefinedBundlesByProductCodeV3 GetPreDefinedBundlesByProductCode(int productCode, int regId, string MSISDN, string plugins,bool IsEligibleForMviva, out string responseCode1)
+        public GetPreDefinedBundlesByProductCodeV3 GetPreDefinedBundlesByProductCode(int productCode, int regId, string MSISDN, string plugins, bool IsEligibleForMviva, out string responseCode1)
         {
             Booked_Numbers NumberDetails = null;
             int Channel = 1;
@@ -247,7 +247,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     {
                         if (IsEligibleForMviva)
                         {
-                            var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage);
+                            int nResponseCode = 0;
+                            var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage, out nResponseCode);
                             if (mVivaOffersReponse == null)
                                 MVIVAOffersResponse = string.Empty;
                             else
@@ -690,6 +691,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
 
 
+
                     foreach (PredefinedPlan service in PredefinedPlanService)
                     {
                         plans = new List<PreDefinedPlan>();
@@ -719,8 +721,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                     _countries.Add(_CountryCodeISO3);
                                 }
                             }
-
-
                             plans.Add(new PreDefinedPlan()
                             {
                                 Name = plan.Name,
@@ -735,8 +735,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
 
                             });
-
-
                         }
 
                         Promotion = new List<PackagePromotion>();
@@ -837,14 +835,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             //    PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             PlanCardPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
                             OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
-                            
-
-
                         });
-
-
-
-
                     }
 
                     //Add hidden BTL plan for eligible customers
@@ -992,39 +983,23 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                                         PlanCardDiscountedPrice = BTLPredefinedPlanService.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * BTLPredefinedPlanService.PlanPrice.NetCost)),
                                                         //    PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                                                         PlanCardPrice = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount))),
-                                                        OriginalPriceVATIncl = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount)))
-                                                   
-                                                                });
-                                                            }
-                                                        });
-
-                                                    }
-                                               
+                                                        OriginalPriceVATIncl = (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (BTLPredefinedPlanService.PlanPrice.TotalCost - BTLPredefinedPlanService.PlanPrice.DiscountAmount))),
+                                                    };
                                                     getPreDefinedBundlesResponse.PreDefinedBundle.Add(oPreDefinedBundleV3);
                                                 }
-
-                                                }
-
                                             }
-
-
                                         }
-
                                     }
-
                                 }
                             }
-
                         }
                     }
 
-                    getPreDefinedBundlesResponse.ProductCode = productCode;
                 }
-
-                return getPreDefinedBundlesResponse;
             }
+            getPreDefinedBundlesResponse.ProductCode = productCode;
+            return getPreDefinedBundlesResponse;
         }
-
 
         public PreDefinedBundleV3 GetUpsellingPlan(int productCode, int regId, string MSISDN, out string responseCode)
         {
@@ -1270,9 +1245,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
         {
             var Service = new PackagePromotion
             {
-                Type ="FreePlan",
+                Type = "FreePlan",
                 Value = json.Replace("_", "-"),
-                PromotionCode ="",
+                PromotionCode = "",
                 IsMetrics = false,
             };
             return Service;
@@ -1320,7 +1295,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             }
         }
 
-        public void AddCVMBonuses(string MVIVAOffersResponse,List<PackagePromotion> lstPackagePromotion)
+        public void AddCVMBonuses(string MVIVAOffersResponse, List<PackagePromotion> lstPackagePromotion)
         {
             try
             {
@@ -1375,6 +1350,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                 LP.WSC.Core.Logs.Logs.IntegrationError("AddCVMBonuses", "Error: " + ex.Message);
             }
         }
+
+
     }
 }
-
