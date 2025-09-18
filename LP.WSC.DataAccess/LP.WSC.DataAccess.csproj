@@ -191,6 +191,15 @@
     <Compile Include="Booked_Numbers.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Booked_Numbers_test.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Booked_Numbers_test123.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Booked_Numbers_ToBeDeleted_Canceled.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="BookingStatus.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -422,6 +431,12 @@
     <Compile Include="GetCreditTransferTransactions_Result.cs">
       <DependentUpon>CreditTransferModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="GovernorateAreas.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Governorates.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="HDPActivationArea.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -465,6 +480,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="IncreaseCreditLimitByCardLog.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InstantCommissionRequest.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Latency.cs">
@@ -647,6 +665,9 @@
     <Compile Include="PromoCode.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="PromoDiscount.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="PromoDiscountType.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -682,6 +703,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Province_BackUp.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RawEvent.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="RechargServicestatus.cs">
@@ -721,6 +745,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="RegLogDetails.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="reg_bkp_today.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ReportCoverage.cs">
@@ -810,6 +837,9 @@
     <Compile Include="SubscripthionPlan.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="sysdiagrams.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="SystemLanguage.cs">
       <DependentUpon>ContentManagementModel.tt</DependentUpon>
     </Compile>
@@ -868,6 +898,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="VanityLevelPromotions.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VanityLevelPromotions_bkp_11_7.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="VanityLevels.cs">
@@ -935,6 +968,12 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="WSCSessionData.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WSCSessionData_Backup.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WSCSession_Backup.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
   </ItemGroup>

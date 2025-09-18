@@ -191,7 +191,8 @@ namespace LP.WSC.Micro.StoreFront.API
                     MSISDN = NumberDetails.BookedNumber;
                     if (IsEligibleForMviva)
                     {
-                        var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage);
+                        int nResponseCode = 0;
+                        var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage, out nResponseCode);
                         if (mVivaOffersReponse == null)
                             MVIVAOffersResponse = string.Empty;
                         else

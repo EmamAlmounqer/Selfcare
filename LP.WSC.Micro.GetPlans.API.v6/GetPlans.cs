@@ -502,7 +502,7 @@ namespace LP.WSC.Micro.GetPlans.API
             SubscriptionPlanV2 subscriptionPlan = new SubscriptionPlanV2();
             List<SubscribedPlan> CurrentPlansObj = new List<SubscribedPlan>();
             SubscribedPlan SubscribedPlanObj = new SubscribedPlan();
-            PurchasablePlan NextRenew = new PurchasablePlan();
+            List<PurchasablePlan> NextRenew = new List<PurchasablePlan>();
             PlanPrice planPrice = null;
             ResultCode resultCode = new ResultCode();
             CustomerSubscriptionInfo currents = null;
@@ -799,9 +799,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                 NextPlansList.Add(subscription.FutureServiceID);
                                                 ObjPurchasablePlan.ZoneID = AvailableServiceByServiceID.ZoneId ?? 0;
                                                 ObjPurchasablePlan.simType = _simType;
-                                                subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
-
-
+                                                NextRenew.Add(ObjPurchasablePlan);
                                             }
 
 
@@ -854,9 +852,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     ObjPurchasablePlan.simType = AvailablePlans.simType;
 
                                                 }
-
-                                                subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
-
+                                                NextRenew.Add(ObjPurchasablePlan);
                                             }
 
                                         }
@@ -885,7 +881,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             }
 
                                             NextPlansList.Add(subscription.CurrentServiceID);
-                                            subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
+                                            NextRenew.Add(ObjPurchasablePlan);
                                         }
 
                                     }
@@ -895,7 +891,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     {
                                         subscriptionPlan.NextRenew = new List<PurchasablePlan>();
                                         PurchasablePlan ObjPurchasablePlan = new PurchasablePlan();
-                                        subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
+                                        NextRenew.Add(ObjPurchasablePlan);
                                     }
 
 
@@ -918,11 +914,13 @@ namespace LP.WSC.Micro.GetPlans.API
                             if (CurrentPlansObj.Count > 0)
                             {
                                 subscriptionPlan.CurrentPlans = CurrentPlansObj;
+                                subscriptionPlan.NextRenew = NextRenew;
                                 SubscriptionPlansList.Add(subscriptionPlan);
                                 if (subscriptionPlan.CurrentPlans.Any(x => x.ChargingType == eServiceChargingType.RenewableBundle.ToString()))
                                 {
                                     CurrentPlansResponseobj.Local.HasBasePlan = true;
                                 }
+                                NextRenew = new List<PurchasablePlan>();
                                 CurrentPlansObj = new List<SubscribedPlan>();
                                 subscriptionPlan = new SubscriptionPlanV2();
 

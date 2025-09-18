@@ -218,11 +218,11 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string bannerFlag { get; set; }
         [DataMember]
         public List<PreDefinedBundleV3> PreDefinedBundle { set; get; }
-        [DataMember]
+     [DataMember]
         public int ProductCode { get; set; }
-
     }
 
+   
     public class ThirdPartyResponse
     {
         public mVivaOffers mVivaOffers { get; set; }

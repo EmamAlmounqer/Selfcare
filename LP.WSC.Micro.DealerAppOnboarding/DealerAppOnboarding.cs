@@ -3031,7 +3031,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
                     NotificationEngine notification = new NotificationEngine();
                     notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child", brand).GetAwaiter().GetResult();
-                };
+                }
+                ;
 
             }
 
@@ -3682,7 +3683,8 @@ namespace LP.WSC.Micro.DealerAppOnboarding
                                         {
                                             MNPBookedNumber.Email = UserRegistration.Email;
                                             MNPBookedNumber.BookingExpiryDate = InitialexpiryDateAfterCreationEmail;
-                                        };
+                                        }
+                                        ;
                                         db.Booked_Numbers.Add(MNPBookedNumber);
                                         if (process == "family_new_email_onboarding")
                                         {
@@ -4360,67 +4362,49 @@ namespace LP.WSC.Micro.DealerAppOnboarding
 
                         db.SaveChanges();
                     }
-
-                    string subscriptionType = String.Empty;
-                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(oBooked_Numbers.BookedNumber, out subscriptionType);
-                    string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
-                    if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                    if (oBooked_Numbers != null)
                     {
-                        List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
-                        List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
-                        string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
-                        if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                        string subscriptionType = String.Empty;
+                        string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(oBooked_Numbers.BookedNumber, out subscriptionType);
+                        string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+                        if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                         {
-                            subscriptionType = NotificationBrandFriendi;
+                            List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+                            List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+                            string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
+                            if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            {
+                                subscriptionType = NotificationBrandFriendi;
+                            }
+                            else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                            {
+                                subscriptionType = NotificationBrandVirgin;
+                            }
+
                         }
-                        else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                        else
                         {
                             subscriptionType = NotificationBrandVirgin;
                         }
-
-                    }
-                    else
-                    {
-                        subscriptionType = NotificationBrandVirgin;
-                    }
-                    var SendInDayes = ConfigurationManager.AppSettings["SendInDayes"]?.Split(',').ToList();
-                    NotificationEngine notification = new NotificationEngine();
-                    notification.CallNotification("Cancel/Identity/Update", oBooked_Numbers.BookedNumber, new PostEventData() { EventParam = new List<EventParam>() }, "8", subscriptionType).GetAwaiter().GetResult();
-                    System.Threading.Thread.Sleep(500);
-                    foreach (string Days in SendInDayes)
-                    {
-                        int NoOfDays = Convert.ToInt16(Days);
-                        string date = Convert.ToDateTime(ExpiryDate).AddDays(-NoOfDays).AddHours(DateTime.Now.Hour).AddMinutes(DateTime.Now.Minute).ToWSCFormat();
-                        date = date.Remove(date.Length - 1);
-                        List<EventParam> parameterList = new List<EventParam>
+                        var SendInDayes = ConfigurationManager.AppSettings["SendInDayes"]?.Split(',').ToList();
+                        NotificationEngine notification = new NotificationEngine();
+                        notification.CallNotification("Cancel/Identity/Update", oBooked_Numbers.BookedNumber, new PostEventData() { EventParam = new List<EventParam>() }, "8", subscriptionType).GetAwaiter().GetResult();
+                        System.Threading.Thread.Sleep(500);
+                        foreach (string Days in SendInDayes)
+                        {
+                            int NoOfDays = Convert.ToInt16(Days);
+                            string date = Convert.ToDateTime(ExpiryDate).AddDays(-NoOfDays).AddHours(DateTime.Now.Hour).AddMinutes(DateTime.Now.Minute).ToWSCFormat();
+                            date = date.Remove(date.Length - 1);
+                            List<EventParam> parameterList = new List<EventParam>
                                             {
                                                 new EventParam() { Name = "scheduledDate", Value =date },
                                                 new EventParam() { Name = "ExpiryDate", Value =Convert.ToDateTime(ExpiryDate).ToString("dd-MM-yyyy") },
                                                 new EventParam() { Name = "IDNumber", Value =IDNumber},
                                                 new EventParam() { Name = "MSISDN", Value = oBooked_Numbers.BookedNumber}
                                             };
-                        notification.CallNotification("Identity/Update", oBooked_Numbers.BookedNumber, new PostEventData() { EventParam = parameterList }, Days, subscriptionType).GetAwaiter().GetResult();
+                            notification.CallNotification("Identity/Update", oBooked_Numbers.BookedNumber, new PostEventData() { EventParam = parameterList }, Days, subscriptionType).GetAwaiter().GetResult();
+                        }
                     }
-                    //#region Update Customer CRM
-                    //if (!string.IsNullOrEmpty(user.CustomerID))
-                    //{
-                    //    CRMWrapper.UpdateCustomer(new UpdateCustomerRequest()
-                    //    {
-                    //        contactid = user.CustomerID,
-                    //        emailaddress = user.Email,
-                    //        mobilephone = ContactNumber,
-                    //        firstname = FirstName,
-                    //        lastname = LastName,
-                    //        idnumber = IDNumber,
-                    //        idtype = IDType.ToString(),
-                    //        nationality = NationalityName,
-                    //        GenderCode = Gender.GetValueOrDefault().ToString(),
-                    //        birthdate = DateOfBirth,
-                    //        expirydate = ExpiryDate
-                    //    });
-                    //}
-                    //#endregion
-
                     responseCodeOut = 0;
                     return PaymentResponseobj;
                 }
