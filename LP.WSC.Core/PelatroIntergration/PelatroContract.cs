@@ -112,4 +112,38 @@ namespace LP.WSC.Core.PelatroIntergration
         public List<string> flags { get; set; }
         public List<string> social { get; set; }
     }
+
+
+    public class TargetJson
+    {
+        public int ID { get; set; }
+        public string Type { get; set; }
+        public string Unit { get; set; }
+        public double Value { get; set; }
+        public double Duration { get; set; }
+        public int Commitment { get; set; }
+        public int PromotionDuration { get; set; }
+        public bool AlreadyUsed { get; set; }
+        public bool AlreadyStarted { get; set; }
+        public double Worth { get; set; }
+        public bool IsOptional { get; set; }
+        public bool IsSelected { get; set; }
+        public string GroupName { get; set; }
+        public double WalletTopupTriggerValue { get; set; }
+        public bool IsDouble { get; set; }
+        public double WalletTopupTriggerValueV2 { get; set; }
+        public string PromotionClass { get; set; }
+        public int ExtensionPeriodInDays { get; set; }
+        public string SelectedPackages { get; set; }
+        public double DiscountAmount { get; set; }
+        public bool IsCVM { get; set; }
+        public bool IsStandAlone { get; set; }
+        public bool IsMetrics { get; set; }
+        public string ExpiryDate { get; set; }
+        public string timeSegment { get; set; }
+        public string text { get; set; }
+        public List<string> Social { get; set; }
+        public List<string> flags { get; set; }
+
+    }
 }

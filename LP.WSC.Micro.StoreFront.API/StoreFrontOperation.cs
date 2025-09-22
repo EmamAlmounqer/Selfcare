@@ -192,7 +192,7 @@ namespace LP.WSC.Micro.StoreFront.API
                     if (IsEligibleForMviva)
                     {
                         int nResponseCode = 0;
-                        var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage, out nResponseCode);
+                        var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage,out nResponseCode);
                         if (mVivaOffersReponse == null)
                             MVIVAOffersResponse = string.Empty;
                         else
@@ -683,16 +683,16 @@ namespace LP.WSC.Micro.StoreFront.API
 
         public static PackagePromotion FromBonusItem(string json)
         {
-            var Service = new PackagePromotion
+            PelatroWrapper oPelatroWrapper = new PelatroWrapper();
+            var packagePromotion = new PackagePromotion
             {
                 Type = "FreePlan",
-                Value = json.Replace("_", "-"),
-                PromotionCode = "",
+                Value = oPelatroWrapper.MappPromotions(json).Replace("_", "-"),
+                PromotionCode = "CVMPromotion",
                 IsMetrics = false,
             };
-            return Service;
+            return packagePromotion;
         }
-
 
         private static void ProcessBonusJson(string json, List<PackagePromotion> servicesList)
         {
@@ -914,7 +914,7 @@ namespace LP.WSC.Micro.StoreFront.API
         {
             AvaiableNumbersWithDetails withDetails = new AvaiableNumbersWithDetails();
             var result = GetAvailableNumbersByVanityAndNumberOfCards(item.Vanity, item.NumberOfCards);
-            repeat:
+        repeat:
             if (result.IsCompleted == false) goto repeat;
 
             withDetails.Vanity = item.Vanity;
@@ -1252,69 +1252,7 @@ namespace LP.WSC.Micro.StoreFront.API
                     return response;
                 }
 
-                //int userProductCode = 0;
-                //bool isChangePlanFlow = false;
-
-                //if (isFamily || _allowToChangeProductCode) goto StartMapping;
-                //List<Booked_Numbers> booked = null;
-                //if (string.IsNullOrEmpty(msisdn)) // normal onboarding
-                //    booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
-                //else if (!string.IsNullOrEmpty(msisdn)) // change plan for child
-                //    booked = db.Booked_Numbers.Where(x => x.BookedNumber == msisdn && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
-                //else if (string.IsNullOrEmpty(msisdn)) // change plan for parent
-                //{
-                //    // allow change plan for prepaid and postpaid
-                //    booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
-                //    if (booked != null && booked.Count() > 0)
-                //        userProductCode = Convert.ToInt16(booked.FirstNonDefault().ProductCode);
-                //}
-
-                //if (booked != null && booked.Count() > 0)
-                //    userProductCode = Convert.ToInt16(booked.FirstOrDefault().ProductCode);
-
-                //if (userProductCode > 0)
-                //{
-                //    isChangePlanFlow = true;
-                //    var idToBeDeleted = storeFrontTreeResponse.MainCategory.Where(x => x.DisplayInChangePlan).SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards).SelectMany(v => v.CardList).Where(u => u.ProductCode > 0 && u.ProductCode != userProductCode).Select(q => q.Id).ToList();
-                //    if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
-                //    {
-                //        foreach (var cards in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards))
-                //        {
-                //            cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
-                //        }
-                //        foreach (var sub in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList))
-                //        {
-                //            sub.Cards = sub.Cards.Where(card => card.CardList.Count() != 0).ToArray();
-                //        }
-                //        foreach (var main in storeFrontTreeResponse.MainCategory)
-                //        {
-                //            main.SubCategoryList = main.SubCategoryList.Where(x => x.Cards.Count() != 0).ToArray();
-                //        }
-                //    }
-                //}
-
-
-                //      }
-                StartMapping:
-                //if (!isChangePlanFlow)
-                //{
-                //    var idToBeDeleted = storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards).SelectMany(v => v.CardList).Where(u => u.ProductCode > 0 && !productCodeList.Contains(u.ProductCode)).Select(q => q.Id).ToList();
-                //    if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
-                //    {
-                //        foreach (var cards in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards))
-                //        {
-                //            cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
-                //        }
-                //        foreach (var sub in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList))
-                //        {
-                //            sub.Cards = sub.Cards.Where(card => card.CardList.Count() != 0).ToArray();
-                //        }
-                //        foreach (var main in storeFrontTreeResponse.MainCategory)
-                //        {
-                //            main.SubCategoryList = main.SubCategoryList.Where(x => x.Cards.Count() != 0).ToArray();
-                //        }
-                //    }
-                //}
+           
                 int preCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.PredefinedPlanBanner : (int)FriendiCardTypes.PredefinedPlanBanner;
                 int numberCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.NumbersBanner : (int)FriendiCardTypes.NumbersBanner;
 
@@ -1710,35 +1648,35 @@ namespace LP.WSC.Micro.StoreFront.API
                         }
                     }
                 }
-                //if (!isFamily && !_allowToChangeProductCode)
-                //{
-                //    int userProductCode = 0;
+            //if (!isFamily && !_allowToChangeProductCode)
+            //{
+            //    int userProductCode = 0;
 
-                //        if (isFamily) goto StartMapping;
-                //        Booked_Numbers booked = null;
-                //        if (string.IsNullOrEmpty(msisdn)) // normal onboarding
-                //            booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
-                //        else if (!string.IsNullOrEmpty(msisdn)) // change plan for child
-                //            booked = db.Booked_Numbers.Where(x => x.BookedNumber == msisdn && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
-                //        else if (string.IsNullOrEmpty(msisdn)) // change plan for parent
-                //            booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
-                //        if (booked != null)
-                //            userProductCode = Convert.ToInt16(booked.ProductCode);
-                //        //if (userProductCode > 0)
-                //        //{
-                //        //    isChangePlanFlow = true;
-                //        //    var idToBeDeleted = subResponse.Cards.SelectMany(v => v.CardList).Where(a => a.ProductCode > 0 && a.ProductCode != userProductCode).Select(q => q.Id).ToList();
-                //        //    if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
-                //        //    {
-                //        //        foreach (var cards in subResponse.Cards)
-                //        //        {
-                //        //            cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
-                //        //        }
-                //        //        subResponse.Cards = subResponse.Cards.Where(x => x.CardList.Count() > 0).ToArray();
-                //        //    }
-                //        //}
-                //}
-                StartMapping:
+            //        if (isFamily) goto StartMapping;
+            //        Booked_Numbers booked = null;
+            //        if (string.IsNullOrEmpty(msisdn)) // normal onboarding
+            //            booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
+            //        else if (!string.IsNullOrEmpty(msisdn)) // change plan for child
+            //            booked = db.Booked_Numbers.Where(x => x.BookedNumber == msisdn && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
+            //        else if (string.IsNullOrEmpty(msisdn)) // change plan for parent
+            //            booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
+            //        if (booked != null)
+            //            userProductCode = Convert.ToInt16(booked.ProductCode);
+            //        //if (userProductCode > 0)
+            //        //{
+            //        //    isChangePlanFlow = true;
+            //        //    var idToBeDeleted = subResponse.Cards.SelectMany(v => v.CardList).Where(a => a.ProductCode > 0 && a.ProductCode != userProductCode).Select(q => q.Id).ToList();
+            //        //    if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
+            //        //    {
+            //        //        foreach (var cards in subResponse.Cards)
+            //        //        {
+            //        //            cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
+            //        //        }
+            //        //        subResponse.Cards = subResponse.Cards.Where(x => x.CardList.Count() > 0).ToArray();
+            //        //    }
+            //        //}
+            //}
+            StartMapping:
                 //if (!isChangePlanFlow)
                 //{
                 //    var idToBeDeleted = subResponse.Cards.SelectMany(v => v.CardList).Where(a => a.ProductCode > 0 && !productCodeList.Contains(a.ProductCode)).Select(q => q.Id).ToList();
@@ -2161,6 +2099,6 @@ namespace LP.WSC.Micro.StoreFront.API
             response.BrowsePlanList = planDataList;
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
-        }        
+        }
     }
 }

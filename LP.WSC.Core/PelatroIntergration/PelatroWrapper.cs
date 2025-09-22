@@ -1,11 +1,15 @@
-﻿using LP.WSC.Core.SessionsManagement;
+﻿using Genesyslab.Processing;
+using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
+using Mandrill.Utilities;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using RestSharp;
 using RestSharp.Serialization.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Drawing;
 using System.Linq;
 using System.Net;
 using System.Text;
@@ -175,5 +179,56 @@ namespace LP.WSC.Core.PelatroIntergration
             }
         }
 
+
+        public string MappPromotions(string PelatroJSON)
+        {
+            if (string.IsNullOrWhiteSpace(PelatroJSON)) return "";
+            PelatroJSON = PelatroJSON.Replace('\u201C', '"').Replace('\u201D', '"'); 
+            var source = JsonConvert.DeserializeObject<BonusItem>(PelatroJSON);
+            var target = new TargetJson
+            {
+                ID = 0,
+                Type = source.icon?.ToUpper() ?? string.Empty,
+                Unit = source.unit.ToUpper() ?? string.Empty,
+                Value = !string.IsNullOrEmpty(source.value) ? Convert.ToDouble(source.value) : 0,
+                text = source.text?.ToUpper() ?? string.Empty,
+                Duration = ExtractDays(source.validity),
+                timeSegment = !string.IsNullOrEmpty(source.timeSegment) ? source.timeSegment : "All",
+                Commitment = 0,
+                PromotionDuration = Convert.ToInt16(ExtractDays(source.validity)),
+                AlreadyUsed = false,
+                AlreadyStarted = false,
+                Worth = 0.0,
+                IsOptional = false,
+                IsSelected = false,
+                GroupName = null,
+                WalletTopupTriggerValue = 0.0,
+                IsDouble = false,
+                WalletTopupTriggerValueV2 = 0.0,
+                PromotionClass = null,
+                ExtensionPeriodInDays = 0,
+                SelectedPackages = null,
+                DiscountAmount = 0.0,
+                IsCVM = false,
+                IsStandAlone = false,
+                IsMetrics = false,
+                ExpiryDate = null,
+                Social = source.social ?? new List<string>(),
+                flags = source.flags ?? new List<string>(),
+            };
+            return JsonConvert.SerializeObject(target, Formatting.None);
+        }
+
+        private static double ExtractDays(string validity)
+        {
+            if (string.IsNullOrEmpty(validity)) return 0;
+            foreach (var part in validity.Split(' '))
+            {
+                int number;
+                if (int.TryParse(part, out number))
+                    return number;
+            }
+            return 0;
+        }
     }
 }

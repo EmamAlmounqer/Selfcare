@@ -1243,31 +1243,17 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
         public static PackagePromotion FromBonusItem(string json)
         {
-            var Service = new PackagePromotion
+            PelatroWrapper oPelatroWrapper = new PelatroWrapper();
+            var packagePromotion = new PackagePromotion
             {
                 Type = "FreePlan",
-                Value = json.Replace("_", "-"),
-                PromotionCode = "",
+                Value = oPelatroWrapper.MappPromotions(json).Replace("_", "-"),
+                PromotionCode = "CVMPromotion",
                 IsMetrics = false,
             };
-            return Service;
+            return packagePromotion;
         }
 
-        private static decimal ParseValidityToDays(string validity)
-        {
-            decimal days;
-            if (string.IsNullOrEmpty(validity))
-                return 0;
-
-            var match = System.Text.RegularExpressions.Regex.Match(
-                validity,
-                @"(\d+)\s*(?:day|days)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-
-            return match.Success && decimal.TryParse(match.Groups[1].Value, out days)
-                ? days
-                : 0;
-        }
 
         private static void ProcessBonusJson(string json, List<PackagePromotion> servicesList)
         {
