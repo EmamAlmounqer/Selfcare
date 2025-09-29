@@ -261,6 +261,18 @@
   <wsdl:message name="IStoreFrontServices_GetBannersList_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetBannersListResponse" />
   </wsdl:message>
+  <wsdl:message name="IStoreFrontServices_GetBrowsePlansList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBrowsePlansList" />
+  </wsdl:message>
+  <wsdl:message name="IStoreFrontServices_GetBrowsePlansList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBrowsePlansListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IStoreFrontServices_GetPopularPlansList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPopularPlansList" />
+  </wsdl:message>
+  <wsdl:message name="IStoreFrontServices_GetPopularPlansList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPopularPlansListResponse" />
+  </wsdl:message>
   <wsdl:portType name="IStoreFrontServices">
     <wsdl:operation name="GetMainCategories">
       <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/GetMainCategories" message="tns:IStoreFrontServices_GetMainCategories_InputMessage" />
@@ -429,6 +441,14 @@
     <wsdl:operation name="GetBannersList">
       <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/GetBannersList" message="tns:IStoreFrontServices_GetBannersList_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IStoreFrontServices/GetBannersListResponse" message="tns:IStoreFrontServices_GetBannersList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBrowsePlansList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/GetBrowsePlansList" message="tns:IStoreFrontServices_GetBrowsePlansList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IStoreFrontServices/GetBrowsePlansListResponse" message="tns:IStoreFrontServices_GetBrowsePlansList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPopularPlansList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IStoreFrontServices/GetPopularPlansList" message="tns:IStoreFrontServices_GetPopularPlansList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IStoreFrontServices/GetPopularPlansListResponse" message="tns:IStoreFrontServices_GetPopularPlansList_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IStoreFrontServices" type="tns:IStoreFrontServices">
@@ -804,6 +824,24 @@
     </wsdl:operation>
     <wsdl:operation name="GetBannersList">
       <soap:operation soapAction="http://tempuri.org/IStoreFrontServices/GetBannersList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBrowsePlansList">
+      <soap:operation soapAction="http://tempuri.org/IStoreFrontServices/GetBrowsePlansList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPopularPlansList">
+      <soap:operation soapAction="http://tempuri.org/IStoreFrontServices/GetPopularPlansList" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

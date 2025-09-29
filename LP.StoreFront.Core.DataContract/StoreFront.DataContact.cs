@@ -818,7 +818,7 @@ namespace LP.StoreFront.Core.DataContract
     public class BannerDTO
     {
         [DataMember(EmitDefaultValue = false)]
-        public string UID { get; set; }
+        public int? UID { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public string Action { get; set; }
@@ -860,6 +860,61 @@ namespace LP.StoreFront.Core.DataContract
         public List<BannerDTO> BannerList { get; set; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class BrowsePlansDTO
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public string ProductCode { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public Nullable<decimal> Price { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetBrowsePlansResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<BrowsePlansDTO> BrowsePlanList { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PopularPlansDTO
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public int Id { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string ProductCode { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int BundleId { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string PlanCode { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string PackTag { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public List<PopularPlansDetailsDTO> Plans { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PopularPlansDetailsDTO
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public int Id { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int BundleId { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int PlanID { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetPopularPlansResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<PopularPlansDTO> PopularPlanList { get; set; }
+    }
     #region Tree
     [Serializable]
     [DataContract]

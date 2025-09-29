@@ -30,6 +30,7 @@ namespace StoreFront.DataAccess
         public virtual DbSet<BannerDetails> BannerDetails { get; set; }
         public virtual DbSet<Banners> Banners { get; set; }
         public virtual DbSet<Brands> Brands { get; set; }
+        public virtual DbSet<BrowsePlans> BrowsePlans { get; set; }
         public virtual DbSet<CardDetails> CardDetails { get; set; }
         public virtual DbSet<Cards> Cards { get; set; }
         public virtual DbSet<CardShapes> CardShapes { get; set; }
@@ -48,6 +49,8 @@ namespace StoreFront.DataAccess
         public virtual DbSet<MainCategories> MainCategories { get; set; }
         public virtual DbSet<MainCategoryVisibilityByType> MainCategoryVisibilityByType { get; set; }
         public virtual DbSet<OffersForCards> OffersForCards { get; set; }
+        public virtual DbSet<PopularPlans> PopularPlans { get; set; }
+        public virtual DbSet<PopularPlansDetails> PopularPlansDetails { get; set; }
         public virtual DbSet<ShapeTypeAssociation> ShapeTypeAssociation { get; set; }
         public virtual DbSet<SubCategories> SubCategories { get; set; }
         public virtual DbSet<SubCategoryOrdering> SubCategoryOrdering { get; set; }

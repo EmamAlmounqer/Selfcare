@@ -24,8 +24,6 @@ namespace LP.WSC.DataAccess
             this.OneTimeRechargeByCardLog = new HashSet<OneTimeRechargeByCardLog>();
             this.ServicePaymentRetryDetails = new HashSet<ServicePaymentRetryDetails>();
             this.UserSelectedPlan = new HashSet<UserSelectedPlan>();
-            this.Booked_Numbers = new HashSet<Booked_Numbers>();
-            this.ServicePaymentRetryDetails = new HashSet<ServicePaymentRetryDetails>();
         }
     
         public int ID { get; set; }

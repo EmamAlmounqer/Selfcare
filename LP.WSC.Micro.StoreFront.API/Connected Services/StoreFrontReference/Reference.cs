@@ -41,6 +41,8 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.EligibleProductCodesResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPostpaidPlanCardsResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetBannersResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetBrowsePlansResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPopularPlansResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetMainCategoriesResponse))]
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -1555,6 +1557,52 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((object.ReferenceEquals(this.BannerListField, value) != true)) {
                     this.BannerListField = value;
                     this.RaisePropertyChanged("BannerList");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBrowsePlansResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class GetBrowsePlansResponse : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.StoreFront.API.StoreFrontReference.BrowsePlansDTO[] BrowsePlanListField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.BrowsePlansDTO[] BrowsePlanList {
+            get {
+                return this.BrowsePlanListField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BrowsePlanListField, value) != true)) {
+                    this.BrowsePlanListField = value;
+                    this.RaisePropertyChanged("BrowsePlanList");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPopularPlansResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class GetPopularPlansResponse : LP.WSC.Micro.StoreFront.API.StoreFrontReference.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.StoreFront.API.StoreFrontReference.PopularPlansDTO[] PopularPlanListField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.PopularPlansDTO[] PopularPlanList {
+            get {
+                return this.PopularPlanListField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PopularPlanListField, value) != true)) {
+                    this.PopularPlanListField = value;
+                    this.RaisePropertyChanged("PopularPlanList");
                 }
             }
         }
@@ -4792,7 +4840,7 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private LP.WSC.Micro.StoreFront.API.StoreFrontReference.BannerDetailsDTO ExtrasField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string UIDField;
+        private System.Nullable<int> UIDField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -4831,12 +4879,12 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public string UID {
+        public System.Nullable<int> UID {
             get {
                 return this.UIDField;
             }
             set {
-                if ((object.ReferenceEquals(this.UIDField, value) != true)) {
+                if ((this.UIDField.Equals(value) != true)) {
                     this.UIDField = value;
                     this.RaisePropertyChanged("UID");
                 }
@@ -5012,6 +5060,269 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.ValidTillField.Equals(value) != true)) {
                     this.ValidTillField = value;
                     this.RaisePropertyChanged("ValidTill");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BrowsePlansDTO", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class BrowsePlansDTO : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> PriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProductCodeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<decimal> Price {
+            get {
+                return this.PriceField;
+            }
+            set {
+                if ((this.PriceField.Equals(value) != true)) {
+                    this.PriceField = value;
+                    this.RaisePropertyChanged("Price");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string ProductCode {
+            get {
+                return this.ProductCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProductCodeField, value) != true)) {
+                    this.ProductCodeField = value;
+                    this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PopularPlansDTO", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class PopularPlansDTO : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int BundleIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PackTagField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PlanCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.StoreFront.API.StoreFrontReference.PopularPlansDetailsDTO[] PlansField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProductCodeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int BundleId {
+            get {
+                return this.BundleIdField;
+            }
+            set {
+                if ((this.BundleIdField.Equals(value) != true)) {
+                    this.BundleIdField = value;
+                    this.RaisePropertyChanged("BundleId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string PackTag {
+            get {
+                return this.PackTagField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PackTagField, value) != true)) {
+                    this.PackTagField = value;
+                    this.RaisePropertyChanged("PackTag");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string PlanCode {
+            get {
+                return this.PlanCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlanCodeField, value) != true)) {
+                    this.PlanCodeField = value;
+                    this.RaisePropertyChanged("PlanCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.PopularPlansDetailsDTO[] Plans {
+            get {
+                return this.PlansField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlansField, value) != true)) {
+                    this.PlansField = value;
+                    this.RaisePropertyChanged("Plans");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string ProductCode {
+            get {
+                return this.ProductCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProductCodeField, value) != true)) {
+                    this.ProductCodeField = value;
+                    this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PopularPlansDetailsDTO", Namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract")]
+    [System.SerializableAttribute()]
+    public partial class PopularPlansDetailsDTO : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int BundleIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PlanIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int BundleId {
+            get {
+                return this.BundleIdField;
+            }
+            set {
+                if ((this.BundleIdField.Equals(value) != true)) {
+                    this.BundleIdField = value;
+                    this.RaisePropertyChanged("BundleId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public int PlanID {
+            get {
+                return this.PlanIDField;
+            }
+            set {
+                if ((this.PlanIDField.Equals(value) != true)) {
+                    this.PlanIDField = value;
+                    this.RaisePropertyChanged("PlanID");
                 }
             }
         }
@@ -5720,6 +6031,18 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetBannersList", ReplyAction="http://tempuri.org/IStoreFrontServices/GetBannersListResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetBannersResponse> GetBannersListAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetBrowsePlansList", ReplyAction="http://tempuri.org/IStoreFrontServices/GetBrowsePlansListResponse")]
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetBrowsePlansResponse GetBrowsePlansList();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetBrowsePlansList", ReplyAction="http://tempuri.org/IStoreFrontServices/GetBrowsePlansListResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetBrowsePlansResponse> GetBrowsePlansListAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetPopularPlansList", ReplyAction="http://tempuri.org/IStoreFrontServices/GetPopularPlansListResponse")]
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPopularPlansResponse GetPopularPlansList();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetPopularPlansList", ReplyAction="http://tempuri.org/IStoreFrontServices/GetPopularPlansListResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPopularPlansResponse> GetPopularPlansListAsync();
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -6083,6 +6406,22 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetBannersResponse> GetBannersListAsync() {
             return base.Channel.GetBannersListAsync();
+        }
+        
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetBrowsePlansResponse GetBrowsePlansList() {
+            return base.Channel.GetBrowsePlansList();
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetBrowsePlansResponse> GetBrowsePlansListAsync() {
+            return base.Channel.GetBrowsePlansListAsync();
+        }
+        
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPopularPlansResponse GetPopularPlansList() {
+            return base.Channel.GetPopularPlansList();
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPopularPlansResponse> GetPopularPlansListAsync() {
+            return base.Channel.GetPopularPlansListAsync();
         }
     }
 }

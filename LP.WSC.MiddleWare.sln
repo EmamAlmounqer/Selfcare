@@ -1104,7 +1104,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "TWT", "TWT", "{0CB77D09-FBF
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "V1", "V1", "{6E52DB22-7B99-4D09-B0DD-5DAA18FB2650}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContract.TWT", "..\..\..\..\..\TWT\LP.WSC.Micro.DataContract.TWT\LP.WSC.Micro.DataContract.TWT.csproj", "{409DA692-69EC-457C-A92D-AB06D01ED672}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContract.TWT", "..\..\..\TWT\LP.WSC.Micro.DataContract.TWT\LP.WSC.Micro.DataContract.TWT.csproj", "{409DA692-69EC-457C-A92D-AB06D01ED672}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.TWT.API", "LP.WSC.Micro.TWT.API\LP.WSC.Micro.TWT.API.csproj", "{66C38BBF-1606-496D-97EA-B735E7AA3B53}"
 EndProject
@@ -1130,17 +1130,17 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.Family.V2", "L
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "V2", "V2", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.StoreFront.API", "..\..\..\..\pam_lp_6\Desktop\StoreFront\SF\SF\LP.WSC.Micro.StoreFront.API\LP.WSC.Micro.StoreFront.API.csproj", "{05FFC298-AAC4-4ED7-993D-E969E08FAC56}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.StoreFront.API", "..\..\..\pam_lp_6\Desktop\StoreFront\SF\SF\LP.WSC.Micro.StoreFront.API\LP.WSC.Micro.StoreFront.API.csproj", "{05FFC298-AAC4-4ED7-993D-E969E08FAC56}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.StoreFront.DataContract", "..\..\..\..\pam_lp_6\Desktop\StoreFront\SF\SF\LP.WSC.Micro.StoreFront.DataContract\LP.WSC.Micro.StoreFront.DataContract.csproj", "{A68EE198-07EE-466A-BCAE-0E6233388CCE}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.StoreFront.DataContract", "..\..\..\pam_lp_6\Desktop\StoreFront\SF\SF\LP.WSC.Micro.StoreFront.DataContract\LP.WSC.Micro.StoreFront.DataContract.csproj", "{A68EE198-07EE-466A-BCAE-0E6233388CCE}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "V2", "V2", "{E067D40A-E7A6-405B-924B-71299A9695E7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.StoreFront.Core", "..\..\..\..\pam_lp_6\Desktop\StoreFront\SF\SF\core\LP.StoreFront.Core\LP.StoreFront.Core.csproj", "{151C2B69-BF71-4000-B45B-9740D260E91F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.StoreFront.Core", "..\..\..\pam_lp_6\Desktop\StoreFront\SF\SF\core\LP.StoreFront.Core\LP.StoreFront.Core.csproj", "{151C2B69-BF71-4000-B45B-9740D260E91F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.StoreFront.Core.DataContract", "..\..\..\..\pam_lp_6\Desktop\StoreFront\SF\SF\core\LP.StoreFront.Core.DataContract\LP.StoreFront.Core.DataContract.csproj", "{78C49389-5EE2-4D1C-901C-D30180C9F369}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.StoreFront.Core.DataContract", "..\..\..\pam_lp_6\Desktop\StoreFront\SF\SF\core\LP.StoreFront.Core.DataContract\LP.StoreFront.Core.DataContract.csproj", "{78C49389-5EE2-4D1C-901C-D30180C9F369}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StoreFront.DataAccess", "..\..\..\..\pam_lp_6\Desktop\StoreFront\DA\SF.DA\StoreFront.DataAccess\StoreFront.DataAccess.csproj", "{40DE35CF-0ECF-4997-BD98-608ED82CD67B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StoreFront.DataAccess", "..\..\..\pam_lp_6\Desktop\StoreFront\DA\SF.DA\StoreFront.DataAccess\StoreFront.DataAccess.csproj", "{40DE35CF-0ECF-4997-BD98-608ED82CD67B}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FraudManagement.v1", "FraudManagement.v1", "{DFFA7C3D-4C05-4E73-BE6F-0A4BD3381788}"
 EndProject
@@ -24691,7 +24691,7 @@ Global
 		{75FD309F-C2D8-45B9-9B43-2EC357274554} = {C2F93ADA-3634-4763-B242-9A3F85257652}
 		{0640827F-C61B-44F5-8C57-50D09D9E1DAB} = {C2F93ADA-3634-4763-B242-9A3F85257652}
 		{961D860C-63B9-4E26-8F05-45B8B68C1D00} = {75C98E8D-6890-458A-8CE5-285B8188C714}
-		{4AF9060B-C53A-4E4A-B236-146F62D93F1F} = {75C98E8D-6890-458A-8CE5-285B8188C714}
+		{4AF9060B-C53A-4E4A-B236-146F62D93F1F} = {AFA196FA-2E26-40BB-A664-AE0D0B9CEB48}
 		{6E9F829C-8522-4F36-B497-97AEDFDF91AC} = {75C98E8D-6890-458A-8CE5-285B8188C714}
 		{E61293C0-8605-4FAC-BFB4-90898E709259} = {75C98E8D-6890-458A-8CE5-285B8188C714}
 		{C0F5CF2A-6518-48AF-802F-AB80F4AD6935} = {75C98E8D-6890-458A-8CE5-285B8188C714}

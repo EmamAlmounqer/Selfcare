@@ -117,7 +117,16 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public int PlanID { get; set; }
         [DataMember]
         public string ChargingType { get; set; }
-        [DataMember] public int Validity { get; set; }
+        [DataMember] 
+        public int Validity { get; set; }
+        [DataMember]
+        public List<SocialChannels> SocialChannels { get; set; }
+    }
+
+    public class SocialChannels
+    {
+        public string Code { set; get; }
+        public bool IsLimited { set; get; }
     }
 
     [Serializable]
@@ -725,7 +734,7 @@ namespace LP.WSC.Micro.StoreFront.DataContract
     public class BannerDTO
     {
         [DataMember(EmitDefaultValue = false)]
-        public string UID { get; set; }
+        public int? UID { get; set; }
 
         [DataMember(EmitDefaultValue = false)]
         public string Action { get; set; }
@@ -789,6 +798,80 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         [DataMember(EmitDefaultValue = false)]
         public List<PlanData> BrowsePlanList { get; set; }
 
+    }   
+
+    [Serializable]
+    [DataContract]
+    public class PopularPlansResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<PreDefinedBundleV4> PreDefinedBundle { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PopularPlans
+    {
+        [DataMember]
+        public List<PreDefinedBundleV4> PreDefinedBundle { set; get; }        
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PreDefinedBundleV4
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public bool IsPopular { get; set; }
+        [DataMember]
+        public decimal OriginalPrice { set; get; }
+        [DataMember]
+        public decimal DiscountPercentage { set; get; }
+        [DataMember]
+        public decimal DiscountedPrice { set; get; }
+        [DataMember]
+        public decimal DiscountValue { set; get; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public decimal DiscountedPriceVATExc { set; get; }
+        [DataMember]
+        public decimal OriginalPriceVATExc { set; get; }
+        [DataMember]
+        public string PaymentFrequency { get; set; }
+        [DataMember]
+        public string PlanCode { get; set; }
+        [DataMember]
+        public List<PreDefinedPlan> Plan { set; get; }
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
+        [DataMember]
+        public decimal MonthlyNetCost { get; set; }
+        [DataMember]
+        public decimal MonthlyDiscountedPrice { get; set; }
+        [DataMember]
+        public string simType { get; set; }
+        [DataMember]
+        public decimal MonthlyDiscountedPriceVATIncl { get; set; }
+
+        [DataMember]
+        public decimal DiscountedPriceVATIncl { get; set; }
+
+        [DataMember]
+        public decimal PlanCardPrice { get; set; }
+
+        [DataMember]
+        public decimal PlanCardDiscountedPrice { get; set; }
+
+        [DataMember]
+        public decimal OriginalPriceVATIncl { get; set; }        
+        [DataMember]
+        public string PackTag { get; set; }
+        [DataMember]
+        public int ProductCode { set; get; }
     }
 
     #region Enums

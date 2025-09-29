@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="fafd4099-35f8-49cb-8764-c7a6160d1a0e" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="955545a4-9d7e-4ccf-bbe7-57bb1a2dd22f" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
@@ -22,13 +22,13 @@
     <MetadataSource Address="http://localhost:64989/StoreFront.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="StoreFront.xsd" MetadataType="Schema" ID="efd92703-d37d-42e6-b248-bf269719b533" SourceId="1" SourceUrl="http://localhost:64989/StoreFront.svc?xsd=xsd2" />
-    <MetadataFile FileName="StoreFront1.xsd" MetadataType="Schema" ID="f658f4e8-76c2-4e75-90f2-c8ece8a9081b" SourceId="1" SourceUrl="http://localhost:64989/StoreFront.svc?xsd=xsd3" />
-    <MetadataFile FileName="StoreFront2.xsd" MetadataType="Schema" ID="b3799e6d-d46f-43b3-a0af-87aec38b4286" SourceId="1" SourceUrl="http://localhost:64989/StoreFront.svc?xsd=xsd4" />
-    <MetadataFile FileName="StoreFront3.xsd" MetadataType="Schema" ID="a31872d9-05fc-4ede-bba5-4152cb32195a" SourceId="1" SourceUrl="http://localhost:64989/StoreFront.svc?xsd=xsd1" />
-    <MetadataFile FileName="StoreFront.disco" MetadataType="Disco" ID="73c60586-de07-4d6c-8b8d-c09dbb029d8e" SourceId="1" SourceUrl="http://localhost:64989/StoreFront.svc?disco" />
-    <MetadataFile FileName="StoreFront4.xsd" MetadataType="Schema" ID="2d4fbd2b-b709-4932-b78e-f108bc97bc94" SourceId="1" SourceUrl="http://localhost:64989/StoreFront.svc?xsd=xsd0" />
-    <MetadataFile FileName="StoreFrontServices.wsdl" MetadataType="Wsdl" ID="5ef40ef4-61d4-4c35-841c-60e494360092" SourceId="1" SourceUrl="http://localhost:64989/StoreFront.svc?wsdl" />
+    <MetadataFile FileName="StoreFront.xsd" MetadataType="Schema" ID="951e32f4-07f7-4933-8aca-1d41068b3a5e" SourceId="1" SourceUrl="http://localhost:64989/StoreFront.svc?xsd=xsd2" />
+    <MetadataFile FileName="StoreFront1.xsd" MetadataType="Schema" ID="976865cf-239c-432d-9fda-6ea033bb26a0" SourceId="1" SourceUrl="http://localhost:64989/StoreFront.svc?xsd=xsd3" />
+    <MetadataFile FileName="StoreFront2.xsd" MetadataType="Schema" ID="67050af0-387a-4e78-8a05-f55f550e50b7" SourceId="1" SourceUrl="http://localhost:64989/StoreFront.svc?xsd=xsd4" />
+    <MetadataFile FileName="StoreFront3.xsd" MetadataType="Schema" ID="3c8e8c9a-4fad-4487-b4c4-459b2dea35a2" SourceId="1" SourceUrl="http://localhost:64989/StoreFront.svc?xsd=xsd1" />
+    <MetadataFile FileName="StoreFront.disco" MetadataType="Disco" ID="20a5213f-e579-4b5f-baf4-8d6dc31d164b" SourceId="1" SourceUrl="http://localhost:64989/StoreFront.svc?disco" />
+    <MetadataFile FileName="StoreFront4.xsd" MetadataType="Schema" ID="b9c9554b-dc3d-4541-9505-e75a7fa6373c" SourceId="1" SourceUrl="http://localhost:64989/StoreFront.svc?xsd=xsd0" />
+    <MetadataFile FileName="StoreFrontServices.wsdl" MetadataType="Wsdl" ID="12c3c77e-5a6d-43cb-8b47-bfc671a2ee78" SourceId="1" SourceUrl="http://localhost:64989/StoreFront.svc?wsdl" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

@@ -4,10 +4,11 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="5cfa7a5c22de4ea59f3e0cbd1607d8e3" Name="Diagram1">
+      <Diagram DiagramId="a561993deef443d1a19caf6befaa3862" Name="Diagram1">
         <EntityTypeShape EntityType="SFModel.BannerDetails" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.Banners" Width="1.5" PointX="0.75" PointY="1.75" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.Brands" Width="1.5" PointX="0.75" PointY="23.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.BrowsePlans" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.CardDetails" Width="1.5" PointX="7.5" PointY="27.25" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.Cards" Width="1.5" PointX="5.25" PointY="23" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.CardShapes" Width="1.5" PointX="3" PointY="23.625" IsExpanded="true" />
@@ -18,24 +19,26 @@
         <EntityTypeShape EntityType="SFModel.ChannelsConfiguration" Width="1.5" PointX="3" PointY="20" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.ChannelShapeAssociation" Width="1.5" PointX="8.25" PointY="24" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.CTAValues" Width="1.5" PointX="5.75" PointY="16" IsExpanded="true" />
-        <EntityTypeShape EntityType="SFModel.DealersActionLog" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.DealersActionLog" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.DigitalServices" Width="1.5" PointX="7.5" PointY="44.375" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.DigitalServicesForCards" Width="1.5" PointX="9.75" PointY="30.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="SFModel.EligibleProductCodes" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.EligibleProductCodes" Width="1.5" PointX="2.75" PointY="5.75" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.ImageSize" Width="1.5" PointX="3" PointY="33.125" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.MainCategories" Width="1.5" PointX="3" PointY="36.25" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.MainCategoryVisibilityByType" Width="1.5" PointX="5.25" PointY="37" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.OffersForCards" Width="1.5" PointX="9.75" PointY="33.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.PopularPlans" Width="1.5" PointX="5.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.PopularPlansDetails" Width="1.5" PointX="4.75" PointY="6.75" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.ShapeTypeAssociation" Width="1.5" PointX="5.25" PointY="28.375" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.SubCategories" Width="1.5" PointX="8" PointY="18" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.SubCategoryOrdering" Width="1.5" PointX="8.25" PointY="36.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="SFModel.sysdiagrams" Width="1.5" PointX="2.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="SFModel.Systems" Width="1.5" PointX="5.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.sysdiagrams" Width="1.5" PointX="6.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.Systems" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.TreeItems" Width="1.5" PointX="3.5" PointY="16.375" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.Types" Width="1.5" PointX="8.25" PointY="41.25" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.VisibilityTypesForCards" Width="1.5" PointX="8.25" PointY="15.375" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.CardVisibilityByType" Width="1.5" PointX="10.5" PointY="27.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="SFModel.VanityDetails" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SFModel.VanityDetails" Width="1.5" PointX="7.75" PointY="3.75" IsExpanded="true" />
         <AssociationConnector Association="SFModel.FK__BannerDetail__BannerId" ManuallyRouted="false" />
         <AssociationConnector Association="SFModel.FK__Cards__BrandId__267ABA7A" ManuallyRouted="false" />
         <AssociationConnector Association="SFModel.FK__CardShape__Brand__22AA2996" ManuallyRouted="false" />

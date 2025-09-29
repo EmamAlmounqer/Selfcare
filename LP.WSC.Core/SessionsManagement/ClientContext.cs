@@ -545,10 +545,16 @@ namespace LP.WSC.Core.SessionsManagement
         }
         public static string Get(string key)
         {
+            string headerValue = "";            
             if (HttpContext.Current != null)
-                return (HttpContext.Current.Items[key] != null ? HttpContext.Current.Items[key] : "").ToString(); //return ((string)HttpClientContext.Get(key) ?? "");
-            else
-                return "";
+            {
+                headerValue = (HttpContext.Current.Items[key] != null ? HttpContext.Current.Items[key] : "").ToString();
+                if (headerValue == "")
+                {
+                    headerValue = (HttpContext.Current.Request.Headers[key] != null ? HttpContext.Current.Request.Headers[key] : "").ToString();
+                }                
+            }
+            return headerValue;           
         }
         public static T GetObject<T>(string key) where T : new()
         {

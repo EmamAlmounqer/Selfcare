@@ -12,7 +12,7 @@
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="BannerId" Type="int" Nullable="false" />
           <Property Name="ValidTill" Type="datetime" />
-          <Property Name="CampaignId" Type="nvarchar" MaxLength="500" />
+          <Property Name="CampaignId" Type="nvarchar" MaxLength="100" />
           <Property Name="HighlightColor" Type="nvarchar" MaxLength="10" />
           <Property Name="ReferralBonus" Type="nvarchar" MaxLength="500" />
           <Property Name="Limit" Type="int" />
@@ -26,7 +26,7 @@
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="UId" Type="nvarchar" MaxLength="40" />
+          <Property Name="UId" Type="int" />
           <Property Name="CTA" Type="nvarchar" MaxLength="500" />
         </EntityType>
         <EntityType Name="Brands">
@@ -35,6 +35,14 @@
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Brand" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BrowsePlans">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductCode" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="18" Scale="0" />
         </EntityType>
         <EntityType Name="CardDetails">
           <Key>
@@ -253,6 +261,24 @@ warning 6002: The table/view 'StoreFront.dbo.CardVisibilityByType' does not have
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="CardDetailId" Type="int" Nullable="false" />
           <Property Name="OfferDetail" Type="nvarchar" MaxLength="500" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PopularPlans">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductCode" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="BundleId" Type="int" Nullable="false" />
+          <Property Name="PlanCode" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="PackTag" Type="nvarchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PopularPlansDetails">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BundleId" Type="int" Nullable="false" />
+          <Property Name="PlanID" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="ShapeTypeAssociation">
           <Key>
@@ -821,6 +847,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <EntitySet Name="BannerDetails" EntityType="Self.BannerDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Banners" EntityType="Self.Banners" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Brands" EntityType="Self.Brands" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BrowsePlans" EntityType="Self.BrowsePlans" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CardDetails" EntityType="Self.CardDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Cards" EntityType="Self.Cards" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CardShapes" EntityType="Self.CardShapes" Schema="dbo" store:Type="Tables" />
@@ -839,6 +866,8 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <EntitySet Name="MainCategories" EntityType="Self.MainCategories" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MainCategoryVisibilityByType" EntityType="Self.MainCategoryVisibilityByType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OffersForCards" EntityType="Self.OffersForCards" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PopularPlans" EntityType="Self.PopularPlans" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PopularPlansDetails" EntityType="Self.PopularPlansDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ShapeTypeAssociation" EntityType="Self.ShapeTypeAssociation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubCategories" EntityType="Self.SubCategories" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubCategoryOrdering" EntityType="Self.SubCategoryOrdering" Schema="dbo" store:Type="Tables" />
@@ -1019,7 +1048,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="BannerId" Type="Int32" Nullable="false" />
           <Property Name="ValidTill" Type="DateTime" Precision="3" />
-          <Property Name="CampaignId" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="HighlightColor" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="ReferralBonus" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="Limit" Type="Int32" />
@@ -1034,7 +1063,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="UId" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="UId" Type="Int32" />
           <Property Name="CTA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="BannerDetails" Relationship="Self.FK__BannerDetail__BannerId" FromRole="Banners" ToRole="BannerDetails" />
         </EntityType>
@@ -1053,6 +1082,14 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <NavigationProperty Name="ImageSize1" Relationship="Self.FK__ImageSize__Brand__540C7B00" FromRole="Brands" ToRole="ImageSize" />
           <NavigationProperty Name="MainCategories" Relationship="Self.FK__MainCateg__Brand__182C9B23" FromRole="Brands" ToRole="MainCategories" />
           <NavigationProperty Name="SubCategories" Relationship="Self.FK__SubCatego__Brand__1920BF5C" FromRole="Brands" ToRole="SubCategories" />
+        </EntityType>
+        <EntityType Name="BrowsePlans">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductCode" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="0" />
         </EntityType>
         <EntityType Name="CardDetails">
           <Key>
@@ -1302,6 +1339,24 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <Property Name="CardDetailId" Type="Int32" Nullable="false" />
           <Property Name="OfferDetail" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="CardDetails" Relationship="Self.FK_OffersForCards_CardDetails" FromRole="OffersForCards" ToRole="CardDetails" />
+        </EntityType>
+        <EntityType Name="PopularPlans">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductCode" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="BundleId" Type="Int32" Nullable="false" />
+          <Property Name="PlanCode" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PackTag" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PopularPlansDetails">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BundleId" Type="Int32" Nullable="false" />
+          <Property Name="PlanID" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="ShapeTypeAssociation">
           <Key>
@@ -1843,6 +1898,7 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <EntitySet Name="BannerDetails" EntityType="Self.BannerDetails" />
           <EntitySet Name="Banners" EntityType="Self.Banners" />
           <EntitySet Name="Brands" EntityType="Self.Brands" />
+          <EntitySet Name="BrowsePlans" EntityType="Self.BrowsePlans" />
           <EntitySet Name="CardDetails" EntityType="Self.CardDetails" />
           <EntitySet Name="Cards" EntityType="Self.Cards" />
           <EntitySet Name="CardShapes" EntityType="Self.CardShapes" />
@@ -1861,6 +1917,8 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
           <EntitySet Name="MainCategories" EntityType="Self.MainCategories" />
           <EntitySet Name="MainCategoryVisibilityByType" EntityType="Self.MainCategoryVisibilityByType" />
           <EntitySet Name="OffersForCards" EntityType="Self.OffersForCards" />
+          <EntitySet Name="PopularPlans" EntityType="Self.PopularPlans" />
+          <EntitySet Name="PopularPlansDetails" EntityType="Self.PopularPlansDetails" />
           <EntitySet Name="ShapeTypeAssociation" EntityType="Self.ShapeTypeAssociation" />
           <EntitySet Name="SubCategories" EntityType="Self.SubCategories" />
           <EntitySet Name="SubCategoryOrdering" EntityType="Self.SubCategoryOrdering" />
@@ -2192,6 +2250,15 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="BrowsePlans">
+            <EntityTypeMapping TypeName="SFModel.BrowsePlans">
+              <MappingFragment StoreEntitySet="BrowsePlans">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="CardDetails">
             <EntityTypeMapping TypeName="SFModel.CardDetails">
               <MappingFragment StoreEntitySet="CardDetails">
@@ -2411,6 +2478,26 @@ warning 6002: The table/view 'StoreFront.dbo.VanityDetails' does not have a prim
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="CardDetailId" ColumnName="CardDetailId" />
                 <ScalarProperty Name="OfferDetail" ColumnName="OfferDetail" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PopularPlans">
+            <EntityTypeMapping TypeName="SFModel.PopularPlans">
+              <MappingFragment StoreEntitySet="PopularPlans">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="BundleId" ColumnName="BundleId" />
+                <ScalarProperty Name="PlanCode" ColumnName="PlanCode" />
+                <ScalarProperty Name="PackTag" ColumnName="PackTag" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PopularPlansDetails">
+            <EntityTypeMapping TypeName="SFModel.PopularPlansDetails">
+              <MappingFragment StoreEntitySet="PopularPlansDetails">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="BundleId" ColumnName="BundleId" />
+                <ScalarProperty Name="PlanID" ColumnName="PlanID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

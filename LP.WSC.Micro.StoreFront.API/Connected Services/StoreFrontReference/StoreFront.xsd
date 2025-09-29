@@ -2205,7 +2205,7 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:element>
-      <xs:element minOccurs="0" name="UID" nillable="true" type="xs:string">
+      <xs:element minOccurs="0" name="UID" nillable="true" type="xs:int">
         <xs:annotation>
           <xs:appinfo>
             <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
@@ -2283,4 +2283,146 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="BannerDetailsDTO" nillable="true" type="tns:BannerDetailsDTO" />
+  <xs:complexType name="GetBrowsePlansResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q37="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q37:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="BrowsePlanList" nillable="true" type="tns:ArrayOfBrowsePlansDTO">
+            <xs:annotation>
+              <xs:appinfo>
+                <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetBrowsePlansResponse" nillable="true" type="tns:GetBrowsePlansResponse" />
+  <xs:complexType name="ArrayOfBrowsePlansDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BrowsePlansDTO" nillable="true" type="tns:BrowsePlansDTO" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBrowsePlansDTO" nillable="true" type="tns:ArrayOfBrowsePlansDTO" />
+  <xs:complexType name="BrowsePlansDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Price" nillable="true" type="xs:decimal">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="ProductCode" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BrowsePlansDTO" nillable="true" type="tns:BrowsePlansDTO" />
+  <xs:complexType name="GetPopularPlansResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q38="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q38:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="PopularPlanList" nillable="true" type="tns:ArrayOfPopularPlansDTO">
+            <xs:annotation>
+              <xs:appinfo>
+                <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetPopularPlansResponse" nillable="true" type="tns:GetPopularPlansResponse" />
+  <xs:complexType name="ArrayOfPopularPlansDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PopularPlansDTO" nillable="true" type="tns:PopularPlansDTO" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPopularPlansDTO" nillable="true" type="tns:ArrayOfPopularPlansDTO" />
+  <xs:complexType name="PopularPlansDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BundleId" type="xs:int">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="Id" type="xs:int">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="PackTag" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="PlanCode" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="Plans" nillable="true" type="tns:ArrayOfPopularPlansDetailsDTO">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="ProductCode" nillable="true" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PopularPlansDTO" nillable="true" type="tns:PopularPlansDTO" />
+  <xs:complexType name="ArrayOfPopularPlansDetailsDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PopularPlansDetailsDTO" nillable="true" type="tns:PopularPlansDetailsDTO" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPopularPlansDetailsDTO" nillable="true" type="tns:ArrayOfPopularPlansDetailsDTO" />
+  <xs:complexType name="PopularPlansDetailsDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BundleId" type="xs:int">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="Id" type="xs:int">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="PlanID" type="xs:int">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PopularPlansDetailsDTO" nillable="true" type="tns:PopularPlansDetailsDTO" />
 </xs:schema>

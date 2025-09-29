@@ -59,6 +59,9 @@
     <Compile Include="Brands.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="BrowsePlans.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="CardDetails.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
@@ -120,6 +123,12 @@
       <DependentUpon>SCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="OffersForCards.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PopularPlans.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PopularPlansDetails.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -2349,6 +2349,58 @@ namespace LP.Storefront.Core
             }
 
             return response;
-        }       
+        }
+
+        public static GetBrowsePlansResponse GetBrowsePlansList()
+        {
+            GetBrowsePlansResponse response = new GetBrowsePlansResponse();
+            List<BrowsePlansDTO> list = new List<BrowsePlansDTO>();
+
+            using (SFEntities db = new SFEntities())
+            {
+
+                list = db
+                    .BrowsePlans
+                    .Select(x => new BrowsePlansDTO()
+                    {                        
+                        ProductCode = x.ProductCode,
+                        Price = x.Price                        
+                    }).ToList();
+                response.BrowsePlanList = list;
+            }
+
+            return response;
+        }
+
+        public static GetPopularPlansResponse GetPopularPlansList()
+        {
+            GetPopularPlansResponse response = new GetPopularPlansResponse();
+            List<PopularPlansDTO> list = new List<PopularPlansDTO>();
+            using (SFEntities db = new SFEntities())
+            {
+
+                list = db.PopularPlans
+                    .Select(x => new PopularPlansDTO()
+                    {
+                        Id = x.Id,
+                        ProductCode = x.ProductCode,
+                        BundleId = x.BundleId,
+                        PlanCode = x.PlanCode,
+                        PackTag = x.PackTag,
+                        Plans = db.PopularPlansDetails
+                          .Where(p => p.BundleId == x.BundleId)
+                          .Select(p => new PopularPlansDetailsDTO
+                          {
+                              Id = p.Id,
+                              BundleId = p.BundleId,
+                              PlanID = p.PlanID
+                          }).ToList()
+                    }).ToList();
+            
+                response.PopularPlanList = list;
+            }
+
+            return response;
+        }
     }
 }
