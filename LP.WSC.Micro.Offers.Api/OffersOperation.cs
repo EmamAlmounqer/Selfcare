@@ -32,6 +32,7 @@ namespace LP.WSC.Micro.Offers.Api
         private string _campaign_type = System.Configuration.ConfigurationManager.AppSettings["campaign_type"];
         private string _MvivabaseUrl = System.Configuration.ConfigurationManager.AppSettings["MvivabaseUrl"];
         private string TestNumber = System.Configuration.ConfigurationManager.AppSettings["TestNumber"];
+        private string VM_MiviaPlanCategory = System.Configuration.ConfigurationManager.AppSettings["VMMiviaPlanCategory"];
         private bool EnableTestNumber = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableTestNumber"] ?? "false");
         private bool EnablePreProdOffers = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnablePreProdOffers"]);
         private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
@@ -1448,6 +1449,9 @@ namespace LP.WSC.Micro.Offers.Api
                     MSISDN = TestNumber;
                 int nResponseCode;
                 string APPlanguage = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
+
+                string VirginBrand = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Brand")) ? (string)HttpClientContext.Get("Virgin-Brand") : "";
+
                 var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, _offerCategory, APPlanguage, out nResponseCode);
                 if (mVivaOffersReponse == null)
                 {
@@ -1473,7 +1477,7 @@ namespace LP.WSC.Micro.Offers.Api
                         var mappedGroup = new MappedOfferGroup
                         {
                             group_id = 1000 + groupedOffers.Count,
-                            offerCategory = offerGroup.Key ?? "special_offer",
+                            offerCategory = (VirginBrand.ToLower() == "virgin" && offerGroup.Key.ToLower() == "plan") ? VM_MiviaPlanCategory : offerGroup.Key ?? "special_offer",
                             show_max_offer = showMax,
                             show_view_all = showViewAll,
                             offers = offerGroup
@@ -1533,7 +1537,7 @@ namespace LP.WSC.Micro.Offers.Api
         private MappedOffer MapSingleOffer(ThirdPartyOffer sourceOffer)
         {
             var primaryMessage = sourceOffer.channels?.primaryMessage?.FirstOrDefault();
-
+            string VirginBrand = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Brand")) ? (string)HttpClientContext.Get("Virgin-Brand") : "";
             if (primaryMessage == null)
             {
                 return new MappedOffer();
@@ -1543,7 +1547,8 @@ namespace LP.WSC.Micro.Offers.Api
             {
                 Id = sourceOffer.Id,
                 campaignId = sourceOffer.campaignId,
-                offerCategory = sourceOffer.offerCategory,
+                offerCategory = (VirginBrand.ToLower() == "virgin" && sourceOffer.offerCategory.ToLower() == "plan") ? VM_MiviaPlanCategory : sourceOffer.offerCategory ?? "special_offer" ,
+                offerSubCategory = sourceOffer.offerSubCategory,
                 offerName = sourceOffer.offerName,
                 offerStartDate = sourceOffer.offerStartDate,
                 offerEndDate = sourceOffer.offerEndDate,
@@ -1556,7 +1561,6 @@ namespace LP.WSC.Micro.Offers.Api
                 buttonFunction = primaryMessage?.message?.buttonFunction ?? string.Empty,
                 validity = primaryMessage?.message?.validityPlan ?? string.Empty,
                 validityPlan = primaryMessage?.message?.validityPlan ?? string.Empty,
-                remainingEffort = primaryMessage?.message?.remainingEffort ?? string.Empty,
                 blueStrip = primaryMessage?.message?.blueStrip1 ?? string.Empty,
                 blueStrip2 = primaryMessage?.message?.blueStrip2 ?? string.Empty,
                 blueStrip3 = primaryMessage?.message?.blueStrip3 ?? string.Empty,
@@ -1577,7 +1581,8 @@ namespace LP.WSC.Micro.Offers.Api
                 navigationId5 = primaryMessage?.message?.navigationId5 ?? string.Empty,
                 bannerFlag = primaryMessage?.message?.bannerFlag ?? string.Empty,
                 PreDefinedBundle = GetPlans(primaryMessage?.message?.planIdEventId ?? string.Empty, out productCode),
-                ProductCode = productCode
+                ProductCode = productCode,
+                remainingEffort = sourceOffer.offerSubCategory == "Accumulation" ? primaryMessage?.message?.remainingEfforts ?? string.Empty : primaryMessage?.message?.remainingEffort ?? string.Empty,
             };
         }
 

@@ -1,5 +1,6 @@
 ﻿using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
+using LP.WSC.Core.PelatroIntergration;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
@@ -2180,13 +2181,13 @@ namespace LP.WSC.Micro.GetPlans.API
         /// <param name="serviceTypes"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public List<AvailablePlansWithPackagesPricing> GetAvailablePlansByProductCodeAsync(string productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN, bool isIncludePromotion, out string responseCode)
+        public List<AvailablePlansWithPackagesPricing> GetAvailablePlansByProductCodeAsync(string productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN, bool isIncludePromotion, bool IsEligibleForMviva, out string responseCode)
         {
             List<AvailablePlansWithPackagesPricing> AvailablePlansWithPackagesPricingList = new List<AvailablePlansWithPackagesPricing>();
             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             foreach (var item in productCode.ToIntegerList())
             {
-                AvailablePlansWithPackagesPricingList.Add(GetAvailablePlansByProductCode(item, includeVanityPlan, regId, serviceTypes, MSISDN, isIncludePromotion, out responseCode));
+                AvailablePlansWithPackagesPricingList.Add(GetAvailablePlansByProductCode(item, includeVanityPlan, regId, serviceTypes, MSISDN, isIncludePromotion, IsEligibleForMviva, out responseCode));
             }
             responseCode = "000";
             return AvailablePlansWithPackagesPricingList;
@@ -2200,7 +2201,7 @@ namespace LP.WSC.Micro.GetPlans.API
         /// <param name="responseCode"></param>
         /// <returns></returns>
 
-        public AvailablePlansWithPackagesPricing GetAvailablePlansByProductCode(int productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN, bool isIncludePromotion, out string responseCode)
+        public AvailablePlansWithPackagesPricing GetAvailablePlansByProductCode(int productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN, bool isIncludePromotion, bool IsEligibleForMviva, out string responseCode)
         {
             responseCode = "0";
             AvailablePlansWithPackagesPricing result = new AvailablePlansWithPackagesPricing();
@@ -2218,6 +2219,8 @@ namespace LP.WSC.Micro.GetPlans.API
             List<Service> AvailableBluTVService = null;
             List<Service> AvailableSTCService = null;
             bool ExtractStandAllownServesis = true;
+            string MVIVAOffersResponse = "";
+            string APPlanguage = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
                 responseCode = "-1";
@@ -2450,7 +2453,19 @@ namespace LP.WSC.Micro.GetPlans.API
                     //--------------------------------------------Change To call the GetPackagePriceListByCustomer if the Customer Had Active Number ----------------------------------------------------
                     if (MSISDN != null)
                     {
-
+                        var NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                        if (NumberDetails != null && NumberDetails.BookingStatus == 1)
+                        {
+                            if (IsEligibleForMviva)
+                            {
+                                int nResponseCode = 0;
+                                var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage, out nResponseCode);
+                                if (mVivaOffersReponse == null)
+                                    MVIVAOffersResponse = string.Empty;
+                                else
+                                    MVIVAOffersResponse = mVivaOffersReponse.Content;
+                            }
+                        }
                         packagePriceTables = client.GetPackagePriceListByCustomer(productCode, MSISDN, out resultCode);
 
                     }
@@ -2663,6 +2678,15 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                 });
                                 #endregion
+                            }
+                            if (!string.IsNullOrEmpty(MVIVAOffersResponse))
+                            {
+                                string Ids = string.Join(",", item.ServiceIds.ToList());
+                                if (packPriceTable.Promotions == null || packPriceTable.Promotions.Count == 0)
+                                    packPriceTable.Promotions = new List<PackagePromotion>();
+                                PelatroWrapper oPelatroWrapper = new PelatroWrapper();
+                                string FilterResponse = oPelatroWrapper.FilterMVIVAOffers(MVIVAOffersResponse, Ids);
+                                AddCVMBonuses(FilterResponse, packPriceTable.Promotions);
                             }
                             result.PackagesPricingTable.Add(packPriceTable);
 
@@ -3901,9 +3925,9 @@ namespace LP.WSC.Micro.GetPlans.API
         {
 
             string APPlanguage = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
-
+            int nRepsonseCode = 0;
             // Get mVivaOffers from third-party service
-            var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage);
+            var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage, out nRepsonseCode);
             if (mVivaOffersReponse == null)
                 return "";
 
@@ -4034,6 +4058,55 @@ namespace LP.WSC.Micro.GetPlans.API
             }
         }
 
+        public void AddCVMBonuses(string MVIVAOffersResponse, List<PackagePromotion> lstPackagePromotion)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(MVIVAOffersResponse))
+                {
+                    var root = JsonConvert.DeserializeObject<RootObject>(MVIVAOffersResponse);
+
+                    var allServices = new List<PackagePromotion>();
+                    string offerStartDate = root.mVivaOffers.offers.FirstOrDefault()?.offerStartDate ?? "";
+                    string offerEndDate = root.mVivaOffers.offers.FirstOrDefault()?.offerEndDate ?? "";
+                    foreach (var offer in root.mVivaOffers.offers)
+                    {
+                        if (offer.channels?.primaryMessage?.Count == 0) continue;
+
+                        var message = offer.channels.primaryMessage[0].message;
+                        //mVIVAblueStrips.MVIVAblueStrip = message.blueStrip1 ?? "";
+                        //mVIVAblueStrips.MVIVAblueStrip2 = message.blueStrip2 ?? "";
+                        //mVIVAblueStrips.MVIVAblueStrip3 = message.blueStrip3 ?? "";
+                        //mVIVAblueStrips.MVIVAblueStripIconsUrl1 = message.blueStripIconsUrl1 ?? "";
+                        //mVIVAblueStrips.MVIVAblueStripIconsUrl2 = message.blueStripIconsUrl2 ?? "";
+                        //mVIVAblueStrips.MVIVAblueStripIconsUrl3 = message.blueStripIconsUrl3 ?? "";
+                        //mVIVAblueStrips.MVIVAofferStartDate = offerStartDate;
+                        //mVIVAblueStrips.MVIVAofferEndDate = offerEndDate;
+                        //mVIVAblueStrips.MVIVAnavigationId5 = message.navigationId5 ?? "";
+                        // Process bonusContentDescription
+                        ProcessBonusJson(message.bonusContentDescription, allServices);
+
+                        // Process bonusAllowanceDataSocialData
+                        ProcessBonusJson(message.bonusAllowanceDataSocialData, allServices);
+
+                        // Process bonusAllowanceMin
+                        ProcessBonusJson(message.bonusAllowanceMin, allServices);
+
+                        ProcessBonusJson(message.bonusAllowanceDiscount, allServices);
+
+                    }
+                    if (allServices.Count > 0)
+                        lstPackagePromotion.AddRange(allServices);
+
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("AddCVMBonuses", "Error: " + ex.Message);
+            }
+        }
+
+
         public void AddCVMBonuses(string MVIVAOffersResponse, PackDetailsResponse PackDetailsResponseObj)
         {
             if (!string.IsNullOrEmpty(MVIVAOffersResponse))
@@ -4102,6 +4175,46 @@ namespace LP.WSC.Micro.GetPlans.API
                     return "Bengali";
                 default:
                     return "English";
+            }
+        }
+
+        public static PackagePromotion FromBonusItem(string json)
+        {
+            PelatroWrapper oPelatroWrapper = new PelatroWrapper();
+            var packagePromotion = new PackagePromotion
+            {
+                Type = "CVMFreePlan",
+                Value = oPelatroWrapper.MappPromotions(json).Replace("_", "-"),
+                PromotionCode = "CVMPromotion",
+                IsMetrics = false,
+            };
+            return packagePromotion;
+        }
+
+
+        private static void ProcessBonusJson(string json, List<PackagePromotion> servicesList)
+        {
+            if (string.IsNullOrWhiteSpace(json)) return;
+            json = json.Replace('“', '"').Replace('”', '"');
+            try
+            {
+                if (json.Trim().StartsWith("["))
+                {
+                    var bonuses = JsonConvert.DeserializeObject<List<BonusItem>>(json);
+                    foreach (var bonus in bonuses)
+                    {
+                        servicesList.Add(FromBonusItem(json));
+                    }
+                }
+                else
+                {
+                    var bonus = JsonConvert.DeserializeObject<BonusItem>(json);
+                    servicesList.Add(FromBonusItem(json));
+                }
+            }
+            catch (Exception ex)
+            {
+
             }
         }
     }

@@ -179,6 +179,9 @@ namespace LP.WSC.Micro.DataContract.Offers
         [DataMember]
         public string offerCategory { get; set; }
         [DataMember]
+        public string offerSubCategory { get; set; }
+        
+        [DataMember]
         public string categoryName { get; set; }
         [DataMember]
         public string offerName { get; set; }
@@ -218,11 +221,11 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string bannerFlag { get; set; }
         [DataMember]
         public List<PreDefinedBundleV3> PreDefinedBundle { set; get; }
-     [DataMember]
+        [DataMember]
         public int ProductCode { get; set; }
     }
 
-   
+
     public class ThirdPartyResponse
     {
         public mVivaOffers mVivaOffers { get; set; }
@@ -243,6 +246,7 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string offerStartDate { get; set; }
         public string offerEndDate { get; set; }
         public string offerCategory { get; set; }
+        public string offerSubCategory { get; set; }
         public int campaignId { get; set; }
         public long priority { get; set; }
         public string Id { get; set; }
@@ -273,6 +277,7 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string blueStrip2 { get; set; }
         public string blueStrip3 { get; set; }
         public string remainingEffort { get; set; }
+        public string remainingEfforts { get; set; }
         public string categoryPriority { get; set; }
         public string categoryName { get; set; }
         public string planPriceDiscounted { get; set; }

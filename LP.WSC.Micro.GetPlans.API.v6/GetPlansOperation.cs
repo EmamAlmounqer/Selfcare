@@ -230,7 +230,7 @@ namespace LP.WSC.Micro.GetPlans.API
             return Response;
         }
 
-        public AvailablePlansByProductCodeResponse GetAvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN, bool isIncludePromotion)
+        public AvailablePlansByProductCodeResponse GetAvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN, bool isIncludePromotion, bool IsEligibleForMviva)
         {
             AvailablePlansByProductCodeResponse Response = new AvailablePlansByProductCodeResponse();
             string Email = null;
@@ -246,7 +246,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response.AvailablePlansWithPackagesPricing = getPlansObj.GetAvailablePlansByProductCodeAsync(productCodes, includeVanityPlan, regId, serviceTypes, MSISDN, isIncludePromotion, out responseCode);
+            Response.AvailablePlansWithPackagesPricing = getPlansObj.GetAvailablePlansByProductCodeAsync(productCodes, includeVanityPlan, regId, serviceTypes, MSISDN, isIncludePromotion, IsEligibleForMviva, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;

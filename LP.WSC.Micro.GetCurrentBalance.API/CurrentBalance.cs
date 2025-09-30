@@ -20,6 +20,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
         private string BalanceCurrency = System.Configuration.ConfigurationManager.AppSettings["BalanceCurrency"];
         private string BounceCounter = System.Configuration.ConfigurationManager.AppSettings["BounceCounter"];
         private string _AdvanceCreditCounter = System.Configuration.ConfigurationManager.AppSettings["AdvanceCreditCounter"];
+        private string _MVIVACashBackCounter = System.Configuration.ConfigurationManager.AppSettings["MVIVACashBackCounter"];
         private bool IsAllowedBonas = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsAllowedBonas"]);
         private decimal BonusPercentage = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["BonusPercentage"]);
 
@@ -32,7 +33,8 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
         /// <returns></returns>
         public CurrentBalanceResponse GetCurrentBalance(string MSISDN, int RegID, out int responseCode)
         {
-
+            var BonusWalletCounter = new Counter();
+            var MVIVACashBackCounter = new Counter();
             string brand = HttpClientContext.Get("Virgin-Brand");
             LP.WSC.Core.POPlanServices.PromotionBenefit _evaluatePromotionOneOff = new LP.WSC.Core.POPlanServices.PromotionBenefit();
             responseCode = 0;
@@ -46,8 +48,6 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                 {
                     if (BookedNumbersDetails.RegId != RegID)
                     {
-                        // var bookednumberinfo = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
-
                         var ChildCheck = db.Access.FirstOrDefault(x => x.RegID == RegID && x.BookedNumberID == BookedNumbersDetails.ID && x.AccessTypeID == 1);
                         if (ChildCheck != null)
                         {
@@ -82,27 +82,31 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                         {
 
                             _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null, null);
-                            string a =JsonConvert.SerializeObject(_evaluatePromotionOneOff);
-                        };
+                            string a = JsonConvert.SerializeObject(_evaluatePromotionOneOff);
+                        }
+                        ;
                         Counter[] counterStrike = null;
                         int getAccountCountersResult = CreditManagementAPIs.GetAccountCounters(MSISDN, out counterStrike);
                         if (getAccountCountersResult == 0)
                         {
-                            Counter aggWalletCounter ;
-                            if (brand!=null && brand.ToLower()== "friendi")
+                            Counter aggWalletCounter;
+                            if (brand != null && brand.ToLower() == "friendi")
                                 aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == FRiENDiaggCounterID.ToString());
                             else
                                 aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == aggCounterID.ToString());
 
-                            var BonusWalletCounter = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString());
-                           
+                            BonusWalletCounter = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString());
+                            MVIVACashBackCounter = counterStrike.FirstOrDefault(x => x.ID == _MVIVACashBackCounter.ToString());
                             var AdvanceCreditWalletCounter = counterStrike.FirstOrDefault(x => x.ID == _AdvanceCreditCounter.ToString());
                             if (aggWalletCounter != null)
                             {
-                                if (BonusWalletCounter != null && IsAllowedBonas)
+                                if ((BonusWalletCounter != null || MVIVACashBackCounter != null) && IsAllowedBonas)
                                 {
                                     result.RemainingBalance = Convert.ToDecimal(aggWalletCounter.CounterValue) /*+ Convert.ToDecimal(BonusWalletCounter.CounterValue)).ToString() +*/+ " " + BalanceCurrency;
-                                    result.BounsWallet = Convert.ToDecimal(BonusWalletCounter.CounterValue);
+                                    if (BonusWalletCounter != null && BonusWalletCounter.CounterValue != null)
+                                        result.BounsWallet = Convert.ToDecimal(BonusWalletCounter.CounterValue);
+                                    if (MVIVACashBackCounter != null && MVIVACashBackCounter.CounterValue != null)
+                                        result.BounsWallet += Convert.ToDecimal(MVIVACashBackCounter.CounterValue);
                                     result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue) /*+ Convert.ToDecimal(BonusWalletCounter.CounterValue)*/;
                                 }
                                 else
@@ -111,7 +115,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                                     result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue);
                                     result.BounsWallet = 0;
                                 }
-                                if(AdvanceCreditWalletCounter != null)
+                                if (AdvanceCreditWalletCounter != null)
                                 {
                                     result.AdvanceCredit = float.Parse(AdvanceCreditWalletCounter.CounterValue);
 
@@ -121,7 +125,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                                 result.BonusPercentage = _evaluatePromotionOneOff.BonusPercentage;
                                 //result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
                                 result.ExpiringBonusAmount = 0;
-                                result.ExpiringBonusDate = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString())?.ExpiryDate??null;
+                                result.ExpiringBonusDate = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString())?.ExpiryDate ?? null;
 
                                 if (ThreSholdDetails != null)
                                 {
@@ -155,14 +159,20 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                             result.Currency = accountDetails.BalanceCurrency;
                             result.RemainingBalanceValue = Convert.ToDecimal(accountDetails.Balance);
                             result.BonusPercentage = BonusPercentage;
-                          //  result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
+                            //  result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
                             result.BounsWallet = 0;
                             result.ExpiringBonusAmount = 0;
-                            result.ExpiringBonusDate = "2021-07-28T09:57:06Z";
                             if (ThreSholdDetails != null)
                             {
                                 result.HasFamilyAllowance = true;
                                 result.FamilyAllowanceAmount = ThreSholdDetails.Amount ?? 0;
+                            }
+                            if (IsAllowedBonas)
+                            {
+                                if (BonusWalletCounter != null && BonusWalletCounter.CounterValue != null)
+                                    result.BounsWallet = Convert.ToDecimal(BonusWalletCounter.CounterValue);
+                                if (MVIVACashBackCounter != null && MVIVACashBackCounter.CounterValue != null)
+                                    result.BounsWallet += Convert.ToDecimal(MVIVACashBackCounter.CounterValue);
                             }
                         }
                         else
@@ -174,39 +184,12 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                     int ErrorCode;
                     string EligibilityAmount = "0";
                     string OutstandingAmount = "0";
-                    //SOSEligibility oSOSEligibility = new SOSEligibility();
-                    //bool _shouldAllowAdvance = oSOSEligibility.SOSEligibilityCheck(MSISDN, out ErrorCode, out EligibilityAmount);
-                    //if (_shouldAllowAdvance)
-                    //{
-                    //    StatusCheckResponse SOSStatusCheck = oSOSEligibility.StatusCheck(MSISDN, out ErrorCode);
-
-
-
-                    //    // string nAdvanceFee = db.AdvanceCreditFeeLookups.FirstOrDefault(x => x.Value == decimal.Parse(EligibilityAmount)).Fee.ToString();
-                    //    //float.Parse(EligibilityAmount) == float.Parse("0.200") ? float.Parse("0.020")
-                    //    //    : float.Parse(EligibilityAmount) == float.Parse("0.450") ? float.Parse("0.050")
-                    //    //    : float.Parse(EligibilityAmount) == float.Parse("0.900") ? float.Parse("0.100") : 0;
-
-
-                    //    result.AdvanceAllowance = Convert.ToInt32(EligibilityAmount);
-                    //    result.ShouldAllowAdvance = _shouldAllowAdvance;
-                    //    result.AdvanceCredit = float.Parse(SOSStatusCheck.OutstandingAmount);
-                    //    //result.AdvanceFee = float.Parse(nAdvanceFee);
-                    //    result.AdvanceDuration = 30;
-                    //    result.AdvanceExpiryDate = DateTime.Now.AddDays(30).ToShortDateString();
-                    //}
-                    //else
-                    //{
-
-                    //        float nAdvanceFee = 0;
-
-
-                        result.AdvanceAllowance = 0;
-                        result.ShouldAllowAdvance = false;
-                        result.AdvanceCredit = 0;
-                        result.AdvanceFee = 0;
-                        result.AdvanceDuration = 0;
-                        result.AdvanceExpiryDate = null;
+                    result.AdvanceAllowance = 0;
+                    result.ShouldAllowAdvance = false;
+                    result.AdvanceCredit = 0;
+                    result.AdvanceFee = 0;
+                    result.AdvanceDuration = 0;
+                    result.AdvanceExpiryDate = null;
                     //}
 
                     //}

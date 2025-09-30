@@ -480,11 +480,11 @@ namespace LP.WSC.Micro.GetPlans.API.V6.Controllers
         #endregion
         [Route("AvailablePlansByProductCode")]
         [HttpGet]
-        public AvailablePlansByProductCodeResponse AvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN, bool? isIncludePromotion = false)
+        public AvailablePlansByProductCodeResponse AvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN, bool? isIncludePromotion = false, bool? IsEligibleForMviva = false)
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "productCode", productCodes }, { "serviceTypes", serviceTypes }, { "includeVanityPlan", includeVanityPlan }, { "MSISDN", MSISDN }, { "isIncludePromotion", isIncludePromotion } };
+            var param = new Dictionary<string, object> { { "productCode", productCodes }, { "serviceTypes", serviceTypes }, { "includeVanityPlan", includeVanityPlan }, { "MSISDN", MSISDN }, { "isIncludePromotion", isIncludePromotion }, { "IsEligibleForMviva", IsEligibleForMviva } };
             AvailablePlansByProductCodeResponse returnParam = new AvailablePlansByProductCodeResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -493,7 +493,7 @@ namespace LP.WSC.Micro.GetPlans.API.V6.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan, MSISDN, isIncludePromotion ?? false);
+                        returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan, MSISDN, isIncludePromotion ?? false, true);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetAvailablePlansByProductCodev4");
                         // return returnParam;

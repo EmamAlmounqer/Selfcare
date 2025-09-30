@@ -798,12 +798,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                         }
 
                         string Ids = string.Join(",", service.ServiceList.Select(x => x.Id).ToList());
-
+                        MVIVAblueStrips mVIVAblueStrips = new MVIVAblueStrips();
                         if (!string.IsNullOrEmpty(MVIVAOffersResponse))
                         {
                             PelatroWrapper oPelatroWrapper = new PelatroWrapper();
                             string FilterResponse = oPelatroWrapper.FilterMVIVAOffers(MVIVAOffersResponse, Ids);
-                            AddCVMBonuses(FilterResponse, Promotion);
+                            AddCVMBonuses(FilterResponse, Promotion, mVIVAblueStrips);
                         }
 
 
@@ -835,6 +835,13 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             //    PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             PlanCardPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
                             OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
+                            MVIVAblueStrip = mVIVAblueStrips.MVIVAblueStrip,
+                            MVIVAblueStrip2= mVIVAblueStrips.MVIVAblueStrip2,
+                            MVIVAblueStripIconsUrl1= mVIVAblueStrips.MVIVAblueStripIconsUrl1,
+                            MVIVAblueStripIconsUrl2 = mVIVAblueStrips.MVIVAblueStripIconsUrl2,
+                            MVIVAnavigationId5= mVIVAblueStrips.MVIVAnavigationId5,
+                            MVIVAofferEndDate= mVIVAblueStrips.MVIVAofferEndDate,
+                            MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate
                         });
                     }
 
@@ -1246,7 +1253,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             PelatroWrapper oPelatroWrapper = new PelatroWrapper();
             var packagePromotion = new PackagePromotion
             {
-                Type = "FreePlan",
+                Type = "CVMFreePlan",
                 Value = oPelatroWrapper.MappPromotions(json).Replace("_", "-"),
                 PromotionCode = "CVMPromotion",
                 IsMetrics = false,
@@ -1281,7 +1288,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             }
         }
 
-        public void AddCVMBonuses(string MVIVAOffersResponse, List<PackagePromotion> lstPackagePromotion)
+        public void AddCVMBonuses(string MVIVAOffersResponse, List<PackagePromotion> lstPackagePromotion, MVIVAblueStrips mVIVAblueStrips)
         {
             try
             {
@@ -1290,23 +1297,22 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     var root = JsonConvert.DeserializeObject<RootObject>(MVIVAOffersResponse);
 
                     var allServices = new List<PackagePromotion>();
-                    string blueStrip = "";
-                    string blueStrip2 = "";
-                    string blueStripIconsUrl1 = "";
-                    string blueStripIconsUrl2 = "";
                     string offerStartDate = root.mVivaOffers.offers.FirstOrDefault()?.offerStartDate ?? "";
                     string offerEndDate = root.mVivaOffers.offers.FirstOrDefault()?.offerEndDate ?? "";
-                    string navigationId5 = "";
                     foreach (var offer in root.mVivaOffers.offers)
                     {
                         if (offer.channels?.primaryMessage?.Count == 0) continue;
 
                         var message = offer.channels.primaryMessage[0].message;
-                        blueStrip = message.blueStrip1;
-                        blueStrip2 = message.blueStrip2;
-                        blueStripIconsUrl1 = message.blueStripIconsUrl1;
-                        blueStripIconsUrl2 = message.blueStripIconsUrl2;
-                        navigationId5 = message.navigationId5;
+                        mVIVAblueStrips.MVIVAblueStrip = message.blueStrip1 ?? "";
+                        mVIVAblueStrips.MVIVAblueStrip2 = message.blueStrip2 ?? "";
+                        mVIVAblueStrips.MVIVAblueStrip3 = message.blueStrip3 ?? "";
+                        mVIVAblueStrips.MVIVAblueStripIconsUrl1 = message.blueStripIconsUrl1 ?? "";
+                        mVIVAblueStrips.MVIVAblueStripIconsUrl2 = message.blueStripIconsUrl2 ?? "";
+                        mVIVAblueStrips.MVIVAblueStripIconsUrl3 = message.blueStripIconsUrl3 ?? "";
+                        mVIVAblueStrips.MVIVAofferStartDate = offerStartDate;
+                        mVIVAblueStrips.MVIVAofferEndDate = offerEndDate;
+                        mVIVAblueStrips.MVIVAnavigationId5 = message.navigationId5 ?? "";
                         // Process bonusContentDescription
                         ProcessBonusJson(message.bonusContentDescription, allServices);
 
@@ -1322,13 +1328,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     if (allServices.Count > 0)
                         lstPackagePromotion.AddRange(allServices);
 
-                    //PackDetailsResponseObj.MVIVAblueStrip = blueStrip ?? "";
-                    //PackDetailsResponseObj.MVIVAblueStrip2 = blueStrip2 ?? "";
-                    //PackDetailsResponseObj.MVIVAblueStripIconsUrl1 = blueStripIconsUrl1 ?? "";
-                    //PackDetailsResponseObj.MVIVAblueStripIconsUrl2 = blueStripIconsUrl2 ?? "";
-                    //PackDetailsResponseObj.MVIVAofferStartDate = offerStartDate;
-                    //PackDetailsResponseObj.MVIVAofferEndDate = offerEndDate;
-                    //PackDetailsResponseObj.MVIVAnavigationId5 = navigationId5 ?? "";
                 }
             }
             catch (Exception ex)

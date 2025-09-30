@@ -45,6 +45,7 @@ namespace LP.WSC.Core.PelatroIntergration
         public string validityPlan { get; set; }
         public string blueStrip1 { get; set; }
         public string blueStrip2 { get; set; }
+        public string blueStrip3 { get; set; }
         public string remainingEffort { get; set; }
         public string categoryPriority { get; set; }
         public string categoryName { get; set; }
@@ -58,6 +59,7 @@ namespace LP.WSC.Core.PelatroIntergration
         public string planIdEventId { get; set; }
         public string blueStripIconsUrl1 { get; set; }
         public string blueStripIconsUrl2 { get; set; }
+        public string blueStripIconsUrl3 { get; set; }
         public string navigationId5 { get; set; }
         public string bannerFlag { get; set; }
         // Other properties as needed...

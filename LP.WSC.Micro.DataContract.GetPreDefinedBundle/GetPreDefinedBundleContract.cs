@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember]
         public List<PreDefinedBundle> GetPreDefinedBundle { set; get; }
     }
-    
+
     [Serializable]
     [DataContract]
     public class GetPreDefinedBundlesByProductCodeResponse : ReturnResponse
@@ -97,7 +97,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public decimal OriginalPriceVATExc { set; get; }
         [DataMember]
         public List<PreDefinedPlan> Plan { set; get; }
-       
+
 
 
         //[DataMember]
@@ -106,7 +106,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
 
     [Serializable]
     [DataContract]
-    public class PreDefinedBundleV3
+    public class PreDefinedBundleV3: MVIVAblueStrips
     {
         [DataMember]
         public int ID { set; get; }
@@ -156,12 +156,38 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
 
         [DataMember]
         public decimal OriginalPriceVATIncl { get; set; }
-
-        
-
-
     }
 
+    [Serializable]
+    [DataContract]
+    public class MVIVAblueStrips
+    {
+        [DataMember]
+        public string MVIVAblueStrip { get; set; }
+
+        [DataMember]
+        public string MVIVAblueStrip2 { get; set; }
+        [DataMember]
+        public string MVIVAblueStrip3 { get; set; }
+
+        [DataMember]
+        public string MVIVAblueStripIconsUrl1 { get; set; }
+
+        [DataMember]
+        public string MVIVAblueStripIconsUrl2 { get; set; }
+
+        [DataMember]
+        public string MVIVAblueStripIconsUrl3 { get; set; }
+
+        [DataMember]
+        public string MVIVAofferStartDate { get; set; }
+
+        [DataMember]
+        public string MVIVAofferEndDate { get; set; }
+
+        [DataMember]
+        public string MVIVAnavigationId5 { get; set; }
+    }
 
     [Serializable]
     [DataContract]
@@ -174,7 +200,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember] public int ExtendedValidity { get; set; }
         [DataMember] public int Validity { get; set; }
         [DataMember] public decimal CustomerPromotionDurationCurrentCycle { get; set; }
-      
+
 
     }
 

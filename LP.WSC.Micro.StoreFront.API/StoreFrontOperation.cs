@@ -42,6 +42,7 @@ namespace LP.WSC.Micro.StoreFront.API
         private readonly string _regularAttributes = ConfigurationManager.AppSettings.Get("RegularAttributes");
         private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
         private List<int> _excludedCodesFromVAT = System.Configuration.ConfigurationManager.AppSettings["ExcludedCodesFromVAT"].ToIntegerList();
+        private readonly int _excludedMVIVASubCategoryId = Convert.ToInt16(ConfigurationManager.AppSettings.Get("ExcludedMVIVASubCategoryId"));
         #endregion
 
         // 1- Getting vanity details for current customer by RegID if StoreFrontTree contains any number card
@@ -185,7 +186,7 @@ namespace LP.WSC.Micro.StoreFront.API
                     if (IsEligibleForMviva)
                     {
                         int nResponseCode = 0;
-                        var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage,out nResponseCode);
+                        var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage, out nResponseCode);
                         if (mVivaOffersReponse == null)
                             MVIVAOffersResponse = string.Empty;
                         else
@@ -589,7 +590,8 @@ namespace LP.WSC.Micro.StoreFront.API
                                         PromotionCode = p.PromotionId + "_" + p.PluginCode,
                                         IsMetrics = p.FreePlan?.IsMetrics ?? false,
                                         Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
-                                        ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
+                                        ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0,
+                                        CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0")
                                     });
                                 }
                                 else if (p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
@@ -622,12 +624,12 @@ namespace LP.WSC.Micro.StoreFront.API
                         }
 
                         string Ids = string.Join(",", service.ServiceList.Select(x => x.Id).ToList());
-
+                        MVIVAblueStrips mVIVAblueStrips = new MVIVAblueStrips();
                         if (!string.IsNullOrEmpty(MVIVAOffersResponse))
                         {
                             PelatroWrapper oPelatroWrapper = new PelatroWrapper();
                             string FilterResponse = oPelatroWrapper.FilterMVIVAOffers(MVIVAOffersResponse, Ids);
-                            AddCVMBonuses(FilterResponse, Promotion);
+                            AddCVMBonuses(FilterResponse, Promotion, mVIVAblueStrips);
                         }
 
                         getPreDefinedBundlesResponse.PreDefinedBundle.Add(
@@ -690,7 +692,7 @@ namespace LP.WSC.Micro.StoreFront.API
         private static void ProcessBonusJson(string json, List<PackagePromotion> servicesList)
         {
             if (string.IsNullOrWhiteSpace(json)) return;
-            json = json.Replace('“', '"').Replace('”', '"');
+            json = json.Replace('\u201C', '"').Replace('\u201D', '"');
             try
             {
                 if (json.Trim().StartsWith("["))
@@ -713,32 +715,30 @@ namespace LP.WSC.Micro.StoreFront.API
             }
         }
 
-        public void AddCVMBonuses(string MVIVAOffersResponse, List<PackagePromotion> lstPackagePromotion)
+        public void AddCVMBonuses(string MVIVAOffersResponse, List<PackagePromotion> lstPackagePromotion, MVIVAblueStrips mVIVAblueStrips)
         {
             try
             {
                 if (!string.IsNullOrEmpty(MVIVAOffersResponse))
                 {
                     var root = JsonConvert.DeserializeObject<RootObject>(MVIVAOffersResponse);
-
                     var allServices = new List<PackagePromotion>();
-                    string blueStrip = "";
-                    string blueStrip2 = "";
-                    string blueStripIconsUrl1 = "";
-                    string blueStripIconsUrl2 = "";
                     string offerStartDate = root.mVivaOffers.offers.FirstOrDefault()?.offerStartDate ?? "";
                     string offerEndDate = root.mVivaOffers.offers.FirstOrDefault()?.offerEndDate ?? "";
-                    string navigationId5 = "";
                     foreach (var offer in root.mVivaOffers.offers)
                     {
                         if (offer.channels?.primaryMessage?.Count == 0) continue;
 
                         var message = offer.channels.primaryMessage[0].message;
-                        blueStrip = message.blueStrip1;
-                        blueStrip2 = message.blueStrip2;
-                        blueStripIconsUrl1 = message.blueStripIconsUrl1;
-                        blueStripIconsUrl2 = message.blueStripIconsUrl2;
-                        navigationId5 = message.navigationId5;
+                        mVIVAblueStrips.MVIVAblueStrip = message.blueStrip1 ?? "";
+                        mVIVAblueStrips.MVIVAblueStrip2 = message.blueStrip2 ?? "";
+                        mVIVAblueStrips.MVIVAblueStrip3 = message.blueStrip3 ?? "";
+                        mVIVAblueStrips.MVIVAblueStripIconsUrl1 = message.blueStripIconsUrl1 ?? "";
+                        mVIVAblueStrips.MVIVAblueStripIconsUrl2 = message.blueStripIconsUrl2 ?? "";
+                        mVIVAblueStrips.MVIVAblueStripIconsUrl3 = message.blueStripIconsUrl3 ?? "";
+                        mVIVAblueStrips.MVIVAofferStartDate = offerStartDate;
+                        mVIVAblueStrips.MVIVAofferEndDate = offerEndDate;
+                        mVIVAblueStrips.MVIVAnavigationId5 = message.navigationId5 ?? "";
                         // Process bonusContentDescription
                         ProcessBonusJson(message.bonusContentDescription, allServices);
 
@@ -753,14 +753,6 @@ namespace LP.WSC.Micro.StoreFront.API
                     }
                     if (allServices.Count > 0)
                         lstPackagePromotion.AddRange(allServices);
-
-                    //PackDetailsResponseObj.MVIVAblueStrip = blueStrip ?? "";
-                    //PackDetailsResponseObj.MVIVAblueStrip2 = blueStrip2 ?? "";
-                    //PackDetailsResponseObj.MVIVAblueStripIconsUrl1 = blueStripIconsUrl1 ?? "";
-                    //PackDetailsResponseObj.MVIVAblueStripIconsUrl2 = blueStripIconsUrl2 ?? "";
-                    //PackDetailsResponseObj.MVIVAofferStartDate = offerStartDate;
-                    //PackDetailsResponseObj.MVIVAofferEndDate = offerEndDate;
-                    //PackDetailsResponseObj.MVIVAnavigationId5 = navigationId5 ?? "";
                 }
             }
             catch (Exception ex)
@@ -1244,70 +1236,7 @@ namespace LP.WSC.Micro.StoreFront.API
                     response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     return response;
                 }
-
-            //int userProductCode = 0;
-            //bool isChangePlanFlow = false;
-
-            //if (isFamily || _allowToChangeProductCode) goto StartMapping;
-            //List<Booked_Numbers> booked = null;
-            //if (string.IsNullOrEmpty(msisdn)) // normal onboarding
-            //    booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
-            //else if (!string.IsNullOrEmpty(msisdn)) // change plan for child
-            //    booked = db.Booked_Numbers.Where(x => x.BookedNumber == msisdn && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
-            //else if (string.IsNullOrEmpty(msisdn)) // change plan for parent
-            //{
-            //    // allow change plan for prepaid and postpaid
-            //    booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).ToList();
-            //    if (booked != null && booked.Count() > 0)
-            //        userProductCode = Convert.ToInt16(booked.FirstNonDefault().ProductCode);
-            //}
-
-            //if (booked != null && booked.Count() > 0)
-            //    userProductCode = Convert.ToInt16(booked.FirstOrDefault().ProductCode);
-
-            //if (userProductCode > 0)
-            //{
-            //    isChangePlanFlow = true;
-            //    var idToBeDeleted = storeFrontTreeResponse.MainCategory.Where(x => x.DisplayInChangePlan).SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards).SelectMany(v => v.CardList).Where(u => u.ProductCode > 0 && u.ProductCode != userProductCode).Select(q => q.Id).ToList();
-            //    if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
-            //    {
-            //        foreach (var cards in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards))
-            //        {
-            //            cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
-            //        }
-            //        foreach (var sub in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList))
-            //        {
-            //            sub.Cards = sub.Cards.Where(card => card.CardList.Count() != 0).ToArray();
-            //        }
-            //        foreach (var main in storeFrontTreeResponse.MainCategory)
-            //        {
-            //            main.SubCategoryList = main.SubCategoryList.Where(x => x.Cards.Count() != 0).ToArray();
-            //        }
-            //    }
-            //}
-
-
-            //      }
-            StartMapping:
-                //if (!isChangePlanFlow)
-                //{
-                //    var idToBeDeleted = storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards).SelectMany(v => v.CardList).Where(u => u.ProductCode > 0 && !productCodeList.Contains(u.ProductCode)).Select(q => q.Id).ToList();
-                //    if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
-                //    {
-                //        foreach (var cards in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList).SelectMany(x => x.Cards))
-                //        {
-                //            cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
-                //        }
-                //        foreach (var sub in storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList))
-                //        {
-                //            sub.Cards = sub.Cards.Where(card => card.CardList.Count() != 0).ToArray();
-                //        }
-                //        foreach (var main in storeFrontTreeResponse.MainCategory)
-                //        {
-                //            main.SubCategoryList = main.SubCategoryList.Where(x => x.Cards.Count() != 0).ToArray();
-                //        }
-                //    }
-                //}
+                StartMapping:
                 int preCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.PredefinedPlanBanner : (int)FriendiCardTypes.PredefinedPlanBanner;
                 int numberCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.NumbersBanner : (int)FriendiCardTypes.NumbersBanner;
 
@@ -1321,7 +1250,10 @@ namespace LP.WSC.Micro.StoreFront.API
                 var result = ParallelInvokeAsync(RegId, storeFrontTreeResponse, preCardTypeId, numberCardTypeId, isTreeHasPlanCard, isTreeHasNumberCard, detailsResponse, IsEligibleForMviva);
                 var data = JsonConvert.SerializeObject(storeFrontTreeResponse.MainCategory);
                 response.MainCategoryList = JsonConvert.DeserializeObject<List<MainCategory>>(data);
-
+                if (!IsEligibleForMviva)
+                {
+                    response.MainCategoryList.ForEach(main => main.SubCategoryList = main.SubCategoryList?.Where(sub => sub.Id != _excludedMVIVASubCategoryId).ToList());
+                }
                 var treeCardDetails = storeFrontTreeResponse.MainCategory.SelectMany(x => x.SubCategoryList.SelectMany(y => y.Cards).SelectMany(v => v.CardList));
 
                 response.MainCategoryList.SelectMany(x => x.SubCategoryList.Where(v => v.Cards.Any(c => c.CardList.Any(q => q.Type == FriendiCardTypes.NumbersBanner.ToString())))).ForEach(y => y.Vanity = treeCardDetails.Where(n => y.Cards.SelectMany(e => e.CardList).Any(l => l.Id == n.Id)).FirstOrDefault().Vanity);
@@ -1703,47 +1635,9 @@ namespace LP.WSC.Micro.StoreFront.API
                         }
                     }
                 }
-            //if (!isFamily && !_allowToChangeProductCode)
-            //{
-            //    int userProductCode = 0;
 
-            //        if (isFamily) goto StartMapping;
-            //        Booked_Numbers booked = null;
-            //        if (string.IsNullOrEmpty(msisdn)) // normal onboarding
-            //            booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
-            //        else if (!string.IsNullOrEmpty(msisdn)) // change plan for child
-            //            booked = db.Booked_Numbers.Where(x => x.BookedNumber == msisdn && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
-            //        else if (string.IsNullOrEmpty(msisdn)) // change plan for parent
-            //            booked = db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault();
-            //        if (booked != null)
-            //            userProductCode = Convert.ToInt16(booked.ProductCode);
-            //        //if (userProductCode > 0)
-            //        //{
-            //        //    isChangePlanFlow = true;
-            //        //    var idToBeDeleted = subResponse.Cards.SelectMany(v => v.CardList).Where(a => a.ProductCode > 0 && a.ProductCode != userProductCode).Select(q => q.Id).ToList();
-            //        //    if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
-            //        //    {
-            //        //        foreach (var cards in subResponse.Cards)
-            //        //        {
-            //        //            cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
-            //        //        }
-            //        //        subResponse.Cards = subResponse.Cards.Where(x => x.CardList.Count() > 0).ToArray();
-            //        //    }
-            //        //}
-            //}
             StartMapping:
-                //if (!isChangePlanFlow)
-                //{
-                //    var idToBeDeleted = subResponse.Cards.SelectMany(v => v.CardList).Where(a => a.ProductCode > 0 && !productCodeList.Contains(a.ProductCode)).Select(q => q.Id).ToList();
-                //    if (idToBeDeleted != null && idToBeDeleted.Count() > 0)
-                //    {
-                //        foreach (var cards in subResponse.Cards)
-                //        {
-                //            cards.CardList = cards.CardList.Where(card => !idToBeDeleted.Contains(card.Id)).ToArray();
-                //        }
-                //        subResponse.Cards = subResponse.Cards.Where(x => x.CardList.Count() > 0).ToArray();
-                //    }
-                //}
+
                 int preCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.PredefinedPlanBanner : (int)FriendiCardTypes.PredefinedPlanBanner;
                 int numberCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.NumbersBanner : (int)FriendiCardTypes.NumbersBanner;
 
