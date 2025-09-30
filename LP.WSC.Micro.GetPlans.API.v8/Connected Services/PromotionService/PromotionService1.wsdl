@@ -27,11 +27,11 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
-      <xsd:import schemaLocation="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import schemaLocation="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+      <xsd:import schemaLocation="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+      <xsd:import schemaLocation="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPromotionService_EvaluatePromotion_InputMessage">
@@ -425,7 +425,7 @@
   </wsdl:binding>
   <wsdl:service name="PromotionService">
     <wsdl:port name="BasicHttpBinding_IPromotionService" binding="tns:BasicHttpBinding_IPromotionService">
-      <soap:address location="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc" />
+      <soap:address location="http://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc" />
     </wsdl:port>
     <wsdl:port name="BasicHttpsBinding_IPromotionService" binding="tns:BasicHttpsBinding_IPromotionService">
       <soap:address location="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc" />

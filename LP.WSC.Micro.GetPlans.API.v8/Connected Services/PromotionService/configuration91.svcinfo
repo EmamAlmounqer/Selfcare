@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Version="9.1" CheckSum="xZXP8XzBOAeYyFyaTnjLoMZNmO5rOCV1WwlWmWYhZ8w=">
+<SavedWcfConfigurationInformation xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Version="9.1" CheckSum="iD+SL/IhfuePKOe4IWMFSdgU5jj2wqrVZuD3i7aO5io=">
   <bindingConfigurations>
     <bindingConfiguration bindingType="basicHttpBinding" name="BasicHttpBinding_IPromotionService1">
       <properties>
@@ -221,10 +221,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="BasicHttpBinding_IPromotionService1" contract="PromotionService.IPromotionService" bindingType="basicHttpBinding" address="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc" bindingConfiguration="BasicHttpBinding_IPromotionService1">
+    <endpoint name="BasicHttpBinding_IPromotionService" contract="PromotionService.IPromotionService" bindingType="basicHttpBinding" address="http://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc" bindingConfiguration="BasicHttpBinding_IPromotionService1">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc</serializedValue>
+          <serializedValue>http://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
@@ -296,7 +296,7 @@
           <serializedValue>False</serializedValue>
         </property>
         <property path="/name" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>BasicHttpBinding_IPromotionService1</serializedValue>
+          <serializedValue>BasicHttpBinding_IPromotionService</serializedValue>
         </property>
         <property path="/kind" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

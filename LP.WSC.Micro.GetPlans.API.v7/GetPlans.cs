@@ -591,6 +591,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = PredefinedPlan.PlanPrice.NetCost } };
                                 if (PredefinedPlan.PlanPrice.TotalPromotionDiscountAmount > 0)
                                 {
+                                    //pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = PredefinedPlan.PlanPrice.NetCost+ PredefinedPlan.PlanPrice.TotalPromotionDiscountAmount } };
                                     pack.PriceDetails.Add(new PriceDetailsObj { Type = "Discount", Value = PredefinedPlan.PlanPrice.TotalPromotionDiscountAmount });
                                 }
                             }
@@ -599,6 +600,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 pack.PriceDetails = PredefinedPlan.PlanPrice.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                 if (PredefinedPlan.PlanPrice.TotalPromotionDiscountAmount > 0)
                                 {
+                                    //pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = PredefinedPlan.PlanPrice.NetCost + PredefinedPlan.PlanPrice.TotalPromotionDiscountAmount } };
                                     pack.PriceDetails.Add(new PriceDetailsObj { Type = "Discount", Value = PredefinedPlan.PlanPrice.TotalPromotionDiscountAmount });
                                 }
                             }
@@ -821,6 +823,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 pack.Weight = availableService.Weight;
                                 if (pack.EligibleToAutoRenew)
                                 {
+                                    pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost  } };
                                     pack.PriceDetails = SmartBundle.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                     if (freePlan != null && freePlan.PromotionDiscountAmount > 0)
                                     {
@@ -832,14 +835,17 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost } };
                                     if (freePlan != null && freePlan.PromotionDiscountAmount > 0)
                                     {
+                                        //pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost + freePlan.PromotionDiscountAmount } };
                                         pack.PriceDetails.Add(new PriceDetailsObj { Type = "Discount", Value = freePlan.PromotionDiscountAmount });
                                     }
                                 }
                                 else
                                 {
+                                    pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost } };
                                     pack.PriceDetails = availableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                     if (freePlan != null && freePlan.PromotionDiscountAmount > 0)
                                     {
+                                        //pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost + freePlan.PromotionDiscountAmount } };
                                         pack.PriceDetails.Add(new PriceDetailsObj { Type = "Discount", Value = freePlan.PromotionDiscountAmount });
                                     }
                                 }
@@ -1636,6 +1642,9 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                     {
                                         if (subscription.FutureServiceID != 0 && subscription.FutureServiceID != subscription.CurrentServiceID)
                                             IsChangeBase = true;
+                                        else if (planType.Name == "DATA-SOCIAL" && subscription.FutureServiceID != 0)
+                                            IsChangeBase = true;
+
                                         else IsChangeBase = false;
 
 
@@ -1760,6 +1769,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                             NextPlansList.Add(subscription.FutureServiceID);
                                                             ObjPurchasablePlan.ZoneID = AvailableServiceByServiceID.ZoneId ?? 0;
                                                             ObjPurchasablePlan.simType = _simType;
+                                                            ObjPurchasablePlan.PlanValidity = AvailableServiceByServiceID.DurationInDays;
 
                                                             if (AvailableServiceByServiceID.ZoneIds.Count > 0 && ObjPurchasablePlan != new PurchasablePlan())
                                                             {
@@ -1813,6 +1823,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                         ObjPurchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), AvailableServiceByServiceID.ChargingType);
                                                         NextPlansList.Add(subscription.FutureServiceID);
                                                         ObjPurchasablePlan.simType = _simType;
+                                                        ObjPurchasablePlan.PlanValidity = AvailableServiceByServiceID.DurationInDays;
 
                                                         if (AvailableServiceByServiceID.ZoneIds.Count > 0 && ObjPurchasablePlan != new PurchasablePlan())
                                                         {
@@ -1850,6 +1861,9 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                         NextPlansList.Add(subscription.FutureServiceID);
                                                         ObjPurchasablePlan.ZoneID = AvailablePlans.ZoneID;
                                                         ObjPurchasablePlan.simType = AvailablePlans.simType;
+                                                        ObjPurchasablePlan.PlanValidity = Convert.ToInt16(AvailablePlans?.Validity??"0");
+
+
 
                                                         subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
 
@@ -1874,6 +1888,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                 ObjPurchasablePlan.VATPercentage = subscription.VATPercentage;
                                                 ObjPurchasablePlan.PriceVATExc = subscription.ServiceCostVATExc;
                                                 ObjPurchasablePlan.simType = _simType;
+                                                ObjPurchasablePlan.PlanValidity = subscription.DurationInDays;
 
                                                 ObjPurchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), (subscription.ServiceChargingType == LP.WSC.Core.POPlanServices.eServiceChargingType.StandaloneRenewable ? LP.WSC.Core.POPlanServices.eServiceChargingType.Promotion : subscription.ServiceChargingType)); //Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType);
                                                 if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)

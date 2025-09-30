@@ -190,7 +190,7 @@ namespace LP.WSC.Micro.Login.API
                     var userNumber = user != null ? db.Booked_Numbers.Where(x => x.IsPrimary == true && x.BookingStatus == 0 && x.RegId == user.ID).FirstOrDefault() : null;
                     Response.PassportID = userNumber != null ? user?.CustomerEligibililty.PassportID : null;
                     Response.isoCode = userNumber != null ? user?.CustomerEligibililty.isoCode3 : null;
-                 
+
                     //add this code for checking, if the email  had commited or initial numbers
                     //to avoid infinte loop and prevent code to call registeration more than 1 time
 
@@ -215,9 +215,13 @@ namespace LP.WSC.Micro.Login.API
                 {
 
                     var userNumber = user != null ? db.Booked_Numbers.Where(x => x.IsPrimary == true && x.BookingStatus == 0 && x.RegId == user.ID).FirstOrDefault() : null;
-                    Response.PassportID = userNumber != null ? user?.CustomerEligibililty.PassportID : null;
-                    Response.isoCode = userNumber != null ? user?.CustomerEligibililty.isoCode3 : null;
-                   // Response.TypeId = userNumber != null ? user?.CustomerEligibililty.IDType : null;
+
+                    if (user.CustomerEligibililtyID != null)
+                    {
+                        Response.PassportID = userNumber != null ? user?.CustomerEligibililty.PassportID : null;
+                        Response.isoCode = userNumber != null ? user?.CustomerEligibililty.isoCode3 : null;
+                    }
+                    // Response.TypeId = userNumber != null ? user?.CustomerEligibililty.IDType : null;
                     if (user.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(user.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.AccessTypeID == 1))))
                     {
 
@@ -1080,7 +1084,7 @@ namespace LP.WSC.Micro.Login.API
                         Email = Email,
                         OperationType = "ChangeContactNumber",
                         WaitResponse = false,
-                        ContactNumber = sendEmailForNotification? logindata.Profile.EmailAddress :  Contactnumber,
+                        ContactNumber = sendEmailForNotification ? logindata.Profile.EmailAddress : Contactnumber,
                         MSISDN = new List<string>()
                         {
                             numbersdetails.BookedNumber

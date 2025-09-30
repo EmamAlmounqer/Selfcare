@@ -82,7 +82,7 @@
       <HintPath>..\2.CoreModules\Utilities\bin\Debug\LP.Core.Utilities.dll</HintPath>
     </Reference>
     <Reference Include="LP.WSC.DataAccess">
-      <HintPath>..\LP.WSC.Micro.RegisterDevice.API\bin\LP.WSC.DataAccess.dll</HintPath>
+      <HintPath>..\LP.WSC.DataAccess\bin\Debug\LP.WSC.DataAccess.dll</HintPath>
     </Reference>
     <Reference Include="LP.WSC.NobillCommunicator">
       <HintPath>..\LP.WSC.NobillCommunicator\bin\Debug\LP.WSC.NobillCommunicator.dll</HintPath>
@@ -172,10 +172,10 @@
     </Reference>
     <Reference Include="System.Web.Http, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\System.Web.Http.dll</HintPath>
+      <HintPath>..\..\..\..\Downloads\Dlls\System.Web.Http.dll</HintPath>
     </Reference>
     <Reference Include="System.Web.Http.WebHost">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\System.Web.Http.WebHost.dll</HintPath>
+      <HintPath>..\..\..\..\Downloads\Dlls\System.Web.Http.WebHost.dll</HintPath>
     </Reference>
     <Reference Include="System.Web.Mvc, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>

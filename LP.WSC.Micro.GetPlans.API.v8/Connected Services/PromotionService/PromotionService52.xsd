@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
-  <xs:import schemaLocation="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+  <xs:import schemaLocation="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:complexType name="PromotionBenefit">
     <xs:sequence>
       <xs:element minOccurs="0" name="AppliedForLastRenewal" type="xs:boolean" />

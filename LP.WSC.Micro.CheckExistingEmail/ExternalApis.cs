@@ -31,6 +31,7 @@ using LP.WSC.Micro.ExternalApis.PromotionService;
 using LP.Utilities;
 using Newtonsoft.Json;
 using System.Web.UI;
+using Service = LP.WSC.Core.POPlanServices.Service;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -1271,7 +1272,7 @@ namespace LP.WSC.Micro.ExternalApis
                     }
 
                     var AuthPayment = db.ServicePayment.Where(x => x.RegId == UserReg.ID).OrderByDescending(x => x.ID).FirstOrDefault();
-                    if (AuthPayment != null && (AuthPayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding|| AuthPayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard))
+                    if (AuthPayment != null && (AuthPayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding || AuthPayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard))
                     {
                         var PaymentStatus = paymentgateway.CheckPaymentStatusV3(AuthPayment.PaymentTransactionId ?? 0);
                         if (PaymentStatus.Status == (int)Core.Utilites.PaymentStatus.Authorised)
@@ -1704,6 +1705,18 @@ namespace LP.WSC.Micro.ExternalApis
             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
             Core.POPlanServices.PromotionBenefit AddPromoresult = new Core.POPlanServices.PromotionBenefit();
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+            List<Service> AvailableService = null;
+            string Language = HttpClientContext.Get("Lang");
+            string data = null;
+            string voice_LCL = null;
+            string voice_INT = null;
+            string data_SOCIAL = null;
+            string voice_FLIXE = null;
+            decimal totalamount = 0;
+            decimal DevicePrice;
+            string price = "0";
+            string Premium_MSISDN = null;
+            string Allowance = "0";
             using (WSCEntities db = new WSCEntities())
             {
 
@@ -1824,7 +1837,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 List<EventParam> parameterList = new List<EventParam>
                                   {
                                   new EventParam() { Name = "scheduledDate", Value =date },
-                                               new EventParam() { Name = "ExpiryDate", Value =Convert.ToDateTime(UserIdentity.ExpiryDate).ToString("dd-MM-yyyy") },                                  
+                                               new EventParam() { Name = "ExpiryDate", Value =Convert.ToDateTime(UserIdentity.ExpiryDate).ToString("dd-MM-yyyy") },
                                     new EventParam() { Name = "MSISDN", Value = number.BookedNumber}
                                   };
                                 notification.CallNotification("Identity/Update", number.BookedNumber, new PostEventData() { EventParam = parameterList }, Days, subscriptionType).GetAwaiter().GetResult();
@@ -2010,7 +2023,8 @@ namespace LP.WSC.Micro.ExternalApis
                                     LP.WSC.Core.Logs.Logs.IntegrationError("Renwal-Subscribe", "ErrorCode: " + "Unknown" + " message: " + ex);
                                     //LP.WSC.Core.Logs.Logs.Error(ex, "Exception while calling Subscribe Api for Extras in Redeemnumber Api");
                                     //return true;
-                                };
+                                }
+                                ;
                             }
                         }
                     }
@@ -2018,11 +2032,11 @@ namespace LP.WSC.Micro.ExternalApis
                     //-------------------------------chargeAuthorizedAmount
                     try
                     {
-                        var AuthPayment = db.ServicePayment.Where(x => x.RegId == number.RegId && x.PaymentStatus!= (int)Core.wsPaymentGateWay.PaymentStatus.Void && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding|| x.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard|| x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(x => x.ID).FirstOrDefault();
+                        var AuthPayment = db.ServicePayment.Where(x => x.RegId == number.RegId && x.PaymentStatus != (int)Core.wsPaymentGateWay.PaymentStatus.Void && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(x => x.ID).FirstOrDefault();
                         if (AuthPayment != null)
                         {
                             var isforFamily = false;
-                            if(AuthPayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || AuthPayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)
+                            if (AuthPayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || AuthPayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)
                             {
                                 isforFamily = true;
                             }
@@ -2034,9 +2048,9 @@ namespace LP.WSC.Micro.ExternalApis
                             UpdateAuthorizeRequest.UserIp = "10.10.10.10";
                             UpdateAuthorizeRequest.Channel = null;
                             UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_Charge";
-                            if(isforFamily)
-                            UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString() + "_" + number.BookedNumber + "_Charge";
-                            
+                            if (isforFamily)
+                                UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString() + "_" + number.BookedNumber + "_Charge";
+
                             UpdateAuthorizeRequest.Ownertelno = null;
                             UpdateAuthorizeRequest.Ownertown = null;
                             UpdateAuthorizeRequest.Device = null;
@@ -2067,16 +2081,82 @@ namespace LP.WSC.Micro.ExternalApis
                                 }
 
                             }
-                            
+
                             UpdateAuthorizeResponse = paymentGateWayAPIs.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
                             if (UpdateAuthorizeResponse.response.IsSuccess)
                             {
+
+                                var planId = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == number.ID)?.SubscriptionTypeIDs ?? null;
+
+                                if ((planId != null))
+                                {
+                                    List<int> intPlanID = planId.ToIntegerList();
+
+                                    using (PlanServiceClient client = new PlanServiceClient())
+                                    {
+                                        AvailableService = client.GetServices(new ServiceRequest { ServiceIds = intPlanID, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle }, IncludeDisabledServices = true });
+                                    }
+
+                                    if (AvailableService != null && AvailableService.Count > 0)
+                                    {
+                                        foreach (var subscription in AvailableService)
+                                        {
+
+                                            if (subscription.ServiceType.ToString() == "DATA")
+                                            {
+                                                data = subscription.NotificationName;
+                                            }
+                                            else if (subscription.ServiceType.ToString() == "VOICE_INT")
+                                            {
+                                                voice_INT = subscription.NotificationName;
+                                            }
+                                            else if (subscription.ServiceType.ToString() == "VOICE_LCL")
+                                            {
+                                                voice_LCL = subscription.NotificationName;
+                                            }
+                                            else if (subscription.ServiceType.ToString() == "DATA_SOCIAL")
+                                            {
+                                                data_SOCIAL = subscription.NotificationName;
+                                            }
+                                            else if (subscription.ServiceType.ToString() == "VOICE_FLEXI")
+                                            {
+                                                voice_FLIXE = subscription.NotificationName;
+                                            }
+
+
+
+                                            totalamount = totalamount + subscription.CostVATExc;
+
+
+                                        }
+                                    }
+
+
+                                }
+
+
+                                parameterList.Add(new EventParam() { Name = "RT7_Data", Value = data });
+                                parameterList.Add(new EventParam() { Name = "RT7_International_Min", Value = voice_INT });
+                                parameterList.Add(new EventParam() { Name = "RT7_Local_Min", Value = voice_LCL });
+                                parameterList.Add(new EventParam() { Name = "DevicePrice", Value = null });
+                                parameterList.Add(new EventParam() { Name = "DATA_SOCIAL", Value = data_SOCIAL });
+                                parameterList.Add(new EventParam() { Name = "VOICE_FLEXI", Value = voice_FLIXE });
+                                parameterList.Add(new EventParam() { Name = "TagName", Value = number.TagName });
+                                parameterList.Add(new EventParam() { Name = "TotalAmount", Value = totalamount.ToString() });
+                                parameterList.Add(new EventParam() { Name = "Premium_MSISDN", Value = Premium_MSISDN });
+                                parameterList.Add(new EventParam() { Name = "Premium_MSISDN_Price", Value = price });
+                                parameterList.Add(new EventParam() { Name = "NE_UserIdentifier_Email", Value = number.Email });
+                                parameterList.Add(new EventParam() { Name = "lang", Value = Language });
+
+                                HttpClientContext.Add("BookedNumber", number.BookedNumber);
+                                HttpClientContext.Add("plans", parameterList);
+                                HttpClientContext.Add("ResponseCode", "8");
                                 parameterList.Add(new EventParam() { Name = "PaymentCapture", Value = "Success" });
                                 var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.SuccessMessage);
                                 var servicePayment = new ServicePayment
                                 {
                                     PaymentTransactionId = strData.PaymentTransactionsId,
-                                    ServiceId = isforFamily? (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment: (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
+                                    ServiceId = isforFamily ? (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment : (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
                                     MSISDN = AuthPayment.MSISDN,
                                     CreationDate = DateTime.Now,
                                     RegId = number.RegId,
@@ -2092,6 +2172,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 db.SaveChanges();
                                 //service payment
                             }
+
                             else
                             {
                                 parameterList.Add(new EventParam() { Name = "PaymentCapture", Value = "Failure" });
@@ -2124,7 +2205,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
 
                     }
-                        return true;
+                    return true;
                 }
 
                 else
@@ -7229,73 +7310,73 @@ namespace LP.WSC.Micro.ExternalApis
 
         }
 
-      /*  public bool ReplaceNumberForMNP(string TempMSISDN, string MNPMSISDN, string Email, bool IsPortIn)
-        {
+        /*  public bool ReplaceNumberForMNP(string TempMSISDN, string MNPMSISDN, string Email, bool IsPortIn)
+          {
 
-            using (WSCEntities db = new WSCEntities())
-            {
-                ReplaceNumberLogs oReplaceNumberLogs = new ReplaceNumberLogs();
-                oReplaceNumberLogs.OldMSISDN = TempMSISDN;
-                oReplaceNumberLogs.NewMSISDN = MNPMSISDN;
-                try
-                {
-                    Registration oRegistration = db.Registration.FirstOrDefault(p => p.Email == Email && p.IsActive);
-                    if (oRegistration == null)
-                    {
-                        oReplaceNumberLogs.ErrorDetails = "Email Not Found";
-                        oReplaceNumberLogs.IsSuccess = false;
-                        db.ReplaceNumberLogs.Add(oReplaceNumberLogs);
-                        db.SaveChanges();
-                        return false;
-                    }
+              using (WSCEntities db = new WSCEntities())
+              {
+                  ReplaceNumberLogs oReplaceNumberLogs = new ReplaceNumberLogs();
+                  oReplaceNumberLogs.OldMSISDN = TempMSISDN;
+                  oReplaceNumberLogs.NewMSISDN = MNPMSISDN;
+                  try
+                  {
+                      Registration oRegistration = db.Registration.FirstOrDefault(p => p.Email == Email && p.IsActive);
+                      if (oRegistration == null)
+                      {
+                          oReplaceNumberLogs.ErrorDetails = "Email Not Found";
+                          oReplaceNumberLogs.IsSuccess = false;
+                          db.ReplaceNumberLogs.Add(oReplaceNumberLogs);
+                          db.SaveChanges();
+                          return false;
+                      }
 
-                    oReplaceNumberLogs.Regid = oRegistration.ID.ToString();
-                    Booked_Numbers oBookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == oRegistration.ID && p.BookedNumber == TempMSISDN);
-                    if (oBookedNumber != null)
-                    {
-                        int unReserveNumber = 0;
-                        if (ReplaceNumberForUnReserveNumber)
-                        {
-                            unReserveNumber = NumberBookingAPIs.UnReserveNumber(oBookedNumber.BookedNumber);
-                            if (unReserveNumber != 0)
-                                oReplaceNumberLogs.ErrorDetails = "Un Reserve Number API Failed for OLD MSISDN, Status =" + unReserveNumber;
+                      oReplaceNumberLogs.Regid = oRegistration.ID.ToString();
+                      Booked_Numbers oBookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == oRegistration.ID && p.BookedNumber == TempMSISDN);
+                      if (oBookedNumber != null)
+                      {
+                          int unReserveNumber = 0;
+                          if (ReplaceNumberForUnReserveNumber)
+                          {
+                              unReserveNumber = NumberBookingAPIs.UnReserveNumber(oBookedNumber.BookedNumber);
+                              if (unReserveNumber != 0)
+                                  oReplaceNumberLogs.ErrorDetails = "Un Reserve Number API Failed for OLD MSISDN, Status =" + unReserveNumber;
 
-                        }
-                        if (!IsPortIn)
-                        {
-                            NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MNPMSISDN);
-                            int responseCode = NumberBookingAPIs.ReserveVanityNumber(MNPMSISDN, numberResponse != null && numberResponse.Message != Response_Code ? 1 : numberResponse.Number.Category);
-                            if (responseCode != 0)
-                                oReplaceNumberLogs.ErrorDetails = "Reserve Vanity Number Failed. Status=" + responseCode;
-                        }
-                        oBookedNumber.BookedNumber = MNPMSISDN;
-                        oBookedNumber.IsMNP = IsPortIn;
-                        oReplaceNumberLogs.IsSuccess = true;
-                        db.ReplaceNumberLogs.Add(oReplaceNumberLogs);
-                        db.SaveChanges();
-                        CommonSession.ClearSessionsDBExceptSessionID(oRegistration.Email, string.Empty);
-                        return true;
-                    }
-                    else
-                    {
-                        oReplaceNumberLogs.ErrorDetails = "Old MSISDN Not Found";
-                        oReplaceNumberLogs.IsSuccess = false;
-                        db.ReplaceNumberLogs.Add(oReplaceNumberLogs);
-                        db.SaveChanges();
-                        return false;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    oReplaceNumberLogs.ErrorDetails = ex.ToString();
-                    oReplaceNumberLogs.IsSuccess = false;
-                    db.ReplaceNumberLogs.Add(oReplaceNumberLogs);
-                    db.SaveChanges();
-                    return false;
-                }
-            }
+                          }
+                          if (!IsPortIn)
+                          {
+                              NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MNPMSISDN);
+                              int responseCode = NumberBookingAPIs.ReserveVanityNumber(MNPMSISDN, numberResponse != null && numberResponse.Message != Response_Code ? 1 : numberResponse.Number.Category);
+                              if (responseCode != 0)
+                                  oReplaceNumberLogs.ErrorDetails = "Reserve Vanity Number Failed. Status=" + responseCode;
+                          }
+                          oBookedNumber.BookedNumber = MNPMSISDN;
+                          oBookedNumber.IsMNP = IsPortIn;
+                          oReplaceNumberLogs.IsSuccess = true;
+                          db.ReplaceNumberLogs.Add(oReplaceNumberLogs);
+                          db.SaveChanges();
+                          CommonSession.ClearSessionsDBExceptSessionID(oRegistration.Email, string.Empty);
+                          return true;
+                      }
+                      else
+                      {
+                          oReplaceNumberLogs.ErrorDetails = "Old MSISDN Not Found";
+                          oReplaceNumberLogs.IsSuccess = false;
+                          db.ReplaceNumberLogs.Add(oReplaceNumberLogs);
+                          db.SaveChanges();
+                          return false;
+                      }
+                  }
+                  catch (Exception ex)
+                  {
+                      oReplaceNumberLogs.ErrorDetails = ex.ToString();
+                      oReplaceNumberLogs.IsSuccess = false;
+                      db.ReplaceNumberLogs.Add(oReplaceNumberLogs);
+                      db.SaveChanges();
+                      return false;
+                  }
+              }
 
-        }*/
+          }*/
         public List<BookedNumber> GetMainUserBookedNumbers(string Email, out int result)
         {
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();

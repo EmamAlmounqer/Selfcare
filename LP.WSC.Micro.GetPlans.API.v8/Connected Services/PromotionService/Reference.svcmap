@@ -22,13 +22,13 @@
     <MetadataSource Address="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="PromotionService2.xsd" MetadataType="Schema" ID="f95c0113-401c-4030-83be-91bfd867ca89" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc?xsd=xsd4" />
-    <MetadataFile FileName="PromotionService.disco" MetadataType="Disco" ID="5d957de8-cfc7-4623-a31d-131d6a9d7200" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc?disco" />
-    <MetadataFile FileName="PromotionService1.xsd" MetadataType="Schema" ID="9879d895-a332-4f52-bc8a-be5a1d19233e" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc?xsd=xsd2" />
-    <MetadataFile FileName="PromotionService3.xsd" MetadataType="Schema" ID="346c346e-deb1-48c3-b67d-6be0ff40be5b" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc?xsd=xsd3" />
-    <MetadataFile FileName="PromotionService4.xsd" MetadataType="Schema" ID="8bc41a9b-fe56-430f-b09e-a51104f8ea2f" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc?xsd=xsd0" />
-    <MetadataFile FileName="PromotionService.xsd" MetadataType="Schema" ID="ccaf30f4-1918-4048-b41f-0eef3ac4b0e8" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc?xsd=xsd1" />
-    <MetadataFile FileName="PromotionService.wsdl" MetadataType="Wsdl" ID="c316854f-a476-4e57-b495-737f05e030bd" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PromotionService.svc?wsdl" />
+    <MetadataFile FileName="PromotionService5.xsd" MetadataType="Schema" ID="5293b0b1-fa0a-46e9-a6ac-813e0b72f790" SourceId="1" SourceUrl="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd4" />
+    <MetadataFile FileName="PromotionService1.disco" MetadataType="Disco" ID="0d62ad7d-0473-4085-9983-95f198a0bd50" SourceId="1" SourceUrl="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc?disco" />
+    <MetadataFile FileName="PromotionService51.xsd" MetadataType="Schema" ID="8fdcf3c2-179c-4afb-aadb-abcfcb150093" SourceId="1" SourceUrl="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd2" />
+    <MetadataFile FileName="PromotionService52.xsd" MetadataType="Schema" ID="30b34984-f52d-465c-8061-c3c3b6ebd362" SourceId="1" SourceUrl="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd3" />
+    <MetadataFile FileName="PromotionService53.xsd" MetadataType="Schema" ID="e12b6cff-4416-4e30-b3dc-b4b35dd64386" SourceId="1" SourceUrl="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd0" />
+    <MetadataFile FileName="PromotionService54.xsd" MetadataType="Schema" ID="089eb7dd-c2a2-46dd-b61f-ca87379fa8e5" SourceId="1" SourceUrl="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc?xsd=xsd1" />
+    <MetadataFile FileName="PromotionService1.wsdl" MetadataType="Wsdl" ID="30bd96f2-71d3-436d-8e20-cac26aad566e" SourceId="1" SourceUrl="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PromotionService.svc?wsdl" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

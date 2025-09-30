@@ -603,6 +603,19 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                                         services.CountryCode = Service.CountryCode;
                                         services.Countries = new List<string>();
                                         services.Zones = new List<string>();
+                                        if (Service != null && Service.ServiceType.ToString() == "DATA_SOCIAL" && Service.SocialChannels != null)
+                                        {
+                                            services.SocialChannels = new List<SocialChannels>();
+                                            foreach (var Channels in Service.SocialChannels)
+                                            {
+                                                SocialChannels SChannel = new SocialChannels()
+                                                {
+                                                    Code = Channels.Code,
+                                                    IsLimited = Channels.IsLimited
+                                                };
+                                                services.SocialChannels.Add(SChannel);
+                                            }
+                                        }
                                         if (Service.Zones != null && Service.Zones.Count > 0)
                                         {
                                             bool isGCC = false;
