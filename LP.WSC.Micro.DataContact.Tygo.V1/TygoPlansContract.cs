@@ -1,0 +1,118 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Runtime.Serialization;
+using LP.WSC.Core.General;
+
+namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
+{
+    [Serializable]
+    [DataContract]
+    public class GetTygoPreDefinedBundlesByProductCodeResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<GetTygoPreDefinedBundlesByProductCode> PreDefinedBundles { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetTygoPreDefinedBundlesByProductCode
+    {
+        [DataMember]
+        public List<TygoPreDefinedBundle> PreDefinedBundle { set; get; }
+        [DataMember]
+        public int ProductCode { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class TygoPreDefinedBundle
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public bool IsPopular { get; set; }
+        [DataMember]
+        public decimal OriginalPrice { set; get; }
+        [DataMember]
+        public decimal DiscountPercentage { set; get; }
+        [DataMember]
+        public decimal DiscountedPrice { set; get; }
+        [DataMember]
+        public decimal DiscountValue { set; get; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public decimal DiscountedPriceVATExc { set; get; }
+        [DataMember]
+        public decimal OriginalPriceVATExc { set; get; }
+        [DataMember]
+        public string PaymentFrequency { get; set; }
+        [DataMember]
+        public string PlanCode { get; set; }
+        [DataMember]
+        public List<TygoPreDefinedPlan> Plan { set; get; }
+        [DataMember]
+        public List<TygoPackagePromotion> Promotions { get; set; }
+        [DataMember]
+        public decimal MonthlyNetCost { get; set; }
+        [DataMember]
+        public decimal MonthlyDiscountedPrice { get; set; }
+        [DataMember]
+        public string simType { get; set; }
+        [DataMember]
+        public decimal MonthlyDiscountedPriceVATIncl { get; set; }
+        [DataMember]
+        public decimal DiscountedPriceVATIncl { get; set; }
+        [DataMember]
+        public decimal PlanCardPrice { get; set; }
+        [DataMember]
+        public decimal PlanCardDiscountedPrice { get; set; }
+        [DataMember]
+        public decimal OriginalPriceVATIncl { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class TygoPackagePromotion
+    {
+        [DataMember] 
+        public string Type { get; set; }
+        [DataMember] 
+        public string Value { get; set; }
+        [DataMember] 
+        public string PromotionCode { get; set; }
+        [DataMember] 
+        public bool IsMetrics { get; set; }
+        [DataMember] 
+        public int ExtendedValidity { get; set; }
+        [DataMember] 
+        public int Validity { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class TygoPreDefinedPlan
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public int PlanID { get; set; }
+        [DataMember]
+        public string ChargingType { get; set; }
+        [DataMember]
+        public int Validity { get; set; }
+        [DataMember]
+        public List<string> Countries { get; set; }
+    }
+}

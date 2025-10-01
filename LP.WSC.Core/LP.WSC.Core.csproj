@@ -122,6 +122,9 @@
       <HintPath>..\packages\Mandrill.2.2.12.0\lib\net45\Mandrill.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>C:\Users\pam_lp_3\Downloads\Dlls\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.ServiceModel.Web">
       <HintPath>C:\Dlls\Microsoft.ServiceModel.Web.dll</HintPath>
     </Reference>

@@ -1,0 +1,179 @@
+﻿using LP.WSC.Core;
+using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContact.Tygo.V1;
+using LP.WSC.NobillCommunicator;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+
+
+namespace LP.WSC.Micro.Tygo.API.V1
+{
+    public class TygoNumberOperation : IDisposable
+    {
+
+        public AvailableNumbersWithVanityLevelResponse GetAvailableNumbersByVanityId(int pageNumber, int pageSize, string vanityLevelIDs)
+        {
+            AvailableNumbersWithVanityLevelResponse response = new AvailableNumbersWithVanityLevelResponse();
+            TygoNumbers TygoPlansObj = new TygoNumbers();
+            int result = 0;
+            List<AvailableNumbersWithVanityLevel> AvailableNumbers;
+            bool numberListResponse = TygoPlansObj.GetAvailableNumberList(pageNumber, pageSize, vanityLevelIDs, out result, out AvailableNumbers);
+            if (result == 0 && numberListResponse)
+            {
+                response.AvailableNumbers = AvailableNumbers;
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            }
+            else
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.Failed].Result;
+            }
+            return response;
+        }
+
+
+        public ReserveNumberResponse ReserveNumber(string MSISDN, string deviceId)
+        {
+            ReserveNumberResponse response = new ReserveNumberResponse();
+            TygoNumbers numberBookingObj = new TygoNumbers();
+            int result = 0;
+            string bookingCode = string.Empty;
+            MSISDN = MSISDN.Replace(" ", "");
+            string _bookingCode = string.Empty;
+            string ReservationDate = string.Empty;
+
+            bool initialreservation = numberBookingObj.ReserveNumber(MSISDN, deviceId, out result, out ReservationDate, out bookingCode);
+            response.BookingCode = bookingCode;
+            response.ReservationDate = ReservationDate;
+            if (result == 0 && initialreservation)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return response;
+            }
+            else if (result == 1)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.IllegalFormatForPhoneNumber].Result;
+                return response;
+            }
+            else if (result == 2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReserved].Result;
+                return response;
+            }
+            else if (result == 3)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReservedButNotCommited].Result;
+                return response;
+            }
+            else if (result == 4)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.ThisNumberIsNoLongerAvailable].Result;
+                return response;
+            }
+            else if (result == 5)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.VanityLevelIsNotSupported].Result;
+                return response;
+            }
+            else if (result == 6)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.youhavependingreservations].Result;
+                return response;
+            }
+            else if (result == 7)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                return response;
+            }
+            else if (result == 8)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.EmailNotVerfiedAndPasswordNotSet].Result;
+                return response;
+            }
+            else if (result == 9)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.MaxBookedNumberNumbersLimitationsForEmail].Result;
+                return response;
+            }
+            else if (result == 10)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
+                return response;
+            }
+            else if (result == 11)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.TheVanityNumberIsNotMatchWithThePaidPlan].Result;
+                return response;
+            }
+            else if (result == 12)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+                return response;
+            }
+
+            response.Response = (new ValidationMsg())[ResponseCode.UnkonwnError].Result;
+            return response;
+        }
+
+
+        public booleanResult UnReserveNumber(string MSISDN, string deviceId)
+        {
+            booleanResult response = new booleanResult();
+            TygoNumbers tygoNumbers = new TygoNumbers();
+            string bookingCode = string.Empty;
+            int result = 0;
+            MSISDN = MSISDN.Replace(" ", "");
+            bool unReserveResult = tygoNumbers.UnReserveNumber(MSISDN, deviceId, out result);
+            if (unReserveResult && result == 0)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (result == 2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.ThereisnoReservedforthisDeviceId].Result;
+            }
+            else if (result == 3)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.YouCanNotCancelYourOwnNumber].Result;
+            }
+            return response;
+        }
+
+
+        public booleanResult ExtendNumberReservation(string MSISDN, string deviceId)
+        {
+            booleanResult response = new booleanResult();
+            TygoNumbers tygoNumbers = new TygoNumbers();
+            string bookingCode = string.Empty;
+            int result = 0;
+            MSISDN = MSISDN.Replace(" ", "");
+            bool extentResult = tygoNumbers.ExtendNumberReservation(MSISDN, deviceId, out result);
+            if (extentResult && result == 0)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (result == 2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            else
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.Failed].Result;
+            }
+            return response;
+        }
+
+
+
+        public void Dispose()
+        {
+            GC.SuppressFinalize(this);
+        }
+    }
+}
