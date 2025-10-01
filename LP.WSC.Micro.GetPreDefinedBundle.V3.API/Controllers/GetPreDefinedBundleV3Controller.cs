@@ -170,13 +170,14 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
 
         [Route("PreDefinedByID")]
         [HttpGet]
-        public GetPreDefinedBundlesByProductCodeV3Response PreDefinedByID(int productCode, string MSISDN, string SeviceIds)
+        public GetPreDefinedBundlesByProductCodeV3Response PreDefinedByID(int productCode, string MSISDN, string SeviceIds, bool? IsEligibleForMviva = false)
         {
             var param = new Dictionary<string, object>();
 
             param.Add("productCode", productCode);
             param.Add("MSISDN", MSISDN);
             param.Add("SeviceIds", SeviceIds);
+            param.Add("IsEligibleForMviva", IsEligibleForMviva);
             var outParam = new Dictionary<string, object>();
             GetPreDefinedBundlesByProductCodeV3Response oGetUpsellingPlan = new GetPreDefinedBundlesByProductCodeV3Response();
             WebAPIResponse faildresponse;
@@ -186,7 +187,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
                 {
                     using (GetPreDefinedBundleOperation getPreDefinedBundleOperation = new GetPreDefinedBundleOperation())
                     {
-                        oGetUpsellingPlan = getPreDefinedBundleOperation.PreDefinedByID(productCode, MSISDN, SeviceIds);
+                        oGetUpsellingPlan = getPreDefinedBundleOperation.PreDefinedByID(productCode, MSISDN, SeviceIds, (bool)IsEligibleForMviva);
                         outParam.Add("GetUpsellingPlan", oGetUpsellingPlan);
                         audit.NotifyOutputParameters(outParam, "", "PreDefinedByID");
 

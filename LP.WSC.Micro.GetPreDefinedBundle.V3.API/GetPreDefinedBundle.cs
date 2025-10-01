@@ -836,11 +836,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             PlanCardPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
                             OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
                             MVIVAblueStrip = mVIVAblueStrips.MVIVAblueStrip,
-                            MVIVAblueStrip2= mVIVAblueStrips.MVIVAblueStrip2,
-                            MVIVAblueStripIconsUrl1= mVIVAblueStrips.MVIVAblueStripIconsUrl1,
+                            MVIVAblueStrip2 = mVIVAblueStrips.MVIVAblueStrip2,
+                            MVIVAblueStripIconsUrl1 = mVIVAblueStrips.MVIVAblueStripIconsUrl1,
                             MVIVAblueStripIconsUrl2 = mVIVAblueStrips.MVIVAblueStripIconsUrl2,
-                            MVIVAnavigationId5= mVIVAblueStrips.MVIVAnavigationId5,
-                            MVIVAofferEndDate= mVIVAblueStrips.MVIVAofferEndDate,
+                            MVIVAnavigationId5 = mVIVAblueStrips.MVIVAnavigationId5,
+                            MVIVAofferEndDate = mVIVAblueStrips.MVIVAofferEndDate,
                             MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate
                         });
                     }
@@ -1125,11 +1125,13 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
 
 
-        public List<GetPreDefinedBundlesByProductCodeV3> PreDefinedByID(int productCode, int regId, string MSISDN, string SeviceIds, out string responseCode)
+        public List<GetPreDefinedBundlesByProductCodeV3> PreDefinedByID(int productCode, int regId, string MSISDN, string SeviceIds, bool IsEligibleForMviva, out string responseCode)
         {
             Booked_Numbers NumberDetails = null;
             int Channel = 4;
             responseCode = "000";
+            string MVIVAOffersResponse = "";
+            string APPlanguage = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
             LP.WSC.Core.POPlanServices.PredefinedPlan PredefinedPlanService = null;
             List<GetPreDefinedBundlesByProductCodeV3> ListOfPreDefinedBundleV3 = new List<GetPreDefinedBundlesByProductCodeV3>();
             GetPreDefinedBundlesByProductCodeV3 OfPreDefinedBundleV3 = new GetPreDefinedBundlesByProductCodeV3();
@@ -1146,23 +1148,25 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     responseCode = "-2";
                     return ListOfPreDefinedBundleV3;
                 }
+                if (IsEligibleForMviva)
+                {
+                    int nResponseCode = 0;
+                    var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage, out nResponseCode);
+                    if (mVivaOffersReponse == null)
+                        MVIVAOffersResponse = string.Empty;
+                    else
+                        MVIVAOffersResponse = mVivaOffersReponse.Content;
+                }
                 List<int> ServicesIDs = SeviceIds.ToIntegerList();
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
                 ResultCode resultCode;
                 using (POPlanServices client = new POPlanServices())
                 {
-
                     PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { MSISDN = MSISDN, ProductCode = client.GetProductCode(regId), ServiceIds = ServicesIDs, PackageTypeID = 1, ChannelID = 99 }, out resultCode).FirstOrDefault();
                     responseCode = resultCode.ErrorCode;
-
                 }
-
-
-
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && PredefinedPlanService != null)
                 {
-
-
                     plans = new List<PreDefinedPlan>();
 
                     foreach (Service plan in PredefinedPlanService.ServiceList)
@@ -1189,11 +1193,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType)
 
                         });
-
-
                     }
-
-
 
                     if (PredefinedPlanService.PlanPrice.Promotions != null && PredefinedPlanService.PlanPrice.Promotions.Count > 0)
                     {
@@ -1216,28 +1216,44 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                     }
 
-
-
+                    MVIVAblueStrips mVIVAblueStrips = new MVIVAblueStrips();
+                    if (!string.IsNullOrEmpty(MVIVAOffersResponse))
+                    {
+                        PelatroWrapper oPelatroWrapper = new PelatroWrapper();
+                        string FilterResponse = oPelatroWrapper.FilterMVIVAOffers(MVIVAOffersResponse, SeviceIds);
+                        AddCVMBonuses(FilterResponse, Promotion, mVIVAblueStrips);
+                    }
                     PreDefinedBundleV3 oPreDefinedBundleV3 = new PreDefinedBundleV3()
                     {
                         IsPopular = PredefinedPlanService.IsPopular,
-                        DiscountedPrice = PredefinedPlanService.PlanPrice.NetCost,
                         DiscountPercentage = PredefinedPlanService.PlanPrice.DiscountPercent,
                         ID = PredefinedPlanService.Id,
                         Name = PredefinedPlanService.PredefinedPlanNameEn,
-
-                        OriginalPrice = PredefinedPlanService.PlanPrice.TotalCost,
-                        DiscountValue = PredefinedPlanService.PlanPrice.DiscountAmount,
+                        OriginalPrice = (PredefinedPlanService.PlanPrice.TotalCost - PredefinedPlanService.PlanPrice.DiscountAmount),
+                        DiscountedPrice = PredefinedPlanService.PlanPrice.NetCost,
+                        DiscountValue = PredefinedPlanService.PlanPrice.PromotionDiscountAmount,
                         DiscountedPriceVATExc = PredefinedPlanService.PlanPrice.NetCostVATExc,
                         OriginalPriceVATExc = PredefinedPlanService.PlanPrice.TotalCostVATExc,
                         VATPercentage = PredefinedPlanService.PlanPrice.VATPercentage,
                         Plan = plans,
                         Promotions = Promotion,
-                        PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
-                        PlanCode = PredefinedPlanService.PredefinedPlanNameEn
+                        PaymentFrequency = "Monthly",
+                        PlanCode = PredefinedPlanService.PredefinedPlanNameEn,
+                        MonthlyNetCost = PredefinedPlanService.PlanPrice.MonthlyNetCost,
+                        MonthlyDiscountedPrice = PredefinedPlanService.PlanPrice.NetCost / PredefinedPlanService.PlanPrice.CommitmentPeriod,
+                        MonthlyDiscountedPriceVATIncl = PredefinedPlanService.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * PredefinedPlanService.PlanPrice.NetCost)),
+                        DiscountedPriceVATIncl = PredefinedPlanService.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * PredefinedPlanService.PlanPrice.NetCost)),
+                        PlanCardDiscountedPrice = PredefinedPlanService.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * PredefinedPlanService.PlanPrice.NetCost)),
+                        PlanCardPrice = (PredefinedPlanService.PlanPrice.TotalCost - PredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (PredefinedPlanService.PlanPrice.TotalCost - PredefinedPlanService.PlanPrice.DiscountAmount))),
+                        OriginalPriceVATIncl = (PredefinedPlanService.PlanPrice.TotalCost - PredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (PredefinedPlanService.PlanPrice.TotalCost - PredefinedPlanService.PlanPrice.DiscountAmount))),
+                        MVIVAblueStrip = mVIVAblueStrips.MVIVAblueStrip,
+                        MVIVAblueStrip2 = mVIVAblueStrips.MVIVAblueStrip2,
+                        MVIVAblueStripIconsUrl1 = mVIVAblueStrips.MVIVAblueStripIconsUrl1,
+                        MVIVAblueStripIconsUrl2 = mVIVAblueStrips.MVIVAblueStripIconsUrl2,
+                        MVIVAnavigationId5 = mVIVAblueStrips.MVIVAnavigationId5,
+                        MVIVAofferEndDate = mVIVAblueStrips.MVIVAofferEndDate,
+                        MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate
                     };
-
-
                     OfPreDefinedBundleV3.PreDefinedBundle.Add(oPreDefinedBundleV3);
                     OfPreDefinedBundleV3.ProductCode = productCode;
 

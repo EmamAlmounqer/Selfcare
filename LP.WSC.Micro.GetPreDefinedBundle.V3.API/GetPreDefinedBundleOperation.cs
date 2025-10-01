@@ -97,7 +97,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
 
 
-        public GetPreDefinedBundlesByProductCodeV3Response PreDefinedByID(int productCode, string MSISDN, string SeviceIds)
+        public GetPreDefinedBundlesByProductCodeV3Response PreDefinedByID(int productCode, string MSISDN, string SeviceIds, bool IsEligibleForMviva)
         {
             //List<int> zonesIds_int = zonesIds.ConvertAll(int.Parse);
             GetPreDefinedBundle oGetPreDefinedBundle = new GetPreDefinedBundle();
@@ -112,7 +112,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                 return oGetUpsellingPlanResponse;
             }
 
-            oGetUpsellingPlanResponse.PreDefinedBundles = oGetPreDefinedBundle.PreDefinedByID(productCode, nRegId,MSISDN, SeviceIds, out responseCode);
+            oGetUpsellingPlanResponse.PreDefinedBundles = oGetPreDefinedBundle.PreDefinedByID(productCode, nRegId,MSISDN, SeviceIds, IsEligibleForMviva, out responseCode);
             if (responseCode == "-1")
             {
                 oGetUpsellingPlanResponse.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;

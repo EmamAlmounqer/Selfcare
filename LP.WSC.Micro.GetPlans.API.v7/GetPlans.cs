@@ -9,7 +9,6 @@ using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.GetPlans;
 using LP.WSC.NobillCommunicator;
-using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using RestSharp;
