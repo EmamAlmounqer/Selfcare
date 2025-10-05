@@ -586,7 +586,9 @@ namespace LP.WSC.Micro.StoreFront.API
                                         IsMetrics = p.FreePlan?.IsMetrics ?? false,
                                         Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
                                         ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0,
-                                        CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0")
+                                        CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0"),
+                                        RemainingCycleOfGetThirdFree = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0")
+                                        
                                     });
                                 }
                                 else if (p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))

@@ -2669,7 +2669,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                 {
                                     if (p.PromotionDTO != null)
                                     {
-                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO?.Value?.Replace("_", "-") ?? "", PromotionCode = p.PromotionId + "_" + p.PluginCode, ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0,CustomerPromotionDurationCurrentCycle =  Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0") }); ;
+                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO?.Value?.Replace("_", "-") ?? "", PromotionCode = p.PromotionId + "_" + p.PluginCode, ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0,CustomerPromotionDurationCurrentCycle =  Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0"),RemainingCycleOfGetThirdFree= Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0") }); ;
+                                                          
                                     }
                                     else if (p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
                                     {

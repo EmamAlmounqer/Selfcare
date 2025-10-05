@@ -248,6 +248,10 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.Adds\LP.WSC.Micro.DataContract.Ads.csproj">
       <Project>{f76638f5-6a79-4c91-b59a-192e7f80283c}</Project>
       <Name>LP.WSC.Micro.DataContract.Ads</Name>

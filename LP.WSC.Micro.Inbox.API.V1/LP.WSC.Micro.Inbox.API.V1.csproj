@@ -214,7 +214,24 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="aspsnippets.facebookapi.dll" />
+    <Content Include="BasicAuthenticationUsingWCF.dll" />
     <Content Include="Global.asax" />
+    <Content Include="Google.Apis.Core.dll" />
+    <Content Include="Google.Apis.dll" />
+    <Content Include="Google.Apis.PlatformServices.dll" />
+    <Content Include="itextsharp.dll" />
+    <Content Include="MailChimp.dll" />
+    <Content Include="MailChimpHelper.dll" />
+    <Content Include="Mandrill.dll" />
+    <Content Include="Microsoft.ApplicationInsights.dll" />
+    <Content Include="Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll" />
+    <Content Include="Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.Design.dll" />
+    <Content Include="Microsoft.Practices.EnterpriseLibrary.Logging.Database.Configuration.Design.dll" />
+    <Content Include="Microsoft.Practices.EnterpriseLibrary.Logging.Database.dll" />
+    <Content Include="Microsoft.ServiceModel.Web.dll" />
+    <Content Include="System.Web.Http.dll" />
+    <Content Include="System.Web.Http.WebHost.dll" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>

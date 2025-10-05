@@ -1,20 +1,21 @@
-﻿using System.Collections.Generic;
+﻿using CallDeliveryAPIs.CarryDataContracts;
+using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
-using LP.WSC.Micro.DataContact.ExternalApis;
-using LP.WSC.Core.Utilites;
-using System;
-using LP.WSC.DataAccess;
-using System.Linq;
+using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
-using System.Linq.Expressions;
-using static LP.WSC.Micro.ExternalApisV2.Helpers;
+using LP.WSC.Core.Utilites;
+using LP.WSC.Core.wsPaymentGateWay;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContact.ExternalApis;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
-using LP.WSC.Core.POPlanServices;
-using System.Transactions;
-using LP.WSC.Core.CRMIntegration;
-using CallDeliveryAPIs.CarryDataContracts;
+using System;
+using System.Collections.Generic;
 using System.Configuration;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Transactions;
+using static LP.WSC.Micro.ExternalApisV2.Helpers;
 
 namespace LP.WSC.Micro.ExternalApisV2
 {
@@ -2245,13 +2246,13 @@ namespace LP.WSC.Micro.ExternalApisV2
                             PaciBuildingNumber = oUserIdentity.PACINumber,
                             issueddate = Convert.ToDateTime(oUserIdentity.DateOfBirth),
                             Document = UserDocuments,
-                            Governerate = oIdentityAddresses?.Governorates.Name,
-                            Area = oIdentityAddresses?.GovernorateAreas.Name,
+                           // Governerate = oIdentityAddresses?.Governorates.Name,
+                           // Area = oIdentityAddresses?.GovernorateAreas.Name,
                             BlockNumber = oIdentityAddresses?.Block,
                             BuildingNumber = oIdentityAddresses?.Building,
                             FloorNumber = oIdentityAddresses?.Floor,
                             StreetName = oIdentityAddresses?.Street,
-                            address = oIdentityAddresses?.Governorates.Name + " - " + oIdentityAddresses?.GovernorateAreas.Name + " - " + oIdentityAddresses?.Street,
+                           // address = oIdentityAddresses?.Governorates.Name + " - " + oIdentityAddresses?.GovernorateAreas.Name + " - " + oIdentityAddresses?.Street,
                         });
                         #endregion
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -2297,6 +2298,87 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
+        }
+
+
+
+        public booleanResult CancelOnboarding(string Email, string MSISDN)
+        {
+
+            string deviceId = string.Empty;
+            string Url = string.Empty;
+            string userIp = (string)HttpClientContext.Get("UserIP");
+            string emailAddresss = ClientContext.Instance["Email"];
+            string ChannelID = (string)HttpClientContext.Get("ChannelID") ?? "Web";
+            string PlanVanityIDs = string.Empty;
+            POPlanServices planServices = new POPlanServices();
+           booleanResult result = new booleanResult();
+            var lstpayment = new List<PaymentItem>();
+            string plansList = string.Empty;
+            result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    Registration UserRegistrationDetails = db.Registration.FirstOrDefault(p => p.Email == Email && p.IsActive);
+                    Booked_Numbers UserCommitNumber = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID &&
+                    (x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) && x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now && x.BookedNumber== MSISDN);
+                    if (UserCommitNumber != null)
+                    {
+
+                        var ifUserHadServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID && x.BookedNumberId == UserCommitNumber.ID/*&& x.ServicePaymentId != null*/);
+
+                        if (ifUserHadServicePaymentId != null)
+                        {
+                            NumberBookingAPIs.UnReserveNumber(UserCommitNumber.BookedNumber);
+                            if (ifUserHadServicePaymentId.ServicePayment != null)
+                            {
+                                var userServicePaymentId = ifUserHadServicePaymentId.ServicePaymentId ?? 0;
+                                var servicePayment = db.ServicePayment.FirstOrDefault(x => x.ID == userServicePaymentId && x.IsConfirmed == true && x.RegId == UserRegistrationDetails.ID);
+                                PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+                                UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                                UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                UpdateAuthorizeRequest.AuthID = servicePayment.PAYID;
+                                UpdateAuthorizeRequest.Subscribername = null;
+                                UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                                UpdateAuthorizeRequest.Channel = null;
+                                UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + UserCommitNumber.BookedNumber + "_Void";
+                                UpdateAuthorizeRequest.Ownertelno = null;
+                                UpdateAuthorizeRequest.Ownertown = null;
+                                UpdateAuthorizeRequest.Device = null;
+                                UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                UpdateAuthorizeRequest.IsSuccess = false;
+                                UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+                                servicePayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.Void;
+                            }
+                            UserCommitNumber.ReservationStatus = (int)ReservationType.cancel;
+                            UserCommitNumber.CancelReservationTime = DateTime.Now;
+                            if (UserCommitNumber.IsMNP)
+                            {
+                                UserCommitNumber.MNPStatusID = (int)eMNPStatus.Cancel;
+                                UserCommitNumber.IsHidden = true;
+                            }
+
+                            db.UserSelectedPlan.RemoveRange(db.UserSelectedPlan.Where(x => x.RegId == UserRegistrationDetails.ID && x.BookedNumberId == UserCommitNumber.ID).AsEnumerable());
+                            db.SaveChanges();
+
+                        }
+                    }
+                    else
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.BookingCancelled].Result;
+                        return result;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    return result;
+                }
+
+            }
+            return result;
         }
     }
 }

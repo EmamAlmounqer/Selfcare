@@ -336,6 +336,8 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         [DataMember] public int ExtendedValidity { get; set; }
         [DataMember] public int Validity { get; set; }
         [DataMember] public decimal CustomerPromotionDurationCurrentCycle { get; set; }
+        [DataMember] public decimal RemainingCycleOfGetThirdFree { get; set; }
+
     }
     [Serializable]
     [DataContract]

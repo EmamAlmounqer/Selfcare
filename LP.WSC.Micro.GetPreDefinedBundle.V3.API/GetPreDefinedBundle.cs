@@ -754,7 +754,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         IsMetrics = p.FreePlan?.IsMetrics ?? false,
                                         Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
                                         ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0,
-                                        CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0")
+                                        CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0"),
+                                        RemainingCycleOfGetThirdFree = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0")
                                     });
                                 }
                                 else if (p.IsAllowed && p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
@@ -955,6 +956,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                                                     Type = p.PromotionDTO.Type,
                                                                     Value = p.PromotionDTO.Value.Replace("_", "-"),
                                                                     PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                                                    IsMetrics = false,
+                                                                    CustomerPromotionDurationCurrentCycle=Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x=>x.Type== "CustomerPromotionDurationCurrentCycle")?.Value?? "0"),
+                                                                    RemainingCycleOfGetThirdFree = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0")
                                                                     IsMetrics = false
 
                                                                 });
