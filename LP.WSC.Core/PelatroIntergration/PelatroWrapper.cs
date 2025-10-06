@@ -180,11 +180,10 @@ namespace LP.WSC.Core.PelatroIntergration
         }
 
 
-        public string MappPromotions(string PelatroJSON)
+        public string MappPromotions(BonusItem source)
         {
-            if (string.IsNullOrWhiteSpace(PelatroJSON)) return "";
-            PelatroJSON = PelatroJSON.Replace('\u201C', '"').Replace('\u201D', '"'); 
-            var source = JsonConvert.DeserializeObject<BonusItem>(PelatroJSON);
+            if (source == null) return "";
+       
             var target = new TargetJson
             {
                 ID = 0,

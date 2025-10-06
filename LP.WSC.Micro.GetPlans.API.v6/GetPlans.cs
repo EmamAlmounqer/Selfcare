@@ -3990,7 +3990,7 @@ namespace LP.WSC.Micro.GetPlans.API
             return filteredResult.ToString();
         }
 
-        public static DataContract.GetPlans.Services FromBonusItem(BonusItem bonus)
+        public static DataContract.GetPlans.Services FromBonusItemForPack(BonusItem bonus)
         {
             var Service = new DataContract.GetPlans.Services
             {
@@ -4044,13 +4044,13 @@ namespace LP.WSC.Micro.GetPlans.API
                     var bonuses = JsonConvert.DeserializeObject<List<BonusItem>>(json);
                     foreach (var bonus in bonuses)
                     {
-                        servicesList.Add(FromBonusItem(bonus));
+                        servicesList.Add(FromBonusItemForPack(bonus));
                     }
                 }
                 else
                 {
                     var bonus = JsonConvert.DeserializeObject<BonusItem>(json);
-                    servicesList.Add(FromBonusItem(bonus));
+                    servicesList.Add(FromBonusItemForPack(bonus));
                 }
             }
             catch (Exception ex)
@@ -4068,29 +4068,17 @@ namespace LP.WSC.Micro.GetPlans.API
                     var root = JsonConvert.DeserializeObject<RootObject>(MVIVAOffersResponse);
 
                     var allServices = new List<PackagePromotion>();
-                    string offerStartDate = root.mVivaOffers.offers.FirstOrDefault()?.offerStartDate ?? "";
-                    string offerEndDate = root.mVivaOffers.offers.FirstOrDefault()?.offerEndDate ?? "";
+           
                     foreach (var offer in root.mVivaOffers.offers)
                     {
                         if (offer.channels?.primaryMessage?.Count == 0) continue;
 
                         var message = offer.channels.primaryMessage[0].message;
-                        //mVIVAblueStrips.MVIVAblueStrip = message.blueStrip1 ?? "";
-                        //mVIVAblueStrips.MVIVAblueStrip2 = message.blueStrip2 ?? "";
-                        //mVIVAblueStrips.MVIVAblueStrip3 = message.blueStrip3 ?? "";
-                        //mVIVAblueStrips.MVIVAblueStripIconsUrl1 = message.blueStripIconsUrl1 ?? "";
-                        //mVIVAblueStrips.MVIVAblueStripIconsUrl2 = message.blueStripIconsUrl2 ?? "";
-                        //mVIVAblueStrips.MVIVAblueStripIconsUrl3 = message.blueStripIconsUrl3 ?? "";
-                        //mVIVAblueStrips.MVIVAofferStartDate = offerStartDate;
-                        //mVIVAblueStrips.MVIVAofferEndDate = offerEndDate;
-                        //mVIVAblueStrips.MVIVAnavigationId5 = message.navigationId5 ?? "";
-                        // Process bonusContentDescription
+                    
                         ProcessBonusJson(message.bonusContentDescription, allServices);
 
-                        // Process bonusAllowanceDataSocialData
                         ProcessBonusJson(message.bonusAllowanceDataSocialData, allServices);
 
-                        // Process bonusAllowanceMin
                         ProcessBonusJson(message.bonusAllowanceMin, allServices);
 
                         ProcessBonusJson(message.bonusAllowanceDiscount, allServices);
@@ -4106,7 +4094,6 @@ namespace LP.WSC.Micro.GetPlans.API
                 LP.WSC.Core.Logs.Logs.IntegrationError("AddCVMBonuses", "Error: " + ex.Message);
             }
         }
-
 
         public void AddCVMBonuses(string MVIVAOffersResponse, PackDetailsResponse PackDetailsResponseObj)
         {
@@ -4179,7 +4166,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
         }
 
-        public static PackagePromotion FromBonusItem(string json)
+        public static PackagePromotion FromBonusItem(BonusItem json)
         {
             PelatroWrapper oPelatroWrapper = new PelatroWrapper();
             var packagePromotion = new PackagePromotion
@@ -4204,13 +4191,13 @@ namespace LP.WSC.Micro.GetPlans.API
                     var bonuses = JsonConvert.DeserializeObject<List<BonusItem>>(json);
                     foreach (var bonus in bonuses)
                     {
-                        servicesList.Add(FromBonusItem(json));
+                        servicesList.Add(FromBonusItem(bonus));
                     }
                 }
                 else
                 {
                     var bonus = JsonConvert.DeserializeObject<BonusItem>(json);
-                    servicesList.Add(FromBonusItem(json));
+                    servicesList.Add(FromBonusItem(bonus));
                 }
             }
             catch (Exception ex)

@@ -1206,6 +1206,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="IsESIM" Type="bit" />
           <Property Name="BookedNumberID" Type="int" />
           <Property Name="IsQSA" Type="bit" Nullable="false" />
+          <Property Name="SMDP_URL" Type="nvarchar" MaxLength="500" />
         </EntityType>
         <EntityType Name="ExchangePricePlan">
           <Key>
@@ -1706,11 +1707,6 @@ warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not ha
           <Property Name="Adjustment Type" Type="nvarchar" MaxLength="250" />
           <Property Name="Process" Type="nvarchar" MaxLength="250" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.NobillReservationExport' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="NobillReservationExport">
-          <Property Name="MSISDN" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="NotificationChannels">
           <Key>
             <PropertyRef Name="ID" />
@@ -1854,12 +1850,6 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="OperationTypeDelivery">
-          <Property Name="id" Type="int" />
-          <Property Name="Operation" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="OTP">
           <Key>
             <PropertyRef Name="Id" />
@@ -2383,7 +2373,6 @@ warning 6002: The table/view 'VMWSC.dbo.reg_bkp_today' does not have a primary k
           <Property Name="AcountStatus" Type="int" />
           <Property Name="IDType" Type="int" />
           <Property Name="AccountType" Type="int" />
-          <Property Name="CustomerID" Type="nvarchar" MaxLength="20" />
           <Property Name="AccountNumber" Type="nvarchar" MaxLength="50" />
           <Property Name="IsActive" Type="bit" Nullable="false" />
           <Property Name="ChannelID" Type="nvarchar" MaxLength="50" />
@@ -2404,6 +2393,7 @@ warning 6002: The table/view 'VMWSC.dbo.reg_bkp_today' does not have a primary k
           <Property Name="CustomerEligibililtyID" Type="int" />
           <Property Name="IsEmailValidated" Type="bit" Nullable="false" />
           <Property Name="IsLoggedin" Type="bit" Nullable="false" />
+          <Property Name="CustomerID" Type="nvarchar" MaxLength="100" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -2879,6 +2869,35 @@ warning 6002: The table/view 'VMWSC.dbo.TygoConfigurations' does not have a prim
           </Key>
           <Property Name="Key" Type="nvarchar" MaxLength="500" Nullable="false" />
           <Property Name="Value" Type="nvarchar" MaxLength="1000" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TygoOrders">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="VirginOrderId" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="VirginCheckoutId" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="TygoOrderId" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="TygoCheckoutId" Type="nvarchar" MaxLength="100" />
+          <Property Name="TygoTransactionId" Type="nvarchar" MaxLength="100" />
+          <Property Name="RegID" Type="int" Nullable="false" />
+          <Property Name="BookedNumberID" Type="int" Nullable="false" />
+          <Property Name="ServicePaymentID" Type="int" />
+          <Property Name="ESimDetailsID" Type="int" />
+          <Property Name="OtpID" Type="int" />
+          <Property Name="OrderStatus" Type="int" Nullable="false" />
+          <Property Name="PlanID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SimTypeId" Type="int" Nullable="false" />
+          <Property Name="ExpiresAt" Type="datetime" Nullable="false" />
+          <Property Name="FeesJson" Type="nvarchar(max)" />
+          <Property Name="TotalAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="PaymentEntityType" Type="nvarchar" MaxLength="50" />
+          <Property Name="PaymentDate" Type="datetime" />
+          <Property Name="NafathTransactionId" Type="nvarchar" MaxLength="100" />
+          <Property Name="ActivationStatus" Type="int" />
+          <Property Name="CreatedAt" Type="datetime" Nullable="false" />
+          <Property Name="UpdatedAt" Type="datetime" Nullable="false" />
+          <Property Name="RowVersion" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
         </EntityType>
         <EntityType Name="UniqueNumber">
           <Key>
@@ -3452,18 +3471,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <ReferentialConstraint>
             <Principal Role="Booked_Numbers">
               <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Booked_Numbers1">
-              <PropertyRef Name="ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_MNP_Details">
-          <End Role="MNP_Details" Type="Self.MNP_Details" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="MNP_Details">
-              <PropertyRef Name="Id" />
             </Principal>
             <Dependent Role="Booked_Numbers1">
               <PropertyRef Name="ID" />
@@ -5126,6 +5133,66 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TygoOrders_BookedNumbers">
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="1" />
+          <End Role="TygoOrders" Type="Self.TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TygoOrders_ESimDetails">
+          <End Role="ESimDetails" Type="Self.ESimDetails" Multiplicity="0..1" />
+          <End Role="TygoOrders" Type="Self.TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ESimDetails">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="ESimDetailsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TygoOrders_OTP">
+          <End Role="OTP" Type="Self.OTP" Multiplicity="0..1" />
+          <End Role="TygoOrders" Type="Self.TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OTP">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="OtpID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TygoOrders_Registration">
+          <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
+          <End Role="TygoOrders" Type="Self.TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="RegID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TygoOrders_ServicePayment">
+          <End Role="ServicePayment" Type="Self.ServicePayment" Multiplicity="0..1" />
+          <End Role="TygoOrders" Type="Self.TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServicePayment">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="ServicePaymentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_UpdateEmailRequest_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
           <End Role="UpdateEmailRequest" Type="Self.UpdateEmailRequest" Multiplicity="*" />
@@ -5580,6 +5647,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySet Name="ThresholdTransaction" EntityType="Self.ThresholdTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ThresholdType" EntityType="Self.ThresholdType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TransactionStatus" EntityType="Self.TransactionStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TygoOrders" EntityType="Self.TygoOrders" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UniqueNumber" EntityType="Self.UniqueNumber" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UpdateEmailRequest" EntityType="Self.UpdateEmailRequest" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserCreditCard" EntityType="Self.UserCreditCard" Schema="dbo" store:Type="Tables" />
@@ -5832,6 +5900,12 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
     [Temp_ActiveSIMCAS_BL].[CustomerID] AS [CustomerID], 
     [Temp_ActiveSIMCAS_BL].[Email] AS [Email]
     FROM [dbo].[Temp_ActiveSIMCAS_BL] AS [Temp_ActiveSIMCAS_BL]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="TygoConfigurations" EntityType="Self.TygoConfigurations" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [TygoConfigurations].[Key] AS [Key], 
+    [TygoConfigurations].[Value] AS [Value]
+    FROM [dbo].[TygoConfigurations] AS [TygoConfigurations]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="VanityLevelPromotions_bkp_11_7" EntityType="Self.VanityLevelPromotions_bkp_11_7" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -6455,6 +6529,26 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <AssociationSet Name="FK_ThresholdTransaction_TransactionStatus" Association="Self.FK_ThresholdTransaction_TransactionStatus">
             <End Role="TransactionStatus" EntitySet="TransactionStatus" />
             <End Role="ThresholdTransaction" EntitySet="ThresholdTransaction" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_BookedNumbers" Association="Self.FK_TygoOrders_BookedNumbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_ESimDetails" Association="Self.FK_TygoOrders_ESimDetails">
+            <End Role="ESimDetails" EntitySet="ESimDetails" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_OTP" Association="Self.FK_TygoOrders_OTP">
+            <End Role="OTP" EntitySet="OTP" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_Registration" Association="Self.FK_TygoOrders_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_ServicePayment" Association="Self.FK_TygoOrders_ServicePayment">
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
           </AssociationSet>
           <AssociationSet Name="FK_UpdateEmailRequest_Registration" Association="Self.FK_UpdateEmailRequest_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -7480,6 +7574,28 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
             <End Role="AccessOption" EntitySet="AccessOption" />
             <End Role="AccessType" EntitySet="AccessType" />
           </AssociationSet>
+          <EntitySet Name="TygoOrders" EntityType="WSCModel.TygoOrders" />
+          <EntitySet Name="TygoConfigurations" EntityType="WSCModel.TygoConfigurations" />
+          <AssociationSet Name="FK_TygoOrders_BookedNumbers" Association="WSCModel.FK_TygoOrders_BookedNumbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_ESimDetails" Association="WSCModel.FK_TygoOrders_ESimDetails">
+            <End Role="ESimDetails" EntitySet="ESimDetails" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_OTP" Association="WSCModel.FK_TygoOrders_OTP">
+            <End Role="OTP" EntitySet="OTP" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_Registration" Association="WSCModel.FK_TygoOrders_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_ServicePayment" Association="WSCModel.FK_TygoOrders_ServicePayment">
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="AbsherCategory">
           <Key>
@@ -7807,6 +7923,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <NavigationProperty Name="PromoCode1" Relationship="WSCModel.FK_PromoCode_Booked_Numbers" FromRole="Booked_Numbers" ToRole="PromoCode" />
           <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
           <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
+          <NavigationProperty Name="TygoOrders" Relationship="WSCModel.FK_TygoOrders_BookedNumbers" FromRole="Booked_Numbers" ToRole="TygoOrders" />
         </EntityType>
         <EntityType Name="Booked_Numbers_test">
           <Key>
@@ -8660,6 +8777,8 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="IsESIM" Type="Boolean" />
           <Property Name="BookedNumberID" Type="Int32" />
           <Property Name="IsQSA" Type="Boolean" Nullable="false" />
+          <Property Name="SMDP_URL" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TygoOrders" Relationship="WSCModel.FK_TygoOrders_ESimDetails" FromRole="ESimDetails" ToRole="TygoOrders" />
         </EntityType>
         <EntityType Name="ExchangePricePlan">
           <Key>
@@ -9278,6 +9397,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="ExpiryDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="IsUsed" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="TygoOrders" Relationship="WSCModel.FK_TygoOrders_OTP" FromRole="OTP" ToRole="TygoOrders" />
         </EntityType>
         <EntityType Name="OTPMonitoredProcess">
           <Key>
@@ -9780,7 +9900,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="AcountStatus" Type="Int32" />
           <Property Name="IDType" Type="Int32" />
           <Property Name="AccountType" Type="Int32" />
-          <Property Name="CustomerID" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="AccountNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="IsActive" Type="Boolean" Nullable="false" />
           <Property Name="ChannelID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
@@ -9835,6 +9955,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <NavigationProperty Name="UserSignature" Relationship="WSCModel.FK_UserSignature_Registration" FromRole="Registration" ToRole="UserSignature" />
           <NavigationProperty Name="Verification" Relationship="WSCModel.FK_Verification_Registration" FromRole="Registration" ToRole="Verification" />
           <NavigationProperty Name="VerifyEmail" Relationship="WSCModel.FK_VerifyEmail_Registration" FromRole="Registration" ToRole="VerifyEmail" />
+          <NavigationProperty Name="TygoOrders" Relationship="WSCModel.FK_TygoOrders_Registration" FromRole="Registration" ToRole="TygoOrders" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -10081,6 +10202,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <NavigationProperty Name="Services" Relationship="WSCModel.FK_ServicePayment_Services" FromRole="ServicePayment" ToRole="Services" />
           <NavigationProperty Name="ServicePaymentRetryDetails" Relationship="WSCModel.FK_ServicePaymentRetryDetails_ServicePayment" FromRole="ServicePayment" ToRole="ServicePaymentRetryDetails" />
           <NavigationProperty Name="UserSelectedPlan" Relationship="WSCModel.FK_UserSelectedPlan_ServicePayment" FromRole="ServicePayment" ToRole="UserSelectedPlan" />
+          <NavigationProperty Name="TygoOrders" Relationship="WSCModel.FK_TygoOrders_ServicePayment" FromRole="ServicePayment" ToRole="TygoOrders" />
         </EntityType>
         <EntityType Name="ServicePaymentRetryDetails">
           <Key>
@@ -13059,6 +13181,108 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <End Type="WSCModel.AccessOption" Role="AccessOption" Multiplicity="*" />
           <End Type="WSCModel.AccessType" Role="AccessType" Multiplicity="*" />
         </Association>
+        <EntityType Name="TygoOrders">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VirginOrderId" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="VirginCheckoutId" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TygoOrderId" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TygoCheckoutId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TygoTransactionId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="BookedNumberID" Type="Int32" Nullable="false" />
+          <Property Name="ServicePaymentID" Type="Int32" />
+          <Property Name="ESimDetailsID" Type="Int32" />
+          <Property Name="OtpID" Type="Int32" />
+          <Property Name="OrderStatus" Type="Int32" Nullable="false" />
+          <Property Name="PlanID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SimTypeId" Type="Int32" Nullable="false" />
+          <Property Name="ExpiresAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FeesJson" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="PaymentEntityType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PaymentDate" Type="DateTime" Precision="3" />
+          <Property Name="NafathTransactionId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ActivationStatus" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="RowVersion" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_TygoOrders_BookedNumbers" FromRole="TygoOrders" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="ESimDetails" Relationship="WSCModel.FK_TygoOrders_ESimDetails" FromRole="TygoOrders" ToRole="ESimDetails" />
+          <NavigationProperty Name="OTP" Relationship="WSCModel.FK_TygoOrders_OTP" FromRole="TygoOrders" ToRole="OTP" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_TygoOrders_Registration" FromRole="TygoOrders" ToRole="Registration" />
+          <NavigationProperty Name="ServicePayment" Relationship="WSCModel.FK_TygoOrders_ServicePayment" FromRole="TygoOrders" ToRole="ServicePayment" />
+        </EntityType>
+        <EntityType Name="TygoConfigurations">
+          <Key>
+            <PropertyRef Name="Key" />
+            <PropertyRef Name="Value" />
+          </Key>
+          <Property Name="Key" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Value" Type="String" Nullable="false" MaxLength="1000" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_TygoOrders_BookedNumbers">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
+          <End Type="WSCModel.TygoOrders" Role="TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TygoOrders_ESimDetails">
+          <End Type="WSCModel.ESimDetails" Role="ESimDetails" Multiplicity="0..1" />
+          <End Type="WSCModel.TygoOrders" Role="TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ESimDetails">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="ESimDetailsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TygoOrders_OTP">
+          <End Type="WSCModel.OTP" Role="OTP" Multiplicity="0..1" />
+          <End Type="WSCModel.TygoOrders" Role="TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OTP">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="OtpID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TygoOrders_Registration">
+          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="1" />
+          <End Type="WSCModel.TygoOrders" Role="TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="RegID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TygoOrders_ServicePayment">
+          <End Type="WSCModel.ServicePayment" Role="ServicePayment" Multiplicity="0..1" />
+          <End Type="WSCModel.TygoOrders" Role="TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServicePayment">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="ServicePaymentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -14202,6 +14426,7 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <EntitySetMapping Name="ESimDetails">
             <EntityTypeMapping TypeName="WSCModel.ESimDetails">
               <MappingFragment StoreEntitySet="ESimDetails">
+                <ScalarProperty Name="SMDP_URL" ColumnName="SMDP_URL" />
                 <ScalarProperty Name="IsQSA" ColumnName="IsQSA" />
                 <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
                 <ScalarProperty Name="IsESIM" ColumnName="IsESIM" />
@@ -16497,6 +16722,44 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
               <ScalarProperty Name="ID" ColumnName="AccessOptionID" />
             </EndProperty>
           </AssociationSetMapping>
+          <EntitySetMapping Name="TygoOrders">
+            <EntityTypeMapping TypeName="WSCModel.TygoOrders">
+              <MappingFragment StoreEntitySet="TygoOrders">
+                <ScalarProperty Name="RowVersion" ColumnName="RowVersion" />
+                <ScalarProperty Name="UpdatedAt" ColumnName="UpdatedAt" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="ActivationStatus" ColumnName="ActivationStatus" />
+                <ScalarProperty Name="NafathTransactionId" ColumnName="NafathTransactionId" />
+                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+                <ScalarProperty Name="PaymentEntityType" ColumnName="PaymentEntityType" />
+                <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+                <ScalarProperty Name="FeesJson" ColumnName="FeesJson" />
+                <ScalarProperty Name="ExpiresAt" ColumnName="ExpiresAt" />
+                <ScalarProperty Name="SimTypeId" ColumnName="SimTypeId" />
+                <ScalarProperty Name="PlanID" ColumnName="PlanID" />
+                <ScalarProperty Name="OrderStatus" ColumnName="OrderStatus" />
+                <ScalarProperty Name="OtpID" ColumnName="OtpID" />
+                <ScalarProperty Name="ESimDetailsID" ColumnName="ESimDetailsID" />
+                <ScalarProperty Name="ServicePaymentID" ColumnName="ServicePaymentID" />
+                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="TygoTransactionId" ColumnName="TygoTransactionId" />
+                <ScalarProperty Name="TygoCheckoutId" ColumnName="TygoCheckoutId" />
+                <ScalarProperty Name="TygoOrderId" ColumnName="TygoOrderId" />
+                <ScalarProperty Name="VirginCheckoutId" ColumnName="VirginCheckoutId" />
+                <ScalarProperty Name="VirginOrderId" ColumnName="VirginOrderId" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TygoConfigurations">
+            <EntityTypeMapping TypeName="WSCModel.TygoConfigurations">
+              <MappingFragment StoreEntitySet="TygoConfigurations">
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Key" ColumnName="Key" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

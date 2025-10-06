@@ -27,6 +27,7 @@ namespace LP.WSC.DataAccess
             this.PromoCode1 = new HashSet<PromoCode>();
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.Threshold = new HashSet<Threshold>();
+            this.TygoOrders = new HashSet<TygoOrders>();
         }
     
         public int ID { get; set; }
@@ -114,5 +115,7 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<ShipmentDetails> ShipmentDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Threshold> Threshold { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TygoOrders> TygoOrders { get; set; }
     }
 }

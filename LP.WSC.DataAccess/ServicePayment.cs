@@ -24,6 +24,7 @@ namespace LP.WSC.DataAccess
             this.OneTimeRechargeByCardLog = new HashSet<OneTimeRechargeByCardLog>();
             this.ServicePaymentRetryDetails = new HashSet<ServicePaymentRetryDetails>();
             this.UserSelectedPlan = new HashSet<UserSelectedPlan>();
+            this.TygoOrders = new HashSet<TygoOrders>();
         }
     
         public int ID { get; set; }
@@ -61,5 +62,7 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<ServicePaymentRetryDetails> ServicePaymentRetryDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserSelectedPlan> UserSelectedPlan { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TygoOrders> TygoOrders { get; set; }
     }
 }

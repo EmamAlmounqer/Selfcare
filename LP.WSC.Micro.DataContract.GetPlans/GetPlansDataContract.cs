@@ -1529,16 +1529,3 @@ public class RootObject
 {
     public MVivaOffers mVivaOffers { get; set; }
 }
-
-// Classes for the nested JSON properties
-public class BonusItem
-{
-    public string icon { get; set; }
-    public string text { get; set; }
-    public string validity { get; set; }
-    public string unit { get; set; }
-    public string timeSegment { get; set; }
-    public string value { get; set; }
-    public List<string> flags { get; set; }
-    public List<string> social { get; set; }
-}

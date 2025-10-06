@@ -282,17 +282,8 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<SIMDeliveryOptionMapping> SIMDeliveryOptionMapping { get; set; }
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
-        public virtual DbSet<AdvanceCreditFeeLookups> AdvanceCreditFeeLookups { get; set; }
-        public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
-        public virtual DbSet<CallMeBackHistory> CallMeBackHistory { get; set; }
-        public virtual DbSet<CVMPromo> CVMPromo { get; set; }
-        public virtual DbSet<IdentityAddresses> IdentityAddresses { get; set; }
-        public virtual DbSet<PACIRequests> PACIRequests { get; set; }
-        public virtual DbSet<Product> Product { get; set; }
-        public virtual DbSet<ProductSelling> ProductSelling { get; set; }
-        public virtual DbSet<ProductSellingException> ProductSellingException { get; set; }
-        public virtual DbSet<ServicePaymentRetryDetails> ServicePaymentRetryDetails { get; set; }
-        public virtual DbSet<VanityLevelsWithNoPromo> VanityLevelsWithNoPromo { get; set; }
-        public virtual DbSet<IdentityProviders> IdentityProviders { get; set; }
+        public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
+        public virtual DbSet<TygoOrders> TygoOrders { get; set; }
+        public virtual DbSet<TygoConfigurations> TygoConfigurations { get; set; }
     }
 }

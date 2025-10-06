@@ -666,7 +666,7 @@ namespace LP.WSC.Micro.StoreFront.API
             }
         }
 
-        public static PackagePromotion FromBonusItem(string json)
+        public static PackagePromotion FromBonusItem(BonusItem json)
         {
             PelatroWrapper oPelatroWrapper = new PelatroWrapper();
             var packagePromotion = new PackagePromotion
@@ -690,13 +690,13 @@ namespace LP.WSC.Micro.StoreFront.API
                     var bonuses = JsonConvert.DeserializeObject<List<BonusItem>>(json);
                     foreach (var bonus in bonuses)
                     {
-                        servicesList.Add(FromBonusItem(json));
+                        servicesList.Add(FromBonusItem(bonus));
                     }
                 }
                 else
                 {
                     var bonus = JsonConvert.DeserializeObject<BonusItem>(json);
-                    servicesList.Add(FromBonusItem(json));
+                    servicesList.Add(FromBonusItem(bonus));
                 }
             }
             catch (Exception ex)

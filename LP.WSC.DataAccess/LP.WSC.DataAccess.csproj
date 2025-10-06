@@ -861,6 +861,9 @@
     <Compile Include="TygoConfigurations.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="TygoOrders.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="UniqueNumber.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

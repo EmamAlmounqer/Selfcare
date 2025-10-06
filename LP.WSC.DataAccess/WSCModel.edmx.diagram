@@ -456,6 +456,13 @@
         <AssociationConnector Association="WSCModel.FK_WSCSessionData_WSCSessionData2" />
         <AssociationConnector Association="WSCModel.CourierProvince" />
         <AssociationConnector Association="WSCModel.AccessTypeOptions" />
+        <EntityTypeShape EntityType="WSCModel.TygoOrders" Width="1.5" PointX="6.7294566737159425" PointY="19.94216606949557" />
+        <EntityTypeShape EntityType="WSCModel.TygoConfigurations" Width="1.5" PointX="8.3173469753551039" PointY="6.0849961070739642" />
+        <AssociationConnector Association="WSCModel.FK_TygoOrders_BookedNumbers" />
+        <AssociationConnector Association="WSCModel.FK_TygoOrders_ESimDetails" />
+        <AssociationConnector Association="WSCModel.FK_TygoOrders_OTP" />
+        <AssociationConnector Association="WSCModel.FK_TygoOrders_Registration" />
+        <AssociationConnector Association="WSCModel.FK_TygoOrders_ServicePayment" />
 
         
         
