@@ -2860,6 +2860,35 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Status" Type="nvarchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="TygoOrders">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="VirginOrderId" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="VirginCheckoutId" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="TygoOrderId" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="TygoCheckoutId" Type="nvarchar" MaxLength="100" />
+          <Property Name="TygoTransactionId" Type="nvarchar" MaxLength="100" />
+          <Property Name="RegID" Type="int" Nullable="false" />
+          <Property Name="BookedNumberID" Type="int" Nullable="false" />
+          <Property Name="ServicePaymentID" Type="int" />
+          <Property Name="ESimDetailsID" Type="int" />
+          <Property Name="OtpID" Type="int" />
+          <Property Name="OrderStatus" Type="int" Nullable="false" />
+          <Property Name="PlanID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SimTypeId" Type="int" Nullable="false" />
+          <Property Name="ExpiresAt" Type="datetime" Nullable="false" />
+          <Property Name="FeesJson" Type="nvarchar(max)" />
+          <Property Name="TotalAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="PaymentEntityType" Type="nvarchar" MaxLength="50" />
+          <Property Name="PaymentDate" Type="datetime" />
+          <Property Name="NafathTransactionId" Type="nvarchar" MaxLength="100" />
+          <Property Name="ActivationStatus" Type="int" />
+          <Property Name="CreatedAt" Type="datetime" Nullable="false" />
+          <Property Name="UpdatedAt" Type="datetime" Nullable="false" />
+          <Property Name="RowVersion" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+        </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'VMWSC.dbo.TygoConfigurations' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="TygoConfigurations">
