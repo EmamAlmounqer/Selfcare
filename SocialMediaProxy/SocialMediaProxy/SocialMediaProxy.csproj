@@ -123,8 +123,9 @@
     <Reference Include="aspsnippets.facebookapi">
       <HintPath>C:\Dlls\aspsnippets.facebookapi.dll</HintPath>
     </Reference>
-    <Reference Include="ASPSnippets.GoogleAPI">
-      <HintPath>C:\Dlls\ASPSnippets.GoogleAPI.dll</HintPath>
+    <Reference Include="ASPSnippets.GoogleAPI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Dlls\ASPSnippets.GoogleAPI.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>

@@ -13,7 +13,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
     public class GetTygoPreDefinedBundlesByProductCodeResponse : ReturnResponse
     {
         [DataMember]
-        public List<GetTygoPreDefinedBundlesByProductCode> PreDefinedBundles { set; get; }
+        public List<GetTygoPreDefinedBundlesByProductCode> PreDefinedBundles { get; set; }
     }
 
     [Serializable]
@@ -21,9 +21,9 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
     public class GetTygoPreDefinedBundlesByProductCode
     {
         [DataMember]
-        public List<TygoPreDefinedBundle> PreDefinedBundle { set; get; }
+        public List<TygoPreDefinedBundle> PreDefinedBundle { get; set; }
         [DataMember]
-        public int ProductCode { set; get; }
+        public int ProductCode { get; set; }
     }
 
     [Serializable]
@@ -31,31 +31,31 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
     public class TygoPreDefinedBundle
     {
         [DataMember]
-        public int ID { set; get; }
+        public int ID { get; set; }
         [DataMember]
         public string Name { get; set; }
         [DataMember]
         public bool IsPopular { get; set; }
         [DataMember]
-        public decimal OriginalPrice { set; get; }
+        public decimal OriginalPrice { get; set; }
         [DataMember]
-        public decimal DiscountPercentage { set; get; }
+        public decimal DiscountPercentage { get; set; }
         [DataMember]
-        public decimal DiscountedPrice { set; get; }
+        public decimal DiscountedPrice { get; set; }
         [DataMember]
-        public decimal DiscountValue { set; get; }
+        public decimal DiscountValue { get; set; }
         [DataMember]
         public decimal VATPercentage { get; set; }
         [DataMember]
-        public decimal DiscountedPriceVATExc { set; get; }
+        public decimal DiscountedPriceVATExc { get; set; }
         [DataMember]
-        public decimal OriginalPriceVATExc { set; get; }
+        public decimal OriginalPriceVATExc { get; set; }
         [DataMember]
         public string PaymentFrequency { get; set; }
         [DataMember]
         public string PlanCode { get; set; }
         [DataMember]
-        public List<TygoPreDefinedPlan> Plan { set; get; }
+        public List<TygoPreDefinedPlan> Plan { get; set; }
         [DataMember]
         public List<TygoPackagePromotion> Promotions { get; set; }
         [DataMember]

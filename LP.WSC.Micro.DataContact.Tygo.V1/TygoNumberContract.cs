@@ -13,9 +13,9 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class AvailableNumbers
     {
         [DataMember]
-        public string PhoneNumber { set; get; }
+        public string PhoneNumber { get; set; }
         [DataMember]
-        public int VanityLevel { set; get; }
+        public int VanityLevel { get; set; }
 
     }
 
@@ -24,9 +24,9 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class AvailableNumbersWithVanityLevel
     {
         [DataMember]
-        public string MSISDN { set; get; }
+        public string MSISDN { get; set; }
         [DataMember]
-        public int VanityLevel { set; get; }
+        public int VanityLevel { get; set; }
     }
 
     [Serializable]
@@ -34,7 +34,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class AvailableNumbersResponse : ReturnResponse
     {
         [DataMember]
-        public List<string> ListResult { set; get; }
+        public List<string> ListResult { get; set; }
         public AvailableNumbersResponse()
             : base()
         {
@@ -46,7 +46,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class AvailableNumbersWithVanityLevelResponse : ReturnResponse
     {
         [DataMember]
-        public List<AvailableNumbersWithVanityLevel> AvailableNumbers { set; get; }
+        public List<AvailableNumbersWithVanityLevel> AvailableNumbers { get; set; }
         public AvailableNumbersWithVanityLevelResponse()
             : base()
         {
@@ -61,10 +61,10 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class ReserveNumberResponse : ReturnResponse
     {
         [DataMember]
-        public string BookingCode { set; get; }
+        public string BookingCode { get; set; }
 
         [DataMember]
-        public string ReservationDate { set; get; }
+        public string ReservationDate { get; set; }
 
     }
 

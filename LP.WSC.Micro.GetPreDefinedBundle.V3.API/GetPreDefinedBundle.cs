@@ -1082,20 +1082,20 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     {
                         Promotion = new List<PackagePromotion>();
                         PredefinedPlanService.PlanPrice.Promotions.ForEach(p =>
+                        {
+                            if (p.PromotionDTO != null)
                             {
-                                if (p.PromotionDTO != null)
+                                Promotion.Add(new PackagePromotion()
                                 {
-                                    Promotion.Add(new PackagePromotion()
-                                    {
 
-                                        Type = p.PromotionDTO.Type,
-                                        Value = p.PromotionDTO.Value.Replace("_", "-"),
-                                        PromotionCode = p.PromotionId + "_" + p.PluginCode,
-                                        IsMetrics = false
+                                    Type = p.PromotionDTO.Type,
+                                    Value = p.PromotionDTO.Value.Replace("_", "-"),
+                                    PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                    IsMetrics = false
 
-                                    });
-                                }
-                            });
+                                });
+                            }
+                        });
 
                     }
 
