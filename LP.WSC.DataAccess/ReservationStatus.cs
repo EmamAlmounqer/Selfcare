@@ -14,20 +14,8 @@ namespace LP.WSC.DataAccess
     
     public partial class ReservationStatus
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public ReservationStatus()
-        {
-            this.Booked_Numbers_test = new HashSet<Booked_Numbers_test>();
-            this.Booked_Numbers_test123 = new HashSet<Booked_Numbers_test123>();
-        }
-    
         public int Id { get; set; }
         public string ArabicDescription { get; set; }
         public string EnglishDescription { get; set; }
-    
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers_test> Booked_Numbers_test { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers_test123> Booked_Numbers_test123 { get; set; }
     }
 }

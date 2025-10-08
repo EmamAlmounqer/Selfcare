@@ -48,8 +48,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AvailableEventsLookUps_Preprod> AvailableEventsLookUps_Preprod { get; set; }
         public virtual DbSet<BlockingInfo> BlockingInfo { get; set; }
         public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
-        public virtual DbSet<Booked_Numbers_test> Booked_Numbers_test { get; set; }
-        public virtual DbSet<Booked_Numbers_test123> Booked_Numbers_test123 { get; set; }
         public virtual DbSet<BookingStatus> BookingStatus { get; set; }
         public virtual DbSet<BoostersHistory> BoostersHistory { get; set; }
         public virtual DbSet<BQDetails> BQDetails { get; set; }
@@ -237,6 +235,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ThresholdTransaction> ThresholdTransaction { get; set; }
         public virtual DbSet<ThresholdType> ThresholdType { get; set; }
         public virtual DbSet<TransactionStatus> TransactionStatus { get; set; }
+        public virtual DbSet<TygoOrders> TygoOrders { get; set; }
         public virtual DbSet<UniqueNumber> UniqueNumber { get; set; }
         public virtual DbSet<UpdateEmailRequest> UpdateEmailRequest { get; set; }
         public virtual DbSet<UserCreditCard> UserCreditCard { get; set; }
@@ -269,7 +268,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<WSCSessionData_Backup> WSCSessionData_Backup { get; set; }
         public virtual DbSet<ActivationNumbers_BK> ActivationNumbers_BK { get; set; }
         public virtual DbSet<AuditLogBackUp> AuditLogBackUp { get; set; }
-        public virtual DbSet<Booked_Numbers_ToBeDeleted_Canceled> Booked_Numbers_ToBeDeleted_Canceled { get; set; }
         public virtual DbSet<connected> connected { get; set; }
         public virtual DbSet<Genders> Genders { get; set; }
         public virtual DbSet<IdentityProviders> IdentityProviders { get; set; }
@@ -282,19 +280,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<SIMDeliveryOptionMapping> SIMDeliveryOptionMapping { get; set; }
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
-        public virtual DbSet<AdvanceCreditFeeLookups> AdvanceCreditFeeLookups { get; set; }
-        public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
-        public virtual DbSet<CallMeBackHistory> CallMeBackHistory { get; set; }
-        public virtual DbSet<CVMPromo> CVMPromo { get; set; }
-        public virtual DbSet<IdentityAddresses> IdentityAddresses { get; set; }
-        public virtual DbSet<PACIRequests> PACIRequests { get; set; }
-        public virtual DbSet<Product> Product { get; set; }
-        public virtual DbSet<ProductSelling> ProductSelling { get; set; }
-        public virtual DbSet<ProductSellingException> ProductSellingException { get; set; }
-        public virtual DbSet<ServicePaymentRetryDetails> ServicePaymentRetryDetails { get; set; }
-        public virtual DbSet<VanityLevelsWithNoPromo> VanityLevelsWithNoPromo { get; set; }
-        public virtual DbSet<IdentityProviders> IdentityProviders { get; set; }
-        public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
-        public virtual DbSet<TygoOrders> TygoOrders { get; set; }
+        public virtual DbSet<TygoConfigurations> TygoConfigurations { get; set; }
     }
 }

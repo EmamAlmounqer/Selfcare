@@ -20,8 +20,6 @@ namespace LP.WSC.DataAccess
             this.Access = new HashSet<Access>();
             this.AccountStatementHistory = new HashSet<AccountStatementHistory>();
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
-            this.Booked_Numbers_test = new HashSet<Booked_Numbers_test>();
-            this.Booked_Numbers_test123 = new HashSet<Booked_Numbers_test123>();
             this.BoostersHistory = new HashSet<BoostersHistory>();
             this.ChangeNumberLog = new HashSet<ChangeNumberLog>();
             this.CreditCardRegistration = new HashSet<CreditCardRegistration>();
@@ -43,6 +41,7 @@ namespace LP.WSC.DataAccess
             this.RegistrationUserProfile = new HashSet<RegistrationUserProfile>();
             this.SocialQueueHistory = new HashSet<SocialQueueHistory>();
             this.SubscribeBilling = new HashSet<SubscribeBilling>();
+            this.TygoOrders = new HashSet<TygoOrders>();
             this.UpdateEmailRequest = new HashSet<UpdateEmailRequest>();
             this.UserIdentity = new HashSet<UserIdentity>();
             this.UserNotificationPermissions = new HashSet<UserNotificationPermissions>();
@@ -50,7 +49,6 @@ namespace LP.WSC.DataAccess
             this.UserSignature = new HashSet<UserSignature>();
             this.Verification = new HashSet<Verification>();
             this.VerifyEmail = new HashSet<VerifyEmail>();
-            this.TygoOrders = new HashSet<TygoOrders>();
         }
     
         public int ID { get; set; }
@@ -62,7 +60,6 @@ namespace LP.WSC.DataAccess
         public Nullable<int> AcountStatus { get; set; }
         public Nullable<int> IDType { get; set; }
         public Nullable<int> AccountType { get; set; }
-        public string CustomerID { get; set; }
         public string AccountNumber { get; set; }
         public bool IsActive { get; set; }
         public string ChannelID { get; set; }
@@ -83,6 +80,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> CustomerEligibililtyID { get; set; }
         public bool IsEmailValidated { get; set; }
         public bool IsLoggedin { get; set; }
+        public string CustomerID { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }
@@ -90,10 +88,6 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<AccountStatementHistory> AccountStatementHistory { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers_test> Booked_Numbers_test { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers_test123> Booked_Numbers_test123 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<BoostersHistory> BoostersHistory { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -138,6 +132,8 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<SubscribeBilling> SubscribeBilling { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TygoOrders> TygoOrders { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UpdateEmailRequest> UpdateEmailRequest { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserIdentity> UserIdentity { get; set; }
@@ -151,23 +147,5 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<Verification> Verification { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VerifyEmail> VerifyEmail { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TygoOrders> TygoOrders { get; set; }
-        public virtual Registration Registration2 { get; set; }
-        public virtual Registration Registration11 { get; set; }
-        public virtual Registration Registration3 { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<PACIRequests> PACIRequests { get; set; }
-        public virtual Registration Registration2 { get; set; }
-        public virtual Registration Registration11 { get; set; }
-        public virtual Registration Registration3 { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<PACIRequests> PACIRequests { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TygoOrders> TygoOrders { get; set; }
     }
 }
