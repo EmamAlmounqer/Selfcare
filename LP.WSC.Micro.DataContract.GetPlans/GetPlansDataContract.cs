@@ -136,6 +136,45 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public List<string> Countries { get; set; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class PurchasablePlanV2 : PurchasablePlan
+    {
+        [DataMember]
+        public string PackTag { get; set; }
+    }
+
+    public class PlanSearchFilters
+    {
+        public decimal? MinPrice { get; set; }
+        public decimal? MaxPrice { get; set; }
+
+        public decimal? MinData { get; set; }
+        public decimal? MaxData { get; set; }
+
+        public int? MinCallMin { get; set; }
+        public int? MaxCallMin { get; set; }
+
+        public List<int> Validity { get; set; }
+    }
+
+    public class PlansRequest
+    {
+        public string MSISDN { get; set; }
+        public string ServiceTypes { get; set; }
+        public bool IncludeVanityPlan { get; set; }
+        public PlanSearchFilters Filters { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PurchasablePlanV2 : PurchasablePlan
+    {
+        [DataMember]
+        public string PackTag { get; set; }        
+    }
+
     [Serializable]
     [DataContract]
     public class SubscriptionPlan
@@ -1476,6 +1515,28 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     }
 
 
+}
+
+public class PlanSearchFilters
+{
+    public decimal? MinPrice { get; set; }
+    public decimal? MaxPrice { get; set; }   
+
+    public decimal? MinData { get; set; }
+    public decimal? MaxData { get; set; }   
+
+    public int? MinCallMin { get; set; }
+    public int? MaxCallMin { get; set; }
+
+    public List<int> Validity { get; set; }
+}
+
+public class PlansRequest
+{
+    public string MSISDN { get; set; }
+    public string ServiceTypes { get; set; }
+    public bool IncludeVanityPlan { get; set; }
+    public PlanSearchFilters Filters { get; set; }
 }
 
 public class Message

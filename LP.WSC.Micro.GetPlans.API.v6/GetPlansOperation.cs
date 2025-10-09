@@ -1,22 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using LP.WSC.Core.General;
-using LP.WSC.Core.SessionsManagement;
-using LP.WSC.Micro.DataContract.GetPlans;
+﻿using LP.WSC.Core.General;
 using LP.WSC.Core.PlanServices;
 using LP.WSC.Core.POPlanServices;
-using LP.WSC.DataAccess;
+using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
-using SubscribeRequest = LP.WSC.Core.POPlanServices.SubscribeRequest;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContract.GetPlans;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
 using Service = LP.WSC.Core.POPlanServices.Service;
+using SubscribeRequest = LP.WSC.Core.POPlanServices.SubscribeRequest;
 
 
 namespace LP.WSC.Micro.GetPlans.API
 {
     public class GetPlansOperation : OperationBase
     {
+        private static readonly string systemName = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("System.Name")) ? "SelfCare" : ConfigurationManager.AppSettings.Get("System.Name");
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
 
@@ -69,9 +70,9 @@ namespace LP.WSC.Micro.GetPlans.API
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
-        public AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes, bool includeVanityPlan/*, string zonesIds*/)
+        public AvailablePlansResponse GetAvailablePlans(PlansRequest request)
         {
-            AvailablePlansResponse Response = new AvailablePlansResponse();
+            AvailablePlansResponse Response = new AvailablePlansResponse();            
             string Email = null;
             int regId = -1;
             if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
@@ -81,7 +82,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response = getPlansObj.GetEnabledServices(MSISDN, serviceTypes, regId, includeVanityPlan/*, zonesIds*/, out responseCode);
+            Response = getPlansObj.GetEnabledServices(request, regId, systemName, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
@@ -93,7 +94,8 @@ namespace LP.WSC.Micro.GetPlans.API
             else if (responseCode == "100")
                 Response.Response = (new ValidationMsg())[ResponseCode.ThereIsNoPlansForThisZonesIds].Result;
             return Response;
-        }
+        }        
+
         public PackagePriceResponse GetPackagePrice(string subscriptionTypeIDs, string MSISDN)
         {
             PackagePriceResponse Response = new PackagePriceResponse();
@@ -930,7 +932,6 @@ namespace LP.WSC.Micro.GetPlans.API
             else if (responseCode == "-999")
                 Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
             return Response;
-        }
-
+        }       
     }
 }

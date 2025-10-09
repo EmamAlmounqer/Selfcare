@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Runtime.Serialization.Formatters.Binary;
+using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 
 namespace LP.Core.Utilities.ExtensionMethods
@@ -162,6 +163,6 @@ namespace LP.Core.Utilities.ExtensionMethods
                     ReturnResult += ((Int64)d).ToString() + ",";
             }
             return ReturnResult.TrimEnd(',');
-        }
+        }       
     }
 }

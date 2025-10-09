@@ -285,6 +285,7 @@
     <Compile Include="DataAccess\IDAProvider.cs" />
     <Compile Include="Comparers\DynamicComparer.cs" />
     <Compile Include="Comparers\SortProperty.cs" />
+    <Compile Include="DataHelper\PlanDataHelper.cs" />
     <Compile Include="Encryption\LPEncryption.cs" />
     <Compile Include="Exceptions\BaseException.cs" />
     <Compile Include="Exceptions\DBCViolationException.cs" />
