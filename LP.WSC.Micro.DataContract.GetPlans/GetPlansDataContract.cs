@@ -165,15 +165,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string ServiceTypes { get; set; }
         public bool IncludeVanityPlan { get; set; }
         public PlanSearchFilters Filters { get; set; }
-    }
-
-    [Serializable]
-    [DataContract]
-    public class PurchasablePlanV2 : PurchasablePlan
-    {
-        [DataMember]
-        public string PackTag { get; set; }        
-    }
+    }    
 
     [Serializable]
     [DataContract]

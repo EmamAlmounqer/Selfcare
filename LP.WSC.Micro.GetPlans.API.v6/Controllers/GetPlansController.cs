@@ -1475,7 +1475,7 @@ namespace LP.WSC.Micro.GetPlans.API.V6.Controllers
         [APIResponse(-7113, "There Is No Plans For This Zones Id’s.")]
         [APIResponse(-180, "FAILED.")]
         #endregion
-        [Route("Plans")]
+        [Route("AvailablePlans")]
         [HttpPost]
         public AvailablePlansResponse Plans([FromBody] PlansRequest request)
         {
