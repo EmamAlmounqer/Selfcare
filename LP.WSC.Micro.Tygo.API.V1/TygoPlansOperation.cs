@@ -1,7 +1,6 @@
 ﻿using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContact.Tygo.Plans.V1;
-using LP.WSC.Micro.DataContact.Tygo.V1;
 using System;
 using System.Collections.Generic;
 using System.Linq;

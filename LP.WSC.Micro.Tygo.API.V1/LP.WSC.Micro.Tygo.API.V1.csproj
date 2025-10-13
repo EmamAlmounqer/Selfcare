@@ -184,6 +184,8 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TygoNumbers.cs" />
     <Compile Include="TygoNumberOperation.cs" />
+    <Compile Include="TygoOrder.cs" />
+    <Compile Include="TygoOrderOperation.cs" />
     <Compile Include="TygoPlans.cs" />
     <Compile Include="TygoPlansOperation.cs" />
     <Compile Include="VMAuth.cs" />

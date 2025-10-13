@@ -1,6 +1,5 @@
 ﻿using LP.WSC.Core.Utilites;
 using LP.WSC.Core.POPlanServices;
-using LP.WSC.Micro.DataContact.Tygo.V1;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
