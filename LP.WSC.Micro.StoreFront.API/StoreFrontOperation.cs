@@ -277,9 +277,9 @@ namespace LP.WSC.Micro.StoreFront.API
                         }
 
                         List<PromoCode> BTLList = db.PromoCode.ToList();
-                       
+
                         CustomerAgeRange PendingNumberDetails = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == regId);
-                        
+
                         if (!isFamilyProcess)
                         {
                             int PromotionId = 0;
@@ -389,7 +389,7 @@ namespace LP.WSC.Micro.StoreFront.API
                                             Promotions.Add(poPromo);
                                         }
                                     }
-                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions}, out resultCode);
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions }, out resultCode);
                                 }
                                 else
                                 {
@@ -471,7 +471,7 @@ namespace LP.WSC.Micro.StoreFront.API
                                         if (offer.PluginCode != null)
                                             OfferDetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode == offer.PluginCode);
                                         else
-                                            OfferDetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId);                                        
+                                            OfferDetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
                                         if (OfferDetails != null)
                                         {
                                             poPromo.PromotionId = OfferDetails.PromotionId;
@@ -588,7 +588,7 @@ namespace LP.WSC.Micro.StoreFront.API
                                         ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0,
                                         CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0"),
                                         RemainingCycleOfGetThirdFree = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0")
-                                        
+
                                     });
                                 }
                                 else if (p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
@@ -635,9 +635,9 @@ namespace LP.WSC.Micro.StoreFront.API
                             IsPopular = service.IsPopular,
                             DiscountPercentage = service.PlanPrice.DiscountPercent,
                             ID = service.Id,
-                            Name = service.PredefinedPlanNameEn,                            
+                            Name = service.PredefinedPlanNameEn,
                             OriginalPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount),
-                            DiscountedPrice = service.PlanPrice.NetCost, 
+                            DiscountedPrice = service.PlanPrice.NetCost,
                             DiscountValue = service.PlanPrice.PromotionDiscountAmount,
                             DiscountedPriceVATExc = service.PlanPrice.NetCostVATExc,
                             OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
@@ -651,17 +651,25 @@ namespace LP.WSC.Micro.StoreFront.API
                             simType = _simType,
                             MonthlyDiscountedPriceVATIncl = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             DiscountedPriceVATIncl = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
-                            PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),                            
+                            PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             PlanCardPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
-                            OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount)))
-
+                            OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
+                            MVIVAblueStrip = mVIVAblueStrips.MVIVAblueStrip,
+                            MVIVAblueStrip2 = mVIVAblueStrips.MVIVAblueStrip2,
+                            MVIVAblueStrip3 = mVIVAblueStrips.MVIVAblueStrip3,
+                            MVIVAblueStripIconsUrl1 = mVIVAblueStrips.MVIVAblueStripIconsUrl1,
+                            MVIVAblueStripIconsUrl2 = mVIVAblueStrips.MVIVAblueStripIconsUrl2,
+                            MVIVAblueStripIconsUrl3 = mVIVAblueStrips.MVIVAblueStripIconsUrl3,
+                            MVIVAnavigationId5 = mVIVAblueStrips.MVIVAnavigationId5,
+                            MVIVAofferEndDate = mVIVAblueStrips.MVIVAofferEndDate,
+                            MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate
 
 
                         });
                     }
                     getPreDefinedBundlesResponse.ProductCode = productCode;
                 }
-               
+
                 return getPreDefinedBundlesResponse;
             }
         }
@@ -1108,7 +1116,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 LP.WSC.Core.Logs.Logs.IntegrationError("StartFamilyOnboarding", $"Status code: {response.StatusCode}, StatusMessage: {response.ErrorMessage}");
             }
         }
-        
+
         public CategoryListResponse CategoryList(string msisdn, bool IsEligibleForMviva)
         {
             CategoryListResponse response = new CategoryListResponse();
@@ -1224,7 +1232,7 @@ namespace LP.WSC.Micro.StoreFront.API
                     response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     return response;
                 }
-                StartMapping:
+            StartMapping:
                 int preCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.PredefinedPlanBanner : (int)FriendiCardTypes.PredefinedPlanBanner;
                 int numberCardTypeId = brandId == (int)Brands.Virgin ? (int)VirginCardTypes.NumbersBanner : (int)FriendiCardTypes.NumbersBanner;
 
@@ -1263,7 +1271,7 @@ namespace LP.WSC.Micro.StoreFront.API
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
-       
+
         public HomePageCardsResponse HomePageCards(bool IsEligibleForMviva)
         {
             HomePageCardsResponse response = new HomePageCardsResponse();
@@ -1343,7 +1351,7 @@ namespace LP.WSC.Micro.StoreFront.API
                         eSIM = detail.eSIM.HasValue ? detail.eSIM.Value : (bool?)null,
                         ProductCode = detail.ProductCode,
                         Title = detail.Title,
-                        PlanType = detail.PlanType,                        
+                        PlanType = detail.PlanType,
                         Order = detail.Order,
                         WebImage = detail.WebImage,
                         Type = detail.CardType,
@@ -1462,7 +1470,7 @@ namespace LP.WSC.Micro.StoreFront.API
                             eSIM = detail.eSIM.HasValue ? detail.eSIM.Value : (bool?)null,
                             ProductCode = detail.ProductCode,
                             Title = detail.Title,
-                            PlanType = detail.PlanType,                           
+                            PlanType = detail.PlanType,
                             Order = detail.Order,
                             WebImage = detail.WebImage,
                             Type = detail.CardType,
@@ -1597,7 +1605,7 @@ namespace LP.WSC.Micro.StoreFront.API
                     productCodeList = GetEligibleProductCodeList(newCode, channel);
                 else
                     productCodeList = GetEligibleProductCodeList(isFamily, RegId, brand);
-                
+
                 API.StoreFrontReference.GetSubCategoryByIdResponse subResponse = new API.StoreFrontReference.GetSubCategoryByIdResponse();
                 // calling StoreFront to get tree
                 using (var client = new StoreFrontServicesClient())
@@ -1705,7 +1713,7 @@ namespace LP.WSC.Micro.StoreFront.API
 
             bool isThereNumberCard = cardsResponse.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == numberCardTypeId));
             bool isTherePredefinedCard = cardsResponse.Cards.Any(x => x.CardList.Any(y => y.CardTypeId == preCardTypeId));
-          
+
             var result = ParallelInvokeForPrepaidPlanCardsAsync(RegId, preCardTypeId, cardsResponse, numberCardTypeId, isTherePredefinedCard, isThereNumberCard, null, IsEligibleForMviva);
 
             return new PrepaidPlansExplorerResponse()
@@ -1882,7 +1890,7 @@ namespace LP.WSC.Micro.StoreFront.API
             data.AvailableFrom = extras.AvailableFrom;
 
             return data;
-        }           
+        }
 
         public static string GetHeaderValue(string key)
         {
@@ -1895,7 +1903,7 @@ namespace LP.WSC.Micro.StoreFront.API
             }
             else
                 return "";
-        }      
+        }
 
         public BrowsePlansResponse GetBrowsePlanList()
         {
@@ -1923,7 +1931,7 @@ namespace LP.WSC.Micro.StoreFront.API
             {
                 Response = (new ValidationMsg())[ResponseCode.Success].Result,
                 BrowsePlanList = browsePlansResponse.BrowsePlanList.Select(x => new DataContract.PlanData()
-                {                   
+                {
                     ProductCode = int.Parse(x.ProductCode),
                     PlanCardPrice = x.Price
                 }).ToList()
@@ -1942,7 +1950,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 {
                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
-                    configResponse = client.GetPopularPlansList();                   
+                    configResponse = client.GetPopularPlansList();
                 }
             }
             return configResponse;
@@ -1969,7 +1977,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
 
-            string brand = GetHeaderValue("Virgin-Brand");            
+            string brand = GetHeaderValue("Virgin-Brand");
             string process = GetHeaderValue("Virgin-Process");
 
             if (brand != null && brand.ToLower() == "friendi") brand = "friendi";
@@ -1983,7 +1991,7 @@ namespace LP.WSC.Micro.StoreFront.API
             isFamily = !string.IsNullOrEmpty(process) && process.ToLower() == _familyProcess.ToLower() ? true : false;
 
             string productCodeList = GetEligibleProductCodeList(isFamily, RegId, brand);
-            
+
             string responseCode = "-1";
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
@@ -2007,7 +2015,7 @@ namespace LP.WSC.Micro.StoreFront.API
         {
             PopularPlansResponse response = new PopularPlansResponse();
             List<PreDefinedBundleV4> preDefinedBundleList = new List<PreDefinedBundleV4>();
-                       
+
             // For each configured plan, match with predefined bundles
             foreach (var configuredPopularPlan in configResponse.PopularPlanList)
             {
@@ -2018,34 +2026,34 @@ namespace LP.WSC.Micro.StoreFront.API
                         b.ID == configuredPopularPlan.BundleId
                     )
                     .Select(b => new PreDefinedBundleV4
-                    { 
-                    DiscountedPrice = b.DiscountedPrice,
-                    DiscountedPriceVATExc = b.DiscountedPriceVATExc,
-                    DiscountedPriceVATIncl = b.DiscountedPriceVATIncl,
-                    DiscountPercentage = b.DiscountPercentage,
-                    DiscountValue = b.DiscountValue,
-                    ID = b.ID,
-                    IsPopular = b.IsPopular,
-                    MonthlyDiscountedPrice = b.MonthlyDiscountedPrice,
-                    MonthlyDiscountedPriceVATIncl = b.MonthlyDiscountedPriceVATIncl,
-                    MonthlyNetCost = b.MonthlyNetCost,
-                    Name = b.Name,
-                    OriginalPrice = b.OriginalPrice,
-                    OriginalPriceVATExc = b.OriginalPriceVATExc,
-                    OriginalPriceVATIncl = b.OriginalPriceVATIncl,
-                    PackTag = configuredPopularPlan.PackTag,
-                    PaymentFrequency = b.PaymentFrequency,
-                    Plan = b.Plan
+                    {
+                        DiscountedPrice = b.DiscountedPrice,
+                        DiscountedPriceVATExc = b.DiscountedPriceVATExc,
+                        DiscountedPriceVATIncl = b.DiscountedPriceVATIncl,
+                        DiscountPercentage = b.DiscountPercentage,
+                        DiscountValue = b.DiscountValue,
+                        ID = b.ID,
+                        IsPopular = b.IsPopular,
+                        MonthlyDiscountedPrice = b.MonthlyDiscountedPrice,
+                        MonthlyDiscountedPriceVATIncl = b.MonthlyDiscountedPriceVATIncl,
+                        MonthlyNetCost = b.MonthlyNetCost,
+                        Name = b.Name,
+                        OriginalPrice = b.OriginalPrice,
+                        OriginalPriceVATExc = b.OriginalPriceVATExc,
+                        OriginalPriceVATIncl = b.OriginalPriceVATIncl,
+                        PackTag = configuredPopularPlan.PackTag,
+                        PaymentFrequency = b.PaymentFrequency,
+                        Plan = b.Plan
                             .Where(p => configuredPopularPlan.Plans
                                 .Any(cp => cp.PlanID == p.PlanID))
                             .ToList(),
-                    PlanCardDiscountedPrice = b.PlanCardDiscountedPrice,
-                    PlanCardPrice = b.PlanCardPrice,
-                    PlanCode = b.PlanCode,
-                    ProductCode = b.ProductCode,
-                    Promotions = b.Promotions,
-                    simType = b.simType,
-                    VATPercentage = b.VATPercentage
+                        PlanCardDiscountedPrice = b.PlanCardDiscountedPrice,
+                        PlanCardPrice = b.PlanCardPrice,
+                        PlanCode = b.PlanCode,
+                        ProductCode = b.ProductCode,
+                        Promotions = b.Promotions,
+                        simType = b.simType,
+                        VATPercentage = b.VATPercentage
                     })
                     .ToList();
 
@@ -2079,7 +2087,7 @@ namespace LP.WSC.Micro.StoreFront.API
             responseCode1 = "000";
             List<LP.WSC.Core.POPlanServices.PredefinedPlan> PredefinedPlanService = null;
             List<PreDefinedBundleV4> getPreDefinedBundlesResponse = new List<PreDefinedBundleV4>();
-            
+
             List<PreDefinedPlan> plans = null;
             List<PackagePromotion> Promotion = null;
 
@@ -2171,7 +2179,7 @@ namespace LP.WSC.Micro.StoreFront.API
                                 OffersList.Add(ObOffer);
                             }
                         }
-                        List<PromoCode> BTLList = db.PromoCode.ToList();                        
+                        List<PromoCode> BTLList = db.PromoCode.ToList();
                         CustomerAgeRange PendingNumberDetails = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == regId);
                         if (PendingNumberDetails == null || NumberDetails != null)
                         {
@@ -2224,7 +2232,7 @@ namespace LP.WSC.Micro.StoreFront.API
                                             Promotions.Add(poPromo);
                                         }
                                     }
-                                   
+
                                     PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = MSISDN, Promotions = Promotions }, out resultCode);
                                     responseCode1 = resultCode.ErrorCode;
 
@@ -2283,7 +2291,7 @@ namespace LP.WSC.Micro.StoreFront.API
                                             Promotions.Add(poPromo);
                                         }
                                     }
-                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions}, out resultCode);
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions }, out resultCode);
                                     responseCode1 = resultCode.ErrorCode;
                                 }
                                 else
@@ -2366,7 +2374,7 @@ namespace LP.WSC.Micro.StoreFront.API
                                             OfferDetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId && x.PluginCode == offer.PluginCode);
                                         else
                                             OfferDetails = OffersList.FirstOrDefault(x => x.PromotionId == offer.PromotionId);
-                                        
+
                                         if (OfferDetails != null)
                                         {
                                             poPromo.PromotionId = OfferDetails.PromotionId;
@@ -2386,7 +2394,7 @@ namespace LP.WSC.Micro.StoreFront.API
 
                                     }
 
-                                }                              
+                                }
 
                                 PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, Promotions = Promotions }, out resultCode);
                                 responseCode1 = resultCode.ErrorCode;
@@ -2509,7 +2517,7 @@ namespace LP.WSC.Micro.StoreFront.API
                             IsPopular = service.IsPopular,
                             DiscountPercentage = service.PlanPrice.DiscountPercent,
                             ID = service.Id,
-                            Name = service.PredefinedPlanNameEn,                           
+                            Name = service.PredefinedPlanNameEn,
                             OriginalPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount),
                             DiscountedPrice = service.PlanPrice.NetCost,
 
@@ -2531,7 +2539,7 @@ namespace LP.WSC.Micro.StoreFront.API
                             PlanCardPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
                             OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount)))
                         });
-                    }                    
+                    }
                 }
 
                 return getPreDefinedBundlesResponse;
@@ -2541,7 +2549,7 @@ namespace LP.WSC.Micro.StoreFront.API
         private List<SocialChannels> ConvertSocialChannels(List<LP.WSC.Core.POPlanServices.SocialChannel> socialChannels)
         {
             List<SocialChannels> list = new List<SocialChannels>();
-            foreach (var sc in socialChannels) 
+            foreach (var sc in socialChannels)
             {
                 SocialChannels item = new SocialChannels();
                 item.Code = sc.Code;

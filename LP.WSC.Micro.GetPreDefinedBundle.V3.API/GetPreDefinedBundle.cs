@@ -838,8 +838,10 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
                             MVIVAblueStrip = mVIVAblueStrips.MVIVAblueStrip,
                             MVIVAblueStrip2 = mVIVAblueStrips.MVIVAblueStrip2,
+                            MVIVAblueStrip3 = mVIVAblueStrips.MVIVAblueStrip3,
                             MVIVAblueStripIconsUrl1 = mVIVAblueStrips.MVIVAblueStripIconsUrl1,
                             MVIVAblueStripIconsUrl2 = mVIVAblueStrips.MVIVAblueStripIconsUrl2,
+                            MVIVAblueStripIconsUrl3 = mVIVAblueStrips.MVIVAblueStripIconsUrl3,
                             MVIVAnavigationId5 = mVIVAblueStrips.MVIVAnavigationId5,
                             MVIVAofferEndDate = mVIVAblueStrips.MVIVAofferEndDate,
                             MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate
@@ -1250,8 +1252,10 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                         OriginalPriceVATIncl = (PredefinedPlanService.PlanPrice.TotalCost - PredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (PredefinedPlanService.PlanPrice.TotalCost - PredefinedPlanService.PlanPrice.DiscountAmount))),
                         MVIVAblueStrip = mVIVAblueStrips.MVIVAblueStrip,
                         MVIVAblueStrip2 = mVIVAblueStrips.MVIVAblueStrip2,
+                        MVIVAblueStrip3 = mVIVAblueStrips.MVIVAblueStrip3,
                         MVIVAblueStripIconsUrl1 = mVIVAblueStrips.MVIVAblueStripIconsUrl1,
                         MVIVAblueStripIconsUrl2 = mVIVAblueStrips.MVIVAblueStripIconsUrl2,
+                        MVIVAblueStripIconsUrl3 = mVIVAblueStrips.MVIVAblueStripIconsUrl3,
                         MVIVAnavigationId5 = mVIVAblueStrips.MVIVAnavigationId5,
                         MVIVAofferEndDate = mVIVAblueStrips.MVIVAofferEndDate,
                         MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate

@@ -188,7 +188,7 @@ namespace LP.WSC.Core.PelatroIntergration
             {
                 ID = 0,
                 Type = source.icon?.ToUpper() ?? string.Empty,
-                Unit = source.unit.ToUpper() ?? string.Empty,
+                Unit = source.unit?.ToUpper() ?? string.Empty,
                 Value = !string.IsNullOrEmpty(source.value) ? Convert.ToDouble(source.value) : 0,
                 text = source.text?.ToUpper() ?? string.Empty,
                 Duration = ExtractDays(source.validity),

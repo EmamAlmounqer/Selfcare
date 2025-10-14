@@ -1,19 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using LP.WSC.Core.General;
+﻿using LP.WSC.Core.General;
+using LP.WSC.Core.PelatroIntergration;
+using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
-using LP.WSC.Micro.DataContract.Offers;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
-using LP.WSC.Core.POPlanServices;
+using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
+using LP.WSC.Micro.DataContract.Offers;
+using Newtonsoft.Json;
+using RestSharp;
+using RestSharp.Serialization.Json;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
-using System.Configuration;
 using System.Text.RegularExpressions;
-using RestSharp.Serialization.Json;
-using RestSharp;
-using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
+using Offer = LP.WSC.Micro.DataContract.Offers.Offer;
 using OfferListOb = LP.WSC.Micro.DataContract.Offers.OfferListOb;
 
 namespace LP.WSC.Micro.Offers.Api
@@ -55,7 +58,7 @@ namespace LP.WSC.Micro.Offers.Api
             bool ActiveNumber = false;
             System.Collections.Generic.Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
             LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit promotionBenefit = new LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit();
-            Response.Offers = new List<Offer>();
+            Response.Offers = new List<DataContract.Offers.Offer>();
             if (ClientContext.Instance != null)
             {
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -601,7 +604,7 @@ namespace LP.WSC.Micro.Offers.Api
                             }
                             else /*if ((oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount"))*/
                             {
-                                Offer oNewOffer = new Offer();
+                                DataContract.Offers.Offer oNewOffer = new Offer();
                                 oNewOffer.PromotionId = promoDetails.PromoID.ToString() + '_' + promoDetails.PluginCode;
 
 
@@ -709,7 +712,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     }
                                     //if (oPromotionDetails != null && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityPercentDiscount" && oPromotionDetails.PromotionBenefit.PromotionDTO.Type != "VanityAmountDiscount")
                                     //{
-                                    Offer oNewOffer = new Offer();
+                                    DataContract.Offers.Offer oNewOffer = new DataContract.Offers.Offer();
                                     oNewOffer.PromotionId = extraprom.PromoID.ToString() + '_' + extraprom.PluginCode;
 
 
@@ -1461,7 +1464,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                 // 4. Process successful response
                 var deserializer = new JsonDeserializer();
-                var thirdPartyResponse = deserializer.Deserialize<ThirdPartyResponse>(mVivaOffersReponse);
+                var thirdPartyResponse = deserializer.Deserialize<DataContract.Offers.ThirdPartyResponse>(mVivaOffersReponse);
 
                 // 5. Group offers by category
                 if (thirdPartyResponse != null && thirdPartyResponse.mVivaOffers != null && thirdPartyResponse.mVivaOffers.offers != null && thirdPartyResponse.mVivaOffers.offers.Count > 0)
@@ -1474,18 +1477,37 @@ namespace LP.WSC.Micro.Offers.Api
                         GetCategoryConfig(offerGroup.Key, out showMax, out showViewAll);
                         var categoryPriorityObj = offerGroup.OrderByDescending(x => x.priority)
                                        .FirstOrDefault()?.channels?.primaryMessage?.FirstOrDefault()?.message.categoryPriority;
+
                         var mappedGroup = new MappedOfferGroup
                         {
                             group_id = 1000 + groupedOffers.Count,
-                            offerCategory = (VirginBrand.ToLower() == "virgin" && offerGroup.Key.ToLower() == "plan") ? VM_MiviaPlanCategory : offerGroup.Key ?? "special_offer",
+                            offerCategory = (VirginBrand.ToLower() == "virgin" && offerGroup.Key.ToLower() == "plan")
+                                ? VM_MiviaPlanCategory
+                                : offerGroup.Key ?? "special_offer",
                             show_max_offer = showMax,
                             show_view_all = showViewAll,
                             offers = offerGroup
-                                            .Select(MapSingleOffer).OrderByDescending(o => o.priority).Where(x => x.Id != null)
-                                            .ToList(),
-                            categoryName = offerGroup.OrderByDescending(x => x.priority).FirstOrDefault().channels?.primaryMessage?.FirstOrDefault().message.categoryName,
+                                .Select(x => MapSingleOffer(x, MSISDN)) // ✅ Pass MSISDN here
+                                .OrderByDescending(o => o.priority)
+                                .Where(x => x.Id != null)
+                                .ToList(),
+                            categoryName = offerGroup
+                                .OrderByDescending(x => x.priority)
+                                .FirstOrDefault()?.channels?.primaryMessage?.FirstOrDefault()?.message.categoryName,
                             categoryPriority = GetCategoryPriority(categoryPriorityObj),
                         };
+                        //var mappedGroup = new MappedOfferGroup
+                        //{
+                        //    group_id = 1000 + groupedOffers.Count,
+                        //    offerCategory = (VirginBrand.ToLower() == "virgin" && offerGroup.Key.ToLower() == "plan") ? VM_MiviaPlanCategory : offerGroup.Key ?? "special_offer",
+                        //    show_max_offer = showMax,
+                        //    show_view_all = showViewAll,
+                        //    offers = offerGroup
+                        //                    .Select(MapSingleOffer).OrderByDescending(o => o.priority).Where(x => x.Id != null)
+                        //                    .ToList(),
+                        //    categoryName = offerGroup.OrderByDescending(x => x.priority).FirstOrDefault().channels?.primaryMessage?.FirstOrDefault().message.categoryName,
+                        //    categoryPriority = GetCategoryPriority(categoryPriorityObj),
+                        //};
                         groupedOffers.Add(mappedGroup);
                     }
                     OffersResponse.OfferGroups = groupedOffers.Where(x => x.offers.Count > 0).ToList();
@@ -1534,7 +1556,7 @@ namespace LP.WSC.Micro.Offers.Api
 
         }
 
-        private MappedOffer MapSingleOffer(ThirdPartyOffer sourceOffer)
+        private MappedOffer MapSingleOffer(DataContract.Offers.ThirdPartyOffer sourceOffer, string MSISDN)
         {
             var primaryMessage = sourceOffer.channels?.primaryMessage?.FirstOrDefault();
             string VirginBrand = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Brand")) ? (string)HttpClientContext.Get("Virgin-Brand") : "";
@@ -1547,7 +1569,7 @@ namespace LP.WSC.Micro.Offers.Api
             {
                 Id = sourceOffer.Id,
                 campaignId = sourceOffer.campaignId,
-                offerCategory = (VirginBrand.ToLower() == "virgin" && sourceOffer.offerCategory.ToLower() == "plan") ? VM_MiviaPlanCategory : sourceOffer.offerCategory ?? "special_offer" ,
+                offerCategory = (VirginBrand.ToLower() == "virgin" && sourceOffer.offerCategory.ToLower() == "plan") ? VM_MiviaPlanCategory : sourceOffer.offerCategory ?? "special_offer",
                 offerSubCategory = sourceOffer.offerSubCategory,
                 offerName = sourceOffer.offerName,
                 offerStartDate = sourceOffer.offerStartDate,
@@ -1580,7 +1602,7 @@ namespace LP.WSC.Micro.Offers.Api
                 blueStripIconsUrl3 = primaryMessage?.message?.blueStripIconsUrl3 ?? string.Empty,
                 navigationId5 = primaryMessage?.message?.navigationId5 ?? string.Empty,
                 bannerFlag = primaryMessage?.message?.bannerFlag ?? string.Empty,
-                PreDefinedBundle = GetPlans(primaryMessage?.message?.planIdEventId ?? string.Empty, out productCode),
+                PreDefinedBundle = GetPlans(primaryMessage?.message?.planIdEventId ?? string.Empty, primaryMessage?.message ?? null, MSISDN, out productCode),
                 ProductCode = productCode,
                 remainingEffort = sourceOffer.offerSubCategory == "Accumulation" ? primaryMessage?.message?.remainingEfforts ?? string.Empty : primaryMessage?.message?.remainingEffort ?? string.Empty,
             };
@@ -1610,7 +1632,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                 // 4. Process successful response
                 var deserializer = new JsonDeserializer();
-                var thirdPartyResponse = deserializer.Deserialize<ThirdPartyResponse>(mVivaOffersReponse);
+                var thirdPartyResponse = deserializer.Deserialize<DataContract.Offers.ThirdPartyResponse>(mVivaOffersReponse);
 
                 // 5. Group offers by category
                 if (thirdPartyResponse != null && thirdPartyResponse.mVivaOffers != null && thirdPartyResponse.mVivaOffers.offers != null && thirdPartyResponse.mVivaOffers.offers.Count > 0)
@@ -1635,7 +1657,7 @@ namespace LP.WSC.Micro.Offers.Api
             return OffersResponse;
         }
 
-        public List<PreDefinedBundleV3> GetPlans(string PlansIDs, out int _ProductCode)
+        public List<PreDefinedBundleV3> GetPlans(string PlansIDs, DataContract.Offers.Message MvivaMessage,string MSISDN, out int _ProductCode)
         {
             string Brand = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Brand")) ? (string)HttpClientContext.Get("Virgin-Brand") : "friendi";
 
@@ -1666,7 +1688,7 @@ namespace LP.WSC.Micro.Offers.Api
                         if (PlansIDs.Contains(','))
                         {
                             List<int> lstIDs = PlansIDs.ToIntegerList();
-                            var PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ServiceIds = lstIDs, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Booster, eServiceChargingType.SharedData, eServiceChargingType.PausePlan, eServiceChargingType.DoublePlanPromotion, eServiceChargingType.Promotion, eServiceChargingType.DoublePlanCVMPromotion, eServiceChargingType.StandaloneRenewable, eServiceChargingType.ConsumptionBasedOnetime, eServiceChargingType.ConsumptionBasedRenewable, eServiceChargingType.DoublePlanPromotion, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Other, eServiceChargingType.Rollover, eServiceChargingType.RenewableBundle } }, out resultCode);
+                            var PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest {MSISDN= MSISDN, ServiceIds = lstIDs, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Booster, eServiceChargingType.SharedData, eServiceChargingType.PausePlan, eServiceChargingType.DoublePlanPromotion, eServiceChargingType.Promotion, eServiceChargingType.DoublePlanCVMPromotion, eServiceChargingType.StandaloneRenewable, eServiceChargingType.ConsumptionBasedOnetime, eServiceChargingType.ConsumptionBasedRenewable, eServiceChargingType.DoublePlanPromotion, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Other, eServiceChargingType.Rollover, eServiceChargingType.RenewableBundle } }, out resultCode);
                             //var PredefinedPlanService = client.GetServices(new ServiceRequest { ServiceIds = lstIDs,ServiceChargingType= new List<eServiceChargingType>() {eServiceChargingType.Booster,eServiceChargingType.SharedData,eServiceChargingType.PausePlan,eServiceChargingType.DoublePlanPromotion,eServiceChargingType.Promotion,eServiceChargingType.DoublePlanCVMPromotion,eServiceChargingType.StandaloneRenewable,eServiceChargingType.ConsumptionBasedOnetime,eServiceChargingType.ConsumptionBasedRenewable,eServiceChargingType.DoublePlanPromotion,eServiceChargingType.NonRenewableBundle,eServiceChargingType.Other,eServiceChargingType.Rollover,eServiceChargingType.RenewableBundle } }, out resultCode);
                             CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, productCode, out eResultCode);
                             foreach (PredefinedPlan service in PredefinedPlanService)
@@ -1770,11 +1792,8 @@ namespace LP.WSC.Micro.Offers.Api
 
 
                                 }
-
-
-
-
-
+                                MVIVAblueStrips mVIVAblueStrips = new MVIVAblueStrips();
+                                AddCVMBonuses(MvivaMessage, Promotion, mVIVAblueStrips);
                                 lstPreDefinedBundle.Add(
                                 new PreDefinedBundleV3()
                                 {
@@ -1798,7 +1817,14 @@ namespace LP.WSC.Micro.Offers.Api
                                     DiscountedPriceVATIncl = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                                     PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                                     PlanCardPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
-                                    OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount)))
+                                    OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
+                                    MVIVAblueStrip = mVIVAblueStrips.MVIVAblueStrip,
+                                    MVIVAblueStrip2 = mVIVAblueStrips.MVIVAblueStrip2,
+                                    MVIVAblueStrip3 = mVIVAblueStrips.MVIVAblueStrip3,
+                                    MVIVAblueStripIconsUrl1 = mVIVAblueStrips.MVIVAblueStripIconsUrl1,
+                                    MVIVAblueStripIconsUrl2 = mVIVAblueStrips.MVIVAblueStripIconsUrl2,
+                                    MVIVAblueStripIconsUrl3 = mVIVAblueStrips.MVIVAblueStripIconsUrl3,
+                                    MVIVAnavigationId5 = mVIVAblueStrips.MVIVAnavigationId5,
                                 });
                             }
                         }
@@ -1875,6 +1901,75 @@ namespace LP.WSC.Micro.Offers.Api
             }
             return string.Empty;
         }
+        public static PackagePromotion FromBonusItem(BonusItem json)
+        {
+            PelatroWrapper oPelatroWrapper = new PelatroWrapper();
+            var packagePromotion = new PackagePromotion
+            {
+                Type = "CVMFreePlan",
+                Value = oPelatroWrapper.MappPromotions(json).Replace("_", "-"),
+                PromotionCode = "CVMPromotion",
+                IsMetrics = false,
+            };
+            return packagePromotion;
+        }
 
+
+        private static void ProcessBonusJson(string json, List<PackagePromotion> servicesList)
+        {
+            if (string.IsNullOrWhiteSpace(json)) return;
+            json = json.Replace('“', '"').Replace('”', '"');
+            try
+            {
+                if (json.Trim().StartsWith("["))
+                {
+                    var bonuses = JsonConvert.DeserializeObject<List<BonusItem>>(json);
+                    foreach (var bonus in bonuses)
+                    {
+                        servicesList.Add(FromBonusItem(bonus));
+                    }
+                }
+                else
+                {
+                    var bonus = JsonConvert.DeserializeObject<BonusItem>(json);
+                    servicesList.Add(FromBonusItem(bonus));
+                }
+            }
+            catch (Exception ex)
+            {
+
+            }
+        }
+
+        public void AddCVMBonuses(DataContract.Offers.Message message, List<PackagePromotion> lstPackagePromotion, MVIVAblueStrips mVIVAblueStrips)
+        {
+            try
+            {
+                if (message == null) return;
+                var allServices = new List<PackagePromotion>();
+                mVIVAblueStrips.MVIVAblueStrip = message.blueStrip1 ?? "";
+                mVIVAblueStrips.MVIVAblueStrip2 = message.blueStrip2 ?? "";
+                mVIVAblueStrips.MVIVAblueStrip3 = message.blueStrip3 ?? "";
+                mVIVAblueStrips.MVIVAblueStripIconsUrl1 = message.blueStripIconsUrl1 ?? "";
+                mVIVAblueStrips.MVIVAblueStripIconsUrl2 = message.blueStripIconsUrl2 ?? "";
+                mVIVAblueStrips.MVIVAblueStripIconsUrl3 = message.blueStripIconsUrl3 ?? "";
+                mVIVAblueStrips.MVIVAnavigationId5 = message.navigationId5 ?? "";
+                // Process bonusContentDescription
+                ProcessBonusJson(message.bonusContentDescription, allServices);
+                // Process bonusAllowanceDataSocialData
+                ProcessBonusJson(message.bonusAllowanceDataSocialData, allServices);
+                // Process bonusAllowanceMin
+                ProcessBonusJson(message.bonusAllowanceMin, allServices);
+
+                ProcessBonusJson(message.bonusAllowanceDiscount, allServices);
+
+                if (allServices.Count > 0)
+                    lstPackagePromotion.AddRange(allServices);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("AddCVMBonuses", "Error: " + ex.Message);
+            }
+        }
     }
 }
