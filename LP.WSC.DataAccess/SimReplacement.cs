@@ -18,6 +18,8 @@ namespace LP.WSC.DataAccess
         public SimReplacement()
         {
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
+            this.Booked_Numbers_test = new HashSet<Booked_Numbers_test>();
+            this.Booked_Numbers_test123 = new HashSet<Booked_Numbers_test123>();
         }
     
         public int Id { get; set; }
@@ -30,5 +32,9 @@ namespace LP.WSC.DataAccess
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers_test> Booked_Numbers_test { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers_test123> Booked_Numbers_test123 { get; set; }
     }
 }

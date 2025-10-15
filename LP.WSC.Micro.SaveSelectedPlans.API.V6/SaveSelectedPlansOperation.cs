@@ -18,6 +18,8 @@ using LP.WSC.Core.eNETIntegration;
 using LP.WSC.Core.MNPIntegration;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
+using LP.Core.Utilities.ExtensionMethods;
+using LP.WSC.Core.ExternalProductAPIs;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 {
@@ -28,6 +30,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
         private static bool IsOutStandingOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["IsOutStandingOTP"] ?? "false");
 
         private static string _summaryAPIURL = ConfigurationManager.AppSettings["SummaryAPIURL"];
+        private static string _randomNumberApiUrl = ConfigurationManager.AppSettings["RandomNumberAPIURL"];
         public ConfirmationResponse Confirmation(string deliveryMethod, bool isIncludePromotion)
         {
             EvaluateCustomerResponse evaluateCustomerResponse = null;
@@ -236,6 +239,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     }
                 }
 
+                Core.POPlanServices.PredefinedPlan predefinedPlan = null;
+
                 using (POPlanServices client = new POPlanServices())
                 {
                     ResultCode Result;
@@ -246,19 +251,27 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         if (packagePriceList.Count() > 0)
                             Response.PlanCommitmentPeriod = packagePriceList.FirstOrDefault().CommitmentPeriod;
                     }
+                    if (Response.SavedPlans.Any(x => x.Plans != null))
+                    {
+                        List<int> planIds = Response.SavedPlans.FirstOrDefault().Plans.Select(x => x.ID).ToList();
+                        predefinedPlan = client.GetPredefinedPlans(
+                            new ServiceRequest { ProductCode = Convert.ToInt16(prodCode), ServiceIds = planIds }, 
+                            out ResultCode resultCode).FirstOrDefault();
+                    }
                 }
 
                 if (postpaidproducts.Contains(prodCode))
                 {
-                    ResultCode resultCode;
+                    
                     if (Response.SavedPlans.Any(x => x.Plans != null))
                     {
-                        List<int> planIds = Response.SavedPlans.FirstOrDefault().Plans.Select(x => x.ID).ToList();
+                        //
                         WSCEntities context = new WSCEntities();
                         Registration userAccount = context.Registration.FirstOrDefault(x => x.ID == RegID);
                         CustomerEligibililty customerEligibililtyInfo = context.CustomerEligibililty.FirstOrDefault(x => x.ID == userAccount.CustomerEligibililtyID);
-                        POPlanServices POclient = new POPlanServices();
-                        PredefinedPlan predefinedPlan = POclient.GetPredefinedPlans(new ServiceRequest { ProductCode = Convert.ToInt16(prodCode), ServiceIds = planIds }, out resultCode).FirstOrDefault();
+                        //POPlanServices POclient = new POPlanServices();
+                        
+                        
                         if (customerEligibililtyInfo != null)
                         {
                             evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
@@ -325,6 +338,26 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             }
         }
 
+        public OverviewResponse GetOverview(string deliveryMethod, bool isIncludePromotion)
+        {
+            ConfirmationResponse confirmationResponse = this.Confirmation(deliveryMethod, isIncludePromotion);
+            OverviewResponse response = OverviewResponse.From(confirmationResponse);
+
+            if (!response.Response.IsSuccess)
+                return response;
+
+            if (!string.IsNullOrWhiteSpace(response.NumberDetails?.MSISDN))
+                return response;
+
+            BookedNumber reservedNumber = ReserveRandomNumber();
+
+            if (reservedNumber == null)
+                response.Response = (new ValidationMsg())[ResponseCode.NewNumberNotreserved].Result;
+
+            response.NumberDetails = reservedNumber;
+
+            return response;
+        }
         private SummaryResult GetSummary()
         {
             SummaryResult summaryResult = null;
@@ -343,6 +376,26 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 summaryResult = Newtonsoft.Json.JsonConvert.DeserializeObject<SummaryResult>(response.Content);
             }
             return summaryResult;
+        }
+
+        private BookedNumber ReserveRandomNumber()
+        {
+            BookedNumber bookedNumber = null;
+            var client = new RestClient(_randomNumberApiUrl);
+            var request = new RestRequest(RestSharp.Method.POST);
+            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+            request.AddHeader("Content-Type", "application/json");
+            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+            request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+            IRestResponse response = client.Execute(request);
+            if (response.IsSuccessful)
+            {
+                bookedNumber = Newtonsoft.Json.JsonConvert.DeserializeObject<BookedNumber>(response.Content);
+            }
+            return bookedNumber;
         }
     }
 }

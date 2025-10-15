@@ -191,6 +191,15 @@
     <Compile Include="Booked_Numbers.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Booked_Numbers_test.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Booked_Numbers_test123.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Booked_Numbers_ToBeDeleted_Canceled.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="BookingStatus.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -910,6 +919,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="VanityLevelPromotions.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VanityLevelPromotions_bkp_11_7.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="VanityLevels.cs">

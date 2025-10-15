@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 using LP.WSC.Core.General;
 using System.Runtime.Serialization;
 using LP.WSC.Micro.DataContract.Extras;
+using System.Security.Cryptography.X509Certificates;
+using LP.WSC.Core.ExternalProductAPIs;
 
 namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 {
@@ -90,6 +92,9 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
         [DataMember]
         public List<string> Countries { get; set; }
+
+        [DataMember]
+        public List<SocialChannels> SocialChannels { get; set; }
     }
 
     [Serializable]
@@ -170,6 +175,44 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
     [Serializable]
     [DataContract]
+
+    public class OverviewResponse : ConfirmationResponse
+    {
+        public static OverviewResponse From(ConfirmationResponse res)
+        {
+            if (res == null) return null;
+
+            return new OverviewResponse
+            {
+                // copy all ConfirmationResponse fields
+                SavedPlans = res.SavedPlans,
+                Extras = res.Extras,
+                NumberDetails = res.NumberDetails,
+                TotalAmountVatIncluded = res.TotalAmountVatIncluded,
+                TotalAmountVatExcluded = res.TotalAmountVatExcluded,
+                TotalOriginalAmountVatIncluded = res.TotalOriginalAmountVatIncluded,
+                TotalOriginalAmountVatExcluded = res.TotalOriginalAmountVatExcluded,
+                TotalDiscountAmount = res.TotalDiscountAmount,
+                VATAmount = res.VATAmount,
+                Promotions = res.Promotions,
+                isPlanPaid = res.isPlanPaid,
+                OutstandingAmount = res.OutstandingAmount,
+                MNPServiceCharge = res.MNPServiceCharge,
+                MNPOperatorName = res.MNPOperatorName,
+                PlanCommitmentPeriod = res.PlanCommitmentPeriod,
+                IsNumberPaid = res.IsNumberPaid,
+                Deposit = res.Deposit,
+                AdvancePayment = res.AdvancePayment,
+                CreditLimit = res.CreditLimit,
+                EnablePayNow = res.EnablePayNow,
+                EnablePayLater = res.EnablePayLater,
+                Response = res.Response
+            };
+        }
+    }
+
+    [Serializable]
+    [DataContract]
     public class ConfirmationResponse : ReturnResponse
     {
         public ConfirmationResponse()
@@ -246,6 +289,11 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
     }
 
+    public class SocialChannels
+    {
+        public string Code { set; get; }
+        public bool IsLimited { set; get; }
+    }
 
     [Serializable]
     [DataContract]
