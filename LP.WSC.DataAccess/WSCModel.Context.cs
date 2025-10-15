@@ -12,8 +12,6 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
-    using System.Data.Entity.Core.Objects;
-    using System.Linq;
     
     public partial class WSCEntities : DbContext
     {
@@ -50,8 +48,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AvailableEventsLookUps_Preprod> AvailableEventsLookUps_Preprod { get; set; }
         public virtual DbSet<BlockingInfo> BlockingInfo { get; set; }
         public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
-        public virtual DbSet<Booked_Numbers_test> Booked_Numbers_test { get; set; }
-        public virtual DbSet<Booked_Numbers_test123> Booked_Numbers_test123 { get; set; }
         public virtual DbSet<BookingStatus> BookingStatus { get; set; }
         public virtual DbSet<BoostersHistory> BoostersHistory { get; set; }
         public virtual DbSet<BQDetails> BQDetails { get; set; }
@@ -270,7 +266,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<WSCSessionData> WSCSessionData { get; set; }
         public virtual DbSet<ActivationNumbers_BK> ActivationNumbers_BK { get; set; }
         public virtual DbSet<AuditLogBackUp> AuditLogBackUp { get; set; }
-        public virtual DbSet<Booked_Numbers_ToBeDeleted_Canceled> Booked_Numbers_ToBeDeleted_Canceled { get; set; }
         public virtual DbSet<connected> connected { get; set; }
         public virtual DbSet<Genders> Genders { get; set; }
         public virtual DbSet<IdentityProviders> IdentityProviders { get; set; }
