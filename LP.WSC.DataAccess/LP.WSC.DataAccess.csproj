@@ -431,9 +431,6 @@
     <Compile Include="GetCreditTransferTransactions_Result.cs">
       <DependentUpon>CreditTransferModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="GetProductSellingTransaction.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="GovernorateAreas.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -644,9 +641,6 @@
     <Compile Include="Preference.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="Prepaid20150409.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="ProAdsParams.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -663,9 +657,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ProductSellingException.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ProductSellingTransaction.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="PromoCode.cs">
@@ -732,9 +723,6 @@
     <Compile Include="RedemptionLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="RefundableTransactions.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="Registration.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -754,9 +742,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="RegLogDetails.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="reg_bkp_today.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ReportCoverage.cs">
@@ -834,12 +819,6 @@
     <Compile Include="SocialQueueHistory.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="sp_helpdiagramdefinition_Result.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="sp_helpdiagrams_Result.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="StarterPlan.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -857,9 +836,6 @@
     </Compile>
     <Compile Include="SystemLanguage.cs">
       <DependentUpon>ContentManagementModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Temp_ActiveSIMCAS_BL.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Threshold.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -979,12 +955,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="WSCSessionData.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="WSCSessionData_Backup.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="WSCSession_Backup.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
   </ItemGroup>

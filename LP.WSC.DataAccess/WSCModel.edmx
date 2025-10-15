@@ -2028,13 +2028,6 @@ warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a p
           <Property Name="AcceptableValues" Type="nvarchar" MaxLength="500" Nullable="false" />
           <Property Name="Description" Type="nvarchar" MaxLength="250" />
         </EntityType>
-        <EntityType Name="Prepaid20150409">
-          <Key>
-            <PropertyRef Name="phonenumber" />
-          </Key>
-          <Property Name="phonenumber" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="localeid" Type="varchar" MaxLength="50" />
-        </EntityType>
         <EntityType Name="ProAdsParams">
           <Key>
             <PropertyRef Name="ID" />
@@ -2331,45 +2324,6 @@ warning 6002: The table/view 'VMWSC.dbo.Province_BackUp' does not have a primary
           <Property Name="CreationDate" Type="datetime" />
           <Property Name="InviteeRewaredStatus" Type="int" />
           <Property Name="InviterRewaredStatus" Type="int" />
-        </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.reg_bkp_today' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="reg_bkp_today">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="Email" />
-            <PropertyRef Name="IsActive" />
-            <PropertyRef Name="WeightDeliveryQueue" />
-            <PropertyRef Name="IsEmailVerified" />
-            <PropertyRef Name="IsDealerReg" />
-          </Key>
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Email" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="Password" Type="nvarchar" MaxLength="150" />
-          <Property Name="IDNumber" Type="nvarchar" MaxLength="50" />
-          <Property Name="PrimaryMSISDN" Type="nvarchar" MaxLength="50" />
-          <Property Name="DateTime" Type="datetime" />
-          <Property Name="AcountStatus" Type="int" />
-          <Property Name="IDType" Type="int" />
-          <Property Name="AccountType" Type="int" />
-          <Property Name="CustomerID" Type="nvarchar" MaxLength="20" />
-          <Property Name="AccountNumber" Type="nvarchar" MaxLength="50" />
-          <Property Name="IsActive" Type="bit" Nullable="false" />
-          <Property Name="ChannelID" Type="nvarchar" MaxLength="50" />
-          <Property Name="IsSubscribed" Type="bit" />
-          <Property Name="WeightDeliveryQueue" Type="int" Nullable="false" />
-          <Property Name="IsEmailVerified" Type="bit" Nullable="false" />
-          <Property Name="DeviceId" Type="nvarchar" MaxLength="100" />
-          <Property Name="TerminationDate" Type="datetime" />
-          <Property Name="TerminationReason" Type="nvarchar" MaxLength="250" />
-          <Property Name="IsTerminationScheduled" Type="bit" />
-          <Property Name="ScheduledActionDate" Type="datetime" />
-          <Property Name="IsPlanPaused" Type="bit" />
-          <Property Name="RefererCode" Type="int" />
-          <Property Name="AccountStatus" Type="int" />
-          <Property Name="ProductCode" Type="nvarchar" MaxLength="150" />
-          <Property Name="TrackingToken" Type="nvarchar" MaxLength="50" />
-          <Property Name="IsDealerReg" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="Registration">
           <Key>
@@ -2815,20 +2769,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="version" Type="int" />
           <Property Name="definition" Type="varbinary(max)" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="Temp_ActiveSIMCAS_BL">
-          <Key>
-            <PropertyRef Name="MSISDN" />
-            <PropertyRef Name="IMSI" />
-            <PropertyRef Name="ActivationDate" />
-          </Key>
-          <Property Name="MSISDN" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="IMSI" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="ActivationDate" Type="datetime" Nullable="false" />
-          <Property Name="CustomerID" Type="nvarchar" MaxLength="50" />
-          <Property Name="Email" Type="nvarchar" MaxLength="50" />
-        </EntityType>
         <EntityType Name="Threshold">
           <Key>
             <PropertyRef Name="Id" />
@@ -2871,13 +2811,11 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Status" Type="nvarchar" MaxLength="50" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.TygoConfigurations' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="TygoConfigurations">
           <Key>
-            <PropertyRef Name="Key" />
-            <PropertyRef Name="Value" />
+            <PropertyRef Name="ID" />
           </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Key" Type="nvarchar" MaxLength="500" Nullable="false" />
           <Property Name="Value" Type="nvarchar" MaxLength="1000" Nullable="false" />
         </EntityType>
@@ -3294,14 +3232,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="CreationDate" Type="datetime" />
           <Property Name="WSCAPISessionID" Type="nvarchar" MaxLength="50" />
         </EntityType>
-        <EntityType Name="WSCSession_Backup">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="CreationDate" Type="datetime" />
-          <Property Name="WSCAPISessionID" Type="nvarchar" MaxLength="50" />
-        </EntityType>
         <EntityType Name="WSCSessionData">
           <Key>
             <PropertyRef Name="ID" />
@@ -3310,74 +3240,6 @@ warning 6002: The table/view 'VMWSC.dbo.VanityLevelPromotions_bkp_11_7' does not
           <Property Name="APIKey" Type="nvarchar" MaxLength="100" />
           <Property Name="APIValue" Type="nvarchar" MaxLength="500" />
           <Property Name="SessionID" Type="int" Nullable="false" />
-        </EntityType>
-        <EntityType Name="WSCSessionData_Backup">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="APIKey" Type="nvarchar" MaxLength="100" />
-          <Property Name="APIValue" Type="nvarchar" MaxLength="500" />
-          <Property Name="SessionID" Type="int" Nullable="false" />
-        </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.GetProductSellingTransaction' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="GetProductSellingTransaction">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="MSISDN" />
-            <PropertyRef Name="ProductID" />
-            <PropertyRef Name="DealerCode" />
-            <PropertyRef Name="Brand" />
-            <PropertyRef Name="AccountNo" />
-            <PropertyRef Name="DateTime" />
-            <PropertyRef Name="Price" />
-          </Key>
-          <Property Name="ID" Type="bigint" Nullable="false" />
-          <Property Name="MSISDN" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="ProductID" Type="int" Nullable="false" />
-          <Property Name="ProductName" Type="varchar" MaxLength="150" />
-          <Property Name="DealerCode" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="Brand" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="AccountNo" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="DateTime" Type="datetime" Nullable="false" />
-          <Property Name="Price" Type="numeric" Precision="18" Scale="2" Nullable="false" />
-          <Property Name="ReferenceID" Type="uniqueidentifier" />
-        </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.ProductSellingTransaction' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="ProductSellingTransaction">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="MSISDN" />
-            <PropertyRef Name="ProductID" />
-            <PropertyRef Name="DealerCode" />
-            <PropertyRef Name="Brand" />
-            <PropertyRef Name="AccountNo" />
-            <PropertyRef Name="DateTime" />
-            <PropertyRef Name="Price" />
-          </Key>
-          <Property Name="ID" Type="bigint" Nullable="false" />
-          <Property Name="MSISDN" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="ProductID" Type="int" Nullable="false" />
-          <Property Name="ProductName" Type="varchar" MaxLength="150" />
-          <Property Name="DealerCode" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="Brand" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="AccountNo" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="DateTime" Type="datetime" Nullable="false" />
-          <Property Name="Price" Type="numeric" Precision="18" Scale="2" Nullable="false" />
-          <Property Name="ReferenceID" Type="uniqueidentifier" />
-        </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="RefundableTransactions">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="Email" />
-          </Key>
-          <Property Name="ID" Type="int" Nullable="false" />
-          <Property Name="Email" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
         </EntityType>
         <Association Name="FK_AbsherDetails_AbsherCategory">
           <End Role="AbsherCategory" Type="Self.AbsherCategory" Multiplicity="0..1" />
@@ -5443,18 +5305,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_WSCSession_WSCSession">
-          <End Role="WSCSession_Backup" Type="Self.WSCSession_Backup" Multiplicity="1" />
-          <End Role="WSCSession_Backup1" Type="Self.WSCSession_Backup" Multiplicity="0..1" />
-          <ReferentialConstraint>
-            <Principal Role="WSCSession_Backup">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="WSCSession_Backup1">
-              <PropertyRef Name="ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_WSCSession_WSCSession2">
           <End Role="WSCSession" Type="Self.WSCSession" Multiplicity="1" />
           <End Role="WSCSession1" Type="Self.WSCSession" Multiplicity="0..1" />
@@ -5464,18 +5314,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             </Principal>
             <Dependent Role="WSCSession1">
               <PropertyRef Name="ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_WSCSessionData_WSCSessionData">
-          <End Role="WSCSession_Backup" Type="Self.WSCSession_Backup" Multiplicity="1" />
-          <End Role="WSCSessionData_Backup" Type="Self.WSCSessionData_Backup" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="WSCSession_Backup">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="WSCSessionData_Backup">
-              <PropertyRef Name="SessionID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -5686,7 +5524,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <EntitySet Name="PostPaidBillPayments" EntityType="Self.PostPaidBillPayments" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PostpaidPricePlans" EntityType="Self.PostpaidPricePlans" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Preference" EntityType="Self.Preference" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Prepaid20150409" EntityType="Self.Prepaid20150409" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ProAdsParams" EntityType="Self.ProAdsParams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ProAdsParams_Preprod" EntityType="Self.ProAdsParams_Preprod" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
@@ -5751,6 +5588,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <EntitySet Name="ThresholdTransaction" EntityType="Self.ThresholdTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ThresholdType" EntityType="Self.ThresholdType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TransactionStatus" EntityType="Self.TransactionStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TygoConfigurations" EntityType="Self.TygoConfigurations" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TygoOrders" EntityType="Self.TygoOrders" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UniqueNumber" EntityType="Self.UniqueNumber" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UpdateEmailRequest" EntityType="Self.UpdateEmailRequest" Schema="dbo" store:Type="Tables" />
@@ -5779,9 +5617,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <EntitySet Name="WSCAPISession" EntityType="Self.WSCAPISession" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="WSCAPIUsers" EntityType="Self.WSCAPIUsers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="WSCSession" EntityType="Self.WSCSession" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="WSCSession_Backup" EntityType="Self.WSCSession_Backup" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="WSCSessionData" EntityType="Self.WSCSessionData" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="WSCSessionData_Backup" EntityType="Self.WSCSessionData_Backup" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccessTypeOptions" EntityType="Self.AccessTypeOptions" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [AccessTypeOptions].[AccessTypeID] AS [AccessTypeID], 
@@ -5946,37 +5782,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
     [Province_BackUp].[EnglishDescription] AS [EnglishDescription]
     FROM [dbo].[Province_BackUp] AS [Province_BackUp]</DefiningQuery>
           </EntitySet>
-          <EntitySet Name="reg_bkp_today" EntityType="Self.reg_bkp_today" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [reg_bkp_today].[ID] AS [ID], 
-    [reg_bkp_today].[Email] AS [Email], 
-    [reg_bkp_today].[Password] AS [Password], 
-    [reg_bkp_today].[IDNumber] AS [IDNumber], 
-    [reg_bkp_today].[PrimaryMSISDN] AS [PrimaryMSISDN], 
-    [reg_bkp_today].[DateTime] AS [DateTime], 
-    [reg_bkp_today].[AcountStatus] AS [AcountStatus], 
-    [reg_bkp_today].[IDType] AS [IDType], 
-    [reg_bkp_today].[AccountType] AS [AccountType], 
-    [reg_bkp_today].[CustomerID] AS [CustomerID], 
-    [reg_bkp_today].[AccountNumber] AS [AccountNumber], 
-    [reg_bkp_today].[IsActive] AS [IsActive], 
-    [reg_bkp_today].[ChannelID] AS [ChannelID], 
-    [reg_bkp_today].[IsSubscribed] AS [IsSubscribed], 
-    [reg_bkp_today].[WeightDeliveryQueue] AS [WeightDeliveryQueue], 
-    [reg_bkp_today].[IsEmailVerified] AS [IsEmailVerified], 
-    [reg_bkp_today].[DeviceId] AS [DeviceId], 
-    [reg_bkp_today].[TerminationDate] AS [TerminationDate], 
-    [reg_bkp_today].[TerminationReason] AS [TerminationReason], 
-    [reg_bkp_today].[IsTerminationScheduled] AS [IsTerminationScheduled], 
-    [reg_bkp_today].[ScheduledActionDate] AS [ScheduledActionDate], 
-    [reg_bkp_today].[IsPlanPaused] AS [IsPlanPaused], 
-    [reg_bkp_today].[RefererCode] AS [RefererCode], 
-    [reg_bkp_today].[AccountStatus] AS [AccountStatus], 
-    [reg_bkp_today].[ProductCode] AS [ProductCode], 
-    [reg_bkp_today].[TrackingToken] AS [TrackingToken], 
-    [reg_bkp_today].[IsDealerReg] AS [IsDealerReg]
-    FROM [dbo].[reg_bkp_today] AS [reg_bkp_today]</DefiningQuery>
-          </EntitySet>
           <EntitySet Name="RegLogDetails" EntityType="Self.RegLogDetails" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [RegLogDetails].[Id] AS [Id], 
@@ -5995,71 +5800,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
     [SIMDeliveryOptionMapping].[IDType] AS [IDType], 
     [SIMDeliveryOptionMapping].[SIMDeliveryOptionId] AS [SIMDeliveryOptionId]
     FROM [dbo].[SIMDeliveryOptionMapping] AS [SIMDeliveryOptionMapping]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="Temp_ActiveSIMCAS_BL" EntityType="Self.Temp_ActiveSIMCAS_BL" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [Temp_ActiveSIMCAS_BL].[MSISDN] AS [MSISDN], 
-    [Temp_ActiveSIMCAS_BL].[IMSI] AS [IMSI], 
-    [Temp_ActiveSIMCAS_BL].[ActivationDate] AS [ActivationDate], 
-    [Temp_ActiveSIMCAS_BL].[CustomerID] AS [CustomerID], 
-    [Temp_ActiveSIMCAS_BL].[Email] AS [Email]
-    FROM [dbo].[Temp_ActiveSIMCAS_BL] AS [Temp_ActiveSIMCAS_BL]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="TygoConfigurations" EntityType="Self.TygoConfigurations" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [TygoConfigurations].[Key] AS [Key], 
-    [TygoConfigurations].[Value] AS [Value]
-    FROM [dbo].[TygoConfigurations] AS [TygoConfigurations]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="VanityLevelPromotions_bkp_11_7" EntityType="Self.VanityLevelPromotions_bkp_11_7" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [VanityLevelPromotions_bkp_11_7].[ID] AS [ID], 
-    [VanityLevelPromotions_bkp_11_7].[VanityLevelID] AS [VanityLevelID], 
-    [VanityLevelPromotions_bkp_11_7].[Price] AS [Price], 
-    [VanityLevelPromotions_bkp_11_7].[SubscriptionID] AS [SubscriptionID], 
-    [VanityLevelPromotions_bkp_11_7].[Validity] AS [Validity], 
-    [VanityLevelPromotions_bkp_11_7].[IsChangeBase] AS [IsChangeBase], 
-    [VanityLevelPromotions_bkp_11_7].[Name] AS [Name], 
-    [VanityLevelPromotions_bkp_11_7].[Type] AS [Type], 
-    [VanityLevelPromotions_bkp_11_7].[Unit] AS [Unit], 
-    [VanityLevelPromotions_bkp_11_7].[Value] AS [Value], 
-    [VanityLevelPromotions_bkp_11_7].[ChargingType] AS [ChargingType]
-    FROM [dbo].[VanityLevelPromotions_bkp_11_7] AS [VanityLevelPromotions_bkp_11_7]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="GetProductSellingTransaction" EntityType="Self.GetProductSellingTransaction" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [GetProductSellingTransaction].[ID] AS [ID], 
-    [GetProductSellingTransaction].[MSISDN] AS [MSISDN], 
-    [GetProductSellingTransaction].[ProductID] AS [ProductID], 
-    [GetProductSellingTransaction].[ProductName] AS [ProductName], 
-    [GetProductSellingTransaction].[DealerCode] AS [DealerCode], 
-    [GetProductSellingTransaction].[Brand] AS [Brand], 
-    [GetProductSellingTransaction].[AccountNo] AS [AccountNo], 
-    [GetProductSellingTransaction].[DateTime] AS [DateTime], 
-    [GetProductSellingTransaction].[Price] AS [Price], 
-    [GetProductSellingTransaction].[ReferenceID] AS [ReferenceID]
-    FROM [dbo].[GetProductSellingTransaction] AS [GetProductSellingTransaction]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="ProductSellingTransaction" EntityType="Self.ProductSellingTransaction" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [ProductSellingTransaction].[ID] AS [ID], 
-    [ProductSellingTransaction].[MSISDN] AS [MSISDN], 
-    [ProductSellingTransaction].[ProductID] AS [ProductID], 
-    [ProductSellingTransaction].[ProductName] AS [ProductName], 
-    [ProductSellingTransaction].[DealerCode] AS [DealerCode], 
-    [ProductSellingTransaction].[Brand] AS [Brand], 
-    [ProductSellingTransaction].[AccountNo] AS [AccountNo], 
-    [ProductSellingTransaction].[DateTime] AS [DateTime], 
-    [ProductSellingTransaction].[Price] AS [Price], 
-    [ProductSellingTransaction].[ReferenceID] AS [ReferenceID]
-    FROM [dbo].[ProductSellingTransaction] AS [ProductSellingTransaction]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="RefundableTransactions" EntityType="Self.RefundableTransactions" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [RefundableTransactions].[ID] AS [ID], 
-    [RefundableTransactions].[Email] AS [Email], 
-    [RefundableTransactions].[Amount] AS [Amount]
-    FROM [dbo].[RefundableTransactions] AS [RefundableTransactions]</DefiningQuery>
           </EntitySet>
           <AssociationSet Name="FK_AbsherDetails_AbsherCategory" Association="Self.FK_AbsherDetails_AbsherCategory">
             <End Role="AbsherCategory" EntitySet="AbsherCategory" />
@@ -6749,17 +6489,9 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             <End Role="SCChannels" EntitySet="SCChannels" />
             <End Role="WSCAPIUsers" EntitySet="WSCAPIUsers" />
           </AssociationSet>
-          <AssociationSet Name="FK_WSCSession_WSCSession" Association="Self.FK_WSCSession_WSCSession">
-            <End Role="WSCSession_Backup" EntitySet="WSCSession_Backup" />
-            <End Role="WSCSession_Backup1" EntitySet="WSCSession_Backup" />
-          </AssociationSet>
           <AssociationSet Name="FK_WSCSession_WSCSession2" Association="Self.FK_WSCSession_WSCSession2">
             <End Role="WSCSession" EntitySet="WSCSession" />
             <End Role="WSCSession1" EntitySet="WSCSession" />
-          </AssociationSet>
-          <AssociationSet Name="FK_WSCSessionData_WSCSessionData" Association="Self.FK_WSCSessionData_WSCSessionData">
-            <End Role="WSCSession_Backup" EntitySet="WSCSession_Backup" />
-            <End Role="WSCSessionData_Backup" EntitySet="WSCSessionData_Backup" />
           </AssociationSet>
           <AssociationSet Name="FK_WSCSessionData_WSCSessionData2" Association="Self.FK_WSCSessionData_WSCSessionData2">
             <End Role="WSCSession" EntitySet="WSCSession" />
@@ -8744,13 +8476,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="AcceptableValues" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Description" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
         </EntityType>
-        <EntityType Name="Prepaid20150409">
-          <Key>
-            <PropertyRef Name="phonenumber" />
-          </Key>
-          <Property Name="phonenumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="localeid" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="ProAdsParams">
           <Key>
             <PropertyRef Name="ID" />
@@ -9610,6 +9335,14 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <NavigationProperty Name="SubscribeBillingTransaction" Relationship="Self.FK_SubscribBillingTransaction_TransactionStatus" FromRole="TransactionStatus" ToRole="SubscribeBillingTransaction" />
           <NavigationProperty Name="ThresholdTransaction" Relationship="Self.FK_ThresholdTransaction_TransactionStatus" FromRole="TransactionStatus" ToRole="ThresholdTransaction" />
         </EntityType>
+        <EntityType Name="TygoConfigurations">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Key" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Value" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
         <EntityType Name="TygoOrders">
           <Key>
             <PropertyRef Name="ID" />
@@ -10031,17 +9764,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <NavigationProperty Name="WSCSession2" Relationship="Self.FK_WSCSession_WSCSession2" FromRole="WSCSession1" ToRole="WSCSession" />
           <NavigationProperty Name="WSCSessionData" Relationship="Self.FK_WSCSessionData_WSCSessionData2" FromRole="WSCSession" ToRole="WSCSessionData" />
         </EntityType>
-        <EntityType Name="WSCSession_Backup">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="CreationDate" Type="DateTime" Precision="3" />
-          <Property Name="WSCAPISessionID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="WSCSession_Backup1" Relationship="Self.FK_WSCSession_WSCSession" FromRole="WSCSession_Backup" ToRole="WSCSession_Backup1" />
-          <NavigationProperty Name="WSCSession_Backup2" Relationship="Self.FK_WSCSession_WSCSession" FromRole="WSCSession_Backup1" ToRole="WSCSession_Backup" />
-          <NavigationProperty Name="WSCSessionData_Backup" Relationship="Self.FK_WSCSessionData_WSCSessionData" FromRole="WSCSession_Backup" ToRole="WSCSessionData_Backup" />
-        </EntityType>
         <EntityType Name="WSCSessionData">
           <Key>
             <PropertyRef Name="ID" />
@@ -10051,16 +9773,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="APIValue" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="SessionID" Type="Int32" Nullable="false" />
           <NavigationProperty Name="WSCSession" Relationship="Self.FK_WSCSessionData_WSCSessionData2" FromRole="WSCSessionData" ToRole="WSCSession" />
-        </EntityType>
-        <EntityType Name="WSCSessionData_Backup">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="APIKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="APIValue" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="SessionID" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="WSCSession_Backup" Relationship="Self.FK_WSCSessionData_WSCSessionData" FromRole="WSCSessionData_Backup" ToRole="WSCSession_Backup" />
         </EntityType>
         <EntityType Name="ActivationNumbers_BK">
           <Key>
@@ -10262,43 +9974,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="ArabicDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="EnglishDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
-        <EntityType Name="reg_bkp_today">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="Email" />
-            <PropertyRef Name="IsActive" />
-            <PropertyRef Name="WeightDeliveryQueue" />
-            <PropertyRef Name="IsEmailVerified" />
-            <PropertyRef Name="IsDealerReg" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Password" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="IDNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PrimaryMSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="DateTime" Type="DateTime" Precision="3" />
-          <Property Name="AcountStatus" Type="Int32" />
-          <Property Name="IDType" Type="Int32" />
-          <Property Name="AccountType" Type="Int32" />
-          <Property Name="CustomerID" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="AccountNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="IsActive" Type="Boolean" Nullable="false" />
-          <Property Name="ChannelID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="IsSubscribed" Type="Boolean" />
-          <Property Name="WeightDeliveryQueue" Type="Int32" Nullable="false" />
-          <Property Name="IsEmailVerified" Type="Boolean" Nullable="false" />
-          <Property Name="DeviceId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="TerminationDate" Type="DateTime" Precision="3" />
-          <Property Name="TerminationReason" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="IsTerminationScheduled" Type="Boolean" />
-          <Property Name="ScheduledActionDate" Type="DateTime" Precision="3" />
-          <Property Name="IsPlanPaused" Type="Boolean" />
-          <Property Name="RefererCode" Type="Int32" />
-          <Property Name="AccountStatus" Type="Int32" />
-          <Property Name="ProductCode" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="TrackingToken" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="IsDealerReg" Type="Boolean" Nullable="false" />
-        </EntityType>
         <EntityType Name="RegLogDetails">
           <Key>
             <PropertyRef Name="Id" />
@@ -10323,105 +9998,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="IDType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="SIMDeliveryOptionId" Type="Int32" Nullable="false" />
           <NavigationProperty Name="SIMDeliveryOption" Relationship="Self.FK_SIMDeliveryOptionMapping_SIMDeliveryOption" FromRole="SIMDeliveryOptionMapping" ToRole="SIMDeliveryOption" />
-        </EntityType>
-        <EntityType Name="Temp_ActiveSIMCAS_BL">
-          <Key>
-            <PropertyRef Name="MSISDN" />
-            <PropertyRef Name="IMSI" />
-            <PropertyRef Name="ActivationDate" />
-          </Key>
-          <Property Name="MSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="IMSI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="ActivationDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="CustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="TygoConfigurations">
-          <Key>
-            <PropertyRef Name="Key" />
-            <PropertyRef Name="Value" />
-          </Key>
-          <Property Name="Key" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Value" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
-        </EntityType>
-        <EntityType Name="VanityLevelPromotions_bkp_11_7">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="VanityLevelID" />
-            <PropertyRef Name="Price" />
-            <PropertyRef Name="SubscriptionID" />
-            <PropertyRef Name="Validity" />
-            <PropertyRef Name="IsChangeBase" />
-            <PropertyRef Name="Name" />
-            <PropertyRef Name="Type" />
-            <PropertyRef Name="Unit" />
-            <PropertyRef Name="Value" />
-            <PropertyRef Name="ChargingType" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" />
-          <Property Name="VanityLevelID" Type="Int32" Nullable="false" />
-          <Property Name="Price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
-          <Property Name="SubscriptionID" Type="Int32" Nullable="false" />
-          <Property Name="Validity" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="IsChangeBase" Type="Boolean" Nullable="false" />
-          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Unit" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="ChargingType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-        </EntityType>
-        <EntityType Name="GetProductSellingTransaction">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="MSISDN" />
-            <PropertyRef Name="ProductID" />
-            <PropertyRef Name="DealerCode" />
-            <PropertyRef Name="Brand" />
-            <PropertyRef Name="AccountNo" />
-            <PropertyRef Name="DateTime" />
-            <PropertyRef Name="Price" />
-          </Key>
-          <Property Name="ID" Type="Int64" Nullable="false" />
-          <Property Name="MSISDN" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="ProductID" Type="Int32" Nullable="false" />
-          <Property Name="ProductName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="DealerCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="AccountNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="DateTime" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="Price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
-          <Property Name="ReferenceID" Type="Guid" />
-        </EntityType>
-        <EntityType Name="ProductSellingTransaction">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="MSISDN" />
-            <PropertyRef Name="ProductID" />
-            <PropertyRef Name="DealerCode" />
-            <PropertyRef Name="Brand" />
-            <PropertyRef Name="AccountNo" />
-            <PropertyRef Name="DateTime" />
-            <PropertyRef Name="Price" />
-          </Key>
-          <Property Name="ID" Type="Int64" Nullable="false" />
-          <Property Name="MSISDN" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="ProductID" Type="Int32" Nullable="false" />
-          <Property Name="ProductName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="DealerCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="AccountNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="DateTime" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="Price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
-          <Property Name="ReferenceID" Type="Guid" />
-        </EntityType>
-        <EntityType Name="RefundableTransactions">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="Email" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" />
-          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
         </EntityType>
         <Association Name="FK_AbsherDetails_AbsherCategory">
           <End Role="AbsherCategory" Type="Self.AbsherCategory" Multiplicity="0..1" />
@@ -12463,30 +12039,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_WSCSession_WSCSession">
-          <End Role="WSCSession_Backup" Type="Self.WSCSession_Backup" Multiplicity="1" />
-          <End Role="WSCSession_Backup1" Type="Self.WSCSession_Backup" Multiplicity="0..1" />
-          <ReferentialConstraint>
-            <Principal Role="WSCSession_Backup">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="WSCSession_Backup1">
-              <PropertyRef Name="ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_WSCSessionData_WSCSessionData">
-          <End Role="WSCSession_Backup" Type="Self.WSCSession_Backup" Multiplicity="1" />
-          <End Role="WSCSessionData_Backup" Type="Self.WSCSessionData_Backup" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="WSCSession_Backup">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="WSCSessionData_Backup">
-              <PropertyRef Name="SessionID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="CourierProvince">
           <End Role="Courier" Type="Self.Courier" Multiplicity="*" />
           <End Role="Province" Type="Self.Province" Multiplicity="*" />
@@ -12643,7 +12195,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <EntitySet Name="PostPaidBillPayments" EntityType="Self.PostPaidBillPayments" />
           <EntitySet Name="PostpaidPricePlans" EntityType="Self.PostpaidPricePlans" />
           <EntitySet Name="Preference" EntityType="Self.Preference" />
-          <EntitySet Name="Prepaid20150409" EntityType="Self.Prepaid20150409" />
           <EntitySet Name="ProAdsParams" EntityType="Self.ProAdsParams" />
           <EntitySet Name="ProAdsParams_Preprod" EntityType="Self.ProAdsParams_Preprod" />
           <EntitySet Name="Product" EntityType="Self.Product" />
@@ -12708,6 +12259,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <EntitySet Name="ThresholdTransaction" EntityType="Self.ThresholdTransaction" />
           <EntitySet Name="ThresholdType" EntityType="Self.ThresholdType" />
           <EntitySet Name="TransactionStatus" EntityType="Self.TransactionStatus" />
+          <EntitySet Name="TygoConfigurations" EntityType="Self.TygoConfigurations" />
           <EntitySet Name="TygoOrders" EntityType="Self.TygoOrders" />
           <EntitySet Name="UniqueNumber" EntityType="Self.UniqueNumber" />
           <EntitySet Name="UpdateEmailRequest" EntityType="Self.UpdateEmailRequest" />
@@ -12736,9 +12288,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <EntitySet Name="WSCAPISession" EntityType="Self.WSCAPISession" />
           <EntitySet Name="WSCAPIUsers" EntityType="Self.WSCAPIUsers" />
           <EntitySet Name="WSCSession" EntityType="Self.WSCSession" />
-          <EntitySet Name="WSCSession_Backup" EntityType="Self.WSCSession_Backup" />
           <EntitySet Name="WSCSessionData" EntityType="Self.WSCSessionData" />
-          <EntitySet Name="WSCSessionData_Backup" EntityType="Self.WSCSessionData_Backup" />
           <EntitySet Name="ActivationNumbers_BK" EntityType="Self.ActivationNumbers_BK" />
           <EntitySet Name="AuditLogBackUp" EntityType="Self.AuditLogBackUp" />
           <EntitySet Name="Booked_Numbers_ToBeDeleted_Canceled" EntityType="Self.Booked_Numbers_ToBeDeleted_Canceled" />
@@ -12750,15 +12300,8 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <EntitySet Name="NumberSwap" EntityType="Self.NumberSwap" />
           <EntitySet Name="ProcessFulfuilments" EntityType="Self.ProcessFulfuilments" />
           <EntitySet Name="Province_BackUp" EntityType="Self.Province_BackUp" />
-          <EntitySet Name="reg_bkp_today" EntityType="Self.reg_bkp_today" />
           <EntitySet Name="RegLogDetails" EntityType="Self.RegLogDetails" />
           <EntitySet Name="SIMDeliveryOptionMapping" EntityType="Self.SIMDeliveryOptionMapping" />
-          <EntitySet Name="Temp_ActiveSIMCAS_BL" EntityType="Self.Temp_ActiveSIMCAS_BL" />
-          <EntitySet Name="TygoConfigurations" EntityType="Self.TygoConfigurations" />
-          <EntitySet Name="VanityLevelPromotions_bkp_11_7" EntityType="Self.VanityLevelPromotions_bkp_11_7" />
-          <EntitySet Name="GetProductSellingTransaction" EntityType="Self.GetProductSellingTransaction" />
-          <EntitySet Name="ProductSellingTransaction" EntityType="Self.ProductSellingTransaction" />
-          <EntitySet Name="RefundableTransactions" EntityType="Self.RefundableTransactions" />
           <AssociationSet Name="FK_AbsherDetails_AbsherCategory" Association="Self.FK_AbsherDetails_AbsherCategory">
             <End Role="AbsherCategory" EntitySet="AbsherCategory" />
             <End Role="AbsherDetails" EntitySet="AbsherDetails" />
@@ -13438,14 +12981,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <AssociationSet Name="FK_WSCSessionData_WSCSessionData2" Association="Self.FK_WSCSessionData_WSCSessionData2">
             <End Role="WSCSession" EntitySet="WSCSession" />
             <End Role="WSCSessionData" EntitySet="WSCSessionData" />
-          </AssociationSet>
-          <AssociationSet Name="FK_WSCSession_WSCSession" Association="Self.FK_WSCSession_WSCSession">
-            <End Role="WSCSession_Backup" EntitySet="WSCSession_Backup" />
-            <End Role="WSCSession_Backup1" EntitySet="WSCSession_Backup" />
-          </AssociationSet>
-          <AssociationSet Name="FK_WSCSessionData_WSCSessionData" Association="Self.FK_WSCSessionData_WSCSessionData">
-            <End Role="WSCSession_Backup" EntitySet="WSCSession_Backup" />
-            <End Role="WSCSessionData_Backup" EntitySet="WSCSessionData_Backup" />
           </AssociationSet>
           <AssociationSet Name="CourierProvince" Association="Self.CourierProvince">
             <End Role="Courier" EntitySet="Courier" />
@@ -15452,14 +14987,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Prepaid20150409">
-            <EntityTypeMapping TypeName="WSCModel.Prepaid20150409">
-              <MappingFragment StoreEntitySet="Prepaid20150409">
-                <ScalarProperty Name="phonenumber" ColumnName="phonenumber" />
-                <ScalarProperty Name="localeid" ColumnName="localeid" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="ProAdsParams">
             <EntityTypeMapping TypeName="WSCModel.ProAdsParams">
               <MappingFragment StoreEntitySet="ProAdsParams">
@@ -16259,6 +15786,15 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="TygoConfigurations">
+            <EntityTypeMapping TypeName="VMWSCModel.TygoConfigurations">
+              <MappingFragment StoreEntitySet="TygoConfigurations">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Key" ColumnName="Key" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="TygoOrders">
             <EntityTypeMapping TypeName="WSCModel.TygoOrders">
               <MappingFragment StoreEntitySet="TygoOrders">
@@ -16672,28 +16208,9 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="WSCSession_Backup">
-            <EntityTypeMapping TypeName="WSCModel.WSCSession_Backup">
-              <MappingFragment StoreEntitySet="WSCSession_Backup">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
-                <ScalarProperty Name="WSCAPISessionID" ColumnName="WSCAPISessionID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="WSCSessionData">
             <EntityTypeMapping TypeName="WSCModel.WSCSessionData">
               <MappingFragment StoreEntitySet="WSCSessionData">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="APIKey" ColumnName="APIKey" />
-                <ScalarProperty Name="APIValue" ColumnName="APIValue" />
-                <ScalarProperty Name="SessionID" ColumnName="SessionID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="WSCSessionData_Backup">
-            <EntityTypeMapping TypeName="WSCModel.WSCSessionData_Backup">
-              <MappingFragment StoreEntitySet="WSCSessionData_Backup">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="APIKey" ColumnName="APIKey" />
                 <ScalarProperty Name="APIValue" ColumnName="APIValue" />
@@ -16881,39 +16398,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="reg_bkp_today">
-            <EntityTypeMapping TypeName="WSCModel.reg_bkp_today">
-              <MappingFragment StoreEntitySet="reg_bkp_today">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="Email" ColumnName="Email" />
-                <ScalarProperty Name="Password" ColumnName="Password" />
-                <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
-                <ScalarProperty Name="PrimaryMSISDN" ColumnName="PrimaryMSISDN" />
-                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
-                <ScalarProperty Name="AcountStatus" ColumnName="AcountStatus" />
-                <ScalarProperty Name="IDType" ColumnName="IDType" />
-                <ScalarProperty Name="AccountType" ColumnName="AccountType" />
-                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
-                <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
-                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
-                <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
-                <ScalarProperty Name="IsSubscribed" ColumnName="IsSubscribed" />
-                <ScalarProperty Name="WeightDeliveryQueue" ColumnName="WeightDeliveryQueue" />
-                <ScalarProperty Name="IsEmailVerified" ColumnName="IsEmailVerified" />
-                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
-                <ScalarProperty Name="TerminationDate" ColumnName="TerminationDate" />
-                <ScalarProperty Name="TerminationReason" ColumnName="TerminationReason" />
-                <ScalarProperty Name="IsTerminationScheduled" ColumnName="IsTerminationScheduled" />
-                <ScalarProperty Name="ScheduledActionDate" ColumnName="ScheduledActionDate" />
-                <ScalarProperty Name="IsPlanPaused" ColumnName="IsPlanPaused" />
-                <ScalarProperty Name="RefererCode" ColumnName="RefererCode" />
-                <ScalarProperty Name="AccountStatus" ColumnName="AccountStatus" />
-                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
-                <ScalarProperty Name="TrackingToken" ColumnName="TrackingToken" />
-                <ScalarProperty Name="IsDealerReg" ColumnName="IsDealerReg" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="RegLogDetails">
             <EntityTypeMapping TypeName="WSCModel.RegLogDetails">
               <MappingFragment StoreEntitySet="RegLogDetails">
@@ -16937,84 +16421,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Temp_ActiveSIMCAS_BL">
-            <EntityTypeMapping TypeName="WSCModel.Temp_ActiveSIMCAS_BL">
-              <MappingFragment StoreEntitySet="Temp_ActiveSIMCAS_BL">
-                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
-                <ScalarProperty Name="IMSI" ColumnName="IMSI" />
-                <ScalarProperty Name="ActivationDate" ColumnName="ActivationDate" />
-                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
-                <ScalarProperty Name="Email" ColumnName="Email" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="TygoConfigurations">
-            <EntityTypeMapping TypeName="WSCModel.TygoConfigurations">
-              <MappingFragment StoreEntitySet="TygoConfigurations">
-                <ScalarProperty Name="Key" ColumnName="Key" />
-                <ScalarProperty Name="Value" ColumnName="Value" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="VanityLevelPromotions_bkp_11_7">
-            <EntityTypeMapping TypeName="WSCModel.VanityLevelPromotions_bkp_11_7">
-              <MappingFragment StoreEntitySet="VanityLevelPromotions_bkp_11_7">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="VanityLevelID" ColumnName="VanityLevelID" />
-                <ScalarProperty Name="Price" ColumnName="Price" />
-                <ScalarProperty Name="SubscriptionID" ColumnName="SubscriptionID" />
-                <ScalarProperty Name="Validity" ColumnName="Validity" />
-                <ScalarProperty Name="IsChangeBase" ColumnName="IsChangeBase" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="Type" ColumnName="Type" />
-                <ScalarProperty Name="Unit" ColumnName="Unit" />
-                <ScalarProperty Name="Value" ColumnName="Value" />
-                <ScalarProperty Name="ChargingType" ColumnName="ChargingType" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="GetProductSellingTransaction">
-            <EntityTypeMapping TypeName="WSCModel.GetProductSellingTransaction">
-              <MappingFragment StoreEntitySet="GetProductSellingTransaction">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
-                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
-                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
-                <ScalarProperty Name="DealerCode" ColumnName="DealerCode" />
-                <ScalarProperty Name="Brand" ColumnName="Brand" />
-                <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
-                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
-                <ScalarProperty Name="Price" ColumnName="Price" />
-                <ScalarProperty Name="ReferenceID" ColumnName="ReferenceID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="ProductSellingTransaction">
-            <EntityTypeMapping TypeName="WSCModel.ProductSellingTransaction">
-              <MappingFragment StoreEntitySet="ProductSellingTransaction">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
-                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
-                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
-                <ScalarProperty Name="DealerCode" ColumnName="DealerCode" />
-                <ScalarProperty Name="Brand" ColumnName="Brand" />
-                <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
-                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
-                <ScalarProperty Name="Price" ColumnName="Price" />
-                <ScalarProperty Name="ReferenceID" ColumnName="ReferenceID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="RefundableTransactions">
-            <EntityTypeMapping TypeName="WSCModel.RefundableTransactions">
-              <MappingFragment StoreEntitySet="RefundableTransactions">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="Email" ColumnName="Email" />
-                <ScalarProperty Name="Amount" ColumnName="Amount" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <AssociationSetMapping Name="CourierProvince" TypeName="WSCModel.CourierProvince" StoreEntitySet="CourierProvince">
+          <AssociationSetMapping Name="CourierProvince" TypeName="VMWSCModel.CourierProvince" StoreEntitySet="CourierProvince">
             <EndProperty Name="Courier">
               <ScalarProperty Name="ID" ColumnName="CourierID" />
             </EndProperty>
