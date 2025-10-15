@@ -1,22 +1,21 @@
 ﻿using LP.WSC.Core.General;
 using LP.WSC.DataAccess;
-﻿using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContact.Tygo.V1;
 using LP.WSC.Micro.DataContact.Tygo.Plans.V1;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
-using System.Net.Mail;
 using System.ServiceModel;
-using System.Web;
 using System.Web.Http;
 using VMSA.Common.AuditLog;
+using LP.WSC.Micro.Tygo.API.V1.Auditing;
+using Audit = LP.WSC.Micro.Tygo.API.V1.Auditing.Audit;
 
 
 namespace LP.WSC.Micro.Tygo.API.V1.Controllers
 {
-    [RoutePrefix("Tygo")]
+    [RoutePrefix("")]
     public class TygoController : ApiController
     {
 
@@ -33,9 +32,9 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         /// <example>
         /// GET /Tygo/Numbers/AvailableNumbers?pageNumber=1&pageSize=10&vanityLevelIDs=1,2,3
         /// </example>
-        // GET: Tygo
-        [HttpGet]
-        [Route("Numbers/AvailableNumbers")]
+   
+       [HttpGet]
+       [Route("Numbers/AvailableNumbers")]
         public IHttpActionResult GetAvailableNumbers(int pageNumber, int pageSize, string vanityLevelIDs)
         {
             var outParam = new Dictionary<string, object>();
@@ -103,15 +102,10 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         [Route("Numbers/ReserveNumber")]
         public IHttpActionResult ReserveNumber(string MSISDN)
         {
+           
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
-            string deviceId = string.Empty;
-
-            if (Request.Headers.TryGetValues("Device-id", out var device))
-            {
-                deviceId = device.FirstOrDefault();
-            }
-
+        
             ReserveNumberResponse returnParam = new ReserveNumberResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -120,7 +114,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 {
                     using (TygoNumberOperation opration = new TygoNumberOperation())
                     {
-                        returnParam = opration.ReserveNumber(MSISDN, deviceId);
+                        returnParam = opration.ReserveNumber(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Tygo.Reserve");
                     }
@@ -176,14 +170,9 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
-            string deviceId = string.Empty;
+           
 
-            if (Request.Headers.TryGetValues("Device-id", out var device))
-            {
-                deviceId = device.FirstOrDefault();
-            }
-
-            booleanResult returnParam = new booleanResult();
+                      booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -191,7 +180,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 {
                     using (TygoNumberOperation opration = new TygoNumberOperation())
                     {
-                        returnParam = opration.UnReserveNumber(MSISDN, deviceId);
+                        returnParam = opration.UnReserveNumber(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Tygo.UnReserve");
                     }
@@ -246,12 +235,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
-            string deviceId = string.Empty;
-
-            if (Request.Headers.TryGetValues("Device-id", out var device))
-            {
-                deviceId = device.FirstOrDefault();
-            }
 
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
@@ -261,7 +244,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 {
                     using (TygoNumberOperation opration = new TygoNumberOperation())
                     {
-                        returnParam = opration.ExtendNumberReservation(MSISDN, deviceId);
+                        returnParam = opration.ExtendNumberReservation(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Tygo.ExtendReservation");
                     }
@@ -277,7 +260,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     return Content(HttpStatusCode.Unauthorized, faildresponse);
                 }
                 catch (Exception ex)
-        {
+                {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
@@ -286,7 +269,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     return Content(HttpStatusCode.OK, returnParam);
 
                 else
-            {
+                {
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
                     faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
@@ -294,8 +277,58 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 }
 
             }
-            }
+        }
         #endregion
+
+        [HttpPost]
+        [Route("Register")]
+        public IHttpActionResult Register()
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
+
+            booleanResult returnParam = new booleanResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (TygoRegistrationOperation opration = new TygoRegistrationOperation())
+                    {
+                        returnParam = opration.Register();
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "Tygo.Register");
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    return Content(HttpStatusCode.Unauthorized, faildresponse);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return Content(HttpStatusCode.OK, returnParam);
+
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                }
+
+            }
+        }
 
 
         #region Get Plans API Endpoint
@@ -311,7 +344,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         /// GET /Tygo/v1/Plans?productCodes=1,2,3
         /// </example>
         // GET: /tygo/v1/Plans
-        [Route("v1/Plans")]
+        [Route("Plans")]
         [HttpGet]
         public IHttpActionResult GetPlans(string productCodes = "1")
         {
@@ -319,7 +352,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             var param = new Dictionary<string, object> { { "productCodes", productCodes } };
             GetTygoPreDefinedBundlesByProductCodeResponse getPreDefinedBundlesResponse = new GetTygoPreDefinedBundlesByProductCodeResponse();
             WebAPIResponse faildresponse;
-            
+
             using (Audit audit = new Audit(param, () => getPreDefinedBundlesResponse))
             {
                 try
@@ -362,7 +395,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         /// <response code="400">Invalid request parameters</response>
         /// <response code="500">Internal server error occurred</response>
         [HttpPost]
-        [Route("v1/Order/CheckEligibility")]
+        [Route("Order/CheckEligibility")]
         public IHttpActionResult CheckEligibility(CheckEligibilityRequest request)
         {
             //NOTE: This is a placeholder implementation. Replace with actual eligibility logic.
@@ -378,7 +411,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         /// <response code="400">Invalid request parameters</response>
         /// <response code="500">Internal server error occurred</response>
         [HttpPost]
-        [Route("v1/Order/PlaceOrder")]
+        [Route("Order/PlaceOrder")]
         public IHttpActionResult PlaceOrder(PlaceOrderRequest request)
         {
             //NOTE: This is a placeholder implementation. Replace with actual order placement logic.
@@ -394,7 +427,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         /// <response code="400">Invalid OTP or request parameters</response>
         /// <response code="500">Internal server error occurred</response>
         [HttpPost]
-        [Route("v1/Order/verifyOTP")]
+        [Route("Order/verifyOTP")]
         public IHttpActionResult VerifyOrderOtp(VerifyOrderOtpRequest request)
         {
             //NOTE: This is a placeholder implementation. Replace with actual OTP verification logic.
@@ -410,7 +443,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         /// <response code="400">Invalid request parameters or rate limit exceeded</response>
         /// <response code="500">Internal server error occurred</response>
         [HttpPost]
-        [Route("v1/Order/ResendOrderOtp")]
+        [Route("Order/ResendOrderOtp")]
         public IHttpActionResult ResendOrderOtp(ResendOrderOtpRequest request)
         {
             //NOTE: This is a placeholder implementation. Replace with actual OTP resend logic.
@@ -426,7 +459,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         /// <response code="400">Invalid payment details or order not found</response>
         /// <response code="500">Internal server error occurred</response>
         [HttpPost]
-        [Route("v1/Order/confirmPayment")]
+        [Route("Order/confirmPayment")]
         public IHttpActionResult ConfirmOrderPayment(ConfirmOrderPaymentRequest request)
         {
             //NOTE: This is a placeholder implementation. Replace with actual payment confirmation logic.
@@ -442,7 +475,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         /// <response code="400">Invalid order details or order cannot be cancelled</response>
         /// <response code="500">Internal server error occurred</response>
         [HttpPost]
-        [Route("v1/Order/CancelOrder")]
+        [Route("Order/CancelOrder")]
         public IHttpActionResult CancelOrder(CancelOrderRequest request)
         {
             //NOTE: This is a placeholder implementation. Replace with actual order cancellation logic.

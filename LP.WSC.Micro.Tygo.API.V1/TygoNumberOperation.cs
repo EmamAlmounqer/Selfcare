@@ -38,19 +38,27 @@ namespace LP.WSC.Micro.Tygo.API.V1
         }
 
 
-        public ReserveNumberResponse ReserveNumber(string MSISDN, string deviceId)
+        public ReserveNumberResponse ReserveNumber(string MSISDN)
         {
             ReserveNumberResponse response = new ReserveNumberResponse();
             TygoNumbers numberBookingObj = new TygoNumbers();
+            TygoRegistrationOperation tygoRegistration = new TygoRegistrationOperation();
             int result = 0;
             string bookingCode = string.Empty;
             MSISDN = MSISDN.Replace(" ", "");
             string _bookingCode = string.Empty;
             string ReservationDate = string.Empty;
+            bool initialreservation = false;
+            // calling registration
+            string deviceId = HttpClientContext.Get("device-Id");
+            var registration = tygoRegistration.Register();
+            if (registration.Response.IsSuccess == true)
+            {
+                initialreservation = numberBookingObj.ReserveNumber(MSISDN, deviceId, out result, out ReservationDate, out bookingCode);
 
-            bool initialreservation = numberBookingObj.ReserveNumber(MSISDN, deviceId, out result, out ReservationDate, out bookingCode);
-            response.BookingCode = bookingCode;
-            response.ReservationDate = ReservationDate;
+                response.BookingCode = bookingCode;
+                response.ReservationDate = ReservationDate;
+            }
             if (result == 0 && initialreservation)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -122,12 +130,13 @@ namespace LP.WSC.Micro.Tygo.API.V1
         }
 
 
-        public booleanResult UnReserveNumber(string MSISDN, string deviceId)
+        public booleanResult UnReserveNumber(string MSISDN)
         {
             booleanResult response = new booleanResult();
             TygoNumbers tygoNumbers = new TygoNumbers();
             string bookingCode = string.Empty;
             int result = 0;
+            string deviceId = HttpClientContext.Get("device-Id");
             MSISDN = MSISDN.Replace(" ", "");
             bool unReserveResult = tygoNumbers.UnReserveNumber(MSISDN, deviceId, out result);
             if (unReserveResult && result == 0)
@@ -146,11 +155,12 @@ namespace LP.WSC.Micro.Tygo.API.V1
         }
 
 
-        public booleanResult ExtendNumberReservation(string MSISDN, string deviceId)
+        public booleanResult ExtendNumberReservation(string MSISDN)
         {
             booleanResult response = new booleanResult();
             TygoNumbers tygoNumbers = new TygoNumbers();
             string bookingCode = string.Empty;
+            string deviceId = HttpClientContext.Get("device-Id");
             int result = 0;
             MSISDN = MSISDN.Replace(" ", "");
             bool extentResult = tygoNumbers.ExtendNumberReservation(MSISDN, deviceId, out result);

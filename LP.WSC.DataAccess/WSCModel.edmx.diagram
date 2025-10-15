@@ -402,6 +402,10 @@
         <AssociationConnector Association="VMWSCModel.FK_WSCSessionData_WSCSessionData2" ManuallyRouted="false" />
         <AssociationConnector Association="VMWSCModel.CourierProvince" ManuallyRouted="false" />
         <AssociationConnector Association="VMWSCModel.AccessTypeOptions" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="VMWSCModel.GetProductSellingTransaction" Width="1.5" PointX="0.75" PointY="36.75" />
+        <EntityTypeShape EntityType="VMWSCModel.ProductSellingTransaction" Width="1.5" PointX="2.75" PointY="36.75" />
+        <EntityTypeShape EntityType="VMWSCModel.RefundableTransactions" Width="1.5" PointX="11.75" PointY="36.75" />
+        <EntityTypeShape EntityType="VMWSCModel.TygoConfigurations" Width="1.5" PointX="21.375" PointY="36.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

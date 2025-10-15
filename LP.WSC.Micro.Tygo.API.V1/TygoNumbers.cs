@@ -1,6 +1,7 @@
 ﻿using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.Tygo.V1;
@@ -60,10 +61,19 @@ namespace LP.WSC.Micro.Tygo.API.V1
             {
                 MSISDN = MSISDN.Remove(0, 1);
             }
-            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-
             using (WSCEntities db = new WSCEntities())
             {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                Registration registrationTbl = db.Registration.Where(x => x.DeviceId == deviceId).FirstOrDefault();
+                int regId = registrationTbl.ID;
+
+                Booked_Numbers reservedNumber = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit)).FirstOrDefault();
+                if (reservedNumber != null)
+                {
+                    responseCode = 6;
+                    return false;
+                }
+
                 Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                 if (bookedNumber != null && (bookedNumber.ReservationStatus == (int)ReservationType.initial || bookedNumber.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
                 {
@@ -76,7 +86,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     return false;
                 }
 
-                Registration registrationTbl = db.Registration.Where(x => x.DeviceId == deviceId).FirstOrDefault();
+
                 if (registrationTbl != null)
                 {
                     if (registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate > DateTime.Now) >= _maximumCountOfReservedNumbers)

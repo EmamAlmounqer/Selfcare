@@ -28,9 +28,14 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 ? request.Headers.GetValues("app-key").FirstOrDefault()
                 : null;
 
+            var deviceId = request.Headers.Contains("device-Id")
+              ? request.Headers.GetValues("device-Id").FirstOrDefault()
+              : null;
+
             if (clientId != _clientId ||
                 appId != _appId ||
-                appKey != _appKey)
+                  appKey != _appKey ||
+                deviceId == null)
             {
                 actionContext.Response = request.CreateResponse(
                     HttpStatusCode.Unauthorized,
