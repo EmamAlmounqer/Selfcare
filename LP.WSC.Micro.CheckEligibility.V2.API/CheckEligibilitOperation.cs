@@ -21,6 +21,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.POPlanServices;
 using System.Web.Http.ValueProviders;
+using LP.Core.Utilities.CheckEligibility;
 
 namespace LP.WSC.Micro.CheckEligibility.V2.API
 {
@@ -196,8 +197,9 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
             int isMNP = 0;
             bool isVistorVisa = IDType == _VISATypeId ? true : false;
             bool isGCCType = IDType == _GCCTypeId ? true : false;
-            bool isPassportType = _passportTypeIds.Any(x=> x == IDType) ? true : false;
+            bool isPassportType = _passportTypeIds.Any(x => x == IDType) ? true : false;
 
+            IDType = IdentifyIqamaOrSaudiId.IdentifyIdTypeFromIdNumber(IDNumber, IDType);
 
             using (WSCEntities db = new WSCEntities())
             {
@@ -901,5 +903,6 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                 return result;
             }
         }
+
     }
 }

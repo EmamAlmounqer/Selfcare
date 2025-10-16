@@ -17,6 +17,7 @@ using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using System.Text;
 using System.Runtime.InteropServices;
+using LP.Core.Utilities.CheckEligibility;
 
 namespace LP.WSC.Micro.CheckEligibility.API
 {
@@ -37,6 +38,7 @@ namespace LP.WSC.Micro.CheckEligibility.API
         private static List<string> _eligibleTypesForPrepaid = ConfigurationManager.AppSettings["EligibleTypesForPrepaid"].ToStringList();
         private static List<int> _prepaidCodes = ConfigurationManager.AppSettings["PrepaidCodes"].ToIntegerList();
         private static List<string> _NONEligibleTypesForMNP = ConfigurationManager.AppSettings["NONEligibleTypesForMNP"].ToStringList();
+
         public NationalitiesResponse GetNationalities(string IdType)
         {
             LP.WSC.Micro.CheckEligibility.API.ActivationService.EngineLanguage language;
@@ -231,6 +233,7 @@ namespace LP.WSC.Micro.CheckEligibility.API
         public CheckEligibilityResponse CheckEligibility(string IDNumber, string IDType, string NationalityID, string CityId)
         {
             string UserSessionId = (string)HttpClientContext.Get("APISessionId");
+            IDType = IdentifyIqamaOrSaudiId.IdentifyIdTypeFromIdNumber(IDNumber, IDType);
             CheckEligibilityResponse Result = new CheckEligibilityResponse();
             using (WSCEntities db = new WSCEntities())
             {

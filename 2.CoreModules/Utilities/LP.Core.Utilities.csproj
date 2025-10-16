@@ -174,7 +174,7 @@
   <ItemGroup>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Caching, Version=5.0.414.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-		<HintPath>C:\Dlls\Microsoft.Practices.EnterpriseLibrary.Caching.dll</HintPath>
+      <HintPath>C:\Dlls\Microsoft.Practices.EnterpriseLibrary.Caching.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -260,6 +260,7 @@
     <Compile Include="Caching\ICacheItemExpiration.cs" />
     <Compile Include="Caching\ICacheItemRefreshAction.cs" />
     <Compile Include="Caching\ICacheManager.cs" />
+    <Compile Include="CheckEligibility\IdentifyIqamaOrSaudiId.cs" />
     <Compile Include="Common\DBCUtils.cs" />
     <Compile Include="CredentialStore\ActiveDirectory\ADCredentialsProvider.cs" />
     <Compile Include="CredentialStore\ActiveDirectory\ADCredentialsProviderExchange2010.cs" />
@@ -364,6 +365,7 @@
     <None Include="App.config" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="..\..\packages\WinSCP.5.15.5\build\WinSCP.targets" Condition="Exists('..\..\packages\WinSCP.5.15.5\build\WinSCP.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
