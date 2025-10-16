@@ -351,7 +351,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
             BookedNumber reservedNumber = ReserveRandomNumber();
 
-            if (reservedNumber == null)
+            if (reservedNumber.MSISDN == null)
                 response.Response = (new ValidationMsg())[ResponseCode.NewNumberNotreserved].Result;
 
             response.NumberDetails = reservedNumber;
@@ -380,7 +380,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
         private BookedNumber ReserveRandomNumber()
         {
-            BookedNumber bookedNumber = null;
+            BookedNumber bookedNumber = new BookedNumber();
             var client = new RestClient(_randomNumberApiUrl);
             var request = new RestRequest(RestSharp.Method.POST);
             request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
@@ -393,7 +393,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             IRestResponse response = client.Execute(request);
             if (response.IsSuccessful)
             {
-                bookedNumber = Newtonsoft.Json.JsonConvert.DeserializeObject<BookedNumber>(response.Content);
+                var jObject = JObject.Parse(response.Content);
+                var details = jObject["RandomNumberDetails"].ToString();
+                bookedNumber = JsonConvert.DeserializeObject<BookedNumber>(details);
             }
             return bookedNumber;
         }
