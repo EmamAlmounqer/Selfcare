@@ -223,9 +223,16 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public string ChargingType { get; set; }
         [DataMember]
         public int Validity { get; set; }
-
         [DataMember]
         public List<string> Countries { get; set; }
+        [DataMember]
+        public List<SocialChannels> SocialChannels { get; set; }
+    }
+
+    public class SocialChannels
+    {
+        public string Code { set; get; }
+        public bool IsLimited { set; get; }
     }
 
 
@@ -259,9 +266,108 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public Nullable<bool> IsAdvertising { get; set; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class PreDefinedBundleResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<GetPreDefinedBundlesByProductCodeV4> PreDefinedBundles { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetPreDefinedBundlesByProductCodeV4
+    {
+        [DataMember]
+        public List<PreDefinedBundleV4> PreDefinedBundle { set; get; }
+        [DataMember]
+        public int ProductCode { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PreDefinedBundleV4
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public bool IsPopular { get; set; }
+        [DataMember]
+        public decimal OriginalPrice { set; get; }
+        [DataMember]
+        public decimal DiscountPercentage { set; get; }
+        [DataMember]
+        public decimal DiscountedPrice { set; get; }
+        [DataMember]
+        public decimal DiscountValue { set; get; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public decimal DiscountedPriceVATExc { set; get; }
+        [DataMember]
+        public decimal OriginalPriceVATExc { set; get; }
+        [DataMember]
+        public string PaymentFrequency { get; set; }
+        [DataMember]
+        public string PlanCode { get; set; }
+        [DataMember]
+        public List<PreDefinedPlan> Plan { set; get; }
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
+        [DataMember]
+        public decimal MonthlyNetCost { get; set; }
+        [DataMember]
+        public decimal MonthlyDiscountedPrice { get; set; }
+        [DataMember]
+        public string simType { get; set; }
+        [DataMember]
+        public decimal MonthlyDiscountedPriceVATIncl { get; set; }
+
+        [DataMember]
+        public decimal DiscountedPriceVATIncl { get; set; }
+
+        [DataMember]
+        public decimal PlanCardPrice { get; set; }
+
+        [DataMember]
+        public decimal PlanCardDiscountedPrice { get; set; }
+
+        [DataMember]
+        public decimal OriginalPriceVATIncl { get; set; }
+        [DataMember]
+        public string PackTag { get; set; }
+        [DataMember]
+        public int ProductCode { set; get; }
+    }
+
+    public class PlanSearchFilters
+    {
+        public decimal? MinPrice { get; set; }
+        public decimal? MaxPrice { get; set; }
+
+        public decimal? MinData { get; set; }
+        public decimal? MaxData { get; set; }
+
+        public int? MinCallMin { get; set; }
+        public int? MaxCallMin { get; set; }
+
+        public List<int> Validity { get; set; }
+    }
+
+    public class PlansRequest
+    {
+        public string MSISDN { get; set; }
+        public string ServiceTypes { get; set; }
+        public bool IncludeVanityPlan { get; set; }
+        public bool Is5G {  get; set; }
+        public PlanSearchFilters Filters { get; set; }
+    }
+
+    public enum Brands
+    {
+        Virgin = 1,
+        Friendi = 2,
+    }
 }
-
-
-
-
-
