@@ -14,9 +14,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     [Serializable]
     [DataContract]
     public class SubscribedPlan : PurchasablePlan
-    {
-        //[DataMember]
-        //public int ServiceId { set; get; }
+    {        
         [DataMember]
         public double Remaining { get; set; }
         [DataMember]
@@ -56,9 +54,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         {
             Region = new Region();
         }
-
-
-
     }
 
     [Serializable]
@@ -135,37 +130,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public List<string> Countries { get; set; }
-    }
-
-    [Serializable]
-    [DataContract]
-    public class PurchasablePlanV2 : PurchasablePlan
-    {
-        [DataMember]
-        public string PackTag { get; set; }
-    }
-
-    public class PlanSearchFilters
-    {
-        public decimal? MinPrice { get; set; }
-        public decimal? MaxPrice { get; set; }
-
-        public decimal? MinData { get; set; }
-        public decimal? MaxData { get; set; }
-
-        public int? MinCallMin { get; set; }
-        public int? MaxCallMin { get; set; }
-
-        public List<int> Validity { get; set; }
-    }
-
-    public class PlansRequest
-    {
-        public string MSISDN { get; set; }
-        public string ServiceTypes { get; set; }
-        public bool IncludeVanityPlan { get; set; }
-        public PlanSearchFilters Filters { get; set; }
-    }    
+    }      
 
     [Serializable]
     [DataContract]
@@ -243,47 +208,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int RenewalStatus { get; set; }
         [DataMember]
         public List<PackagePromotion> Promotions { get; set; }
-        //[DataMember]
-        //public string ChargingType { get; set; }
-        //[DataMember]
-        //public string Type { get; set; }
-        //[DataMember]
-        //public List<int> ZoneIDs { get; set; }
-
-
-
-    }
-
-    //[Serializable]
-    //[DataContract]
-    //public class CurrentPlansResponseV2 : ReturnResponse
-    //{
-    //    [DataMember]
-    //    public List<SubscriptionPlan> SubscriptionPlans { set; get; }
-    //    [DataMember]
-    //    public decimal PackagePrice { get; set; }
-    //    [DataMember]
-    //    public decimal NextRenewalPackagePrice { get; set; }
-    //    [DataMember]
-    //    public bool IsPlanPaused { get; set; }
-    //    [DataMember]
-    //    public int LimitedSpeedBalance { get; set; }
-    //    [DataMember]
-    //    public bool IsLimitedSpeed { get; set; }
-    //    [DataMember]
-    //    public string AutoResumePlanDate { get; set; }
-    //    [DataMember]
-    //    public string PlanPauseStartDate { get; set; }
-    //    [DataMember]
-    //    public int PlanVanity { get; set; }
-    //    [DataMember]
-    //    public int ProductCode { get; set; }
-    //    [DataMember]
-    //    public int RenewalStatus { get; set; }
-
-
-
-    //}
+    }    
 
     [Serializable]
     [DataContract]
@@ -409,8 +334,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember(EmitDefaultValue = false)]
         public string LastInvoiceDate { get; set; }
 
-
-
     }
 
     [Serializable]
@@ -432,8 +355,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public Extension Extension { set; get; }
-
-
     }
 
 
@@ -446,9 +367,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string ExtensionStartDate { get; set; }
         [DataMember]
         public string ExtensionExpiryDate { get; set; }
-
-
-
     }
 
 
@@ -465,7 +383,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public SubscripedPacks roaming { set; get; }
         [DataMember]
         public List<SubscriptionPlanV2> ContentServices { set; get; }
-
     }
 
 
@@ -482,9 +399,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public bool NeedToDowngradeplan { set; get; }
-
-
     }
+
     [Serializable]
     [DataContract]
     public class UpgradePlanDetails
@@ -517,9 +433,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string Unit { set; get; }
     }
 
-
-
-
     [Serializable]
     [DataContract]
     public class OutOfBundelResponse : ReturnResponse
@@ -531,8 +444,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public SubscripedPacks roaming { set; get; }
         [DataMember]
         public List<SubscriptionPlanV2> ContentServices { set; get; }
-
-
     }
 
     [Serializable]
@@ -603,8 +514,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public List<availablePacks> Packs { set; get; }
-
-
     }
 
     [Serializable]
@@ -612,12 +521,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     public class SwitchContentServiceResponse : ReturnResponse
     {
 
-
-
     }
     [Serializable]
-
-
     [DataContract]
     public class AvaliableContentServicesResponse : ReturnResponse
     {
@@ -846,8 +751,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string PromotionCode { get; set; }
         [DataMember]
         public int? Weight { get; set; }
-
-
     }
 
     [Serializable]
@@ -1013,11 +916,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<PurchasablePlan> AvailablePlans { set; get; }
         [DataMember]
         public List<Bundle> Bundles { set; get; }
-
     }
-
-
-
 
     [Serializable]
     [DataContract]
@@ -1039,8 +938,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string NextPaymentDate { get; set; }
         [DataMember]
         public int NextRenewalProductCode { get; set; }
-
-
     }
 
     [Serializable]
@@ -1060,9 +957,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal PlanPrice { get; set; }
         [DataMember]
         public decimal DiscountedPrice { get; set; }
-
-
-
     }
 
 
@@ -1077,11 +971,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool IsLastRenewalWithDataDoubling { get; set; }
         [DataMember]
         public bool IsEligibleForBoosterDataDoubling { get; set; }
-
-
     }
-
-
 
     [Serializable]
     [DataContract]
@@ -1201,9 +1091,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<PriceDetailsObj> PriceDetails { get; set; }
         [DataMember]
         public string ServiceStatus { get; set; }
-
-
-
     }
 
     [Serializable]
@@ -1318,12 +1205,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [EnumMember]
         weight_desc = 6,
-
-
     }
-
-
-
 
     [Serializable]
     [DataContract]
@@ -1343,9 +1225,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public long PromoOriginalValidity { get; set; }
         [DataMember]
         public long PromoExtendValidity { get; set; }
-
-
-
     }
 
     [Serializable]
@@ -1366,19 +1245,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         BestSellers = 2,
         [EnumMember]
         BestValue = 3,
-    }
-
-
-    //[Serializable]
-    //[DataContract]
-    //public class ContentServices
-    //{
-    //    [DataMember]
-    //    public List<SubscriptionPlanV2> SubscriptionPlans { set; get; }
-
-
-
-    //}
+    }   
 
     [Serializable]
     [DataContract]
@@ -1505,30 +1372,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     {
 
     }
-
-
-}
-
-public class PlanSearchFilters
-{
-    public decimal? MinPrice { get; set; }
-    public decimal? MaxPrice { get; set; }   
-
-    public decimal? MinData { get; set; }
-    public decimal? MaxData { get; set; }   
-
-    public int? MinCallMin { get; set; }
-    public int? MaxCallMin { get; set; }
-
-    public List<int> Validity { get; set; }
-}
-
-public class PlansRequest
-{
-    public string MSISDN { get; set; }
-    public string ServiceTypes { get; set; }
-    public bool IncludeVanityPlan { get; set; }
-    public PlanSearchFilters Filters { get; set; }
 }
 
 public class Message
@@ -1544,8 +1387,7 @@ public class Message
     public string blueStrip2 { get; set; }
     public string blueStripIconsUrl1 { get; set; }
     public string blueStripIconsUrl2 { get; set; }
-    public string navigationId5 { get; set; }
-    // Add other properties as needed
+    public string navigationId5 { get; set; }    
 }
 
 public class PrimaryMessage
@@ -1567,8 +1409,7 @@ public class Offer
     public string offerName { get; set; }
     public Channels channels { get; set; }
     public string offerStartDate { get; set; }
-    public string offerEndDate { get; set; }
-    // Add other properties as needed
+    public string offerEndDate { get; set; }    
 }
 
 public class MVivaOffers

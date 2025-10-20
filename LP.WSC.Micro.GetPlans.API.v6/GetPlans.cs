@@ -8,7 +8,6 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.GetPlans;
-using LP.WSC.Micro.GetPlans.API.V6.StoreFrontService;
 using LP.WSC.NobillCommunicator;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -271,10 +270,10 @@ namespace LP.WSC.Micro.GetPlans.API
         /// <param name="systemName"></param>
         /// <param name="responseCode"></param>        
         /// <returns></returns>
-        public AvailablePlansResponse GetEnabledServices(PlansRequest request, int regId, string systemName, out string responseCode)
+        public AvailablePlansResponse GetEnabledServices(string MSISDN, string serviceTypes, int regId, bool includeVanityPlan, out string responseCode)
         {
             responseCode = "0";
-            string phoneNumber = CommonUtilites.AddCountryCodeToMSISDN(request.MSISDN);
+            string phoneNumber = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             AvailablePlansResponse result = new AvailablePlansResponse();
             List<PurchasablePlan> plans = new List<PurchasablePlan>();
             List<int> RecommendedPlans = new List<int>();
@@ -284,14 +283,12 @@ namespace LP.WSC.Micro.GetPlans.API
             ResultCode RecommendedPlansresultCode;
             List<Service> AvailableService = null;
 
-            GetPopularPlansResponse plansConfigResponse = GetPopularPlansConfig(systemName);
-
-            if (string.IsNullOrEmpty(request.ServiceTypes) || request.ServiceTypes.StartsWith(",") || !(Regex.Match(request.ServiceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(request.ServiceTypes.Trim(), @"([0-9]){1}$").Success))
+            if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))                
             {
                 responseCode = "-1";
                 return result;
             }
-            List<int> ListIDs = request.ServiceTypes.ToIntegerList();
+            List<int> ListIDs = serviceTypes.ToIntegerList();
             if (ListIDs.Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) || ListIDs.Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
             {
                 ListIDs.Add((int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL);
@@ -303,10 +300,10 @@ namespace LP.WSC.Micro.GetPlans.API
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => ListIDs.Contains(p.ID)).ToList();
                 using (POPlanServices client = new POPlanServices())
                 {
-                    if (!string.IsNullOrEmpty(request.MSISDN))
+                    if (!string.IsNullOrEmpty(MSISDN))
                     {
-                        request.MSISDN = request.MSISDN.StartsWith(COUNTRY_CODE) ? request.MSISDN : COUNTRY_CODE + request.MSISDN;
-                        AvailableService = client.GetServices(new ServiceRequest { MSISDN = request.MSISDN, ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId), ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+                        MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                        AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId), ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                         responseCode = resultCode.ErrorCode;
                     }
                     else
@@ -330,16 +327,16 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
-                    if (!request.IncludeVanityPlan)
+                    if (!includeVanityPlan)
                     {
                         List<Service> lstExcludedVanityPlans = AvailableService.Where(p => ServiceIdToExcludedPlanVanityIDs.Any(c => c == p.Id)).ToList();
                         lstExcludedVanityPlans.ForEach(p => AvailableService.Remove(p));
                     }
-                    if (request.ServiceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) && !request.ServiceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
+                    if (serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) && !serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
                     {
                         AvailableService = AvailableService.Where(p => p.ServiceType != eServiceType.DATA_SOCIAL).ToList();
                     }
-                    if (!request.ServiceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) && request.ServiceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
+                    if (!serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) && serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
                     {
                         AvailableService = AvailableService.Where(p => p.ServiceType != eServiceType.DATA || p.ServiceType != eServiceType.DATA_SOCIAL).ToList();
                     }
@@ -353,7 +350,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             orignalSize = GetSizeType(service.InitialValue).Size;
                             orignalUnit = GetSizeType(service.InitialValue).Type;
                         }
-                        PurchasablePlanV2 purchasablePlan = new PurchasablePlanV2();
+                        PurchasablePlan purchasablePlan = new PurchasablePlan();
                         purchasablePlan.ID = service.Id;
                         purchasablePlan.Name = service.Name;
                         purchasablePlan.Price = (float)service.Cost;
@@ -370,9 +367,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                             purchasablePlan.Unit = "milliseconds";
                         }
-                        purchasablePlan.SocialChannels = ConvertSocialChannels(service.SocialChannels);
-                        purchasablePlan.PackTag = GetPackTag(purchasablePlan.ID, plansConfigResponse);
-
+                        
                         plans.Add(purchasablePlan);
                     }
                     if (PlanRecommendationDate != DateTime.MinValue)
@@ -383,122 +378,12 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
                     }
                     int code = 0;
-                    result.UpSellingBooster = GetUpSellingBooster(request.MSISDN, regId, out code);
+                    result.UpSellingBooster = GetUpSellingBooster(MSISDN, regId, out code);
                 }
-                result.AvailablePlans = ApplyFilters(request, plans);
+                result.AvailablePlans = plans;                
                 return result;
             }
-        }
-
-        private List<PurchasablePlan> ApplyFilters(PlansRequest request, List<PurchasablePlan> plans)
-        {
-            if (request?.Filters != null)
-            {
-                if (request.Filters.MinPrice.HasValue)
-                {
-                    plans = plans
-                        .Where(p => p != null && p.Price >= (float)request.Filters.MinPrice.Value)
-                        .ToList();
-                }
-                if (request.Filters.MaxPrice.HasValue)
-                {
-                    plans = plans
-                        .Where(p => p != null && p.Price <= (float)request.Filters.MaxPrice.Value)
-                        .ToList();
-                }
-                if (request.Filters.MinData.HasValue)
-                {
-                    double minDataValue = (double)request.Filters.MinData.Value;
-                    plans = plans
-                        .Where(p => p != null &&
-                                    !string.IsNullOrEmpty(p.Type) &&
-                                    p.Type.ToLower().Contains("data") &&
-                                    PlanDataHelper.ExtractDataFromName(p.Name).GetValueOrDefault() >= minDataValue)
-                        .ToList();
-                }
-                if (request.Filters.MaxData.HasValue)
-                {
-                    double maxDataValue = (double)request.Filters.MaxData.Value;
-                    plans = plans
-                        .Where(p => p != null &&
-                                    !string.IsNullOrEmpty(p.Type) &&
-                                    p.Type.ToLower().Contains("data") &&
-                                    PlanDataHelper.ExtractDataFromName(p.Name).GetValueOrDefault() <= maxDataValue)
-                        .ToList();
-                }
-                if (request.Filters.MinCallMin.HasValue)
-                {
-                    double minCallMinValue = (double)request.Filters.MinCallMin.Value;
-                    plans = plans
-                        .Where(p => p != null &&
-                                    !string.IsNullOrEmpty(p.Type) &&
-                                    p.Type.ToLower().Contains("voice") &&
-                                    PlanDataHelper.ExtractMinutesFromName(p.Name).GetValueOrDefault() >= minCallMinValue)
-                        .ToList();
-                }
-                if (request.Filters.MaxCallMin.HasValue)
-                {
-                    double maxCallMinValue = (double)request.Filters.MaxCallMin.Value;
-                    plans = plans
-                        .Where(p => p != null &&
-                                    !string.IsNullOrEmpty(p.Type) &&
-                                    p.Type.ToLower().Contains("voice") &&
-                                    PlanDataHelper.ExtractMinutesFromName(p.Name).GetValueOrDefault() <= maxCallMinValue)
-                        .ToList();
-                }
-                if (request.Filters.Validity != null && request.Filters.Validity.Any())
-                {
-                    plans = plans
-                        .Where(p => request.Filters.Validity.Contains(p.PlanValidity))
-                        .ToList();
-                }
-            }
-            return plans;
         } 
-
-        private string GetPackTag(int planId, GetPopularPlansResponse plansConfigResponse)
-        {
-            string packTag = "";
-
-            var popularPlan = plansConfigResponse.PopularPlanList.FirstOrDefault(p => p.Plans.Any(plan => plan.PlanID == planId));
-
-            if (popularPlan != null)
-            {
-                packTag = popularPlan.PackTag;
-            }
-
-            return packTag;
-        }
-
-        private GetPopularPlansResponse GetPopularPlansConfig(string systemName)
-        {
-            GetPopularPlansResponse configResponse = new GetPopularPlansResponse();
-            string channel = HttpClientContext.Get("ChannelID");
-            // calling StoreFront to get tree
-            using (var client = new StoreFrontServicesClient())
-            {
-                using (new OperationContextScope(client.InnerChannel))
-                {
-                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
-                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
-                    configResponse = client.GetPopularPlansList();
-                }
-            }
-            return configResponse;
-        }
-
-        private List<SocialChannels>  ConvertSocialChannels (List<LP.WSC.Core.POPlanServices.SocialChannel> socialChannels)
-        {
-            List<SocialChannels> list = new List<SocialChannels>();
-            foreach(var item in socialChannels)
-            {
-                SocialChannels sc = new SocialChannels();
-                sc.Code = item.Code;
-                sc.IsLimited = item.IsLimited;
-                list.Add(sc);
-            }
-            return list;
-        }
 
         /// <summary>
         /// Get Available All Plans

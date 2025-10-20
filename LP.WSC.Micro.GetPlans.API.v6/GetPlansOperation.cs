@@ -16,8 +16,7 @@ using SubscribeRequest = LP.WSC.Core.POPlanServices.SubscribeRequest;
 namespace LP.WSC.Micro.GetPlans.API
 {
     public class GetPlansOperation : OperationBase
-    {
-        private static readonly string systemName = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("System.Name")) ? "SelfCare" : ConfigurationManager.AppSettings.Get("System.Name");
+    {     
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
 
@@ -70,7 +69,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
-        public AvailablePlansResponse GetAvailablePlans(PlansRequest request)
+        public AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes, bool includeVanityPlan)
         {
             AvailablePlansResponse Response = new AvailablePlansResponse();            
             string Email = null;
@@ -82,7 +81,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response = getPlansObj.GetEnabledServices(request, regId, systemName, out responseCode);
+            Response = getPlansObj.GetEnabledServices(MSISDN, serviceTypes, regId, includeVanityPlan, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
