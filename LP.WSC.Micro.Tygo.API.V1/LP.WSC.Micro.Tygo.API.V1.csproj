@@ -16,7 +16,7 @@
     <AssemblyName>LP.WSC.Micro.Tygo.API.V1</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
-    <UseIISExpress>True</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort>44360</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -179,6 +179,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Auditing\Audit.cs" />
     <Compile Include="BookingCodeGenerator.cs" />
+    <Compile Include="Controllers\TygoOrderController.cs" />
     <Compile Include="Controllers\TygoController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>

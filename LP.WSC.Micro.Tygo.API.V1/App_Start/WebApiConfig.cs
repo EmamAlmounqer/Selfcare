@@ -11,22 +11,18 @@ namespace LP.WSC.Micro.Tygo.API.V1
         {
             // Web API configuration and services
 
-            // Web API routes
+            // Enable attribute routing
             config.MapHttpAttributeRoutes();
 
-            // Add custom auth filter before endpoints
-         
-            config.Routes.MapHttpRoute(
-                  name: "DefaultApi",
-                  routeTemplate: "{id}",
-                  defaults: new
-                  {
-                      controller = "Tygo",
-                      id = RouteParameter.Optional
-                  }
-              );
-
+            // Add custom auth filter globally
             config.Filters.Add(new VMAuth());
+
+            // Default conventional route for multiple controllers
+            config.Routes.MapHttpRoute(
+                name: "DefaultApi",
+                routeTemplate: "api/{controller}/{id}",
+                defaults: new { id = RouteParameter.Optional }
+            );
         }
     }
 }
