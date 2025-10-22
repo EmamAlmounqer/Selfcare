@@ -1,0 +1,8 @@
+--USE VMWSC;
+
+BEGIN TRAN;
+
+ALTER TABLE dbo.DeliveryRequest
+ADD AddressDetails NVARCHAR(500) NULL;
+
+COMMIT;
