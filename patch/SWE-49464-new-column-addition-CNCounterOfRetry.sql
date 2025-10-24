@@ -1,0 +1,11 @@
+BEGIN TRANSACTION AddRetryDateColumn;
+
+BEGIN TRY
+    ALTER TABLE [VMWSC].[dbo].[CNCounterOfRetry]
+    ADD [RetryDate] DATETIME2(7) NULL;
+
+    COMMIT TRANSACTION AddRetryDateColumn;
+END TRY
+BEGIN CATCH
+    ROLLBACK TRANSACTION AddRetryDateColumn;
+END CATCH;
