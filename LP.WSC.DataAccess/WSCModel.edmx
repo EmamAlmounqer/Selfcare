@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="VMWSCModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="VMWSCModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="AbsherCategory">
           <Key>
             <PropertyRef Name="ID" />
@@ -876,6 +876,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="PackageName" Type="nvarchar" MaxLength="50" />
           <Property Name="AmountToCollect" Type="decimal" Precision="18" Scale="2" />
           <Property Name="IsSimAttached" Type="bit" />
+          <Property Name="AddressDetails" Type="nvarchar" MaxLength="500" />
         </EntityType>
         <EntityType Name="DeliveryRequestStatus">
           <Key>
@@ -1778,6 +1779,15 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="PlanFiltersConfiguration">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductCode" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Validity" Type="nvarchar(max)" />
+          <Property Name="RangeBars" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="PlanTransactionHistory">
           <Key>
@@ -4933,6 +4943,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySet Name="PaymentTransactions" EntityType="Self.PaymentTransactions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentTransactionsHistory" EntityType="Self.PaymentTransactionsHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentTypes" EntityType="Self.PaymentTypes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PlanFiltersConfiguration" EntityType="Self.PlanFiltersConfiguration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PlanTransactionHistory" EntityType="Self.PlanTransactionHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PlanType" EntityType="Self.PlanType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PostPaidBillPayments" EntityType="Self.PostPaidBillPayments" Schema="dbo" store:Type="Tables" />
@@ -5750,8 +5761,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="WSCSessionData" EntitySet="WSCSessionData" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="VMWSCModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -6638,6 +6648,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <NavigationProperty Name="ServicePayment" Relationship="Self.FK_DeliveryRequest_ServicePayment" FromRole="DeliveryRequest" ToRole="ServicePayment" />
           <NavigationProperty Name="DeliveryRequestTracking" Relationship="Self.FK_DeliveryRequestTracking_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryRequestTracking" />
           <NavigationProperty Name="DeliveryTrackingStatus" Relationship="Self.FK_DeliveryTrackingStatus_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryTrackingStatus" />
+          <Property Name="AddressDetails" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="DeliveryRequestStatus">
           <Key>
@@ -11587,7 +11598,17 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="AccessOption" EntitySet="AccessOption" />
             <End Role="AccessType" EntitySet="AccessType" />
           </AssociationSet>
+          <EntitySet Name="PlanFiltersConfiguration" EntityType="VMWSCModel.PlanFiltersConfiguration" />
         </EntityContainer>
+        <EntityType Name="PlanFiltersConfiguration">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Validity" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="RangeBars" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -12421,6 +12442,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySetMapping Name="DeliveryRequest">
             <EntityTypeMapping TypeName="VMWSCModel.DeliveryRequest">
               <MappingFragment StoreEntitySet="DeliveryRequest">
+                <ScalarProperty Name="AddressDetails" ColumnName="AddressDetails" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="NumberBookingID" ColumnName="NumberBookingID" />
@@ -14798,6 +14820,16 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
               <ScalarProperty Name="ID" ColumnName="AccessTypeID" />
             </EndProperty>
           </AssociationSetMapping>
+          <EntitySetMapping Name="PlanFiltersConfiguration">
+            <EntityTypeMapping TypeName="VMWSCModel.PlanFiltersConfiguration">
+              <MappingFragment StoreEntitySet="PlanFiltersConfiguration">
+                <ScalarProperty Name="RangeBars" ColumnName="RangeBars" />
+                <ScalarProperty Name="Validity" ColumnName="Validity" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

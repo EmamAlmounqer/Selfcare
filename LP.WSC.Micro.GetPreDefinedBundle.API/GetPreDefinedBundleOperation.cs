@@ -1,10 +1,13 @@
-﻿using System;
+﻿using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
+using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web;
-using LP.WSC.Core.General;
-using LP.WSC.Core.SessionsManagement;
-using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
 
 
 namespace LP.WSC.Micro.GetPreDefinedBundle.API
@@ -61,6 +64,45 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
             else
             Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
+        }
+
+        public List<PlanFilter> GetPlanFilters()
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                var planConfigs = db.PlanFiltersConfiguration.ToList();
+                
+                if (planConfigs == null || !planConfigs.Any())
+                {
+                    return new List<PlanFilter>();
+                }
+
+                var result = new List<PlanFilter>();
+
+                foreach (var p in planConfigs)
+                {
+                    int code = 0;
+                    if (!string.IsNullOrWhiteSpace(p.ProductCode))
+                    {
+                        int.TryParse(p.ProductCode.Trim(), out code);
+                    }
+
+                    var planFilter = new PlanFilter
+                    {
+                        ProductCode = code,
+                        Validity = string.IsNullOrEmpty(p.Validity)
+                            ? new List<string>()
+                            : JsonConvert.DeserializeObject<List<string>>(p.Validity),
+                        RangeBars = string.IsNullOrEmpty(p.RangeBars)
+                            ? new List<RangeBar>()
+                            : JsonConvert.DeserializeObject<List<RangeBar>>(p.RangeBars)
+                    };
+
+                    result.Add(planFilter);
+                }
+
+                return result;
+            }
         }
     }
 }

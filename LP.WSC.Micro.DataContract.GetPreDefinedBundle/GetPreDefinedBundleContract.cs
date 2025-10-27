@@ -1,10 +1,7 @@
-﻿using System;
+﻿using LP.WSC.Core.General;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Runtime.Serialization;
-using LP.WSC.Core.General;
 
 
 namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
@@ -363,6 +360,44 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public bool IncludeVanityPlan { get; set; }
         public bool Is5G {  get; set; }
         public PlanSearchFilters Filters { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class PlanFilter
+    {
+        [DataMember]
+        public int ProductCode { get; set; }
+        [DataMember]
+        public List<string> Validity { get; set; }
+        [DataMember]
+        public List<RangeBar> RangeBars { get; set; }        
+    }
+    [Serializable]
+    [DataContract]
+    public class RangeBar
+    {
+        [DataMember]
+        public int Id { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public int MinValue { get; set; }
+        [DataMember]
+        public int MaxValue { get; set; }
+        [DataMember]
+        public int LowerValue { get; set; }
+        [DataMember]
+        public int UpperValue { get; set; }
+        [DataMember]
+        public bool IsUlimited { get; set; }
+    }    
+
+    [Serializable]
+    [DataContract]
+    public class PlanFiltersResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<PlanFilter> PlanFilters { set; get; }
     }
 
     public enum Brands

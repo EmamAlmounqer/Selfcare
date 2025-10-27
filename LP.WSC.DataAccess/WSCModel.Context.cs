@@ -276,5 +276,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Province_BackUp> Province_BackUp { get; set; }
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<SIMDeliveryOptionMapping> SIMDeliveryOptionMapping { get; set; }
+        public virtual DbSet<PlanFiltersConfiguration> PlanFiltersConfiguration { get; set; }
     }
 }

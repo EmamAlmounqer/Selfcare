@@ -43,7 +43,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
         #endregion
 
         #region PlaceOrder
-        
+          
         /// <summary>
         /// Places a new order for Tygo services
         /// </summary>
