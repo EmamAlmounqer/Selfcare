@@ -31,6 +31,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
         //string _activationPassword = ConfigurationManager.AppSettings.Get("ActivationPassword");
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
         private static int NumberOfRetries = Convert.ToInt16(ConfigurationManager.AppSettings["NumberOfRetries"]);
+        private static List<string> _PassportTypeIds = ConfigurationManager.AppSettings["PassportTypeIds"].ToStringList();
 
         private static string sematiUrl = ConfigurationManager.AppSettings["sematiUrl"];
         private static string sematiUserName = ConfigurationManager.AppSettings["sematiUserName"];
@@ -44,7 +45,16 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
         private static string _GCCTypeId = ConfigurationManager.AppSettings["GCCTypeId"];
         private static List<string> _passportTypeIds = ConfigurationManager.AppSettings["PassportTypeIds"].ToStringList();
 
+        private static List<int> _prepaidCodes = ConfigurationManager.AppSettings["PrepaidCodes"].ToIntegerList();
+        private static List<string> _NONEligibleTypesForMNP = ConfigurationManager.AppSettings["NONEligibleTypesForMNP"].ToStringList();
+        private static List<int> _eligibleCodesForGCCType = ConfigurationManager.AppSettings["EligibleCodesForGCCType"].ToIntegerList();
+        private static List<int> _eligibleCodesForPassportType = ConfigurationManager.AppSettings["EligibleCodesForPassportType"].ToIntegerList();
+        private static List<string> _eligibleTypesForPrepaid = ConfigurationManager.AppSettings["EligibleTypesForPrepaid"].ToStringList();
+
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+
+        private const string SaudiIdPrefix = "S";
+        private const string IqamaIdPrefix = "I";
 
         public NationalitiesResponse GetNationalities(string IdType)
         {
@@ -142,10 +152,11 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
         {
             GetTypeResponse Result = new GetTypeResponse();
             List<ListOfTypes> ListOfTypes = new List<ListOfTypes>();
-            LP.WSC.Micro.CheckEligibility.V2.API.ActivationService.EngineLanguage language;
+            ActivationService.EngineLanguage language;
             string lang = HttpClientContext.Get("Lang").ToLower();
             if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
             else language = ActivationService.EngineLanguage.Local;
+
             using (WSCEntities db = new WSCEntities())
             {
                 int customerCode = 0;
@@ -173,17 +184,33 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                             Type = result.Name
                         };
 
-                        //if (Type.Id == _VISATypeId && !_eligibleCodesForVISAType.Any(code => code == customerCode))
-                        //    continue;
+                        if (
+                            (booked.IsMNP && (Type.Id == _GCCTypeId || Type.Id == _VISATypeId))
+                            ||
+                            (_prepaidCodes.Any(value => value == customerCode) && !_eligibleTypesForPrepaid.Any(code => code == Type.Id))
+                            || (Type.Id == _VISATypeId && !_eligibleCodesForVISAType.Any(code => code == customerCode))
+                            || (Type.Id == _GCCTypeId && (!_eligibleCodesForGCCType.Any(code => code == customerCode /*|| booked.IsMNP)*/)))
+                            || (_PassportTypeIds.Any(code => code == Type.Id) && (!_eligibleCodesForPassportType.Any(code => code == customerCode /*|| booked.IsMNP*/)))
+
+                            )
+                            continue;
+
+                        if (booked.IsMNP && _NONEligibleTypesForMNP.Any(code => code == Type.Id))
+                            continue;
 
                         ListOfTypes.Add(Type);
+
                     }
                 }
-            }
 
-            Result.Types = ListOfTypes;
-            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return Result;
+                var mergedList = ListOfTypes
+                        .GroupBy(x => x.Id == SaudiIdPrefix || x.Id == IqamaIdPrefix ? "I" : x.Id)
+                        .Select(g => new ListOfTypes { Id = g.Key, Type = string.Join("/", g.Select(x => x.Type)) }).ToList();
+
+                Result.Types = mergedList;
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
+            }
         }
 
         public CheckEligibilityV2Response CheckEligibility(string IDNumber, string IDType, string NationalityID, string CityId, string ContactNumber, string PassportID, string iSOCode)

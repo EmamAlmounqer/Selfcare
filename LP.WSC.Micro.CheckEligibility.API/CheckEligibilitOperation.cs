@@ -39,6 +39,9 @@ namespace LP.WSC.Micro.CheckEligibility.API
         private static List<int> _prepaidCodes = ConfigurationManager.AppSettings["PrepaidCodes"].ToIntegerList();
         private static List<string> _NONEligibleTypesForMNP = ConfigurationManager.AppSettings["NONEligibleTypesForMNP"].ToStringList();
 
+        private const string SaudiIdPrefix = "S";
+        private const string IqamaIdPrefix = "I";
+
         public NationalitiesResponse GetNationalities(string IdType)
         {
             LP.WSC.Micro.CheckEligibility.API.ActivationService.EngineLanguage language;
@@ -204,7 +207,7 @@ namespace LP.WSC.Micro.CheckEligibility.API
                         };
 
                         if (
-                            (booked.IsMNP && (Type.Id == _GCCTypeId || Type.Id == _VISATypeId) )
+                            (booked.IsMNP && (Type.Id == _GCCTypeId || Type.Id == _VISATypeId))
                             ||
                             (_prepaidCodes.Any(value => value == customerCode) && !_eligibleTypesForPrepaid.Any(code => code == Type.Id))
                             || (Type.Id == _VISATypeId && !_eligibleCodesForVISAType.Any(code => code == customerCode))
@@ -219,12 +222,14 @@ namespace LP.WSC.Micro.CheckEligibility.API
 
                         ListOfTypes.Add(Type);
 
-
                     }
-
                 }
 
-                Result.Types = ListOfTypes;
+                var mergedList = ListOfTypes
+                        .GroupBy(x => x.Id == SaudiIdPrefix || x.Id == IqamaIdPrefix ? "I" : x.Id)
+                        .Select(g => new ListOfTypes { Id = g.Key, Type = string.Join("/", g.Select(x => x.Type)) }).ToList();
+
+                Result.Types = mergedList;
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Result;
             }
