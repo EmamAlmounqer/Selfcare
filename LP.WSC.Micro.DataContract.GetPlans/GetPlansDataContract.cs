@@ -47,6 +47,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public bool canBoost { get; set; }
+        [DataMember]
+        public bool IsCVMPromotion { get; set; }
 
         [DataMember]
         public List<string> Countries { get; set; }
@@ -130,6 +132,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public List<string> Countries { get; set; }
+        [DataMember]
+        public bool IsCVMPromotion { get; set; }
+        
     }      
 
     [Serializable]

@@ -283,7 +283,7 @@ namespace LP.WSC.Micro.GetPlans.API
             ResultCode RecommendedPlansresultCode;
             List<Service> AvailableService = null;
 
-            if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))                
+            if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
                 responseCode = "-1";
                 return result;
@@ -367,7 +367,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                             purchasablePlan.Unit = "milliseconds";
                         }
-                        
+
                         plans.Add(purchasablePlan);
                     }
                     if (PlanRecommendationDate != DateTime.MinValue)
@@ -380,10 +380,10 @@ namespace LP.WSC.Micro.GetPlans.API
                     int code = 0;
                     result.UpSellingBooster = GetUpSellingBooster(MSISDN, regId, out code);
                 }
-                result.AvailablePlans = plans;                
+                result.AvailablePlans = plans;
                 return result;
             }
-        } 
+        }
 
         /// <summary>
         /// Get Available All Plans
@@ -720,7 +720,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 //bool _canBoost = CanBoostByServes.FirstOrDefault(item => item.Key==subscription.CurrentServiceID).Value;
                                 CurrentPlansObj.Add(new SubscribedPlan
                                 {
-
+                                    IsCVMPromotion = subscription.FreePlan?.IsCVM ?? false,
                                     ID = subscription.CurrentServiceID,
                                     Name = subscription.ServiceNameEn,
                                     Remaining = Remaining,
@@ -1129,10 +1129,12 @@ namespace LP.WSC.Micro.GetPlans.API
                                                 {
                                                     if (service.ServiceType.ToString().Replace("_", "-") == current.ServiceType)
                                                     {
+                                                        bool IsCVMPromotion = scheduledPromotions.FirstOrDefault(x => x.FreeServiceId == service.Id)?.FreePlan?.IsCVM ?? false;
                                                         current.NextRenew.Add(new PurchasablePlan()
                                                         {
                                                             ID = service.Id,
                                                             Name = service.Name,
+                                                            IsCVMPromotion = IsCVMPromotion,
                                                             Price = (float)service.Cost,
                                                             Type = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString(),//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;*/
                                                             Validity = service.DurationInDays.ToString(),
@@ -2677,8 +2679,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                 {
                                     if (p.PromotionDTO != null)
                                     {
-                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO?.Value?.Replace("_", "-") ?? "", PromotionCode = p.PromotionId + "_" + p.PluginCode, ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0,CustomerPromotionDurationCurrentCycle =  Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0"),RemainingCycleOfGetThirdFree= Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0") }); ;
-                                                          
+                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO?.Value?.Replace("_", "-") ?? "", PromotionCode = p.PromotionId + "_" + p.PluginCode, ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0, CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0"), RemainingCycleOfGetThirdFree = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0") }); ;
+
                                     }
                                     else if (p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
                                     {
@@ -4076,13 +4078,13 @@ namespace LP.WSC.Micro.GetPlans.API
                     var root = JsonConvert.DeserializeObject<RootObject>(MVIVAOffersResponse);
 
                     var allServices = new List<PackagePromotion>();
-           
+
                     foreach (var offer in root.mVivaOffers.offers)
                     {
                         if (offer.channels?.primaryMessage?.Count == 0) continue;
 
                         var message = offer.channels.primaryMessage[0].message;
-                    
+
                         ProcessBonusJson(message.bonusContentDescription, allServices);
 
                         ProcessBonusJson(message.bonusAllowanceDataSocialData, allServices);
@@ -4213,5 +4215,5 @@ namespace LP.WSC.Micro.GetPlans.API
 
             }
         }
-    }   
+    }
 }
