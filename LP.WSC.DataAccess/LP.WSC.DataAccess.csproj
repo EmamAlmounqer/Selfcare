@@ -617,6 +617,9 @@
     <Compile Include="PaymentTypes.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="PlanBannersConfiguration.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="PlanFiltersConfiguration.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

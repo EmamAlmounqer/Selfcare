@@ -400,6 +400,37 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public List<PlanFilter> PlanFilters { set; get; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class PlanBanner
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public int? UID { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string Action { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public BannerDetails Extras { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class BannerDetails
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public int ProductCode { get; set; }
+    }
+
+    [DataContract]
+    [Serializable]
+    public class PlanBannersResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<PlanBanner> PlanBannerList { get; set; }
+
+    }
+
     public enum Brands
     {
         Virgin = 1,

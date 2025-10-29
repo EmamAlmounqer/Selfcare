@@ -104,6 +104,37 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
                 return result;
             }
         }
+
+        public List<PlanBanner> GetPlanBanners()
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                var planBannersConfigs = db.PlanBannersConfiguration.ToList();
+
+                if (planBannersConfigs == null || !planBannersConfigs.Any())
+                {
+                    return new List<PlanBanner>();
+                }
+
+                var result = new List<PlanBanner>();
+
+                foreach (var p in planBannersConfigs)
+                {
+                    var planBanner = new PlanBanner
+                    {
+                        UID = p.UId,
+                        Action = p.CTA,                        
+                        Extras = string.IsNullOrEmpty(p.Extras)
+                            ? new BannerDetails()
+                            : JsonConvert.DeserializeObject<BannerDetails>(p.Extras)
+                    };
+
+                    result.Add(planBanner);
+                }
+
+                return result;
+            }
+        }
     }
 }
    

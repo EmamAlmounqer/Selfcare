@@ -1780,6 +1780,15 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="PlanBannersConfiguration">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UId" Type="int" Nullable="false" />
+          <Property Name="CTA" Type="nvarchar" MaxLength="500" />
+          <Property Name="Extras" Type="nvarchar(max)" />
+        </EntityType>
         <EntityType Name="PlanFiltersConfiguration">
           <Key>
             <PropertyRef Name="Id" />
@@ -4943,6 +4952,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySet Name="PaymentTransactions" EntityType="Self.PaymentTransactions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentTransactionsHistory" EntityType="Self.PaymentTransactionsHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentTypes" EntityType="Self.PaymentTypes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PlanBannersConfiguration" EntityType="Self.PlanBannersConfiguration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PlanFiltersConfiguration" EntityType="Self.PlanFiltersConfiguration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PlanTransactionHistory" EntityType="Self.PlanTransactionHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PlanType" EntityType="Self.PlanType" Schema="dbo" store:Type="Tables" />
@@ -11599,6 +11609,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="AccessType" EntitySet="AccessType" />
           </AssociationSet>
           <EntitySet Name="PlanFiltersConfiguration" EntityType="VMWSCModel.PlanFiltersConfiguration" />
+          <EntitySet Name="PlanBannersConfiguration" EntityType="VMWSCModel.PlanBannersConfiguration" />
         </EntityContainer>
         <EntityType Name="PlanFiltersConfiguration">
           <Key>
@@ -11608,6 +11619,15 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="Validity" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="RangeBars" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="PlanBannersConfiguration">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UId" Type="Int32" Nullable="false" />
+          <Property Name="CTA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Extras" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -14826,6 +14846,16 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
                 <ScalarProperty Name="RangeBars" ColumnName="RangeBars" />
                 <ScalarProperty Name="Validity" ColumnName="Validity" />
                 <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PlanBannersConfiguration">
+            <EntityTypeMapping TypeName="VMWSCModel.PlanBannersConfiguration">
+              <MappingFragment StoreEntitySet="PlanBannersConfiguration">
+                <ScalarProperty Name="Extras" ColumnName="Extras" />
+                <ScalarProperty Name="CTA" ColumnName="CTA" />
+                <ScalarProperty Name="UId" ColumnName="UId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
