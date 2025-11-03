@@ -22,6 +22,7 @@ namespace LP.WSC.DataAccess
     
         public int RegId { get; set; }
         public Nullable<int> CountOfRetry { get; set; }
+        public Nullable<System.DateTime> RetryDate { get; set; }
     
         public virtual CNCounterOfRetry CNCounterOfRetry1 { get; set; }
         public virtual CNCounterOfRetry CNCounterOfRetry2 { get; set; }

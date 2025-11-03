@@ -484,6 +484,7 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           </Key>
           <Property Name="RegId" Type="int" Nullable="false" />
           <Property Name="CountOfRetry" Type="int" />
+          <Property Name="RetryDate" Type="datetime2" Precision="7" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -2647,7 +2648,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="VirginOrderId" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="VirginCheckoutId" Type="nvarchar" MaxLength="100" Nullable="false" />
-          <Property Name="TygoOrderId" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="TygoOrderId" Type="nvarchar" MaxLength="100" />
           <Property Name="TygoCheckoutId" Type="nvarchar" MaxLength="100" />
           <Property Name="TygoTransactionId" Type="nvarchar" MaxLength="100" />
           <Property Name="RegID" Type="int" Nullable="false" />
@@ -6255,6 +6256,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <NavigationProperty Name="CNCounterOfRetry1" Relationship="Self.FK_CNCounterOfRetry_CNCounterOfRetry" FromRole="CNCounterOfRetry" ToRole="CNCounterOfRetry1" />
           <NavigationProperty Name="CNCounterOfRetry2" Relationship="Self.FK_CNCounterOfRetry_CNCounterOfRetry" FromRole="CNCounterOfRetry1" ToRole="CNCounterOfRetry" />
           <NavigationProperty Name="ContactNumberValidation" Relationship="Self.FK_ContactNumberValidation_CNCounterOfRetry" FromRole="CNCounterOfRetry" ToRole="ContactNumberValidation" />
+          <Property Name="RetryDate" Type="DateTime" Precision="7" />
         </EntityType>
         <EntityType Name="ConnectedUsers">
           <Key>
@@ -8456,7 +8458,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="VirginOrderId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="VirginCheckoutId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TygoOrderId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TygoOrderId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="TygoCheckoutId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="TygoTransactionId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="RegID" Type="Int32" Nullable="false" />
@@ -12101,6 +12103,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySetMapping Name="CNCounterOfRetry">
             <EntityTypeMapping TypeName="VMWSCModel.CNCounterOfRetry">
               <MappingFragment StoreEntitySet="CNCounterOfRetry">
+                <ScalarProperty Name="RetryDate" ColumnName="RetryDate" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="CountOfRetry" ColumnName="CountOfRetry" />
               </MappingFragment>
