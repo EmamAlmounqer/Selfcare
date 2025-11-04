@@ -54,13 +54,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.V5
         public AvailableTopupDenominationsResponseV2 AvailableTopupDenominations(string MSISDN, out Core.General.ResponseResult ListResult)
         {
             bool IsPostPaid = false;
-            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             AvailableTopupDenominationsResponseV2 Results = new AvailableTopupDenominationsResponseV2();
-            if (regId == 0)
-            {
-                ListResult = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return Results;
-            }
 
             Results.DenominationsTopUp = new List<denominationV2>();
             Results.DenominationsAutoTopUp = new List<denominationV2>();
