@@ -20,12 +20,16 @@ using LP.WSC.Core.CRMIntegration;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
 using LP.Core.Utilities.ExtensionMethods;
 using LP.WSC.Core.ExternalProductAPIs;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 {
     public class SaveSelectedPlansOperation : OperationBase
     {
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+        private static List<string> mbbProducts = System.Configuration.ConfigurationManager.AppSettings["MBBProductCodes"].ToStringList();
+
         private static decimal CreditLimitRatio = Convert.ToDecimal(ConfigurationManager.AppSettings["CreditLimitRatio"]);
         private static bool IsOutStandingOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["IsOutStandingOTP"] ?? "false");
 
@@ -61,7 +65,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             }
             if (Response != null && responseCode == 0)
             {
-                string prodCode = (Response.SavedPlans.Any() ? (Response.SavedPlans.FirstOrDefault().ProductCode != null ? Response.SavedPlans.FirstOrDefault().ProductCode : "1") : "1"); ;
+                string prodCode = (Response.SavedPlans.Any() ? (Response.SavedPlans.FirstOrDefault().ProductCode != null ? Response.SavedPlans.FirstOrDefault().ProductCode : "1") : "1");
                 decimal planCost = 0;
                 decimal OriginalplanCost = 0;
                 planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
@@ -288,7 +292,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 Response.TotalAmountVatIncluded = (decimal)Response.AdvancePayment;
                                 Response.TotalOriginalAmountVatExcluded = (decimal)Response.AdvancePayment;
                                 Response.TotalOriginalAmountVatIncluded = (decimal)Response.AdvancePayment;
-                                if (!Response.NumberDetails.IsNumberPaid)
+
+                                if (Response.NumberDetails != null && !Response.NumberDetails.IsNumberPaid)
                                 {
                                    
                                     Response.TotalAmountVatExcluded += Math.Round(Response.NumberDetails.DiscountedPrice * multiplier, 3) / multiplier;
@@ -346,7 +351,14 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             if (!response.Response.IsSuccess)
                 return response;
 
-            if (!string.IsNullOrWhiteSpace(response.NumberDetails?.MSISDN))
+            string prodCode = response.SavedPlans.FirstOrDefault()?.ProductCode;
+
+            if (prodCode == null)
+                return response;
+            
+            bool isMbb = mbbProducts.Contains(prodCode);
+            
+            if (isMbb || !string.IsNullOrWhiteSpace(response.NumberDetails?.MSISDN))
                 return response;
 
             BookedNumber reservedNumber = ReserveRandomNumber();
