@@ -1096,6 +1096,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<PriceDetailsObj> PriceDetails { get; set; }
         [DataMember]
         public string ServiceStatus { get; set; }
+        [DataMember]
+        public bool IsCVMPromotion { get; set; }
     }
 
     [Serializable]
@@ -1146,6 +1148,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool IsChangeBase { get; set; }
         [DataMember]
         public string NextRenewalDate { get; set; }
+        [DataMember]
+        public bool IsCVMPromotion { get; set; }
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
 

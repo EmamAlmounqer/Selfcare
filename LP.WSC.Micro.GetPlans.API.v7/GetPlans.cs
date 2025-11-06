@@ -1,6 +1,7 @@
 ﻿using LP.Utilities;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
+using LP.WSC.Core.PelatroIntergration;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.PricingServices;
 using LP.WSC.Core.SessionsManagement;
@@ -629,7 +630,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                             Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
                                             ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0,
                                             CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0"),
-                                            RemainingCycleOfGetThirdFree= Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0")
+                                            RemainingCycleOfGetThirdFree = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0")
                                         });
                                     }
 
@@ -788,8 +789,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 if (CVMDiscountPromotion != null && CVMDiscountPromotion.Promotions != null && CVMDiscountPromotion.Promotions.Count > 0)
                                 {
                                     var DiscountPromotion = CVMDiscountPromotion.Promotions.FirstOrDefault(x => x.FreePlan?.Type == "PercentDiscount");
-                                    if(DiscountPromotion != null && DiscountPromotion.FreePlan != null)
-                                    pack.AutoRenewDiscountPercentage = DiscountPromotion.FreePlan?.DiscountAmount ?? 0;
+                                    if (DiscountPromotion != null && DiscountPromotion.FreePlan != null)
+                                        pack.AutoRenewDiscountPercentage = DiscountPromotion.FreePlan?.DiscountAmount ?? 0;
                                 }
 
                                 //-------------------------s--------------------------------------------------------------------------------------------------------
@@ -823,7 +824,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 pack.Weight = availableService.Weight;
                                 if (pack.EligibleToAutoRenew)
                                 {
-                                    pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost  } };
+                                    pack.PriceDetails = new List<PriceDetailsObj>() { new PriceDetailsObj { Type = "Plan", Value = availableService.Cost } };
                                     pack.PriceDetails = SmartBundle.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                     if (freePlan != null && freePlan.PromotionDiscountAmount > 0)
                                     {
@@ -1861,7 +1862,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                         NextPlansList.Add(subscription.FutureServiceID);
                                                         ObjPurchasablePlan.ZoneID = AvailablePlans.ZoneID;
                                                         ObjPurchasablePlan.simType = AvailablePlans.simType;
-                                                        ObjPurchasablePlan.PlanValidity = Convert.ToInt16(AvailablePlans?.Validity??"0");
+                                                        ObjPurchasablePlan.PlanValidity = Convert.ToInt16(AvailablePlans?.Validity ?? "0");
 
 
 
@@ -3056,7 +3057,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
 
                                 SubscribedPlan subscribedPlan = new SubscribedPlan();
-
+                                subscribedPlan.IsCVMPromotion = ContentService.FreePlan?.IsCVM ?? false;
                                 subscribedPlan.Price = (float)ContentService.ServiceCost;
                                 subscribedPlan.Name = ContentService.ServiceNameEn;
                                 subscribedPlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), ContentService.ServiceChargingType);
@@ -3102,7 +3103,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 //SubscriptionContentService.CurrentPlans = new List<SubscribedPlan>();
 
                                 SubscribedPlan subscribedPlan = new SubscribedPlan();
-
+                                subscribedPlan.IsCVMPromotion = ContentService.FreePlan?.IsCVM ?? false;
                                 subscribedPlan.Price = (float)ContentService.ServiceCost;
                                 subscribedPlan.Name = ContentService.ServiceNameEn;
                                 subscribedPlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), ContentService.ServiceChargingType);
@@ -3149,7 +3150,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                         //{
                                         PurchasablePlan purchasablePlan = new PurchasablePlan();
                                         //SubscriptionContentService.NextRenew = new List<PurchasablePlan>();
-
+                                        bool IsCVMPromotion = freePlansServicesWithExpiredPromo?.Promotions?.FirstOrDefault(x => x.FreeServiceId == AvailableService.Id)?.FreePlan?.IsCVM ?? false;
+                                        purchasablePlan.IsCVMPromotion = IsCVMPromotion;
                                         purchasablePlan.Name = AvailableService.Name;
                                         purchasablePlan.Price = (float)AvailableService.Cost;
                                         purchasablePlan.CountryCode = AvailableService.CountryCode;
@@ -3229,6 +3231,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                     {
                                                         SubscriptionContentService.CurrentPlans.Add(new SubscribedPlan()
                                                         {
+                                                            IsCVMPromotion = freePlansService.FreePlan?.IsCVM ?? false,
                                                             Name = PlansService.Name,
                                                             Price = (float)PlansService.Cost,
                                                             Type = freePlansService.FreePlan.Type,
@@ -3256,6 +3259,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                     {
                                                         SubscriptionContentService.NextRenew.Add(new PurchasablePlan()
                                                         {
+                                                            IsCVMPromotion = freePlansService.FreePlan?.IsCVM ?? false,
                                                             Name = PlansService.Name,
                                                             Price = (float)PlansService.Cost,
                                                             Type = freePlansService.FreePlan.Type,
@@ -3311,6 +3315,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                     {
                                                         ContentService.CurrentPlans.Add(new SubscribedPlan()
                                                         {
+                                                            IsCVMPromotion = freePlansService.FreePlan?.IsCVM ?? false,
                                                             Name = PlansService.Name,
                                                             Price = (float)PlansService.Cost,
                                                             Type = freePlansService.FreePlan.Type,
@@ -3337,6 +3342,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                     {
                                                         ContentService.NextRenew.Add(new PurchasablePlan()
                                                         {
+                                                            IsCVMPromotion = freePlansService.FreePlan?.IsCVM ?? false,
                                                             Name = PlansService.Name,
                                                             Price = (float)PlansService.Cost,
                                                             Type = freePlansService.FreePlan.Type,
@@ -3419,6 +3425,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                             {
                                                 SubscriptionContentService.CurrentPlans.Add(new SubscribedPlan()
                                                 {
+                                                    IsCVMPromotion = freePlansService.FreePlan?.IsCVM ?? false,
                                                     Name = PlansService.Name,
                                                     Price = (float)PlansService.Cost,
                                                     Type = freePlansService.FreePlan.Type,
@@ -3448,6 +3455,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                                                 SubscriptionContentService.NextRenew.Add(new PurchasablePlan()
                                                 {
+                                                    IsCVMPromotion = freePlansService.FreePlan?.IsCVM ?? false,
                                                     Name = PlansService.Name,
                                                     Price = (float)PlansService.Cost,
                                                     Type = freePlansService.FreePlan.Type,
@@ -3507,6 +3515,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                             {
                                                 SubscriptionContentService.CurrentPlans.Add(new SubscribedPlan()
                                                 {
+                                                    IsCVMPromotion = freePlansService.FreePlan?.IsCVM ?? false,
                                                     Name = PlansService.Name,
                                                     Price = (float)PlansService.Cost,
                                                     Type = freePlansService.FreePlan.Type,
@@ -3535,6 +3544,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                                                 SubscriptionContentService.NextRenew.Add(new PurchasablePlan()
                                                 {
+                                                    IsCVMPromotion = freePlansService.FreePlan?.IsCVM ?? false,
                                                     Name = PlansService.Name,
                                                     Price = (float)PlansService.Cost,
                                                     Type = freePlansService.FreePlan.Type,
@@ -3675,6 +3685,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                         double orignalSize = CustomerService.InitialBalance;
                         Service = new SubscripedPLan
                         {
+                            IsCVMPromotion = CustomerService.FreePlan?.IsCVM ?? false,
                             Price = (float)CustomerService.ServiceCost,
                             Name = CustomerService.ServiceNameEn,
                             ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), (CustomerService.ServiceChargingType == LP.WSC.Core.POPlanServices.eServiceChargingType.StandaloneRenewable ? LP.WSC.Core.POPlanServices.eServiceChargingType.Promotion : CustomerService.ServiceChargingType)),
@@ -3732,6 +3743,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                         }
                         RoamingPack = new SubscripedPack
                         {
+                            IsCVMPromotion = CustomerService.FreePlan?.IsCVM ?? false,
                             Code = CustomerService.ServiceNameEn,
                             Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
                             ExpiryDate = services.FirstOrDefault().ExpiryDate,//PredefinedPlan.Validity.ToWSCFormat(),
@@ -3772,6 +3784,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                         double orignalSize = CustomerService.InitialBalance;
                         Service = new SubscripedPLan
                         {
+                            IsCVMPromotion = CustomerService.FreePlan?.IsCVM ?? false,
                             Price = (float)CustomerService.ServiceCost,
                             Name = CustomerService.ServiceNameEn,
                             ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), (CustomerService.ServiceChargingType == LP.WSC.Core.POPlanServices.eServiceChargingType.StandaloneRenewable ? LP.WSC.Core.POPlanServices.eServiceChargingType.Promotion : CustomerService.ServiceChargingType)),
@@ -3815,6 +3828,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                         List<int> ZoneIds = CustomerService.ZoneIds;
                         InternationalPack = new SubscripedPack
                         {
+                            IsCVMPromotion = CustomerService.FreePlan?.IsCVM ?? false,
                             Code = CustomerService.ServiceNameEn,
                             Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
                             ExpiryDate = services.FirstOrDefault().ExpiryDate,
