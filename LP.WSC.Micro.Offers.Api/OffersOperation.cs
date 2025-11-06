@@ -1726,10 +1726,8 @@ namespace LP.WSC.Micro.Offers.Api
                                         Countries = _countries
                                     });
 
-                                    if(plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.BluTV.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.Discovery.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.UFC.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.OSN.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.STC.ToString())
-                                    {
+                                    if (plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.BluTV.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.Discovery.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.UFC.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.OSN.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.STC.ToString())
                                         contentType = plan.ServiceType.ToString();
-                                    }
                                 }
 
                                 Promotion = new List<PackagePromotion>();
@@ -1842,12 +1840,14 @@ namespace LP.WSC.Micro.Offers.Api
                                  Promotions = Promotion,
                                  PaymentFrequency = availableService.PaymentFrequency.ToString(),//service.ServiceList.Select(x=>x.p)
                              });
+                            if (availableService.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() || availableService.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() || availableService.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.BluTV.ToString() || availableService.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.Discovery.ToString() || availableService.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.UFC.ToString() || availableService.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.OSN.ToString() || availableService.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.STC.ToString())
+                                contentType = availableService.ServiceType.ToString();
                         }
                     }
                 }
             }
             ContentType = contentType;
-           _ProductCode = productCode;
+            _ProductCode = productCode;
             return lstPreDefinedBundle;
         }
 
