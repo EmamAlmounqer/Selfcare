@@ -115,7 +115,6 @@ namespace LP.WSC.Core.PelatroIntergration
         public List<string> social { get; set; }
     }
 
-
     public class TargetJson
     {
         public int ID { get; set; }

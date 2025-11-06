@@ -209,6 +209,33 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                                                 CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0"),
                                                 RemainingCycleOfGetThirdFree= Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0")
                                             });
+
+                                            if (Promotion != null && Promotion.Any(x => x.Type == "PercentDiscount") && PackDetailsResponseObj.AutoRenewDiscountPercentage != 0)
+                                            {
+                                                PackDetailsResponseObj.AutoRenewDiscountPercentage = 0;
+                                                if (PackDetailsResponseObj.PriceDetails != null)
+                                                {
+                                                    var discountItem = PackDetailsResponseObj.PriceDetails.FirstOrDefault(x => x.Type == "Discount");
+                                                    if (discountItem != null)
+                                                    {
+                                                        PackDetailsResponseObj.PriceDetails.Remove(discountItem);
+                                                    }
+                                                }
+
+                                                if (Promotion != null && Promotion.Any(x => x.Type == "PercentDiscount") && PackDetailsResponseObj.AutoRenewDiscountPercentage != 0)
+                                                {
+                                                    PackDetailsResponseObj.AutoRenewDiscountPercentage = 0;
+                                                    if (PackDetailsResponseObj.PriceDetails != null)
+                                                    {
+                                                        var discountItem = PackDetailsResponseObj.PriceDetails.FirstOrDefault(x => x.Type == "Discount");
+                                                        if (discountItem != null)
+                                                        {
+                                                            PackDetailsResponseObj.PriceDetails.Remove(discountItem);
+                                                        }
+                                                    }
+
+                                                }
+                                            }
                                         }
 
                                     });
@@ -284,19 +311,19 @@ namespace LP.WSC.Micro.GetPlans.API.V8
 
 
                                 }
-                                //if (Service.ZoneIds != null)
-                                //{
-                                //    foreach (int Zones in Service.ZoneIds)
-                                //    {
-
-                                //        var _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
-                                //        services.Countries.Add(_CountryCodeISO3);
-                                //    }
-                                //    foreach (string Countrie in services.Countries)
-                                //    {
-                                //        PacksCountries.Add(Countrie);
-                                //    }
-                                //}
+                                if (Service != null && Service.ServiceType.ToString() == "DATA_SOCIAL" && Service.SocialChannels != null)
+                                {
+                                    services.SocialChannels = new List<SocialChannels>();
+                                    foreach (var Channel in Service.SocialChannels)
+                                    {
+                                        SocialChannels SChannel = new SocialChannels()
+                                        {
+                                            Code = Channel.Code,
+                                            IsLimited = Channel.IsLimited
+                                        };
+                                        services.SocialChannels.Add(SChannel);
+                                    }
+                                }
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
                                 services.TimeSegment = Service.TimeSegment.ToString();
                                 if (AvailableService != null && PredefinedPlan.PlanPrice != null && PredefinedPlan.PlanPrice.Promotions != null)
@@ -826,7 +853,7 @@ namespace LP.WSC.Micro.GetPlans.API.V8
 
         public string MVIVAOffers(string MSISDN, string SeviceIds)
         {
-
+            int response = 0;
             string APPlanguage = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
             int nResponseCode = 0;
             // Get mVivaOffers from third-party service

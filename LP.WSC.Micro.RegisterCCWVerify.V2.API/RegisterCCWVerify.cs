@@ -2196,7 +2196,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.commitToChangeNumber));
                         if (bookednumber != null)
                         {
-                            if (bookednumber.ServicePaymentId == null)
+                            if (bookednumber.ServicePaymentId == null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.KNetOnboarding || servicePayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding || servicePayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard))
                                 bookednumber.ServicePaymentId = servicePayment.ID;
                             db.SaveChanges();
 

@@ -119,7 +119,7 @@ namespace LP.WSC.Micro.GetPlans.API.V6.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan, MSISDN, isIncludePromotion ?? false, (bool)IsEligibleForMviva);
+                        returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan, MSISDN, isIncludePromotion ?? false, true);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetAvailablePlansByProductCodev4");
                         // return returnParam;

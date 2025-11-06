@@ -2,17 +2,20 @@
 using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.TraccarProxy;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.Cart;
 using LP.WSC.Micro.Family.DataContract.PaymentManagement;
+using LP.WSC.NobillCommunicator.NumberManagementCalls;
 using Newtonsoft.Json;
 using RestSharp;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Net.Mail;
 
 namespace LP.WSC.Micro.PaymentManagement.API.V3
 {
@@ -20,7 +23,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
-
+        private bool IsKSA = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["IsKSA"] ?? "false");
         /// <summary>
         /// Submit Plan Transaction Online Payment
         /// </summary>
@@ -560,81 +563,107 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                     //        }
                     //    }
                     //}
-                    PaymentRequest paymentRequest = new PaymentRequest();
-
-                    paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
-                    paymentRequest.Apple_Data = apple_data;
-                    paymentRequest.Apple_Signature = apple_signature;
-                    paymentRequest.Apple_Header = new AppleHeader();
-                    paymentRequest.Apple_Header.apple_ephemeralPublicKey = apple_ephemeralPublicKey;
-                    paymentRequest.Apple_Header.apple_publicKeyHash = apple_publicKeyHash;
-                    paymentRequest.Apple_Header.apple_transactionId = apple_transactionId;
-                    paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
-                    paymentRequest.Apple_PaymentMethod.apple_displayName = apple_displayName;
-                    paymentRequest.Apple_PaymentMethod.apple_network = apple_network;
-                    paymentRequest.Apple_PaymentMethod.apple_type = apple_type;
-                    //paymentRequest.Apple_PaymentMethod = Payment_type;
-                    paymentRequest.Items = lstpayment.ToArray();
-                    paymentRequest.EmailAddresss = emailAddresss;
-                    paymentRequest.UserIp = userIp;
-                    paymentRequest.UID = MainUaid;
-                    paymentRequest.Channel = ChannelID;
-                    paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
-                    paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
-                    paymentRequest.Device = DeviceID;
-                    paymentRequest.UserIp = userIp;
-                    paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
-                    paymentRequest.IsOnlinePayment = false;
-                    paymentRequest.Benefited_UID = MainUaid;
-
-                    paymentresponse = paymentgateway.Pay(paymentRequest, number.BookedNumber);
-                    //paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), emailAddresss, -1, string.Empty, DeviceID, number.BookedNumber, string.Empty, string.Empty, userIp, lstpayment.ToArray(), userReg.AccountNumber);
-
+                    int? PaymentTransactionsId = null;
+                    string PAYID = "";
+                    string Status = "";
+                    string OrderId = "";
+                    string Processor_Response_Code = "";
+                    int? Code = null;
+                    int serviceId = (int)LP.WSC.Core.Utilites.Services.FamilyPayment;
+                    if (IsKSA)
+                    {
+                        var Authpaymentresponse = AuthorizePayment(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, userIp, emailAddresss, MainUaid, ChannelID, number.BookedNumber, lstpayment);
+                        
+                        PaymentTransactionsId = Authpaymentresponse.PaymentTransactionsId;
+                        PAYID = Authpaymentresponse.PAYID;
+                        Status = Authpaymentresponse.Status;
+                        OrderId = Authpaymentresponse.OrderId;
+                        Processor_Response_Code = Authpaymentresponse.Processor_Response_Code;
+                        Code = Authpaymentresponse.response?.Code;
+                    }
+                    else
+                    {
+                        paymentresponse= ConfirmPayment(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, userIp, emailAddresss, MainUaid, ChannelID, number.BookedNumber, lstpayment, DeviceID);
+                        PaymentTransactionsId = paymentresponse.PaymentTransactionsId;
+                        PAYID = paymentresponse.PAYID;
+                        Status = paymentresponse.Status;
+                        OrderId = paymentresponse.OrderId;
+                        Processor_Response_Code = paymentresponse.Processor_Response_Code;
+                        Code = paymentresponse.response?.Code;
+                    }
+                   
+                   
                     var servicePayment = new ServicePayment
                     {
-                        PaymentTransactionId = paymentresponse.PaymentTransactionsId,
-                        ServiceId = (int)LP.WSC.Core.Utilites.Services.FamilyPayment,
+                        PaymentTransactionId = PaymentTransactionsId,
+                        ServiceId = (int)serviceId,
                         MSISDN = number.BookedNumber,
                         CreationDate = DateTime.Now,
                         RegId = regId,
                         PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.ApplePay,
                         Amount = amount,
-                        PAYID = paymentresponse.PAYID,
-                        OrderID = paymentresponse.OrderId
+                        PAYID = PAYID,
+                        OrderID = OrderId
                     };
                     db.ServicePayment.Add(servicePayment);
 
-                    foreach (FamilySimCard sim in cartResponse.SimCards)
+                    if (!string.IsNullOrWhiteSpace(OrderId))
                     {
-                        //SimsList += "--" + sim.MSISDN + " -NumberPrice " + sim.NumberPrice + " -Allowance: " + sim.Allowance;
-
-                        if (/*sim.IsMonthlyTopup && */sim.Allowance != 0)
+                        foreach (FamilySimCard sim in cartResponse.SimCards)
                         {
-                            var oneTimeRecharge = new OneTimeRechargeByCardLog
+                            //SimsList += "--" + sim.MSISDN + " -NumberPrice " + sim.NumberPrice + " -Allowance: " + sim.Allowance;
+
+                            if (/*sim.IsMonthlyTopup && */sim.Allowance != 0)
                             {
-                                ServicePayment = servicePayment,
-                                MSISDN = sim.MSISDN,
-                                Status = 1,
-                                CreationDate = DateTime.Now,
-                                CheckPaymentDate = DateTime.Now,
-                                Amount = sim.Allowance
-                            };
-                            db.OneTimeRechargeByCardLog.Add(oneTimeRecharge);
+                                var oneTimeRecharge = new OneTimeRechargeByCardLog
+                                {
+                                    ServicePayment = servicePayment,
+                                    MSISDN = sim.MSISDN,
+                                    Status = 1,
+                                    CreationDate = DateTime.Now,
+                                    CheckPaymentDate = DateTime.Now,
+                                    Amount = sim.Allowance
+                                };
+                                db.OneTimeRechargeByCardLog.Add(oneTimeRecharge);
+                            }
+                            // string cartNUmber = sim.MSISDN.StartsWith(COUNTRY_CODE) ? sim.MSISDN : (sim.MSISDN.StartsWith("0") ? COUNTRY_CODE + sim.MSISDN.Substring(1) : COUNTRY_CODE + sim.MSISDN);
+                            Booked_Numbers paidNumber = db.Booked_Numbers.Where(n => n.BookedNumber == sim.MSISDN && n.ReservationStatus == 1 && n.BookingStatus == 0).FirstOrDefault();
+                            paidNumber.ServicePayment = servicePayment;
+
+                            //Add Payment on the user selected plan table 
+                            UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == paidNumber.ID && x.RegId == paidNumber.RegId);
+                            if (UserPlan != null)
+                                UserPlan.ServicePayment = servicePayment;
                         }
-                        // string cartNUmber = sim.MSISDN.StartsWith(COUNTRY_CODE) ? sim.MSISDN : (sim.MSISDN.StartsWith("0") ? COUNTRY_CODE + sim.MSISDN.Substring(1) : COUNTRY_CODE + sim.MSISDN);
-                        Booked_Numbers paidNumber = db.Booked_Numbers.Where(n => n.BookedNumber == sim.MSISDN && n.ReservationStatus == 1 && n.BookingStatus == 0).FirstOrDefault();
-                        paidNumber.ServicePayment = servicePayment;
+                        db.SaveChanges();
+                        bool confirmationResult = ConfirmOnlinePaymentTransaction(OrderId, Status, out responseCode);
 
-                        //Add Payment on the user selected plan table 
-                        UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == paidNumber.ID && x.RegId == paidNumber.RegId);
-                        if (UserPlan != null)
-                            UserPlan.ServicePayment = servicePayment;
+                        return (new ConfirmOnlinePaymentTransactionResult { Response = new Core.General.ResponseResult { Code = responseCode, IsSuccess = confirmationResult } });
                     }
-                    db.SaveChanges();
-                    bool confirmationResult = ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
+                    else
+                    {
+                        if (!string.IsNullOrEmpty(Processor_Response_Code) || Code != null)
+                        {
+                            int Response_Code = 0;
+                            if (!string.IsNullOrEmpty(Processor_Response_Code))
+                            {
+                                Response_Code = int.Parse(Processor_Response_Code);
+                            }
+                            else
+                            {
+                                Response_Code = Code?? 0;
 
-                    return (new ConfirmOnlinePaymentTransactionResult { Response = new Core.General.ResponseResult { Code = responseCode, IsSuccess = confirmationResult } });
+                            }
+                            responseCode = (int)paymentgateway.ErrorMapping(Response_Code);
+                        }
+                        else
+                        {
+                            responseCode = -30;
+                        }
+                        HttpClientContext.Add("ResponseCode", "PaymentError");
 
+                        return (new ConfirmOnlinePaymentTransactionResult { Response = new Core.General.ResponseResult { Code = responseCode, IsSuccess = false } });
+                    }
                     //if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     //{
                     //    responseCode = 0;
@@ -679,6 +708,68 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                     return paymentonetimeresults;
                 }
             }
+        }
+        private AuthorizeClientResponse AuthorizePayment(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, string userIp
+            , string emailAddresss, string MainUaid, string ChannelID, string MSISDN, List<PaymentItem> lstpayment)
+        {
+            var paymentgateway = new PaymentGateWayAPIs();
+            int serviceId = (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment;
+            AuthorizeRequest paymentRequest = new AuthorizeRequest();
+            paymentRequest.Apple_Header = new AppleHeader();
+            paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
+            paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
+            paymentRequest.Apple_Data = apple_data;
+            paymentRequest.Apple_Signature = apple_signature;
+            paymentRequest.Apple_Header.apple_ephemeralPublicKey = apple_ephemeralPublicKey;
+            paymentRequest.Apple_Header.apple_publicKeyHash = apple_publicKeyHash;
+            paymentRequest.Apple_Header.apple_transactionId = apple_transactionId;
+            paymentRequest.Apple_PaymentMethod.apple_displayName = apple_displayName;
+            paymentRequest.Apple_PaymentMethod.apple_network = apple_network;
+            paymentRequest.Apple_PaymentMethod.apple_type = apple_type;
+            paymentRequest.Items = lstpayment.ToArray();
+            paymentRequest.EmailAddresss = emailAddresss;
+            paymentRequest.UserIp = userIp;
+            paymentRequest.UID = MainUaid;
+            paymentRequest.Channel = ChannelID;
+            paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+            paymentRequest.IsOnlinePayment = false;
+            paymentRequest.Benefited_UID = MainUaid;
+            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString() + "_Auth";
+            var Authpaymentresponse = paymentgateway.Authorize(paymentRequest, MSISDN);
+            return Authpaymentresponse;
+        }
+
+        private PaymentClientResponse ConfirmPayment(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, string userIp
+            , string emailAddresss, string MainUaid, string ChannelID, string MSISDN, List<PaymentItem> lstpayment,string DeviceID)
+        {
+            var paymentgateway = new PaymentGateWayAPIs();
+            PaymentRequest paymentRequest = new PaymentRequest();
+            paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
+            paymentRequest.Apple_Data = apple_data;
+            paymentRequest.Apple_Signature = apple_signature;
+            paymentRequest.Apple_Header.apple_ephemeralPublicKey = apple_ephemeralPublicKey;
+            paymentRequest.Apple_Header.apple_publicKeyHash = apple_publicKeyHash;
+            paymentRequest.Apple_Header.apple_transactionId = apple_transactionId;
+            paymentRequest.Apple_PaymentMethod.apple_displayName = apple_displayName;
+            paymentRequest.Apple_PaymentMethod.apple_network = apple_network;
+            paymentRequest.Apple_PaymentMethod.apple_type = apple_type;
+            //paymentRequest.Apple_PaymentMethod = Payment_type;
+            paymentRequest.Items = lstpayment.ToArray();
+            paymentRequest.EmailAddresss = emailAddresss;
+            paymentRequest.UserIp = userIp;
+            paymentRequest.UID = MainUaid;
+            paymentRequest.Channel = ChannelID;
+            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
+            paymentRequest.Device = DeviceID;
+            paymentRequest.UserIp = userIp;
+            paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+            paymentRequest.IsOnlinePayment = false;
+            paymentRequest.Benefited_UID = MainUaid;
+
+            var paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+            return paymentresponse;
         }
 
         /// <summary>
@@ -862,7 +953,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
 
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
 
-                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment)
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)
                         {
                             servicepayment.IsConfirmed = true;
                             servicepayment.IsServiceDelivered = true;
@@ -901,6 +992,20 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                         responseCode = -10;
                     else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
                         responseCode = -8;
+                    else if (!string.IsNullOrEmpty(result?.Processor_Response_Code) || result.response?.Code != null)
+                    {
+                        int Response_Code = 0;
+                        if (!string.IsNullOrEmpty(result?.Processor_Response_Code))
+                        {
+                            Response_Code = int.Parse(result.Processor_Response_Code);
+                        }
+                        else
+                        {
+                            Response_Code = result.response.Code;
+
+                        }
+                        responseCode = (int)paymentGateWayAPIs.ErrorMapping(Response_Code);
+                    }
                     else
                         responseCode = -30;
                     return false;

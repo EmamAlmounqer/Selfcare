@@ -1850,10 +1850,6 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
     }
     public enum PaymentResponseCode
     {
-        Captured=0,
-        Authorized=1,
-        Initiated=100,
-        InProgress=200,
         Abandoned=301,
         Canceled=302,
         Deferred=303,
@@ -1882,7 +1878,6 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
         DeclinedCardIssuerRiskCheck=514,
         DeclinedTap=515,
         DeclinedAuthenticationFailed=516,
-        Void=601,
         Restricted=701,
         RestrictedRetryLimitExceeded=702,
         RestrictedBank=703,

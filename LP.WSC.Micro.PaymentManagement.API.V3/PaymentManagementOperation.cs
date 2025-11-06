@@ -141,7 +141,18 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                 else if (resultCode == -60)
                     result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
                 else
-                    result.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
+                    {
+                    PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+                    if (paymentGateWayAPIs.PaymentResponseErrorMapping(resultCode) != null)
+                    {
+                        result.Response = (new ValidationMsg())[(ResponseCode)Enum.ToObject(typeof(ResponseCode), resultCode)].Result;
+                    }
+
+                    else
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    }
+                }
 
             }
             else

@@ -550,7 +550,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                             pack.AutoRenewDiscountPercentage = Promo.FreePlan.DiscountAmount;
                                         }
                                     }
-                                    if (Promo.PluginCode == SmartBundlePluginCode && Promo.PromotionDTO != null)
+                                    if (Promo.PluginCode == SmartBundlePluginCode && Promo.PromotionDTO != null && !IsKSA)
                                     {
                                         pack.AutoRenewDiscountPercentage = decimal.Parse(Promo.PromotionDTO.Value);
                                     }
@@ -575,7 +575,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             pack.OriginalPrice = PredefinedPlan.PlanPrice.MonthlyNetCost;
                             pack.DiscountAmount = PredefinedPlan.PlanPrice.PromotionDiscountAmount;
                             pack.EligibleToAutoRenew = (PredefinedPlan.PlanPrice != null && PredefinedPlan.PlanPrice.IsSmartBundle);
-                            if (pack.EligibleToAutoRenew)
+                            if (pack.EligibleToAutoRenew && !IsKSA)
                             {
                                 if (PredefinedPlan.PlanPrice.Promotions.Count > 0 && PredefinedPlan.PlanPrice.Promotions.FirstOrDefault(x => x.PluginCode == SmartBundlePluginCode) != null)
                                     pack.AutoRenewDiscountPercentage = decimal.Parse(PredefinedPlan.PlanPrice.Promotions.FirstOrDefault(x => x.PluginCode == SmartBundlePluginCode).PromotionDTO.Value);
@@ -632,6 +632,19 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                             CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0"),
                                             RemainingCycleOfGetThirdFree = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0")
                                         });
+                                        if (Promotion != null && Promotion.Any(x => x.Type == "PercentDiscount") && pack.AutoRenewDiscountPercentage != 0)
+                                        {
+                                            pack.AutoRenewDiscountPercentage = 0;
+                                            if (pack.PriceDetails != null)
+                                            {
+                                                var discountItem = pack.PriceDetails.FirstOrDefault(x => x.Type == "Discount");
+                                                if (discountItem != null)
+                                                {
+                                                    pack.PriceDetails.Remove(discountItem);
+                                                }
+                                            }
+
+                                        }
                                     }
 
                                 });
@@ -778,7 +791,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                 AddService(_freePlanServices, client.GetServices(new ServiceRequest { ServiceIds = new List<int>() { _freePlanServices.ID }, ProductCode = productCodes, MSISDN = MSISDN }, out resultCode), pack, freeContentPromotion);
                                         }
                                     }
-                                    if (freePlan.Promotions.Any(x => x.PluginCode == SmartBundlePluginCode))
+                                    if (freePlan.Promotions.Any(x => x.PluginCode == SmartBundlePluginCode) && !IsKSA)
                                     {
                                         pack.AutoRenewDiscountPercentage = Convert.ToDecimal(freePlan.Promotions.FirstOrDefault(x => x.PluginCode == SmartBundlePluginCode).PromotionDTO.Value);
                                     }
@@ -804,7 +817,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                 pack.OriginalPrice = freePlan != null ? freePlan.MonthlyNetCost : availableService.Cost;
                                 pack.DiscountAmount = freePlan != null ? freePlan.PromotionDiscountAmount : 0;
                                 pack.EligibleToAutoRenew = (SmartBundle != null && SmartBundle.IsSmartBundle);
-                                if (pack.EligibleToAutoRenew)
+                                if (pack.EligibleToAutoRenew && !IsKSA)
                                 {
                                     if (availableService.Promotions.Count > 0 && SmartBundle.Promotions.FirstOrDefault(x => x.PluginCode == SmartBundlePluginCode) != null)
                                         pack.AutoRenewDiscountPercentage = decimal.Parse(SmartBundle.Promotions.FirstOrDefault(x => x.PluginCode == SmartBundlePluginCode).PromotionDTO.Value);
@@ -2090,29 +2103,33 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                                         if (sameTypePlanPromo != null)
                                         {
-                                            if (sameTypePlanPromo.CurrentPlans.Select(x => x.ID).Contains(freePlanService.Id)) sameTypePlanPromo.IsNextRenewalPlanSameToCurrent = true;
+                                            if (sameTypePlanPromo.CurrentPlans.Select(x => x.ID).Contains(freePlanService.Id))
+                                                sameTypePlanPromo.IsNextRenewalPlanSameToCurrent = true;
                                             else sameTypePlanPromo.IsNextRenewalPlanSameToCurrent = false;
 
                                             PurchasablePlan ObjPurchasablePlan = new PurchasablePlan();
                                             //Fill from freePlanService
                                             //sameTypePlanPromo.NextRenew = new List<PurchasablePlan>();
-                                            if (sameTypePlanPromo.NextRenew == null) sameTypePlanPromo.NextRenew = new List<PurchasablePlan>();
-                                            sameTypePlanPromo.NextRenew.Add(new PurchasablePlan()
+                                            if (!sameTypePlanPromo.NextRenew.Select(x => x.ID).Contains(freePlanService.Id))
                                             {
-                                                Name = freePlanService.Name,
-                                                Price = (float)freePlanService.Cost,
-                                                Type = (int)freePlanService.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).Name.ToString() : freePlanService.ServiceType.ToString(),//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;*/
-                                                Validity = freePlanService.DurationInDays == -1 ? Validity : purchasablePlan = freePlanService.DurationInDays.ToString(),
-                                                Value = freePlanService.InitialValue,
-                                                Unit = UnitMaping(freePlanService.Unit),
-                                                IsChangeBase = false,
-                                                VATPercentage = freePlanService.VATPercentage,
-                                                PriceVATExc = freePlanService.CostVATExc,
-                                                ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), freePlanService.ChargingType),
-                                                ID = freePlanService.Id,
-                                                ZoneID = freePlanService.ZoneId ?? 0,
-                                                PriceDetails = freePlanService.PriceDetails == null ? null : freePlanService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList()
-                                            });
+                                                if (sameTypePlanPromo.NextRenew == null) sameTypePlanPromo.NextRenew = new List<PurchasablePlan>();
+                                                sameTypePlanPromo.NextRenew.Add(new PurchasablePlan()
+                                                {
+                                                    Name = freePlanService.Name,
+                                                    Price = (float)freePlanService.Cost,
+                                                    Type = (int)freePlanService.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).Name.ToString() : freePlanService.ServiceType.ToString(),//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;*/
+                                                    Validity = freePlanService.DurationInDays == -1 ? Validity : purchasablePlan = freePlanService.DurationInDays.ToString(),
+                                                    Value = freePlanService.InitialValue,
+                                                    Unit = UnitMaping(freePlanService.Unit),
+                                                    IsChangeBase = false,
+                                                    VATPercentage = freePlanService.VATPercentage,
+                                                    PriceVATExc = freePlanService.CostVATExc,
+                                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), freePlanService.ChargingType),
+                                                    ID = freePlanService.Id,
+                                                    ZoneID = freePlanService.ZoneId ?? 0,
+                                                    PriceDetails = freePlanService.PriceDetails == null ? null : freePlanService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList()
+                                                });
+                                            }
 
 
                                         }
@@ -2239,7 +2256,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                 {
                                                     foreach (var service in Services)
                                                     {
-                                                        if (service.ServiceType.ToString().Replace("_", "-") == current.ServiceType)
+                                                        if (service.ServiceType.ToString().Replace("_", "-") == current.ServiceType && !current.NextRenew.Select(x => x.ID).Contains(service.Id))
                                                         {
                                                             current.NextRenew.Add(new PurchasablePlan()
                                                             {

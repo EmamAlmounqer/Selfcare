@@ -299,8 +299,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                     Response.TotalAmountVatExcluded += Math.Round(Response.NumberDetails.DiscountedPrice * multiplier, 3) / multiplier;
                                     Response.TotalOriginalAmountVatExcluded += Math.Round(((planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier, 3) / multiplier;
 
-                                    Response.TotalAmountVatIncluded += Math.Round((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier, 3) / multiplier;
-                                    Response.TotalOriginalAmountVatIncluded += Math.Round((Response.TotalOriginalAmountVatExcluded + Response.VATAmount) * multiplier, 3) / multiplier;
+                                    Response.TotalAmountVatIncluded += Math.Round((Response.NumberDetails.DiscountedPrice + Response.VATAmount) * multiplier, 3) / multiplier;
+                                    Response.TotalOriginalAmountVatIncluded += Math.Round((((planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) + Response.VATAmount) * multiplier, 3) / multiplier;
                                 }
                             }
                         }

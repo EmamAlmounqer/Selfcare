@@ -1318,27 +1318,46 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                             paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
                             try
                             {
-                                if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
+
+                                if (paymentresponse.Status.ToLower() != "capture" && paymentresponse.Status.ToLower() != "valid")
                                 {
-                                    Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
-                                    return Result;
-                                }
-                                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
-                                {
-                                    HttpClientContext.Add("ResponseCode", "InsufficientFunds");
-                                    Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
-                                    return Result;
-                                }
-                                else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
-                                {
-                                    HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
-                                    Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
-                                    return Result;
+
+                                    if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
+                                    {
+                                        Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                                        return Result;
+                                    }
+                                    else if ((paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == 5) || paymentresponse.Status.ToLower() == "paymenterror")
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                        Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                                        return Result;
+                                    }
+                                    else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "InsufficientFunds");
+                                        Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                                        return Result;
+                                    }
+                                    else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
+                                        Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                                        return Result;
+                                    }
+                                    else
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                        Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                                        return Result;
+                                    }
                                 }
                             }
                             catch (Exception ex)
                             {
-
+                                HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                                return Result;
                             }
                             var servicepayment = new ServicePayment
                             {
@@ -2341,27 +2360,46 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                     paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
                     try
                     {
-                        if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
+
+                        if (paymentresponse.Status.ToLower() != "CAPTURED".ToLower() && paymentresponse.Status.ToLower() != "VALID".ToLower())
                         {
-                            Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
-                            return Result;
-                        }
-                        else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
-                        {
-                            HttpClientContext.Add("ResponseCode", "InsufficientFunds");
-                            Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
-                            return Result;
-                        }
-                        else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
-                        {
-                            HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
-                            Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
-                            return Result;
+
+                            if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                                return Result;
+                            }
+                            else if ((paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == 5) || paymentresponse.Status.ToLower() == "paymenterror")
+                            {
+                                HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                                return Result;
+                            }
+                            else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
+                            {
+                                HttpClientContext.Add("ResponseCode", "InsufficientFunds");
+                                Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                                return Result;
+                            }
+                            else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                            {
+                                HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
+                                Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                                return Result;
+                            }
+                            else
+                            {
+                                HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                                Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                                return Result;
+                            }
                         }
                     }
                     catch (Exception ex)
                     {
-
+                        HttpClientContext.Add("ResponseCode", "PaymentFailure");
+                        Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                        return Result;
                     }
                     var servicepayment = new ServicePayment
                     {

@@ -139,5 +139,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         VanityDetailListResponse GetVanityDetails();
         [OperationContract]
         DenominationsResponse GetDenominations(string brand);
+
+        [OperationContract]
+        booleanResult CancelOnboarding(string Email, string MSISDN);
     }
 }

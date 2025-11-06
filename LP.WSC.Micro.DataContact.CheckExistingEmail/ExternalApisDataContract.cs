@@ -1469,17 +1469,263 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     public class History
     {
-        public List<LP.WSC.DataAccess.GetLocalCalls_Result> LocalCalls { get; set; }
-        public List<LP.WSC.DataAccess.GetInternationalCalls_Result> InitCalls { get; set; }
-        public List<LP.WSC.DataAccess.GetRoamInCalls_Result> RoamInCalls { get; set; }
-        public List<LP.WSC.DataAccess.GetRoamOutCalls_Result> RoamOutCalls { get; set; }
-        public List<LP.WSC.DataAccess.GetNationalSMS_Result> LocalSMSs { get; set; }
-        public List<LP.WSC.DataAccess.GetInternationalSMS_Result> InitSMSs { get; set; }
-        public List<LP.WSC.DataAccess.GetRoamingSMS_Result> RoamSMSs { get; set; }
-        public List<LP.WSC.DataAccess.GetDataUsage_Result> Data { get; set; }
-        public List<LP.WSC.DataAccess.GetRoamingDataUsage_Result> RoamData { get; set; }
+        public List<GetLocalCalls_Result> LocalCalls { get; set; }
+        public List<GetInternationalCalls_Result> InitCalls { get; set; }
+        public List<GetRoamInCalls_Result> RoamInCalls { get; set; }
+        public List<GetRoamOutCalls_Result> RoamOutCalls { get; set; }
+        public List<GetNationalSMS_Result> LocalSMSs { get; set; }
+        public List<GetInternationalSMS_Result> InitSMSs { get; set; }
+        public List<GetRoamingSMS_Result> RoamSMSs { get; set; }
+        public List<GetDataUsage_Result> Data { get; set; }
+        public List<GetRoamingDataUsage_Result> RoamData { get; set; }
     }
-
+    public class GetLocalCalls_Result
+    {
+        public int ID { get; set; }
+        public Nullable<int> calltype { get; set; }
+        public Nullable<System.DateTime> timestamp { get; set; }
+        public Nullable<System.DateTime> localtimestamp { get; set; }
+        public string timezoneid { get; set; }
+        public string ano { get; set; }
+        public string bno { get; set; }
+        public string cno { get; set; }
+        public string imsi { get; set; }
+        public Nullable<int> duration { get; set; }
+        public Nullable<decimal> amount { get; set; }
+        public string currency { get; set; }
+        public string orig_zone { get; set; }
+        public string term_zone { get; set; }
+        public string tariff { get; set; }
+        public Nullable<int> disconnectreason { get; set; }
+        public string location { get; set; }
+        public Nullable<int> mobilecountrycode { get; set; }
+        public Nullable<int> mobilenetworkcode { get; set; }
+        public Nullable<int> locationareacode { get; set; }
+        public Nullable<int> cellidentity { get; set; }
+        public string other_party_service_provider_id { get; set; }
+        public string deviation_keys { get; set; }
+        public Nullable<bool> ff_flag { get; set; }
+        public string internalreferenceid { get; set; }
+        public Nullable<decimal> usedcountervaluesamount { get; set; }
+        public Nullable<int> CallZone { get; set; }
+    }
+    public class GetDataUsage_Result
+    {
+        public int ID { get; set; }
+        public Nullable<int> calltype { get; set; }
+        public Nullable<System.DateTime> timestamp { get; set; }
+        public Nullable<System.DateTime> localtimestamp { get; set; }
+        public string timezoneid { get; set; }
+        public string ano { get; set; }
+        public string imsi { get; set; }
+        public Nullable<int> serviceid { get; set; }
+        public Nullable<int> duration { get; set; }
+        public Nullable<long> usedquota { get; set; }
+        public Nullable<int> quotaunit { get; set; }
+        public Nullable<decimal> amount { get; set; }
+        public string currency { get; set; }
+        public string orig_zone { get; set; }
+        public string tariff { get; set; }
+        public string sgsnaddress { get; set; }
+        public Nullable<int> mobilecountrycode { get; set; }
+        public Nullable<int> mobilenetworkcode { get; set; }
+        public Nullable<int> locationareacode { get; set; }
+        public Nullable<int> cellidentity { get; set; }
+        public string deviation_keys { get; set; }
+        public string additional_info { get; set; }
+        public string additionalinfo2 { get; set; }
+        public string additionalinfo3 { get; set; }
+        public string internalreferenceid { get; set; }
+        public Nullable<int> CallZone { get; set; }
+    }
+    public class GetRoamingDataUsage_Result
+    {
+        public int ID { get; set; }
+        public Nullable<int> calltype { get; set; }
+        public Nullable<System.DateTime> timestamp { get; set; }
+        public Nullable<System.DateTime> localtimestamp { get; set; }
+        public string timezoneid { get; set; }
+        public string ano { get; set; }
+        public string imsi { get; set; }
+        public Nullable<int> serviceid { get; set; }
+        public Nullable<int> duration { get; set; }
+        public Nullable<long> usedquota { get; set; }
+        public Nullable<int> quotaunit { get; set; }
+        public Nullable<decimal> amount { get; set; }
+        public string currency { get; set; }
+        public string orig_zone { get; set; }
+        public string tariff { get; set; }
+        public string sgsnaddress { get; set; }
+        public Nullable<int> mobilecountrycode { get; set; }
+        public Nullable<int> mobilenetworkcode { get; set; }
+        public Nullable<int> locationareacode { get; set; }
+        public Nullable<int> cellidentity { get; set; }
+        public string deviation_keys { get; set; }
+        public string additional_info { get; set; }
+        public string additionalinfo2 { get; set; }
+        public string additionalinfo3 { get; set; }
+        public string internalreferenceid { get; set; }
+        public Nullable<int> CallZone { get; set; }
+    }
+    public class GetRoamingSMS_Result
+    {
+        public int ID { get; set; }
+        public Nullable<int> calltype { get; set; }
+        public Nullable<System.DateTime> timestamp { get; set; }
+        public Nullable<System.DateTime> localtimestamp { get; set; }
+        public string timezoneid { get; set; }
+        public string ano { get; set; }
+        public string bno { get; set; }
+        public string imsi { get; set; }
+        public Nullable<decimal> amount { get; set; }
+        public string currency { get; set; }
+        public string orig_zone { get; set; }
+        public string term_zone { get; set; }
+        public string tariff { get; set; }
+        public string location { get; set; }
+        public string other_party_service_provider_id { get; set; }
+        public string deviation_keys { get; set; }
+        public Nullable<bool> ff_flag { get; set; }
+        public string internalreferenceid { get; set; }
+        public Nullable<decimal> usedcountervaluesamount { get; set; }
+        public Nullable<int> CallZone { get; set; }
+    }
+    public class GetInternationalSMS_Result
+    {
+        public int ID { get; set; }
+        public Nullable<int> calltype { get; set; }
+        public Nullable<System.DateTime> timestamp { get; set; }
+        public Nullable<System.DateTime> localtimestamp { get; set; }
+        public string timezoneid { get; set; }
+        public string ano { get; set; }
+        public string bno { get; set; }
+        public string imsi { get; set; }
+        public Nullable<decimal> amount { get; set; }
+        public string currency { get; set; }
+        public string orig_zone { get; set; }
+        public string term_zone { get; set; }
+        public string tariff { get; set; }
+        public string location { get; set; }
+        public string other_party_service_provider_id { get; set; }
+        public string deviation_keys { get; set; }
+        public Nullable<bool> ff_flag { get; set; }
+        public string internalreferenceid { get; set; }
+        public Nullable<decimal> usedcountervaluesamount { get; set; }
+        public Nullable<int> CallZone { get; set; }
+    }
+    public class GetNationalSMS_Result
+    {
+        public int ID { get; set; }
+        public Nullable<int> calltype { get; set; }
+        public Nullable<System.DateTime> timestamp { get; set; }
+        public Nullable<System.DateTime> localtimestamp { get; set; }
+        public string timezoneid { get; set; }
+        public string ano { get; set; }
+        public string bno { get; set; }
+        public string imsi { get; set; }
+        public Nullable<decimal> amount { get; set; }
+        public string currency { get; set; }
+        public string orig_zone { get; set; }
+        public string term_zone { get; set; }
+        public string tariff { get; set; }
+        public string location { get; set; }
+        public string other_party_service_provider_id { get; set; }
+        public string deviation_keys { get; set; }
+        public Nullable<bool> ff_flag { get; set; }
+        public string internalreferenceid { get; set; }
+        public Nullable<decimal> usedcountervaluesamount { get; set; }
+        public Nullable<int> CallZone { get; set; }
+    }
+    public class GetRoamOutCalls_Result
+    {
+        public int ID { get; set; }
+        public Nullable<int> calltype { get; set; }
+        public Nullable<System.DateTime> timestamp { get; set; }
+        public Nullable<System.DateTime> localtimestamp { get; set; }
+        public string timezoneid { get; set; }
+        public string ano { get; set; }
+        public string bno { get; set; }
+        public string cno { get; set; }
+        public string imsi { get; set; }
+        public Nullable<int> duration { get; set; }
+        public Nullable<decimal> amount { get; set; }
+        public string currency { get; set; }
+        public string orig_zone { get; set; }
+        public string term_zone { get; set; }
+        public string tariff { get; set; }
+        public Nullable<int> disconnectreason { get; set; }
+        public string location { get; set; }
+        public Nullable<int> mobilecountrycode { get; set; }
+        public Nullable<int> mobilenetworkcode { get; set; }
+        public Nullable<int> locationareacode { get; set; }
+        public Nullable<int> cellidentity { get; set; }
+        public string other_party_service_provider_id { get; set; }
+        public string deviation_keys { get; set; }
+        public Nullable<bool> ff_flag { get; set; }
+        public string internalreferenceid { get; set; }
+        public Nullable<decimal> usedcountervaluesamount { get; set; }
+        public Nullable<int> CallZone { get; set; }
+    }
+    public class GetRoamInCalls_Result
+    {
+        public int ID { get; set; }
+        public Nullable<int> calltype { get; set; }
+        public Nullable<System.DateTime> timestamp { get; set; }
+        public Nullable<System.DateTime> localtimestamp { get; set; }
+        public string timezoneid { get; set; }
+        public string ano { get; set; }
+        public string bno { get; set; }
+        public string cno { get; set; }
+        public string imsi { get; set; }
+        public Nullable<int> duration { get; set; }
+        public Nullable<decimal> amount { get; set; }
+        public string currency { get; set; }
+        public string orig_zone { get; set; }
+        public string term_zone { get; set; }
+        public string tariff { get; set; }
+        public Nullable<int> disconnectreason { get; set; }
+        public string location { get; set; }
+        public Nullable<int> mobilecountrycode { get; set; }
+        public Nullable<int> mobilenetworkcode { get; set; }
+        public Nullable<int> locationareacode { get; set; }
+        public Nullable<int> cellidentity { get; set; }
+        public string other_party_service_provider_id { get; set; }
+        public string deviation_keys { get; set; }
+        public Nullable<bool> ff_flag { get; set; }
+        public string internalreferenceid { get; set; }
+        public Nullable<decimal> usedcountervaluesamount { get; set; }
+        public Nullable<int> CallZone { get; set; }
+    }
+    public class GetInternationalCalls_Result
+    {
+        public int ID { get; set; }
+        public Nullable<int> calltype { get; set; }
+        public Nullable<System.DateTime> timestamp { get; set; }
+        public Nullable<System.DateTime> localtimestamp { get; set; }
+        public string timezoneid { get; set; }
+        public string ano { get; set; }
+        public string bno { get; set; }
+        public string cno { get; set; }
+        public string imsi { get; set; }
+        public Nullable<int> duration { get; set; }
+        public Nullable<decimal> amount { get; set; }
+        public string currency { get; set; }
+        public string orig_zone { get; set; }
+        public string term_zone { get; set; }
+        public string tariff { get; set; }
+        public Nullable<int> disconnectreason { get; set; }
+        public string location { get; set; }
+        public Nullable<int> mobilecountrycode { get; set; }
+        public Nullable<int> mobilenetworkcode { get; set; }
+        public Nullable<int> locationareacode { get; set; }
+        public Nullable<int> cellidentity { get; set; }
+        public string other_party_service_provider_id { get; set; }
+        public string deviation_keys { get; set; }
+        public Nullable<bool> ff_flag { get; set; }
+        public string internalreferenceid { get; set; }
+        public Nullable<decimal> usedcountervaluesamount { get; set; }
+        public Nullable<int> CallZone { get; set; }
+    }
     [Serializable]
     [DataContract]
     public class CustomerAge : ReturnResponse

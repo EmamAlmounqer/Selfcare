@@ -81,7 +81,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             //    responseCode = responseCode;
             //    return Results;
             //}
-
+            
             bool SupportRecurringPayment = false;
             int regId = Convert.ToInt32(regid);
             string userIp = (string)HttpClientContext.Get("UserIP")/*HttpContext.Current.Items["UserIP"].ToString()*/;
@@ -5097,6 +5097,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     ifUserHadServicePaymentId.ServicePaymentId = null;
                                     ifUserHadServicePaymentId.IsPlanPaid = false;
                                     Payment.PaymentStatus = (int)Core.Utilites.PaymentStatus.Void;
+                                    var cardTRemove = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive).ToList();
+                                    if(cardTRemove.Count>0)
+                                    db.UserCreditCard.RemoveRange(cardTRemove);
+
                                     db.SaveChanges();
                                 }
                                 else
@@ -5149,6 +5153,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 ifUserHadServicePaymentId.ServicePaymentId = null;
                                 ifUserHadServicePaymentId.IsPlanPaid = false;
                                 Payment.PaymentStatus = (int)Core.Utilites.PaymentStatus.Void;
+                                var cardTRemove = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive).ToList();
+                                if (cardTRemove.Count > 0)
+                                    db.UserCreditCard.RemoveRange(cardTRemove);
                                 db.SaveChanges();
                             }
                             else
@@ -5229,13 +5236,30 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             }
                             UserCommitNumber.ReservationStatus = (int)ReservationType.cancel;
                             UserCommitNumber.CancelReservationTime = DateTime.Now;
+                            UserCommitNumber.ServicePaymentId = null;
                             if (UserCommitNumber.IsMNP)
                             {
                                 UserCommitNumber.MNPStatusID = (int)eMNPStatus.Cancel;
                                 UserCommitNumber.IsHidden = true;
                             }
-
+                            UserRegistrationDetails.Email = "";
+                            if (UserRegistrationDetails.CustomerEligibililtyID != null)
+                            {
+                                db.CustomerEligibililty.RemoveRange(db.CustomerEligibililty.Where(x => x.ID == UserRegistrationDetails.CustomerEligibililtyID).AsEnumerable());
+                                UserRegistrationDetails.CustomerEligibililtyID = null;
+                            }
                             db.UserSelectedPlan.RemoveRange(db.UserSelectedPlan.Where(x => x.RegId == regId && x.BookedNumberId == UserCommitNumber.ID).AsEnumerable());
+                            db.ESimDetails.RemoveRange(db.ESimDetails.Where(x => x.RegID == regId && x.BookedNumberID == UserCommitNumber.ID).AsEnumerable());
+                            db.CustomerContactInfo.RemoveRange(db.CustomerContactInfo.Where(x => x.RegId == regId).AsEnumerable());
+                            db.CustomerFlowStatusFlags.RemoveRange(db.CustomerFlowStatusFlags.Where(x => x.RegId == regId).AsEnumerable());
+                            var absherDetails=db.AbsherDetails.Where(x => x.RegID == regId && x.IsValid == true).ToList();
+                            foreach(var item in absherDetails)
+                            {
+                                item.IsValid = false;
+                            }
+                            var cardTRemove = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive).ToList();
+                            if (cardTRemove.Count > 0)
+                                db.UserCreditCard.RemoveRange(cardTRemove);
                             db.SaveChanges();
 
                         }

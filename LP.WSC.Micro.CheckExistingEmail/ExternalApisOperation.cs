@@ -665,27 +665,6 @@ namespace LP.WSC.Micro.ExternalApis
             return booleanResultobj;
         }
 
-        //public UsageHistoryResponse GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate)
-        //{
-        //    UsageHistoryResponse UsageHistoryResponseobj = new UsageHistoryResponse();
-        //    ExternalApis ExternalApisObj = new ExternalApis();
-        //    UsageHistoryResponseobj.UsageHistory = ExternalApisObj.GetUsageHistorySummary(msisdn, fromDate, toDate);
-
-        //    UsageHistoryResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-
-        //    return UsageHistoryResponseobj;
-        //}
-
-        //public UsageHistoryResponse GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate)
-        //{
-        //    UsageHistoryResponse UsageHistoryResponseobj = new UsageHistoryResponse();
-        //    ExternalApis ExternalApisObj = new ExternalApis();
-        //    UsageHistoryResponseobj.UsageHistory = ExternalApisObj.GetUsageHistorySummaryForPayAsYouGo(msisdn, fromDate, toDate);
-
-        //    UsageHistoryResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-
-        //    return UsageHistoryResponseobj;
-        //}
 
 
         public PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate)
@@ -914,7 +893,6 @@ namespace LP.WSC.Micro.ExternalApis
 
                 using (WSCEntities db = new WSCEntities())
                 {
-
                     var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == 3 && p.BookingStatus == 1);
                     if (bookedNumber != null)
                     {
@@ -966,7 +944,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                         }
 
-                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", bookedNumber.BookedNumber);
+                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", MSISDN);
                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("Virgin-Brand", NotificationBrand);
                         return Result;
                     }

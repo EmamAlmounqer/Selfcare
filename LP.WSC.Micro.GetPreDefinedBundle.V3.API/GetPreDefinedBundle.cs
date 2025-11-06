@@ -960,7 +960,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                                                     PromotionCode = p.PromotionId + "_" + p.PluginCode,
                                                                     IsMetrics = false,
                                                                     CustomerPromotionDurationCurrentCycle=Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x=>x.Type== "CustomerPromotionDurationCurrentCycle")?.Value?? "0"),
-                                                                    RemainingCycleOfGetThirdFree = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0")
+                                                                    RemainingCycleOfGetThirdFree = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0"),
+                                                                   
+
                                                                 });
                                                             }
                                                         });

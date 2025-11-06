@@ -189,12 +189,13 @@ namespace LP.WSC.Micro.Ads.v2.API
                     {
                         if (ad.PromoNature == "MVIVACVM")
                         {
+                            int response = 0;
                             if (!IsEligibleForMviva)
                                 continue;
                             string APPlanguage = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
 
                             // Get mVivaOffers from third-party service
-                            var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage); // Implement this method to call the third-party service
+                            var mVivaOffersReponse = LP.WSC.Core.PelatroIntergration.PelatroWrapper.GetMvivaInAppOffers(MSISDN, "", APPlanguage,out response); // Implement this method to call the third-party service
                             if (mVivaOffersReponse == null)
                                 continue;
                             // 4. Process successful response

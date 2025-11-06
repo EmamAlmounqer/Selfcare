@@ -1,4 +1,4 @@
-﻿using Genesyslab.Processing;
+﻿
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using Mandrill.Utilities;
@@ -183,7 +183,7 @@ namespace LP.WSC.Core.PelatroIntergration
         public string MappPromotions(BonusItem source)
         {
             if (source == null) return "";
-       
+
             var target = new TargetJson
             {
                 ID = 0,

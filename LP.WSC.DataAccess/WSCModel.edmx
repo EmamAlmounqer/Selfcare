@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="VMWSCModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="VMWSCModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="AbsherCategory">
           <Key>
             <PropertyRef Name="ID" />
@@ -118,17 +118,6 @@ warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a prima
           <Property Name="ProcessName" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="IsActive" Type="bit" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.ActivationNumbers_BK' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="ActivationNumbers_BK">
-          <Key>
-            <PropertyRef Name="MSISDN" />
-            <PropertyRef Name="CRMCustomerID" />
-          </Key>
-          <Property Name="MSISDN" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="CRMCustomerID" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="NobillCustomerID" Type="varchar" MaxLength="50" />
-        </EntityType>
         <EntityType Name="AddOn">
           <Key>
             <PropertyRef Name="ID" />
@@ -237,21 +226,6 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="IsPositiveAction" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="AvailableEventsLookUps">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="promoId" Type="int" Nullable="false" />
-          <Property Name="plugincode" Type="varchar" MaxLength="50" />
-          <Property Name="Type" Type="varchar" MaxLength="10" />
-          <Property Name="EventName" Type="varchar" MaxLength="50" />
-          <Property Name="MediaType" Type="varchar" MaxLength="50" />
-          <Property Name="OrderId" Type="int" />
-          <Property Name="PositiveAction" Type="varchar" MaxLength="50" />
-          <Property Name="NegativeAction" Type="varchar" MaxLength="50" />
-          <Property Name="PromoNature" Type="varchar" MaxLength="50" />
-        </EntityType>
-        <EntityType Name="AvailableEventsLookUps_Preprod">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
@@ -594,18 +568,6 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="DestinationIdNumber" Type="nvarchar" MaxLength="50" />
           <Property Name="Status" Type="int" />
           <Property Name="CreationDate" Type="datetime" />
-        </EntityType>
-        <EntityType Name="CRM_LogTransaction">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="SarviceName" Type="nvarchar" MaxLength="50" />
-          <Property Name="MethodName" Type="nvarchar" MaxLength="50" />
-          <Property Name="CreationDate" Type="datetime" />
-          <Property Name="Request" Type="nvarchar(max)" />
-          <Property Name="Response" Type="nvarchar(max)" />
-          <Property Name="MSISDN" Type="nvarchar" MaxLength="50" />
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
         <EntityType Name="CustomerAdsConsumption">
           <Key>
@@ -1572,23 +1534,6 @@ warning 6013: The table/view 'VMWSC.dbo.NobillReservationExport' does not have a
           <Property Name="ChannelId" Type="int" Nullable="false" />
           <Property Name="level" Type="int" Nullable="false" />
         </EntityType>
-        <EntityType Name="NPSLogs">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="RegId" Type="int" />
-          <Property Name="Feedback" Type="nvarchar(max)" />
-          <Property Name="Email" Type="nvarchar" MaxLength="50" />
-          <Property Name="PhoneNumber" Type="nvarchar" MaxLength="50" />
-          <Property Name="ChannelId" Type="nvarchar" MaxLength="50" />
-          <Property Name="Journey" Type="nvarchar" MaxLength="100" />
-          <Property Name="URL" Type="nvarchar" MaxLength="250" />
-          <Property Name="Datetime" Type="datetime" />
-          <Property Name="Card" Type="nvarchar" MaxLength="100" />
-          <Property Name="UserIP" Type="nvarchar" MaxLength="100" />
-          <Property Name="Rating" Type="int" />
-        </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="NumberSwap">
@@ -1637,19 +1582,6 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="GroupName" Type="nvarchar" MaxLength="50" />
           <Property Name="IsAdvertising" Type="bit" />
           <Property Name="ProductCode" Type="nvarchar" MaxLength="50" />
-        </EntityType>
-        <EntityType Name="OffersDetail_preprod">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="PromotionId" Type="int" Nullable="false" />
-          <Property Name="PluginCode" Type="nvarchar" MaxLength="50" />
-          <Property Name="OfferType" Type="nvarchar" MaxLength="50" />
-          <Property Name="NavigationKey" Type="nvarchar" MaxLength="50" />
-          <Property Name="PreRequisite" Type="nvarchar" MaxLength="50" />
-          <Property Name="GroupName" Type="nvarchar" MaxLength="50" />
-          <Property Name="IsAdvertising" Type="bit" />
         </EntityType>
         <EntityType Name="OneTimeRechargeByCardLog">
           <Key>
@@ -1870,15 +1802,6 @@ warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a p
           <Property Name="ParamKey" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="ParamValue" Type="nvarchar(max)" />
         </EntityType>
-        <EntityType Name="ProAdsParams_Preprod">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="ProAdID" Type="int" Nullable="false" />
-          <Property Name="ParamKey" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="ParamValue" Type="nvarchar" MaxLength="100" />
-        </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="ProcessFulfuilments">
@@ -2011,20 +1934,6 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="PromoNature" Type="nvarchar" MaxLength="50" />
           <Property Name="PlanType" Type="nvarchar" MaxLength="50" />
         </EntityType>
-        <EntityType Name="PromotionalAds_Preprod">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="int" Nullable="false" />
-          <Property Name="Action" Type="nvarchar" MaxLength="20" Nullable="false" />
-          <Property Name="StartDate" Type="datetime" Nullable="false" />
-          <Property Name="EndDate" Type="datetime" Nullable="false" />
-          <Property Name="PromotionId" Type="int" />
-          <Property Name="PluginCode" Type="nvarchar" MaxLength="50" />
-          <Property Name="Brand" Type="nvarchar" MaxLength="50" />
-          <Property Name="PromoNature" Type="nvarchar" MaxLength="50" />
-          <Property Name="PlanType" Type="nvarchar" MaxLength="50" />
-        </EntityType>
         <EntityType Name="PromotionDenominations">
           <Key>
             <PropertyRef Name="id" />
@@ -2068,16 +1977,6 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="TypeDescription" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="Province">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="int" Nullable="false" />
-          <Property Name="ArabicDescription" Type="nvarchar" MaxLength="50" />
-          <Property Name="EnglishDescription" Type="nvarchar" MaxLength="50" />
-        </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.Province_BackUp' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="Province_BackUp">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
@@ -3910,54 +3809,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_NPSLogs_Registration1">
-          <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
-          <End Role="NPSLogs" Type="Self.NPSLogs" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Registration">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="NPSLogs">
-              <PropertyRef Name="RegId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_NPSLogs_SCChannels">
-          <End Role="SCChannels" Type="Self.SCChannels" Multiplicity="0..1" />
-          <End Role="NPSLogs" Type="Self.NPSLogs" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="SCChannels">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="NPSLogs">
-              <PropertyRef Name="ChannelId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_OneTimeRechargeByCardLog_RechargServicestatus">
-          <End Role="TransactionStatus" Type="Self.TransactionStatus" Multiplicity="0..1" />
-          <End Role="OneTimeRechargeByCardLog" Type="Self.OneTimeRechargeByCardLog" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TransactionStatus">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="OneTimeRechargeByCardLog">
-              <PropertyRef Name="Status" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_OneTimeRechargeByCardLog_ServicePayment">
-          <End Role="ServicePayment" Type="Self.ServicePayment" Multiplicity="0..1" />
-          <End Role="OneTimeRechargeByCardLog" Type="Self.OneTimeRechargeByCardLog" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ServicePayment">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="OneTimeRechargeByCardLog">
-              <PropertyRef Name="ServicePaymentId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_PACIRequests_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
           <End Role="PACIRequests" Type="Self.PACIRequests" Multiplicity="*" />
@@ -4054,18 +3905,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_PostPaidBillPayments_CRM_LogTransaction">
-          <End Role="CRM_LogTransaction" Type="Self.CRM_LogTransaction" Multiplicity="0..1" />
-          <End Role="PostPaidBillPayments" Type="Self.PostPaidBillPayments" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CRM_LogTransaction">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PostPaidBillPayments">
-              <PropertyRef Name="CRMLogId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_ProAdsParams_PromotionalAds">
           <End Role="PromotionalAds" Type="Self.PromotionalAds" Multiplicity="1" />
           <End Role="ProAdsParams" Type="Self.ProAdsParams" Multiplicity="*" />
@@ -4074,18 +3913,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="ProAdsParams">
-              <PropertyRef Name="ProAdID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_ProAdsParamsPreprod_PromotionalAdsPreprod">
-          <End Role="PromotionalAds_Preprod" Type="Self.PromotionalAds_Preprod" Multiplicity="1" />
-          <End Role="ProAdsParams_Preprod" Type="Self.ProAdsParams_Preprod" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromotionalAds_Preprod">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="ProAdsParams_Preprod">
               <PropertyRef Name="ProAdID" />
             </Dependent>
           </ReferentialConstraint>
@@ -4474,18 +4301,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_SubscribeBillingTransaction_CRM_LogTransaction">
-          <End Role="CRM_LogTransaction" Type="Self.CRM_LogTransaction" Multiplicity="0..1" />
-          <End Role="SubscribeBillingTransaction" Type="Self.SubscribeBillingTransaction" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CRM_LogTransaction">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="SubscribeBillingTransaction">
-              <PropertyRef Name="CRMLogId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_tblLookUps_tblLookUps">
           <End Role="LookUpsTypes" Type="Self.LookUpsTypes" Multiplicity="1" />
           <End Role="LookUps" Type="Self.LookUps" Multiplicity="*" />
@@ -4843,7 +4658,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySet Name="AuditLog" EntityType="Self.AuditLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AvailableEventParams" EntityType="Self.AvailableEventParams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AvailableEventsLookUps" EntityType="Self.AvailableEventsLookUps" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="AvailableEventsLookUps_Preprod" EntityType="Self.AvailableEventsLookUps_Preprod" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BlockingInfo" EntityType="Self.BlockingInfo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Booked_Numbers" EntityType="Self.Booked_Numbers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BookingStatus" EntityType="Self.BookingStatus" Schema="dbo" store:Type="Tables" />
@@ -4870,7 +4684,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySet Name="CourierWorkingTime" EntityType="Self.CourierWorkingTime" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CreditCardRegistration" EntityType="Self.CreditCardRegistration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CreditTransferLog" EntityType="Self.CreditTransferLog" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="CRM_LogTransaction" EntityType="Self.CRM_LogTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerAdsConsumption" EntityType="Self.CustomerAdsConsumption" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerAgeRange" EntityType="Self.CustomerAgeRange" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerContactInfo" EntityType="Self.CustomerContactInfo" Schema="dbo" store:Type="Tables" />
@@ -4951,9 +4764,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySet Name="Notifications" EntityType="Self.Notifications" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NotificationTypes" EntityType="Self.NotificationTypes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NotificationTypesChannels" EntityType="Self.NotificationTypesChannels" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="NPSLogs" EntityType="Self.NPSLogs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OffersDetail" EntityType="Self.OffersDetail" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="OffersDetail_preprod" EntityType="Self.OffersDetail_preprod" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OneTimeRechargeByCardLog" EntityType="Self.OneTimeRechargeByCardLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OperationType" EntityType="Self.OperationType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OTP" EntityType="Self.OTP" Schema="dbo" store:Type="Tables" />
@@ -4972,7 +4783,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySet Name="PostpaidPricePlans" EntityType="Self.PostpaidPricePlans" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Preference" EntityType="Self.Preference" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ProAdsParams" EntityType="Self.ProAdsParams" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="ProAdsParams_Preprod" EntityType="Self.ProAdsParams_Preprod" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ProductSelling" EntityType="Self.ProductSelling" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ProductSellingException" EntityType="Self.ProductSellingException" Schema="dbo" store:Type="Tables" />
@@ -4983,7 +4793,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySet Name="PromoForLater" EntityType="Self.PromoForLater" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoStatus" EntityType="Self.PromoStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromotionalAds" EntityType="Self.PromotionalAds" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="PromotionalAds_Preprod" EntityType="Self.PromotionalAds_Preprod" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromotionDenominations" EntityType="Self.PromotionDenominations" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromotionHistory" EntityType="Self.PromotionHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromotionType" EntityType="Self.PromotionType" Schema="dbo" store:Type="Tables" />
@@ -5071,13 +4880,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
     [AccessTypeOptions].[AccessOptionID] AS [AccessOptionID]
     FROM [dbo].[AccessTypeOptions] AS [AccessTypeOptions]</DefiningQuery>
           </EntitySet>
-          <EntitySet Name="ActivationNumbers_BK" EntityType="Self.ActivationNumbers_BK" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [ActivationNumbers_BK].[MSISDN] AS [MSISDN], 
-    [ActivationNumbers_BK].[CRMCustomerID] AS [CRMCustomerID], 
-    [ActivationNumbers_BK].[NobillCustomerID] AS [NobillCustomerID]
-    FROM [dbo].[ActivationNumbers_BK] AS [ActivationNumbers_BK]</DefiningQuery>
-          </EntitySet>
           <EntitySet Name="AuditLogBackUp" EntityType="Self.AuditLogBackUp" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [AuditLogBackUp].[Id] AS [Id], 
@@ -5163,13 +4965,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
     [ProcessFulfuilments].[ID] AS [ID], 
     [ProcessFulfuilments].[Key] AS [Key]
     FROM [dbo].[ProcessFulfuilments] AS [ProcessFulfuilments]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="Province_BackUp" EntityType="Self.Province_BackUp" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [Province_BackUp].[Id] AS [Id], 
-    [Province_BackUp].[ArabicDescription] AS [ArabicDescription], 
-    [Province_BackUp].[EnglishDescription] AS [EnglishDescription]
-    FROM [dbo].[Province_BackUp] AS [Province_BackUp]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="RegLogDetails" EntityType="Self.RegLogDetails" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -5478,22 +5273,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="NotificationTypes" EntitySet="NotificationTypes" />
             <End Role="NotificationTypesChannels" EntitySet="NotificationTypesChannels" />
           </AssociationSet>
-          <AssociationSet Name="FK_NPSLogs_Registration1" Association="Self.FK_NPSLogs_Registration1">
-            <End Role="Registration" EntitySet="Registration" />
-            <End Role="NPSLogs" EntitySet="NPSLogs" />
-          </AssociationSet>
-          <AssociationSet Name="FK_NPSLogs_SCChannels" Association="Self.FK_NPSLogs_SCChannels">
-            <End Role="SCChannels" EntitySet="SCChannels" />
-            <End Role="NPSLogs" EntitySet="NPSLogs" />
-          </AssociationSet>
-          <AssociationSet Name="FK_OneTimeRechargeByCardLog_RechargServicestatus" Association="Self.FK_OneTimeRechargeByCardLog_RechargServicestatus">
-            <End Role="TransactionStatus" EntitySet="TransactionStatus" />
-            <End Role="OneTimeRechargeByCardLog" EntitySet="OneTimeRechargeByCardLog" />
-          </AssociationSet>
-          <AssociationSet Name="FK_OneTimeRechargeByCardLog_ServicePayment" Association="Self.FK_OneTimeRechargeByCardLog_ServicePayment">
-            <End Role="ServicePayment" EntitySet="ServicePayment" />
-            <End Role="OneTimeRechargeByCardLog" EntitySet="OneTimeRechargeByCardLog" />
-          </AssociationSet>
           <AssociationSet Name="FK_PACIRequests_Registration" Association="Self.FK_PACIRequests_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="PACIRequests" EntitySet="PACIRequests" />
@@ -5526,17 +5305,9 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="Registration" EntitySet="Registration" />
             <End Role="PlanTransactionHistory" EntitySet="PlanTransactionHistory" />
           </AssociationSet>
-          <AssociationSet Name="FK_PostPaidBillPayments_CRM_LogTransaction" Association="Self.FK_PostPaidBillPayments_CRM_LogTransaction">
-            <End Role="CRM_LogTransaction" EntitySet="CRM_LogTransaction" />
-            <End Role="PostPaidBillPayments" EntitySet="PostPaidBillPayments" />
-          </AssociationSet>
           <AssociationSet Name="FK_ProAdsParams_PromotionalAds" Association="Self.FK_ProAdsParams_PromotionalAds">
             <End Role="PromotionalAds" EntitySet="PromotionalAds" />
             <End Role="ProAdsParams" EntitySet="ProAdsParams" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ProAdsParamsPreprod_PromotionalAdsPreprod" Association="Self.FK_ProAdsParamsPreprod_PromotionalAdsPreprod">
-            <End Role="PromotionalAds_Preprod" EntitySet="PromotionalAds_Preprod" />
-            <End Role="ProAdsParams_Preprod" EntitySet="ProAdsParams_Preprod" />
           </AssociationSet>
           <AssociationSet Name="FK_ProductSelling_Product" Association="Self.FK_ProductSelling_Product">
             <End Role="Product" EntitySet="Product" />
@@ -5666,10 +5437,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="Registration" EntitySet="Registration" />
             <End Role="SubscribeBilling" EntitySet="SubscribeBilling" />
           </AssociationSet>
-          <AssociationSet Name="FK_SubscribeBillingTransaction_CRM_LogTransaction" Association="Self.FK_SubscribeBillingTransaction_CRM_LogTransaction">
-            <End Role="CRM_LogTransaction" EntitySet="CRM_LogTransaction" />
-            <End Role="SubscribeBillingTransaction" EntitySet="SubscribeBillingTransaction" />
-          </AssociationSet>
           <AssociationSet Name="FK_tblLookUps_tblLookUps" Association="Self.FK_tblLookUps_tblLookUps">
             <End Role="LookUpsTypes" EntitySet="LookUpsTypes" />
             <End Role="LookUps" EntitySet="LookUps" />
@@ -5783,7 +5550,8 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="WSCSessionData" EntitySet="WSCSessionData" />
           </AssociationSet>
         </EntityContainer>
-      </Schema></edmx:StorageModels>
+      </Schema>
+    </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="VMWSCModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -6007,21 +5775,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="NegativeAction" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="PromoNature" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="AvailableEventParams" Relationship="Self.FK_AvailableEventParams_AvailableEventsLookUps" FromRole="AvailableEventsLookUps" ToRole="AvailableEventParams" />
-        </EntityType>
-        <EntityType Name="AvailableEventsLookUps_Preprod">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="promoId" Type="Int32" Nullable="false" />
-          <Property Name="plugincode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Type" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
-          <Property Name="EventName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="MediaType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="OrderId" Type="Int32" />
-          <Property Name="PositiveAction" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="NegativeAction" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="PromoNature" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="BlockingInfo">
           <Key>
@@ -6264,6 +6017,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           </Key>
           <Property Name="RegId" Type="Int32" Nullable="false" />
           <Property Name="CountOfRetry" Type="Int32" />
+          <Property Name="RetryDate" Type="DateTime" Precision="7" />
           <NavigationProperty Name="CNCounterOfRetry1" Relationship="Self.FK_CNCounterOfRetry_CNCounterOfRetry" FromRole="CNCounterOfRetry" ToRole="CNCounterOfRetry1" />
           <NavigationProperty Name="CNCounterOfRetry2" Relationship="Self.FK_CNCounterOfRetry_CNCounterOfRetry" FromRole="CNCounterOfRetry1" ToRole="CNCounterOfRetry" />
           <NavigationProperty Name="ContactNumberValidation" Relationship="Self.FK_ContactNumberValidation_CNCounterOfRetry" FromRole="CNCounterOfRetry" ToRole="ContactNumberValidation" />
@@ -6664,6 +6418,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="PackageName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="AmountToCollect" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="IsSimAttached" Type="Boolean" />
+          <Property Name="AddressDetails" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Booked_Numbers" Relationship="Self.FK_DeliveryRequest_Booked_Numbers" FromRole="DeliveryRequest" ToRole="Booked_Numbers" />
           <NavigationProperty Name="DeliveryRequest1" Relationship="Self.FK_DeliveryRequest_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryRequest1" />
           <NavigationProperty Name="DeliveryRequest2" Relationship="Self.FK_DeliveryRequest_DeliveryRequest" FromRole="DeliveryRequest1" ToRole="DeliveryRequest" />
@@ -6671,7 +6426,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <NavigationProperty Name="ServicePayment" Relationship="Self.FK_DeliveryRequest_ServicePayment" FromRole="DeliveryRequest" ToRole="ServicePayment" />
           <NavigationProperty Name="DeliveryRequestTracking" Relationship="Self.FK_DeliveryRequestTracking_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryRequestTracking" />
           <NavigationProperty Name="DeliveryTrackingStatus" Relationship="Self.FK_DeliveryTrackingStatus_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryTrackingStatus" />
-          <Property Name="AddressDetails" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="DeliveryRequestStatus">
           <Key>
@@ -7259,21 +7013,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="RegPin" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="ExpiryDate" Type="DateTime" Precision="3" />
         </EntityType>
-        <EntityType Name="Najd_SMS_List">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Language" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Vanity_level" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Province" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Full_name" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="Customer_email_address" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="Customer_phone_number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Booked_number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="activation_code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Expiry" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="Nationality">
           <Key>
             <PropertyRef Name="Id" />
@@ -7387,19 +7126,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="IsAdvertising" Type="Boolean" />
           <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="OffersDetail_preprod">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="PromotionId" Type="Int32" Nullable="false" />
-          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="OfferType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="NavigationKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PreRequisite" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="IsAdvertising" Type="Boolean" />
         </EntityType>
         <EntityType Name="OneTimeRechargeByCardLog">
           <Key>
@@ -7554,6 +7280,24 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="PaymentTransactions" Relationship="Self.FK_PaymentTransactions_PaymentTypes" FromRole="PaymentTypes" ToRole="PaymentTransactions" />
         </EntityType>
+        <EntityType Name="PlanBannersConfiguration">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UId" Type="Int32" Nullable="false" />
+          <Property Name="CTA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Extras" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="PlanFiltersConfiguration">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductCode" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Validity" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="RangeBars" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
         <EntityType Name="PlanTransactionHistory">
           <Key>
             <PropertyRef Name="ID" />
@@ -7618,16 +7362,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="ParamKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="ParamValue" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="PromotionalAds" Relationship="Self.FK_ProAdsParams_PromotionalAds" FromRole="ProAdsParams" ToRole="PromotionalAds" />
-        </EntityType>
-        <EntityType Name="ProAdsParams_Preprod">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="ProAdID" Type="Int32" Nullable="false" />
-          <Property Name="ParamKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="ParamValue" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="PromotionalAds_Preprod" Relationship="Self.FK_ProAdsParamsPreprod_PromotionalAdsPreprod" FromRole="ProAdsParams_Preprod" ToRole="PromotionalAds_Preprod" />
         </EntityType>
         <EntityType Name="Product">
           <Key>
@@ -7763,21 +7497,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="PlanType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="CustomerAdsConsumption" Relationship="Self.FK_CustomerAdsConsumption_PromotionalAds1" FromRole="PromotionalAds" ToRole="CustomerAdsConsumption" />
           <NavigationProperty Name="ProAdsParams" Relationship="Self.FK_ProAdsParams_PromotionalAds" FromRole="PromotionalAds" ToRole="ProAdsParams" />
-        </EntityType>
-        <EntityType Name="PromotionalAds_Preprod">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" />
-          <Property Name="Action" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="PromotionId" Type="Int32" />
-          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PromoNature" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PlanType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="ProAdsParams_Preprod" Relationship="Self.FK_ProAdsParamsPreprod_PromotionalAdsPreprod" FromRole="PromotionalAds_Preprod" ToRole="ProAdsParams_Preprod" />
         </EntityType>
         <EntityType Name="PromotionDenominations">
           <Key>
@@ -8891,15 +8610,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="SessionID" Type="Int32" Nullable="false" />
           <NavigationProperty Name="WSCSession" Relationship="Self.FK_WSCSessionData_WSCSessionData2" FromRole="WSCSessionData" ToRole="WSCSession" />
         </EntityType>
-        <EntityType Name="ActivationNumbers_BK">
-          <Key>
-            <PropertyRef Name="MSISDN" />
-            <PropertyRef Name="CRMCustomerID" />
-          </Key>
-          <Property Name="MSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="CRMCustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="NobillCustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="AuditLogBackUp">
           <Key>
             <PropertyRef Name="Id" />
@@ -9015,14 +8725,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="Key" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
-        </EntityType>
-        <EntityType Name="Province_BackUp">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" />
-          <Property Name="ArabicDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="EnglishDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="RegLogDetails">
           <Key>
@@ -10237,18 +9939,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_ProAdsParamsPreprod_PromotionalAdsPreprod">
-          <End Role="PromotionalAds_Preprod" Type="Self.PromotionalAds_Preprod" Multiplicity="1" />
-          <End Role="ProAdsParams_Preprod" Type="Self.ProAdsParams_Preprod" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromotionalAds_Preprod">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="ProAdsParams_Preprod">
-              <PropertyRef Name="ProAdID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_ProductSelling_Product">
           <End Role="Product" Type="Self.Product" Multiplicity="1" />
           <End Role="ProductSelling" Type="Self.ProductSelling" Multiplicity="*" />
@@ -10806,7 +10496,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySet Name="AuditLog" EntityType="Self.AuditLog" />
           <EntitySet Name="AvailableEventParams" EntityType="Self.AvailableEventParams" />
           <EntitySet Name="AvailableEventsLookUps" EntityType="Self.AvailableEventsLookUps" />
-          <EntitySet Name="AvailableEventsLookUps_Preprod" EntityType="Self.AvailableEventsLookUps_Preprod" />
           <EntitySet Name="BlockingInfo" EntityType="Self.BlockingInfo" />
           <EntitySet Name="Booked_Numbers" EntityType="Self.Booked_Numbers" />
           <EntitySet Name="BookingStatus" EntityType="Self.BookingStatus" />
@@ -10915,7 +10604,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySet Name="NotificationTypesChannels" EntityType="Self.NotificationTypesChannels" />
           <EntitySet Name="NPSLogs" EntityType="Self.NPSLogs" />
           <EntitySet Name="OffersDetail" EntityType="Self.OffersDetail" />
-          <EntitySet Name="OffersDetail_preprod" EntityType="Self.OffersDetail_preprod" />
           <EntitySet Name="OneTimeRechargeByCardLog" EntityType="Self.OneTimeRechargeByCardLog" />
           <EntitySet Name="OperationType" EntityType="Self.OperationType" />
           <EntitySet Name="OTP" EntityType="Self.OTP" />
@@ -10926,13 +10614,14 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySet Name="PaymentTransactions" EntityType="Self.PaymentTransactions" />
           <EntitySet Name="PaymentTransactionsHistory" EntityType="Self.PaymentTransactionsHistory" />
           <EntitySet Name="PaymentTypes" EntityType="Self.PaymentTypes" />
+          <EntitySet Name="PlanBannersConfiguration" EntityType="Self.PlanBannersConfiguration" />
+          <EntitySet Name="PlanFiltersConfiguration" EntityType="Self.PlanFiltersConfiguration" />
           <EntitySet Name="PlanTransactionHistory" EntityType="Self.PlanTransactionHistory" />
           <EntitySet Name="PlanType" EntityType="Self.PlanType" />
           <EntitySet Name="PostPaidBillPayments" EntityType="Self.PostPaidBillPayments" />
           <EntitySet Name="PostpaidPricePlans" EntityType="Self.PostpaidPricePlans" />
           <EntitySet Name="Preference" EntityType="Self.Preference" />
           <EntitySet Name="ProAdsParams" EntityType="Self.ProAdsParams" />
-          <EntitySet Name="ProAdsParams_Preprod" EntityType="Self.ProAdsParams_Preprod" />
           <EntitySet Name="Product" EntityType="Self.Product" />
           <EntitySet Name="ProductSelling" EntityType="Self.ProductSelling" />
           <EntitySet Name="ProductSellingException" EntityType="Self.ProductSellingException" />
@@ -10943,7 +10632,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySet Name="PromoForLater" EntityType="Self.PromoForLater" />
           <EntitySet Name="PromoStatus" EntityType="Self.PromoStatus" />
           <EntitySet Name="PromotionalAds" EntityType="Self.PromotionalAds" />
-          <EntitySet Name="PromotionalAds_Preprod" EntityType="Self.PromotionalAds_Preprod" />
           <EntitySet Name="PromotionDenominations" EntityType="Self.PromotionDenominations" />
           <EntitySet Name="PromotionHistory" EntityType="Self.PromotionHistory" />
           <EntitySet Name="PromotionType" EntityType="Self.PromotionType" />
@@ -11025,7 +10713,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySet Name="WSCAPIUsers" EntityType="Self.WSCAPIUsers" />
           <EntitySet Name="WSCSession" EntityType="Self.WSCSession" />
           <EntitySet Name="WSCSessionData" EntityType="Self.WSCSessionData" />
-          <EntitySet Name="ActivationNumbers_BK" EntityType="Self.ActivationNumbers_BK" />
           <EntitySet Name="AuditLogBackUp" EntityType="Self.AuditLogBackUp" />
           <EntitySet Name="connected" EntityType="Self.connected" />
           <EntitySet Name="Genders" EntityType="Self.Genders" />
@@ -11034,7 +10721,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySet Name="NobillRechargeConfiguration" EntityType="Self.NobillRechargeConfiguration" />
           <EntitySet Name="NumberSwap" EntityType="Self.NumberSwap" />
           <EntitySet Name="ProcessFulfuilments" EntityType="Self.ProcessFulfuilments" />
-          <EntitySet Name="Province_BackUp" EntityType="Self.Province_BackUp" />
           <EntitySet Name="RegLogDetails" EntityType="Self.RegLogDetails" />
           <EntitySet Name="SIMDeliveryOptionMapping" EntityType="Self.SIMDeliveryOptionMapping" />
           <AssociationSet Name="FK_AbsherDetails_AbsherCategory" Association="Self.FK_AbsherDetails_AbsherCategory">
@@ -11433,10 +11119,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="PromotionalAds" EntitySet="PromotionalAds" />
             <End Role="ProAdsParams" EntitySet="ProAdsParams" />
           </AssociationSet>
-          <AssociationSet Name="FK_ProAdsParamsPreprod_PromotionalAdsPreprod" Association="Self.FK_ProAdsParamsPreprod_PromotionalAdsPreprod">
-            <End Role="PromotionalAds_Preprod" EntitySet="PromotionalAds_Preprod" />
-            <End Role="ProAdsParams_Preprod" EntitySet="ProAdsParams_Preprod" />
-          </AssociationSet>
           <AssociationSet Name="FK_ProductSelling_Product" Association="Self.FK_ProductSelling_Product">
             <End Role="Product" EntitySet="Product" />
             <End Role="ProductSelling" EntitySet="ProductSelling" />
@@ -11621,27 +11303,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="AccessOption" EntitySet="AccessOption" />
             <End Role="AccessType" EntitySet="AccessType" />
           </AssociationSet>
-          <EntitySet Name="PlanFiltersConfiguration" EntityType="VMWSCModel.PlanFiltersConfiguration" />
-          <EntitySet Name="PlanBannersConfiguration" EntityType="VMWSCModel.PlanBannersConfiguration" />
         </EntityContainer>
-        <EntityType Name="PlanFiltersConfiguration">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="Validity" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="RangeBars" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="PlanBannersConfiguration">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="UId" Type="Int32" Nullable="false" />
-          <Property Name="CTA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="Extras" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -11854,22 +11516,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySetMapping Name="AvailableEventsLookUps">
             <EntityTypeMapping TypeName="VMWSCModel.AvailableEventsLookUps">
               <MappingFragment StoreEntitySet="AvailableEventsLookUps">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="promoId" ColumnName="promoId" />
-                <ScalarProperty Name="plugincode" ColumnName="plugincode" />
-                <ScalarProperty Name="Type" ColumnName="Type" />
-                <ScalarProperty Name="EventName" ColumnName="EventName" />
-                <ScalarProperty Name="MediaType" ColumnName="MediaType" />
-                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
-                <ScalarProperty Name="PositiveAction" ColumnName="PositiveAction" />
-                <ScalarProperty Name="NegativeAction" ColumnName="NegativeAction" />
-                <ScalarProperty Name="PromoNature" ColumnName="PromoNature" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="AvailableEventsLookUps_Preprod">
-            <EntityTypeMapping TypeName="VMWSCModel.AvailableEventsLookUps_Preprod">
-              <MappingFragment StoreEntitySet="AvailableEventsLookUps_Preprod">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="promoId" ColumnName="promoId" />
                 <ScalarProperty Name="plugincode" ColumnName="plugincode" />
@@ -12117,6 +11763,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
                 <ScalarProperty Name="RetryDate" ColumnName="RetryDate" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="CountOfRetry" ColumnName="CountOfRetry" />
+                <ScalarProperty Name="RetryDate" ColumnName="RetryDate" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -12476,7 +12123,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySetMapping Name="DeliveryRequest">
             <EntityTypeMapping TypeName="VMWSCModel.DeliveryRequest">
               <MappingFragment StoreEntitySet="DeliveryRequest">
-                <ScalarProperty Name="AddressDetails" ColumnName="AddressDetails" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="NumberBookingID" ColumnName="NumberBookingID" />
@@ -12519,6 +12165,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
                 <ScalarProperty Name="PackageName" ColumnName="PackageName" />
                 <ScalarProperty Name="AmountToCollect" ColumnName="AmountToCollect" />
                 <ScalarProperty Name="IsSimAttached" ColumnName="IsSimAttached" />
+                <ScalarProperty Name="AddressDetails" ColumnName="AddressDetails" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -13249,20 +12896,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OffersDetail_preprod">
-            <EntityTypeMapping TypeName="VMWSCModel.OffersDetail_preprod">
-              <MappingFragment StoreEntitySet="OffersDetail_preprod">
-                <ScalarProperty Name="Id" ColumnName="Id" />
-                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
-                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
-                <ScalarProperty Name="OfferType" ColumnName="OfferType" />
-                <ScalarProperty Name="NavigationKey" ColumnName="NavigationKey" />
-                <ScalarProperty Name="PreRequisite" ColumnName="PreRequisite" />
-                <ScalarProperty Name="GroupName" ColumnName="GroupName" />
-                <ScalarProperty Name="IsAdvertising" ColumnName="IsAdvertising" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OneTimeRechargeByCardLog">
             <EntityTypeMapping TypeName="VMWSCModel.OneTimeRechargeByCardLog">
               <MappingFragment StoreEntitySet="OneTimeRechargeByCardLog">
@@ -13408,6 +13041,26 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="PlanBannersConfiguration">
+            <EntityTypeMapping TypeName="VMWSCModel.PlanBannersConfiguration">
+              <MappingFragment StoreEntitySet="PlanBannersConfiguration">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="UId" ColumnName="UId" />
+                <ScalarProperty Name="CTA" ColumnName="CTA" />
+                <ScalarProperty Name="Extras" ColumnName="Extras" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PlanFiltersConfiguration">
+            <EntityTypeMapping TypeName="VMWSCModel.PlanFiltersConfiguration">
+              <MappingFragment StoreEntitySet="PlanFiltersConfiguration">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="Validity" ColumnName="Validity" />
+                <ScalarProperty Name="RangeBars" ColumnName="RangeBars" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="PlanTransactionHistory">
             <EntityTypeMapping TypeName="VMWSCModel.PlanTransactionHistory">
               <MappingFragment StoreEntitySet="PlanTransactionHistory">
@@ -13467,16 +13120,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySetMapping Name="ProAdsParams">
             <EntityTypeMapping TypeName="VMWSCModel.ProAdsParams">
               <MappingFragment StoreEntitySet="ProAdsParams">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="ProAdID" ColumnName="ProAdID" />
-                <ScalarProperty Name="ParamKey" ColumnName="ParamKey" />
-                <ScalarProperty Name="ParamValue" ColumnName="ParamValue" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="ProAdsParams_Preprod">
-            <EntityTypeMapping TypeName="VMWSCModel.ProAdsParams_Preprod">
-              <MappingFragment StoreEntitySet="ProAdsParams_Preprod">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="ProAdID" ColumnName="ProAdID" />
                 <ScalarProperty Name="ParamKey" ColumnName="ParamKey" />
@@ -13604,21 +13247,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySetMapping Name="PromotionalAds">
             <EntityTypeMapping TypeName="VMWSCModel.PromotionalAds">
               <MappingFragment StoreEntitySet="PromotionalAds">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="Action" ColumnName="Action" />
-                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
-                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
-                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
-                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
-                <ScalarProperty Name="Brand" ColumnName="Brand" />
-                <ScalarProperty Name="PromoNature" ColumnName="PromoNature" />
-                <ScalarProperty Name="PlanType" ColumnName="PlanType" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="PromotionalAds_Preprod">
-            <EntityTypeMapping TypeName="VMWSCModel.PromotionalAds_Preprod">
-              <MappingFragment StoreEntitySet="PromotionalAds_Preprod">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Action" ColumnName="Action" />
                 <ScalarProperty Name="StartDate" ColumnName="StartDate" />
@@ -14302,6 +13930,45 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="TygoConfigurations">
+            <EntityTypeMapping TypeName="WSCModel.TygoConfigurations">
+              <MappingFragment StoreEntitySet="TygoConfigurations">
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Key" ColumnName="Key" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TygoOrders">
+            <EntityTypeMapping TypeName="WSCModel.TygoOrders">
+              <MappingFragment StoreEntitySet="TygoOrders">
+                <ScalarProperty Name="RowVersion" ColumnName="RowVersion" />
+                <ScalarProperty Name="UpdatedAt" ColumnName="UpdatedAt" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="ActivationStatus" ColumnName="ActivationStatus" />
+                <ScalarProperty Name="NafathTransactionId" ColumnName="NafathTransactionId" />
+                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+                <ScalarProperty Name="PaymentEntityType" ColumnName="PaymentEntityType" />
+                <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+                <ScalarProperty Name="FeesJson" ColumnName="FeesJson" />
+                <ScalarProperty Name="ExpiresAt" ColumnName="ExpiresAt" />
+                <ScalarProperty Name="SimTypeId" ColumnName="SimTypeId" />
+                <ScalarProperty Name="PlanID" ColumnName="PlanID" />
+                <ScalarProperty Name="OrderStatus" ColumnName="OrderStatus" />
+                <ScalarProperty Name="OtpID" ColumnName="OtpID" />
+                <ScalarProperty Name="ESimDetailsID" ColumnName="ESimDetailsID" />
+                <ScalarProperty Name="ServicePaymentID" ColumnName="ServicePaymentID" />
+                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="TygoTransactionId" ColumnName="TygoTransactionId" />
+                <ScalarProperty Name="TygoCheckoutId" ColumnName="TygoCheckoutId" />
+                <ScalarProperty Name="TygoOrderId" ColumnName="TygoOrderId" />
+                <ScalarProperty Name="VirginCheckoutId" ColumnName="VirginCheckoutId" />
+                <ScalarProperty Name="VirginOrderId" ColumnName="VirginOrderId" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="UniqueNumber">
             <EntityTypeMapping TypeName="VMWSCModel.UniqueNumber">
               <MappingFragment StoreEntitySet="UniqueNumber">
@@ -14695,15 +14362,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="ActivationNumbers_BK">
-            <EntityTypeMapping TypeName="VMWSCModel.ActivationNumbers_BK">
-              <MappingFragment StoreEntitySet="ActivationNumbers_BK">
-                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
-                <ScalarProperty Name="CRMCustomerID" ColumnName="CRMCustomerID" />
-                <ScalarProperty Name="NobillCustomerID" ColumnName="NobillCustomerID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="AuditLogBackUp">
             <EntityTypeMapping TypeName="VMWSCModel.AuditLogBackUp">
               <MappingFragment StoreEntitySet="AuditLogBackUp">
@@ -14806,15 +14464,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Province_BackUp">
-            <EntityTypeMapping TypeName="VMWSCModel.Province_BackUp">
-              <MappingFragment StoreEntitySet="Province_BackUp">
-                <ScalarProperty Name="Id" ColumnName="Id" />
-                <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
-                <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="RegLogDetails">
             <EntityTypeMapping TypeName="VMWSCModel.RegLogDetails">
               <MappingFragment StoreEntitySet="RegLogDetails">
@@ -14854,26 +14503,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
               <ScalarProperty Name="ID" ColumnName="AccessTypeID" />
             </EndProperty>
           </AssociationSetMapping>
-          <EntitySetMapping Name="PlanFiltersConfiguration">
-            <EntityTypeMapping TypeName="VMWSCModel.PlanFiltersConfiguration">
-              <MappingFragment StoreEntitySet="PlanFiltersConfiguration">
-                <ScalarProperty Name="RangeBars" ColumnName="RangeBars" />
-                <ScalarProperty Name="Validity" ColumnName="Validity" />
-                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="PlanBannersConfiguration">
-            <EntityTypeMapping TypeName="VMWSCModel.PlanBannersConfiguration">
-              <MappingFragment StoreEntitySet="PlanBannersConfiguration">
-                <ScalarProperty Name="Extras" ColumnName="Extras" />
-                <ScalarProperty Name="CTA" ColumnName="CTA" />
-                <ScalarProperty Name="UId" ColumnName="UId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

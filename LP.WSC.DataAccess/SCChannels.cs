@@ -17,7 +17,6 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public SCChannels()
         {
-            this.NPSLogs = new HashSet<NPSLogs>();
             this.ScUsersAccessInfo = new HashSet<ScUsersAccessInfo>();
             this.WSCAPIUsers = new HashSet<WSCAPIUsers>();
         }
@@ -29,8 +28,6 @@ namespace LP.WSC.DataAccess
         public Nullable<int> LoginIDTimeOut { get; set; }
         public Nullable<int> MaxAllowedConcurrentSessions { get; set; }
     
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<NPSLogs> NPSLogs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ScUsersAccessInfo> ScUsersAccessInfo { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

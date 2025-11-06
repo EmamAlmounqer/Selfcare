@@ -262,5 +262,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         GetReservedNumberByCivilIDResponse GetReservedNumbersByCivilID(string CivilID);
+
+       
     }
 }

@@ -505,7 +505,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 //-------------------- modify from Qadri at 2025/06/29 for oman not needed
                                 //ModifyCustomerStatus(servicepayment.MSISDN);
                                 //-------------------- modify from Qadri at 2025/06/29 for oman not needed
-                                responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), Guid.NewGuid().ToString()/*orderID*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                                responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), /*Guid.NewGuid().ToString()/**/orderID, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                 if (responseCode == 0 || responseCode == 15)
                                 {
                                     if (UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.Success))

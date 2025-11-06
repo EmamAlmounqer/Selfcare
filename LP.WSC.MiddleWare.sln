@@ -25325,6 +25325,8 @@ Global
 		{37F68966-3527-4F58-864E-05C80A934232} = {EEB92C3A-197D-425F-8E29-47D97228601A}
 		{B4687BA9-0705-42F5-A27E-1E7F95006235} = {4AF9060B-C53A-4E4A-B236-146F62D93F1F}
 		{5B4EA68F-6511-49F6-9331-743A112379C8} = {B4687BA9-0705-42F5-A27E-1E7F95006235}
+		{D25B4182-036D-45F9-B48C-D82325C4251E} = {446DBA14-8156-4891-8183-48FE256C3C51}
+		{9DC9264C-8445-4275-BE01-99A2A24DBFFE} = {446DBA14-8156-4891-8183-48FE256C3C51}
 		{91C74687-9884-4FFB-B9CB-2C68C8438528} = {C0F5CF2A-6518-48AF-802F-AB80F4AD6935}
 		{D1CC6216-4AF6-47B3-862E-6035789EF3BF} = {91C74687-9884-4FFB-B9CB-2C68C8438528}
 		{EFD05C89-EBFD-47AF-BCE2-7B7D2972E14B} = {276102ED-691E-44A9-BA19-CD9C7890A597}
@@ -25336,8 +25338,8 @@ Global
 		{27077435-4293-466A-AEDF-26C05DE50D51} = {D7FDC4F5-2116-4B31-8E79-6D11DB0C8192}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35;packages\EnterpriseLibrary.Data.5.0.505.0\lib\NET35;packages\EnterpriseLibrary.Logging.5.0.505.1\lib\NET35;packages\EnterpriseLibrary.Validation.5.0.505.0\lib\NET35;packages\EnterpriseLibrary.Caching.5.0.505.0\lib\NET35
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Logging.6.0.1304.0\lib\NET45
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35;packages\EnterpriseLibrary.Data.5.0.505.0\lib\NET35;packages\EnterpriseLibrary.Logging.5.0.505.1\lib\NET35;packages\EnterpriseLibrary.Validation.5.0.505.0\lib\NET35;packages\EnterpriseLibrary.Caching.5.0.505.0\lib\NET35
 	EndGlobalSection
 EndGlobal

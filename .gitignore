@@ -208,9 +208,9 @@ FakesAssemblies/
 
 /LP.WSC.MiddleWare/LP.WSC.Core/Service References/POPlanServices
 /LP.WSC.Micro.CheckExistingEmail/Service References/SREServices
-/LP.WSC.DataAccess
 /LP.WSC.Micro.GetPlans.API.v6/GetPlans.cs
 /LP.WSC.Core/SessionsManagement/ParameterInspection.cs
 /LP.WSC.Micro.Promotion.API.v2/PromotionOperation.cs
-/LP.WSC.DataAccess/WSCModel.tt
-/LP.WSC.DataAccess/WSCModel.tt
+/LP.WSC.DataAccess/DWHStagingDataEntities.Designer.cs
+/LP.WSC.DataAccess/DWHStagingDataEntities.edmx
+/LP.WSC.DataAccess/DWHStagingDataEntities.edmx.diagram

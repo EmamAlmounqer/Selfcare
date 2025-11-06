@@ -18,7 +18,6 @@ namespace LP.WSC.DataAccess
         public TransactionStatus()
         {
             this.IncreaseCreditLimitByCardLog = new HashSet<IncreaseCreditLimitByCardLog>();
-            this.OneTimeRechargeByCardLog = new HashSet<OneTimeRechargeByCardLog>();
             this.PostPaidBillPayments = new HashSet<PostPaidBillPayments>();
             this.RecurrentTransaction = new HashSet<RecurrentTransaction>();
             this.SubscribeBillingTransaction = new HashSet<SubscribeBillingTransaction>();
@@ -30,8 +29,6 @@ namespace LP.WSC.DataAccess
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<IncreaseCreditLimitByCardLog> IncreaseCreditLimitByCardLog { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<OneTimeRechargeByCardLog> OneTimeRechargeByCardLog { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PostPaidBillPayments> PostPaidBillPayments { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
