@@ -16,7 +16,7 @@
     <AssemblyName>LP.WSC.Micro.Tygo.API.V1</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort>44360</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -179,6 +179,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Auditing\Audit.cs" />
     <Compile Include="BookingCodeGenerator.cs" />
+    <Compile Include="Controllers\TygoActivationController.cs" />
     <Compile Include="Controllers\TygoOrderController.cs" />
     <Compile Include="Controllers\TygoController.cs" />
     <Compile Include="Global.asax.cs">
@@ -186,6 +187,9 @@
     </Compile>
     <Compile Include="NumberManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TygoNafath.cs" />
+    <Compile Include="TygoNafathContract.cs" />
+    <Compile Include="TygoNafathOperation.cs" />
     <Compile Include="TygoNumbers.cs" />
     <Compile Include="TygoNumberOperation.cs" />
     <Compile Include="TygoOrder.cs" />
@@ -257,11 +261,11 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>False</UseIIS>
+          <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>52837</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:64090/</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.Tygo.API.V1</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

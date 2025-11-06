@@ -1,0 +1,42 @@
+﻿using LP.WSC.Core.SematiIntegration;
+
+namespace LP.WSC.Micro.Tygo.API.V1
+{
+    public class TygoNafath
+    {
+        private static readonly string _action = System.Configuration.ConfigurationManager.AppSettings["NafathLogin.Action"];
+        public bool NafathLogin(string nationality_id_number, string service, out int result, out string transID, out string random)
+        {
+            result = 0;
+
+            AuthorizationRequest request = new AuthorizationRequest() { id = nationality_id_number, action = _action, service = service };
+            var authReponse = SematiWrapper.Authorization(request);
+
+            transID = authReponse.transId;
+            random = authReponse.random;
+
+            if (string.IsNullOrEmpty(transID) && string.IsNullOrEmpty(random))
+            {
+                if (authReponse.status == "400-N100")
+                    result = 1;
+                else result = 2;
+            }
+            return true;
+        }
+
+        public bool CheckNafathRandomNumber(string nafathTransactionId, out int result, out string transID, out string status)
+        {
+            result = 0;
+
+            CheckStatusRequest request = new CheckStatusRequest() { transId = nafathTransactionId };
+            var statusResponse = SematiWrapper.CheckStatus(request);
+
+            transID = statusResponse.transId;
+            status = statusResponse.status;
+
+            return true;
+        }
+
+    }
+
+}

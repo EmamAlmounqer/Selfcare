@@ -383,5 +383,56 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             }
         }
         #endregion
+
+
+        [HttpPost]
+        [Route("CheckNafathRandomNumber")]
+        public IHttpActionResult CheckNafathRandomNumber(string nafathTransactionId)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "nafathTransactionId", nafathTransactionId } };
+
+            CheckNafathRandomNumberResponse returnParam = new CheckNafathRandomNumberResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (TygoNafathOperation opration = new TygoNafathOperation())
+                    {
+                        returnParam = opration.CheckNafathRandomNumber(nafathTransactionId);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "Tygo.CheckNafath");
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    return Content(HttpStatusCode.Unauthorized, faildresponse);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return Content(HttpStatusCode.OK, returnParam);
+
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                }
+
+            }
+        }
     }
 }

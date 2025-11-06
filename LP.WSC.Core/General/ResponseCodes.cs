@@ -3609,6 +3609,21 @@ namespace LP.WSC.Core.General
         [Description("Phone number is not eligible for the selected plan")]
         [WSCEnumAttribute("-7444")]
         MSISDNNOTELIGIBLE,
+
+        // for semati integration
+        [Description("Nafath Transaction has expired.")]
+        [WSCEnumAttribute("-7888")]
+        NafathTransactionHasExpired,
+
+        [Description("Nafath service not available.")]
+        [WSCEnumAttribute("-7889")]
+        NafathServiceNotAvailable,
+
+        [Description("Customer must be Saudi national or Iqama holder")]
+        [WSCEnumAttribute("-7890")]
+        CustomerNotSaudiOrIqmaHolder,
+
+
     }
 
 
