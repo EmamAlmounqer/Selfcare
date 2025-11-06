@@ -1,4 +1,6 @@
 ﻿using LP.WSC.Core.General;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.Tygo.V1;
 using System;
 using System.Collections.Generic;
@@ -10,40 +12,73 @@ namespace LP.WSC.Micro.Tygo.API.V1
     public class TygoOrderOperation : IDisposable
     {
         #region CheckEligibility
-        
+
         /// <summary>
         /// Checks customer eligibility for Tygo services using CRM integration
         /// </summary>
         /// <param name="request">Eligibility check request</param>
         /// <returns>Eligibility response</returns>
-        public CheckEligibilityResponse CheckEligibility(CheckEligibilityRequest request)
+        public CheckEligibilityResponse CheckEligibility(string IDNumber, string IDType, string NationalityID, string CityId, string deviceId)
         {
-            CheckEligibilityResponse response = new CheckEligibilityResponse();
-            
-            try
+            CheckEligibilityResponse Result = new CheckEligibilityResponse();
+            TygoOrder tygoOrder = new TygoOrder();
+            String subscriptionType = "PREPAID";
+
+            using (WSCEntities db = new WSCEntities())
             {
-                // TODO: Implement stateless eligibility checking
-                // 1. Validate input parameters
-                // 2. Call CRM EvaluateCustomer service directly
-                // 3. Return eligibility based on CRM response
-                // 4. NO database queries to Registration/UserIdentity tables
-                
-                response.IsEligible = false; // Placeholder
-                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                try
+                {
+                    // Find Registration record using deviceId
+                    Registration UserRegistration = db.Registration.FirstOrDefault(x => x.DeviceId == deviceId &&
+                        x.AccountStatus == (int)DataContracts.StatusCode.RegisteredInWSC && x.IsActive);
+
+                    if (UserRegistration == null)
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.DeviceIdNotRegistered].Result;
+                        return Result;
+                    }
+
+                    // Create or update CustomerEligibililty record
+                    if (UserRegistration.CustomerEligibililty == null)
+                    {
+                        UserRegistration.CustomerEligibililty = new CustomerEligibililty()
+                        {
+                            IDNumber = IDNumber,
+                            IDType = IDType,
+                            NationalityID = NationalityID,
+                            CityID = CityId
+                        };
+                    }
+                    else
+                    {
+                        UserRegistration.CustomerEligibililty.IDNumber = IDNumber;
+                        UserRegistration.CustomerEligibililty.IDType = IDType;
+                        UserRegistration.CustomerEligibililty.NationalityID = NationalityID;
+                        UserRegistration.CustomerEligibililty.CityID = CityId;
+                    }
+
+
+                    bool isEligible = tygoOrder.CheckEligibilityWithExternalService(CityId, IDNumber, IDType, NationalityID, subscriptionType);
+
+                    Result.IsEligible = isEligible;
+                    UserRegistration.CustomerEligibililty.IsEligibile = isEligible;
+                    db.SaveChanges();
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return Result;
+                }
             }
-            catch (Exception ex)
-            {
-                LP.WSC.Core.Logs.Logs.Error(ex, null);
-                response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-            }
-            
-            return response;
         }
-        
+
         #endregion
 
         #region PlaceOrder
-          
+
         /// <summary>
         /// Places a new order for Tygo services
         /// </summary>
@@ -279,7 +314,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            GC.SuppressFinalize(this);
         }
 
         #endregion

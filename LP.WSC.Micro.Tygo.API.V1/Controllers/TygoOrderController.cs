@@ -30,10 +30,88 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         /// <response code="500">Internal server error occurred</response>
         [HttpPost]
         [Route("check-eligibility")]
-        public IHttpActionResult CheckEligibility(CheckEligibilityRequest request)
+        public IHttpActionResult CheckEligibility(CheckEligibilityRequest checkEligibilityRequest)
         {
-            //NOTE: This is a placeholder implementation. Replace with actual eligibility logic.
-            return Ok();
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "IDNumber", checkEligibilityRequest.IDNumber }, { "IDType", checkEligibilityRequest.IDType }, { "NationalityID", checkEligibilityRequest.NationalityID }, { "CityId", checkEligibilityRequest.CityId } };
+
+            CheckEligibilityResponse returnParam = new CheckEligibilityResponse();
+            WebAPIResponse faildresponse;
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    // Validate required parameters
+                    if (string.IsNullOrEmpty(checkEligibilityRequest.IDNumber) || string.IsNullOrEmpty(checkEligibilityRequest.IDType) ||
+                        string.IsNullOrEmpty(checkEligibilityRequest.NationalityID) || string.IsNullOrEmpty(checkEligibilityRequest.CityId))
+                    {
+                        returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                        faildresponse = new WebAPIResponse();
+                        faildresponse.ErrorCode = returnParam.Response.Code;
+                        faildresponse.ErrorMessage = "All parameters are required";
+                        return Content(HttpStatusCode.BadRequest, faildresponse);
+                    }
+
+                    // Validate KSA nationality requirement for Tygo
+                    if (checkEligibilityRequest.NationalityID != "113") // 113 is KSA nationality code
+                    {
+                        returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                        faildresponse = new WebAPIResponse();
+                        faildresponse.ErrorCode = returnParam.Response.Code;
+                        faildresponse.ErrorMessage = "Only KSA nationals and iqama holders are eligible for Tygo services";
+                        return Content(HttpStatusCode.BadRequest, faildresponse);
+                    }
+
+                    // Extract Device-id from headers
+                    //Note: Replace this with the unique Identifier per user tygo will share
+                    string deviceId = string.Empty;
+                    if (Request.Headers.TryGetValues("Device-id", out var device))
+                    {
+                        deviceId = device.FirstOrDefault();
+                    }
+
+                    if (string.IsNullOrEmpty(deviceId))
+                    {
+                        returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                        faildresponse = new WebAPIResponse();
+                        faildresponse.ErrorCode = returnParam.Response.Code;
+                        faildresponse.ErrorMessage = "Device-id header is required";
+                        return Content(HttpStatusCode.Unauthorized, faildresponse);
+                    }
+
+                    using (TygoOrderOperation tygoOperation = new TygoOrderOperation())
+                    {
+                        returnParam = tygoOperation.CheckEligibility(checkEligibilityRequest.IDNumber, checkEligibilityRequest.IDType, checkEligibilityRequest.NationalityID, checkEligibilityRequest.CityId, deviceId);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "Tygo.CheckEligibility");
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return Content(HttpStatusCode.OK, returnParam);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                }
+            }
         }
 
         /// <summary>
