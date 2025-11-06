@@ -1,9 +1,14 @@
-﻿using LP.WSC.Core.General;
+﻿using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.General;
+using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.Tygo.V1;
+using LP.WSC.NobillCommunicator;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Web;
 
@@ -20,58 +25,23 @@ namespace LP.WSC.Micro.Tygo.API.V1
         /// <returns>Eligibility response</returns>
         public CheckEligibilityResponse CheckEligibility(string IDNumber, string IDType, string NationalityID, string CityId, string deviceId)
         {
-            CheckEligibilityResponse Result = new CheckEligibilityResponse();
-            TygoOrder tygoOrder = new TygoOrder();
-            String subscriptionType = "PREPAID";
-
-            using (WSCEntities db = new WSCEntities())
+            CheckEligibilityResponse response = new CheckEligibilityResponse();
+            
+            try
             {
-                try
-                {
-                    // Find Registration record using deviceId
-                    Registration UserRegistration = db.Registration.FirstOrDefault(x => x.DeviceId == deviceId &&
-                        x.AccountStatus == (int)DataContracts.StatusCode.RegisteredInWSC && x.IsActive);
-
-                    if (UserRegistration == null)
-                    {
-                        Result.Response = (new ValidationMsg())[ResponseCode.DeviceIdNotRegistered].Result;
-                        return Result;
-                    }
-
-                    // Create or update CustomerEligibililty record
-                    if (UserRegistration.CustomerEligibililty == null)
-                    {
-                        UserRegistration.CustomerEligibililty = new CustomerEligibililty()
-                        {
-                            IDNumber = IDNumber,
-                            IDType = IDType,
-                            NationalityID = NationalityID,
-                            CityID = CityId
-                        };
-                    }
-                    else
-                    {
-                        UserRegistration.CustomerEligibililty.IDNumber = IDNumber;
-                        UserRegistration.CustomerEligibililty.IDType = IDType;
-                        UserRegistration.CustomerEligibililty.NationalityID = NationalityID;
-                        UserRegistration.CustomerEligibililty.CityID = CityId;
-                    }
-
-
-                    bool isEligible = tygoOrder.CheckEligibilityWithExternalService(CityId, IDNumber, IDType, NationalityID, subscriptionType);
-
-                    Result.IsEligible = isEligible;
-                    UserRegistration.CustomerEligibililty.IsEligibile = isEligible;
-                    db.SaveChanges();
-                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return Result;
+                // TODO: Implement stateless eligibility checking
+                // 1. Validate input parameters
+                // 2. Call CRM EvaluateCustomer service directly
+                // 3. Return eligibility based on CRM response
+                // 4. NO database queries to Registration/UserIdentity tables
+                
+                response.IsEligible = false; // Placeholder
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 }
                 catch (Exception ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    return Result;
-                }
+                response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
             }
         }
 
@@ -88,30 +58,317 @@ namespace LP.WSC.Micro.Tygo.API.V1
         {
             PlaceOrderResponse response = new PlaceOrderResponse();
             
-            try
+            using (WSCEntities db = new WSCEntities())
             {
-                // TODO: Implement order placement logic
+                using (var transaction = db.Database.BeginTransaction())
+                {
+                    try
+                    {
                 // 1. Validate request parameters
-                // 2. Create TygoOrders record with generated IDs
-                // 3. Link to existing Registration, Booked_Numbers, ESimDetails
-                // 4. Calculate fees using GetPredefinedPlanById
-                // 5. Create OTP record and link via OtpID
-                // 6. Set order expiration time
-                // 7. Return order details with OTP information
-                
-                response.VirginOrderId = string.Empty; // Placeholder
-                response.VirginCheckoutId = string.Empty; // Placeholder
-                response.CurrentState = "PENDING"; // Placeholder
-                response.SimTypeId = 1; // Always eSIM
-                response.ExpiresAt = DateTime.Now.AddHours(24); // Placeholder
-                response.Fees = new List<TygoFee>(); // Placeholder
-                response.Otp = new TygoOtp(); // Placeholder
-                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            }
+                        if (request == null || request.Number == null || request.Customer == null || request.Nationality == null)
+                        {
+                            string errorDetails = $"PlaceOrder validation failed - Missing required objects: " +
+                                $"request={request != null}, " +
+                                $"request.Number={request?.Number != null}, " +
+                                $"request.Customer={request?.Customer != null}, " +
+                                $"request.Nationality={request?.Nationality != null}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            return response;
+                        }
+
+                        if (string.IsNullOrEmpty(request.Number.ReservationId) || string.IsNullOrEmpty(request.Number.Identifier) ||
+                            string.IsNullOrEmpty(request.Customer.Email) || string.IsNullOrEmpty(request.Customer.Name) ||
+                            string.IsNullOrEmpty(request.PlanId))
+                        {
+                            string errorDetails = $"PlaceOrder validation failed - Missing required fields: " +
+                                $"ReservationId='{request.Number.ReservationId}', " +
+                                $"Identifier='{request.Number.Identifier}', " +
+                                $"Email='{request.Customer.Email}', " +
+                                $"Name='{request.Customer.Name}', " +
+                                $"PlanId='{request.PlanId}'";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            return response;
+                        }
+
+                        // 2. Find Booked_Numbers using reservation_id (NumberBookingCode)
+                        Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => 
+                            x.NumberBookingCode == request.Number.ReservationId && 
+                            x.ReservationStatus == (int)ReservationType.initial &&
+                            x.BookingExpiryDate > DateTime.Now);
+
+                        if (bookedNumber == null)
+                        {
+                            // Check what records exist for debugging
+                            var allBookedNumbers = db.Booked_Numbers.Where(x => x.NumberBookingCode == request.Number.ReservationId).ToList();
+                            string debugInfo = $"No matching records found. ReservationId='{request.Number.ReservationId}', ";
+                            
+                            if (allBookedNumbers.Any())
+                            {
+                                var record = allBookedNumbers.First();
+                                debugInfo += $"Found record but criteria failed: " +
+                                    $"ReservationStatus={record.ReservationStatus} (expected={(int)ReservationType.initial}), " +
+                                    $"BookingExpiryDate={record.BookingExpiryDate} (now={DateTime.Now}), " +
+                                    $"BookedNumber='{record.BookedNumber}', " +
+                                    $"RegId={record.RegId}";
+                            }
+                            else
+                            {
+                                debugInfo += "No records found with this NumberBookingCode";
+                            }
+                            
+                            LP.WSC.Core.Logs.Logs.Information($"Booked_Numbers lookup failed: {debugInfo}", "PlaceOrder", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            return response;
+                        }
+                                                
+                        // 3. Validate MSISDN matches
+                        if (bookedNumber.BookedNumber != request.Number.Identifier)
+                        {
+                            string errorDetails = $"MSISDN mismatch: " +
+                                $"Expected='{bookedNumber.BookedNumber}', " +
+                                $"Received='{request.Number.Identifier}', " +
+                                $"ReservationId='{request.Number.ReservationId}'";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            return response;
+                        }
+
+                        // 4. Check for duplicate order
+                        var existingOrder = db.TygoOrders.FirstOrDefault(x => 
+                            x.BookedNumberID == bookedNumber.ID && 
+                            x.OrderStatus == 1); // Pending
+
+                        if (existingOrder != null)
+                        {
+                            string errorDetails = $"Duplicate order found: " +
+                                $"ExistingOrderId='{existingOrder.VirginOrderId}', " +
+                                $"BookedNumberID={bookedNumber.ID}, " +
+                                $"ReservationId='{request.Number.ReservationId}', " +
+                                $"OrderStatus={existingOrder.OrderStatus}, " +
+                                $"CreatedAt={existingOrder.CreatedAt}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            return response;
+                        }
+
+                        // 5. Get Registration record
+                        Registration registration = db.Registration.FirstOrDefault(x => x.ID == bookedNumber.RegId);
+                        if (registration == null)
+                        {
+                            string errorDetails = $"Registration record not found: " +
+                                $"RegId={bookedNumber.RegId}, " +
+                                $"BookedNumberID={bookedNumber.ID}, " +
+                                $"ReservationId='{request.Number.ReservationId}'";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                            return response;
+                        }
+
+                        // 6. Update Registration with customer data
+                        registration.Email = request.Customer.Email;
+                        registration.IDNumber = request.Nationality.Id;
+                        registration.IDType = int.Parse(request.Nationality.IdType);
+                        registration.PrimaryMSISDN = request.Customer.ContactNumber;
+                        registration.IsEmailValidated = request.Customer.EmailVerified;
+                        registration.IsEmailVerified = request.Customer.EmailVerified;
+                        registration.ChannelID = "TYGO";
+                        registration.IsActive = true;
+                        registration.AccountStatus = (int)DataContracts.StatusCode.RegisteredInWSC; // Value 2
+
+                        // 7. Create CRM Account if needed
+                        if (string.IsNullOrEmpty(registration.CustomerID))
+                        {
+                            AddCustomerResponse crmResponse = CRMWrapper.AddCusomer(new AddCustomerRequest 
+                            { 
+                                emailaddress = request.Customer.Email 
+                            });
+
+                            if (crmResponse.StatusCode != (int)CRMEnums.CRM_Response.Success || 
+                                crmResponse.Data == null || 
+                                string.IsNullOrEmpty(crmResponse.Data.ContactId) || 
+                                string.IsNullOrEmpty(crmResponse.Data.AccountNo))
+                            {
+                                string errorDetails = $"CRM AddCustomer failed: " +
+                                    $"Email='{request.Customer.Email}', " +
+                                    $"StatusCode={crmResponse.StatusCode}, " +
+                                    $"Status='{crmResponse.Status}', " +
+                                    $"HasData={crmResponse.Data != null}, " +
+                                    $"ContactId='{crmResponse.Data?.ContactId}', " +
+                                    $"AccountNo='{crmResponse.Data?.AccountNo}', " +
+                                    $"RegId={registration.ID}";
+                                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCustomer in PlaceOrder", 
+                                    "Email=" + request.Customer.Email, 
+                                    errorDetails);
+                                response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                return response;
+                            }
+
+                            registration.CustomerID = crmResponse.Data.ContactId;
+                            registration.AccountNumber = crmResponse.Data.AccountNo;
+                        }
+
+                        // 8. Update Booked_Numbers with customer data
+                        bookedNumber.Name = request.Customer.Name;
+                        bookedNumber.Email = request.Customer.Email;
+                        bookedNumber.CurrentMSISDN = request.Customer.ContactNumber;
+                        bookedNumber.IDNumber = request.Nationality.Id;
+                        bookedNumber.IDType = int.Parse(request.Nationality.IdType);
+                        bookedNumber.Nationality = request.Nationality.CountryId;
+
+                        // 9. Get Plan Pricing
+                        // For Tygo: productCode comes from request.PlanId, id is always 1
+                        string productCode = "1";
+                        int planId = int.Parse(request.PlanId); // Always 1 for Tygo as per specification
+
+                        PredefinedPlan planDetails = null;
+                        ResultCode resultCode;
+
+                        // Direct call to POPlanServices following the pattern
+                        using (POPlanServices planService = new POPlanServices())
+                        {
+                            planDetails = planService.GetPredefinedPlanById(int.Parse(productCode), planId, out resultCode);
+                        }
+
+                        if (planDetails == null || resultCode.ErrorCode != "000")
+                        {
+                            string errorDetails = $"POPlanServices.GetPredefinedPlanById failed: " +
+                                $"PlanId='{request.PlanId}', " +
+                                $"ProductCode='{productCode}', " +
+                                $"Id={planId}, " +
+                                $"ErrorCode='{resultCode?.ErrorCode}', " +
+                                $"Message='{resultCode?.Message}', " +
+                                $"PlanDetails={planDetails != null}, " +
+                                $"RegId={registration.ID}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            return response;
+                        }
+
+                        // 10. Calculate fees
+                        var fees = CalculateOrderFees(planDetails, bookedNumber.VanityLevelId ?? 0, db);
+                        decimal totalAmount = fees.First(f => f.Id == 5).Value;
+
+                        // 11. Create/Update UserSelectedPlan
+                        UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
+                        
+                        string serviceIds = string.Join(",", planDetails.ServiceList.Select(s => s.Id));
+                        
+                        if (userSelectedPlan != null)
+                        {
+                            userSelectedPlan.SubscriptionTypeIDs = serviceIds;
+                            userSelectedPlan.ProductCode = productCode;
+                            userSelectedPlan.BookedNumberId = bookedNumber.ID;
+                            userSelectedPlan.CreationDate = DateTime.Now;
+                        }
+                        else
+                        {
+                            userSelectedPlan = new UserSelectedPlan
+                            {
+                                RegId = registration.ID,
+                                BookedNumberId = bookedNumber.ID,
+                                SubscriptionTypeIDs = serviceIds,
+                                ProductCode = productCode,
+                                CreationDate = DateTime.Now
+                            };
+                            db.UserSelectedPlan.Add(userSelectedPlan);
+                        }
+
+                        // 12. Create ESimDetails Record
+                        // Invalidate existing eSIM records
+                        var existingESims = db.ESimDetails.Where(x => x.RegID == registration.ID && x.IsValid);
+                        foreach (var esim in existingESims)
+                        {
+                            esim.IsValid = false;
+                        }
+
+                        // Create new ESimDetails
+                        ESimDetails eSimDetails = new ESimDetails
+                        {
+                            RegID = registration.ID,
+                            BookedNumberID = bookedNumber.ID,
+                            IsESIM = true,
+                            IsValid = true
+                        };
+                        db.ESimDetails.Add(eSimDetails);
+                        db.SaveChanges(); // Save to get ESimDetails.ID
+
+                        // 13. Generate and Store OTP
+                        OTP otp = CreateAndSendOtp(request.Customer.ContactNumber, request.Customer.Email, db);
+
+                        // 14. Generate Order IDs
+                        var orderIds = TygoOrderIdGenerator.GenerateAllOrderIds();
+
+                        // 15. Create TygoOrders Record
+                        TygoOrders tygoOrder = new TygoOrders
+                        {
+                            VirginOrderId = orderIds.VirginOrderId,
+                            VirginCheckoutId = orderIds.VirginCheckoutId,                            
+                            RegID = registration.ID,
+                            BookedNumberID = bookedNumber.ID,
+                            ESimDetailsID = eSimDetails.ID,
+                            OtpID = otp.Id,
+                            OrderStatus = 1, // Pending
+                            PlanID = request.PlanId,
+                            SimTypeId = request.SimType,
+                            ExpiresAt = bookedNumber.BookingExpiryDate.Value,
+                            FeesJson = JsonConvert.SerializeObject(fees),
+                            TotalAmount = totalAmount,
+                            CreatedAt = DateTime.Now,
+                            UpdatedAt = DateTime.Now
+                        };
+                        db.TygoOrders.Add(tygoOrder);
+
+                        // 16. Save all changes
+                        db.SaveChanges();                        
+                        transaction.Commit();
+
+                        // 17. Build Response
+                        response.VirginOrderId = orderIds.VirginOrderId;
+                        response.VirginCheckoutId = orderIds.VirginCheckoutId;
+                        response.CurrentState = "PENDING";
+                        response.SimTypeId = request.SimType;
+                        response.ExpiresAt = bookedNumber.BookingExpiryDate.Value;
+                        response.Fees = fees;
+                        response.Otp = new TygoOtp
+                        {
+                            Id = otp.Id.ToString(),
+                            OtpFor = otp.MSISDN
+                        };
+                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                        // 18. After transaction commit, extend number reservation
+                        try
+                        {
+                            TygoNumberOperation tygoNumberOperation = new TygoNumberOperation();
+                            var result = tygoNumberOperation.ExtendNumberReservation(request.Customer.ContactNumber);
+
+                            LP.WSC.Core.Logs.Logs.Information(
+                                $"ExtendNumberReservation invoked for MSISDN={request.Customer.ContactNumber}, result={result.Response.Code}",
+                                "PlaceOrder",
+                                null
+                            );
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(new Exception($"ExtendNumberReservation failed: {ex.Message}", ex), null);
+                        }
+                    }
             catch (Exception ex)
             {
-                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                        transaction.Rollback();
+                        string errorDetails = $"PlaceOrder operation failed: " +
+                            $"ReservationId='{request?.Number?.ReservationId}', " +
+                            $"Identifier='{request?.Number?.Identifier}', " +
+                            $"Email='{request?.Customer?.Email}', " +
+                            $"PlanId='{request?.PlanId}', " +
+                            $"Exception={ex.Message}, " +
+                            $"StackTrace={ex.StackTrace}";
+                        LP.WSC.Core.Logs.Logs.Error(new Exception(errorDetails, ex), null);
                 response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    }
+                }
             }
             
             return response;
@@ -288,28 +545,158 @@ namespace LP.WSC.Micro.Tygo.API.V1
         /// <summary>
         /// Calculates order fees based on plan and pricing rules
         /// </summary>
-        /// <param name="planId">Plan identifier</param>
+        /// <param name="planDetails">Plan details from PO service</param>
+        /// <param name="vanityLevelId">Vanity level ID for number pricing</param>
+        /// <param name="db">Database context</param>
         /// <returns>List of calculated fees</returns>
-        private List<TygoFee> CalculateOrderFees(string planId)
+        private List<TygoFee> CalculateOrderFees(LP.WSC.Core.POPlanServices.PredefinedPlan planDetails, int vanityLevelId, WSCEntities db)
         {
-            // TODO: Implement fee calculation logic
-            // Call GetPredefinedPlanById to get pricing
-            // Calculate number, delivery, plan fees, VAT, total
-            return new List<TygoFee>();
+            var fees = new List<TygoFee>();
+            // Use VAT percentage from PO service response instead of config
+            decimal vatPercent = (decimal)planDetails.PlanPrice.VATPercentage;
+            
+            // Plan Fee - Use NetCostVATExc (excluding VAT) as the base amount
+            decimal planFeeExcVat = (decimal)planDetails.PlanPrice.NetCostVATExc;
+            decimal planFeeIncVat = (decimal)planDetails.PlanPrice.NetCost;
+            
+            fees.Add(new TygoFee
+            {
+                Id = 1,
+                Name = "رسوم الباقة",
+                NameEn = "Plan Fee",
+                Value = planFeeExcVat
+            });
+
+            // Number Fee (based on vanity level)
+            decimal numberFee = 0;
+            if (vanityLevelId > 0)
+            {
+                var vanityLevel = db.VanityLevels.FirstOrDefault(v => v.Id == vanityLevelId);
+                if (vanityLevel != null && vanityLevel.Price > 0)
+                {
+                    numberFee = vanityLevel.Price;
+                    fees.Add(new TygoFee
+                    {
+                        Id = 2,
+                        Name = "رسوم الرقم",
+                        NameEn = "Number Fee",
+                        Value = numberFee
+                    });
+                }
+            }
+
+            // Delivery Fee (0 for eSIM)
+            fees.Add(new TygoFee
+            {
+                Id = 3,
+                Name = "رسوم التوصيل",
+                NameEn = "Delivery Fee",
+                Value = 0 // eSIM has no delivery fee
+            });
+
+            // Calculate subtotal (VAT exclusive amounts)
+            decimal subtotal = planFeeExcVat + numberFee;
+
+            // VAT Amount            
+            fees.Add(new TygoFee
+            {
+                Id = 4,
+                Name = "ضريبة القيمة المضافة",
+                NameEn = "VAT",
+                Value = planDetails.PlanPrice.TotalCost - planDetails.PlanPrice.TotalCostVATExc
+            });
+
+            // Total Amount
+            fees.Add(new TygoFee
+            {
+                Id = 5,
+                Name = "المجموع الكلي",
+                NameEn = "Total Amount",
+                Value = planDetails.PlanPrice.TotalCost
+            });
+
+            return fees;
         }
         
         /// <summary>
         /// Creates and sends OTP for order verification
         /// </summary>
         /// <param name="contactNumber">Contact number to send OTP to</param>
+        /// <param name="email">Email address to send OTP to</param>
+        /// <param name="db">Database context</param>
         /// <returns>OTP details</returns>
-        private TygoOtp CreateAndSendOtp(string contactNumber)
+        private OTP CreateAndSendOtp(string contactNumber, string email, WSCEntities db)
         {
-            // TODO: Implement OTP creation and sending logic
-            // Create OTP record in database
-            // Send OTP via SMS/notification service
-            // Return OTP details
-            return new TygoOtp();
+            // Check for existing valid OTP
+            var existingOTP = db.OTP.FirstOrDefault(x => 
+                x.MSISDN == contactNumber && 
+                !x.IsUsed && 
+                x.ExpiryDate > DateTime.Now);
+
+            if (existingOTP != null)
+            {
+                // Reuse existing valid OTP
+                return existingOTP;
+            }
+
+            // Create new OTP
+            int expiryMinutes = int.Parse(ConfigurationManager.AppSettings["OTPExpiryMinutes"] ?? "5");
+            
+            OTP newOTP = new OTP
+            {
+                Code = CommonUtilites.GeneratePin(),
+                MSISDN = contactNumber,
+                Email = email,
+                CreationDate = DateTime.Now,
+                ExpiryDate = DateTime.Now.AddMinutes(expiryMinutes),
+                IsUsed = false
+            };
+            
+            db.OTP.Add(newOTP);
+            db.SaveChanges(); // Save to get OTP.Id
+
+            // Send OTP via SMS
+            try
+            {
+                NotificationEngine notification = new NotificationEngine();
+                List<EventParam> parameterList = new List<EventParam>
+                {
+                    new EventParam { Name = "VerficationCode", Value = newOTP.Code },
+                    new EventParam { Name = "ExpiryInMin", Value = expiryMinutes.ToString() }
+                };
+
+                notification.CallNotification("Tygo/PlaceOrder/OTP", contactNumber, 
+                    new PostEventData { EventParam = parameterList }, "OTP").GetAwaiter().GetResult();
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, "Failed to send OTP via SMS for PlaceOrder");
+                // Don't fail the entire operation if SMS fails
+            }
+
+            // Send OTP via Email if email is provided
+            if (!string.IsNullOrEmpty(email))
+            {
+                try
+                {
+                    NotificationEngine notification = new NotificationEngine();
+                    List<EventParam> parameterList = new List<EventParam>
+                    {
+                        new EventParam { Name = "VerficationCode", Value = newOTP.Code },
+                        new EventParam { Name = "ExpiryInMin", Value = expiryMinutes.ToString() }
+                    };
+
+                    notification.CallNotification("Tygo/PlaceOrder/OTP", email, 
+                        new PostEventData { EventParam = parameterList }, "OTP").GetAwaiter().GetResult();
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, "Failed to send OTP via Email for PlaceOrder");
+                    // Don't fail the entire operation if email fails
+                }
+            }
+
+            return newOTP;
         }
 
         public void Dispose()
