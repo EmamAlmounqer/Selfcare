@@ -382,7 +382,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                                 Result.Response = (new ValidationMsg())[ResponseCode.ContactNumberNotValid].Result;
                                                 return Result;
                                             }
-                                            else if (!isVistorVisa && (_contactNumberValidation.FirstOrDefault(x => /*x.IsValid == false &&*/ x.CNCounterOfRetry.CountOfRetry < NumberOfRetries) != null))
+                                            else if (!isVistorVisa && (_contactNumberValidation.FirstOrDefault(x => /*x.IsValid == false &&*/ x.CNCounterOfRetry.CountOfRetry < NumberOfRetries && (x.CNCounterOfRetry.RetryDate == null || x.CNCounterOfRetry.RetryDate < DateTime.Today)) != null))
                                             {
                                                 // restrict tahaqoq for visetor visa customer
                                                 TahaqoqRequest tahaqoqRequest = new TahaqoqRequest();
@@ -424,6 +424,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                                     _contactNumberDetails.IsValid = false;
                                                     db.ContactNumberValidation.Add(_contactNumberDetails);
                                                     _contactNumberValidation.FirstOrDefault().CNCounterOfRetry.CountOfRetry += 1;
+                                                    _contactNumberValidation.FirstOrDefault().CNCounterOfRetry.RetryDate = DateTime.Today;
                                                     db.SaveChanges();
 
                                                     Result.Response = (new ValidationMsg())[ResponseCode.TahaqaqValidationFailed].Result;
@@ -461,6 +462,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                                     CNCounterOfRetry CNCounterOfRetry = new CNCounterOfRetry()
                                                     {
                                                         CountOfRetry = 1,
+                                                        RetryDate = DateTime.Today,
                                                         RegId = UserRegidInt
                                                     };
                                                     db.CNCounterOfRetry.Add(CNCounterOfRetry);
@@ -491,6 +493,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                                     CNCounterOfRetry CNCounterOfRetry = new CNCounterOfRetry()
                                                     {
                                                         CountOfRetry = 1,
+                                                        RetryDate = DateTime.Today,
                                                         RegId = UserRegidInt
                                                     };
                                                     db.CNCounterOfRetry.Add(CNCounterOfRetry);
