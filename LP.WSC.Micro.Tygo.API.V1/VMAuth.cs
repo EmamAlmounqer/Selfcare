@@ -9,9 +9,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
 {
     public class VMAuth : AuthorizationFilterAttribute
     {
-        private static readonly string _clientId = ConfigurationManager.AppSettings["ClientId"];
-        private static readonly string _appId = ConfigurationManager.AppSettings["AppId"];
-        private static readonly string _appKey = ConfigurationManager.AppSettings["AppKey"];
+        private static readonly string _scAppKey = ConfigurationManager.AppSettings["ScAppKey"];
         public override void OnAuthorization(HttpActionContext actionContext)
         {
             var request = actionContext.Request;
@@ -23,30 +21,52 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 return;
             }
 
-            var clientId = request.Headers.TryGetValues("client-id", out var clientIdValue)
-                ? request.Headers.GetValues("client-id").FirstOrDefault()
+            // Get sc-app-key header
+            var scAppKey = request.Headers.Contains("sc-app-key")
+                ? request.Headers.GetValues("sc-app-key").FirstOrDefault()
                 : null;
 
-            var appId = request.Headers.Contains("app-id")
-                ? request.Headers.GetValues("app-id").FirstOrDefault()
-                : null;
+            // Validate sc-app-key header
+            if (string.IsNullOrEmpty(scAppKey) || scAppKey != _scAppKey)
+            {
+                actionContext.Response = request.CreateResponse(
+                    HttpStatusCode.Unauthorized,
+                    new { Message = "Missing or invalid sc-app-key header" });
+                return;
+            }
 
-            var appKey = request.Headers.Contains("app-key")
-                ? request.Headers.GetValues("app-key").FirstOrDefault()
-                : null;
+            // Check if this is the GetPlans endpoint
+            var routeData = actionContext.RequestContext.RouteData;
+            var routeTemplate = actionContext.Request.RequestUri.AbsolutePath;
+
+            // Safely get controller and action from route data (may not exist with attribute routing)
+            string controller = null;
+            string action = null;
+            if (routeData.Values.ContainsKey("controller"))
+            {
+                controller = routeData.Values["controller"]?.ToString();
+            }
+            if (routeData.Values.ContainsKey("action"))
+            {
+                action = routeData.Values["action"]?.ToString();
+            }
+
+            // For GetPlans endpoint, device-id is optional
+            bool isGetPlansEndpoint = routeTemplate.Contains("/Plans") || 
+                                    routeTemplate.Contains("/api/Plans") ||
+                                    (controller == "Tygo" && action == "GetPlans");
 
             var deviceId = request.Headers.Contains("device-Id")
               ? request.Headers.GetValues("device-Id").FirstOrDefault()
               : null;
 
-            if (clientId != _clientId ||
-                appId != _appId ||
-                  appKey != _appKey ||
-                deviceId == null)
+            // For non-GetPlans endpoints, device-id is still required
+            if (!isGetPlansEndpoint && deviceId == null)
             {
                 actionContext.Response = request.CreateResponse(
                     HttpStatusCode.Unauthorized,
-                    new { Message = "Missing or invalid headers" });
+                    new { Message = "Missing device-Id header" });
+                return;
             }
         }
     }
