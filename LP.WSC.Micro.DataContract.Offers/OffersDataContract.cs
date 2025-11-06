@@ -223,6 +223,8 @@ namespace LP.WSC.Micro.DataContract.Offers
         public List<PreDefinedBundleV3> PreDefinedBundle { set; get; }
         [DataMember]
         public int ProductCode { get; set; }
+        [DataMember]
+        public string contentType { get; set; }
     }
 
 

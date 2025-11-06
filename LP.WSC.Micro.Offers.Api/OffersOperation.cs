@@ -1487,7 +1487,7 @@ namespace LP.WSC.Micro.Offers.Api
                             show_max_offer = showMax,
                             show_view_all = showViewAll,
                             offers = offerGroup
-                                .Select(x => MapSingleOffer(x, MSISDN)) // ✅ Pass MSISDN here
+                                .Select(x => MapSingleOffer(x, MSISDN))
                                 .OrderByDescending(o => o.priority)
                                 .Where(x => x.Id != null)
                                 .ToList(),
@@ -1496,18 +1496,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 .FirstOrDefault()?.channels?.primaryMessage?.FirstOrDefault()?.message.categoryName,
                             categoryPriority = GetCategoryPriority(categoryPriorityObj),
                         };
-                        //var mappedGroup = new MappedOfferGroup
-                        //{
-                        //    group_id = 1000 + groupedOffers.Count,
-                        //    offerCategory = (VirginBrand.ToLower() == "virgin" && offerGroup.Key.ToLower() == "plan") ? VM_MiviaPlanCategory : offerGroup.Key ?? "special_offer",
-                        //    show_max_offer = showMax,
-                        //    show_view_all = showViewAll,
-                        //    offers = offerGroup
-                        //                    .Select(MapSingleOffer).OrderByDescending(o => o.priority).Where(x => x.Id != null)
-                        //                    .ToList(),
-                        //    categoryName = offerGroup.OrderByDescending(x => x.priority).FirstOrDefault().channels?.primaryMessage?.FirstOrDefault().message.categoryName,
-                        //    categoryPriority = GetCategoryPriority(categoryPriorityObj),
-                        //};
+
                         groupedOffers.Add(mappedGroup);
                     }
                     OffersResponse.OfferGroups = groupedOffers.Where(x => x.offers.Count > 0).ToList();
@@ -1565,6 +1554,7 @@ namespace LP.WSC.Micro.Offers.Api
                 return new MappedOffer();
             }
             int productCode;
+            string ContentType;
             return new MappedOffer
             {
                 Id = sourceOffer.Id,
@@ -1602,7 +1592,8 @@ namespace LP.WSC.Micro.Offers.Api
                 blueStripIconsUrl3 = primaryMessage?.message?.blueStripIconsUrl3 ?? string.Empty,
                 navigationId5 = primaryMessage?.message?.navigationId5 ?? string.Empty,
                 bannerFlag = primaryMessage?.message?.bannerFlag ?? string.Empty,
-                PreDefinedBundle = GetPlans(primaryMessage?.message?.planIdEventId ?? string.Empty, primaryMessage?.message ?? null, MSISDN, out productCode),
+                PreDefinedBundle = GetPlans(primaryMessage?.message?.planIdEventId ?? string.Empty, primaryMessage?.message ?? null, MSISDN, out productCode, out ContentType),
+                contentType = ContentType,
                 ProductCode = productCode,
                 remainingEffort = sourceOffer.offerSubCategory == "Accumulation" ? primaryMessage?.message?.remainingEfforts ?? string.Empty : primaryMessage?.message?.remainingEffort ?? string.Empty,
             };
@@ -1657,13 +1648,13 @@ namespace LP.WSC.Micro.Offers.Api
             return OffersResponse;
         }
 
-        public List<PreDefinedBundleV3> GetPlans(string PlansIDs, DataContract.Offers.Message MvivaMessage,string MSISDN, out int _ProductCode)
+        public List<PreDefinedBundleV3> GetPlans(string PlansIDs, DataContract.Offers.Message MvivaMessage, string MSISDN, out int _ProductCode, out string ContentType)
         {
             string Brand = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Brand")) ? (string)HttpClientContext.Get("Virgin-Brand") : "friendi";
 
             List<PreDefinedBundleV3> lstPreDefinedBundle = new List<PreDefinedBundleV3>();
             int productCode = 0;
-
+            string contentType = "";
             if (!string.IsNullOrEmpty(PlansIDs) && Brand.ToLower() == "virgin")
             {
                 var Promotion = new List<PackagePromotion>();
@@ -1688,7 +1679,7 @@ namespace LP.WSC.Micro.Offers.Api
                         if (PlansIDs.Contains(','))
                         {
                             List<int> lstIDs = PlansIDs.ToIntegerList();
-                            var PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest {MSISDN= MSISDN, ServiceIds = lstIDs, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Booster, eServiceChargingType.SharedData, eServiceChargingType.PausePlan, eServiceChargingType.DoublePlanPromotion, eServiceChargingType.Promotion, eServiceChargingType.DoublePlanCVMPromotion, eServiceChargingType.StandaloneRenewable, eServiceChargingType.ConsumptionBasedOnetime, eServiceChargingType.ConsumptionBasedRenewable, eServiceChargingType.DoublePlanPromotion, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Other, eServiceChargingType.Rollover, eServiceChargingType.RenewableBundle } }, out resultCode);
+                            var PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { MSISDN = MSISDN, ServiceIds = lstIDs, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Booster, eServiceChargingType.SharedData, eServiceChargingType.PausePlan, eServiceChargingType.DoublePlanPromotion, eServiceChargingType.Promotion, eServiceChargingType.DoublePlanCVMPromotion, eServiceChargingType.StandaloneRenewable, eServiceChargingType.ConsumptionBasedOnetime, eServiceChargingType.ConsumptionBasedRenewable, eServiceChargingType.DoublePlanPromotion, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Other, eServiceChargingType.Rollover, eServiceChargingType.RenewableBundle } }, out resultCode);
                             //var PredefinedPlanService = client.GetServices(new ServiceRequest { ServiceIds = lstIDs,ServiceChargingType= new List<eServiceChargingType>() {eServiceChargingType.Booster,eServiceChargingType.SharedData,eServiceChargingType.PausePlan,eServiceChargingType.DoublePlanPromotion,eServiceChargingType.Promotion,eServiceChargingType.DoublePlanCVMPromotion,eServiceChargingType.StandaloneRenewable,eServiceChargingType.ConsumptionBasedOnetime,eServiceChargingType.ConsumptionBasedRenewable,eServiceChargingType.DoublePlanPromotion,eServiceChargingType.NonRenewableBundle,eServiceChargingType.Other,eServiceChargingType.Rollover,eServiceChargingType.RenewableBundle } }, out resultCode);
                             CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, productCode, out eResultCode);
                             foreach (PredefinedPlan service in PredefinedPlanService)
@@ -1733,12 +1724,12 @@ namespace LP.WSC.Micro.Offers.Api
                                         ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
                                         Validity = plan.DurationInDays,
                                         Countries = _countries
-
-
-
                                     });
 
-
+                                    if(plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.BluTV.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.Discovery.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.UFC.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.OSN.ToString() || plan.ServiceType.ToString() == LP.WSC.Core.Utilites.PlanType.STC.ToString())
+                                    {
+                                        contentType = plan.ServiceType.ToString();
+                                    }
                                 }
 
                                 Promotion = new List<PackagePromotion>();
@@ -1855,7 +1846,8 @@ namespace LP.WSC.Micro.Offers.Api
                     }
                 }
             }
-            _ProductCode = productCode;
+            ContentType = contentType;
+           _ProductCode = productCode;
             return lstPreDefinedBundle;
         }
 
