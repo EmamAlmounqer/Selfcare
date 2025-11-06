@@ -6,6 +6,8 @@ using Swashbuckle.Swagger;
 using System.Collections.Generic;
 using System.Web.Http.Description;
 using System;
+using System.Linq;
+using System.Reflection;
 
 [assembly: PreApplicationStartMethod(typeof(SwaggerConfig), "Register")]
 
@@ -15,6 +17,13 @@ namespace LP.WSC.Micro.CreditTransfer.API
     {
         public static void Register()
         {
+            // Skip Swagger registration if Tygo project has its own SwaggerConfig
+            // Tygo registers with Order = 1, so it runs first and handles its own Swagger
+            if (IsTygoProject())
+            {
+                return; // Let Tygo handle its own Swagger configuration
+            }
+
             var thisAssembly = typeof(SwaggerConfig).Assembly;
 
             GlobalConfiguration.Configuration
@@ -256,6 +265,53 @@ namespace LP.WSC.Micro.CreditTransfer.API
                         //
                         //c.EnableApiKeySupport("apiKey", "header");
                     });
+        }
+
+        /// <summary>
+        /// Checks if the current application is the Tygo project
+        /// Tygo project has its own SwaggerConfig and should not use Core's default Swagger
+        /// </summary>
+        private static bool IsTygoProject()
+        {
+            try
+            {
+                // Check by base directory name (most reliable method at PreApplicationStartMethod time)
+                var baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+                if (baseDirectory.IndexOf("Tygo", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    baseDirectory.IndexOf("LP.WSC.Micro.Tygo.API.V1", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
+
+                // Also check if Tygo SwaggerConfig exists in loaded assemblies (secondary check)
+                try
+                {
+                    var tygoSwaggerConfigType = AppDomain.CurrentDomain.GetAssemblies()
+                        .SelectMany(a =>
+                        {
+                            try { return a.GetTypes(); }
+                            catch { return Enumerable.Empty<Type>(); }
+                        })
+                        .FirstOrDefault(t => t.Name == "SwaggerConfig" && 
+                                             t.Namespace == "LP.WSC.Micro.Tygo.API.V1");
+
+                    if (tygoSwaggerConfigType != null)
+                    {
+                        return true;
+                    }
+                }
+                catch
+                {
+                    // Assembly check failed, continue with directory check result
+                }
+
+                return false;
+            }
+            catch
+            {
+                // If check fails, proceed with registration (safer default)
+                return false;
+            }
         }
 
     }

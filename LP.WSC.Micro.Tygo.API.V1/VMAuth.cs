@@ -15,6 +15,13 @@ namespace LP.WSC.Micro.Tygo.API.V1
         public override void OnAuthorization(HttpActionContext actionContext)
         {
             var request = actionContext.Request;
+            var routeTemplate = actionContext.Request.RequestUri.AbsolutePath;
+
+            // Skip authentication for Swagger endpoints
+            if (routeTemplate.Contains("/swagger") || routeTemplate.Contains("/Swagger"))
+            {
+                return;
+            }
 
             var clientId = request.Headers.TryGetValues("client-id", out var clientIdValue)
                 ? request.Headers.GetValues("client-id").FirstOrDefault()
