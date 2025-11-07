@@ -4,9 +4,9 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="0a40a619e1a74b5fb1821240c8f5b087" Name="Diagram1">
-        <EntityTypeShape EntityType="VMWSCModel.AbsherCategory" Width="1.5" PointX="10.75" PointY="18.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.AbsherDetails" Width="1.5" PointX="13" PointY="18" IsExpanded="true" />
+      <Diagram DiagramId="cda0bdf2c42e435ba01e6b9ad434ca63" Name="Diagram1">
+        <EntityTypeShape EntityType="VMWSCModel.AbsherCategory" Width="1.5" PointX="17.75" PointY="13.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.AbsherDetails" Width="1.5" PointX="20" PointY="13" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.Access" Width="1.5" PointX="6" PointY="78.125" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.AccessOption" Width="1.5" PointX="1.5" PointY="53.125" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.AccessType" Width="1.5" PointX="3.75" PointY="53" IsExpanded="true" />
@@ -21,174 +21,178 @@
         <EntityTypeShape EntityType="VMWSCModel.AddOnType" Width="1.5" PointX="0.75" PointY="152.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.AdvanceCreditFeeLookups" Width="1.5" PointX="2.75" PointY="12.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.AgeRangeLookup" Width="1.5" PointX="12" PointY="65.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.AllowanceRequestTypes" Width="1.5" PointX="5.75" PointY="17.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.AuditLog" Width="1.5" PointX="17.75" PointY="13.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.AvailableEventParams" Width="1.5" PointX="20" PointY="9.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.AvailableEventsLookUps" Width="1.5" PointX="17.75" PointY="9" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.BlockingInfo" Width="1.5" PointX="15.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.AllowanceRequestTypes" Width="1.5" PointX="17.75" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.AuditLog" Width="1.5" PointX="15.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.AvailableEventParams" Width="1.5" PointX="13" PointY="18.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.AvailableEventsLookUps" Width="1.5" PointX="10.75" PointY="18" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.AvailableEventsLookUps_Preprod" Width="1.5" PointX="17.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.BlockingInfo" Width="1.5" PointX="0.75" PointY="19.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.Booked_Numbers" Width="1.5" PointX="9" PointY="71.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.BookingStatus" Width="1.5" PointX="17.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.BookingStatus" Width="1.5" PointX="2.75" PointY="19.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.BoostersHistory" Width="1.5" PointX="3" PointY="48.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.BQDetails" Width="1.5" PointX="0.75" PointY="19.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.BQErrorLog" Width="1.5" PointX="2.75" PointY="19.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.BQMovingAudit" Width="1.5" PointX="4.75" PointY="19.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.BQUser" Width="1.5" PointX="19.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.BQDetails" Width="1.5" PointX="19.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.BQErrorLog" Width="1.5" PointX="20.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.BQMovingAudit" Width="1.5" PointX="20.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.BQUser" Width="1.5" PointX="4.75" PointY="20.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.BusinessProcess" Width="1.5" PointX="0.75" PointY="5.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.BusinessSettings" Width="1.5" PointX="19.75" PointY="15.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.CallMeBackHistory" Width="1.5" PointX="19.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.BusinessSettings" Width="1.5" PointX="6.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.CallMeBackHistory" Width="1.5" PointX="17.75" PointY="20.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.ChangeNumberLog" Width="1.5" PointX="3" PointY="67.5" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.ChangeOwnerHistory" Width="1.5" PointX="11.25" PointY="72.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.ChangeSpendingLimitLog" Width="1.5" PointX="20.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.City" Width="1.5" PointX="20.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.ChangeSpendingLimitLog" Width="1.5" PointX="19.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.City" Width="1.5" PointX="12.75" PointY="21.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.ClosingReasons" Width="1.5" PointX="20.75" PointY="6.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.CNCounterOfRetry" Width="1.5" PointX="5.75" PointY="1" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.ConnectedUsers" Width="1.5" PointX="8.25" PointY="48" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.ContactNumberValidation" Width="1.5" PointX="8" PointY="1" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.Countries" Width="1.5" PointX="6.75" PointY="20.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.Country" Width="1.5" PointX="8.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Countries" Width="1.5" PointX="21.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Country" Width="1.5" PointX="21.75" PointY="19.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.Courier" Width="1.5" PointX="10.75" PointY="1.875" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.CourierWorkingTime" Width="1.5" PointX="13" PointY="1" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.CreditCardRegistration" Width="1.5" PointX="3" PointY="70.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.CreditTransferLog" Width="1.5" PointX="10.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.CreditTransferLog" Width="1.5" PointX="22.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.CRM_LogTransaction" Width="1.5" PointX="9.25" PointY="63.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.CustomerAdsConsumption" Width="1.5" PointX="14.25" PointY="78.125" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.CustomerAgeRange" Width="1.5" PointX="14.25" PointY="73.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.CustomerContactInfo" Width="1.5" PointX="21.75" PointY="12.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.CustomerDelivaryErrors" Width="1.5" PointX="12.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.CustomerContactInfo" Width="1.5" PointX="22.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.CustomerDelivaryErrors" Width="1.5" PointX="22.75" PointY="7.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.CustomerEligibililty" Width="1.5" PointX="1.5" PointY="62.5" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.CustomerFlowStatusFlags" Width="1.5" PointX="3" PointY="74.25" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.CustomerIdUpdate" Width="1.5" PointX="3" PointY="77.25" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.CustomerMigrationDetails" Width="1.5" PointX="3" PointY="81.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.CustomerPreferencesLogs" Width="1.5" PointX="21.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.CustomerPreferencesLogs" Width="1.5" PointX="8.75" PointY="22.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.CustomerPromoCodes" Width="1.5" PointX="16.5" PointY="86" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.CustomersAllowanceRequests" Width="1.5" PointX="8" PointY="17" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.CustomerSearchedCountries" Width="1.5" PointX="17.75" PointY="21.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.CustomersOffers" Width="1.5" PointX="21.75" PointY="18.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.CustomerSurvey" Width="1.5" PointX="19.75" PointY="21.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.CustomerVATDetails" Width="1.5" PointX="21.75" PointY="21.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.CVMPromo" Width="1.5" PointX="22.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.DealerAppReservePromo" Width="1.5" PointX="2.75" PointY="22.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.DeepLinkingParams" Width="1.5" PointX="22.75" PointY="3.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.DeliveryCancellationReason" Width="1.5" PointX="22.75" PointY="6.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.DeliveryLookUPs" Width="1.5" PointX="22.75" PointY="9.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.DeliveryMethods" Width="1.5" PointX="14.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.CustomersAllowanceRequests" Width="1.5" PointX="20" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.CustomerSearchedCountries" Width="1.5" PointX="22.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.CustomersOffers" Width="1.5" PointX="14.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.CustomerSurvey" Width="1.5" PointX="21.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.CustomerVATDetails" Width="1.5" PointX="0.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.CVMPromo" Width="1.5" PointX="2.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.DealerAppReservePromo" Width="1.5" PointX="4.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.DeepLinkingParams" Width="1.5" PointX="23.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.DeliveryCancellationReason" Width="1.5" PointX="16.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.DeliveryLookUPs" Width="1.5" PointX="23.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.DeliveryMethods" Width="1.5" PointX="18.75" PointY="23.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.DeliveryRequest" Width="1.5" PointX="17.25" PointY="74" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.DeliveryRequestStatus" Width="1.5" PointX="4.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.DeliveryRequestStatus" Width="1.5" PointX="23.75" PointY="20.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.DeliveryRequestTracking" Width="1.5" PointX="19.5" PointY="72" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.DeliveryServiceTransactionLog" Width="1.5" PointX="23.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.DeliveryServiceTransactionLog" Width="1.5" PointX="23.75" PointY="23.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.DeliveryTrackingStatus" Width="1.5" PointX="19.5" PointY="84.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.Denomination" Width="1.5" PointX="15.75" PointY="5.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.DenominationLog" Width="1.5" PointX="18" PointY="5" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.DeviceProperty" Width="1.5" PointX="23.75" PointY="15.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.DeviceRegistration" Width="1.5" PointX="23.75" PointY="18.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.DocumentationPage" Width="1.5" PointX="23.75" PointY="21.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.DWH_Events" Width="1.5" PointX="24.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.DWHJobMoniter" Width="1.5" PointX="24.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Denomination" Width="1.5" PointX="5.75" PointY="17.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.DenominationLog" Width="1.5" PointX="8" PointY="17" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.DeviceProperty" Width="1.5" PointX="24.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.DeviceRegistration" Width="1.5" PointX="24.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.DocumentationPage" Width="1.5" PointX="24.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.DWH_Events" Width="1.5" PointX="10.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.DWHJobMoniter" Width="1.5" PointX="24.75" PointY="10.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.ESimDetails" Width="1.5" PointX="18" PointY="64.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.ExchangePricePlan" Width="1.5" PointX="6.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.ExchangePricePlan" Width="1.5" PointX="6.75" PointY="25.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.ExtraPromoCode" Width="1.5" PointX="16.5" PointY="88.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.FlowStatusFlags" Width="1.5" PointX="24.75" PointY="9.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.FulfillmentPreRequisites" Width="1.5" PointX="16.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.FlowStatusFlags" Width="1.5" PointX="12.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.FulfillmentPreRequisites" Width="1.5" PointX="25.75" PointY="14.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.GovernorateAreas" Width="1.5" PointX="3" PointY="106.625" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.Governorates" Width="1.5" PointX="0.75" PointY="106.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.HDPActivationArea" Width="1.5" PointX="18.75" PointY="24.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.HDPAllowedPhoneNo" Width="1.5" PointX="0.75" PointY="16.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.HDPAuditLog" Width="1.5" PointX="20.75" PointY="24.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.HDPConfiguration" Width="1.5" PointX="8.75" PointY="25.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.HDPGeneratedPin" Width="1.5" PointX="3" PointY="16" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.HippoVerifiedEmails" Width="1.5" PointX="10.75" PointY="25.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.HomeDeliveryStatus" Width="1.5" PointX="25.75" PointY="12.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.HomeScreenNotification" Width="1.5" PointX="12.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.HDPActivationArea" Width="1.5" PointX="25.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.HDPAllowedPhoneNo" Width="1.5" PointX="15.75" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.HDPAuditLog" Width="1.5" PointX="25.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.HDPConfiguration" Width="1.5" PointX="20.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.HDPGeneratedPin" Width="1.5" PointX="18" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.HippoVerifiedEmails" Width="1.5" PointX="25.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.HomeDeliveryStatus" Width="1.5" PointX="26.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.HomeScreenNotification" Width="1.5" PointX="0.75" PointY="26.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.HomeScreenNotificationButton" Width="1.5" PointX="5.25" PointY="101.875" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.IdentityAddresses" Width="1.5" PointX="5.25" PointY="129.125" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.IdentityImages" Width="1.5" PointX="5.25" PointY="134.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.IDType" Width="1.5" PointX="25.75" PointY="15.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.ImagesLookup" Width="1.5" PointX="25.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.IDType" Width="1.5" PointX="26.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.ImagesLookup" Width="1.5" PointX="26.75" PointY="6.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.IncreaseCreditLimitByCardLog" Width="1.5" PointX="11.5" PointY="61.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.InstantCommissionRequest" Width="1.5" PointX="25.75" PointY="21.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.Latency" Width="1.5" PointX="22.75" PointY="25.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.Log" Width="1.5" PointX="24.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.InstantCommissionRequest" Width="1.5" PointX="26.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Latency" Width="1.5" PointX="14.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Log" Width="1.5" PointX="16.75" PointY="26.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.LoginProvider" Width="1.5" PointX="3.75" PointY="59.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.LookUps" Width="1.5" PointX="18" PointY="0.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.LookUpsTypes" Width="1.5" PointX="15.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.LookUps" Width="1.5" PointX="3" PointY="15.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.LookUpsTypes" Width="1.5" PointX="0.75" PointY="16.25" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.LostSIMsLogs" Width="1.5" PointX="11.25" PointY="94.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.MessagesTemplates" Width="1.5" PointX="26.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.MethodTrace" Width="1.5" PointX="0.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.MessagesTemplates" Width="1.5" PointX="22.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.MethodTrace" Width="1.5" PointX="24.75" PointY="26.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.MNP_Details" Width="1.5" PointX="6.75" PointY="64.25" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.MNPChangeNumberLog" Width="1.5" PointX="3" PointY="84.375" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.MNPStaging" Width="1.5" PointX="11.25" PointY="97.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.MNPStatuses" Width="1.5" PointX="2.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.MNPStatuses" Width="1.5" PointX="26.75" PointY="26.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.ModuleDialogues" Width="1.5" PointX="10.75" PointY="10.5" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.MonitoredProcess" Width="1.5" PointX="3" PointY="5" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.MonitoredProcessBlocking" Width="1.5" PointX="5.25" PointY="5.5" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.MonitoringType" Width="1.5" PointX="0.75" PointY="8.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.MSISDNValidation" Width="1.5" PointX="26.75" PointY="3.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.Najd_SMS_List" Width="1.5" PointX="26.75" PointY="6.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.Nationality" Width="1.5" PointX="26.75" PointY="25.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.NETrigger" Width="1.5" PointX="27.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.MSISDNValidation" Width="1.5" PointX="2.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Najd_SMS_List" Width="1.5" PointX="27.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Nationality" Width="1.5" PointX="27.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.NETrigger" Width="1.5" PointX="27.75" PointY="20.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.NotificationChannels" Width="1.5" PointX="9.75" PointY="101.375" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.NotificationClassifications" Width="1.5" PointX="0.75" PointY="148.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.Notifications" Width="1.5" PointX="5.25" PointY="122.625" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.NotificationTypes" Width="1.5" PointX="3" PointY="148.125" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.NotificationTypesChannels" Width="1.5" PointX="12" PointY="125.25" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.NPSLogs" Width="1.5" PointX="6" PointY="68.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.OffersDetail" Width="1.5" PointX="14.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.OffersDetail" Width="1.5" PointX="28.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.OffersDetail_preprod" Width="1.5" PointX="28.75" PointY="4.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.OneTimeRechargeByCardLog" Width="1.5" PointX="20.5" PointY="89.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.OperationType" Width="1.5" PointX="27.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.OperationType" Width="1.5" PointX="28.75" PointY="8.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.OTP" Width="1.5" PointX="18" PointY="91.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.OTPMonitoredProcess" Width="1.5" PointX="16.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.OTPMonitoredProcess" Width="1.5" PointX="18.75" PointY="28.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PACIRequests" Width="1.5" PointX="3" PointY="92.125" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PaymentBatchTransactions" Width="1.5" PointX="7" PointY="55.25" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PaymentStatus" Width="1.5" PointX="3" PointY="88.25" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PaymentTransactions" Width="1.5" PointX="9.25" PointY="54.875" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PaymentTransactionsHistory" Width="1.5" PointX="11.5" PointY="55.625" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PaymentTypes" Width="1.5" PointX="7" PointY="60.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.PlanBannersConfiguration" Width="1.5" PointX="27.75" PointY="18.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.PlanFiltersConfiguration" Width="1.5" PointX="18.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.PlanBannersConfiguration" Width="1.5" PointX="28.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.PlanFiltersConfiguration" Width="1.5" PointX="28.75" PointY="28.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PlanTransactionHistory" Width="1.5" PointX="3" PointY="97.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.PlanType" Width="1.5" PointX="27.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.PlanType" Width="1.5" PointX="4.75" PointY="29.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PostPaidBillPayments" Width="1.5" PointX="14.5" PointY="62.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.PostpaidPricePlans" Width="1.5" PointX="28.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.Preference" Width="1.5" PointX="28.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.PostpaidPricePlans" Width="1.5" PointX="6.75" PointY="29.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Preference" Width="1.5" PointX="8.75" PointY="29.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.ProAdsParams" Width="1.5" PointX="14.25" PointY="89.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.Product" Width="1.5" PointX="12.75" PointY="14.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.ProductSelling" Width="1.5" PointX="15" PointY="14" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.ProductSellingException" Width="1.5" PointX="4.75" PointY="28.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.ProAdsParams_Preprod" Width="1.5" PointX="15" PointY="14.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Product" Width="1.5" PointX="15.75" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.ProductSelling" Width="1.5" PointX="18" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.ProductSellingException" Width="1.5" PointX="10.75" PointY="29.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PromoCode" Width="1.5" PointX="14.25" PointY="82.125" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PromoDiscount" Width="1.5" PointX="8" PointY="9" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PromoDiscountType" Width="1.5" PointX="5.75" PointY="10.125" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PromoEligibilityType" Width="1.5" PointX="5.75" PointY="13.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.PromoForLater" Width="1.5" PointX="28.75" PointY="6.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.PromoStatus" Width="1.5" PointX="6.75" PointY="28.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.PromoForLater" Width="1.5" PointX="29.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.PromoStatus" Width="1.5" PointX="29.75" PointY="15.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PromotionalAds" Width="1.5" PointX="12" PointY="88.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.PromotionDenominations" Width="1.5" PointX="8.75" PointY="28.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.PromotionHistory" Width="1.5" PointX="28.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.PromotionalAds_Preprod" Width="1.5" PointX="12.75" PointY="14" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.PromotionDenominations" Width="1.5" PointX="29.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.PromotionHistory" Width="1.5" PointX="20.75" PointY="29.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PromotionType" Width="1.5" PointX="7.75" PointY="4.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.PromoType" Width="1.5" PointX="12" PointY="85.625" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.Province" Width="1.5" PointX="13" PointY="3.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.RawEvent" Width="1.5" PointX="26.75" PointY="28.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.RechargServicestatus" Width="1.5" PointX="28.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.RawEvent" Width="1.5" PointX="30.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.RechargServicestatus" Width="1.5" PointX="29.75" PointY="22.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.Recurrent" Width="1.5" PointX="5.25" PointY="73.625" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.RecurrentTransaction" Width="1.5" PointX="11.5" PointY="68.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.RedeemedPromotion" Width="1.5" PointX="29.75" PointY="10.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.RedemptionChannel" Width="1.5" PointX="29.75" PointY="13.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.RedemptionLog" Width="1.5" PointX="29.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.RedeemedPromotion" Width="1.5" PointX="30.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.RedemptionChannel" Width="1.5" PointX="30.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.RedemptionLog" Width="1.5" PointX="12.75" PointY="30.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.Registration" Width="1.5" PointX="0.75" PointY="72.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.RegistrationHomeScreenNotification" Width="1.5" PointX="3" PointY="100.875" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.RegistrationLoginProvider" Width="1.5" PointX="6" PointY="86.125" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.RegistrationLoginProviderDetails" Width="1.5" PointX="8.25" PointY="87.875" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.RegistrationStatus" Width="1.5" PointX="3" PointY="110" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.RegistrationUserProfile" Width="1.5" PointX="3" PointY="112.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.ReportCoverage" Width="1.5" PointX="29.75" PointY="20.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.ResendEmailAndSmsHistory" Width="1.5" PointX="20.75" PointY="29.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.ResendLoginCode" Width="1.5" PointX="22.75" PointY="29.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.ReservationStatus" Width="1.5" PointX="30.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.Return_Reasons" Width="1.5" PointX="30.75" PointY="3.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.Salutation" Width="1.5" PointX="30.75" PointY="6.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.SaveCustomerSelection" Width="1.5" PointX="10.75" PointY="30.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.ReportCoverage" Width="1.5" PointX="14.75" PointY="30.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.ResendEmailAndSmsHistory" Width="1.5" PointX="30.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.ResendLoginCode" Width="1.5" PointX="30.75" PointY="28.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.ReservationStatus" Width="1.5" PointX="0.75" PointY="31.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Return_Reasons" Width="1.5" PointX="31.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Salutation" Width="1.5" PointX="31.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.SaveCustomerSelection" Width="1.5" PointX="31.75" PointY="16.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.SCChannels" Width="1.5" PointX="3.75" PointY="63" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.ScheduleHistory" Width="1.5" PointX="16.75" PointY="30.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.SCMethods" Width="1.5" PointX="30.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.ScheduleHistory" Width="1.5" PointX="16.75" PointY="31.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.SCMethods" Width="1.5" PointX="31.75" PointY="19.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.SCModules" Width="1.5" PointX="6" PointY="45.375" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.ScUsersAccessInfo" Width="1.5" PointX="6" PointY="51.375" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.ServiceDeliveredLog" Width="1.5" PointX="11.5" PointY="52.125" IsExpanded="true" />
@@ -197,60 +201,62 @@
         <EntityTypeShape EntityType="VMWSCModel.Services" Width="1.5" PointX="4.75" PointY="56.375" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.Settings" Width="1.5" PointX="10" PointY="13.875" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.SettingsCategory" Width="1.5" PointX="7.75" PointY="14.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.SevereErrorNotification" Width="1.5" PointX="30.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.SevereErrorNotification" Width="1.5" PointX="22.75" PointY="31.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.ShipmentDetails" Width="1.5" PointX="11.25" PointY="106.125" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.SIMDeliveryOption" Width="1.5" PointX="12.75" PointY="10.875" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.SimReplacement" Width="1.5" PointX="6.75" PointY="98.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.SMSLog" Width="1.5" PointX="0.75" PointY="31.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.SMSLog" Width="1.5" PointX="31.75" PointY="22.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.SocialQueueHistory" Width="1.5" PointX="3" PointY="116" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.StarterPlan" Width="1.5" PointX="31.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.StarterPlan" Width="1.5" PointX="24.75" PointY="31.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.SubscribeBilling" Width="1.5" PointX="5.25" PointY="81.5" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.SubscribeBillingTransaction" Width="1.5" PointX="11.5" PointY="81.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.SubscripthionPlan" Width="1.5" PointX="12.75" PointY="31.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.sysdiagrams" Width="1.5" PointX="31.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.SubscripthionPlan" Width="1.5" PointX="26.75" PointY="31.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.sysdiagrams" Width="1.5" PointX="32.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.Threshold" Width="1.5" PointX="17.25" PointY="69.375" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.ThresholdTransaction" Width="1.5" PointX="19.5" PointY="68.125" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.ThresholdType" Width="1.5" PointX="15" PointY="70.625" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.TransactionStatus" Width="1.5" PointX="9.25" PointY="67.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.TygoConfigurations" Width="1.5" PointX="31.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.TygoConfigurations" Width="1.5" PointX="2.75" PointY="32.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.TygoOrders" Width="1.5" PointX="20.25" PointY="76.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.UniqueNumber" Width="1.5" PointX="31.75" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.UniqueNumber" Width="1.5" PointX="32.75" PointY="3.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.UpdateEmailRequest" Width="1.5" PointX="3" PointY="118.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.UserCreditCard" Width="1.5" PointX="28.75" PointY="31.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.UserCreditCard" Width="1.5" PointX="4.75" PointY="32.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.UserDevices" Width="1.5" PointX="3" PointY="122.25" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.UserIdentity" Width="1.5" PointX="3" PointY="128.375" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.UserNotificationPermissions" Width="1.5" PointX="12" PointY="78.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.UsersAppRate" Width="1.5" PointX="30.75" PointY="31.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.UsersAppRatingTransactions" Width="1.5" PointX="32.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.UsersAppRate" Width="1.5" PointX="32.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.UsersAppRatingTransactions" Width="1.5" PointX="6.75" PointY="32.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.UserSelectedAddOns" Width="1.5" PointX="3" PointY="134.125" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.UserSelectedAddOnsDetails" Width="1.5" PointX="5.25" PointY="137.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.UserSelectedBundle" Width="1.5" PointX="2.75" PointY="32.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.UserSelectedBundle" Width="1.5" PointX="18.75" PointY="32.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.UserSelectedPlan" Width="1.5" PointX="9" PointY="95" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.UserSignature" Width="1.5" PointX="3" PointY="137.625" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.VanityLevelPromotions" Width="1.5" PointX="9" PointY="107.25" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.VanityLevels" Width="1.5" PointX="6.75" PointY="105.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.VanityLevelsWithNoPromo" Width="1.5" PointX="4.75" PointY="32.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.VanityLevelsWithNoPromo" Width="1.5" PointX="32.75" PointY="25.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.Verification" Width="1.5" PointX="3" PointY="140.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.VerificationDetails" Width="1.5" PointX="32.75" PointY="3.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.VerificationOTP" Width="1.5" PointX="6.75" PointY="32.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.VerificationDetails" Width="1.5" PointX="28.75" PointY="32.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.VerificationOTP" Width="1.5" PointX="30.75" PointY="32.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.VerifyEmail" Width="1.5" PointX="3" PointY="144.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.WebToolLog" Width="1.5" PointX="18.75" PointY="32.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.WhiteListEmails" Width="1.5" PointX="32.75" PointY="22.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.WorkFlow_Transactions" Width="1.5" PointX="24.75" PointY="32.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.WebToolLog" Width="1.5" PointX="32.75" PointY="32.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.WhiteListEmails" Width="1.5" PointX="8.75" PointY="33.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.WorkFlow_Transactions" Width="1.5" PointX="33.75" PointY="9.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.WSCAPIRoles" Width="1.5" PointX="8.25" PointY="45.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.WSCAPISession" Width="1.5" PointX="32.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.WSCAPISession" Width="1.5" PointX="33.75" PointY="12.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.WSCAPIUsers" Width="1.5" PointX="6" PointY="47.875" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.WSCSession" Width="1.5" PointX="0.75" PointY="0.875" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.WSCSessionData" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.AuditLogBackUp" Width="1.5" PointX="32.75" PointY="28.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.connected" Width="1.5" PointX="33.75" PointY="8.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.Genders" Width="1.5" PointX="8.75" PointY="33.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.IdentityProviders" Width="1.5" PointX="33.75" PointY="11.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.MaritalStatuses" Width="1.5" PointX="33.75" PointY="14.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.NobillRechargeConfiguration" Width="1.5" PointX="14.75" PointY="33.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.NumberSwap" Width="1.5" PointX="20.75" PointY="33.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.ProcessFulfuilments" Width="1.5" PointX="33.75" PointY="17.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VMWSCModel.RegLogDetails" Width="1.5" PointX="32.75" PointY="33.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.ActivationNumbers_BK" Width="1.5" PointX="33.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.AuditLogBackUp" Width="1.5" PointX="33.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.connected" Width="1.5" PointX="34.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Genders" Width="1.5" PointX="34.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.IdentityProviders" Width="1.5" PointX="34.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.MaritalStatuses" Width="1.5" PointX="10.75" PointY="34.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.NobillRechargeConfiguration" Width="1.5" PointX="12.75" PointY="34.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.NumberSwap" Width="1.5" PointX="14.75" PointY="34.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.ProcessFulfuilments" Width="1.5" PointX="34.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Province_BackUp" Width="1.5" PointX="34.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.RegLogDetails" Width="1.5" PointX="34.75" PointY="29.75" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.SIMDeliveryOptionMapping" Width="1.5" PointX="15" PointY="11" IsExpanded="true" />
         <AssociationConnector Association="VMWSCModel.FK_AbsherDetails_AbsherCategory" ManuallyRouted="false" />
         <AssociationConnector Association="VMWSCModel.FK_Access_AccessType" ManuallyRouted="false" />
@@ -351,6 +357,7 @@
         <AssociationConnector Association="VMWSCModel.FK_PlanTransactionHistory_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="VMWSCModel.FK_PayPostPaidBillLog_RechargServicestatus" ManuallyRouted="false" />
         <AssociationConnector Association="VMWSCModel.FK_ProAdsParams_PromotionalAds" ManuallyRouted="false" />
+        <AssociationConnector Association="VMWSCModel.FK_ProAdsParamsPreprod_PromotionalAdsPreprod" ManuallyRouted="false" />
         <AssociationConnector Association="VMWSCModel.FK_ProductSelling_Product" ManuallyRouted="false" />
         <AssociationConnector Association="VMWSCModel.FK_PromoCode_PromoCode" ManuallyRouted="false" />
         <AssociationConnector Association="VMWSCModel.FK_PromoDiscount_PromoDiscount" ManuallyRouted="false" />
