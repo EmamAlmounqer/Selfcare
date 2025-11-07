@@ -37,7 +37,6 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
             // Check if this is the GetPlans endpoint
             var routeData = actionContext.RequestContext.RouteData;
-            var routeTemplate = actionContext.Request.RequestUri.AbsolutePath;
 
             // Safely get controller and action from route data (may not exist with attribute routing)
             string controller = null;

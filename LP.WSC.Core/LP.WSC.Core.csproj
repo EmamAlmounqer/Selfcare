@@ -172,7 +172,7 @@
       <HintPath>C:\Dlls\System.Web.Http.dll</HintPath>
     </Reference>
     <Reference Include="System.Web.Http.WebHost">
-      <HintPath>..\LP.WSC.Micro.AutoRechargeDetails.API.V2\bin\System.Web.Http.WebHost.dll</HintPath>
+      <HintPath>C:\Dlls\System.Web.Http.WebHost.dll</HintPath>
     </Reference>
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
