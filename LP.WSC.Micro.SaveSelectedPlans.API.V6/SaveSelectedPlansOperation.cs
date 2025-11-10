@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
@@ -11,17 +10,12 @@ using LP.WSC.Micro.DataContract.Extras;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.Utilites;
-using LP.WSC.NobillCommunicator.VMNobillAPIs;
-using LP.WSC.NobillCommunicator;
-using booleanResult = LP.WSC.Micro.DataContract.SaveSelectedPlansV3.booleanResult;
 using LP.WSC.Core.eNETIntegration;
 using LP.WSC.Core.MNPIntegration;
 using LP.WSC.Core.CRMIntegration;
-using LP.WSC.NobillCommunicator.NumberManagementCalls;
-using LP.Core.Utilities.ExtensionMethods;
-using LP.WSC.Core.ExternalProductAPIs;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 {
@@ -35,6 +29,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
         private static string _summaryAPIURL = ConfigurationManager.AppSettings["SummaryAPIURL"];
         private static string _randomNumberApiUrl = ConfigurationManager.AppSettings["RandomNumberAPIURL"];
+        private static string _bookedNumbersApiUrl = ConfigurationManager.AppSettings["BookedNumberAPIURL"];
         public ConfirmationResponse Confirmation(string deliveryMethod, bool isIncludePromotion)
         {
             EvaluateCustomerResponse evaluateCustomerResponse = null;
@@ -54,7 +49,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlans(RegID, isIncludePromotion, out responseCode);
 
             BookedNumber details = new BookedNumber();
-            List<SubscriptionType> Promotions = new List<SubscriptionType>();
+            List<DataContract.SaveSelectedPlansV3.SubscriptionType> Promotions = new List<DataContract.SaveSelectedPlansV3.SubscriptionType>();
             bool isPlanPaid = false;
             Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID, out Promotions, out isPlanPaid).FirstOrDefault();
             Response.Promotions = Promotions;
@@ -343,7 +338,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             }
         }
 
-        public OverviewResponse GetOverview(string deliveryMethod, bool isIncludePromotion)
+        public async Task<OverviewResponse> GetOverview(string deliveryMethod, bool isIncludePromotion)
         {
             ConfirmationResponse confirmationResponse = this.Confirmation(deliveryMethod, isIncludePromotion);
             OverviewResponse response = OverviewResponse.From(confirmationResponse);
@@ -358,16 +353,47 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             
             bool isMbb = mbbProducts.Contains(prodCode);
             
-            if (isMbb || !string.IsNullOrWhiteSpace(response.NumberDetails?.MSISDN))
+            if (isMbb)
                 return response;
 
-            BookedNumber reservedNumber = ReserveRandomNumber();
+            BookedNumberOverview numberOverview = new BookedNumberOverview();
+            BookedNumber numberDetails = new BookedNumber();
+            BookedNumberOld numberMetadata = new BookedNumberOld();
 
-            if (reservedNumber.MSISDN == null)
-                response.Response = (new ValidationMsg())[ResponseCode.NewNumberNotreserved].Result;
+            //if there's no number assigned to user at this point,
+            //reserve a free random number, save metadata, fetch numberdetails from db
+            if (string.IsNullOrWhiteSpace(confirmationResponse.NumberDetails?.MSISDN)) 
+            {
+                numberMetadata = 
+                    await MakeHttpRequestAsync<BookedNumberOld>(_randomNumberApiUrl, RestSharp.Method.POST, "RandomNumberDetails");
 
-            response.NumberDetails = reservedNumber;
+                if (numberMetadata.MSISDN == null)
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.NewNumberNotreserved].Result;
+                    return response;
+                }
 
+                List<DataContract.SaveSelectedPlansV3.SubscriptionType> promotionsIgnored = new List<DataContract.SaveSelectedPlansV3.SubscriptionType>();
+                bool isPlanPaidIgnored;
+                numberDetails = new SaveSelectedPlans().GetNumberDetails(GetRegId(), out promotionsIgnored, out isPlanPaidIgnored).FirstOrDefault();
+            }
+            else
+            {
+                //if user has a number, fetch metadatata from bookedNumbers api
+                List<BookedNumberOld> numbers =
+                    await MakeHttpRequestAsync<List<BookedNumberOld>>(_bookedNumbersApiUrl,
+                        RestSharp.Method.GET, "ListResult"
+                        , new Dictionary<string, string>() { { "reservationTypes", ((int)ReservationType.initial).ToString() } });
+
+                //there can only be 1 initial number reservation for user.
+                //ideally there should be a check (n => n.msisdn == confirmationResponse.numberDetails.msisdn
+                //but since data on UAT is masked, it won't work on UAT.
+                numberMetadata = numbers.FirstOrDefault();
+                numberDetails = confirmationResponse.NumberDetails;
+            }
+
+            response.NumberDetails = BookedNumberOverview.From(numberDetails,numberMetadata);
+    
             return response;
         }
         private SummaryResult GetSummary()
@@ -390,11 +416,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             return summaryResult;
         }
 
-        private BookedNumber ReserveRandomNumber()
+        private async Task<T> MakeHttpRequestAsync<T>(string url, RestSharp.Method method, string specificObj=null, Dictionary<string, string> queryParams = null) where T : new()
         {
-            BookedNumber bookedNumber = new BookedNumber();
-            var client = new RestClient(_randomNumberApiUrl);
-            var request = new RestRequest(RestSharp.Method.POST);
+            var client = new RestClient(url);
+            var request = new RestRequest(method);
+
             request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
             request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
             request.AddHeader("Content-Type", "application/json");
@@ -402,14 +428,42 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
             request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
             request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-            IRestResponse response = client.Execute(request);
-            if (response.IsSuccessful)
+
+            foreach (var param in queryParams ?? Enumerable.Empty<KeyValuePair<string, string>>())
             {
-                var jObject = JObject.Parse(response.Content);
-                var details = jObject["RandomNumberDetails"].ToString();
-                bookedNumber = JsonConvert.DeserializeObject<BookedNumber>(details);
+                request.AddQueryParameter(param.Key, param.Value);
             }
-            return bookedNumber;
+
+            IRestResponse response = client.Execute(request);
+
+            if (!response.IsSuccessful)
+                return new T();
+
+
+            var jObject = JObject.Parse(response.Content);
+            string jsonString = jObject.ToString();
+
+            try
+            {
+                if (!string.IsNullOrEmpty(specificObj))
+                    jsonString = jObject[specificObj].ToString();
+
+                return JsonConvert.DeserializeObject<T>(jsonString);
+            }
+            catch
+            {
+                return new T();
+            }
+        }
+
+        private int GetRegId()
+        {
+            int regId = 0;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            return regId;
         }
     }
 }

@@ -133,6 +133,128 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
     [Serializable]
     [DataContract]
+    public class BookedNumberOverview
+    {
+        // From BookedNumber
+        [DataMember]
+        public string MSISDN { set; get; }
+
+        [DataMember]
+        public int VanityLevelID { set; get; }
+
+        [DataMember]
+        public string Cateogry { set; get; }
+
+        [DataMember]
+        public decimal Price { set; get; }
+
+        [DataMember]
+        public decimal DiscountedPrice { set; get; }
+
+        [DataMember]
+        public decimal SimPrice { set; get; }
+
+        [DataMember]
+        public bool IsEsim { set; get; }
+
+        [DataMember]
+        public decimal PriceWithoutPlan { set; get; }
+
+        [DataMember]
+        public bool IsMNP { set; get; }
+
+        [DataMember]
+        public bool IsNumberPaid { set; get; }
+
+        [DataMember]
+        public string BookingCode { set; get; }
+
+        [DataMember]
+        public string ReservationDate { set; get; }
+
+        [DataMember]
+        public string ExpiryDate { set; get; }
+
+        [DataMember]
+        public string StatusDesc { set; get; }
+
+        [DataMember]
+        public string TagName { set; get; }
+
+        [DataMember]
+        public int SubscriptionStatus { set; get; }
+
+        [DataMember]
+        public int NumberStatus { set; get; }
+
+        [DataMember]
+        public LP.WSC.Core.Utilites.ReservationType BookingStatus { get; set; }
+
+        [DataMember]
+        public int SubscriptionStatusChangeDays { get; set; }
+
+        [DataMember]
+        public string PUKCode { set; get; }
+
+        [DataMember]
+        public string InTransferTo { set; get; }
+
+        [DataMember]
+        public int TransferStatus { set; get; }
+
+        [DataMember]
+        public int Status { set; get; }
+
+        [DataMember]
+        public int? OperatorId { set; get; }
+
+        [DataMember]
+        public bool IsCustomerAllowedToChangeNumber { set; get; }
+
+        [DataMember]
+        public int MNPRecentStatus { set; get; }
+
+        public static BookedNumberOverview From(BookedNumber bookedNumber, BookedNumberOld numberMetadata)
+        {
+            if (bookedNumber == null && numberMetadata == null)
+                return new BookedNumberOverview();
+
+            return new BookedNumberOverview
+            {
+                MSISDN = bookedNumber?.MSISDN ?? numberMetadata?.MSISDN,
+                VanityLevelID = bookedNumber?.VanityLevelID
+                                != 0 ? bookedNumber.VanityLevelID : numberMetadata?.VanityLevelId ?? 0,
+                Cateogry = bookedNumber?.Cateogry,
+                Price = bookedNumber?.Price ?? 0m,
+                DiscountedPrice = bookedNumber?.DiscountedPrice ?? 0m,
+                SimPrice = bookedNumber?.SimPrice ?? 0m,
+                IsEsim = bookedNumber?.IsEsim ?? false,
+                PriceWithoutPlan = bookedNumber?.PriceWithoutPlan ?? 0m,
+                IsMNP = bookedNumber?.IsMNP ?? false,
+                IsNumberPaid = bookedNumber?.IsNumberPaid ?? false,
+
+                BookingCode = numberMetadata?.BookingCode,
+                ReservationDate = numberMetadata?.ReservationDate,
+                ExpiryDate = numberMetadata?.ExpiryDate,
+                StatusDesc = numberMetadata?.StatusDesc,
+                TagName = numberMetadata?.TagName,
+                SubscriptionStatus = numberMetadata?.SubscriptionStatus ?? 0,
+                NumberStatus = numberMetadata?.NumberStatus ?? 0,
+                BookingStatus = numberMetadata?.BookingStatus ?? default,
+                SubscriptionStatusChangeDays = numberMetadata?.SubscriptionStatusChangeDays ?? 0,
+                PUKCode = numberMetadata?.PUKCode,
+                InTransferTo = numberMetadata?.InTransferTo,
+                TransferStatus = numberMetadata?.TransferStatus ?? 0,
+                Status = numberMetadata?.Status ?? 0,
+                OperatorId = numberMetadata?.OperatorId,
+                IsCustomerAllowedToChangeNumber = numberMetadata?.IsCustomerAllowedToChangeNumber ?? false,
+                MNPRecentStatus = numberMetadata?.MNPRecentStatus ?? 0
+            };
+        }
+    }
+
+    [Serializable]
+    [DataContract]
     public class BookedNumberOld
     {
         [DataMember]
@@ -178,16 +300,17 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
     public class OverviewResponse : ConfirmationResponse
     {
+        [DataMember]
+        public new BookedNumberOverview NumberDetails { get; set; }
         public static OverviewResponse From(ConfirmationResponse res)
         {
             if (res == null) return null;
 
             return new OverviewResponse
             {
-                // copy all ConfirmationResponse fields
+                // copy all ConfirmationResponse fields except numberDetails
                 SavedPlans = res.SavedPlans,
                 Extras = res.Extras,
-                NumberDetails = res.NumberDetails,
                 TotalAmountVatIncluded = res.TotalAmountVatIncluded,
                 TotalAmountVatExcluded = res.TotalAmountVatExcluded,
                 TotalOriginalAmountVatIncluded = res.TotalOriginalAmountVatIncluded,

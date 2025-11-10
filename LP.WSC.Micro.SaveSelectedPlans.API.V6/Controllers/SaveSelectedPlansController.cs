@@ -10,6 +10,7 @@ using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API.V6.Controllers
 {
@@ -105,7 +106,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6.Controllers
         #endregion
         [Route("overview")]
         [HttpGet]
-        public OverviewResponse Overview(string deliveryMethod = null, bool? isIncludePromotion = false)
+        public async Task<OverviewResponse> OverviewAsync(string deliveryMethod = null, bool? isIncludePromotion = false)
         {
 
             var outParam = new Dictionary<string, object>();
@@ -119,7 +120,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6.Controllers
                 {
                     using (LP.WSC.Micro.SaveSelectedPlans.API.V6.SaveSelectedPlansOperation operation = new LP.WSC.Micro.SaveSelectedPlans.API.V6.SaveSelectedPlansOperation())
                     {
-                        returnParam = operation.GetOverview(deliveryMethod, isIncludePromotion ?? false);
+                        returnParam = await operation.GetOverview(deliveryMethod, isIncludePromotion ?? false);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetOverviewV6");
                         return returnParam;
