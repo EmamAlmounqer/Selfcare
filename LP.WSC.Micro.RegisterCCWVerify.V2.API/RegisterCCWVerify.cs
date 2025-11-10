@@ -1196,7 +1196,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                     if (!string.IsNullOrEmpty(paymentresponse.Processor_Response_Code))
                     {
                         responseCode = paymentgateway.ErrorMapping(int.Parse(paymentresponse.Processor_Response_Code));
-
+                        paymentgateway.AddCRMTicketWhenPaymentFailed(paymentresponse.Processor_Response_Code, number.BookedNumber, number.Email, responseCode.ToString());
                     }
                     else
                     {
@@ -1657,6 +1657,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
 
                         }
                         responseCode = paymentgateway.ErrorMapping(Response_Code);
+                        paymentgateway.AddCRMTicketWhenPaymentFailed(Response_Code.ToString(), number.BookedNumber, number.Email, responseCode.ToString());
                     }
                     else
                     {

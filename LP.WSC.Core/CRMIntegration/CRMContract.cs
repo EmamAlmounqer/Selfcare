@@ -34,6 +34,13 @@ namespace LP.WSC.Core.CRMIntegration
             Contact = 1,
             Account = 2
         }
+        public enum eBrand
+        {
+            FA = 1,
+            VM = 2,
+            NONVirgin = 3,
+
+        }
     }
 
     public class AddCustomerResponse

@@ -655,6 +655,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
 
                             }
                             responseCode = (int)paymentgateway.ErrorMapping(Response_Code);
+                            if (IsKSA)
+                            {
+                                paymentgateway.AddCRMTicketWhenPaymentFailed(Response_Code.ToString(), number.BookedNumber, number.Email, responseCode.ToString());
+                            }
                         }
                         else
                         {

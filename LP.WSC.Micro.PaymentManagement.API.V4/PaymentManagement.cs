@@ -454,6 +454,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         {
 
                             responseCode = (int)paymentgateway.ErrorMapping(int.Parse(Processor_Response_Code));
+                            if (IsKSA)
+                            {
+                                paymentgateway.AddCRMTicketWhenPaymentFailed(Processor_Response_Code, number.BookedNumber, number.Email, responseCode.ToString());
+                            }
                         }
                         else
                         {
@@ -1565,6 +1569,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         {
 
                             responseCode = (int)paymentgateway.ErrorMapping(int.Parse(Processor_Response_Code));
+                            if (IsKSA)
+                            {
+                                paymentgateway.AddCRMTicketWhenPaymentFailed(Processor_Response_Code, number.BookedNumber, number.Email, responseCode.ToString());
+                            }
                         }
                         else
                         {

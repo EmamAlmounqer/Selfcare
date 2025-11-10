@@ -1,16 +1,17 @@
-﻿using System;
+﻿using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.SendEmailPRTGAndCriticalError;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.wsPaymentGateWay;
+using LP.WSC.DataContracts;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Configuration;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using LP.WSC.Core.wsPaymentGateWay;
-using LP.WSC.Core.SendEmailPRTGAndCriticalError;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
-using LP.WSC.Core.SessionsManagement;
-using System.ComponentModel;
-using LP.WSC.DataContracts;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Core.General
 {
@@ -1830,6 +1831,40 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
             catch (Exception ex)
             {
                 return null;
+            }
+        }
+        public void AddCRMTicketWhenPaymentFailed(string paymentErrorCode, string MSISDN, string Email, string reason)
+        {
+            var paymentErrorToAddCRMTicket = GetKeyValue("PaymentErrorToAddCRMTicket")??"";
+            if (!string.IsNullOrEmpty(paymentErrorToAddCRMTicket))
+            {
+                var listPaymentErrorToAddCRMTicket = paymentErrorToAddCRMTicket.Split(',').ToList();
+                if (listPaymentErrorToAddCRMTicket.Contains(paymentErrorCode))
+                {
+                    var Brand = (int)CRMEnums.eBrand.VM;
+                    string Summary = $"Email : {Email} , ContactPhone : {MSISDN} , reason : {reason}";
+                    AddTicketResponse AddTicket = CRMWrapper.AddTicket(new AddTicketRequest()
+                    {
+                        PhoneNo = MSISDN,
+                        Summary = Summary,
+                        Description = Summary,
+                        Group_ID = "",
+                        Priorty = "",
+                        Status = "",
+                        TicketType = "",
+                        TicketCategory = GetKeyValue("PaymentFailureTicketCategory"),//"End service",
+                        SubTicketCategory = GetKeyValue("PaymentFailureSubTicketCategory"),// "Final Postpaid Deactivation",
+                        Attachment = "",
+                        ContactPhone = MSISDN,
+                        PendingFor = "",
+                        Source = "",
+                        numberLimit = "",
+                        FileName = "",
+                        Brand = Brand,
+                        Email = Email
+                    });
+
+                }
             }
         }
     }
