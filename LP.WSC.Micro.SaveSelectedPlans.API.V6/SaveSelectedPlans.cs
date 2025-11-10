@@ -1370,7 +1370,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 {
                     IsPromoCode = false,
                     Type = p.PromotionDTO.Type,
-                    Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ","),
+                    Value = p.PromotionDTO.Value.Replace("_", "-"),
                     PromotionCode = p.PromotionId + "_" + p.PluginCode
                 })
             );
