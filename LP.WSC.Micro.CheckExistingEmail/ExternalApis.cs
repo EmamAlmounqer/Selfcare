@@ -2032,7 +2032,7 @@ namespace LP.WSC.Micro.ExternalApis
                     //-------------------------------chargeAuthorizedAmount
                     try
                     {
-                        var AuthPayment = db.ServicePayment.Where(x => x.RegId == number.RegId && x.PaymentStatus != (int)Core.wsPaymentGateWay.PaymentStatus.Void && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(x => x.ID).FirstOrDefault();
+                        var AuthPayment = db.ServicePayment.Where(x => x.RegId == number.RegId && (x.PaymentStatus == null  || x.PaymentStatus != (int)Core.wsPaymentGateWay.PaymentStatus.Void) && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(x => x.ID).FirstOrDefault();
                         if (AuthPayment != null)
                         {
                             var isforFamily = false;
@@ -2201,9 +2201,9 @@ namespace LP.WSC.Micro.ExternalApis
 
                         }
                     }
-                    catch
+                    catch (Exception ex)
                     {
-
+                        LP.WSC.Core.Logs.Logs.Error(ex, null);
                     }
                     return true;
                 }
