@@ -68,16 +68,16 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
 
         public List<PlanFilter> GetPlanFilters()
         {
+            var result = new List<PlanFilter>();
+
             using (WSCEntities db = new WSCEntities())
             {
                 var planConfigs = db.PlanFiltersConfiguration.ToList();
                 
                 if (planConfigs == null || !planConfigs.Any())
                 {
-                    return new List<PlanFilter>();
+                    return result;
                 }
-
-                var result = new List<PlanFilter>();
 
                 foreach (var p in planConfigs)
                 {

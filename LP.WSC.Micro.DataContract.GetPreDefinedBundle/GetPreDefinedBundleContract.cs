@@ -385,11 +385,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember]
         public int MaxValue { get; set; }
         [DataMember]
-        public int LowerValue { get; set; }
-        [DataMember]
-        public int UpperValue { get; set; }
-        [DataMember]
-        public bool IsUlimited { get; set; }
+        public bool IsUnlimited { get; set; }
     }    
 
     [Serializable]

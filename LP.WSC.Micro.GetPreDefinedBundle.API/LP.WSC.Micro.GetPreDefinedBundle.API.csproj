@@ -175,6 +175,10 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.GetPreDefinedBundle\LP.WSC.Micro.DataContract.GetPreDefinedBundle.csproj">
       <Project>{83caa408-c101-4ebd-9683-a39a8657ffba}</Project>
       <Name>LP.WSC.Micro.DataContract.GetPreDefinedBundle</Name>
