@@ -27,7 +27,8 @@ namespace LP.WSC.DataAccess
         public System.DateTime CreationDate { get; set; }
         public System.DateTime ExpiryDate { get; set; }
         public bool IsUsed { get; set; }
-    
+        public bool IsVerified { get; set; }
+
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TygoOrders> TygoOrders { get; set; }
     }

@@ -10,7 +10,6 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
-using System.Web;
 
 namespace LP.WSC.Micro.Tygo.API.V1
 {
@@ -424,16 +423,82 @@ namespace LP.WSC.Micro.Tygo.API.V1
             
             try
             {
-                // TODO: Implement OTP verification logic
-                // 1. Validate OTP ID exists in database
-                // 2. Check OTP code matches stored value
-                // 3. Verify OTP hasn't expired
-                // 4. Update TygoOrders record status
-                // 5. Mark OTP as verified
-                // 6. Handle retry limits and lockout
-                
-                response.Message = "success"; // Placeholder
-                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                using (WSCEntities db = new WSCEntities())
+                {
+                    try
+                    {
+                        // 1. Validate request parameters
+                        if (request == null || request.Code == null || request.Id == 0 )
+                        {
+                            string errorDetails = $"VerifyOrderOtp validation failed - Missing required objects: " +
+                                $"request={request != null}, " +
+                                $"request.Code={request?.Code != null}, " +
+                                $"request.Id={request?.Id != null}, ";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            return response;
+                        }
+
+                        // 2. Validate OTP ID exists in database
+                        var tygoOrder = db.TygoOrders.Where(x => x.OtpID == request.Id)
+                            .FirstOrDefault();
+
+                        if (tygoOrder == null)
+                        {
+                            string errorDetails = $"No matching OTP Id found: " +
+                                $"request={request != null}, " +
+                                $"request.Code={request?.Code != null}, " +
+                                $"request.Id={request?.Id != null}, ";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                            return response;
+                        }
+
+
+                        // 3. Check OTP code matches stored value
+                        if (tygoOrder.OTP == null || tygoOrder.OTP.Code != request.Code)
+                        {
+                            string errorDetails = $"Invalid OTP provided: " +
+                                $"request={request != null}, " +
+                                $"request.Code={request?.Code != null}, " +
+                                $"request.Id={request?.Id != null}, ";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                            return response;
+                        }
+
+                        // 4. Verify OTP hasn't expired
+                        if (tygoOrder.OTP.ExpiryDate > DateTime.Now)
+                        {
+                            string errorDetails = $"OTP has expired: " +
+                                $"request={request != null}, " +
+                                $"request.Code={request?.Code != null}, " +
+                                $"request.Id={request?.Id != null}, ";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                            return response;
+                        }
+
+                        // 5. Mark OTP as verified 
+                        tygoOrder.OTP.IsVerified = true;
+
+                        db.SaveChanges();
+
+                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    }
+                    catch (Exception ex)
+                    {
+                        string errorDetails = $"VerifyOrderOtp operation failed: " +
+                            $"Id='{request?.Id}', " +
+                            $"Code='{request?.Code}', " +
+                            $"Exception={ex.Message}, " +
+                            $"StackTrace={ex.StackTrace}";
+                        LP.WSC.Core.Logs.Logs.Error(new Exception(errorDetails, ex), null);
+                        response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    }
+                }
+
+                return response;
             }
             catch (Exception ex)
             {

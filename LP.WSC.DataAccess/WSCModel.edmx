@@ -1687,6 +1687,7 @@ warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a p
           <Property Name="CreationDate" Type="datetime" Nullable="false" />
           <Property Name="ExpiryDate" Type="datetime" Nullable="false" />
           <Property Name="IsUsed" Type="bit" Nullable="false" />
+          <Property Name="IsVerified" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="OTPMonitoredProcess">
           <Key>
@@ -7434,6 +7435,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="ExpiryDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="IsUsed" Type="Boolean" Nullable="false" />
+          <Property Name="IsVerified" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="TygoOrders" Relationship="Self.FK_TygoOrders_OTP" FromRole="OTP" ToRole="TygoOrders" />
         </EntityType>
         <EntityType Name="OTPMonitoredProcess">
@@ -13295,6 +13297,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
                 <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
                 <ScalarProperty Name="IsUsed" ColumnName="IsUsed" />
+                <ScalarProperty Name="IsVerified" ColumnName="IsVerified" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

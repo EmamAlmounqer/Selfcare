@@ -171,10 +171,10 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     //Please update based on individual usage
     [Serializable]
     [DataContract]
-    public class VerifyOrderOtpRequest
+    public class VerifyOrderOtpRequest  
     {
         [DataMember]
-        public string Id { get; set; }
+        public int Id { get; set; }
         
         [DataMember]
         public string Code { get; set; }

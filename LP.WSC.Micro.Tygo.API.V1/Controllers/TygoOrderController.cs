@@ -187,8 +187,52 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         [Route("verify-otp")]
         public IHttpActionResult VerifyOrderOtp(VerifyOrderOtpRequest request)
         {
-            //NOTE: This is a placeholder implementation. Replace with actual OTP verification logic.
-            return Ok();
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object>
+            {
+                { "OtpId", request?.Id },
+                { "Code", request?.Code }
+            };
+
+            VerifyOrderOtpResponse returnParam = new VerifyOrderOtpResponse();
+            WebAPIResponse faildresponse;
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (TygoOrderOperation tygoOperation = new TygoOrderOperation())
+                    {
+                        returnParam = tygoOperation.VerifyOrderOtp(request);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "Tygo.PlaceOrder");
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return Content(HttpStatusCode.OK, returnParam);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                }
+            }
         }
 
         /// <summary>
