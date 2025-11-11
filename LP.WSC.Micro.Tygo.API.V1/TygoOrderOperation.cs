@@ -5,6 +5,7 @@ using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.Tygo.V1;
+using LP.WSC.NobillCommunicator.NumberManagementCalls;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -664,31 +665,242 @@ namespace LP.WSC.Micro.Tygo.API.V1
         public CancelOrderResponse CancelOrder(CancelOrderRequest request)
         {
             CancelOrderResponse response = new CancelOrderResponse();
-            
-            try
+
+            using (WSCEntities db = new WSCEntities())
             {
-                // TODO: Implement order cancellation logic
-                // 1. Find TygoOrders record by VirginOrderId (ProviderOrderId)
-                // 2. Validate order exists and can be cancelled
-                // 3. Check order status allows cancellation
-                // 4. Update TygoOrders status to Cancelled (4)
-                // 5. Release reserved number in Booked_Numbers table
-                // 6. Cancel associated OTP if still active
-                // 7. Handle payment refund if payment was made
-                // 8. Update all related records appropriately
-                // 9. Send cancellation notifications if needed
-                
-                response.OrderId = request.ProviderOrderId; // Placeholder
-                response.BookedNumber = request.ReservedNumber; // Placeholder
-                response.IdCardNumber = request.IdCardNumber; // Placeholder
-                response.IsCancelled = true; // Placeholder
-                response.Message = "Order Cancelled"; // Placeholder
-                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            }
-            catch (Exception ex)
-            {
-                LP.WSC.Core.Logs.Logs.Error(ex, null);
-                response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                try
+                {
+                    if (request == null || request.ProviderOrderId == null)
+                    {
+                        string errorDetails = $"CancelOrder validation failed - Missing required fields: " +
+                            $"request={request != null}, " +
+                            $"request.ProviderOrderId={request?.ProviderOrderId != null}";
+                        LP.WSC.Core.Logs.Logs.Information(errorDetails, "CancelOrder", null);
+                        UpdateCancelOrderResponse(response, request?.ProviderOrderId, request?.ReservedNumber, request?.IdCardNumber, false, "Order Not Cancelled", ResponseCode.DataValiationError, "Missing required fields.");
+                        return response;
+                    }
+
+                    // Find order by TygoOrderId (ProviderOrderId should match TygoOrderId)
+                    TygoOrders existingOrder = db.TygoOrders.FirstOrDefault(x =>
+                        x.TygoOrderId == request.ProviderOrderId);
+
+                    // Validate ProviderOrderId matches TygoOrderId
+                    if (existingOrder == null)
+                    {
+                        LP.WSC.Core.Logs.Logs.Information($"TygoOrderId mismatch - ProviderOrderId: {request.ProviderOrderId} does not match any TygoOrderId in the system", "CancelOrder", null);
+                        UpdateCancelOrderResponse(
+                            response,
+                            request.ProviderOrderId,
+                            request.ReservedNumber,
+                            request.IdCardNumber,
+                            false,
+                            "Order Not Cancelled",
+                            ResponseCode.DataValiationError,
+                            "tygo provided order id does not match in the internal system.");
+                        return response;
+                    }
+
+                    // Load Booked_Numbers to get the booked number
+                    db.Entry(existingOrder).Reference(x => x.Booked_Numbers).Load();
+                    
+                    if (existingOrder.Booked_Numbers == null)
+                    {
+                        LP.WSC.Core.Logs.Logs.Information($"Booked_Numbers not found for order: {request.ProviderOrderId}", "CancelOrder", null);
+                        UpdateCancelOrderResponse(
+                            response,
+                            request.ProviderOrderId,
+                            request.ReservedNumber,
+                            request.IdCardNumber,
+                            false,
+                            "Order Not Cancelled",
+                            ResponseCode.DataValiationError,
+                            "Booked number information not found for this order.");
+                        return response;
+                    }
+
+                    string bookedNumber = existingOrder.Booked_Numbers.BookedNumber;
+
+                    // Validate ReservedNumber matches BookedNumber
+                    if (!string.IsNullOrEmpty(request.ReservedNumber) && 
+                        !string.IsNullOrEmpty(bookedNumber) && 
+                        request.ReservedNumber != bookedNumber)
+                    {
+                        LP.WSC.Core.Logs.Logs.Information($"ReservedNumber mismatch - Request: {request.ReservedNumber}, Booked: {bookedNumber}", "CancelOrder", null);
+                        UpdateCancelOrderResponse(
+                            response,
+                            request.ProviderOrderId,
+                            bookedNumber,
+                            request.IdCardNumber,
+                            false,
+                            "Order Not Cancelled",
+                            ResponseCode.DataValiationError,
+                            "Reserved number does not match the booked number for this order.");
+                        return response;
+                    }
+
+                    // Validate OrderStatus
+                    // Only allow cancellation if OrderStatus = 1 (Pending) or 2 (PaymentConfirmed)
+                    if (existingOrder.OrderStatus == OrderStatus.Activated)
+                    {
+                        // OrderStatus = 3 (Activated) - Cannot cancel activated order
+                        UpdateCancelOrderResponse(
+                            response,
+                            request.ProviderOrderId,
+                            bookedNumber,
+                            request.IdCardNumber,
+                            false,
+                            "Order Not Cancelled",
+                            ResponseCode.DataValiationError,
+                            "cannot cancel an activated order. Please login to Selfcare app to cancel the order.");
+                        return response;
+                    }
+
+                    if (existingOrder.OrderStatus == OrderStatus.Cancelled)
+                    {
+                        // OrderStatus = 4 (Cancelled) - Already cancelled
+                        UpdateCancelOrderResponse(
+                            response,
+                            request.ProviderOrderId,
+                            bookedNumber,
+                            request.IdCardNumber,
+                            false,
+                            "Order Not Cancelled",
+                            ResponseCode.DataValiationError,
+                            "cannot cancel an already cancelled order.");
+                        return response;
+                    }
+
+                    // Check ActivationStatus - reject if Completed (2)
+                    if (existingOrder.ActivationStatus.HasValue && existingOrder.ActivationStatus.Value == ActivationStatus.Completed)
+                    {
+                        // ActivationStatus = 2 (Completed) - Treat as activated order
+                        UpdateCancelOrderResponse(
+                            response,
+                            request.ProviderOrderId,
+                            bookedNumber,
+                            request.IdCardNumber,
+                            false,
+                            "Order Not Cancelled",
+                            ResponseCode.DataValiationError,
+                            "cannot cancel an activated order. Please login to Selfcare app to cancel the order.");
+                        return response;
+                    }
+
+                    // Validate that OrderStatus is 1 (Pending) or 2 (PaymentConfirmed)
+                    if (existingOrder.OrderStatus != OrderStatus.Pending && existingOrder.OrderStatus != OrderStatus.PaymentConfirmed)
+                    {
+                        UpdateCancelOrderResponse(
+                            response,
+                            request.ProviderOrderId,
+                            bookedNumber,
+                            request.IdCardNumber,
+                            false,
+                            "Order Not Cancelled",
+                            ResponseCode.DataValiationError,
+                            "Order cannot be cancelled in its current state.");
+                        return response;
+                    }
+
+                    // Validation passed - proceed with cancellation
+                    
+                    // Call Number Unreservation Service to release reserved number
+                    // This should be done before updating database status
+                    // Note: Nobill IS called during reservation (ReserveVanityNumber), so we need to unreserve it
+                    Booked_Numbers bookedNumberRecord = existingOrder.Booked_Numbers;
+                    if (bookedNumberRecord != null && !string.IsNullOrEmpty(bookedNumberRecord.BookedNumber))
+                    {
+                        // Only unreserve if reservation is still in "initial" status (not committed)
+                        // Committed reservations might need different handling
+                        bool shouldUnreserve = bookedNumberRecord.ReservationStatus == (int)ReservationType.initial ||
+                                               bookedNumberRecord.ReservationStatus == (int)ReservationType.InitialToChangeNumber;
+                        
+                        // Also check if there are no other committed reservations for this number
+                        if (shouldUnreserve)
+                        {
+                            bool hasCommittedReservations = db.Booked_Numbers.Any(y => 
+                                y.BookedNumber == bookedNumberRecord.BookedNumber && 
+                                (y.ReservationStatus == (int)ReservationType.commit || 
+                                 y.ReservationStatus == (int)ReservationType.CommitedWaitingPayment));
+                            
+                            if (!hasCommittedReservations)
+                            {
+                                try
+                                {
+                                    // Call external service to unreserve the number in Nobill
+                                    // This matches the pattern: ReserveVanityNumber during reservation -> UnReserveNumber during cancellation
+                                    int unreserveResponseCode = NumberBookingAPIs.UnReserveNumber(bookedNumberRecord.BookedNumber);
+                                    
+                                    // If unreservation fails, log but continue with cancellation
+                                    // (Some numbers might already be unreserved or in a state that prevents unreservation)
+                                    if (unreserveResponseCode != 0 && unreserveResponseCode != 5)
+                                    {
+                                        LP.WSC.Core.Logs.Logs.Information(
+                                            $"UnReserveNumber returned code {unreserveResponseCode} for number {bookedNumberRecord.BookedNumber}. Continuing with cancellation.", 
+                                            "CancelOrder", null);
+                                    }
+                                }
+                                catch (Exception unreserveEx)
+                                {
+                                    // Log error but continue with cancellation
+                                    // The number reservation might have already been released or the service might be unavailable
+                                    LP.WSC.Core.Logs.Logs.Error(unreserveEx, $"Failed to unreserve number {bookedNumberRecord.BookedNumber} during order cancellation");
+                                }
+                            }
+                        }
+                    }
+
+                    // Update database - Entity Framework handles transaction internally for single SaveChanges call
+                    // Update TygoOrders.OrderStatus to Cancelled (4)
+                    existingOrder.OrderStatus = OrderStatus.Cancelled;
+                    existingOrder.UpdatedAt = DateTime.Now;
+
+                    // Update Booked_Numbers table
+                    if (bookedNumberRecord != null)
+                    {
+                        // Update ReservationStatus to cancel (4)
+                        // Note: README mentions 3, but codebase uses ReservationType.cancel which is 4
+                        bookedNumberRecord.ReservationStatus = (int)ReservationType.cancel;
+                        
+                        // Set cancellation timestamp
+                        bookedNumberRecord.CancelReservationTime = DateTime.Now;
+                        
+                        // Update PaymentStatus to 3 (Cancelled) as per README
+                        bookedNumberRecord.PaymentStatus = 3;
+                        
+                        // Optional: Set cancellation user and reason
+                        bookedNumberRecord.CancellationUser = "System"; // Or get from request/context
+                        bookedNumberRecord.CancellationReason = "Order Cancelled";
+                    }
+
+                    // Note: Registration table typically doesn't need updates for order cancellation
+                    // Only update Registration if account termination is required (not typical for order cancellation)
+
+                    // Save changes - Entity Framework handles transaction internally
+                    db.SaveChanges();
+
+                    // Return success response
+                    UpdateCancelOrderResponse(
+                        response,
+                        request.ProviderOrderId,
+                        bookedNumber,
+                        request.IdCardNumber,
+                        true,
+                        "Order Cancelled",
+                        ResponseCode.Success);
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    UpdateCancelOrderResponse(
+                        response,
+                        request?.ProviderOrderId ?? string.Empty,
+                        request?.ReservedNumber,
+                        request?.IdCardNumber,
+                        false,
+                        "Order Not Cancelled",
+                        ResponseCode.LpGeneralerror,
+                        ex.Message);
+                }
             }
             
             return response;
