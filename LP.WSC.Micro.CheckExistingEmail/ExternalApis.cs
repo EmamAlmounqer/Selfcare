@@ -2176,11 +2176,22 @@ namespace LP.WSC.Micro.ExternalApis
                             else
                             {
                                 parameterList.Add(new EventParam() { Name = "PaymentCapture", Value = "Failure" });
-                                var PaymentStatus = paymentGateWayAPIs.CheckPaymentStatusV3((int)AuthPayment.PaymentTransactionId);
-                                var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.ErrorMessage);
+                                var status = (int)Core.wsPaymentGateWay.PaymentStatus.PaymentError;
+                                try
+                                {
+                                   var PaymentStatus = paymentGateWayAPIs.CheckPaymentStatusV3((int)AuthPayment.PaymentTransactionId);
+                                    if (PaymentStatus != null && PaymentStatus.Status > 0)
+                                    {
+                                        status = PaymentStatus.Status;
+                                    }
+                                }
+                                catch (Exception ex)
+                                {
+                                    LP.WSC.Core.Logs.Logs.Error(ex, JsonConvert.SerializeObject(UpdateAuthorizeResponse.response));
+                                }
                                 var servicePayment = new ServicePayment
                                 {
-                                    PaymentTransactionId = strData.PaymentTransactionsId,
+                                    PaymentTransactionId = AuthPayment.PaymentTransactionId,
                                     ServiceId = isforFamily ? (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment : (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
                                     MSISDN = AuthPayment.MSISDN,
                                     CreationDate = DateTime.Now,
@@ -2188,8 +2199,8 @@ namespace LP.WSC.Micro.ExternalApis
                                     PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
                                     Amount = AuthPayment.Amount,
                                     PAYID = AuthPayment.PAYID,
-                                    OrderID = strData.OrderId,
-                                    PaymentStatus = PaymentStatus.Status
+                                    OrderID = AuthPayment.OrderID,
+                                    PaymentStatus = status
                                 };
                                 db.ServicePayment.Add(servicePayment);
                                 db.SaveChanges();
