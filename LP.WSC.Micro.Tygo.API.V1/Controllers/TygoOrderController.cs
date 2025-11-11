@@ -1,7 +1,7 @@
 ﻿using LP.WSC.Core.General;
 using LP.WSC.DataAccess;
-using LP.WSC.Micro.DataContact.Tygo.V1;
 using LP.WSC.Micro.DataContact.Tygo.Plans.V1;
+using LP.WSC.Micro.DataContact.Tygo.V1;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +9,6 @@ using System.Net;
 using System.ServiceModel;
 using System.Web.Http;
 using VMSA.Common.AuditLog;
-using LP.WSC.Micro.Tygo.API.V1.Auditing;
 using Audit = LP.WSC.Micro.Tygo.API.V1.Auditing.Audit;
 
 
@@ -204,8 +203,52 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         [Route("resend-order-otp")]
         public IHttpActionResult ResendOrderOtp(ResendOrderOtpRequest request)
         {
-            //NOTE: This is a placeholder implementation. Replace with actual OTP resend logic.
-            return Ok();
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object>
+            {
+                { "ContactNumber", request?.ContactNumber },
+                { "VirginOrderId", request?.VirginOrderId }
+            };
+
+            ResendOrderOtpResponse returnParam = new ResendOrderOtpResponse();
+            WebAPIResponse faildresponse;
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (TygoOrderOperation tygoOperation = new TygoOrderOperation())
+                    {
+                        returnParam = tygoOperation.ResendOrderOtp(request);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "Tygo.ResendOrderOtp");
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return Content(HttpStatusCode.OK, returnParam);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                }
+            }
         }
 
         /// <summary>

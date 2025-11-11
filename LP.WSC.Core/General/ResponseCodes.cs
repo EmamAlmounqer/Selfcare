@@ -3622,8 +3622,6 @@ namespace LP.WSC.Core.General
         [Description("Customer must be Saudi national or Iqama holder")]
         [WSCEnumAttribute("-7890")]
         CustomerNotSaudiOrIqmaHolder,
-
-
     }
 
 
