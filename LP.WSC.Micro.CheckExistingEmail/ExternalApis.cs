@@ -2059,7 +2059,7 @@ namespace LP.WSC.Micro.ExternalApis
                             var parameterList = new List<EventParam>();
 
                             parameterList.Add(new EventParam() { Name = "MSISDN", Value = number.BookedNumber });
-                            parameterList.Add(new EventParam() { Name = "Amount", Value = AuthPayment.Amount.ToString() });
+                            parameterList.Add(new EventParam() { Name = "TotalAmount", Value = AuthPayment.Amount.ToString() });
                             if (postpaidproducts.Contains(number.ProductCode))
                             {
                                 parameterList.Add(new EventParam() { Name = "Product", Value = "Postpaid" });
@@ -2081,7 +2081,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 }
 
                             }
-
+                            var notificationAPIName = "Redeemnumber/OnboardingPaymentCapture";
                             UpdateAuthorizeResponse = paymentGateWayAPIs.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
                             if (UpdateAuthorizeResponse.response.IsSuccess)
                             {
@@ -2123,11 +2123,6 @@ namespace LP.WSC.Micro.ExternalApis
                                                 voice_FLIXE = subscription.NotificationName;
                                             }
 
-
-
-                                            totalamount = totalamount + subscription.CostVATExc;
-
-
                                         }
                                     }
 
@@ -2142,7 +2137,6 @@ namespace LP.WSC.Micro.ExternalApis
                                 parameterList.Add(new EventParam() { Name = "DATA_SOCIAL", Value = data_SOCIAL });
                                 parameterList.Add(new EventParam() { Name = "VOICE_FLEXI", Value = voice_FLIXE });
                                 parameterList.Add(new EventParam() { Name = "TagName", Value = number.TagName });
-                                parameterList.Add(new EventParam() { Name = "TotalAmount", Value = totalamount.ToString() });
                                 parameterList.Add(new EventParam() { Name = "Premium_MSISDN", Value = Premium_MSISDN });
                                 parameterList.Add(new EventParam() { Name = "Premium_MSISDN_Price", Value = price });
                                 parameterList.Add(new EventParam() { Name = "NE_UserIdentifier_Email", Value = number.Email });
@@ -2175,6 +2169,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                             else
                             {
+                                notificationAPIName = "Redeemnumber/FailedOnboardingPaymentCapture";
                                 parameterList.Add(new EventParam() { Name = "PaymentCapture", Value = "Failure" });
                                 var status = (int)Core.wsPaymentGateWay.PaymentStatus.PaymentError;
                                 try
@@ -2208,7 +2203,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 //-------------------------------chargeAuthorizedAmount
                             }
                             NotificationEngine notification = new NotificationEngine();
-                            notification.CallNotification("Redeemnumber/OnboardingPaymentCapture", number.Registration.Email, new PostEventData() { EventParam = parameterList }, "8", subscriptionType).GetAwaiter().GetResult();
+                            notification.CallNotification(notificationAPIName, number.Registration.Email, new PostEventData() { EventParam = parameterList }, "8", subscriptionType).GetAwaiter().GetResult();
 
                         }
                     }
