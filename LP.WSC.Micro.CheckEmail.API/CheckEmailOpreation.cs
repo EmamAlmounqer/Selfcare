@@ -1,19 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using LP.WSC.DataAccess;
-using System.Configuration;
-using LP.WSC.Micro.DataContact.CheckEmail;
+﻿using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
-using LP.WSC.Core.Utilites;
-using System.Net;
-using System.IO;
 using LP.WSC.Core.POPlanServices;
-using System.Runtime.Remoting.Messaging;
-using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.SecurityManagement;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContact.CheckEmail;
 using LP.WSC.NobillCommunicator;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Runtime.Remoting.Messaging;
+using System.Web;
 
 namespace LP.WSC.Micro.CheckEmail.API
 {
@@ -64,7 +65,6 @@ namespace LP.WSC.Micro.CheckEmail.API
                 {
                     IfHaveBookedNumber = db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.BookingStatus == 1));
                 }
-
 
                 if (user != null)
                 {
@@ -140,7 +140,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                                             if (customerServicesList.Any(y => y == "CS_VM_Postpaid_Standard" || y == "CS_VM_Postpaid_Premium"))
                                             {
                                                 status = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
-                                              
+
                                             }
                                             else
                                             {
@@ -226,11 +226,11 @@ namespace LP.WSC.Micro.CheckEmail.API
 
                 }
             }
-          
-                checkemailresp.Status.Code = status.Code;
-                checkemailresp.Status.Name = status.IsSuccess ? status.SuccessMessage : status.ErrorMessage;
-                return checkemailresp;
-           
+
+            checkemailresp.Status.Code = status.Code;
+            checkemailresp.Status.Name = status.IsSuccess ? status.SuccessMessage : status.ErrorMessage;
+            return checkemailresp;
+
         }
 
         private void VerifiEmailAddress(string email)
@@ -481,11 +481,11 @@ namespace LP.WSC.Micro.CheckEmail.API
                                             int returnValue = 0;
                                             bool NobillCustomerService = NobillCustomerDetails.GetCustomerServicesList(MSISDN, out customerServices, out returnValue);
 
-                                            if(NobillCustomerService)
+                                            if (NobillCustomerService)
                                             {
                                                 List<string> customerServicesList = customerServices.ToList();
 
-                                                if(customerServicesList.Any(y=>y == "CS_VM_Postpaid_Standard" ||  y == "CS_VM_Postpaid_Premium"))
+                                                if (customerServicesList.Any(y => y == "CS_VM_Postpaid_Standard" || y == "CS_VM_Postpaid_Premium"))
                                                 {
                                                     checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
                                                     return checkmsisdnresp;
@@ -582,6 +582,10 @@ namespace LP.WSC.Micro.CheckEmail.API
                     //Core.ActvationService.ActivationDetailsResponse response = client.GetActivationDetails(MSISDN);
                     string subscriptionType = string.Empty;
                     string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+                    if (subscriptionType == ConfigurationManager.AppSettings["HBBSubType"])
+                    {
+                        status = (new ValidationMsg())[ResponseCode.HBBSubscriptionNotAllowed].Result;
+                    }
                     if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                     {
                         brand = HttpClientContext.Get("Virgin-Brand");

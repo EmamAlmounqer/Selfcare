@@ -94,13 +94,16 @@
     <OutputPath>bin\x86\KWA_Prod_2\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="aspsnippets.facebookapi">
+    <Reference Include="aspsnippets.facebookapi, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Dlls\aspsnippets.facebookapi.dll</HintPath>
     </Reference>
-    <Reference Include="ASPSnippets.GoogleAPI">
+    <Reference Include="ASPSnippets.GoogleAPI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Dlls\ASPSnippets.GoogleAPI.dll</HintPath>
     </Reference>
-    <Reference Include="BasicAuthenticationUsingWCF">
+    <Reference Include="BasicAuthenticationUsingWCF, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Dlls\BasicAuthenticationUsingWCF.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
@@ -113,7 +116,7 @@
       <HintPath>C:\Dlls\Facebook.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Core">
-      <HintPath>C:\Dlls\Genesyslab.Core.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\Genesyslab.Core.dll</HintPath>
     </Reference>
     <Reference Include="Gma.QrCodeNet.Encoding, Version=0.4.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\QrCode.Net.0.4.0.0\lib\net45\Gma.QrCodeNet.Encoding.dll</HintPath>
