@@ -3226,38 +3226,13 @@ namespace LP.WSC.Core.General
         [Description("Card is Removed")]
         [WSCEnumAttribute("-7351")]
         CardIsRemoved,
-        #endregion
-
-        [Description("Invalid Category.")]
-        [WSCEnumAttribute("-7352")]
-        InvalidCategory,
-
-
-        [Description("Absher Request Faild.")]
-        [WSCEnumAttribute("-7353")]
-        AbsherRequestFaild,
-
-        [Description("Absher EXPIRED.")]
-        [WSCEnumAttribute("-7354")]
-        AbsherEXPIRED,
-        [Description("Absher UNMATCHED.")]
-        [WSCEnumAttribute("-7355")]
-        AbsherUNMATCHED,
-
-        [Description("No offers available for this customer.")]
-        [WSCEnumAttribute("-7356")]
-        NoOffersAvailableForThisCustomer,
         [Description("Header values are missing")]
         [WSCEnumAttribute("-7356")]
         HeaderValuesAreMissing,
 
         [Description("Secret API Key and Environment are mismatched")]
         [WSCEnumAttribute("-7357")]
-        SecretApiKeyAndEnvironmentAreMismatched,
-
-        [Description("This MSISDN doesn’t exist")]
-        [WSCEnumAttribute("-7357")]
-        ThisMSISDNDoesnNotExist,
+        SecretAPIKeyAndEnvironmentAreMismatched,
         [Description("Request values are empty")]
         [WSCEnumAttribute("-7358")]
         RequestValuesAreEmpty,
@@ -3292,11 +3267,11 @@ namespace LP.WSC.Core.General
 
         [Description("Redirect URL is missing")]
         [WSCEnumAttribute("-7366")]
-        RedirectUrlIsMissing,
+        RedirectURLIsMissing,
 
         [Description("Redirect URL is invalid")]
         [WSCEnumAttribute("-7367")]
-        RedirectUrlIsInvalid,
+        RedirectURLIsInvalid,
 
         [Description("Authorize id is missing")]
         [WSCEnumAttribute("-7368")]
@@ -3345,7 +3320,6 @@ namespace LP.WSC.Core.General
         [Description("Merchant transaction reference length should be less than 100 characters")]
         [WSCEnumAttribute("-7379")]
         MerchantTransactionReferenceTooLong,
-
         [Description("Source id is missing")]
         [WSCEnumAttribute("-7380")]
         SourceIdIsMissing,
@@ -3368,11 +3342,11 @@ namespace LP.WSC.Core.General
 
         [Description("Customer id or Customer information is required")]
         [WSCEnumAttribute("-7385")]
-        CustomerIdOrInformationRequired,
+        CustomerIdOrCustomerInformationIsRequired,
 
         [Description("Customer's first name is required")]
         [WSCEnumAttribute("-7386")]
-        CustomerFirstNameRequired,
+        CustomerFirstNameIsRequired,
 
         [Description("Customer's first name length should be less than 150 characters")]
         [WSCEnumAttribute("-7387")]
@@ -3380,7 +3354,7 @@ namespace LP.WSC.Core.General
 
         [Description("Customer last name is required")]
         [WSCEnumAttribute("-7388")]
-        CustomerLastNameRequired,
+        CustomerLastNameIsRequired,
 
         [Description("Customer last name length should be less than 150 characters")]
         [WSCEnumAttribute("-7389")]
@@ -3392,19 +3366,19 @@ namespace LP.WSC.Core.General
 
         [Description("Phone number is required")]
         [WSCEnumAttribute("-7391")]
-        PhoneNumberRequired,
+        PhoneNumberIsRequired,
 
         [Description("Phone number country code is invalid")]
         [WSCEnumAttribute("-7392")]
-        PhoneNumberCountryCodeInvalid,
+        PhoneNumberCountryCodeIsInvalid,
 
         [Description("Phone number is invalid")]
         [WSCEnumAttribute("-7393")]
-        PhoneNumberInvalid,
+        PhoneNumberIsInvalid,
 
         [Description("Email Address is invalid")]
         [WSCEnumAttribute("-7394")]
-        EmailAddressInvalid,
+        EmailAddressIsInvalid,
 
         [Description("Customer phone number or email address is required")]
         [WSCEnumAttribute("-7395")]
@@ -3412,19 +3386,19 @@ namespace LP.WSC.Core.General
 
         [Description("Card number is invalid")]
         [WSCEnumAttribute("-7396")]
-        CardNumberInvalid,
+        CardNumberIsInvalid,
 
         [Description("Card expiry is invalid")]
         [WSCEnumAttribute("-7397")]
-        CardExpiryInvalid,
+        CardExpiryIsInvalid,
 
         [Description("Charge id is missing")]
         [WSCEnumAttribute("-7398")]
-        ChargeIdMissing,
+        ChargeIdIsMissing,
 
         [Description("Charge id is invalid")]
         [WSCEnumAttribute("-7399")]
-        ChargeIdInvalid,
+        ChargeIdIsInvalid,
 
         [Description("Charge id not found")]
         [WSCEnumAttribute("-7400")]
@@ -3432,19 +3406,19 @@ namespace LP.WSC.Core.General
 
         [Description("Authenticate type is missing")]
         [WSCEnumAttribute("-7401")]
-        AuthenticateTypeMissing,
+        AuthenticateTypeIsMissing,
 
         [Description("Authenticate type is invalid")]
         [WSCEnumAttribute("-7402")]
-        AuthenticateTypeInvalid,
+        AuthenticateTypeIsInvalid,
 
         [Description("Confirmation code is missing")]
         [WSCEnumAttribute("-7403")]
-        ConfirmationCodeMissing,
+        ConfirmationCodeIsMissing,
 
         [Description("Confirmation code is invalid")]
         [WSCEnumAttribute("-7404")]
-        ConfirmationCodeInvalid,
+        ConfirmationCodeIsInvalid,
 
         [Description("Currency code is not matching with existing currency code")]
         [WSCEnumAttribute("-7405")]
@@ -3457,6 +3431,8 @@ namespace LP.WSC.Core.General
         [Description("Gateway timed out")]
         [WSCEnumAttribute("-7407")]
         GatewayTimedOut,
+
+
 
         [Description("Invalid authorize auto schedule type")]
         [WSCEnumAttribute("-7408")]
@@ -3508,15 +3484,15 @@ namespace LP.WSC.Core.General
 
         [Description("Merchant id is invalid")]
         [WSCEnumAttribute("-7420")]
-        MerchantIdInvalid,
+        MerchantIdIsInvalid,
 
         [Description("Transfer id is missing")]
         [WSCEnumAttribute("-7421")]
-        TransferIdMissing,
+        TransferIdIsMissing,
 
         [Description("Transfer id is invalid")]
         [WSCEnumAttribute("-7422")]
-        TransferIdInvalid,
+        TransferIdIsInvalid,
 
         [Description("Transfer not found")]
         [WSCEnumAttribute("-7423")]
@@ -3532,7 +3508,7 @@ namespace LP.WSC.Core.General
 
         [Description("Transfer Currency code is invalid")]
         [WSCEnumAttribute("-7426")]
-        TransferCurrencyCodeInvalid,
+        TransferCurrencyCodeIsInvalid,
 
         [Description("Destination id cannot be duplicated")]
         [WSCEnumAttribute("-7427")]
@@ -3564,8 +3540,7 @@ namespace LP.WSC.Core.General
 
         [Description("API credentials are required")]
         [WSCEnumAttribute("-7434")]
-        ApiCredentialsRequired,
-
+        APICredentialsAreRequired,
         [Description("Please use the secret key, the public key given")]
         [WSCEnumAttribute("-7435")]
         UseSecretKeyNotPublic,
@@ -3585,6 +3560,32 @@ namespace LP.WSC.Core.General
         [Description("Internal server error")]
         [WSCEnumAttribute("-7439")]
         InternalServerError,
+        #endregion
+
+        [Description("Invalid Category.")]
+        [WSCEnumAttribute("-7352")]
+        InvalidCategory,
+
+
+        [Description("Absher Request Faild.")]
+        [WSCEnumAttribute("-7353")]
+        AbsherRequestFaild,
+
+        [Description("Absher EXPIRED.")]
+        [WSCEnumAttribute("-7354")]
+        AbsherEXPIRED,
+        [Description("Absher UNMATCHED.")]
+        [WSCEnumAttribute("-7355")]
+        AbsherUNMATCHED,
+
+        [Description("No offers available for this customer.")]
+        [WSCEnumAttribute("-7356")]
+        NoOffersAvailableForThisCustomer,
+        
+
+        [Description("This MSISDN doesn’t exist")]
+        [WSCEnumAttribute("-7357")]
+        ThisMSISDNDoesnNotExist,
 
         [Description("Reports not delivered to TCC")]
         [WSCEnumAttribute("-7440")]
@@ -3622,6 +3623,22 @@ namespace LP.WSC.Core.General
         [Description("Customer must be Saudi national or Iqama holder")]
         [WSCEnumAttribute("-7890")]
         CustomerNotSaudiOrIqmaHolder,
+
+        [Description("Subscription can't be HBB")]
+        [WSCEnumAttribute("-7891")]
+        HBBSubscriptionNotAllowed,
+
+        [Description("Card validation failed, card name can only have 10 integer values")]
+        [WSCEnumAttribute("-7892")]
+        CardValidationFailedCardNameCanOnlyHave10IntegerValues,
+
+        [Description("Card validation failed, Card has expired")]
+        [WSCEnumAttribute("-7893")]
+        CardValidationFailedCardHasExpired,
+
+        [Description("Card validation failed, cvc is too short/long")]
+        [WSCEnumAttribute("-7894")]
+        CardValidationFailedCVCIsTooShortLong,
     }
 
 
