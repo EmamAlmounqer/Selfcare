@@ -527,11 +527,10 @@ namespace LP.WSC.Micro.Tygo.API.V1
             try
             {
                 //1. Endpoint accepts valid request payload
-                if (request == null || string.IsNullOrEmpty(request.ContactNumber) || string.IsNullOrEmpty(request.VirginOrderId))
+                if (request == null|| string.IsNullOrEmpty(request.VirginOrderId))
                 {
-                    string errorDetails = $"VerifyOrderOtp validation failed - Missing required objects: " +
+                    string errorDetails = $"ResendOtp validation failed - Missing required objects: " +
                         $"request={request != null}, " +
-                        $"request.ContactNumber={request?.ContactNumber != null}, " +
                         $"request.VirginOrderId={request?.VirginOrderId != null}, ";
                     LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
                     response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
@@ -547,7 +546,6 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         {
                             string errorDetails = $"Invalid VirginOrderId" +
                                         $"request={request != null}, " +
-                                        $"request.ContactNumber={request?.ContactNumber != null}, " +
                                         $"request.VirginOrderId={request?.VirginOrderId != null}, ";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
@@ -561,7 +559,6 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         {
                             string errorDetails = $"Cannot resend OTP. Order status is completed or cancelled. " +
                                         $"request={request != null}, " +
-                                        $"request.ContactNumber={request?.ContactNumber != null}, " +
                                         $"request.VirginOrderId={request?.VirginOrderId != null}, ";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidOperationType].Result;
@@ -590,15 +587,13 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
                         //8. Logs resend attempts for security monitoring
                         Core.Logs.Logs.Information($"OTP Resend attempted. " +
-                            $"VirginOrderId={request?.VirginOrderId}, " +
-                            $"ContactNumber={request?.ContactNumber}"
+                            $"VirginOrderId={request?.VirginOrderId}, "
                             , "ResendOrderOtp");
                     }
                     catch (Exception ex)
                     {
-                        string errorDetails = $"VerifyOrderOtp operation failed: " +
+                        string errorDetails = $"ResendOtp operation failed: " +
                             $"VirginOrderId='{request?.VirginOrderId}', " +
-                            $"ContactNumber='{request?.ContactNumber}', " +
                             $"Exception={ex.Message}, " +
                             $"StackTrace={ex.StackTrace}";
                         LP.WSC.Core.Logs.Logs.Error(new Exception(errorDetails, ex), null);

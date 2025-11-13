@@ -250,7 +250,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>
             {
-                { "ContactNumber", request?.ContactNumber },
                 { "VirginOrderId", request?.VirginOrderId }
             };
 

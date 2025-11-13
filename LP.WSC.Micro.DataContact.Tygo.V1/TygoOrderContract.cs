@@ -201,9 +201,6 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     {
         [DataMember]
         public string VirginOrderId { get; set; }
-        
-        [DataMember]
-        public string ContactNumber { get; set; }
     }
     //Please update based on individual usage
     [Serializable]
