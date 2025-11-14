@@ -3639,6 +3639,23 @@ namespace LP.WSC.Core.General
         [Description("Card validation failed, cvc is too short/long")]
         [WSCEnumAttribute("-7894")]
         CardValidationFailedCVCIsTooShortLong,
+
+        [Description("Validation failed. Missing required fields.")]
+        [WSCEnumAttribute("-7895")]
+        MissingRequiredFields,
+
+        [Description("Error trying to fetch a booked number against the reservation Id")]
+        [WSCEnumAttribute("-7896")]
+        BookedNumberLookupFailed,
+
+        [Description("Duplicate Order")]
+        [WSCEnumAttribute("-7897")]
+        DuplicateOrder,
+
+        [Description("Unable to call internal service")]
+        [WSCEnumAttribute("-7898")]
+        UnableToCallInternalService
+
     }
 
 

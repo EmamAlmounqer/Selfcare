@@ -109,7 +109,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                 $"request.Customer={request?.Customer != null}, " +
                                 $"request.Nationality={request?.Nationality != null}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
-                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
                             return response;
                         }
 
@@ -124,7 +124,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                 $"Name='{request.Customer.Name}', " +
                                 $"PlanId='{request.PlanId}'";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
-                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
                             return response;
                         }
 
@@ -155,7 +155,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             }
 
                             LP.WSC.Core.Logs.Logs.Information($"Booked_Numbers lookup failed: {debugInfo}", "PlaceOrder", null);
-                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response = (new ValidationMsg())[ResponseCode.BookedNumberLookupFailed].Result;
                             return response;
                         }
 
@@ -167,7 +167,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                 $"Received='{request.Number.Identifier}', " +
                                 $"ReservationId='{request.Number.ReservationId}'";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
-                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                             return response;
                         }
 
@@ -185,7 +185,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                 $"OrderStatus={existingOrder.OrderStatus}, " +
                                 $"CreatedAt={existingOrder.CreatedAt}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
-                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response = (new ValidationMsg())[ResponseCode.DuplicateOrder].Result;
                             return response;
                         }
 
@@ -278,7 +278,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                 $"PlanDetails={planDetails != null}, " +
                                 $"RegId={registration.ID}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
-                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response = (new ValidationMsg())[ResponseCode.UnableToCallInternalService].Result;
                             return response;
                         }
 
