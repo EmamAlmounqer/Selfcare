@@ -1998,11 +1998,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                                     {
                                         var parameterList = new List<EventParam>();
                                         var ContactNumber = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == paymenttransaction.RegId)?.ContactNumber;
-
-                                        parameterList.Add(new EventParam() { Name = "ContactNumber", Value = ContactNumber??"" });
-                                        parameterList.Add(new EventParam() { Name = "Amount", Value = servicePayment.Amount.ToString() });
-                                        NotificationEngine notification = new NotificationEngine();
-                                        notification.CallNotification("ConfirmRegistration/OnboardingPaymentAuthorize", bookednumber.Registration.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
                                     }
 
                                     if (user != null)

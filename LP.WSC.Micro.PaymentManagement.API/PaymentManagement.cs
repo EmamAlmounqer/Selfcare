@@ -326,12 +326,6 @@ namespace LP.WSC.Micro.PaymentManagement.API
                             if(servicepayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)
                             {
                                 Registration userRegistration = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId);
-                                parameterList = new List<EventParam>();
-
-                                parameterList.Add(new EventParam() { Name = "MSISDN", Value = servicepayment.MSISDN });
-                                parameterList.Add(new EventParam() { Name = "Amount", Value = servicepayment.Amount.ToString() });
-                                
-                                notification.CallNotification("ConfirmRegistration/OnboardingPaymentAuthorize", userRegistration.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
                             }
                                 
 

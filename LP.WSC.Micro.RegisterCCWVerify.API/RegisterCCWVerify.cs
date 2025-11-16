@@ -5233,6 +5233,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 UpdateAuthorizeRequest.IsSuccess = false;
                                 UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
                                 servicePayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.Void;
+
+                                var parameterList = new List<EventParam>();
+
+                                parameterList.Add(new EventParam() { Name = "MSISDN", Value = servicePayment.MSISDN });
+                                parameterList.Add(new EventParam() { Name = "Amount", Value = servicePayment.Amount.ToString() });
+                                var notification = new NotificationEngine();
+                                notification.CallNotification("ConfirmRegistration/OnboardingPaymentAuthorize", UserCommitNumber.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
                             }
                             UserCommitNumber.ReservationStatus = (int)ReservationType.cancel;
                             UserCommitNumber.CancelReservationTime = DateTime.Now;
