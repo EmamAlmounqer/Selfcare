@@ -1835,11 +1835,11 @@ namespace LP.WSC.Micro.ExternalApis
                                 string date = Convert.ToDateTime(UserIdentity.ExpiryDate).AddDays(-NoOfDays).AddHours(DateTime.Now.Hour).AddMinutes(DateTime.Now.Minute).ToWSCFormat();
                                 date = date.Remove(date.Length - 1);
                                 List<EventParam> parameterList = new List<EventParam>
-                                  {
-                                  new EventParam() { Name = "scheduledDate", Value =date },
-                                               new EventParam() { Name = "ExpiryDate", Value =Convert.ToDateTime(UserIdentity.ExpiryDate).ToString("dd-MM-yyyy") },
-                                    new EventParam() { Name = "MSISDN", Value = number.BookedNumber}
-                                  };
+                          {
+                          new EventParam() { Name = "scheduledDate", Value =date },
+                                       new EventParam() { Name = "ExpiryDate", Value =Convert.ToDateTime(UserIdentity.ExpiryDate).ToString("dd-MM-yyyy") },
+                            new EventParam() { Name = "MSISDN", Value = number.BookedNumber}
+                          };
                                 notification.CallNotification("Identity/Update", number.BookedNumber, new PostEventData() { EventParam = parameterList }, Days, subscriptionType).GetAwaiter().GetResult();
                             }
                         }
@@ -2032,7 +2032,7 @@ namespace LP.WSC.Micro.ExternalApis
                     //-------------------------------chargeAuthorizedAmount
                     try
                     {
-                        var AuthPayment = db.ServicePayment.Where(x => x.RegId == number.RegId && (x.PaymentStatus == null  || x.PaymentStatus != (int)Core.wsPaymentGateWay.PaymentStatus.Void) && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(x => x.ID).FirstOrDefault();
+                        var AuthPayment = db.ServicePayment.Where(x => x.RegId == number.RegId && (x.PaymentStatus == null || x.PaymentStatus != (int)Core.wsPaymentGateWay.PaymentStatus.Void) && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(x => x.ID).FirstOrDefault();
                         if (AuthPayment != null)
                         {
                             var isforFamily = false;
@@ -2086,11 +2086,11 @@ namespace LP.WSC.Micro.ExternalApis
                             if (UpdateAuthorizeResponse.response.IsSuccess)
                             {
 
-                                var planId = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == number.ID)?.SubscriptionTypeIDs ?? null;
+                                var userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == number.ID);
 
-                                if ((planId != null))
+                                if (userSelectedPlan != null && !string.IsNullOrEmpty(userSelectedPlan.SubscriptionTypeIDs))
                                 {
-                                    List<int> intPlanID = planId.ToIntegerList();
+                                    List<int> intPlanID = userSelectedPlan.SubscriptionTypeIDs.ToIntegerList();
 
                                     using (PlanServiceClient client = new PlanServiceClient())
                                     {
@@ -2123,6 +2123,44 @@ namespace LP.WSC.Micro.ExternalApis
                                                 voice_FLIXE = subscription.NotificationName;
                                             }
 
+                                        }
+                                    }
+                                    if (string.IsNullOrEmpty(data_SOCIAL))
+                                    {
+                                        try
+                                        {
+                                            SubscribeRequest req = new SubscribeRequest();
+                                            req.ServiceIds = intPlanID;
+                                            req.CustomerInfo = new SRECustomerInfo
+                                            {
+                                                ProductCode = int.Parse(number.ProductCode),
+                                                MSISDN = number?.BookedNumber
+                                            };
+                                            if (userSelectedPlan.PromotionId != null)
+                                                req.Promotion = new PromotionRequest()
+                                                {
+                                                    PromotionId = (int)userSelectedPlan.PromotionId
+                                                };
+                                            using (POPlanServices client = new POPlanServices())
+                                            {
+                                                var PackagePrice = client.GetPackagePrice(req, true, out var priceResultCode);
+                                                if (PackagePrice != null && PackagePrice.Promotions != null && PackagePrice.Promotions.Count > 0)
+                                                {
+                                                    var dataSocial = PackagePrice.Promotions.FirstOrDefault(p => p.FreePlan != null && !p.FreePlan.IsOptional && p.PromotionDTO.Value.Replace("_", "-").Contains("DATA-SOCIAL"));
+                                                    if (dataSocial != null)
+                                                    {
+                                                        var json = dataSocial.PromotionDTO.Value;
+                                                        var obj = Newtonsoft.Json.JsonConvert.DeserializeObject<dynamic>(json);
+                                                        string value = (string)obj.Value;
+                                                        string unit = (string)obj.Unit;
+                                                        data_SOCIAL = $"{value} {unit}";
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            LP.WSC.Core.Logs.Logs.Error(ex, null);
                                         }
                                     }
 
@@ -2172,18 +2210,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 notificationAPIName = "Redeemnumber/FailedOnboardingPaymentCapture";
                                 parameterList.Add(new EventParam() { Name = "PaymentCapture", Value = "Failure" });
                                 var status = (int)Core.wsPaymentGateWay.PaymentStatus.PaymentError;
-                                try
-                                {
-                                   var PaymentStatus = paymentGateWayAPIs.CheckPaymentStatusV3((int)AuthPayment.PaymentTransactionId);
-                                    if (PaymentStatus != null && PaymentStatus.Status > 0)
-                                    {
-                                        status = PaymentStatus.Status;
-                                    }
-                                }
-                                catch (Exception ex)
-                                {
-                                    LP.WSC.Core.Logs.Logs.Error(ex, JsonConvert.SerializeObject(UpdateAuthorizeResponse.response));
-                                }
+                                
                                 var servicePayment = new ServicePayment
                                 {
                                     PaymentTransactionId = AuthPayment.PaymentTransactionId,
