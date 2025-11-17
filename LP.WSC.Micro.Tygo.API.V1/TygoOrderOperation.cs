@@ -159,12 +159,13 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
-                        // 3. Validate MSISDN matches
-                        if (bookedNumber.BookedNumber != request.Number.Identifier)
+                        // 3. Validate MSISDN matches (normalize identifier to handle multiple formats)
+                        string normalizedIdentifier = CommonUtilites.AddCountryCodeToMSISDN(request.Number.Identifier);
+                        if (bookedNumber.BookedNumber != normalizedIdentifier)
                         {
                             string errorDetails = $"MSISDN mismatch: " +
                                 $"Expected='{bookedNumber.BookedNumber}', " +
-                                $"Received='{request.Number.Identifier}', " +
+                                $"Received='{request.Number.Identifier}' (normalized='{normalizedIdentifier}'), " +
                                 $"ReservationId='{request.Number.ReservationId}'";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
