@@ -437,7 +437,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                 $"request.Code={request?.Code != null}, " +
                                 $"request.Id={request?.Id != null}, ";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
-                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
                             return response;
                         }
 
@@ -533,7 +533,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         $"request={request != null}, " +
                         $"request.VirginOrderId={request?.VirginOrderId != null}, ";
                     LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
-                    response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
                     return response;
                 }
 
@@ -548,7 +548,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                         $"request={request != null}, " +
                                         $"request.VirginOrderId={request?.VirginOrderId != null}, ";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
-                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response = (new ValidationMsg())[ResponseCode.Invalidorderid].Result;
                             return response;
                         }
 
@@ -672,7 +672,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             $"request={request != null}, " +
                             $"request.ProviderOrderId={request?.ProviderOrderId != null}";
                         LP.WSC.Core.Logs.Logs.Information(errorDetails, "CancelOrder", null);
-                        response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                        response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
                         return response;
                     }
 
