@@ -679,7 +679,7 @@ namespace LP.WSC.Micro.StoreFront.API
             PelatroWrapper oPelatroWrapper = new PelatroWrapper();
             var packagePromotion = new PackagePromotion
             {
-                Type = "FreePlan",
+                Type = "CVMFreePlan",
                 Value = oPelatroWrapper.MappPromotions(json).Replace("_", "-"),
                 PromotionCode = "CVMPromotion",
                 IsMetrics = false,

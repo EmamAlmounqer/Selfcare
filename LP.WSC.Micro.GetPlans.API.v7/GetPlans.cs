@@ -84,6 +84,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
         private string _channel_name = System.Configuration.ConfigurationManager.AppSettings["channel_name"];
         private bool EnableTestNumber = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableTestNumber"] ?? "false");
         private List<int> PAYGIds = System.Configuration.ConfigurationManager.AppSettings["PAYGIds"].ToIntegerList();
+        private static List<string> DiscountsPromotionClass = ConfigurationManager.AppSettings["DiscountsPromotionClass"]?.Split(',').ToList();
 
         /// <summary>
         /// Get Package Price
@@ -632,7 +633,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                             CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0"),
                                             RemainingCycleOfGetThirdFree = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0")
                                         });
-                                        if (Promotion != null && Promotion.Any(x => x.Type == "PercentDiscount") && pack.AutoRenewDiscountPercentage != 0)
+                                        if (Promotion != null && Promotion.Any(x => x.Type == "PercentDiscount") && pack.AutoRenewDiscountPercentage != 0 && !DiscountsPromotionClass.Contains(p.FreePlan.PromotionClass))
                                         {
                                             pack.AutoRenewDiscountPercentage = 0;
                                             if (pack.PriceDetails != null)

@@ -4000,7 +4000,7 @@ namespace LP.WSC.Micro.GetPlans.API
             return filteredResult.ToString();
         }
 
-        public static DataContract.GetPlans.Services FromBonusItemForPack(BonusItem bonus)
+        public static DataContract.GetPlans.Services FromBonusItemForPack(Core.PelatroIntergration.BonusItem bonus)
         {
             var Service = new DataContract.GetPlans.Services
             {
@@ -4051,7 +4051,7 @@ namespace LP.WSC.Micro.GetPlans.API
             {
                 if (json.Trim().StartsWith("["))
                 {
-                    var bonuses = JsonConvert.DeserializeObject<List<BonusItem>>(json);
+                    var bonuses = JsonConvert.DeserializeObject<List<Core.PelatroIntergration.BonusItem>>(json);
                     foreach (var bonus in bonuses)
                     {
                         servicesList.Add(FromBonusItemForPack(bonus));
@@ -4059,7 +4059,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
                 else
                 {
-                    var bonus = JsonConvert.DeserializeObject<BonusItem>(json);
+                    var bonus = JsonConvert.DeserializeObject<Core.PelatroIntergration.BonusItem>(json);
                     servicesList.Add(FromBonusItemForPack(bonus));
                 }
             }
@@ -4176,7 +4176,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
         }
 
-        public static PackagePromotion FromBonusItem(BonusItem json)
+        public static PackagePromotion FromBonusItem(Core.PelatroIntergration.BonusItem json)
         {
             PelatroWrapper oPelatroWrapper = new PelatroWrapper();
             var packagePromotion = new PackagePromotion
@@ -4198,7 +4198,7 @@ namespace LP.WSC.Micro.GetPlans.API
             {
                 if (json.Trim().StartsWith("["))
                 {
-                    var bonuses = JsonConvert.DeserializeObject<List<BonusItem>>(json);
+                    var bonuses = JsonConvert.DeserializeObject<List<Core.PelatroIntergration.BonusItem>>(json);
                     foreach (var bonus in bonuses)
                     {
                         servicesList.Add(FromBonusItem(bonus));
@@ -4206,7 +4206,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
                 else
                 {
-                    var bonus = JsonConvert.DeserializeObject<BonusItem>(json);
+                    var bonus = JsonConvert.DeserializeObject<Core.PelatroIntergration.BonusItem>(json);
                     servicesList.Add(FromBonusItem(bonus));
                 }
             }
