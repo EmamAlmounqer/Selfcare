@@ -38,6 +38,29 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
 
     #endregion
 
+    #region GetOrderById Contracts
+
+    [Serializable]
+    [DataContract]
+    public class GetOrderByIdRequest
+    {
+        [DataMember(IsRequired = true)]
+        public string OrderId { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetOrderByIdResponse : ReturnResponse
+    {
+        [DataMember]
+        public TygoOrderModel ReturnData { get; set; }
+
+        [DataMember]
+        public string Message { get; set; }
+    }
+
+    #endregion
+
     #region PlaceOrder Contracts
     //Please update based on individual usage
     [Serializable]
@@ -89,7 +112,21 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
         
         [DataMember]
         public string Identifier { get; set; }
+
+        [DataMember]
+        public Vanity Vanity { get; set; }
+
+        [DataMember]
+        public DateTime ExpiresAt { get; set; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class Vanity
+    {
+        public int Id { get; set; }
+    }
+
     //Please update based on individual usage
     [Serializable]
     [DataContract]
@@ -325,6 +362,19 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
         public const int Activated = 3;
         public const int Cancelled = 4;
         public const int Failed = 5;
+
+        public static string GetStatusString(int orderStatus)
+        {
+            switch (orderStatus)
+            {
+                case Pending: return nameof(Pending);   
+                case PaymentConfirmed: return nameof(PaymentConfirmed);
+                case Activated: return nameof(Activated);
+                case Cancelled: return nameof(Cancelled);
+                case Failed: return nameof(Failed);
+                default: return nameof(Failed);
+            }
+        }
     }
     
     /// <summary>
@@ -345,6 +395,16 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     {
         public const int ESIM = 1;
         public const int PhysicalSIM = 2;
+
+        public static string GetSimTypeString(int simType)
+        {
+            switch (simType)
+            {
+                case ESIM: return nameof(ESIM);
+                case PhysicalSIM: return nameof(PhysicalSIM);
+                default: return nameof(ESIM);
+            }
+        }
     }
     
     #endregion
@@ -356,30 +416,24 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     /// </summary>
     public class TygoOrderModel
     {
-        public int ID { get; set; }
-        public string VirginOrderId { get; set; }
-        public string VirginCheckoutId { get; set; }
-        public string TygoOrderId { get; set; }
-        public string TygoCheckoutId { get; set; }
-        public string TygoTransactionId { get; set; }
-        public int RegID { get; set; }
-        public int BookedNumberID { get; set; }
-        public int? ServicePaymentID { get; set; }
-        public int? ESimDetailsID { get; set; }
-        public int? OtpID { get; set; }
-        public int? UserSelectedPlanID { get; set; }
-        public int OrderStatus { get; set; }
-        public string PlanID { get; set; }
-        public int SimTypeId { get; set; }
-        public DateTime ExpiresAt { get; set; }
-        public string FeesJson { get; set; }
-        public decimal? TotalAmount { get; set; }
-        public string PaymentEntityType { get; set; }
-        public DateTime? PaymentDate { get; set; }
-        public string NafathTransactionId { get; set; }
-        public int? ActivationStatus { get; set; }
+        public string OrderId { get; set; }
+        public string CheckoutId { get; set; }
+        public string SimType { get; set; }
+        public string OrderStatus { get; set; }
+        public TygoNumber Number { get; set; }
+        public ESim ESim { get; set; }
+
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
+    }
+
+    public class ESim
+    {
+        public string Smdp { get; set; }
+        public string ActivationCode { get; set; }
+        public string ConfirmationCode { get; set; }
+        public string QrCodeText { get; set; }
+        public string QrCodeUrl { get; set; }
     }
     
     /// <summary>

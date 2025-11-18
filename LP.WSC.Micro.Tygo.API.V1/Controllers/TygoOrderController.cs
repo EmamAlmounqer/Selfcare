@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.ServiceModel;
+using System.Threading.Tasks;
 using System.Web.Http;
 using VMSA.Common.AuditLog;
 using Audit = LP.WSC.Micro.Tygo.API.V1.Auditing.Audit;
@@ -84,6 +85,63 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                         returnParam = tygoOperation.CheckEligibility(checkEligibilityRequest.IDNumber, checkEligibilityRequest.IDType, checkEligibilityRequest.NationalityID, checkEligibilityRequest.CityId, deviceId);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Tygo.CheckEligibility");
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return Content(HttpStatusCode.OK, returnParam);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                }
+            }
+        }
+
+
+        /// <summary>
+        /// Gets the order by order ID
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("get-order")]
+        public async Task<IHttpActionResult> GetOrderById([FromUri]GetOrderByIdRequest request)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object>
+            {
+                { "OrderId", request?.OrderId }
+            };
+
+            GetOrderByIdResponse returnParam = new GetOrderByIdResponse();
+            WebAPIResponse faildresponse;
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (TygoOrderOperation tygoOperation = new TygoOrderOperation())
+                    {
+                        returnParam = await tygoOperation.GetOrderById(request);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "Tygo.GetOrderById");
                     }
                 }
                 catch (FaultException ex)

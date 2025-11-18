@@ -12,6 +12,8 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using LP.WSC.NobillCommunicator;
+using System.Threading.Tasks;
+using System.Data.Entity;
 
 namespace LP.WSC.Micro.Tygo.API.V1
 {
@@ -79,6 +81,89 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     return Result;
                 }
             }
+        }
+
+        #endregion
+
+        #region GetOrderById
+
+        public async Task<GetOrderByIdResponse> GetOrderById(GetOrderByIdRequest request)
+        {
+            GetOrderByIdResponse response = new GetOrderByIdResponse();
+
+            if (request == null || string.IsNullOrEmpty(request.OrderId))
+            {
+                string errorDetails = $"GetOrderById validation failed - Missing required objects: " +
+                    $"request={request != null}, " +
+                    $"request.OrderId={request?.OrderId != null}";
+                Core.Logs.Logs.Information(errorDetails, nameof(GetOrderById), null);
+                response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
+                return response;
+            }
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    var order = await db.TygoOrders
+                        .Include(x=>x.ESimDetails)
+                        .Include(x=>x.Booked_Numbers)
+                        .Where(x=>x.TygoOrderId == request.OrderId)
+                        .FirstOrDefaultAsync();
+
+                    if (order == null)
+                    {
+                        string errorDetails = $"Order not found: " +
+                           $"request={request != null}, " +
+                           $"OrderId={request?.OrderId != null}";
+                        Core.Logs.Logs.Information(errorDetails, null);
+                        response.Response = (new ValidationMsg())[ResponseCode.OrderNotFound].Result;
+                        return response;
+                    }
+                    
+                    response.ReturnData = new TygoOrderModel()
+                    {
+                        OrderId = order.VirginOrderId,
+                        OrderStatus = OrderStatus.GetStatusString(order.OrderStatus),
+                        SimType = SimType.GetSimTypeString(order.SimTypeId),
+                        CheckoutId = order.TygoCheckoutId,
+                        Number = new TygoNumber
+                        {
+                            ExpiresAt = order.Booked_Numbers.BookingExpiryDate.Value,
+                            Identifier = order.Booked_Numbers.CurrentMSISDN,
+                            Vanity = new Vanity
+                            {
+                                Id = order.Booked_Numbers.VanityLevelId.Value
+                            }
+                        },
+                        ESim = order.ESimDetails == null? null : new ESim
+                        {
+                            Smdp = order.OrderStatus == OrderStatus.Activated? order.ESimDetails.SMDP_URL : ""
+                        },
+                        CreatedAt = order.CreatedAt,
+                    };
+
+                    if( order.OrderStatus != OrderStatus.Activated )
+                    {
+                        response.Message = "Order found but ESIM is not Activated";
+                    }
+
+                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                catch (Exception ex)
+                {
+                    string errorDetails = $"GetOrderById operation failed: " +
+                           $"request={request != null}, " +
+                           $"OrderId={request?.OrderId != null}" +
+                           $"Exception={ex.Message}, " +
+                           $"StackTrace={ex.StackTrace}";
+                    Core.Logs.Logs.Error(new Exception(errorDetails, ex), null);
+                    response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                }
+            }
+
+            return response;
+
         }
 
         #endregion

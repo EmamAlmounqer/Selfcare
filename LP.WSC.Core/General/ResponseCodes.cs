@@ -3651,7 +3651,12 @@ namespace LP.WSC.Core.General
 
         [Description("Unable to call internal service")]
         [WSCEnumAttribute("-7898")]
-        UnableToCallInternalService
+        UnableToCallInternalService,
+
+        [Description("Order not found")]
+        [WSCEnumAttribute("-7899")]
+        OrderNotFound
+
 
     }
 
