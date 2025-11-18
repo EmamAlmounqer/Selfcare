@@ -1,4 +1,7 @@
 ﻿using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.DataAccess;
 using LP.WSC.NobillCommunicator;
@@ -17,6 +20,12 @@ namespace RetryChargePaymentServices
 {
     public partial class Service1 : ServiceBase
     {
+        private static List<string> _VirginlstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["VirginDigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _FRiENDilstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["FRiENDiDigitalSubsriptionTypes"]?.Split(',').ToList();
+
+        private static string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
+        private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+
         private Timer timer;
         public Service1()
         {
@@ -47,16 +56,29 @@ namespace RetryChargePaymentServices
         {
             ProccessPaymentTransactionPending();
         }
+
         public void ProccessPaymentTransactionPending()
         {
             var retryCount = int.Parse(System.Configuration.ConfigurationManager.AppSettings["paymentRetryCount"]);
+            var paymentRetryrepeatTimeInMin = int.Parse(System.Configuration.ConfigurationManager.AppSettings["paymentRetryrepeatTimeInMin"] ?? "60");
             System.Diagnostics.EventLog.WriteEntry("RetryChargePaymentService", $"Service start");
+            List<Service> AvailableService = null;
+            string Language = HttpClientContext.Get("Lang");
+            string data = null;
+            string voice_LCL = null;
+            string voice_INT = null;
+            string data_SOCIAL = null;
+            string voice_FLIXE = null;
+            string price = "0";
+            string Premium_MSISDN = null;
+            string subscriptionType = null;
+
             using (WSCEntities db = new WSCEntities())
             {
-                DateTime oneHourAgo = DateTime.Now.AddHours(-1);
+                DateTime oneHourAgo = DateTime.Now.AddMinutes(paymentRetryrepeatTimeInMin * -1);
                 System.Diagnostics.EventLog.WriteEntry("RetryChargePaymentService", $"Service try to get data To proccess");
                 var servicePaymentRetryDetails = db.ServicePaymentRetryDetails.Where(x => x.retryCount < retryCount && x.retryDatetime <= oneHourAgo).Select(x => x.ServicePaymentID).ToList();
-                var servicePayment = db.ServicePayment.Include("ServicePaymentRetryDetails").Where(pt => (pt.ServiceId == (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding || pt.ServiceId == (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment) && 
+                var servicePayment = db.ServicePayment.Include("ServicePaymentRetryDetails").Where(pt => (pt.ServiceId == (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding || pt.ServiceId == (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment) &&
                 pt.PaymentStatus != (int)LP.WSC.Core.Utilites.PaymentStatus.PaymentConfirmed
                 && pt.PaymentStatus != (int)LP.WSC.Core.Utilites.PaymentStatus.Void
                 && pt.CreationDate <= oneHourAgo).ToList();
@@ -67,7 +89,8 @@ namespace RetryChargePaymentServices
                     System.Diagnostics.EventLog.WriteEntry("RetryChargePaymentService", $"Service Payment {item.ID} Start Proccess");
                     try
                     {
-                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == item.RegId && x.BookedNumber== item.MSISDN && x.ReservationStatus == 3 && x.IsPrimary && x.BookingStatus==1);
+                        List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == item.RegId && x.BookedNumber == item.MSISDN && x.ReservationStatus == 3 && x.IsPrimary && x.BookingStatus == 1);
                         using (var payment = new PaymentAPIsClient())
                         {
 
@@ -93,15 +116,139 @@ namespace RetryChargePaymentServices
                             UpdateAuthorizeResponse = payment.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
                             if (UpdateAuthorizeResponse.response.IsSuccess)
                             {
+                                NobillCustomerDetails.ModifySubscription(item.MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.unblock);
                                 System.Diagnostics.EventLog.WriteEntry("RetryChargePaymentService", "Success || " + UpdateAuthorizeResponse.response.SuccessMessage);
                                 item.PaymentStatus = (int)LP.WSC.Core.Utilites.PaymentStatus.PaymentConfirmed;
                                 item.IsConfirmed = true;
                                 item.IsServiceDelivered = true;
                                 db.SaveChanges();
+                                var notificationAPIName = "Redeemnumber/OnboardingPaymentCapture";
+                                var parameterList = new List<EventParam>();
+
+                                parameterList.Add(new EventParam() { Name = "MSISDN", Value = BookedNumber.BookedNumber });
+                                parameterList.Add(new EventParam() { Name = "TotalAmount", Value = item.Amount.ToString() });
+
+                                if (postpaidproducts.Contains(BookedNumber.ProductCode))
+                                {
+                                    parameterList.Add(new EventParam() { Name = "Product", Value = "Postpaid" });
+                                }
+                                else
+                                {
+                                    parameterList.Add(new EventParam() { Name = "Product", Value = "Prepaid" });
+                                }
+                                var userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == BookedNumber.ID);
+
+                                if (userSelectedPlan != null && !string.IsNullOrEmpty(userSelectedPlan.SubscriptionTypeIDs))
+                                {
+                                    List<int> intPlanID = userSelectedPlan.SubscriptionTypeIDs.ToIntegerList();
+
+                                    using (PlanServiceClient client = new PlanServiceClient())
+                                    {
+                                        AvailableService = client.GetServices(new ServiceRequest { ServiceIds = intPlanID, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle }, IncludeDisabledServices = true });
+                                    }
+
+                                    if (AvailableService != null && AvailableService.Count > 0)
+                                    {
+                                        foreach (var subscription in AvailableService)
+                                        {
+
+                                            if (subscription.ServiceType.ToString() == "DATA")
+                                            {
+                                                data = subscription.NotificationName;
+                                            }
+                                            else if (subscription.ServiceType.ToString() == "VOICE_INT")
+                                            {
+                                                voice_INT = subscription.NotificationName;
+                                            }
+                                            else if (subscription.ServiceType.ToString() == "VOICE_LCL")
+                                            {
+                                                voice_LCL = subscription.NotificationName;
+                                            }
+                                            else if (subscription.ServiceType.ToString() == "DATA_SOCIAL")
+                                            {
+                                                data_SOCIAL = subscription.NotificationName;
+                                            }
+                                            else if (subscription.ServiceType.ToString() == "VOICE_FLEXI")
+                                            {
+                                                voice_FLIXE = subscription.NotificationName;
+                                            }
+
+                                        }
+                                    }
+                                    if (string.IsNullOrEmpty(data_SOCIAL))
+                                    {
+                                        try
+                                        {
+                                            SubscribeRequest req = new SubscribeRequest();
+                                            req.ServiceIds = intPlanID;
+                                            req.CustomerInfo = new SRECustomerInfo
+                                            {
+                                                ProductCode = int.Parse(BookedNumber.ProductCode),
+                                                MSISDN = BookedNumber?.BookedNumber
+                                            };
+                                            if (userSelectedPlan.PromotionId != null)
+                                                req.Promotion = new PromotionRequest()
+                                                {
+                                                    PromotionId = (int)userSelectedPlan.PromotionId
+                                                };
+                                            using (POPlanServices client = new POPlanServices())
+                                            {
+                                                var PackagePrice = client.GetPackagePrice(req, true, out var priceResultCode);
+                                                if (PackagePrice != null && PackagePrice.Promotions != null && PackagePrice.Promotions.Count > 0)
+                                                {
+                                                    var dataSocial = PackagePrice.Promotions.FirstOrDefault(p => p.FreePlan != null && !p.FreePlan.IsOptional && p.PromotionDTO.Value.Replace("_", "-").Contains("DATA-SOCIAL"));
+                                                    if (dataSocial != null)
+                                                    {
+                                                        var json = dataSocial.PromotionDTO.Value;
+                                                        var obj = Newtonsoft.Json.JsonConvert.DeserializeObject<dynamic>(json);
+                                                        string value = (string)obj.Value;
+                                                        string unit = (string)obj.Unit;
+                                                        data_SOCIAL = $"{value} {unit}";
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                        }
+                                    }
+
+
+                                }
+
+                                var NobillAccountNo = CommonUtilites.GetNobillAccountNumber(BookedNumber.BookedNumber, out subscriptionType);
+                                if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                                {
+                                    if (_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                    {
+                                        subscriptionType = NotificationBrandFriendi;
+                                    }
+                                    else if (_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                    {
+                                        subscriptionType = NotificationBrandVirgin;
+                                    }
+
+                                }
+
+                                parameterList.Add(new EventParam() { Name = "RT7_Data", Value = data });
+                                parameterList.Add(new EventParam() { Name = "RT7_International_Min", Value = voice_INT });
+                                parameterList.Add(new EventParam() { Name = "RT7_Local_Min", Value = voice_LCL });
+                                parameterList.Add(new EventParam() { Name = "DevicePrice", Value = null });
+                                parameterList.Add(new EventParam() { Name = "DATA_SOCIAL", Value = data_SOCIAL });
+                                parameterList.Add(new EventParam() { Name = "VOICE_FLEXI", Value = voice_FLIXE });
+                                parameterList.Add(new EventParam() { Name = "TagName", Value = BookedNumber.TagName });
+                                parameterList.Add(new EventParam() { Name = "Premium_MSISDN", Value = Premium_MSISDN });
+                                parameterList.Add(new EventParam() { Name = "Premium_MSISDN_Price", Value = price });
+                                parameterList.Add(new EventParam() { Name = "NE_UserIdentifier_Email", Value = BookedNumber.Email });
+                                parameterList.Add(new EventParam() { Name = "lang", Value = Language });
+                                parameterList.Add(new EventParam() { Name = "PaymentCapture", Value = "Success" });
+                                NotificationEngine notification = new NotificationEngine();
+                                notification.CallNotification(notificationAPIName, new PostEventData() { EventParam = parameterList }, BookedNumber.Registration.Email, "8", 1, subscriptionType, BookedNumber.ProductCode).GetAwaiter().GetResult();
                             }
                             else
                             {
-                               var resrponse= JsonConvert.SerializeObject(UpdateAuthorizeResponse.response);
+                                var resrponse = JsonConvert.SerializeObject(UpdateAuthorizeResponse.response);
                                 System.Diagnostics.EventLog.WriteEntry("RetryChargePaymentService", "failed || " + resrponse);
                                 if (item.ServicePaymentRetryDetails == null || item.ServicePaymentRetryDetails.Count == 0)
                                 {
@@ -125,10 +272,10 @@ namespace RetryChargePaymentServices
                                         string ContactPhone = item.MSISDN;
                                         if (item.ServiceId == (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment)
                                         {
-                                            var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == item.RegId).OrderByDescending(x=>x.Id).FirstOrDefault();
+                                            var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == item.RegId).OrderByDescending(x => x.Id).FirstOrDefault();
                                             if (customerAgeRange != null)
                                             {
-                                                Booked_Numbers number = db.Booked_Numbers.Where(x => customerAgeRange.SubRegId == x.RegId && x.ReservationStatus == 3).OrderByDescending(x=>x.ID).FirstOrDefault();
+                                                Booked_Numbers number = db.Booked_Numbers.Where(x => customerAgeRange.SubRegId == x.RegId && x.ReservationStatus == 3).OrderByDescending(x => x.ID).FirstOrDefault();
                                                 email = number.Email;
                                                 ContactPhone = number.BookedNumber;
                                                 number.ServicePayment = item;
@@ -143,10 +290,10 @@ namespace RetryChargePaymentServices
                                             BookedNumber.ServicePaymentId = item.ID;
                                             db.SaveChanges();
                                         }
-                                        NobillCustomerDetails.ModifySubscription(ContactPhone, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
+
                                         var Brand = 2;// for VM 
-                                        
-                                        string Summary = "MSISDN" + " " + ":" + " " + ContactPhone+","+ "Email" + " " + ":" + " " + email + "," + "PaymentAuthorizationCode" + " " + ":" + " " + item.PAYID;
+
+                                        string Summary = "MSISDN" + " " + ":" + " " + ContactPhone + "," + "Email" + " " + ":" + " " + email + "," + "PaymentAuthorizationCode" + " " + ":" + " " + item.PAYID;
                                         AddTicketResponse AddTicket = CRMWrapper.AddTicket(new AddTicketRequest()
                                         {
                                             PhoneNo = ContactPhone,
