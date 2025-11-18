@@ -159,7 +159,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class TygoOtp
     {
         [DataMember]
-        public string Id { get; set; }
+        public int Id { get; set; }
         
         [DataMember]
         public string OtpFor { get; set; }

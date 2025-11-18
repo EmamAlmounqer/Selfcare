@@ -388,6 +388,26 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     expiryDate = Intervalfun(extendReservationType);
                 }
                 bookedNumber.BookingExpiryDate = expiryDate;
+                
+                // Update TygoOrders.ExpiresAt for any active orders linked to this reservation
+                try
+                {
+                    var tygoOrders = db.TygoOrders.Where(x => 
+                        x.BookedNumberID == bookedNumber.ID && 
+                        (x.OrderStatus == OrderStatus.Pending || x.OrderStatus == OrderStatus.PaymentConfirmed))
+                        .ToList();
+                    
+                    foreach (var tygoOrder in tygoOrders)
+                    {
+                        tygoOrder.ExpiresAt = expiryDate;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Log error but continue - expiry extension should not fail if TygoOrder update fails
+                    LP.WSC.Core.Logs.Logs.Error(new Exception($"Failed to update TygoOrders.ExpiresAt during ExtendNumberReservation: {ex.Message}", ex), null);
+                }
+                
                 db.SaveChanges();
             }
             return true;

@@ -254,6 +254,45 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         bookedNumber.IDType = int.Parse(request.Nationality.IdType);
                         bookedNumber.Nationality = request.Nationality.CountryId;
 
+                        // 8.5. Extend number reservation before creating order
+                        // This ensures both BookingExpiryDate and TygoOrder.ExpiresAt are set to the extended value
+                        try
+                        {
+                            string extendReservationType = string.Empty;
+                            DateTime extendedExpiryDate;
+
+                            // Determine which reservation period to use based on account status
+                            // After account creation (has email and password)
+                            if (!string.IsNullOrEmpty(registration.Email) && !string.IsNullOrEmpty(registration.Password))
+                            {
+                                extendReservationType = GetTygoConfiguration("ReservationPeriodAfterAccountCreation", db);
+                            }
+                            // Before account creation
+                            else
+                            {
+                                extendReservationType = GetTygoConfiguration("ReservationPeriodBeforeAccountCreation", db);
+                            }
+
+                            if (!string.IsNullOrEmpty(extendReservationType))
+                            {
+                                extendedExpiryDate = CalculateReservationExpiry(extendReservationType);
+                                bookedNumber.BookingExpiryDate = extendedExpiryDate;
+                            }
+                            else
+                            {
+                                // If configuration is missing, log warning but continue with existing expiry
+                                LP.WSC.Core.Logs.Logs.Information(
+                                    $"TygoConfiguration for reservation period not found. Using existing BookingExpiryDate.",
+                                    "PlaceOrder",
+                                    null);
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            // Log error but continue - order creation should not fail if extension fails
+                            LP.WSC.Core.Logs.Logs.Error(new Exception($"Failed to extend reservation in PlaceOrder: {ex.Message}", ex), null);
+                        }
+
                         // 9. Get Plan Pricing
                         // For Tygo: productCode comes from request.PlanId, id is always 1
                         string productCode = "1";
@@ -370,27 +409,13 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         response.Fees = fees;
                         response.Otp = new TygoOtp
                         {
-                            Id = otp.Id.ToString(),
+                            Id = otp.Id,
                             OtpFor = otp.MSISDN
                         };
                         response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-                        // 18. After transaction commit, extend number reservation
-                        try
-                        {
-                            TygoNumberOperation tygoNumberOperation = new TygoNumberOperation();
-                            var result = tygoNumberOperation.ExtendNumberReservation(request.Customer.ContactNumber);
-
-                            LP.WSC.Core.Logs.Logs.Information(
-                                $"ExtendNumberReservation invoked for MSISDN={request.Customer.ContactNumber}, result={result.Response.Code}",
-                                "PlaceOrder",
-                                null
-                            );
-                        }
-                        catch (Exception ex)
-                        {
-                            LP.WSC.Core.Logs.Logs.Error(new Exception($"ExtendNumberReservation failed: {ex.Message}", ex), null);
-                        }
+                        // Note: Reservation extension is now done before creating TygoOrder (step 8.5)
+                        // This ensures both BookingExpiryDate and TygoOrder.ExpiresAt are set to the extended value
                     }
                     catch (Exception ex)
                     {
@@ -580,7 +605,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         //7. Returns new OTP details in response
                         response.Otp = new TygoOtp
                         {
-                            Id = otp.Id.ToString(),
+                            Id = otp.Id,
                             OtpFor = otp.MSISDN
                         };
                         response.Message = "OTP resent successfully";
@@ -887,6 +912,64 @@ namespace LP.WSC.Micro.Tygo.API.V1
             // TODO: Implement order ID generation logic
             // Generate VirginOrderId, VirginCheckoutId, TygoOrderId, TygoCheckoutId
             return new Dictionary<string, string>();
+        }
+
+        /// <summary>
+        /// Gets Tygo configuration value from database
+        /// </summary>
+        /// <param name="key">Configuration key</param>
+        /// <param name="db">Database context</param>
+        /// <returns>Configuration value or null if not found</returns>
+        private string GetTygoConfiguration(string key, WSCEntities db)
+        {
+            return db.TygoConfigurations.Where(x => x.Key == key).FirstOrDefault()?.Value;
+        }
+
+        /// <summary>
+        /// Calculates expiry date from reservation period string (format: "M:D H:M")
+        /// </summary>
+        /// <param name="reservationPeriod">Reservation period string in format "M:D H:M"</param>
+        /// <returns>Calculated expiry date</returns>
+        private DateTime CalculateReservationExpiry(string reservationPeriod)
+        {
+            if (string.IsNullOrEmpty(reservationPeriod))
+            {
+                throw new ArgumentException("Reservation period cannot be null or empty", nameof(reservationPeriod));
+            }
+
+            string[] splitSpace = reservationPeriod.Split(new Char[] { ' ' });
+            if (splitSpace.Length != 2)
+            {
+                throw new ArgumentException("Invalid reservation period format. Expected format: 'M:D H:M'", nameof(reservationPeriod));
+            }
+
+            string partOne = splitSpace[0];
+            string partTwo = splitSpace[1];
+            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+            if (splitColonPartOne.Length != 2)
+            {
+                throw new ArgumentException("Invalid reservation period format. Expected format: 'M:D H:M'", nameof(reservationPeriod));
+            }
+
+            int MonthS = int.Parse(splitColonPartOne[0]);
+            int DayS = int.Parse(splitColonPartOne[1]);
+
+            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+            if (splitColonPartTwo.Length != 2)
+            {
+                throw new ArgumentException("Invalid reservation period format. Expected format: 'M:D H:M'", nameof(reservationPeriod));
+            }
+
+            int HourS = int.Parse(splitColonPartTwo[0]);
+            int MinuteS = int.Parse(splitColonPartTwo[1]);
+
+            DateTime expiryReservationDate = DateTime.Now;
+            expiryReservationDate = expiryReservationDate.AddMinutes(MinuteS);
+            expiryReservationDate = expiryReservationDate.AddHours(HourS);
+            expiryReservationDate = expiryReservationDate.AddDays(DayS);
+            expiryReservationDate = expiryReservationDate.AddMonths(MonthS);
+
+            return expiryReservationDate;
         }
 
         /// <summary>
