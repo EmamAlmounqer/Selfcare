@@ -3119,447 +3119,456 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7315")]
         InProgress,
         [Description("Abandoned")]
-        [WSCEnumAttribute("-7316")]
+        [WSCEnumAttribute("301")]
         Abandoned,
         [Description("Canceled")]
-        [WSCEnumAttribute("-7317")]
+        [WSCEnumAttribute("302")]
         Canceled,
         [Description("Deferred")]
-        [WSCEnumAttribute("-7318")]
+        [WSCEnumAttribute("303")]
         Deferred,
         [Description("Expired")]
-        [WSCEnumAttribute("-7319")]
+        [WSCEnumAttribute("304")]
         Expired,
         [Description("Failed")]
-        [WSCEnumAttribute("-7320")]
+        [WSCEnumAttribute("401")]
         Failed,
         [Description("Failed, Invalid Parameter")]
-        [WSCEnumAttribute("-7321")]
+        [WSCEnumAttribute("402")]
         FailedInvalidParameter,
         [Description("Failed, Duplicate")]
-        [WSCEnumAttribute("-7322")]
+        [WSCEnumAttribute("403")]
         FailedDuplicate,
         [Description("Failed, Locked")]
-        [WSCEnumAttribute("-7323")]
+        [WSCEnumAttribute("404")]
         FailedLocked,
         [Description("Failed, Invalid Card No")]
-        [WSCEnumAttribute("-7324")]
+        [WSCEnumAttribute("405")]
         FailedInvalidCardNo,
         [Description("Failed, Invalid Expiry")]
-        [WSCEnumAttribute("-7325")]
+        [WSCEnumAttribute("406")]
         FailedInvalidExpiry,
         [Description("Failed, Expired Card")]
-        [WSCEnumAttribute("-7326")]
+        [WSCEnumAttribute("407")]
         FailedExpiredCard,
         [Description("Failed, Unspecified Failure")]
-        [WSCEnumAttribute("-7327")]
+        [WSCEnumAttribute("408")]
         FailedUnspecifiedFailure,
         [Description("Declined")]
-        [WSCEnumAttribute("-7328")]
+        [WSCEnumAttribute("501")]
         Declined,
         [Description("Declined, Incorrect CSC/CVV")]
-        [WSCEnumAttribute("-7329")]
+        [WSCEnumAttribute("502")]
         DeclinedIncorrectCSCorCVV,
         [Description("Declined, 3D Security - Incorrect")]
-        [WSCEnumAttribute("-7330")]
+        [WSCEnumAttribute("503")]
         Declined3DSecurityIncorrect,
         [Description("Declined, 3D Security - Card not Enrolled")]
-        [WSCEnumAttribute("-7331")]
+        [WSCEnumAttribute("504")]
         Declined3DSecurityCardnotEnrolled,
         [Description("Declined, Insufficient Funds")]
-        [WSCEnumAttribute("-7332")]
+        [WSCEnumAttribute("505")]
         DeclinedInsufficientFunds,
         [Description("Declined, Transaction Type Not Supported")]
-        [WSCEnumAttribute("-7333")]
+        [WSCEnumAttribute("506")]
         DeclinedTransactionTypeNotSupported,
         [Description("Declined, Card Issuer")]
-        [WSCEnumAttribute("-7334")]
+        [WSCEnumAttribute("507")]
         DeclinedCardIssuer,
         [Description("Declined, Card Issuer - No Reply")]
-        [WSCEnumAttribute("-7335")]
+        [WSCEnumAttribute("508")]
         DeclinedCardIssuerNoReply,
         [Description("Declined, Card Issuer - Do not Contact")]
-        [WSCEnumAttribute("-7336")]
+        [WSCEnumAttribute("509")]
         DeclinedCardIssuerDonotContact,
         [Description("Declined, Card Issuer - Referral Response")]
-        [WSCEnumAttribute("-7337")]
+        [WSCEnumAttribute("510")]
         DeclinedCardIssuerReferralResponse,
         [Description("Declined, Card Issuer - Error")]
-        [WSCEnumAttribute("-7338")]
+        [WSCEnumAttribute("511")]
         DeclinedCardIssuerError,
         [Description("Declined, Not Authenticated")]
-        [WSCEnumAttribute("-7339")]
+        [WSCEnumAttribute("512")]
         DeclinedNotAuthenticated,
         [Description("Declined, Card Acquirer - Error")]
-        [WSCEnumAttribute("-7340")]
+        [WSCEnumAttribute("513")]
         DeclinedCardAcquirerError,
         [Description("Declined, Card Issuer - Risk Check")]
-        [WSCEnumAttribute("-7341")]
+        [WSCEnumAttribute("514")]
         DeclinedCardIssuerRiskCheck,
         [Description("Declined, Tap")]
-        [WSCEnumAttribute("-7342")]
+        [WSCEnumAttribute("515")]
         DeclinedTap,
         [Description("Declined, Authentication Failed")]
-        [WSCEnumAttribute("-7343")]
+        [WSCEnumAttribute("516")]
         DeclinedAuthenticationFailed,
-        [Description("Void")]
-        [WSCEnumAttribute("-7344")]
-        Void,
         [Description("Restricted")]
-        [WSCEnumAttribute("-7345")]
+        [WSCEnumAttribute("701")]
         Restricted,
         [Description("Restricted, Retry Limit Exceeded")]
-        [WSCEnumAttribute("-7346")]
+        [WSCEnumAttribute("702")]
         RestrictedRetryLimitExceeded,
         [Description("Restricted, Bank")]
-        [WSCEnumAttribute("-7347")]
+        [WSCEnumAttribute("703")]
         RestrictedBank,
         [Description("Restricted, Tap")]
-        [WSCEnumAttribute("-7348")]
+        [WSCEnumAttribute("704")]
         RestrictedTap,
         [Description("Timed Out")]
-        [WSCEnumAttribute("-7349")]
+        [WSCEnumAttribute("801")]
         TimedOut,
         [Description("Unknown")]
-        [WSCEnumAttribute("-7350")]
+        [WSCEnumAttribute("901")]
         Unknown,
         [Description("Card is Removed")]
         [WSCEnumAttribute("-7351")]
         CardIsRemoved,
         [Description("Header values are missing")]
-        [WSCEnumAttribute("-7356")]
+        [WSCEnumAttribute("1100")]
         HeaderValuesAreMissing,
 
         [Description("Secret API Key and Environment are mismatched")]
-        [WSCEnumAttribute("-7357")]
+        [WSCEnumAttribute("1101")]
         SecretAPIKeyAndEnvironmentAreMismatched,
         [Description("Request values are empty")]
-        [WSCEnumAttribute("-7358")]
+        [WSCEnumAttribute("1102")]
         RequestValuesAreEmpty,
 
         [Description("Required inputs are invalid")]
-        [WSCEnumAttribute("-7359")]
+        [WSCEnumAttribute("1103")]
         RequiredInputsAreInvalid,
 
         [Description("Customer id is missing")]
-        [WSCEnumAttribute("-7360")]
+        [WSCEnumAttribute("1104")]
         CustomerIdIsMissing,
 
         [Description("Customer id is invalid")]
-        [WSCEnumAttribute("-7361")]
+        [WSCEnumAttribute("1105")]
         CustomerIdIsInvalid,
 
         [Description("Customer not found")]
-        [WSCEnumAttribute("-7362")]
+        [WSCEnumAttribute("1106")]
         CustomerNotFound,
 
         [Description("Customer id is not matching with existing customer")]
-        [WSCEnumAttribute("-7363")]
+        [WSCEnumAttribute("1107")]
         CustomerIdIsNotMatchingWithExistingCustomer,
 
         [Description("Save card features are not enabled")]
-        [WSCEnumAttribute("-7364")]
+        [WSCEnumAttribute("1108")]
         SaveCardFeaturesAreNotEnabled,
 
         [Description("Non-3D secure transactions are not allowed")]
-        [WSCEnumAttribute("-7365")]
+        [WSCEnumAttribute("1109")]
         Non3DSecureTransactionsAreNotAllowed,
 
         [Description("Redirect URL is missing")]
-        [WSCEnumAttribute("-7366")]
+        [WSCEnumAttribute("1110")]
         RedirectURLIsMissing,
 
         [Description("Redirect URL is invalid")]
-        [WSCEnumAttribute("-7367")]
+        [WSCEnumAttribute("1111")]
         RedirectURLIsInvalid,
 
         [Description("Authorize id is missing")]
-        [WSCEnumAttribute("-7368")]
+        [WSCEnumAttribute("1112")]
         AuthorizeIdIsMissing,
 
         [Description("Authorize id is invalid")]
-        [WSCEnumAttribute("-7369")]
+        [WSCEnumAttribute("1113")]
         AuthorizeIdIsInvalid,
 
         [Description("Please check the Authorize status")]
-        [WSCEnumAttribute("-7370")]
+        [WSCEnumAttribute("1114")]
         PleaseCheckTheAuthorizeStatus,
 
         [Description("Authorize not found")]
-        [WSCEnumAttribute("-7371")]
+        [WSCEnumAttribute("1115")]
         AuthorizeNotFound,
 
         [Description("Save card feature not supported for this transaction")]
-        [WSCEnumAttribute("-7372")]
+        [WSCEnumAttribute("1116")]
         SaveCardFeatureNotSupportedForThisTransaction,
 
         [Description("Amount is invalid")]
-        [WSCEnumAttribute("-7373")]
+        [WSCEnumAttribute("1117")]
         AmountIsInvalid,
 
         [Description("Currency code is invalid")]
-        [WSCEnumAttribute("-7374")]
+        [WSCEnumAttribute("1118")]
         CurrencyCodeIsInvalid,
 
         [Description("Currency code not supported")]
-        [WSCEnumAttribute("-7375")]
+        [WSCEnumAttribute("1119")]
         CurrencyCodeNotSupported,
 
         [Description("Statement descriptor is invalid or length should be less than 60 characters")]
-        [WSCEnumAttribute("-7376")]
+        [WSCEnumAttribute("1120")]
         StatementDescriptorInvalidOrTooLong,
 
         [Description("The 'description' should be less than 1000 characters")]
-        [WSCEnumAttribute("-7377")]
+        [WSCEnumAttribute("1121")]
         DescriptionTooLong,
 
         [Description("Merchant order reference length should be less than 100 characters")]
-        [WSCEnumAttribute("-7378")]
+        [WSCEnumAttribute("1122")]
         MerchantOrderReferenceTooLong,
 
         [Description("Merchant transaction reference length should be less than 100 characters")]
-        [WSCEnumAttribute("-7379")]
+        [WSCEnumAttribute("1123")]
         MerchantTransactionReferenceTooLong,
         [Description("Source id is missing")]
-        [WSCEnumAttribute("-7380")]
+        [WSCEnumAttribute("1124")]
         SourceIdIsMissing,
 
         [Description("Source id is invalid")]
-        [WSCEnumAttribute("-7381")]
+        [WSCEnumAttribute("1125")]
         SourceIdIsInvalid,
 
         [Description("Source already used, Please create the new source")]
-        [WSCEnumAttribute("-7382")]
+        [WSCEnumAttribute("1126")]
         SourceAlreadyUsedPleaseCreateNewSource,
 
         [Description("The metadata key length should be less than 250 characters")]
-        [WSCEnumAttribute("-7383")]
+        [WSCEnumAttribute("1127")]
         MetadataKeyTooLong,
 
         [Description("Metadata value length should be less than 1000 characters")]
-        [WSCEnumAttribute("-7384")]
+        [WSCEnumAttribute("1128")]
         MetadataValueTooLong,
 
         [Description("Customer id or Customer information is required")]
-        [WSCEnumAttribute("-7385")]
+        [WSCEnumAttribute("1129")]
         CustomerIdOrCustomerInformationIsRequired,
 
         [Description("Customer's first name is required")]
-        [WSCEnumAttribute("-7386")]
+        [WSCEnumAttribute("1130")]
         CustomerFirstNameIsRequired,
 
         [Description("Customer's first name length should be less than 150 characters")]
-        [WSCEnumAttribute("-7387")]
+        [WSCEnumAttribute("1131")]
         CustomerFirstNameTooLong,
 
         [Description("Customer last name is required")]
-        [WSCEnumAttribute("-7388")]
+        [WSCEnumAttribute("1132")]
         CustomerLastNameIsRequired,
 
         [Description("Customer last name length should be less than 150 characters")]
-        [WSCEnumAttribute("-7389")]
+        [WSCEnumAttribute("1133")]
         CustomerLastNameTooLong,
 
         [Description("Customer middle name length should be less than 150 characters")]
-        [WSCEnumAttribute("-7390")]
+        [WSCEnumAttribute("1134")]
         CustomerMiddleNameTooLong,
 
         [Description("Phone number is required")]
-        [WSCEnumAttribute("-7391")]
+        [WSCEnumAttribute("1135")]
         PhoneNumberIsRequired,
 
         [Description("Phone number country code is invalid")]
-        [WSCEnumAttribute("-7392")]
+        [WSCEnumAttribute("1136")]
         PhoneNumberCountryCodeIsInvalid,
 
         [Description("Phone number is invalid")]
-        [WSCEnumAttribute("-7393")]
+        [WSCEnumAttribute("1137")]
         PhoneNumberIsInvalid,
 
         [Description("Email Address is invalid")]
-        [WSCEnumAttribute("-7394")]
+        [WSCEnumAttribute("1138")]
         EmailAddressIsInvalid,
 
         [Description("Customer phone number or email address is required")]
-        [WSCEnumAttribute("-7395")]
+        [WSCEnumAttribute("1139")]
         CustomerPhoneOrEmailRequired,
 
         [Description("Card number is invalid")]
-        [WSCEnumAttribute("-7396")]
+        [WSCEnumAttribute("1140")]
         CardNumberIsInvalid,
 
         [Description("Card expiry is invalid")]
-        [WSCEnumAttribute("-7397")]
+        [WSCEnumAttribute("1141")]
         CardExpiryIsInvalid,
 
         [Description("Charge id is missing")]
-        [WSCEnumAttribute("-7398")]
+        [WSCEnumAttribute("1142")]
         ChargeIdIsMissing,
 
         [Description("Charge id is invalid")]
-        [WSCEnumAttribute("-7399")]
+        [WSCEnumAttribute("1143")]
         ChargeIdIsInvalid,
 
         [Description("Charge id not found")]
-        [WSCEnumAttribute("-7400")]
+        [WSCEnumAttribute("1144")]
         ChargeIdNotFound,
 
         [Description("Authenticate type is missing")]
-        [WSCEnumAttribute("-7401")]
+        [WSCEnumAttribute("1145")]
         AuthenticateTypeIsMissing,
 
         [Description("Authenticate type is invalid")]
-        [WSCEnumAttribute("-7402")]
+        [WSCEnumAttribute("1146")]
         AuthenticateTypeIsInvalid,
 
         [Description("Confirmation code is missing")]
-        [WSCEnumAttribute("-7403")]
+        [WSCEnumAttribute("1147")]
         ConfirmationCodeIsMissing,
 
         [Description("Confirmation code is invalid")]
-        [WSCEnumAttribute("-7404")]
+        [WSCEnumAttribute("1148")]
         ConfirmationCodeIsInvalid,
 
         [Description("Currency code is not matching with existing currency code")]
-        [WSCEnumAttribute("-7405")]
+        [WSCEnumAttribute("1149")]
         CurrencyCodeNotMatching,
 
         [Description("Capture amount exceeds with the outstanding authorized amount")]
-        [WSCEnumAttribute("-7406")]
+        [WSCEnumAttribute("1150")]
         CaptureAmountExceedsAuthorized,
 
         [Description("Gateway timed out")]
-        [WSCEnumAttribute("-7407")]
+        [WSCEnumAttribute("1151")]
         GatewayTimedOut,
 
 
 
         [Description("Invalid authorize auto schedule type")]
-        [WSCEnumAttribute("-7408")]
+        [WSCEnumAttribute("1152")]
         InvalidAuthorizeAutoScheduleType,
 
         [Description("Invalid authorize auto schedule time")]
-        [WSCEnumAttribute("-7409")]
+        [WSCEnumAttribute("1153")]
         InvalidAuthorizeAutoScheduleTime,
 
         [Description("BIN is missing")]
-        [WSCEnumAttribute("-7410")]
+        [WSCEnumAttribute("1154")]
         BinIsMissing,
 
         [Description("BIN is invalid")]
-        [WSCEnumAttribute("-7411")]
+        [WSCEnumAttribute("1155")]
         BinIsInvalid,
 
         [Description("Refund reason is missing")]
-        [WSCEnumAttribute("-7412")]
+        [WSCEnumAttribute("1156")]
         RefundReasonIsMissing,
 
         [Description("Refund reason length should be less than 250 characters")]
-        [WSCEnumAttribute("-7413")]
+        [WSCEnumAttribute("1157")]
         RefundReasonTooLong,
 
         [Description("Refund id is missing")]
-        [WSCEnumAttribute("-7414")]
+        [WSCEnumAttribute("1158")]
         RefundIdIsMissing,
 
         [Description("Refund id is invalid")]
-        [WSCEnumAttribute("-7415")]
+        [WSCEnumAttribute("1159")]
         RefundIdIsInvalid,
 
         [Description("Refund not found")]
-        [WSCEnumAttribute("-7416")]
+        [WSCEnumAttribute("1160")]
         RefundNotFound,
 
         [Description("Requested refund amount exceeds")]
-        [WSCEnumAttribute("-7417")]
+        [WSCEnumAttribute("1161")]
         RequestedRefundAmountExceeds,
 
         [Description("Invalid row count should be less than or equal to 50")]
-        [WSCEnumAttribute("-7418")]
+        [WSCEnumAttribute("1162")]
         InvalidRowCountTooLarge,
 
         [Description("Provided card is not supported, Please try with another card")]
-        [WSCEnumAttribute("-7419")]
+        [WSCEnumAttribute("1163")]
         CardNotSupportedTryAnother,
 
         [Description("Merchant id is invalid")]
-        [WSCEnumAttribute("-7420")]
+        [WSCEnumAttribute("1164")]
         MerchantIdIsInvalid,
 
         [Description("Transfer id is missing")]
-        [WSCEnumAttribute("-7421")]
+        [WSCEnumAttribute("1165")]
         TransferIdIsMissing,
 
         [Description("Transfer id is invalid")]
-        [WSCEnumAttribute("-7422")]
+        [WSCEnumAttribute("1166")]
         TransferIdIsInvalid,
 
         [Description("Transfer not found")]
-        [WSCEnumAttribute("-7423")]
+        [WSCEnumAttribute("1167")]
         TransferNotFound,
 
         [Description("Requested transfer amount exceeds with charge amount")]
-        [WSCEnumAttribute("-7424")]
+        [WSCEnumAttribute("1168")]
         RequestedTransferAmountExceedsChargeAmount,
 
         [Description("Destination and Application cannot be applied in the same charge request")]
-        [WSCEnumAttribute("-7425")]
+        [WSCEnumAttribute("1169")]
         DestinationAndApplicationConflict,
 
         [Description("Transfer Currency code is invalid")]
-        [WSCEnumAttribute("-7426")]
+        [WSCEnumAttribute("1170")]
         TransferCurrencyCodeIsInvalid,
 
         [Description("Destination id cannot be duplicated")]
-        [WSCEnumAttribute("-7427")]
+        [WSCEnumAttribute("1171")]
         DestinationIdDuplicated,
 
         [Description("Destination id invalid")]
-        [WSCEnumAttribute("-7428")]
+        [WSCEnumAttribute("1172")]
         DestinationIdInvalid,
 
         [Description("Invalid JSON request")]
-        [WSCEnumAttribute("-7429")]
+        [WSCEnumAttribute("2100")]
         InvalidJsonRequest,
 
         [Description("The server is currently unavailable (overloaded or down)")]
-        [WSCEnumAttribute("-7430")]
+        [WSCEnumAttribute("2101")]
         ServerUnavailable,
 
         [Description("Request not found")]
-        [WSCEnumAttribute("-7431")]
+        [WSCEnumAttribute("2102")]
         RequestNotFound,
 
         [Description("Application Required")]
-        [WSCEnumAttribute("-7432")]
+        [WSCEnumAttribute("2103")]
         ApplicationRequired,
 
         [Description("Invalid API Key")]
-        [WSCEnumAttribute("-7433")]
+        [WSCEnumAttribute("2104")]
         InvalidApiKey,
 
         [Description("API credentials are required")]
-        [WSCEnumAttribute("-7434")]
+        [WSCEnumAttribute("2105")]
         APICredentialsAreRequired,
         [Description("Please use the secret key, the public key given")]
-        [WSCEnumAttribute("-7435")]
+        [WSCEnumAttribute("2106")]
         UseSecretKeyNotPublic,
 
         [Description("Authorization Required")]
-        [WSCEnumAttribute("-7436")]
+        [WSCEnumAttribute("2107")]
         AuthorizationRequired,
 
         [Description("It is likely that you need to grant permission_name")]
-        [WSCEnumAttribute("-7437")]
+        [WSCEnumAttribute("2108")]
         PermissionGrantRequired,
 
         [Description("Required inputs are invalid. Please check the currency or amount")]
-        [WSCEnumAttribute("-7438")]
+        [WSCEnumAttribute("9998")]
         InvalidInputsCurrencyOrAmount,
 
         [Description("Internal server error")]
-        [WSCEnumAttribute("-7439")]
+        [WSCEnumAttribute("9999")]
         InternalServerError,
+
+        [Description("Card validation failed, card name can only have 10 integer values")]
+        [WSCEnumAttribute("4100")]
+        CardValidationFailedCardNameCanOnlyHave10IntegerValues,
+
+        [Description("Card validation failed, Card has expired")]
+        [WSCEnumAttribute("4101")]
+        CardValidationFailedCardHasExpired,
+
+        [Description("Card validation failed, cvc is too short/long")]
+        [WSCEnumAttribute("4102")]
+        CardValidationFailedCVCIsTooShortLong,
         #endregion
 
         [Description("Invalid Category.")]
@@ -3627,18 +3636,6 @@ namespace LP.WSC.Core.General
         [Description("Subscription can't be HBB")]
         [WSCEnumAttribute("-7891")]
         HBBSubscriptionNotAllowed,
-
-        [Description("Card validation failed, card name can only have 10 integer values")]
-        [WSCEnumAttribute("-7892")]
-        CardValidationFailedCardNameCanOnlyHave10IntegerValues,
-
-        [Description("Card validation failed, Card has expired")]
-        [WSCEnumAttribute("-7893")]
-        CardValidationFailedCardHasExpired,
-
-        [Description("Card validation failed, cvc is too short/long")]
-        [WSCEnumAttribute("-7894")]
-        CardValidationFailedCVCIsTooShortLong,
 
         [Description("Validation failed. Missing required fields.")]
         [WSCEnumAttribute("-7895")]
