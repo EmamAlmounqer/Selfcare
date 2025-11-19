@@ -580,7 +580,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
-                        if (tygoOrder.OTP.ExpiryDate > DateTime.Now)
+                        if (DateTime.Now > tygoOrder.OTP.ExpiryDate)
                         {
                             string errorDetails = $"OTP has expired: " +
                                 $"request={request != null}, " +
