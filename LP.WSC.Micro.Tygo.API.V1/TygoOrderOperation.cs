@@ -887,6 +887,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         // 9. Update TygoOrders with payment information
                         tygoOrder.TygoCheckoutId = request.TygoCheckoutId;
                         tygoOrder.TygoTransactionId = request.TygoTransactionId;
+                        tygoOrder.TygoOrderId = request.TygoOrderId;
                         tygoOrder.ServicePaymentID = servicePayment.ID;
                         tygoOrder.PaymentEntityType = request.EntityType;
                         tygoOrder.PaymentDate = request.Date;
