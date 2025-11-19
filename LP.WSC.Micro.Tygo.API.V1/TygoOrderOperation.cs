@@ -734,27 +734,203 @@ namespace LP.WSC.Micro.Tygo.API.V1
         {
             ConfirmOrderPaymentResponse response = new ConfirmOrderPaymentResponse();
             
-            try
+            using (WSCEntities db = new WSCEntities())
             {
-                // TODO: Implement payment confirmation logic
-                // 1. Find TygoOrders record by VirginOrderId
-                // 2. Validate order exists and is in correct state
-                // 3. Verify payment amount matches order total
-                // 4. Create ServicePayment record with payment details
-                // 5. Update TygoOrders with payment information and status
-                // 6. Link ServicePayment to TygoOrders via ServicePaymentID
-                // 7. Handle payment failure scenarios
-                // 8. Prepare order for activation process
-                
-                response.VirginOrderId = request.VirginOrderId; // Placeholder
-                response.TygoOrderId = request.TygoOrderId; // Placeholder
-                response.IsConfirm = true; // Placeholder
-                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            }
-            catch (Exception ex)
-            {
-                LP.WSC.Core.Logs.Logs.Error(ex, null);
-                response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                using (var transaction = db.Database.BeginTransaction())
+                {
+                    try
+                    {
+                        // 1. Validate request parameters
+                        if (request == null)
+                        {
+                            string errorDetails = "ConfirmOrderPayment validation failed - Request is null";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ConfirmOrderPayment", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
+                            response.Response.ErrorMessage = "Request cannot be null.";
+                            return response;
+                        }
+
+                        if (string.IsNullOrEmpty(request.VirginOrderId))
+                        {
+                            string errorDetails = "ConfirmOrderPayment validation failed - VirginOrderId is null or empty";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ConfirmOrderPayment", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
+                            response.Response.ErrorMessage = "VirginOrderId is required.";
+                            return response;
+                        }
+
+                        // 2. Validate payment amount is positive
+                        if (request.Amount <= 0)
+                        {
+                            string errorDetails = $"ConfirmOrderPayment validation failed - Invalid payment amount: {request.Amount}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ConfirmOrderPayment", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response.ErrorMessage = "Payment amount must be greater than zero.";
+                            return response;
+                        }
+
+                        // 3. Find TygoOrders record by VirginOrderId
+                        var tygoOrder = db.TygoOrders
+                            .FirstOrDefault(x => x.VirginOrderId == request.VirginOrderId);
+
+                        if (tygoOrder == null)
+                        {
+                            string errorDetails = $"ConfirmOrderPayment - Order not found: VirginOrderId={request.VirginOrderId}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ConfirmOrderPayment", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.Invalidorderid].Result;
+                            response.Response.ErrorMessage = $"Order with VirginOrderId '{request.VirginOrderId}' not found.";
+                            return response;
+                        }
+
+                        // 4. Validate order is in pending state
+                        if (tygoOrder.OrderStatus != OrderStatus.Pending)
+                        {
+                            string errorDetails = $"ConfirmOrderPayment - Order not in pending state: " +
+                                $"VirginOrderId={request.VirginOrderId}, " +
+                                $"CurrentOrderStatus={tygoOrder.OrderStatus}, " +
+                                $"ExpectedOrderStatus={OrderStatus.Pending}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ConfirmOrderPayment", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            
+                            string statusDescription = tygoOrder.OrderStatus == OrderStatus.PaymentConfirmed ? "already confirmed" :
+                                                       tygoOrder.OrderStatus == OrderStatus.Cancelled ? "cancelled" :
+                                                       tygoOrder.OrderStatus == OrderStatus.Activated ? "activated" :
+                                                       tygoOrder.OrderStatus == OrderStatus.Failed ? "failed" : "in an invalid state";
+                            
+                            response.Response.ErrorMessage = $"Order is {statusDescription}. Only orders in pending state can be confirmed for payment.";
+                            return response;
+                        }
+
+                        // 5. Check for duplicate payment confirmation
+                        if (tygoOrder.ServicePaymentID.HasValue)
+                        {
+                            string errorDetails = $"ConfirmOrderPayment - Duplicate payment confirmation attempt: " +
+                                $"VirginOrderId={request.VirginOrderId}, " +
+                                $"ExistingServicePaymentID={tygoOrder.ServicePaymentID}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ConfirmOrderPayment", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DuplicateOrder].Result;
+                            response.Response.ErrorMessage = "Payment has already been confirmed for this order.";
+                            return response;
+                        }
+
+                        // 6. Verify payment amount matches order total (with tolerance for decimal comparison)
+                        if (tygoOrder.TotalAmount.HasValue)
+                        {
+                            decimal amountDifference = Math.Abs(tygoOrder.TotalAmount.Value - request.Amount);
+                            if (amountDifference > 0.01m) // Allow 0.01 tolerance for decimal precision
+                            {
+                                string errorDetails = $"ConfirmOrderPayment - Payment amount mismatch: " +
+                                    $"VirginOrderId={request.VirginOrderId}, " +
+                                    $"OrderTotalAmount={tygoOrder.TotalAmount.Value}, " +
+                                    $"PaymentAmount={request.Amount}, " +
+                                    $"Difference={amountDifference}";
+                                LP.WSC.Core.Logs.Logs.Information(errorDetails, "ConfirmOrderPayment", null);
+                                response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                                response.Response.ErrorMessage = $"Payment amount ({request.Amount}) does not match order total ({tygoOrder.TotalAmount.Value}).";
+                                return response;
+                            }
+                        }
+
+                        // 7. Get MSISDN from Booked_Numbers
+                        if (tygoOrder.Booked_Numbers == null)
+                        {
+                            db.Entry(tygoOrder).Reference(x => x.Booked_Numbers).Load();
+                        }
+
+                        if (tygoOrder.Booked_Numbers == null)
+                        {
+                            string errorDetails = $"ConfirmOrderPayment - Booked_Numbers not found: " +
+                                $"VirginOrderId={request.VirginOrderId}, " +
+                                $"BookedNumberID={tygoOrder.BookedNumberID}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ConfirmOrderPayment", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response.ErrorMessage = "Booked number information not found for this order.";
+                            return response;
+                        }
+
+                        string msisdn = tygoOrder.Booked_Numbers.BookedNumber;
+                        if (string.IsNullOrEmpty(msisdn))
+                        {
+                            string errorDetails = $"ConfirmOrderPayment - MSISDN is empty: " +
+                                $"VirginOrderId={request.VirginOrderId}, " +
+                                $"BookedNumberID={tygoOrder.BookedNumberID}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ConfirmOrderPayment", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response.ErrorMessage = "MSISDN not found for this order.";
+                            return response;
+                        }
+
+                        // 8. Create ServicePayment record
+                        ServicePayment servicePayment = new ServicePayment
+                        {
+                            MSISDN = msisdn,
+                            CreationDate = DateTime.Now,
+                            ServiceId = (int)Core.Utilites.Services.EsimPayment,
+                            IsServiceDelivered = false,
+                            IsConfirmed = request.PaymentStatus,
+                            Amount = request.Amount,
+                            RegId = tygoOrder.RegID,
+                            OrderID = request.VirginOrderId,
+                            PAYID = request.TygoTransactionId ?? request.TygoCheckoutId,
+                            ChannelId = request.Source ?? "Tygo",
+                            PaymentStatus = request.PaymentStatus ? 
+                                (int)Core.Utilites.PaymentStatus.PaymentConfirmed : 
+                                (int)Core.Utilites.PaymentStatus.PaymentError,
+                            Status = request.PaymentStatus ? 1 : 0 // 1 = Success, 0 = Failed
+                        };
+
+                        db.ServicePayment.Add(servicePayment);
+                        db.SaveChanges(); // Save to get ServicePayment.ID
+
+                        // 9. Update TygoOrders with payment information
+                        tygoOrder.TygoCheckoutId = request.TygoCheckoutId;
+                        tygoOrder.TygoTransactionId = request.TygoTransactionId;
+                        tygoOrder.ServicePaymentID = servicePayment.ID;
+                        tygoOrder.PaymentEntityType = request.EntityType;
+                        tygoOrder.PaymentDate = request.Date;
+                        tygoOrder.UpdatedAt = DateTime.Now;
+
+                        // Update order status based on payment status
+                        if (request.PaymentStatus)
+                        {
+                            tygoOrder.OrderStatus = OrderStatus.PaymentConfirmed;
+                        }
+                        else
+                        {
+                            tygoOrder.OrderStatus = OrderStatus.Failed;
+                        }
+
+                        db.SaveChanges();
+                        transaction.Commit();
+
+                        // 10. Log payment confirmation for audit
+                        string auditLog = $"Payment confirmation processed: " +
+                            $"VirginOrderId={request.VirginOrderId}, " +
+                            $"TygoOrderId={request.TygoOrderId}, " +
+                            $"Amount={request.Amount}, " +
+                            $"PaymentStatus={request.PaymentStatus}, " +
+                            $"ServicePaymentID={servicePayment.ID}, " +
+                            $"OrderStatus={tygoOrder.OrderStatus}";
+                        LP.WSC.Core.Logs.Logs.Information(auditLog, "ConfirmOrderPayment", null);
+
+                        // 11. Build response
+                        response.VirginOrderId = request.VirginOrderId;
+                        response.TygoOrderId = request.TygoOrderId ?? tygoOrder.TygoOrderId;
+                        response.IsConfirm = request.PaymentStatus;
+                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+                        string errorDetails = $"ConfirmOrderPayment exception: " +
+                            $"VirginOrderId={request?.VirginOrderId}, " +
+                            $"Error={ex.Message}, " +
+                            $"StackTrace={ex.StackTrace}";
+                        LP.WSC.Core.Logs.Logs.Error(ex, errorDetails);
+                        response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                        response.Response.ErrorMessage = "An error occurred while processing payment confirmation.";
+                    }
+                }
             }
             
             return response;
