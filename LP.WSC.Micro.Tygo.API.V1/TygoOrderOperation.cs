@@ -580,7 +580,6 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
-                        // 4. Verify OTP hasn't expired
                         if (tygoOrder.OTP.ExpiryDate > DateTime.Now)
                         {
                             string errorDetails = $"OTP has expired: " +
@@ -589,11 +588,13 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                 $"request.Id={request?.Id != null}, ";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                            response.Message = "The OTP has expired";
                             return response;
                         }
 
                         // 5. Mark OTP as verified 
-                        tygoOrder.OTP.IsVerified = true;
+                        tygoOrder.OTP.IsUsed = true;
+                        tygoOrder.IsOtpVerified = true;
 
                         db.SaveChanges();
 
@@ -682,8 +683,9 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         //5. Creates new OTP record with fresh code(need to validate this)
                         OTP otp = CreateNewOtp(order.OTP.MSISDN, order.OTP.Email, db);
 
-                        //6. Updates TygoOrders with new OTP ID
+                        //6. Updates TygoOrders with new OTP ID and set IsOtpVerified to false
                         order.OtpID = otp.Id;
+                        order.IsOtpVerified = false;
 
                         db.SaveChanges();
 
