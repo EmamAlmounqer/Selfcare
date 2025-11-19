@@ -16,7 +16,7 @@
     <RootNamespace>LP.WSC.Micro.PaymentHistory.V2.API</RootNamespace>
     <AssemblyName>LP.WSC.Micro.PaymentHistory.V2.API</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -1118,6 +1118,10 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.GetUsageHistorySummary\LP.WSC.Micro.DataContract.GetUsageHistory.csproj">
       <Project>{a5ab0d36-99dc-49de-88f7-853d72e0f9da}</Project>
       <Name>LP.WSC.Micro.DataContract.GetUsageHistory</Name>
@@ -1235,7 +1239,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>59763</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:59763/</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.PaymentHistory.V2.API</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

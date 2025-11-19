@@ -288,7 +288,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 Response.TotalOriginalAmountVatExcluded = (decimal)Response.AdvancePayment;
                                 Response.TotalOriginalAmountVatIncluded = (decimal)Response.AdvancePayment;
 
-                                if (Response.NumberDetails != null && !Response.NumberDetails.IsNumberPaid)
+                                if (Response.NumberDetails != null)
                                 {
                                    
                                     Response.TotalAmountVatExcluded += Math.Round(Response.NumberDetails.DiscountedPrice * multiplier, 3) / multiplier;
