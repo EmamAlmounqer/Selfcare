@@ -135,11 +135,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                 if (paymentGateWayAPIs.PaymentResponseErrorMapping(responseCode) != null)
                 {
                     Result.Response = (new ValidationMsg())[(ResponseCode)Enum.ToObject(typeof(ResponseCode), responseCode)].Result;
+                    Result.Response.IsSuccess = false;
                 }
 
                 else
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
+                    Result.Response.IsSuccess = false;
                 }
 
             }

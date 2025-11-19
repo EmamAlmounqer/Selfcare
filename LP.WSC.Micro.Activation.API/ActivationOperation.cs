@@ -1702,9 +1702,39 @@ namespace LP.WSC.Micro.Activation.API
                     {
                         ratePlan = "prepaid";
                     }
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                       if (UserCommitNumber != null && UserCommitNumber.ActivationState==3 && UserCommitNumber.RetryActivationCount==0)
+                        {
+                            var servicePayment = db.ServicePayment.Where(x => x.RegId == regId).OrderByDescending(x => x.ID).FirstOrDefault(pt => pt.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || pt.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard);
+                            if (servicePayment != null)
+                            {
+                                string Summary = "MSISDN" + " " + ":" + " " + UserCommitNumber.BookedNumber + "," + "Email" + " " + ":" + " " + UserCommitNumber?.Email + "," + "PaymentAuthorizationCode" + " " + ":" + " " + servicePayment.PAYID;
+                                AddTicketResponse AddTicket = CRMWrapper.AddTicket(new AddTicketRequest()
+                                {
+                                    PhoneNo = UserCommitNumber.BookedNumber,
+                                    Summary = Summary,
+                                    Description = Summary,
+                                    Group_ID = "",
+                                    Priorty = "",
+                                    Status = "",
+                                    TicketType = "",
+                                    TicketCategory = "161",//"Other",
+                                    SubTicketCategory = "384",// "Other",
+                                    Attachment = "",
+                                    ContactPhone = UserCommitNumber.BookedNumber,
+                                    PendingFor = "",
+                                    Source = "",
+                                    numberLimit = "",
+                                    FileName = "",
+                                    Brand = 2,
+                                    Email = UserCommitNumber?.Email
+                                });
+                            }
+                        }
+                    }
 
-
-                    var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
+                        var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
                     {
                         Email = UserRegistrationDetails.Email,
                         ParentCRMAccountId = UserRegistrationDetails.AccountNumber,

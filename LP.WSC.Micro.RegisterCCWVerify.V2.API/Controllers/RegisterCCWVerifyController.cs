@@ -270,8 +270,15 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API.Controllers
                 {
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    if (returnParam.Response.Code > 0)
+                    {
+                        faildresponse.ErrorMessage = returnParam.Response.SuccessMessage;
+                    }
+                    else
+                    {
+                        faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    }
+                        SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }
             }
