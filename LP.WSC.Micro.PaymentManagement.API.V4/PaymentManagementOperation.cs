@@ -83,6 +83,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                     if (paymentGateWayAPIs.PaymentResponseErrorMapping(resultCode) != null)
                     {
                         result.Response = (new ValidationMsg())[(ResponseCode)Enum.ToObject(typeof(ResponseCode), resultCode)].Result;
+                        result.Response.IsSuccess = false;
                     }
 
                     else
@@ -300,9 +301,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                 else
                 {
                     PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
-                    if (!resultCode.ToString().Contains("-") && paymentGateWayAPIs.PaymentResponseErrorMapping(resultCode) != null)
+                    if (paymentGateWayAPIs.PaymentResponseErrorMapping(resultCode) != null)
                     {
                         result.Response = (new ValidationMsg())[(ResponseCode)Enum.ToObject(typeof(ResponseCode), resultCode)].Result;
+                        result.Response.IsSuccess = false;
                     }
 
                     else

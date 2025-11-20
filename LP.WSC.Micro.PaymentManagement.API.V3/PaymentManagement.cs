@@ -24,6 +24,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
         private bool IsKSA = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["IsKSA"] ?? "false");
+
+        private string TicketCategory = System.Configuration.ConfigurationManager.AppSettings["PaymentFailureTicketCategory"];
+        private string SubTicketCategory = System.Configuration.ConfigurationManager.AppSettings["PaymentFailureSubTicketCategory"];
+        private string contactNumberForCRMTicket = System.Configuration.ConfigurationManager.AppSettings["contactNumberForCRMTicket"];
         /// <summary>
         /// Submit Plan Transaction Online Payment
         /// </summary>
@@ -654,10 +658,16 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                                 Response_Code = Code?? 0;
 
                             }
-                            responseCode = (int)paymentgateway.ErrorMapping(Response_Code);
+                            var ErrorMappingResponseCode = paymentgateway.ErrorMapping(Response_Code);
+                            responseCode = (int)ErrorMappingResponseCode;
                             if (IsKSA)
                             {
-                                paymentgateway.AddCRMTicketWhenPaymentFailed(Response_Code.ToString(), number.BookedNumber, number.Email, responseCode.ToString());
+                                var Msg = (new Described<ResponseCode>(ErrorMappingResponseCode)).ToString();
+                                var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == regId).OrderByDescending(x => x.Id).FirstOrDefault();
+                                string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {(int)responseCode})";
+                                
+                                paymentgateway.AddCRMTicketWhenPaymentFailed(Response_Code.ToString(), contactNumberForCRMTicket, number.BookedNumber, customerAgeRange.Booked_Numbers.Email, TicketCategory, SubTicketCategory, Summary);
+
                             }
                         }
                         else
@@ -944,13 +954,13 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
         public bool ConfirmOnlinePaymentTransaction(string orderId, string status, out int responseCode)
         {
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
-
-            CreditCardRegistrationResponse result = paymentGateWayAPIs.ConfirmUIPaymentAsync(orderId, status);
-            if (result.ID != 0)
+            using (WSCEntities db = new WSCEntities())
             {
-                using (WSCEntities db = new WSCEntities())
+                ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.OrderID == orderId);
+
+                CreditCardRegistrationResponse result = paymentGateWayAPIs.ConfirmUIPaymentAsync(orderId, status);
+                if (result.ID != 0)
                 {
-                    ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.OrderID == orderId);
 
                     if (servicepayment != null)
                     {
@@ -969,52 +979,60 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                         }
                         db.SaveChanges();
                     }
-                }
-                responseCode = 0;
-                return true;
-            }
-            else
-            {
-                if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
-                {
-                    //if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
-                    //{
-                    if (result?.Acquirer_Response_Code != "00")
-                    {
-                        responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(result.Acquirer_Response_Code);
-                        return false;
-                    }
-                    else
-                    {
-                        responseCode = 0;
-                        return true;
-                    }
+
+                    responseCode = 0;
+                    return true;
+
                 }
                 else
                 {
-                    if (Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds)
-                        responseCode = -10;
-                    else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
-                        responseCode = -8;
-                    else if (!string.IsNullOrEmpty(result?.Processor_Response_Code) || result.response?.Code != null)
+                    if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
                     {
-                        int Response_Code = 0;
-                        if (!string.IsNullOrEmpty(result?.Processor_Response_Code))
+                        //if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
+                        //{
+                        if (result?.Acquirer_Response_Code != "00")
                         {
-                            Response_Code = int.Parse(result.Processor_Response_Code);
+                            responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(result.Acquirer_Response_Code);
+                            return false;
                         }
                         else
                         {
-                            Response_Code = result.response.Code;
-
+                            responseCode = 0;
+                            return true;
                         }
-                        responseCode = (int)paymentGateWayAPIs.ErrorMapping(Response_Code);
                     }
                     else
-                        responseCode = -30;
-                    return false;
-                }
+                    {
+                        if (Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds)
+                            responseCode = -10;
+                        else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                            responseCode = -8;
+                        else if (!string.IsNullOrEmpty(result?.Processor_Response_Code) || result.response?.Code != null)
+                        {
+                            int Response_Code = 0;
+                            if (!string.IsNullOrEmpty(result?.Processor_Response_Code))
+                            {
+                                Response_Code = int.Parse(result.Processor_Response_Code);
+                            }
+                            else
+                            {
+                                Response_Code = result.response.Code;
 
+                            }
+                            var ErrorMappingResponseCode = paymentGateWayAPIs.ErrorMapping(Response_Code);
+                            responseCode = (int)ErrorMappingResponseCode;
+                            var Msg = (new Described<ResponseCode>(ErrorMappingResponseCode)).ToString();
+                            var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == servicepayment.RegId).OrderByDescending(x => x.Id).FirstOrDefault();
+                            string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {(int)responseCode})";
+                            Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == servicepayment.RegId && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
+                            paymentGateWayAPIs.AddCRMTicketWhenPaymentFailed(Response_Code.ToString(), contactNumberForCRMTicket, number.BookedNumber, customerAgeRange.Booked_Numbers.Email, TicketCategory, SubTicketCategory, Summary);
+                        }
+                        else
+                            responseCode = -30;
+                        return false;
+                    }
+
+                }
             }
         }
 

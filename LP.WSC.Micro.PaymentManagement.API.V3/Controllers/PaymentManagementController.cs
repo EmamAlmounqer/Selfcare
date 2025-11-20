@@ -517,6 +517,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3.Controllers
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
                     faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    if (returnParam.Response.Code > 0)
+                    {
+                        faildresponse.ErrorMessage = returnParam.Response.SuccessMessage;
+                    }
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }

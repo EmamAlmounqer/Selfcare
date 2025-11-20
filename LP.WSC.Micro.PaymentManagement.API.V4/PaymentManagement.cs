@@ -24,6 +24,9 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
         private bool IsKSA= bool.Parse(System.Configuration.ConfigurationManager.AppSettings["IsKSA"] ??"false");
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
 
+        private string TicketCategory = System.Configuration.ConfigurationManager.AppSettings["PaymentFailureTicketCategory"];
+        private string SubTicketCategory = System.Configuration.ConfigurationManager.AppSettings["PaymentFailureSubTicketCategory"];
+        private string contactNumberForCRMTicket = System.Configuration.ConfigurationManager.AppSettings["contactNumberForCRMTicket"];
         /// <summary>
         /// Submit Plan Transaction Online Payment
         /// </summary>
@@ -453,10 +456,16 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         if (!string.IsNullOrEmpty(Processor_Response_Code))
                         {
 
-                            responseCode = (int)paymentgateway.ErrorMapping(int.Parse(Processor_Response_Code));
+                            var ErrorMappingResponseCode = paymentgateway.ErrorMapping(int.Parse(Processor_Response_Code));
+                            responseCode = (int)ErrorMappingResponseCode;
                             if (IsKSA)
                             {
-                                paymentgateway.AddCRMTicketWhenPaymentFailed(Processor_Response_Code, number.BookedNumber, number.Email, responseCode.ToString());
+                                var Msg = (new Described<ResponseCode>(ErrorMappingResponseCode)).ToString();
+                                var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == regId).OrderByDescending(x => x.Id).FirstOrDefault();
+                                string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {(int)responseCode})";
+
+                                paymentgateway.AddCRMTicketWhenPaymentFailed(Processor_Response_Code, contactNumberForCRMTicket, number.BookedNumber, customerAgeRange.Booked_Numbers.Email, TicketCategory, SubTicketCategory, Summary);
+
                             }
                         }
                         else
@@ -1568,10 +1577,15 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         if (!string.IsNullOrEmpty(Processor_Response_Code))
                         {
 
-                            responseCode = (int)paymentgateway.ErrorMapping(int.Parse(Processor_Response_Code));
+                            var ErrorMappingResponseCode = paymentgateway.ErrorMapping(int.Parse(Processor_Response_Code));
+                            responseCode = (int)ErrorMappingResponseCode;
                             if (IsKSA)
                             {
-                                paymentgateway.AddCRMTicketWhenPaymentFailed(Processor_Response_Code, number.BookedNumber, number.Email, responseCode.ToString());
+                                var Msg = (new Described<ResponseCode>(ErrorMappingResponseCode)).ToString();
+                                var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == regId).OrderByDescending(x => x.Id).FirstOrDefault();
+                                string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {(int)responseCode})";
+
+                                paymentgateway.AddCRMTicketWhenPaymentFailed(Processor_Response_Code, contactNumberForCRMTicket, number.BookedNumber, customerAgeRange.Booked_Numbers.Email, TicketCategory, SubTicketCategory, Summary);
                             }
                         }
                         else

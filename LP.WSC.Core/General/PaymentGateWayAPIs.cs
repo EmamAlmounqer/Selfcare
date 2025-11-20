@@ -1833,29 +1833,29 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 return null;
             }
         }
-        public void AddCRMTicketWhenPaymentFailed(string paymentErrorCode, string MSISDN, string Email, string reason)
+        public void AddCRMTicketWhenPaymentFailed(string paymentErrorCode, string PhoneNo, string ContactPhone, string Email, string PaymentFailureTicketCategory, string PaymentFailureSubTicketCategory, string Summary)
         {
-            var paymentErrorToAddCRMTicket = GetKeyValue("PaymentErrorToAddCRMTicket")??"";
+            var paymentErrorToAddCRMTicket = GetKeyValue("PaymentErrorToAddCRMTicket") ?? "";
             if (!string.IsNullOrEmpty(paymentErrorToAddCRMTicket))
             {
                 var listPaymentErrorToAddCRMTicket = paymentErrorToAddCRMTicket.Split(',').ToList();
                 if (listPaymentErrorToAddCRMTicket.Contains(paymentErrorCode))
                 {
                     var Brand = (int)CRMEnums.eBrand.VM;
-                    string Summary = $"Email : {Email} , ContactPhone : {MSISDN} , reason : {reason}";
+                    //string Summary = $"Email : {Email} , ContactPhone : {MSISDN} , reason : {reason}";
                     AddTicketResponse AddTicket = CRMWrapper.AddTicket(new AddTicketRequest()
                     {
-                        PhoneNo = MSISDN,
+                        PhoneNo = PhoneNo,
                         Summary = Summary,
                         Description = Summary,
                         Group_ID = "",
                         Priorty = "",
                         Status = "",
                         TicketType = "",
-                        TicketCategory = GetKeyValue("PaymentFailureTicketCategory"),//"End service",
-                        SubTicketCategory = GetKeyValue("PaymentFailureSubTicketCategory"),// "Final Postpaid Deactivation",
+                        TicketCategory = PaymentFailureTicketCategory,//"End service",
+                        SubTicketCategory = PaymentFailureSubTicketCategory,// "Final Postpaid Deactivation",
                         Attachment = "",
-                        ContactPhone = MSISDN,
+                        ContactPhone = ContactPhone,
                         PendingFor = "",
                         Source = "",
                         numberLimit = "",

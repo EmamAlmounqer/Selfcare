@@ -146,6 +146,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                     if (paymentGateWayAPIs.PaymentResponseErrorMapping(resultCode) != null)
                     {
                         result.Response = (new ValidationMsg())[(ResponseCode)Enum.ToObject(typeof(ResponseCode), resultCode)].Result;
+                        result.Response.IsSuccess = false;
                     }
 
                     else

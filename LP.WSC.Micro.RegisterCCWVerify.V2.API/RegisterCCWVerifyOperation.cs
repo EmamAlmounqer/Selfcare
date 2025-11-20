@@ -181,6 +181,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
             else
             {
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[responseCode].Result;
+                PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+                if (paymentGateWayAPIs.PaymentResponseErrorMapping((int)responseCode) != null)
+                {
+                    RegisterCreditCardWithVerificationResults.Response.IsSuccess = false;
+                }
             }
             return RegisterCreditCardWithVerificationResults;
         }
@@ -215,7 +220,15 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
             if (responseCode == ResponseCode.Success)
                 responseResult.Response = ConfirmRegisterCreditCardWithVerificationPayFort(orderID, statusID).Response;
             else
+            {
                 responseResult.Response = (new ValidationMsg())[responseCode].Result;
+                PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+
+                if (paymentGateWayAPIs.PaymentResponseErrorMapping((int)responseCode) != null)
+                {
+                    responseResult.Response.IsSuccess = false;
+                }
+            }
             //}
             return responseResult;
         }
@@ -313,6 +326,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                 if (paymentGateWayAPIs.PaymentResponseErrorMapping(responseCode) != null)
                 {
                     Result.Response = (new ValidationMsg())[(ResponseCode)Enum.ToObject(typeof(ResponseCode), responseCode)].Result;
+                    Result.Response.IsSuccess = false;
                 }
 
                 else

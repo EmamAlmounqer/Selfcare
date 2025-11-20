@@ -1,4 +1,5 @@
 ﻿using LP.Core.Utilities.Logging;
+using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.eNETIntegration;
 using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
@@ -16,12 +17,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using System.Xml.Schema;
 
 namespace LP.WSC.Micro.PaymentManagement.API
 {
     public class PaymentManagement
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+
+        private string TicketCategory = System.Configuration.ConfigurationManager.AppSettings["PaymentFailureTicketCategory"];
+        private string SubTicketCategory = System.Configuration.ConfigurationManager.AppSettings["PaymentFailureSubTicketCategory"];
+        private string contactNumberForCRMTicket = System.Configuration.ConfigurationManager.AppSettings["contactNumberForCRMTicket"];
         /// <summary>
         /// Submit Plan Transaction Online Payment
         /// </summary>
@@ -480,8 +486,30 @@ namespace LP.WSC.Micro.PaymentManagement.API
                             Response_Code = result.response.Code;
 
                         }
-                        responseCode = (int)paymentGateWayAPIs.ErrorMapping(Response_Code);
+                        var ErrorMappingResponseCode = paymentGateWayAPIs.ErrorMapping(Response_Code);
+                        responseCode = (int)ErrorMappingResponseCode;
+                        using (WSCEntities db = new WSCEntities())
+                        {
+                            ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.OrderID == orderId);
+
+                            if (servicepayment != null)
+                            {
+
+                                servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
+
+                                RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
+                                if (servicepayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)
+                                {
+                                    var Msg = (new Described<ResponseCode>(ErrorMappingResponseCode)).ToString();
+                                    var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == servicepayment.RegId).OrderByDescending(x => x.Id).FirstOrDefault();
+                                    var fatherBookedNumbers=db.Booked_Numbers.FirstOrDefault(x => x.RegId == customerAgeRange.MainRegId && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                                    string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {(int)responseCode})";
+
+                                    paymentGateWayAPIs.AddCRMTicketWhenPaymentFailed(Response_Code.ToString(), contactNumberForCRMTicket, fatherBookedNumbers.BookedNumber, customerAgeRange.Booked_Numbers.Email, TicketCategory, SubTicketCategory, Summary);
+                                }
+                            }
                     }
+                }
                     else
                         responseCode = -70;
                     return false;

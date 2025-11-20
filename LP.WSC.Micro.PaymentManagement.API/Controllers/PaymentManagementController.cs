@@ -106,6 +106,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.Controllers
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = boolResult.Response.Code;
                     faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    if (boolResult.Response.Code > 0)
+                    {
+                        faildresponse.ErrorMessage = boolResult.Response.SuccessMessage;
+                    }
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return boolResult;
                 }
@@ -545,6 +549,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.Controllers
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = boolResult.Response.Code;
                     faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    if (boolResult.Response.Code > 0)
+                    {
+                        faildresponse.ErrorMessage = boolResult.Response.SuccessMessage;
+                    }
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return boolResult;
                 }

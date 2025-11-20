@@ -199,11 +199,8 @@ namespace RetryChargePaymentServices
                                                     var dataSocial = PackagePrice.Promotions.FirstOrDefault(p => p.FreePlan != null && !p.FreePlan.IsOptional && p.PromotionDTO.Value.Replace("_", "-").Contains("DATA-SOCIAL"));
                                                     if (dataSocial != null)
                                                     {
-                                                        var json = dataSocial.PromotionDTO.Value;
-                                                        var obj = Newtonsoft.Json.JsonConvert.DeserializeObject<dynamic>(json);
-                                                        string value = (string)obj.Value;
-                                                        string unit = (string)obj.Unit;
-                                                        data_SOCIAL = $"{value} {unit}";
+                                                        var name = dataSocial.PluginCode.Split('_');
+                                                        data_SOCIAL = name.Length > 1 ? name[1] : name[0];
                                                     }
                                                 }
                                             }

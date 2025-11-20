@@ -64,6 +64,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
         private int Termination = (int)ReservationType.Termination;
         private int MNPRejected = (int)ReservationType.MNPRejected;
         private string customerjourneystatus = System.Configuration.ConfigurationManager.AppSettings["customerjourneystatus"];
+        private string TicketCategory = System.Configuration.ConfigurationManager.AppSettings["PaymentFailureTicketCategory"];
+        private string SubTicketCategory = System.Configuration.ConfigurationManager.AppSettings["PaymentFailureSubTicketCategory"];
+        private string contactNumberForCRMTicket = System.Configuration.ConfigurationManager.AppSettings["contactNumberForCRMTicket"];
         public PaymentMethodsResponse UserPaymentMethods(string MSISDN, int regId)
         {
             int PaymentMethodId = 0;
@@ -1196,7 +1199,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                     if (!string.IsNullOrEmpty(paymentresponse.Processor_Response_Code))
                     {
                         responseCode = paymentgateway.ErrorMapping(int.Parse(paymentresponse.Processor_Response_Code));
-                        paymentgateway.AddCRMTicketWhenPaymentFailed(paymentresponse.Processor_Response_Code, number.BookedNumber, number.Email, responseCode.ToString());
+                        var contactInfo = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == regId);
+                        var Msg = (new Described<ResponseCode>(responseCode)).ToString();
+                        string Summary = $"Email: {number.Email} , MSISDN: {servicePayment.MSISDN} , reason: {Msg}(errorcode: {(int)responseCode})";
+                        paymentgateway.AddCRMTicketWhenPaymentFailed(paymentresponse.Processor_Response_Code, contactNumberForCRMTicket, contactInfo.ContactNumber, number.Email, TicketCategory, SubTicketCategory, Summary);
                     }
                     else
                     {
@@ -1657,7 +1663,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
 
                         }
                         responseCode = paymentgateway.ErrorMapping(Response_Code);
-                        paymentgateway.AddCRMTicketWhenPaymentFailed(Response_Code.ToString(), number.BookedNumber, number.Email, responseCode.ToString());
+                        
+
+                           var contactInfo = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == regId);
+                            var Msg = (new Described<ResponseCode>(responseCode)).ToString();
+                            string Summary = $"Email: {number.Email} , MSISDN: {servicePayment.MSISDN} , reason: {Msg}(errorcode: {(int)responseCode})";
+                        paymentgateway.AddCRMTicketWhenPaymentFailed(Response_Code.ToString(), contactNumberForCRMTicket, contactInfo.ContactNumber, number.Email, TicketCategory, SubTicketCategory, Summary);
+
+                        
                     }
                     else
                     {
@@ -1801,6 +1814,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                 }
                 else
                 {
+
                     if (!string.IsNullOrWhiteSpace(Response?.Acquirer_Response_Code))
                     {
 
@@ -1830,7 +1844,23 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         }
                         else if (!string.IsNullOrEmpty(Response.Processor_Response_Code))
                         {
-                            responseCode = (int)paymentGateWayAPIs.ErrorMapping(int.Parse(Response.Processor_Response_Code));
+                            var errorMappingResponseCode = paymentGateWayAPIs.ErrorMapping(int.Parse(Response.Processor_Response_Code));
+                            responseCode = (int)errorMappingResponseCode;
+                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding || p.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard) && p.OrderID == orderId);
+                            if (servicePayment != null && servicePayment.PaymentTransactionId != 0)
+                            {
+
+                                Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) );
+
+                                var contactInfo=db.CustomerContactInfo.FirstOrDefault(x => x.RegId == regId);
+                                var Msg = (new Described<ResponseCode>(errorMappingResponseCode)).ToString();
+                                string Summary = $"Email: {bookednumber.Email} , MSISDN: {servicePayment.MSISDN} , reason: {Msg} (errorcode: {responseCode})";
+                                paymentGateWayAPIs.AddCRMTicketWhenPaymentFailed(Response.Processor_Response_Code, contactNumberForCRMTicket, contactInfo.ContactNumber, bookednumber.Email, TicketCategory, SubTicketCategory, Summary);
+
+                            }
+
+
+                            
                             return false;
                         }
                         else
@@ -1856,7 +1886,21 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         }
                         else if (!string.IsNullOrEmpty(Response.Processor_Response_Code))
                         {
-                            responseCode=(int)paymentGateWayAPIs.ErrorMapping(int.Parse(Response.Processor_Response_Code));
+                            var errorMappingResponseCode = paymentGateWayAPIs.ErrorMapping(int.Parse(Response.Processor_Response_Code));
+                            responseCode = (int)errorMappingResponseCode;
+                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding || p.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard) && p.OrderID == orderId);
+                            if (servicePayment != null && servicePayment.PaymentTransactionId != 0)
+                            {
+
+                                Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+
+
+                                var contactInfo = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == regId);
+                                var Msg = (new Described<ResponseCode>(errorMappingResponseCode)).ToString();
+                                string Summary = $"Email: {bookednumber.Email} , MSISDN: {servicePayment.MSISDN} , reason: {Msg} (errorcode: {responseCode})";
+                                paymentGateWayAPIs.AddCRMTicketWhenPaymentFailed(Response.Processor_Response_Code, contactNumberForCRMTicket, contactInfo.ContactNumber, bookednumber.Email, TicketCategory, SubTicketCategory, Summary);
+
+                            }
                             return false;
                         }
                         else
