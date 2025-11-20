@@ -4330,6 +4330,8 @@ namespace LP.WSC.Core.Utilites
         onboardingPaymentExpired = 92,
         [EnumMember]
         ActivationContactMemberCareButton = 93,
+        [EnumMember]
+        IsEsimInstalled = 94
     }
     public enum ScannedDocumentPageID
     {
