@@ -442,7 +442,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         responseCode = (int)ResponseCode.CardIsRemoved;
                         return paymentonetimeresults;
                     }
-                    else if (!string.IsNullOrWhiteSpace(Acquirer_Response_Code))
+                    else if (!string.IsNullOrWhiteSpace(Acquirer_Response_Code) && (Acquirer_Response_Code == "0" || Acquirer_Response_Code == "00"))
                     {
                         paymentonetimeresults.Response.ErrorMessage = Acquirer_Response_Code;
                         db.SaveChanges();
@@ -1563,7 +1563,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         responseCode = (int)ResponseCode.Thecardisalreadyinuse;
                         return paymentonetimeresults;
                     }
-                    else if (!string.IsNullOrWhiteSpace(Acquirer_Response_Code))
+                    else if (!string.IsNullOrWhiteSpace(Acquirer_Response_Code) && (Acquirer_Response_Code == "0" || Acquirer_Response_Code == "00"))
                     {
                         paymentonetimeresults.Response.ErrorMessage = Acquirer_Response_Code;
                         db.SaveChanges();

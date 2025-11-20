@@ -453,7 +453,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
             }
             else
             {
-                if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
+                if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code) && (result?.Acquirer_Response_Code == "0" || result?.Acquirer_Response_Code == "00"))
                 {
                     //if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
                     //{
