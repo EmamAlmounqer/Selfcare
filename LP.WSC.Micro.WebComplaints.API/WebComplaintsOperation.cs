@@ -28,9 +28,9 @@ namespace LP.WSC.Micro.WebComplaints.API
         private static string DummyPhoneNumberForNONVirginNumbers = ConfigurationManager.AppSettings["DummyPhoneNumberForNONVirginNumbers"].ToString();
         private static int RetryRequestOTPCount = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPCount"] ?? "5");
         private static int RetryRequestOTPBlockTime = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPBlockTime"] ?? "30");
-        public booleanResult CheckCustomerWithOTP(string MSISDN, string process)
+        public CheckCustomerWithOTPResponse CheckCustomerWithOTP(string MSISDN, string process)
         {
-            booleanResult Results = new booleanResult();
+            CheckCustomerWithOTPResponse Results = new CheckCustomerWithOTPResponse();
             string verficationCode = string.Empty;
             NobillCommunicator.VMNobillAPIs.CustomerData customerDataDetails;
             SubscribtionData subscribtionDetails = null;
@@ -44,6 +44,12 @@ namespace LP.WSC.Micro.WebComplaints.API
                     {
                         Results.Response = (new ValidationMsg())[ResponseCode.Blocked].Result;
                         return Results;
+
+                    }
+                    
+                    if (subscribtionDetails.subscriptiontype == ConfigurationManager.AppSettings["HBBSubType"])
+                    {
+                        //Activation call to get the contact number 
 
                     }
 

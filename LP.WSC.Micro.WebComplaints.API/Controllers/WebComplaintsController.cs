@@ -23,14 +23,14 @@ namespace LP.WSC.Micro.WebComplaints.API.Controllers
         #endregion
         [Route("CheckCustomerWithOTP")]
         [HttpPost]
-        public booleanResult CheckCustomerWithOTP(string MSISDN,string process=null)
+        public CheckCustomerWithOTPResponse CheckCustomerWithOTP(string MSISDN,string process=null)
         {
 
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN },{ "process", process } };
 
 
-            booleanResult returnParam = new booleanResult();
+            CheckCustomerWithOTPResponse returnParam = new CheckCustomerWithOTPResponse();
             WebAPIResponse faildresponse;
 
             using (Audit audit = new Audit(param, () => returnParam))

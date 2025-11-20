@@ -81,4 +81,17 @@ namespace LP.WSC.Micro.DataContact.WebComplaints
     }
 
 
+
+    [Serializable]
+    [DataContract]
+    public class CheckCustomerWithOTPResponse : ReturnResponse
+    {
+        [DataMember]
+        public string ContactNumber { set; get; }
+
+        [DataMember]
+        public bool ISHBB { set; get; }
+    }
+
+
 }
