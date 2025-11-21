@@ -2661,10 +2661,19 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
+                            case (int)FlowStatusFlags.IsEsimInstalled:
+                                var customerEsimFlag = db.CustomerFlowStatusFlags.Where(f => f.RegId == RegId && f.FlagCode == "is_esim_installed").FirstOrDefault();
+                                if (customerEsimFlag == null || customerEsimFlag.Value == null)
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                    break;
+                                }
+                                flowStatusFlags.Add(item.FlagsName, (bool)customerEsimFlag.Value);
+                                break;
+
                             default:
                                 if (CustomerFlowStatusFlagsList.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
-
                                 break;
 
                         }
