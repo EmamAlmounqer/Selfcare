@@ -116,6 +116,16 @@ namespace LP.WSC.Micro.DataContract.CheckEligibility
 
     [Serializable]
     [DataContract]
+    public class PhysicalSimDeliveryOptionsResponse : ReturnResponse
+    {
+        [DataMember(Name = "needs_delivery")]
+        public bool NeedsDelivery { get; set; }
+        [DataMember(Name = "visit_store")]
+        public bool VisitStore { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
     public class IsEligibleForPostpaidResponse : ReturnResponse
     {
         [DataMember]

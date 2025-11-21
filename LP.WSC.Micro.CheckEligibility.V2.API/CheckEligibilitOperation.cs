@@ -934,5 +934,34 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
             }
         }
 
+        public PhysicalSimDeliveryOptionsResponse PhysicalSimDeliveryOptions()
+        {
+            PhysicalSimDeliveryOptionsResponse response = new PhysicalSimDeliveryOptionsResponse();
+
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
+            if (regId == 0)
+                response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+
+            Registration registration;
+            CustomerEligibililty customerEligibility;
+            List<SIMDeliveryOptionMapping> simDeliveryOptionMapping;
+            List<SIMDeliveryOption> simOptions;
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                registration = db.Registration.Where(x => x.ID == regId).FirstOrDefault();
+                customerEligibility = db.CustomerEligibililty.Where(x => x.ID == registration.CustomerEligibililtyID).FirstOrDefault();
+                simDeliveryOptionMapping = db.SIMDeliveryOptionMapping.Where(x => x.IDType == customerEligibility.IDType).ToList();
+                simOptions = simDeliveryOptionMapping.Select(o => o.SIMDeliveryOption).ToList();
+            }
+
+            response.NeedsDelivery = simOptions.Where(o => o.Option == "needs_delivery").FirstOrDefault().Value;
+            response.VisitStore = simOptions.Where(o => o.Option == "visit_store").FirstOrDefault().Value;
+
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            return response;
+        }
     }
 }
