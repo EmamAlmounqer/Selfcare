@@ -45,4 +45,12 @@ namespace LP.WSC.Micro.DataContract.NBO.ConfirmDelivery
         [EnumMember]
         CardValid = 3
     }
+
+    [Serializable]
+    [DataContract]
+    public class SaveDeliveryInfoResponse : ReturnResponse
+    {
+        [DataMember]
+        public int DeliveryRequestID { set; get; }
+    }
 }

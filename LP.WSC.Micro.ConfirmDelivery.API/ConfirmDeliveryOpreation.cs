@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using CallDeliveryAPIs.CarryDataContracts;
 using LP.WSC.Core.General;
-using LP.WSC.Micro.DataContract.NBO.ConfirmDelivery;
 using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.TapPaymentsIntegration;
 using LP.WSC.DataAccess;
-using System.ServiceModel.Web;
+using LP.WSC.Micro.DataContract.NBO.ConfirmDelivery;
+using System;
+using System.Collections.Generic;
 using System.Configuration;
+using System.Linq;
+using System.ServiceModel.Channels;
+using System.ServiceModel.Web;
 
 namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 {
@@ -219,7 +222,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     Response.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
                     return Response;
                 }
-                else if(Response_Code == "2002")
+                else if (Response_Code == "2002")
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.InvalidormissingShipmentID].Result;
                     return Response;
@@ -364,6 +367,139 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                 Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Response;
             }
+        }
+
+        /// <summary>
+        /// Save delivery request details
+        /// </summary>
+        /// <param name="longitude"></param>
+        /// <param name="latitude"></param>
+        /// <param name="navigationInstruction"></param>
+        /// <param name="mobileNumber"></param>
+        /// <param name="customerName"></param>
+        /// <param name="operation"></param>
+        /// <param name="address"></param>
+        /// <param name="status"></param>
+        /// <returns></returns>
+        /// double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, bool customerHasSIM
+        public SaveDeliveryInfoResponse SaveDeliveryInfo(double longitude,
+            double latitude,
+            string navigationInstruction,
+            string mobileNumber,
+            string customerName,
+            int operation,
+            string address,
+            CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus status = CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial)
+        {
+            var response = new SaveDeliveryInfoResponse();
+            DeliveryRequest saveDeliveryRequest;
+            string customerID = string.Empty;
+            Booked_Numbers booking = null;
+            var regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                customerID = db.Registration.FirstOrDefault(p => p.ID == regId).CustomerID;
+                booking = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 1);
+                if (booking == null)
+                {
+                    booking = new Booked_Numbers();
+                }
+                saveDeliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId);
+                CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus requestStatus = status;
+
+
+                if (saveDeliveryRequest == null)
+                {
+                    saveDeliveryRequest = new DeliveryRequest();
+                    AddDeliveryInfo(saveDeliveryRequest,
+                        regId,
+                        booking.ID,
+                        longitude,
+                        latitude,
+                        navigationInstruction,
+                        mobileNumber,
+                        customerName,
+                        operation,
+                        address,
+                        requestStatus);
+                    db.DeliveryRequest.Add(saveDeliveryRequest);
+                }
+                else
+                {
+                    if (saveDeliveryRequest.DeliveryStatusId != null)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.YouAlreadyRequestedDeliveryYourDeliveryInProgress].Result;
+                        response.DeliveryRequestID = saveDeliveryRequest.ID;
+                        return response;
+                    }
+                    UpdateDeliveryInfo(saveDeliveryRequest,
+                        longitude,
+                        latitude,
+                        navigationInstruction,
+                        mobileNumber,
+                        customerName,
+                        operation,
+                        address,
+                        requestStatus);
+                }
+                response.DeliveryRequestID = saveDeliveryRequest.ID;
+                db.SaveChanges();
+
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                HttpClientContext.Add("ResponseCode", "8");
+                response.Response.Code = 8;
+            }
+            return response;
+        }
+        private void UpdateDeliveryInfo(DeliveryRequest deliveryRequest,
+            double longitude,
+            double latitude,
+            string navigationInstruction,
+            string mobileNumber,
+            string customerName,
+            int operation,
+            string address,
+            CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus status)
+        {
+            deliveryRequest.Latitude = latitude.ToString();
+            deliveryRequest.Longitude = longitude.ToString();
+            deliveryRequest.MobileNumber = mobileNumber;
+            deliveryRequest.NavigationInstructions = navigationInstruction;
+            deliveryRequest.CustomerName = customerName;
+            deliveryRequest.OperationType = operation;
+            deliveryRequest.RequestDateTime = DateTime.Now;
+            deliveryRequest.RequestStatus = (int)status;
+            deliveryRequest.AddressDetails = address;
+        }
+        private void AddDeliveryInfo(DeliveryRequest deliveryRequest,
+            int regId,
+            int bookingId,
+            double longitude,
+            double latitude,
+            string navigationInstruction,
+            string mobileNumber,
+            string customerName,
+            int operation,
+            string address,
+            CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus status)
+        {
+            deliveryRequest.Latitude = latitude.ToString();
+            deliveryRequest.Longitude = longitude.ToString();
+            deliveryRequest.RegID = regId;
+            deliveryRequest.NumberBookingID = bookingId;
+            deliveryRequest.CareemBookingID = "0";
+            deliveryRequest.MobileNumber = mobileNumber;
+            deliveryRequest.NavigationInstructions = navigationInstruction;
+            deliveryRequest.DriverName = "unknown driver_name";
+            deliveryRequest.DriverPhoneNumber = "unknown driver_number";
+            deliveryRequest.VehiclePlateNumber = "unknown license_plate";
+            deliveryRequest.CustomerName = customerName;
+            deliveryRequest.OperationType = operation;
+            deliveryRequest.RequestDateTime = DateTime.Now;
+            deliveryRequest.RequestStatus = (int)status;
+            deliveryRequest.DeliveryStatusId = null;
+            deliveryRequest.AddressDetails = address;
         }
     }
 }

@@ -218,6 +218,50 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
                 }
             }
         }
+
+        /// <summary>
+        /// Only save the delivery info in the database
+        /// </summary>
+        /// <param name="longitude"></param>
+        /// <param name="latitude"></param>
+        /// <param name="navigationInstruction"></param>
+        /// <param name="mobileNumber"></param>
+        /// <param name="customerName"></param>
+        /// <param name="operation"></param>
+        /// <param name="customerHasSIM"></param>
+        /// <param name="address"></param>
+        /// <returns></returns>
+        [Route("SaveDeliverSIMInfo")]
+        [HttpPost]
+        public SaveDeliveryInfoResponse SaveDeliverSIMInfo(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, bool customerHasSIM, string address)
+        {
+            var returnParam = new SaveDeliveryInfoResponse();
+            WebAPIResponse faildresponse;
+            try
+            {
+                using (ConfirmDeliveryOpreation opration = new ConfirmDeliveryOpreation())
+                {
+                    returnParam = opration.SaveDeliveryInfo(longitude, latitude, navigationInstruction, mobileNumber, customerName, operation, address);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Core.Logs.Logs.Error(ex, null);
+                SendResponse(0, HttpStatusCode.InternalServerError);
+            }
+
+            if (returnParam.Response.Code == 8)
+                return SendResponse(returnParam, HttpStatusCode.OK);
+            else
+            {
+                faildresponse = new WebAPIResponse();
+                faildresponse.ErrorCode = returnParam.Response.Code;
+                faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                return returnParam;
+            }
+        }
         /// <summary>
         /// cancel delivery request using online payment
         /// </summary>

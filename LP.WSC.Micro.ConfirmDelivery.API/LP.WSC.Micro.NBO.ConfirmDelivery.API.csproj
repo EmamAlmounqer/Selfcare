@@ -281,6 +281,10 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.NBO.ConfirmDelivery\LP.WSC.Micro.DataContract.NBO.ConfirmDelivery.csproj">
       <Project>{19982d5e-5588-4bf1-a99f-d83981221ca5}</Project>
       <Name>LP.WSC.Micro.DataContract.NBO.ConfirmDelivery</Name>
@@ -390,7 +394,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>50104</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.NBO.ConfirmDelivery.API</IISUrl>
+          <IISUrl>http://localhost:5090/LP.WSC.Micro.NBO.ConfirmDelivery.API</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
