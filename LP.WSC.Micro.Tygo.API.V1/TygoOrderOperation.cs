@@ -956,25 +956,25 @@ namespace LP.WSC.Micro.Tygo.API.V1
             {
                 try
                 {
-                    if (request == null || request.ProviderOrderId == null)
+                    if (request == null || request.TygoOrderId == null)
                     {
                         string errorDetails = $"CancelOrder validation failed - Missing required fields: " +
                             $"request={request != null}, " +
-                            $"request.ProviderOrderId={request?.ProviderOrderId != null}";
+                            $"request.ProviderOrderId={request?.TygoOrderId != null}";
                         LP.WSC.Core.Logs.Logs.Information(errorDetails, "CancelOrder", null);
                         response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
                         return response;
                     }
 
-                    // Find order by TygoOrderId (ProviderOrderId should match TygoOrderId)
+                    // Find order by TygoOrderId
                     TygoOrders existingOrder = db.TygoOrders.FirstOrDefault(x =>
-                        x.TygoOrderId == request.ProviderOrderId);
+                        x.TygoOrderId == request.TygoOrderId);
 
                     // Validate ProviderOrderId matches TygoOrderId
                     if (existingOrder == null)
                     {
-                        LP.WSC.Core.Logs.Logs.Information($"TygoOrderId mismatch - ProviderOrderId: {request.ProviderOrderId} does not match any TygoOrderId in the system", "CancelOrder", null);
-                        response.OrderId = request.ProviderOrderId;
+                        LP.WSC.Core.Logs.Logs.Information($"TygoOrderId mismatch - ProviderOrderId: {request.TygoOrderId} does not match any TygoOrderId in the system", "CancelOrder", null);
+                        response.OrderId = request.TygoOrderId;
                         response.BookedNumber = request.ReservedNumber ?? string.Empty;
                         response.IdCardNumber = request.IdCardNumber;
                         response.IsCancelled = false;
@@ -988,8 +988,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
                     if (existingOrder.Booked_Numbers == null)
                     {
-                        LP.WSC.Core.Logs.Logs.Information($"Booked_Numbers not found for order: {request.ProviderOrderId}", "CancelOrder", null);
-                        response.OrderId = request.ProviderOrderId;
+                        LP.WSC.Core.Logs.Logs.Information($"Booked_Numbers not found for order: {request.TygoOrderId}", "CancelOrder", null);
+                        response.OrderId = request.TygoOrderId;
                         response.BookedNumber = request.ReservedNumber ?? string.Empty;
                         response.IdCardNumber = request.IdCardNumber;
                         response.IsCancelled = false;
@@ -1005,7 +1005,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         request.ReservedNumber != bookedNumber)
                     {
                         LP.WSC.Core.Logs.Logs.Information($"ReservedNumber mismatch - Request: {request.ReservedNumber}, Booked: {bookedNumber}", "CancelOrder", null);
-                        response.OrderId = request.ProviderOrderId;
+                        response.OrderId = request.TygoOrderId;
                         response.BookedNumber = bookedNumber;
                         response.IdCardNumber = request.IdCardNumber;
                         response.IsCancelled = false;
@@ -1019,7 +1019,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     if (existingOrder.OrderStatus == OrderStatus.Activated)
                     {
                         // OrderStatus = 3 (Activated) - Cannot cancel activated order
-                        response.OrderId = request.ProviderOrderId;
+                        response.OrderId = request.TygoOrderId;
                         response.BookedNumber = bookedNumber;
                         response.IdCardNumber = request.IdCardNumber;
                         response.IsCancelled = false;
@@ -1031,7 +1031,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     if (existingOrder.OrderStatus == OrderStatus.Cancelled)
                     {
                         // OrderStatus = 4 (Cancelled) - Already cancelled
-                        response.OrderId = request.ProviderOrderId;
+                        response.OrderId = request.TygoOrderId;
                         response.BookedNumber = bookedNumber;
                         response.IdCardNumber = request.IdCardNumber;
                         response.IsCancelled = false;
@@ -1044,7 +1044,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     if (existingOrder.ActivationStatus.HasValue && existingOrder.ActivationStatus.Value == ActivationStatus.Completed)
                     {
                         // ActivationStatus = 2 (Completed) - Treat as activated order
-                        response.OrderId = request.ProviderOrderId;
+                        response.OrderId = request.TygoOrderId;
                         response.BookedNumber = bookedNumber;
                         response.IdCardNumber = request.IdCardNumber;
                         response.IsCancelled = false;
@@ -1056,7 +1056,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     // Validate that OrderStatus is 1 (Pending) or 2 (PaymentConfirmed)
                     if (existingOrder.OrderStatus != OrderStatus.Pending && existingOrder.OrderStatus != OrderStatus.PaymentConfirmed)
                     {
-                        response.OrderId = request.ProviderOrderId;
+                        response.OrderId = request.TygoOrderId;
                         response.BookedNumber = bookedNumber;
                         response.IdCardNumber = request.IdCardNumber;
                         response.IsCancelled = false;
@@ -1144,7 +1144,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     db.SaveChanges();
 
                     // Return success response
-                    response.OrderId = request.ProviderOrderId;
+                    response.OrderId = request.TygoOrderId;
                     response.BookedNumber = bookedNumber;
                     response.IdCardNumber = request.IdCardNumber;
                     response.IsCancelled = true;

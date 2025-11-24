@@ -313,7 +313,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class CancelOrderRequest
     {
         [DataMember]
-        public string ProviderOrderId { get; set; }
+        public string TygoOrderId { get; set; }
         
         [DataMember]
         public string ReservedNumber { get; set; }

@@ -429,7 +429,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> 
             { 
-                { "ProviderOrderId", request?.ProviderOrderId ?? string.Empty },
+                { "ProviderOrderId", request?.TygoOrderId ?? string.Empty },
                 { "ReservedNumber", request?.ReservedNumber ?? string.Empty },
                 { "IdCardNumber", request?.IdCardNumber ?? string.Empty }
             };
