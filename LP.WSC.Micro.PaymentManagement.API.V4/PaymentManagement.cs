@@ -462,7 +462,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                             {
                                 var Msg = (new Described<ResponseCode>(ErrorMappingResponseCode)).ToString();
                                 var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == regId).OrderByDescending(x => x.Id).FirstOrDefault();
-                                string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {(int)responseCode})";
+                                string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {Processor_Response_Code})";
 
                                 paymentgateway.AddCRMTicketWhenPaymentFailed(Processor_Response_Code, contactNumberForCRMTicket, number.BookedNumber, customerAgeRange.Booked_Numbers.Email, TicketCategory, SubTicketCategory, Summary);
 
@@ -1583,7 +1583,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                             {
                                 var Msg = (new Described<ResponseCode>(ErrorMappingResponseCode)).ToString();
                                 var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == regId).OrderByDescending(x => x.Id).FirstOrDefault();
-                                string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {(int)responseCode})";
+                                string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {Processor_Response_Code})";
 
                                 paymentgateway.AddCRMTicketWhenPaymentFailed(Processor_Response_Code, contactNumberForCRMTicket, number.BookedNumber, customerAgeRange.Booked_Numbers.Email, TicketCategory, SubTicketCategory, Summary);
                             }

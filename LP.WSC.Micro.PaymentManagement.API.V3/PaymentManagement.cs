@@ -664,7 +664,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                             {
                                 var Msg = (new Described<ResponseCode>(ErrorMappingResponseCode)).ToString();
                                 var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == regId).OrderByDescending(x => x.Id).FirstOrDefault();
-                                string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {(int)responseCode})";
+                                string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {Response_Code})";
                                 
                                 paymentgateway.AddCRMTicketWhenPaymentFailed(Response_Code.ToString(), contactNumberForCRMTicket, number.BookedNumber, customerAgeRange.Booked_Numbers.Email, TicketCategory, SubTicketCategory, Summary);
 
@@ -1015,7 +1015,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                             responseCode = (int)ErrorMappingResponseCode;
                             var Msg = (new Described<ResponseCode>(ErrorMappingResponseCode)).ToString();
                             var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == servicepayment.RegId).OrderByDescending(x => x.Id).FirstOrDefault();
-                            string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {(int)responseCode})";
+                            string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {Response_Code})";
                             Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == servicepayment.RegId && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
                             paymentGateWayAPIs.AddCRMTicketWhenPaymentFailed(Response_Code.ToString(), contactNumberForCRMTicket, number.BookedNumber, customerAgeRange.Booked_Numbers.Email, TicketCategory, SubTicketCategory, Summary);
                         }

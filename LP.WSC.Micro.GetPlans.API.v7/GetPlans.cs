@@ -1688,7 +1688,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                                     CurrentPlansObj.Add(new SubscribedPlan
                                     {
-
+                                        IsCVMPromotion = subscription.FreePlan?.IsCVM ?? false,
                                         ID = subscription.CurrentServiceID,
                                         Name = subscription.ServiceNameEn,
                                         Remaining = Remaining,
@@ -2259,10 +2259,12 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                     {
                                                         if (service.ServiceType.ToString().Replace("_", "-") == current.ServiceType && !current.NextRenew.Select(x => x.ID).Contains(service.Id))
                                                         {
+                                                            bool IsCVMPromotion = scheduledPromotions.FirstOrDefault(x => x.FreeServiceId == service.Id)?.FreePlan?.IsCVM ?? false;
                                                             current.NextRenew.Add(new PurchasablePlan()
                                                             {
                                                                 ID = service.Id,
                                                                 Name = service.Name,
+                                                                IsCVMPromotion = IsCVMPromotion,
                                                                 Price = (float)service.Cost,
                                                                 Type = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString(),//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;*/
                                                                 Validity = service.DurationInDays.ToString(),

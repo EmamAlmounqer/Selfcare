@@ -503,7 +503,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                                     var Msg = (new Described<ResponseCode>(ErrorMappingResponseCode)).ToString();
                                     var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == servicepayment.RegId).OrderByDescending(x => x.Id).FirstOrDefault();
                                     var fatherBookedNumbers=db.Booked_Numbers.FirstOrDefault(x => x.RegId == customerAgeRange.MainRegId && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                                    string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {(int)responseCode})";
+                                    string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {Response_Code.ToString()})";
 
                                     paymentGateWayAPIs.AddCRMTicketWhenPaymentFailed(Response_Code.ToString(), contactNumberForCRMTicket, fatherBookedNumbers.BookedNumber, customerAgeRange.Booked_Numbers.Email, TicketCategory, SubTicketCategory, Summary);
                                 }
