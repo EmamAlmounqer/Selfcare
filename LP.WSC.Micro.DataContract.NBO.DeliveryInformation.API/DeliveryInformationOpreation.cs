@@ -331,6 +331,31 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
           return Response;
         }
 
+        public GetDeliveryAddressResponse GetDeliveryAddress()
+        {
+            GetDeliveryAddressResponse response = 
+                new GetDeliveryAddressResponse();
+            DeliveryInformation deliveryInformationObj = 
+                new DeliveryInformation();
+
+            int regId = -1;
+            if (ClientContext.Instance != null && 
+                (ClientContext.Instance["Email"] != null || 
+                ClientContext.Instance["RegId"] != null))
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                response.Response = 
+                    (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return response;
+            }
+
+            response = deliveryInformationObj.GetDeliveryAddress(regId);
+            return response;
+        }
+
         public EndDeliveryResponse EndDelivery(int bookingId)
         {
             EndDeliveryResponse Response = new EndDeliveryResponse();

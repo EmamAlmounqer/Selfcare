@@ -95,4 +95,18 @@ namespace LP.WSC.Micro.DataContract.NBO.DeliveryInformation
     {
      
     }
+
+    [Serializable]
+    [DataContract]
+    public class GetDeliveryAddressResponse : ReturnResponse
+    {
+        [DataMember]
+        public double Latitude { get; set; }
+        [DataMember]
+        public double Longitude { get; set; }
+        [DataMember]
+        public string MobileNumber { get; set; }
+        [DataMember]
+        public string AddressDetails { get; set; }
+    }
 }

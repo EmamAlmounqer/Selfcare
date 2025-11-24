@@ -124,7 +124,7 @@
       <HintPath>..\..\..\..\Downloads\Dlls\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="RestSharp">
-      <HintPath>C:\Users\pam_lp_3\source\repos\Selfcare\packages\RestSharp.106.11.3\lib\net452\RestSharp.dll</HintPath>
+      <HintPath>C:\Dlls\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />

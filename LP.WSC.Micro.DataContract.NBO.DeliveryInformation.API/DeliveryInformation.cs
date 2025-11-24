@@ -939,6 +939,49 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
             return response;
         }
 
+        public GetDeliveryAddressResponse GetDeliveryAddress(int regId)
+        {
+            GetDeliveryAddressResponse response = 
+                new GetDeliveryAddressResponse();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var request = db.DeliveryRequest.FirstOrDefault(
+                    x => x.RegID == regId && 
+                    x.RequestStatus == 
+                    (int)CallDeliveryAPIs.CarryDataContracts.
+                    DeliveryRequestStatus.Initial);
+
+                if (request == null)
+                {
+                    response.Response = 
+                        (new ValidationMsg())[ResponseCode.Notfoundanydata].Result;
+                    return response;
+                }
+
+                double latitude;
+                if (!string.IsNullOrEmpty(request.Latitude) &&
+                    double.TryParse(request.Latitude, out latitude))
+                {
+                    response.Latitude = latitude;
+                }
+
+                double longitude;
+                if (!string.IsNullOrEmpty(request.Longitude) &&
+                    double.TryParse(request.Longitude, out longitude))
+                {
+                    response.Longitude = longitude;
+                }
+
+                response.MobileNumber = request.MobileNumber;
+                response.AddressDetails = request.AddressDetails;
+            }
+
+            response.Response = 
+                (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+
         public EndDeliveryResponse EndDeliveryReuest(int bookingId)
         {
             EndDeliveryResponse response = new EndDeliveryResponse();
