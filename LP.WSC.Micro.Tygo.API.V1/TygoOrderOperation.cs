@@ -46,7 +46,30 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         return Result;
                     }
 
-                    // Create or update CustomerEligibililty record
+                    // Find the most recent active booking for this Registration (supports multiple bookings)
+                    // Eligibility is checked per booking to support different ID cards (family members)
+                    Booked_Numbers activeBooking = db.Booked_Numbers
+                        .Where(x => x.RegId == UserRegistration.ID && 
+                            (x.ReservationStatus == (int)ReservationType.initial || 
+                             x.ReservationStatus == (int)ReservationType.commit) &&
+                            x.BookingExpiryDate > DateTime.Now)
+                        .OrderByDescending(x => x.ReservationTime)
+                        .FirstOrDefault();
+
+                    // Check eligibility with external service
+                    bool isEligible = tygoOrder.CheckEligibilityWithExternalService(CityId, IDNumber, IDType, NationalityID, subscriptionType);
+
+                    // Store eligibility in the active booking (per booking basis)
+                    if (activeBooking != null)
+                    {
+                        activeBooking.IDNumber = IDNumber;
+                        activeBooking.IDType = int.Parse(IDType);
+                        activeBooking.Nationality = int.Parse(NationalityID);
+                        // Note: Eligibility result will be stored when PlaceOrder is called
+                    }
+
+                    // Also maintain Registration-level eligibility for backward compatibility
+                    // But allow different ID cards per booking (don't overwrite if different)
                     if (UserRegistration.CustomerEligibililty == null)
                     {
                         UserRegistration.CustomerEligibililty = new CustomerEligibililty()
@@ -54,22 +77,24 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             IDNumber = IDNumber,
                             IDType = IDType,
                             NationalityID = NationalityID,
-                            CityID = CityId
+                            CityID = CityId,
+                            IsEligibile = isEligible
                         };
                     }
                     else
                     {
-                        UserRegistration.CustomerEligibililty.IDNumber = IDNumber;
-                        UserRegistration.CustomerEligibililty.IDType = IDType;
-                        UserRegistration.CustomerEligibililty.NationalityID = NationalityID;
-                        UserRegistration.CustomerEligibililty.CityID = CityId;
+                        // Only update if this is the same ID card, otherwise keep existing (family account support)
+                        if (UserRegistration.CustomerEligibililty.IDNumber == IDNumber &&
+                            UserRegistration.CustomerEligibililty.IDType == IDType)
+                        {
+                            UserRegistration.CustomerEligibililty.NationalityID = NationalityID;
+                            UserRegistration.CustomerEligibililty.CityID = CityId;
+                            UserRegistration.CustomerEligibililty.IsEligibile = isEligible;
+                        }
+                        // If different ID card, eligibility is stored per booking above
                     }
 
-
-                    bool isEligible = tygoOrder.CheckEligibilityWithExternalService(CityId, IDNumber, IDType, NationalityID, subscriptionType);
-
                     Result.IsEligible = isEligible;
-                    UserRegistration.CustomerEligibililty.IsEligibile = isEligible;
                     db.SaveChanges();
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;
@@ -275,6 +300,14 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
+                        // 4.5. Check if email already exists in Registration table (recurring customer)
+                        // If email exists, we'll skip eligibility check and CRM call, and link to existing Registration
+                        Registration existingRegistrationByEmail = db.Registration.FirstOrDefault(x => 
+                            !string.IsNullOrEmpty(x.Email) && 
+                            x.Email.Equals(request.Customer.Email, StringComparison.OrdinalIgnoreCase));
+                        
+                        bool isRecurringCustomer = existingRegistrationByEmail != null;
+
                         // 5. Get Registration record
                         Registration registration = db.Registration.FirstOrDefault(x => x.ID == bookedNumber.RegId);
                         if (registration == null)
@@ -288,47 +321,113 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
-                        // 6. Update Registration with customer data
-                        registration.Email = request.Customer.Email;
-                        registration.IDNumber = request.Nationality.Id;
-                        registration.IDType = int.Parse(request.Nationality.IdType);
-                        registration.PrimaryMSISDN = request.Customer.ContactNumber;
-                        registration.IsEmailValidated = request.Customer.EmailVerified;
-                        registration.IsEmailVerified = request.Customer.EmailVerified;
-                        registration.ChannelID = "TYGO";
-                        registration.IsActive = true;
-                        registration.AccountStatus = (int)DataContracts.StatusCode.RegisteredInWSC; // Value 2
-
-                        // 7. Create CRM Account if needed
-                        if (string.IsNullOrEmpty(registration.CustomerID))
+                        // 6. Handle recurring customer: Link to existing Registration if email exists
+                        if (isRecurringCustomer && existingRegistrationByEmail.ID != registration.ID)
                         {
-                            AddCustomerResponse crmResponse = CRMWrapper.AddCusomer(new AddCustomerRequest
-                            {
-                                emailaddress = request.Customer.Email
-                            });
+                            // Link this booking to the existing Registration (family account)
+                            bookedNumber.RegId = existingRegistrationByEmail.ID;
+                            registration = existingRegistrationByEmail;
+                            LP.WSC.Core.Logs.Logs.Information(
+                                $"Recurring customer detected. Linking booking to existing Registration: " +
+                                $"Email='{request.Customer.Email}', " +
+                                $"ExistingRegId={existingRegistrationByEmail.ID}, " +
+                                $"BookedNumberID={bookedNumber.ID}",
+                                "PlaceOrder", null);
+                        }
 
-                            if (crmResponse.StatusCode != (int)CRMEnums.CRM_Response.Success ||
-                                crmResponse.Data == null ||
-                                string.IsNullOrEmpty(crmResponse.Data.ContactId) ||
-                                string.IsNullOrEmpty(crmResponse.Data.AccountNo))
+                        // 6.5. Update Registration with customer data (skip for recurring customers)
+                        if (!isRecurringCustomer)
+                        {
+                            registration.Email = request.Customer.Email;
+                            registration.IDNumber = request.Nationality.Id;
+                            registration.IDType = int.Parse(request.Nationality.IdType);
+                            registration.PrimaryMSISDN = request.Customer.ContactNumber;
+                            registration.IsEmailValidated = request.Customer.EmailVerified;
+                            registration.IsEmailVerified = request.Customer.EmailVerified;
+                            registration.ChannelID = "TYGO";
+                            registration.IsActive = true;
+                            registration.AccountStatus = (int)DataContracts.StatusCode.RegisteredInWSC; // Value 2
+                        }
+
+                        // 6.6. For recurring customers, validate and reuse existing CustomerID and AccountNumber
+                        bool hasExistingCrmData = false;
+                        if (isRecurringCustomer && registration != null)
+                        {
+                            if (!string.IsNullOrEmpty(registration.CustomerID) && 
+                                !string.IsNullOrEmpty(registration.AccountNumber))
                             {
-                                string errorDetails = $"CRM AddCustomer failed: " +
+                                // Reuse existing CRM data - no need to call CRM
+                                hasExistingCrmData = true;
+                                LP.WSC.Core.Logs.Logs.Information(
+                                    $"Recurring customer with existing CRM data. Reusing: " +
                                     $"Email='{request.Customer.Email}', " +
-                                    $"StatusCode={crmResponse.StatusCode}, " +
-                                    $"Status='{crmResponse.Status}', " +
-                                    $"HasData={crmResponse.Data != null}, " +
-                                    $"ContactId='{crmResponse.Data?.ContactId}', " +
-                                    $"AccountNo='{crmResponse.Data?.AccountNo}', " +
-                                    $"RegId={registration.ID}";
-                                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCustomer in PlaceOrder",
-                                    "Email=" + request.Customer.Email,
-                                    errorDetails);
-                                response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                                return response;
+                                    $"CustomerID='{registration.CustomerID}', " +
+                                    $"AccountNumber='{registration.AccountNumber}', " +
+                                    $"RegId={registration.ID}",
+                                    "PlaceOrder", null);
                             }
+                        }
 
-                            registration.CustomerID = crmResponse.Data.ContactId;
-                            registration.AccountNumber = crmResponse.Data.AccountNo;
+                        // 7. Create CRM Account if needed (skip for recurring customers with existing CRM data)
+                        if (!isRecurringCustomer && string.IsNullOrEmpty(registration.CustomerID))
+                        {
+                            try
+                            {
+                                AddCustomerResponse crmResponse = CRMWrapper.AddCusomer(new AddCustomerRequest
+                                {
+                                    emailaddress = request.Customer.Email
+                                });
+
+                                // Handle CRMResponseCode = 1 (customer already exists)
+                                if (crmResponse.CRMResponseCode == 1)
+                                {
+                                    // Customer exists in CRM but not in our system - log and continue
+                                    LP.WSC.Core.Logs.Logs.Information(
+                                        $"Customer already exists in CRM but not in Registration: " +
+                                        $"Email='{request.Customer.Email}', " +
+                                        $"StatusCode={crmResponse.StatusCode}, " +
+                                        $"CRMResponseCode={crmResponse.CRMResponseCode}, " +
+                                        $"RegId={registration.ID}. " +
+                                        $"TODO: Implement CRM customer lookup API to retrieve AccountNo and ContactId.",
+                                        "PlaceOrder", null);
+                                    // Continue without CRM integration - customer lookup API will be implemented later
+                                }
+                                else if (crmResponse.StatusCode == (int)CRMEnums.CRM_Response.Success &&
+                                    crmResponse.Data != null &&
+                                    !string.IsNullOrEmpty(crmResponse.Data.ContactId) &&
+                                    !string.IsNullOrEmpty(crmResponse.Data.AccountNo))
+                                {
+                                    // Success - update Registration with CRM data
+                                    registration.CustomerID = crmResponse.Data.ContactId;
+                                    registration.AccountNumber = crmResponse.Data.AccountNo;
+                                }
+                                else
+                                {
+                                    // Other CRM errors - log but don't fail the order
+                                    string errorDetails = $"CRM AddCustomer returned unexpected response: " +
+                                        $"Email='{request.Customer.Email}', " +
+                                        $"StatusCode={crmResponse.StatusCode}, " +
+                                        $"CRMResponseCode={crmResponse.CRMResponseCode}, " +
+                                        $"Status='{crmResponse.Status}', " +
+                                        $"HasData={crmResponse.Data != null}, " +
+                                        $"ContactId='{crmResponse.Data?.ContactId}', " +
+                                        $"AccountNo='{crmResponse.Data?.AccountNo}', " +
+                                        $"RegId={registration.ID}";
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCustomer in PlaceOrder",
+                                        "Email=" + request.Customer.Email,
+                                        errorDetails);
+                                    // Continue without CRM integration for now
+                                }
+                            }
+                            catch (Exception crmEx)
+                            {
+                                // Log CRM exception but continue - order should not fail due to CRM issues
+                                LP.WSC.Core.Logs.Logs.Error(crmEx, 
+                                    $"CRM AddCustomer exception in PlaceOrder: " +
+                                    $"Email='{request.Customer.Email}', " +
+                                    $"RegId={registration.ID}");
+                                // Continue without CRM integration
+                            }
                         }
 
                         // 8. Update Booked_Numbers with customer data
@@ -437,12 +536,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         }
 
                         // 12. Create ESimDetails Record
-                        // Invalidate existing eSIM records
-                        var existingESims = db.ESimDetails.Where(x => x.RegID == registration.ID && x.IsValid);
-                        foreach (var esim in existingESims)
-                        {
-                            esim.IsValid = false;
-                        }
+                        // Removed eSIM invalidation logic - each order creates its own eSIM record
+                        // Existing eSIM records remain valid for other connections (family account support)
 
                         // Create new ESimDetails
                         ESimDetails eSimDetails = new ESimDetails

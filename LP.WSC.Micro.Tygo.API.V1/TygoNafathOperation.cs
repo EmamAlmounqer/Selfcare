@@ -7,6 +7,11 @@ namespace LP.WSC.Micro.Tygo.API.V1
     public class TygoNafathOperation : IDisposable
     {
 
+        /// <summary>
+        /// Initiates Nafath login for identity verification
+        /// Note: Nafath transaction ID will be linked to specific Booked_Numbers record during PlaceOrder
+        /// This supports multiple bookings per Registration (family account) with different ID cards
+        /// </summary>
         public NafathLoginResponse NafathLogin(NafathLoginRequest request)
         {
             NafathLoginResponse response = new NafathLoginResponse();
@@ -33,6 +38,11 @@ namespace LP.WSC.Micro.Tygo.API.V1
             return response;
         }
 
+        /// <summary>
+        /// Checks Nafath random number verification status
+        /// Note: Transaction ID is linked to specific TygoOrders record (per booking) during PlaceOrder
+        /// This supports multiple bookings per Registration with different ID cards
+        /// </summary>
         public CheckNafathRandomNumberResponse CheckNafathRandomNumber(string nafathTransactionId)
         {
             CheckNafathRandomNumberResponse response = new CheckNafathRandomNumberResponse();

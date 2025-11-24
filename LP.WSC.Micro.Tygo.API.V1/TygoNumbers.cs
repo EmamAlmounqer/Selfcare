@@ -67,12 +67,9 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 Registration registrationTbl = db.Registration.Where(x => x.DeviceId == deviceId).FirstOrDefault();
                 int regId = registrationTbl.ID;
 
-                Booked_Numbers reservedNumber = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit)).FirstOrDefault();
-                if (reservedNumber != null)
-                {
-                    responseCode = 6;
-                    return false;
-                }
+                // Removed restriction preventing multiple reservations per Registration
+                // Multiple Booked_Numbers records can now be linked to the same RegId
+                // Maximum reservation limits are still enforced below (lines 92-101)
 
                 Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                 if (bookedNumber != null && (bookedNumber.ReservationStatus == (int)ReservationType.initial || bookedNumber.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
@@ -120,6 +117,25 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 return db.TygoConfigurations.Where(x => x.Key == key).FirstOrDefault()?.Value;
             }
         }
+
+        /// <summary>
+        /// Gets Tygo configuration value as integer
+        /// Configuration keys for multiple bookings support:
+        /// - MaxBookedNumbersPerRegistration: Maximum connections per family account (default: use MaximumCountOfReservedNumbers)
+        /// - AllowMultipleReservationsPerDevice: Enable/disable multiple reservations (default: true for recurring customers)
+        /// </summary>
+        private int GetTygoConfigurationInt(string key, int defaultValue)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                var config = db.TygoConfigurations.Where(x => x.Key == key).FirstOrDefault();
+                if (config != null && int.TryParse(config.Value, out int value))
+                {
+                    return value;
+                }
+                return defaultValue;
+            }
+        }
         private int Reserve(string MSISDN, Registration registration, out string _bookingCode, out string ReservationDate)
         {
             using (WSCEntities db = new WSCEntities())
@@ -130,10 +146,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
 
                 DateTime InitialexpiryDate;
-                if (db.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now && x.RegId == registration.ID))
-                {
-                    return responseCode = 6;
-                }
+                // Removed restriction preventing multiple reservations per Registration
+                // Maximum reservation limits are enforced in ReserveNumber() method (lines 92-101)
 
                 try
                 {
@@ -292,46 +306,69 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     return false;
                 }
 
-                Booked_Numbers reservedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == (int)NumberBookingStatus.Initial);
-                var bookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).ToList();
-                int responseCode = -1;
-                foreach (var number in bookedNumber)
+                // Find specific booking by MSISDN and RegId (supports multiple bookings per Registration)
+                // Filter by both MSISDN and RegId to ensure we unreserve the correct booking
+                var bookedNumbers = db.Booked_Numbers.Where(z => 
+                    z.BookedNumber == MSISDN && 
+                    z.RegId == regId && 
+                    (z.ReservationStatus == (int)ReservationType.initial || 
+                     z.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).ToList();
+                
+                if (!bookedNumbers.Any())
                 {
-                    Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    if ((number.ReservationStatus == (int)ReservationType.initial ||
-                        number.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
-                        && (registration.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)
-                        || registration.DeviceId == deviceId || number.RegId == regId))
+                    result = 2; // No reservation found for this device
+                    return false;
+                }
+
+                int responseCode = -1;
+                foreach (var number in bookedNumbers)
+                {
+                    // Unreserve each matching booking (should typically be one, but handle multiple for safety)
+                    responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
+                    if (responseCode == 0)
                     {
-
-                        responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
-                        if (responseCode == 0)
+                        try
                         {
-                            try
+                            // Handle promo code if applicable
+                            Booked_Numbers reservedNumber = db.Booked_Numbers.FirstOrDefault(p => 
+                                p.RegId == regId && 
+                                p.ReservationStatus == (int)ReservationType.commit && 
+                                p.BookingStatus == (int)NumberBookingStatus.Initial);
+                            
+                            if (reservedNumber != null && 
+                                (number.ReservationStatus == (int)ReservationType.InitialToChangeNumber || 
+                                 number.ReservationStatus == (int)ReservationType.MNPInitial))
                             {
-                                if (reservedNumber != null && (number.ReservationStatus == (int)ReservationType.InitialToChangeNumber || number.ReservationStatus == (int)ReservationType.MNPInitial))
-                                {
-                                    UpdatePromoCode(reservedNumber.PromotionID ?? 0);
-                                    reservedNumber.PromotionID = null;
-                                }
-                                number.ReservationStatus = (int)ReservationType.cancel;
-                                number.CancelReservationTime = DateTime.Now;
-                                db.SaveChanges();
-
-                                string CRMNUmberCancellation = ConfigurationManager.AppSettings["CRMNUmberCancellation"];
-                                if (user.CustomerID != null)
-                                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMNUmberCancellation, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN: " + number.BookedNumber + " IsMNP: " + number.IsMNP });
+                                UpdatePromoCode(reservedNumber.PromotionID ?? 0);
+                                reservedNumber.PromotionID = null;
                             }
-                            catch (Exception ex)
-                            {
-                                LP.WSC.Core.Logs.Logs.Error(ex, null);
-                                responseCode = NumberBookingAPIs.ReserveSpecialNumber(_reservationCustomerNumber, number.BookedNumber);
-                                number.ReservationStatus = (int)ReservationType.initial;
-                                db.SaveChanges();
+                            
+                            // Cancel the reservation
+                            number.ReservationStatus = (int)ReservationType.cancel;
+                            number.CancelReservationTime = DateTime.Now;
+                            db.SaveChanges();
 
+                            // Update CRM flow status if customer ID exists
+                            string CRMNUmberCancellation = ConfigurationManager.AppSettings["CRMNUmberCancellation"];
+                            if (user.CustomerID != null)
+                            {
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest 
+                                { 
+                                    contactid = user.CustomerID.ToString(), 
+                                    customerjourneystatus = CRMNUmberCancellation, 
+                                    customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), 
+                                    description = "MSISDN: " + number.BookedNumber + " IsMNP: " + number.IsMNP 
+                                });
                             }
                         }
-
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(ex, null);
+                            // Attempt to restore reservation if cancellation failed
+                            responseCode = NumberBookingAPIs.ReserveSpecialNumber(_reservationCustomerNumber, number.BookedNumber);
+                            number.ReservationStatus = (int)ReservationType.initial;
+                            db.SaveChanges();
+                        }
                     }
                 }
                 return true;

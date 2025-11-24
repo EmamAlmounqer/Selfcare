@@ -13,6 +13,12 @@ using Audit = LP.WSC.Micro.Tygo.API.V1.Auditing.Audit;
 namespace LP.WSC.Micro.Tygo.API.V1.Controllers
 {
 
+    /// <summary>
+    /// Activation controller for Tygo orders
+    /// Note: Activation targets specific TygoOrders record (per booking)
+    /// Each order has its own ESimDetails record, so activation does not affect other connections
+    /// This supports multiple bookings per Registration (family account)
+    /// </summary>
     [RoutePrefix("api/Activation")]
     public class TygoActivationController : ApiController
     {
