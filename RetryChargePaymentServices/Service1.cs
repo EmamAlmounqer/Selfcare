@@ -91,6 +91,21 @@ namespace RetryChargePaymentServices
                     {
                         List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
                         var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == item.RegId && x.BookedNumber == item.MSISDN && x.ReservationStatus == 3 && x.IsPrimary && x.BookingStatus == 1);
+                        if (item.ServiceId == (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment)
+                        {
+                            var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == item.RegId).OrderByDescending(x => x.Id).FirstOrDefault();
+                            if (customerAgeRange != null)
+                            {
+                                if (customerAgeRange.MainRegId == customerAgeRange.SubRegId)
+                                {
+                                    BookedNumber = db.Booked_Numbers.Where(x => x.RegId == customerAgeRange.SubRegId && x.ReservationStatus == 3 && x.BookingStatus == 1 && !x.IsPrimary).OrderByDescending(x => x.ID).FirstOrDefault();
+                                }
+                                else
+                                {
+                                    BookedNumber = db.Booked_Numbers.Where(x => x.RegId == customerAgeRange.SubRegId && x.ReservationStatus == 3 && x.BookingStatus == 1).OrderByDescending(x => x.ID).FirstOrDefault();
+                                }
+                            }
+                        }
                         using (var payment = new PaymentAPIsClient())
                         {
 
@@ -116,12 +131,16 @@ namespace RetryChargePaymentServices
                             UpdateAuthorizeResponse = payment.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
                             if (UpdateAuthorizeResponse.response.IsSuccess)
                             {
-                                NobillCustomerDetails.ModifySubscription(item.MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.unblock);
+                                
+                                
+                                NobillCustomerDetails.ModifySubscription(BookedNumber.BookedNumber, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.unblock);
                                 System.Diagnostics.EventLog.WriteEntry("RetryChargePaymentService", "Success || " + UpdateAuthorizeResponse.response.SuccessMessage);
                                 item.PaymentStatus = (int)LP.WSC.Core.Utilites.PaymentStatus.PaymentConfirmed;
                                 item.IsConfirmed = true;
                                 item.IsServiceDelivered = true;
+                                BookedNumber.ServicePaymentId = item.ID;
                                 db.SaveChanges();
+                                
                                 var notificationAPIName = "Redeemnumber/OnboardingPaymentCapture";
                                 var parameterList = new List<EventParam>();
 
@@ -184,7 +203,7 @@ namespace RetryChargePaymentServices
                                             req.CustomerInfo = new SRECustomerInfo
                                             {
                                                 ProductCode = int.Parse(BookedNumber.ProductCode),
-                                                MSISDN = BookedNumber?.BookedNumber
+                                                MSISDN = BookedNumber.BookedNumber
                                             };
                                             if (userSelectedPlan.PromotionId != null)
                                                 req.Promotion = new PromotionRequest()
@@ -267,27 +286,8 @@ namespace RetryChargePaymentServices
                                     {
                                         string email = BookedNumber?.Email;
                                         string ContactPhone = item.MSISDN;
-                                        if (item.ServiceId == (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment)
-                                        {
-                                            var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == item.RegId).OrderByDescending(x => x.Id).FirstOrDefault();
-                                            if (customerAgeRange != null)
-                                            {
-                                                Booked_Numbers number = db.Booked_Numbers.Where(x => customerAgeRange.SubRegId == x.RegId && x.ReservationStatus == 3).OrderByDescending(x => x.ID).FirstOrDefault();
-                                                email = number.Email;
-                                                ContactPhone = number.BookedNumber;
-                                                number.ServicePayment = item;
-                                                number.ServicePaymentId = item.ID;
-                                                db.SaveChanges();
-                                            }
-                                        }
-                                        else
-                                        {
-
-                                            BookedNumber.ServicePayment = item;
-                                            BookedNumber.ServicePaymentId = item.ID;
-                                            db.SaveChanges();
-                                        }
-
+                                        BookedNumber.ServicePaymentId = item.ID;
+                                        db.SaveChanges();
                                         var Brand = 2;// for VM 
 
                                         string Summary = "MSISDN" + " " + ":" + " " + ContactPhone + "," + "Email" + " " + ":" + " " + email + "," + "PaymentAuthorizationCode" + " " + ":" + " " + item.PAYID;

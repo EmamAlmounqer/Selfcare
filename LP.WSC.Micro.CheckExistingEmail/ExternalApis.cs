@@ -1793,6 +1793,15 @@ namespace LP.WSC.Micro.ExternalApis
                     try
                     {
                         var AuthPayment = db.ServicePayment.Where(x => x.RegId == number.RegId && (x.PaymentStatus == null || x.PaymentStatus != (int)Core.wsPaymentGateWay.PaymentStatus.Void) && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(x => x.ID).FirstOrDefault();
+                        if (AuthPayment == null)
+                        {
+                           var childNumber= db.CustomerAgeRange.FirstOrDefault(x => x.SubRegId == number.RegId);
+                            if (childNumber != null)
+                            {
+                                AuthPayment = db.ServicePayment.Where(x => x.RegId == childNumber.MainRegId && (x.PaymentStatus == null || x.PaymentStatus != (int)Core.wsPaymentGateWay.PaymentStatus.Void) && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(x => x.ID).FirstOrDefault();
+                            }
+                        }
+                        
                         if (AuthPayment != null)
                         {
                             var isforFamily = false;
@@ -1937,7 +1946,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     ServiceId = isforFamily ? (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment : (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
                                     MSISDN = AuthPayment.MSISDN,
                                     CreationDate = DateTime.Now,
-                                    RegId = number.RegId,
+                                    RegId = AuthPayment.RegId,
                                     PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
                                     Amount = AuthPayment.Amount,
                                     PAYID = AuthPayment.PAYID,
@@ -1947,6 +1956,8 @@ namespace LP.WSC.Micro.ExternalApis
                                     PaymentStatus = (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed,
                                 };
                                 db.ServicePayment.Add(servicePayment);
+                                db.SaveChanges();
+                                number.ServicePaymentId = servicePayment.ID;
                                 db.SaveChanges();
                                 //service payment
                             }
@@ -1963,7 +1974,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     ServiceId = isforFamily ? (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment : (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
                                     MSISDN = AuthPayment.MSISDN,
                                     CreationDate = DateTime.Now,
-                                    RegId = number.RegId,
+                                    RegId = AuthPayment.RegId,
                                     PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
                                     Amount = AuthPayment.Amount,
                                     PAYID = AuthPayment.PAYID,
