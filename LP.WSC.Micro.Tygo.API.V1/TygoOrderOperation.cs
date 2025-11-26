@@ -510,30 +510,20 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         var fees = CalculateOrderFees(planDetails, bookedNumber.VanityLevelId ?? 0, db);
                         decimal totalAmount = fees.First(f => f.Id == 5).Value;
 
-                        // 11. Create/Update UserSelectedPlan
-                        UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
-
+                        // 11. Create NEW UserSelectedPlan record (1-to-many relationship)
+                        // Always create new record for each order, even for recurring customers
                         string serviceIds = string.Join(",", planDetails.ServiceList.Select(s => s.Id));
 
-                        if (userSelectedPlan != null)
+                        UserSelectedPlan userSelectedPlan = new UserSelectedPlan
                         {
-                            userSelectedPlan.SubscriptionTypeIDs = serviceIds;
-                            userSelectedPlan.ProductCode = productCode;
-                            userSelectedPlan.BookedNumberId = bookedNumber.ID;
-                            userSelectedPlan.CreationDate = DateTime.Now;
-                        }
-                        else
-                        {
-                            userSelectedPlan = new UserSelectedPlan
-                            {
-                                RegId = registration.ID,
-                                BookedNumberId = bookedNumber.ID,
-                                SubscriptionTypeIDs = serviceIds,
-                                ProductCode = productCode,
-                                CreationDate = DateTime.Now
-                            };
-                            db.UserSelectedPlan.Add(userSelectedPlan);
-                        }
+                            RegId = registration.ID,
+                            BookedNumberId = bookedNumber.ID,
+                            SubscriptionTypeIDs = serviceIds,
+                            ProductCode = productCode,
+                            CreationDate = DateTime.Now
+                        };
+                        db.UserSelectedPlan.Add(userSelectedPlan);
+                        db.SaveChanges(); // Save to get userSelectedPlan.ID for TygoOrder linking
 
                         // 12. Create ESimDetails Record
                         // Removed eSIM invalidation logic - each order creates its own eSIM record
@@ -565,6 +555,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             BookedNumberID = bookedNumber.ID,
                             ESimDetailsID = eSimDetails.ID,
                             OtpID = otp.Id,
+                            UserSelectedPlanID = userSelectedPlan.ID, // Link to specific plan record
                             OrderStatus = 1, // Pending
                             PlanID = request.PlanId,
                             SimTypeId = request.SimType,
@@ -1341,12 +1332,12 @@ namespace LP.WSC.Micro.Tygo.API.V1
         private List<TygoFee> CalculateOrderFees(LP.WSC.Core.POPlanServices.PredefinedPlan planDetails, int vanityLevelId, WSCEntities db)
         {
             var fees = new List<TygoFee>();
-            // Use VAT percentage from PO service response instead of config
-            decimal vatPercent = (decimal)planDetails.PlanPrice.VATPercentage;
+            // Get VAT percentage from web.config (should be set to 0.15 for 15% VAT)
+            // Note: ConfigurationManager is already imported at the top of the file
+            decimal vatPercent = Convert.ToDecimal(ConfigurationManager.AppSettings["VATPercent"]);
 
-            // Plan Fee - Use NetCostVATExc (excluding VAT) as the base amount
+            // Plan Fee - Use NetCostVATExc (excluding VAT) as the base amount from PO service
             decimal planFeeExcVat = (decimal)planDetails.PlanPrice.NetCostVATExc;
-            decimal planFeeIncVat = (decimal)planDetails.PlanPrice.NetCost;
 
             fees.Add(new TygoFee
             {
@@ -1386,22 +1377,26 @@ namespace LP.WSC.Micro.Tygo.API.V1
             // Calculate subtotal (VAT exclusive amounts)
             decimal subtotal = planFeeExcVat + numberFee;
 
-            // VAT Amount            
+            // Calculate VAT Amount using percentage from web.config
+            decimal vatAmount = Math.Round(subtotal * vatPercent, 2);
+            
             fees.Add(new TygoFee
             {
                 Id = 4,
                 Name = "ضريبة القيمة المضافة",
                 NameEn = "VAT",
-                Value = planDetails.PlanPrice.TotalCost - planDetails.PlanPrice.TotalCostVATExc
+                Value = vatAmount
             });
 
-            // Total Amount
+            // Calculate Total Amount (subtotal + VAT)
+            decimal totalAmount = subtotal + vatAmount;
+
             fees.Add(new TygoFee
             {
                 Id = 5,
                 Name = "المجموع الكلي",
                 NameEn = "Total Amount",
-                Value = planDetails.PlanPrice.TotalCost
+                Value = totalAmount
             });
 
             return fees;

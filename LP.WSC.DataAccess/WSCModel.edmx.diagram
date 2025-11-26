@@ -404,6 +404,7 @@
         <AssociationConnector Association="VMWSCModel.FK_WSCSessionData_WSCSessionData2" ManuallyRouted="false" />
         <AssociationConnector Association="VMWSCModel.CourierProvince" ManuallyRouted="false" />
         <AssociationConnector Association="VMWSCModel.AccessTypeOptions" ManuallyRouted="false" />
+        <AssociationConnector Association="VMWSCModel.FK_TygoOrders_UserSelectedPlan" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

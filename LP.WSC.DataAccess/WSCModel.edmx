@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="VMWSCModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="VMWSCModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="AbsherCategory">
           <Key>
             <PropertyRef Name="ID" />
@@ -1522,11 +1522,6 @@ warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not ha
           <Property Name="Adjustment Type" Type="nvarchar" MaxLength="250" />
           <Property Name="Process" Type="nvarchar" MaxLength="250" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.NobillReservationExport' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="NobillReservationExport">
-          <Property Name="MSISDN" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="NotificationChannels">
           <Key>
             <PropertyRef Name="ID" />
@@ -1670,12 +1665,6 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="OperationTypeDelivery">
-          <Property Name="id" Type="int" />
-          <Property Name="Operation" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="OTP">
           <Key>
             <PropertyRef Name="Id" />
@@ -2680,7 +2669,8 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="CreatedAt" Type="datetime" Nullable="false" />
           <Property Name="UpdatedAt" Type="datetime" Nullable="false" />
           <Property Name="RowVersion" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
-          <Property Name="IsOtpVerified" Type="bit" Nullable="false" />
+          <Property Name="IsOtpVerified" Type="bit" />
+          <Property Name="UserSelectedPlanID" Type="int" />
         </EntityType>
         <EntityType Name="UniqueNumber">
           <Key>
@@ -4607,6 +4597,18 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TygoOrders_UserSelectedPlan">
+          <End Role="UserSelectedPlan" Type="Self.UserSelectedPlan" Multiplicity="0..1" />
+          <End Role="TygoOrders" Type="Self.TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserSelectedPlan">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="UserSelectedPlanID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_UpdateEmailRequest_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
           <End Role="UpdateEmailRequest" Type="Self.UpdateEmailRequest" Multiplicity="*" />
@@ -5711,6 +5713,10 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="ServicePayment" EntitySet="ServicePayment" />
             <End Role="TygoOrders" EntitySet="TygoOrders" />
           </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_UserSelectedPlan" Association="Self.FK_TygoOrders_UserSelectedPlan">
+            <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
           <AssociationSet Name="FK_UpdateEmailRequest_Registration" Association="Self.FK_UpdateEmailRequest_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="UpdateEmailRequest" EntitySet="UpdateEmailRequest" />
@@ -5784,8 +5790,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="WSCSessionData" EntitySet="WSCSessionData" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="VMWSCModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -8510,12 +8515,14 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="UpdatedAt" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="RowVersion" Type="Binary" MaxLength="8" FixedLength="true" Nullable="false" annotation:StoreGeneratedPattern="Computed" />
-          <Property Name="IsOtpVerified" Type="Boolean" Nullable="false" />
+          <Property Name="IsOtpVerified" Type="Boolean" />
           <NavigationProperty Name="Booked_Numbers" Relationship="Self.FK_TygoOrders_BookedNumbers" FromRole="TygoOrders" ToRole="Booked_Numbers" />
           <NavigationProperty Name="ESimDetails" Relationship="Self.FK_TygoOrders_ESimDetails" FromRole="TygoOrders" ToRole="ESimDetails" />
           <NavigationProperty Name="OTP" Relationship="Self.FK_TygoOrders_OTP" FromRole="TygoOrders" ToRole="OTP" />
           <NavigationProperty Name="Registration" Relationship="Self.FK_TygoOrders_Registration" FromRole="TygoOrders" ToRole="Registration" />
           <NavigationProperty Name="ServicePayment" Relationship="Self.FK_TygoOrders_ServicePayment" FromRole="TygoOrders" ToRole="ServicePayment" />
+          <Property Name="UserSelectedPlanID" Type="Int32" />
+          <NavigationProperty Name="UserSelectedPlan" Relationship="VMWSCModel.FK_TygoOrders_UserSelectedPlan" FromRole="TygoOrders" ToRole="UserSelectedPlan" />
         </EntityType>
         <EntityType Name="UniqueNumber">
           <Key>
@@ -8680,6 +8687,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="IsPlanPaid" Type="Boolean" Nullable="false" />
           <Property Name="PromotionIDs" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="ServicePayment" Relationship="Self.FK_UserSelectedPlan_ServicePayment" FromRole="UserSelectedPlan" ToRole="ServicePayment" />
+          <NavigationProperty Name="TygoOrders" Relationship="VMWSCModel.FK_TygoOrders_UserSelectedPlan" FromRole="UserSelectedPlan" ToRole="TygoOrders" />
         </EntityType>
         <EntityType Name="UserSignature">
           <Key>
@@ -11644,7 +11652,23 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="AccessOption" EntitySet="AccessOption" />
             <End Role="AccessType" EntitySet="AccessType" />
           </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_UserSelectedPlan" Association="VMWSCModel.FK_TygoOrders_UserSelectedPlan">
+            <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
         </EntityContainer>
+        <Association Name="FK_TygoOrders_UserSelectedPlan">
+          <End Type="VMWSCModel.UserSelectedPlan" Role="UserSelectedPlan" Multiplicity="0..1" />
+          <End Type="VMWSCModel.TygoOrders" Role="TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserSelectedPlan">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="UserSelectedPlanID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -14298,6 +14322,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySetMapping Name="TygoOrders">
             <EntityTypeMapping TypeName="VMWSCModel.TygoOrders">
               <MappingFragment StoreEntitySet="TygoOrders">
+                <ScalarProperty Name="UserSelectedPlanID" ColumnName="UserSelectedPlanID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="VirginOrderId" ColumnName="VirginOrderId" />
                 <ScalarProperty Name="VirginCheckoutId" ColumnName="VirginCheckoutId" />

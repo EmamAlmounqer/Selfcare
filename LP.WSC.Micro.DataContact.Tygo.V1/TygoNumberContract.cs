@@ -73,7 +73,14 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     [DataContract]
     public class booleanResult : ReturnResponse
     {
-
+        [DataMember]
+        public bool IsSuccess { get; set; }
+        
+        [DataMember]
+        public string Message { get; set; }
+        
+        [DataMember]
+        public string MSISDN { get; set; }
     }
 
 }

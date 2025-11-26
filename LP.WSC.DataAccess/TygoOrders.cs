@@ -38,12 +38,14 @@ namespace LP.WSC.DataAccess
         public System.DateTime CreatedAt { get; set; }
         public System.DateTime UpdatedAt { get; set; }
         public byte[] RowVersion { get; set; }
-        public bool IsOtpVerified { get; set; }
-
+        public Nullable<bool> IsOtpVerified { get; set; }
+        public Nullable<int> UserSelectedPlanID { get; set; }
+    
         public virtual Booked_Numbers Booked_Numbers { get; set; }
         public virtual ESimDetails ESimDetails { get; set; }
         public virtual OTP OTP { get; set; }
         public virtual Registration Registration { get; set; }
         public virtual ServicePayment ServicePayment { get; set; }
+        public virtual UserSelectedPlan UserSelectedPlan { get; set; }
     }
 }

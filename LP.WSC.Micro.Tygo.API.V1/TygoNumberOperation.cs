@@ -139,18 +139,34 @@ namespace LP.WSC.Micro.Tygo.API.V1
             string deviceId = HttpClientContext.Get("device-Id");
             MSISDN = MSISDN.Replace(" ", "");
             bool unReserveResult = tygoNumbers.UnReserveNumber(MSISDN, deviceId, out result);
+            
+            response.MSISDN = MSISDN; // Always include MSISDN in response
+            
             if (unReserveResult && result == 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                response.IsSuccess = true;
+                response.Message = "Number successfully unreserved";
             }
             else if (result == 2)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.ThereisnoReservedforthisDeviceId].Result;
+                response.IsSuccess = false;
+                response.Message = "No reservation found for this device";
             }
             else if (result == 3)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.YouCanNotCancelYourOwnNumber].Result;
+                response.IsSuccess = false;
+                response.Message = "Cannot cancel your own number";
             }
+            else
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.Failed].Result;
+                response.IsSuccess = false;
+                response.Message = "Failed to unreserve number";
+            }
+            
             return response;
         }
 
