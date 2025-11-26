@@ -541,7 +541,9 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         db.SaveChanges(); // Save to get ESimDetails.ID
 
                         // 13. Generate and Store OTP
-                        OTP otp = CreateNewOtp(request.Customer.ContactNumber, request.Customer.Email, db);
+                        // Normalize contact number to ensure it has country code
+                        string normalizedContactNumber = CommonUtilites.AddCountryCodeToMSISDN(request.Customer.ContactNumber);
+                        OTP otp = CreateNewOtp(normalizedContactNumber, request.Customer.Email, db);
 
                         // 14. Generate Order IDs
                         var orderIds = TygoOrderIdGenerator.GenerateAllOrderIds();
@@ -587,6 +589,18 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
                         // Note: Reservation extension is now done before creating TygoOrder (step 8.5)
                         // This ensures both BookingExpiryDate and TygoOrder.ExpiresAt are set to the extended value
+
+                        // 18. Send SMS notification with OTP code
+                        try
+                        {
+                            // Use the normalized contact number from OTP (already normalized in step 13)
+                            SendOtpSmsNotification(otp.Code, otp.MSISDN, request.Customer.Email);
+                        }
+                        catch (Exception ex)
+                        {
+                            // Log error but don't fail the order placement if notification fails
+                            LP.WSC.Core.Logs.Logs.Error(new Exception($"SendOtpSmsNotification failed: {ex.Message}", ex), null);
+                        }
                     }
                     catch (Exception ex)
                     {
@@ -627,58 +641,87 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     try
                     {
                         // 1. Validate request parameters
-                        if (request == null || request.Code == null || request.Id == 0 )
+                        if (request == null || request.Code == null || string.IsNullOrEmpty(request.TygoOrderId))
                         {
                             string errorDetails = $"VerifyOrderOtp validation failed - Missing required objects: " +
                                 $"request={request != null}, " +
                                 $"request.Code={request?.Code != null}, " +
-                                $"request.Id={request?.Id != null}, ";
+                                $"request.TygoOrderId={request?.TygoOrderId != null}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
                             return response;
                         }
 
-                        // 2. Validate OTP ID exists in database
-                        var tygoOrder = db.TygoOrders.Where(x => x.OtpID == request.Id)
+                        // 2. Validate order exists in database using TygoOrderId
+                        var tygoOrder = db.TygoOrders.Where(x => x.TygoOrderId == request.TygoOrderId)
                             .FirstOrDefault();
 
                         if (tygoOrder == null)
                         {
-                            string errorDetails = $"No matching OTP Id found: " +
+                            string errorDetails = $"No matching order found: " +
                                 $"request={request != null}, " +
                                 $"request.Code={request?.Code != null}, " +
-                                $"request.Id={request?.Id != null}, ";
+                                $"request.TygoOrderId={request?.TygoOrderId}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
-                            response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                            response.Response = (new ValidationMsg())[ResponseCode.Invalidorderid].Result;
                             return response;
                         }
 
+                        // 3. Load OTP navigation property if not already loaded
+                        if (tygoOrder.OTP == null)
+                        {
+                            db.Entry(tygoOrder).Reference(x => x.OTP).Load();
+                        }
 
-                        // 3. Check OTP code matches stored value
-                        if (tygoOrder.OTP == null || tygoOrder.OTP.Code != request.Code)
+                        if (tygoOrder.OTP == null)
+                        {
+                            string errorDetails = $"OTP record not found for order: " +
+                                $"TygoOrderId={request?.TygoOrderId}, " +
+                                $"OtpID={tygoOrder.OtpID}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            return response;
+                        }
+
+                        // 4. Check if OTP has already been used
+                        if (tygoOrder.OTP.IsUsed)
+                        {
+                            string errorDetails = $"OTP has already been used: " +
+                                $"request={request != null}, " +
+                                $"request.Code={request?.Code != null}, " +
+                                $"request.TygoOrderId={request?.TygoOrderId}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                            response.Message = "This OTP has already been used";
+                            return response;
+                        }
+
+                        // 5. Check OTP code matches stored value
+                        if (tygoOrder.OTP.Code != request.Code)
                         {
                             string errorDetails = $"Invalid OTP provided: " +
                                 $"request={request != null}, " +
                                 $"request.Code={request?.Code != null}, " +
-                                $"request.Id={request?.Id != null}, ";
+                                $"request.TygoOrderId={request?.TygoOrderId}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
                             return response;
                         }
 
+                        // 6. Check if OTP has expired
                         if (DateTime.Now > tygoOrder.OTP.ExpiryDate)
                         {
                             string errorDetails = $"OTP has expired: " +
                                 $"request={request != null}, " +
                                 $"request.Code={request?.Code != null}, " +
-                                $"request.Id={request?.Id != null}, ";
+                                $"request.TygoOrderId={request?.TygoOrderId}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
                             response.Message = "The OTP has expired";
                             return response;
                         }
 
-                        // 5. Mark OTP as verified 
+                        // 7. Mark OTP as verified 
                         tygoOrder.OTP.IsUsed = true;
                         tygoOrder.IsOtpVerified = true;
 
@@ -689,7 +732,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     catch (Exception ex)
                     {
                         string errorDetails = $"VerifyOrderOtp operation failed: " +
-                            $"Id='{request?.Id}', " +
+                            $"TygoOrderId='{request?.TygoOrderId}', " +
                             $"Code='{request?.Code}', " +
                             $"Exception={ex.Message}, " +
                             $"StackTrace={ex.StackTrace}";
@@ -763,19 +806,68 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
-                        //4. Invalidates existing OTP record(need to validate this)
+                        //4. Load Booked_Numbers navigation property if not already loaded
+                        if (order.Booked_Numbers == null)
+                        {
+                            db.Entry(order).Reference(x => x.Booked_Numbers).Load();
+                        }
+
+                        if (order.Booked_Numbers == null || string.IsNullOrEmpty(order.Booked_Numbers.CurrentMSISDN))
+                        {
+                            string errorDetails = $"Booked_Numbers or CurrentMSISDN not found for order: " +
+                                        $"VirginOrderId={request?.VirginOrderId}, " +
+                                        $"BookedNumberID={order.BookedNumberID}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            return response;
+                        }
+
+                        //5. Load OTP navigation property if not already loaded
+                        if (order.OTP == null)
+                        {
+                            db.Entry(order).Reference(x => x.OTP).Load();
+                        }
+
+                        if (order.OTP == null)
+                        {
+                            string errorDetails = $"OTP record not found for order: " +
+                                        $"VirginOrderId={request?.VirginOrderId}, " +
+                                        $"OtpID={order.OtpID}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            return response;
+                        }
+
+                        //6. Normalize contact number from Booked_Numbers.CurrentMSISDN (ensures country code is present)
+                        // Use CurrentMSISDN from Booked_Numbers as per database design requirement
+                        string contactNumber = CommonUtilites.AddCountryCodeToMSISDN(order.Booked_Numbers.CurrentMSISDN);
+                        string email = order.OTP?.Email ?? order.Booked_Numbers.Email;
+
+                        //7. Invalidate existing OTP record (mark as used and reset verification status)
                         order.OTP.IsUsed = true;
+                        order.IsOtpVerified = false; // Reset verification status when resending
 
-                        //5. Creates new OTP record with fresh code(need to validate this)
-                        OTP otp = CreateNewOtp(order.OTP.MSISDN, order.OTP.Email, db);
+                        //8. Create new OTP record with fresh code using normalized contact number
+                        OTP otp = CreateNewOtp(contactNumber, email, db);
 
-                        //6. Updates TygoOrders with new OTP ID and set IsOtpVerified to false
+                        //9. Update TygoOrders with new OTP ID
                         order.OtpID = otp.Id;
-                        order.IsOtpVerified = false;
 
                         db.SaveChanges();
 
-                        //7. Returns new OTP details in response
+                        //10. Send SMS notification with new OTP code using normalized contact number
+                        try
+                        {
+                            // Use the normalized contact number from OTP (already normalized in step 8)
+                            SendOtpSmsNotification(otp.Code, otp.MSISDN, otp.Email);
+                        }
+                        catch (Exception ex)
+                        {
+                            // Log error but don't fail the resend if notification fails
+                            LP.WSC.Core.Logs.Logs.Error(new Exception($"SendOtpSmsNotification failed in ResendOrderOtp: {ex.Message}", ex), null);
+                        }
+
+                        //11. Returns new OTP details in response
                         response.Otp = new TygoOtp
                         {
                             Id = otp.Id,
@@ -784,7 +876,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         response.Message = "OTP resent successfully";
                         response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-                        //8. Logs resend attempts for security monitoring
+                        //12. Logs resend attempts for security monitoring
                         Core.Logs.Logs.Information($"OTP Resend attempted. " +
                             $"VirginOrderId={request?.VirginOrderId}, "
                             , "ResendOrderOtp");
@@ -1403,7 +1495,62 @@ namespace LP.WSC.Micro.Tygo.API.V1
         }
 
         /// <summary>
+        /// Sends SMS notification with OTP code using notification service
+        /// </summary>
+        /// <param name="otpCode">OTP code to send</param>
+        /// <param name="msisdn">MSISDN to send notification to</param>
+        /// <param name="email">Email address (optional, for logging)</param>
+        private void SendOtpSmsNotification(string otpCode, string msisdn, string email = "")
+        {
+            try
+            {
+                using (NotificationEngine notification = new NotificationEngine())
+                {
+                    // Prepare event parameters for notification service
+                    // Using VerificationCode (standard parameter name used throughout codebase for OTP notifications)
+                    var eventParams = new List<EventParam>
+                    {
+                        new EventParam { Name = "VerificationCode", Value = otpCode }
+                    };
+
+                    // Create PostEventData with event parameters
+                    PostEventData postEventData = new PostEventData
+                    {
+                        EventParam = eventParams
+                    };
+
+                    // Call notification service using API name "Tygo/PlaceOrderOTP"
+                    // uniqueDeviceId can be MSISDN, email, or deviceId as per documentation
+                    // Using MSISDN as uniqueDeviceId for SMS delivery
+                    string apiName = "Tygo/PlaceOrderOTP";
+                    string uniqueDeviceId = msisdn;
+                    string responseStatusCode = "8"; // Success status code
+
+                    // Call notification asynchronously (fire and forget)
+                    notification.CallNotification(apiName, uniqueDeviceId, postEventData, responseStatusCode);
+
+                    LP.WSC.Core.Logs.Logs.Information(
+                        $"SMS notification sent for OTP. MSISDN={msisdn}, Email={email}, ApiName={apiName}",
+                        "SendOtpSmsNotification",
+                        null
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(
+                    new Exception($"Failed to send OTP SMS notification. MSISDN={msisdn}, Error={ex.Message}", ex),
+                    null
+                );
+                throw; // Re-throw to allow caller to handle
+            }
+        }
+
+        /// <summary>
         /// Creates a new OTP for order verification
+        /// Always creates a new OTP to ensure data integrity and prevent race conditions.
+        /// Supports Orders (1:M) OTP relationship: One Order can have many OTPs (for resend scenarios).
+        /// Each OTP is only linked to one order at a time.
         /// </summary>
         /// <param name="contactNumber">Contact number to send OTP to</param>
         /// <param name="email">Email address to send OTP to</param>
@@ -1411,18 +1558,6 @@ namespace LP.WSC.Micro.Tygo.API.V1
         /// <returns>OTP details</returns>
         private OTP CreateNewOtp(string contactNumber, string email, WSCEntities db)
         {
-            // Check for existing valid OTP
-            var existingOTP = db.OTP.FirstOrDefault(x =>
-                x.MSISDN == contactNumber &&
-                !x.IsUsed &&
-                x.ExpiryDate > DateTime.Now);
-
-            if (existingOTP != null)
-            {
-                // Reuse existing valid OTP
-                return existingOTP;
-            }
-
             // Create new OTP
             int expiryMinutes = int.Parse(ConfigurationManager.AppSettings["OTPExpiryMinutes"] ?? "5");
 

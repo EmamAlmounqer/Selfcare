@@ -211,7 +211,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class VerifyOrderOtpRequest  
     {
         [DataMember]
-        public int Id { get; set; }
+        public string TygoOrderId { get; set; }
         
         [DataMember]
         public string Code { get; set; }
