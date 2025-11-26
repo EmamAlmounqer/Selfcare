@@ -641,19 +641,19 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     try
                     {
                         // 1. Validate request parameters
-                        if (request == null || request.Code == null || string.IsNullOrEmpty(request.TygoOrderId))
+                        if (request == null || request.Code == null || string.IsNullOrEmpty(request.VirginOrderId))
                         {
                             string errorDetails = $"VerifyOrderOtp validation failed - Missing required objects: " +
                                 $"request={request != null}, " +
                                 $"request.Code={request?.Code != null}, " +
-                                $"request.TygoOrderId={request?.TygoOrderId != null}";
+                                $"request.VirginOrderId={request?.VirginOrderId != null}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
                             return response;
                         }
 
-                        // 2. Validate order exists in database using TygoOrderId
-                        var tygoOrder = db.TygoOrders.Where(x => x.TygoOrderId == request.TygoOrderId)
+                        // 2. Validate order exists in database using VirginOrderId
+                        var tygoOrder = db.TygoOrders.Where(x => x.VirginOrderId == request.VirginOrderId)
                             .FirstOrDefault();
 
                         if (tygoOrder == null)
@@ -661,7 +661,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             string errorDetails = $"No matching order found: " +
                                 $"request={request != null}, " +
                                 $"request.Code={request?.Code != null}, " +
-                                $"request.TygoOrderId={request?.TygoOrderId}";
+                                $"request.VirginOrderId={request?.VirginOrderId}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.Invalidorderid].Result;
                             return response;
@@ -676,7 +676,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         if (tygoOrder.OTP == null)
                         {
                             string errorDetails = $"OTP record not found for order: " +
-                                $"TygoOrderId={request?.TygoOrderId}, " +
+                                $"VirginOrderId={request?.VirginOrderId}, " +
                                 $"OtpID={tygoOrder.OtpID}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
@@ -689,7 +689,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             string errorDetails = $"OTP has already been used: " +
                                 $"request={request != null}, " +
                                 $"request.Code={request?.Code != null}, " +
-                                $"request.TygoOrderId={request?.TygoOrderId}";
+                                $"request.VirginOrderId={request?.VirginOrderId}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
                             response.Message = "This OTP has already been used";
@@ -702,7 +702,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             string errorDetails = $"Invalid OTP provided: " +
                                 $"request={request != null}, " +
                                 $"request.Code={request?.Code != null}, " +
-                                $"request.TygoOrderId={request?.TygoOrderId}";
+                                $"request.VirginOrderId={request?.VirginOrderId}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
                             return response;
@@ -714,7 +714,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             string errorDetails = $"OTP has expired: " +
                                 $"request={request != null}, " +
                                 $"request.Code={request?.Code != null}, " +
-                                $"request.TygoOrderId={request?.TygoOrderId}";
+                                $"request.VirginOrderId={request?.VirginOrderId}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
                             response.Message = "The OTP has expired";
@@ -732,7 +732,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     catch (Exception ex)
                     {
                         string errorDetails = $"VerifyOrderOtp operation failed: " +
-                            $"TygoOrderId='{request?.TygoOrderId}', " +
+                            $"VirginOrderId='{request?.VirginOrderId}', " +
                             $"Code='{request?.Code}', " +
                             $"Exception={ex.Message}, " +
                             $"StackTrace={ex.StackTrace}";

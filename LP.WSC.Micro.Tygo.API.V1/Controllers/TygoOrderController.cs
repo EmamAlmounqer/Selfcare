@@ -236,7 +236,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         /// <summary>
         /// Verifies OTP code for order confirmation
         /// </summary>
-        /// <param name="request">OTP verification request containing TygoOrderId and code</param>
+        /// <param name="request">OTP verification request containing VirginOrderId and code</param>
         /// <returns>Returns verification status</returns>
         /// <response code="200">OTP verified successfully</response>
         /// <response code="400">Invalid OTP or request parameters</response>
@@ -248,7 +248,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>
             {
-                { "TygoOrderId", request?.TygoOrderId },
+                { "VirginOrderId", request?.VirginOrderId },
                 { "Code", request?.Code }
             };
 
