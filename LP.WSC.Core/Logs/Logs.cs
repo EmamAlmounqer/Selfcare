@@ -47,17 +47,21 @@ namespace LP.WSC.Core.Logs
                 }
                 Log LogObj = new Log();
                 //LogObj.Channel = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"] ?? "";
-                LogObj.Channel = (string)HttpClientContext.Get("ChannelID") ?? "";
+                string channel = (string)HttpClientContext.Get("ChannelID") ?? "";
+                LogObj.Channel = channel.Length > 20 ? channel.Substring(0, 20) : channel;
                 LogObj.DateTime = DateTime.Now;
-                LogObj.Server = System.Environment.MachineName;
+                string serverName = System.Environment.MachineName;
+                LogObj.Server = serverName.Length > 20 ? serverName.Substring(0, 20) : serverName;
                 //LogObj.SessionID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionId"];
                 LogObj.SessionID = (string)HttpClientContext.Get("SessionId");
                 if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
                 {
                     LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
                 }
-                LogObj.Source = InvokedMethodName;
-                LogObj.Message = !string.IsNullOrEmpty(message) ? message : "";
+                string source = InvokedMethodName ?? "Unknown";
+                LogObj.Source = source.Length > 50 ? source.Substring(0, 50) : source;
+                string logMessage = !string.IsNullOrEmpty(message) ? message : "";
+                LogObj.Message = logMessage.Length > 2000 ? logMessage.Substring(0, 2000) : logMessage;
                 LogObj.Details = details.ToString();
                 LogObj.Type = LogsType.Exception.ToString();
                 LogObj.Data = ToXML(data);
@@ -77,17 +81,21 @@ namespace LP.WSC.Core.Logs
 
                 Log LogObj = new Log();
                 //LogObj.Channel = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"] ?? "";
-                LogObj.Channel = (string)HttpClientContext.Get("ChannelID") ?? "";
+                string channel = (string)HttpClientContext.Get("ChannelID") ?? "";
+                LogObj.Channel = channel.Length > 20 ? channel.Substring(0, 20) : channel;
                 LogObj.DateTime = DateTime.Now;
-                LogObj.Server = System.Environment.MachineName;
+                string serverName = System.Environment.MachineName;
+                LogObj.Server = serverName.Length > 20 ? serverName.Substring(0, 20) : serverName;
                 //LogObj.SessionID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionId"];
                 LogObj.SessionID = (string)HttpClientContext.Get("SessionId");
                 if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
                 {
                     LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
                 }
-                LogObj.Source = string.IsNullOrWhiteSpace(_InvokedMethodName) ? invokedMethodName : _InvokedMethodName;
-                LogObj.Message = message;
+                string source = string.IsNullOrWhiteSpace(_InvokedMethodName) ? (invokedMethodName ?? "Unknown") : _InvokedMethodName;
+                LogObj.Source = source.Length > 50 ? source.Substring(0, 50) : source;
+                string logMessage = message ?? "";
+                LogObj.Message = logMessage.Length > 2000 ? logMessage.Substring(0, 2000) : logMessage;
                 LogObj.Details = details.ToString();
                 LogObj.Type = LogsType.Information.ToString();
                 LogObj.Data = ToXML(data);
@@ -113,13 +121,15 @@ namespace LP.WSC.Core.Logs
                 {
                     InvokedMethodName = methodName;
                 }
-                if(InvokedMethodName==null)
+                if (InvokedMethodName == null)
                 {
                     InvokedMethodName = methodName;
                 }
-                LogObj.Channel = (string)HttpClientContext.Get("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ ?? "";
+                string channel = (string)HttpClientContext.Get("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ ?? "";
+                LogObj.Channel = channel.Length > 20 ? channel.Substring(0, 20) : channel;
                 LogObj.DateTime = DateTime.Now;
-                LogObj.Server = GetCurrentHostIP();
+                string serverIP = GetCurrentHostIP();
+                LogObj.Server = serverIP.Length > 20 ? serverIP.Substring(0, 20) : serverIP;
                 //LogObj.SessionID = (string)HttpClientContext.Get("SessionId")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionId"]*/;
                 //if (LogObj.SessionID != "")
                 //{
@@ -137,8 +147,10 @@ namespace LP.WSC.Core.Logs
                 {
                     LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
                 }
-                LogObj.Source = InvokedMethodName;
-                LogObj.Message = "Error while Call: " + methodName;
+                string source = InvokedMethodName ?? "Unknown";
+                LogObj.Source = source.Length > 50 ? source.Substring(0, 50) : source;
+                string logMessage = "Error while Call: " + methodName;
+                LogObj.Message = logMessage.Length > 2000 ? logMessage.Substring(0, 2000) : logMessage;
                 LogObj.Details = details;
                 LogObj.Type = LogsType.IntegrationError.ToString();
                 LogObj.Data = ToXML(data);
@@ -207,9 +219,12 @@ namespace LP.WSC.Core.Logs
             using (LogsEntities db = new LogsEntities())
             {
                 LogObj.DateTime = DateTime.Now;
-                LogObj.Server = System.Environment.MachineName;
-                LogObj.Source = methodName;
-                LogObj.Message = message;
+                string serverName = System.Environment.MachineName;
+                LogObj.Server = serverName.Length > 20 ? serverName.Substring(0, 20) : serverName;
+                string source = methodName ?? "Unknown";
+                LogObj.Source = source.Length > 50 ? source.Substring(0, 50) : source;
+                string logMessage = message ?? "";
+                LogObj.Message = logMessage.Length > 2000 ? logMessage.Substring(0, 2000) : logMessage;
                 LogObj.Data = ToXML(data);
                 LogObj.Type = "ESB";
                 db.Log.Add(LogObj);
@@ -222,9 +237,12 @@ namespace LP.WSC.Core.Logs
             using (LogsEntities db = new LogsEntities())
             {
                 LogObj.DateTime = DateTime.Now;
-                LogObj.Server = System.Environment.MachineName;
-                LogObj.Source = methodName;
-                LogObj.Message = message;
+                string serverName = System.Environment.MachineName;
+                LogObj.Server = serverName.Length > 20 ? serverName.Substring(0, 20) : serverName;
+                string source = methodName ?? "Unknown";
+                LogObj.Source = source.Length > 50 ? source.Substring(0, 50) : source;
+                string logMessage = message ?? "";
+                LogObj.Message = logMessage.Length > 2000 ? logMessage.Substring(0, 2000) : logMessage;
                 LogObj.Data = ToXML(data);
                 LogObj.Type = "PaymentCallBack";
                 db.Log.Add(LogObj);

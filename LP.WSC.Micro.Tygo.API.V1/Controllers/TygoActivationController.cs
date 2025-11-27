@@ -85,5 +85,86 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
 
             }
         }
+        
+        /// <summary>
+        /// Activates a Tygo order by calling CAS activation endpoint
+        /// </summary>
+        /// <param name="request">Activation request containing IAMToken, iccid, tygoOrderID, VirginOrderID</param>
+        /// <returns>Activation response with activation details</returns>
+        /// <response code="200">Activation completed successfully</response>
+        /// <response code="400">Invalid request parameters or order not in correct status</response>
+        /// <response code="404">Order not found</response>
+        /// <response code="500">Internal server error occurred</response>
+        [HttpPost]
+        [Route("CheckoutActivation")]
+        public IHttpActionResult CheckoutActivation([FromBody] CheckoutActivationRequest request)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object>
+            {
+                { "IAMToken", request?.IAMToken ?? string.Empty },
+                { "iccid", request?.iccid ?? string.Empty },
+                { "tygoOrderID", request?.tygoOrderID ?? string.Empty },
+                { "VirginOrderID", request?.VirginOrderID ?? string.Empty }
+            };
+
+            CheckoutActivationResponse returnParam = new CheckoutActivationResponse();
+            WebAPIResponse failedresponse;
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (TygoOrderOperation operation = new TygoOrderOperation())
+                    {
+                        returnParam = operation.CheckoutActivation(request);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "Tygo.CheckoutActivation");
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    failedresponse = new WebAPIResponse();
+                    failedresponse.ErrorCode = returnParam.Response.Code;
+                    failedresponse.ErrorMessage = ex.Message;
+                    return Content(HttpStatusCode.InternalServerError, failedresponse);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8 && returnParam.isSucceeded)
+                {
+                    return Content(HttpStatusCode.OK, returnParam);
+                }
+                else
+                {
+                    failedresponse = new WebAPIResponse();
+                    failedresponse.ErrorCode = returnParam.apiStatusCode != 0 ? returnParam.apiStatusCode : returnParam.Response.Code;
+                    failedresponse.ErrorMessage = !string.IsNullOrEmpty(returnParam.errorMessage) ? returnParam.errorMessage : returnParam.Response.ErrorMessage;
+                    
+                    HttpStatusCode statusCode = HttpStatusCode.InternalServerError;
+                    if (returnParam.apiStatusCode == 400)
+                    {
+                        statusCode = HttpStatusCode.BadRequest;
+                    }
+                    else if (returnParam.apiStatusCode == 404)
+                    {
+                        statusCode = HttpStatusCode.NotFound;
+                    }
+                    else if (returnParam.apiStatusCode == 500)
+                    {
+                        statusCode = HttpStatusCode.InternalServerError;
+                    }
+                    
+                    return Content(statusCode, failedresponse);
+                }
+            }
+        }
     }
 }

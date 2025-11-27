@@ -1,0 +1,118 @@
+using System;
+using System.Runtime.Serialization;
+
+namespace LP.WSC.Core.CASIntegration
+{
+    /// <summary>
+    /// CAS Activation Request DTO matching the CAS REST API structure
+    /// </summary>
+    [Serializable]
+    [DataContract]
+    public class CasActivationRequest
+    {
+        [DataMember]
+        public string AbsherToken { get; set; }
+
+        [DataMember]
+        public string Address { get; set; }
+
+        [DataMember]
+        public decimal AdvancedPaymentAmount { get; set; }
+
+        [DataMember]
+        public string Brand { get; set; }
+
+        [DataMember]
+        public int CityID { get; set; }
+
+        [DataMember]
+        public string CountryCode { get; set; }
+
+        [DataMember]
+        public string Email { get; set; }
+
+        [DataMember]
+        public string IAMToken { get; set; }
+
+        [DataMember]
+        public string IDNumber { get; set; }
+
+        [DataMember]
+        public string IDTypeCode { get; set; }
+
+        [DataMember]
+        public string IMSI { get; set; }
+
+        [DataMember]
+        public bool IsDefaultSubscription { get; set; }
+
+        [DataMember]
+        public bool IsESIMActivation { get; set; }
+
+        [DataMember]
+        public string KitID { get; set; }
+
+        [DataMember]
+        public string Language { get; set; }
+
+        [DataMember]
+        public string MSISDN { get; set; }
+
+        [DataMember]
+        public int PaymentMethod { get; set; }
+
+        [DataMember]
+        public decimal PricePlanDeposit { get; set; }
+
+        [DataMember]
+        public string Process { get; set; }
+
+        [DataMember]
+        public string RatePlan { get; set; }
+
+        [DataMember]
+        public string ReceiptNumber { get; set; }
+
+        [DataMember]
+        public string cRMAccountID { get; set; }
+
+        [DataMember]
+        public string cRMContactID { get; set; }
+
+        [DataMember]
+        public string deviceId { get; set; }
+
+        [DataMember]
+        public string scProductCode { get; set; }
+
+        [DataMember]
+        public decimal simPrice { get; set; }
+    }
+
+    /// <summary>
+    /// CAS Activation Response DTO matching the CAS REST API response structure
+    /// </summary>
+    [Serializable]
+    [DataContract]
+    public class CasActivationResponse
+    {
+        [DataMember]
+        public string imsi { get; set; }
+
+        [DataMember]
+        public bool isSuccess { get; set; }
+
+        [DataMember]
+        public string msisdn { get; set; }
+
+        [DataMember]
+        public int responseCode { get; set; }
+
+        [DataMember]
+        public string responseMessage { get; set; }
+
+        [DataMember]
+        public string smdpUrl { get; set; }
+    }
+}
+

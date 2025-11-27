@@ -593,6 +593,73 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     
     #endregion
 
+    #region ActivateOrder Contracts
+
+    /// <summary>
+    /// Request for activating a Tygo order via CAS
+    /// </summary>
+    [Serializable]
+    [DataContract]
+    public class CheckoutActivationRequest
+    {
+        [DataMember]
+        public string IAMToken { get; set; }
+
+        [DataMember]
+        public string iccid { get; set; }
+
+        [DataMember]
+        public string tygoOrderID { get; set; }
+
+        [DataMember]
+        public string VirginOrderID { get; set; }
+    }
+
+    /// <summary>
+    /// Response for Tygo order activation
+    /// </summary>
+    [Serializable]
+    [DataContract]
+    public class CheckoutActivationResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool isSucceeded { get; set; }
+
+        [DataMember]
+        public int apiStatusCode { get; set; }
+
+        [DataMember]
+        public string errorMessage { get; set; }
+
+        [DataMember]
+        public CheckoutActivationReturnData returnData { get; set; }
+    }
+
+    /// <summary>
+    /// Return data for activation response
+    /// </summary>
+    [Serializable]
+    [DataContract]
+    public class CheckoutActivationReturnData
+    {
+        [DataMember]
+        public bool isSuccess { get; set; }
+
+        [DataMember]
+        public bool completed { get; set; }
+
+        [DataMember]
+        public bool is_registered { get; set; }
+
+        [DataMember]
+        public string esim_profile_link { get; set; }
+
+        [DataMember]
+        public string qr_code_url { get; set; }
+    }
+
+    #endregion
+
     #region Validation Models
     
     /// <summary>

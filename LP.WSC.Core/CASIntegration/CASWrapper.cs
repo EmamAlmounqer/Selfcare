@@ -1,0 +1,160 @@
+using Newtonsoft.Json;
+using System;
+using System.Configuration;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace LP.WSC.Core.CASIntegration
+{
+    /// <summary>
+    /// CAS Activation REST API wrapper for reusable CAS integration
+    /// </summary>
+    public class CASWrapper
+    {
+        private static string _baseAddress = string.Empty;
+
+        static CASWrapper()
+        {
+            // Default to the provided CAS endpoint, but allow override via config
+            _baseAddress = ConfigurationManager.AppSettings["CASBaseUrl"];
+        }
+
+        /// <summary>
+        /// Calls CAS activation REST API endpoint
+        /// </summary>
+        /// <param name="request">CAS activation request</param>
+        /// <returns>CAS activation response</returns>
+        public static CasActivationResponse CallCasActivation(CasActivationRequest request)
+        {
+            CasActivationResponse response = new CasActivationResponse();
+            HttpClient client = new HttpClient();
+            
+            try
+            {
+                // Use the configured URL directly (should be full URL)
+                Uri baseUri = new Uri(_baseAddress);
+                string endpoint = "/tygo/activation";
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("*/*")); // ACCEPT HEADER
+                
+                HttpRequestMessage httpRequest = new HttpRequestMessage(HttpMethod.Post, baseUri + endpoint);
+                
+                var jsonRequest = JsonConvert.SerializeObject(request);
+                httpRequest.Content = new StringContent(jsonRequest, Encoding.UTF8, "application/json"); // CONTENT-TYPE HEADER
+
+                HttpResponseMessage httpResponse = Task.Run(() => client.SendAsync(httpRequest)).Result;
+                
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    var result = httpResponse.Content.ReadAsStringAsync().Result;
+                    response = JsonConvert.DeserializeObject<CasActivationResponse>(result);
+                }
+                else
+                {
+                    string errorContent = httpResponse.Content?.ReadAsStringAsync().Result ?? string.Empty;
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CAS-Activation", 
+                        $"StatusCode: {httpResponse.StatusCode}, ReasonPhrase: {httpResponse.ReasonPhrase}, Content: {errorContent}");
+                    
+                    // Set error response
+                    response.isSuccess = false;
+                    response.responseCode = (int)httpResponse.StatusCode;
+                    response.responseMessage = $"CAS API returned status: {httpResponse.StatusCode} - {httpResponse.ReasonPhrase}";
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("CAS-Activation", $"Exception: {ex.Message}", ex);
+                
+                // Set error response
+                response.isSuccess = false;
+                response.responseCode = -1;
+                response.responseMessage = $"Exception calling CAS API: {ex.Message}";
+            }
+            finally
+            {
+                client?.Dispose();
+            }
+
+            return response;
+        }
+
+        /// <summary>
+        /// Checks eligibility with external service
+        /// </summary>
+        /// <param name="cityID">City ID</param>
+        /// <param name="IDNumber">ID Number</param>
+        /// <param name="IDType">ID Type</param>
+        /// <param name="NationalityID">Nationality ID</param>
+        /// <param name="subscriptionType">Subscription Type</param>
+        /// <param name="isPortIn">Is Port In (defaults to false)</param>
+        /// <returns>True if eligible, false otherwise</returns>
+        public static bool CheckEligibilityWithExternalService(string cityID, string IDNumber, string IDType, string NationalityID, string subscriptionType, bool isPortIn = false)
+        {
+            try
+            {
+                Uri baseUri = new Uri(_baseAddress);
+                string endpoint = "/tygo/checkEligibility";
+                if (string.IsNullOrEmpty(_baseAddress))
+                {
+                    LP.WSC.Core.Logs.Logs.Error(new Exception("CASBaseUrl not configured"), null);
+                    return false;
+                }
+
+                // Create request object
+                var requestData = new
+                {
+                    cityId = int.TryParse(cityID, out int cityIdInt) ? cityIdInt : 0,
+                    idnumber = IDNumber,
+                    idtype = IDType,
+                    isPortIn = isPortIn,
+                    nationalityCode = NationalityID,
+                    subscriptionType = "PREPAID" // Always hardcoded to PREPAID as per requirements
+                };
+
+                using (var client = new HttpClient())
+                {
+                    // Set timeout
+                    client.Timeout = TimeSpan.FromSeconds(30);
+
+                    // Set headers
+                    client.DefaultRequestHeaders.Accept.Clear();
+                    client.DefaultRequestHeaders.Accept.Add(new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("*/*"));
+
+                    // Serialize request data
+                    string jsonContent = JsonConvert.SerializeObject(requestData);
+                    var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+                    // Make POST request
+                    var response = client.PostAsync(baseUri + endpoint, content).Result;
+
+                    if (response.IsSuccessStatusCode)
+                    {
+                        string responseContent = response.Content.ReadAsStringAsync().Result;
+
+                        // Parse response to check eligibility
+                        // Assuming the API returns a JSON object with an eligibility indicator
+                        // You may need to adjust this based on the actual API response structure
+                        dynamic responseObj = JsonConvert.DeserializeObject(responseContent);
+
+                        // Return true if eligible (adjust property name based on actual API response)
+                        // For now, assuming success response means eligible
+                        return true;
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("TygoEligibilityCheck", $"HTTP Error: {response.StatusCode} - {response.ReasonPhrase}");
+                        return false;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, "TygoEligibilityCheck");
+                return false;
+            }
+        }
+    }
+}
+

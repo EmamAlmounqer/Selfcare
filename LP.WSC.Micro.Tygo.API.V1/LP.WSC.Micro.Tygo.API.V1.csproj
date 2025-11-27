@@ -192,7 +192,6 @@
     <Compile Include="TygoNafathOperation.cs" />
     <Compile Include="TygoNumbers.cs" />
     <Compile Include="TygoNumberOperation.cs" />
-    <Compile Include="TygoOrder.cs" />
     <Compile Include="TygoOrderIdGenerator.cs" />
     <Compile Include="TygoOrderOperation.cs" />
     <Compile Include="TygoPlans.cs" />

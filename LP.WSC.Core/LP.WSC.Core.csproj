@@ -191,6 +191,8 @@
     <Compile Include="AbsherIntegration\AbsherWrapper.cs" />
     <Compile Include="ApiControllerMaster.cs" />
     <Compile Include="App_Start\SwaggerConfig.cs" />
+    <Compile Include="CASIntegration\CASContract.cs" />
+    <Compile Include="CASIntegration\CASWrapper.cs" />
     <Compile Include="CRMIntegration\CRMContract.cs" />
     <Compile Include="CRMIntegration\CRMWrapper.cs" />
     <Compile Include="DMSIntegration\DMSContract.cs" />

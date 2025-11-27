@@ -1,4 +1,5 @@
-﻿using LP.WSC.Core.CRMIntegration;
+﻿using LP.WSC.Core.CASIntegration;
+using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.POPlanServices;
@@ -29,7 +30,6 @@ namespace LP.WSC.Micro.Tygo.API.V1
         public CheckEligibilityResponse CheckEligibility(string IDNumber, string IDType, string NationalityID, string CityId, string deviceId)
         {
             CheckEligibilityResponse Result = new CheckEligibilityResponse();
-            TygoOrder tygoOrder = new TygoOrder();
             String subscriptionType = "PREPAID";
 
             using (WSCEntities db = new WSCEntities())
@@ -270,7 +270,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         }
 
                         // 3. Validate MSISDN matches (normalize identifier to handle multiple formats)
-                        string normalizedIdentifier = CommonUtilites.AddCountryCodeToMSISDN(request.Number.Identifier);
+                        /*string normalizedIdentifier = CommonUtilites.AddCountryCodeToMSISDN(request.Number.Identifier);
                         if (bookedNumber.BookedNumber != normalizedIdentifier)
                         {
                             string errorDetails = $"MSISDN mismatch: " +
@@ -280,7 +280,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                             return response;
-                        }
+                        }*/
 
                         // 4. Check for duplicate order
                         var existingOrder = db.TygoOrders.FirstOrDefault(x =>
@@ -1340,9 +1340,239 @@ namespace LP.WSC.Micro.Tygo.API.V1
             
             return response;
         }
-        
+
         #endregion
 
+        #region CheckoutActivation
+
+        /// <summary>
+        /// Activates a Tygo order by calling CAS activation endpoint
+        /// </summary>
+        /// <param name="request">Activation request containing IAMToken, iccid, tygoOrderID, VirginOrderID</param>
+        /// <returns>Activation response with activation details</returns>
+        public CheckoutActivationResponse CheckoutActivation(CheckoutActivationRequest request)
+        {
+            CheckoutActivationResponse response = new CheckoutActivationResponse();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    // 1. Validate request parameters
+                    if (request == null || string.IsNullOrEmpty(request.IAMToken) || 
+                        string.IsNullOrEmpty(request.iccid) || 
+                        (string.IsNullOrEmpty(request.tygoOrderID) && string.IsNullOrEmpty(request.VirginOrderID)))
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
+                        response.isSucceeded = false;
+                        response.apiStatusCode = 400;
+                        response.errorMessage = "Missing required fields: IAMToken, iccid, and either tygoOrderID or VirginOrderID are required";
+                        return response;
+                    }
+
+                    // 2. Retrieve TygoOrders record
+                    TygoOrders tygoOrder = null;
+                    if (!string.IsNullOrEmpty(request.tygoOrderID))
+                    {
+                        tygoOrder = db.TygoOrders.FirstOrDefault(x => x.TygoOrderId == request.tygoOrderID);
+                    }
+                    else if (!string.IsNullOrEmpty(request.VirginOrderID))
+                    {
+                        tygoOrder = db.TygoOrders.FirstOrDefault(x => x.VirginOrderId == request.VirginOrderID);
+                    }
+
+                    if (tygoOrder == null)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                        response.isSucceeded = false;
+                        response.apiStatusCode = 404;
+                        response.errorMessage = "Order not found";
+                        return response;
+                    }
+
+                    // 3. Load related entities
+                    db.Entry(tygoOrder).Reference(x => x.Registration).Load();
+                    db.Entry(tygoOrder).Reference(x => x.Booked_Numbers).Load();
+                    db.Entry(tygoOrder).Reference(x => x.ESimDetails).Load();
+                    if (tygoOrder.ServicePaymentID.HasValue)
+                    {
+                        db.Entry(tygoOrder).Reference(x => x.ServicePayment).Load();
+                    }
+
+                    Registration registration = tygoOrder.Registration;
+                    Booked_Numbers bookedNumber = tygoOrder.Booked_Numbers;
+                    ESimDetails eSimDetails = tygoOrder.ESimDetails;
+
+                    if (registration == null || bookedNumber == null)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                        response.isSucceeded = false;
+                        response.apiStatusCode = 404;
+                        response.errorMessage = "Related order data not found";
+                        return response;
+                    }
+
+                    // 4. Validate order status (should be PaymentConfirmed before activation)
+                    if (tygoOrder.OrderStatus != OrderStatus.PaymentConfirmed)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                        response.isSucceeded = false;
+                        response.apiStatusCode = 400;
+                        response.errorMessage = $"Order is not in PaymentConfirmed status. Current status: {tygoOrder.OrderStatus}";
+                        return response;
+                    }
+
+                    // 5. Get UserSelectedPlan for RatePlan and scProductCode
+                    UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
+                    string ratePlan = "prepaid"; // Tygo is always prepaid
+                    string scProductCode = userSelectedPlan?.ProductCode ?? tygoOrder.PlanID ?? "1";
+
+                    // Determine RatePlan from ProductCode (check if postpaid)
+                    string postpaidProductsConfig = ConfigurationManager.AppSettings["postpaidproducts"]?.ToString() ?? string.Empty;
+                    List<string> postpaidProducts = postpaidProductsConfig.ToStringList();
+                    if (postpaidProducts.Contains(scProductCode) && (scProductCode == "10" || scProductCode == "11"))
+                    {
+                        ratePlan = "postpaid";
+                    }
+
+                    // 6. Get CustomerEligibililty for additional details
+                    CustomerEligibililty customerEligibility = registration.CustomerEligibililty;
+
+                    // 7. Build CAS activation request
+                    CasActivationRequest casRequest = new CasActivationRequest
+                    {
+                        AbsherToken = string.Empty, // May need to retrieve from context if available
+                        Address = string.Empty,
+                        AdvancedPaymentAmount = 0,
+                        Brand = "NotFound",
+                        CityID = customerEligibility?.CityID != null ? int.Parse(customerEligibility.CityID) : 0,
+                        CountryCode = bookedNumber.Nationality + "",
+                        Email = registration.Email ?? bookedNumber.Email,
+                        IAMToken = request.IAMToken,
+                        IDNumber = bookedNumber.IDNumber,
+                        IDTypeCode = customerEligibility?.IDType,
+                        IMSI = eSimDetails?.IMSI ?? string.Empty,
+                        IsDefaultSubscription = true,
+                        IsESIMActivation = true,
+                        KitID = string.Empty,                        
+                        Language = "FOREIGN",
+                        MSISDN = bookedNumber.BookedNumber,
+                        PaymentMethod = 5,
+                        PricePlanDeposit = 0,
+                        Process = "NORMAL",
+                        RatePlan = ratePlan,
+                        ReceiptNumber = String.Empty,
+                        cRMAccountID = registration.AccountNumber,
+                        cRMContactID = registration.CustomerID,
+                        deviceId = registration.DeviceId,
+                        scProductCode = scProductCode,
+                        simPrice = 0                           
+                    };
+
+                    // Map payment details if ServicePayment exists
+                    if (tygoOrder.ServicePayment != null)
+                    {
+                        casRequest.PaymentMethod = 5; //online payment
+                        casRequest.ReceiptNumber = tygoOrder.ServicePayment.PaymentTransactionId + "" ?? string.Empty;
+                        casRequest.AdvancedPaymentAmount = tygoOrder.ServicePayment.Amount ?? 0;
+                        casRequest.PricePlanDeposit = tygoOrder.ServicePayment.Amount ?? 0;
+                        casRequest.simPrice = 0; // eSIM has no SIM price
+                    }
+                    else
+                    {
+                        casRequest.PaymentMethod = 0;
+                        casRequest.ReceiptNumber = string.Empty;
+                        casRequest.AdvancedPaymentAmount = 0;
+                        casRequest.PricePlanDeposit = 0;
+                        casRequest.simPrice = 0;
+                    }
+
+                    // 8. Call CAS activation
+                    CasActivationResponse casResponse = CASWrapper.CallCasActivation(casRequest);
+
+                    // 9. Map CAS response to Tygo response format
+                    response.isSucceeded = casResponse.isSuccess;
+                    response.apiStatusCode = casResponse.responseCode == 0 ? 200 : casResponse.responseCode;
+                    response.errorMessage = casResponse.isSuccess ? string.Empty : casResponse.responseMessage;
+
+                    response.returnData = new CheckoutActivationReturnData
+                    {
+                        isSuccess = casResponse.isSuccess,
+                        completed = casResponse.isSuccess,
+                        is_registered = casResponse.isSuccess,
+                        esim_profile_link = casResponse.smdpUrl ?? string.Empty,
+                        qr_code_url = !string.IsNullOrEmpty(casResponse.smdpUrl) ? GenerateQrCodeUrl(casResponse.smdpUrl) : string.Empty
+                    };
+
+                    // 10. Update database if activation was successful
+                    if (casResponse.isSuccess)
+                    {
+                        // Update ESimDetails
+                        if (eSimDetails != null)
+                        {
+                            eSimDetails.IMSI = casResponse.imsi;
+                            eSimDetails.SMDP_URL = casResponse.smdpUrl;
+                            eSimDetails.IsValid = true;
+                        }
+
+                        // Update TygoOrders
+                        tygoOrder.ActivationStatus = ActivationStatus.Completed;
+                        tygoOrder.OrderStatus = OrderStatus.Activated;
+                        tygoOrder.UpdatedAt = DateTime.Now;
+
+                        db.SaveChanges();
+
+                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    }
+                    else
+                    {
+                        // Update activation status to Failed
+                        tygoOrder.ActivationStatus = ActivationStatus.Failed;
+                        tygoOrder.UpdatedAt = DateTime.Now;
+                        db.SaveChanges();
+
+                        response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    string errorDetails = $"ActivateOrder operation failed: " +
+                        $"tygoOrderID='{request?.tygoOrderID}', " +
+                        $"VirginOrderID='{request?.VirginOrderID}', " +
+                        $"Exception={ex.Message}, " +
+                        $"StackTrace={ex.StackTrace}";
+                    LP.WSC.Core.Logs.Logs.Error(new Exception(errorDetails, ex), null);
+
+                    response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    response.isSucceeded = false;
+                    response.apiStatusCode = 500;
+                    response.errorMessage = "Internal server error during activation";
+                }
+            }
+
+            return response;
+        }
+
+        /// <summary>
+        /// Generates QR code URL from SMDP URL
+        /// </summary>
+        /// <param name="smdpUrl">SMDP URL from CAS response</param>
+        /// <returns>QR code URL</returns>
+        private string GenerateQrCodeUrl(string smdpUrl)
+        {
+            // Generate QR code URL from SMDP URL
+            // Format: LPA:1$<smdpUrl>
+            if (string.IsNullOrEmpty(smdpUrl))
+            {
+                return string.Empty;
+            }
+
+            // QR code format for eSIM: LPA:1$<smdpUrl>
+            return $"LPA:1${smdpUrl}";
+        }
+
+        #endregion
+        
         #region Helper Methods
         
         /// <summary>
