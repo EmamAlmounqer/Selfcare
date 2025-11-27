@@ -1843,6 +1843,26 @@ namespace LP.WSC.Micro.ExternalApis
                             UpdateAuthorizeResponse = paymentGateWayAPIs.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
                             if (UpdateAuthorizeResponse.response.IsSuccess)
                             {
+                                var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.SuccessMessage);
+                                var servicePayment = new ServicePayment
+                                {
+                                    PaymentTransactionId = strData.PaymentTransactionsId,
+                                    ServiceId = isforFamily ? (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment : (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
+                                    MSISDN = AuthPayment.MSISDN,
+                                    CreationDate = DateTime.Now,
+                                    RegId = AuthPayment.RegId,
+                                    PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                                    Amount = AuthPayment.Amount,
+                                    PAYID = AuthPayment.PAYID,
+                                    OrderID = strData.OrderId,
+                                    IsConfirmed = true,
+                                    IsServiceDelivered = true,
+                                    PaymentStatus = (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed,
+                                };
+                                db.ServicePayment.Add(servicePayment);
+                                db.SaveChanges();
+                                number.ServicePaymentId = servicePayment.ID;
+                                db.SaveChanges();
 
                                 var userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == number.ID);
 
@@ -1939,26 +1959,6 @@ namespace LP.WSC.Micro.ExternalApis
                                 HttpClientContext.Add("plans", parameterList);
                                 HttpClientContext.Add("ResponseCode", "8");
                                 parameterList.Add(new EventParam() { Name = "PaymentCapture", Value = "Success" });
-                                var strData = JsonConvert.DeserializeObject<dynamic>(UpdateAuthorizeResponse.response.SuccessMessage);
-                                var servicePayment = new ServicePayment
-                                {
-                                    PaymentTransactionId = strData.PaymentTransactionsId,
-                                    ServiceId = isforFamily ? (int)LP.WSC.Core.Utilites.Services.CaptureForFamilyPayment : (int)LP.WSC.Core.Utilites.Services.CaptureForOnboarding,
-                                    MSISDN = AuthPayment.MSISDN,
-                                    CreationDate = DateTime.Now,
-                                    RegId = AuthPayment.RegId,
-                                    PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
-                                    Amount = AuthPayment.Amount,
-                                    PAYID = AuthPayment.PAYID,
-                                    OrderID = strData.OrderId,
-                                    IsConfirmed = true,
-                                    IsServiceDelivered = true,
-                                    PaymentStatus = (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed,
-                                };
-                                db.ServicePayment.Add(servicePayment);
-                                db.SaveChanges();
-                                number.ServicePaymentId = servicePayment.ID;
-                                db.SaveChanges();
                                 //service payment
                             }
 
