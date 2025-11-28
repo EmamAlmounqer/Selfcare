@@ -90,8 +90,10 @@ namespace LP.WSC.Core.CASIntegration
         /// <param name="subscriptionType">Subscription Type</param>
         /// <param name="isPortIn">Is Port In (defaults to false)</param>
         /// <returns>True if eligible, false otherwise</returns>
-        public static bool CheckEligibilityWithExternalService(string cityID, string IDNumber, string IDType, string NationalityID, string subscriptionType, bool isPortIn = false)
+        public static CASCheckEligibilityResponse CheckEligibilityWithExternalService(string cityID, string IDNumber, string IDType, string NationalityID, string subscriptionType, bool isPortIn = false)
         {
+            var response = new CASCheckEligibilityResponse();
+
             try
             {
                 Uri baseUri = new Uri(_baseAddress);
@@ -99,18 +101,22 @@ namespace LP.WSC.Core.CASIntegration
                 if (string.IsNullOrEmpty(_baseAddress))
                 {
                     LP.WSC.Core.Logs.Logs.Error(new Exception("CASBaseUrl not configured"), null);
-                    return false;
+                    response.isSuccess = false;
+                    response.isEligible = false;
+                    response.responseCode = "-1";
+                    response.responseMessage = "CASBaseUrl not configured";
+                    return response;
                 }
 
                 // Create request object
                 var requestData = new
                 {
-                    cityId = int.TryParse(cityID, out int cityIdInt) ? cityIdInt : 0,
-                    idnumber = IDNumber,
-                    idtype = IDType,
-                    isPortIn = isPortIn,
-                    nationalityCode = NationalityID,
-                    subscriptionType = "PREPAID" // Always hardcoded to PREPAID as per requirements
+                    CityId = int.TryParse(cityID, out int cityIdInt) ? cityIdInt : 0,
+                    IDNumber = IDNumber,
+                    IDType = IDType,                    
+                    NationalityCode = NationalityID,
+                    SubscriptionType = "Prepaid", // Always hardcoded to Prepaid as per requirements
+                    isPortIn = isPortIn
                 };
 
                 using (var client = new HttpClient())
@@ -127,33 +133,38 @@ namespace LP.WSC.Core.CASIntegration
                     var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
                     // Make POST request
-                    var response = client.PostAsync(baseUri + endpoint, content).Result;
+                    var httpResponse = client.PostAsync(baseUri + endpoint, content).Result;
 
-                    if (response.IsSuccessStatusCode)
+                    if (httpResponse.IsSuccessStatusCode)
                     {
-                        string responseContent = response.Content.ReadAsStringAsync().Result;
+                        string responseContent = httpResponse.Content.ReadAsStringAsync().Result;
 
-                        // Parse response to check eligibility
-                        // Assuming the API returns a JSON object with an eligibility indicator
-                        // You may need to adjust this based on the actual API response structure
-                        dynamic responseObj = JsonConvert.DeserializeObject(responseContent);
-
-                        // Return true if eligible (adjust property name based on actual API response)
-                        // For now, assuming success response means eligible
-                        return true;
+                        // Deserialize the CAS API response
+                        response = JsonConvert.DeserializeObject<CASCheckEligibilityResponse>(responseContent);
                     }
                     else
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("TygoEligibilityCheck", $"HTTP Error: {response.StatusCode} - {response.ReasonPhrase}");
-                        return false;
+                        string errorContent = httpResponse.Content?.ReadAsStringAsync().Result ?? string.Empty;
+                        LP.WSC.Core.Logs.Logs.IntegrationError("TygoEligibilityCheck", $"HTTP Error: {httpResponse.StatusCode} - {httpResponse.ReasonPhrase}, Content: {errorContent}");
+
+                        response.isSuccess = false;
+                        response.isEligible = false;
+                        response.responseCode = httpResponse.StatusCode + "";
+                        response.responseMessage = $"CAS API returned status: {httpResponse.StatusCode} - {httpResponse.ReasonPhrase}";
                     }
                 }
             }
             catch (Exception ex)
             {
                 LP.WSC.Core.Logs.Logs.Error(ex, "TygoEligibilityCheck");
-                return false;
+
+                response.isSuccess = false;
+                response.isEligible = false;
+                response.responseCode = "-1";
+                response.responseMessage = $"Exception calling CAS API: {ex.Message}";
             }
+
+            return response;
         }
     }
 }

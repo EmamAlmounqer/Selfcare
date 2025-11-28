@@ -114,5 +114,25 @@ namespace LP.WSC.Core.CASIntegration
         [DataMember]
         public string smdpUrl { get; set; }
     }
+
+    /// <summary>
+    /// CAS Check Eligibility Response DTO matching the CAS REST API response structure
+    /// </summary>
+    [Serializable]
+    [DataContract]
+    public class CASCheckEligibilityResponse
+    {
+        [DataMember]
+        public bool isEligible { get; set; }
+
+        [DataMember]
+        public bool isSuccess { get; set; }
+
+        [DataMember]
+        public string responseCode { get; set; }
+
+        [DataMember]
+        public string responseMessage { get; set; }
+    }
 }
 

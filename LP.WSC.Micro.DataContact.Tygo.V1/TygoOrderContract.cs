@@ -25,7 +25,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
         
         [DataMember]
         public string CityId { get; set; }
-    }
+    }    
 
     //Please update based on individual usage
     [Serializable]

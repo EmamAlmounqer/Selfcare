@@ -57,7 +57,11 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         .FirstOrDefault();
 
                     // Check eligibility with external service
-                    bool isEligible = CASWrapper.CheckEligibilityWithExternalService(CityId, IDNumber, IDType, NationalityID, subscriptionType);
+                    // Check eligibility with external service
+                    var casResponse = CASWrapper.CheckEligibilityWithExternalService(CityId, IDNumber, IDType, NationalityID, subscriptionType);
+
+                    // Map isEligible from CAS response
+                    bool isEligible = casResponse != null && casResponse.isEligible;
 
                     // Store eligibility in the active booking (per booking basis)
                     if (activeBooking != null)
