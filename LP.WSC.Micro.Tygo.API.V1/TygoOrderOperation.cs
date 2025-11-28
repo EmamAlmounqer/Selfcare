@@ -112,15 +112,14 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
         #region GetOrderById
 
-        public async Task<GetOrderByIdResponse> GetOrderById(GetOrderByIdRequest request)
+        public async Task<GetOrderByIdResponse> GetOrderById(string virginOrderId)
         {
             GetOrderByIdResponse response = new GetOrderByIdResponse();
 
-            if (request == null || string.IsNullOrEmpty(request.OrderId))
+            if (string.IsNullOrEmpty(virginOrderId))
             {
                 string errorDetails = $"GetOrderById validation failed - Missing required objects: " +
-                    $"request={request != null}, " +
-                    $"request.OrderId={request?.OrderId != null}";
+                    $"VirginOrderId={virginOrderId != null}";
                 Core.Logs.Logs.Information(errorDetails, nameof(GetOrderById), null);
                 response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
                 return response;
@@ -133,14 +132,13 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     var order = await db.TygoOrders
                         .Include(x=>x.ESimDetails)
                         .Include(x=>x.Booked_Numbers)
-                        .Where(x=>x.TygoOrderId == request.OrderId)
+                        .Where(x=>x.VirginOrderId == virginOrderId)
                         .FirstOrDefaultAsync();
 
                     if (order == null)
                     {
                         string errorDetails = $"Order not found: " +
-                           $"request={request != null}, " +
-                           $"OrderId={request?.OrderId != null}";
+                           $"VirginOrderId= {virginOrderId != null}";
                         Core.Logs.Logs.Information(errorDetails, null);
                         response.Response = (new ValidationMsg())[ResponseCode.OrderNotFound].Result;
                         return response;
@@ -178,8 +176,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 catch (Exception ex)
                 {
                     string errorDetails = $"GetOrderById operation failed: " +
-                           $"request={request != null}, " +
-                           $"OrderId={request?.OrderId != null}" +
+                           $"VirginOrderId={virginOrderId != null}" +
                            $"Exception={ex.Message}, " +
                            $"StackTrace={ex.StackTrace}";
                     Core.Logs.Logs.Error(new Exception(errorDetails, ex), null);
@@ -1177,12 +1174,13 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         return response;
                     }
                     string bookedNumber = existingOrder.Booked_Numbers.BookedNumber;
+                    string normalizedIdentifier = CommonUtilites.AddCountryCodeToMSISDN(request.ReservedNumber);
                     // Validate ReservedNumber matches BookedNumber
-                    if (!string.IsNullOrEmpty(request.ReservedNumber) &&
+                    if (!string.IsNullOrEmpty(normalizedIdentifier) &&
                         !string.IsNullOrEmpty(bookedNumber) &&
-                        request.ReservedNumber != bookedNumber)
+                        normalizedIdentifier != bookedNumber)
                     {
-                        LP.WSC.Core.Logs.Logs.Information($"ReservedNumber mismatch - Request: {request.ReservedNumber}, Booked: {bookedNumber}", "CancelOrder", null);
+                        LP.WSC.Core.Logs.Logs.Information($"ReservedNumber mismatch - Request: {normalizedIdentifier}, Booked: {bookedNumber}", "CancelOrder", null);
                         response.OrderId = request.TygoOrderId;
                         response.BookedNumber = bookedNumber;
                         response.IdCardNumber = request.IdCardNumber;

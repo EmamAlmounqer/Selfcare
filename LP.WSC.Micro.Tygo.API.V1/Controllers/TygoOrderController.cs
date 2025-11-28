@@ -118,16 +118,16 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         /// <summary>
         /// Gets the order by order ID
         /// </summary>
-        /// <param name="request"></param>
+        /// <param name="virginOrderId"></param>
         /// <returns></returns>
         [HttpPost]
         [Route("get-order")]
-        public async Task<IHttpActionResult> GetOrderById([FromUri]GetOrderByIdRequest request)
+        public async Task<IHttpActionResult> GetOrderById([FromUri]string virginOrderId)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>
             {
-                { "OrderId", request?.OrderId }
+                { "OrderId", virginOrderId }
             };
 
             GetOrderByIdResponse returnParam = new GetOrderByIdResponse();
@@ -139,7 +139,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 {
                     using (TygoOrderOperation tygoOperation = new TygoOrderOperation())
                     {
-                        returnParam = await tygoOperation.GetOrderById(request);
+                        returnParam = await tygoOperation.GetOrderById(virginOrderId);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Tygo.GetOrderById");
                     }
