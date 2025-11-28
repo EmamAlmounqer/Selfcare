@@ -156,6 +156,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         CheckoutId = order.TygoCheckoutId,
                         Number = new TygoNumber
                         {
+                            ReservationId = order.Booked_Numbers.NumberBookingCode,
                             ExpiresAt = order.Booked_Numbers.BookingExpiryDate.Value,
                             Identifier = order.Booked_Numbers.CurrentMSISDN,
                             Vanity = new Vanity

@@ -124,6 +124,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     [DataContract]
     public class Vanity
     {
+        [DataMember]
         public int Id { get; set; }
     }
 
