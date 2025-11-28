@@ -270,7 +270,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         }
 
                         // 3. Validate MSISDN matches (normalize identifier to handle multiple formats)
-                        /*string normalizedIdentifier = CommonUtilites.AddCountryCodeToMSISDN(request.Number.Identifier);
+                        string normalizedIdentifier = CommonUtilites.AddCountryCodeToMSISDN(request.Number.Identifier);
                         if (bookedNumber.BookedNumber != normalizedIdentifier)
                         {
                             string errorDetails = $"MSISDN mismatch: " +
@@ -280,7 +280,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                             return response;
-                        }*/
+                        }
 
                         // 4. Check for duplicate order
                         var existingOrder = db.TygoOrders.FirstOrDefault(x =>
