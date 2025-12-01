@@ -3655,7 +3655,10 @@ namespace LP.WSC.Core.General
 
         [Description("Order not found")]
         [WSCEnumAttribute("-7899")]
-        OrderNotFound
+        OrderNotFound,
+        [Description("HavePendingFamilyNumber")]
+        [WSCEnumAttribute("-7900")]
+        HavePendingFamilyNumber
 
 
     }

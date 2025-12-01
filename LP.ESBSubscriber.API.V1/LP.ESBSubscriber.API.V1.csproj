@@ -166,10 +166,6 @@
       <Project>{e05ff71b-e269-415a-aba6-e0ce49a8a5a2}</Project>
       <Name>LP.WSC.Micro.NBO.CommitReservation</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.PaymentManagement.API\LP.WSC.Micro.PaymentManagement.API.csproj">
-      <Project>{6b0a856f-6952-4671-8ca8-fca8878af375}</Project>
-      <Name>LP.WSC.Micro.PaymentManagement.API</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.QuickTopUp.API\LP.WSC.Micro.QuickTopUp.API.csproj">
       <Project>{3EA2B790-0D7B-4F1F-95CC-97F281BF18BB}</Project>
       <Name>LP.WSC.Micro.QuickTopUp.API</Name>
