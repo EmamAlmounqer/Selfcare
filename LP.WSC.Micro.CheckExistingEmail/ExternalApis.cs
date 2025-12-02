@@ -1983,7 +1983,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 };
                                 db.ServicePayment.Add(servicePayment);
                                 db.SaveChanges();
-                                NobillCustomerDetails.ModifySubscription(AuthPayment.MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
+                                NobillCustomerDetails.ModifySubscription(AuthPayment.MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockchargeactivity);
                                 //-------------------------------chargeAuthorizedAmount
                             }
                             NotificationEngine notification = new NotificationEngine();
