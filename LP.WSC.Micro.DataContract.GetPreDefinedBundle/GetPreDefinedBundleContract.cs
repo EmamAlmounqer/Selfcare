@@ -359,7 +359,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public string ServiceTypes { get; set; }
         public bool IncludeVanityPlan { get; set; }
         public bool Is5G {  get; set; }
-        public PlanSearchFilters Filters { get; set; }
+        public List<PlanFilter> Filters { get; set; }
     }
     [Serializable]
     [DataContract]

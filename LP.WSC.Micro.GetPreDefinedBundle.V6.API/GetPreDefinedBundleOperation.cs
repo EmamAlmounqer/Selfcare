@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             {
                 RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
-            
+
             string brand = HttpClientContext.Get("Virgin-Brand");
             string process = HttpClientContext.Get("Virgin-Process");
 
@@ -62,11 +62,13 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             isFamily = !string.IsNullOrEmpty(process) && process.ToLower() == _familyProcess.ToLower() ? true : false;
             string productCodeList = GetEligibleProductCodeList(isFamily, RegId, brand);
             string responseCode = "-1";
-
+            if (request == null)
+                request = new PlansRequest();
             bundles = GetPreDefinedBundlesByProductCode(productCodeList, RegId, request.MSISDN, out responseCode);
             response = GetPreDefinedBundleResponse(bundles, configResponse);
 
-            response = ApplyFilters(request, response);
+            if (request.Filters != null && request.Filters.Any())
+                response = PrepareAndApplyFilters(request, response);
             if (responseCode == "-1")
             {
                 response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
@@ -76,7 +78,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             else
                 response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return response;
-        }               
+        }
 
         private GetPopularPlansResponse GetPopularPlansConfig()
         {
@@ -153,16 +155,16 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                     };
 
                     response.PreDefinedBundles.Add(bundle);
-                   
+
                     if (currentResponseCode != "000")
                     {
-                        responseCode = currentResponseCode;                       
+                        responseCode = currentResponseCode;
                     }
-                }                
+                }
             }
 
             return response;
-        }        
+        }
 
         private PreDefinedBundleResponse GetPreDefinedBundleResponse(PreDefinedBundleResponse bundles, GetPopularPlansResponse configResponse)
         {
@@ -182,7 +184,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                         bundle.ProductCode == int.Parse(configured.ProductCode) &&
                         bundle.PlanCode == configured.PlanCode &&
                         bundle.ID == configured.BundleId
-                    );                   
+                    );
 
                     filteredBundles.Add(new PreDefinedBundleV4
                     {
@@ -704,7 +706,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             return list;
         }
 
-        private PreDefinedBundleResponse ApplyFilters(PlansRequest request, PreDefinedBundleResponse bundles)
+        private PreDefinedBundleResponse PrepareAndApplyFilters(PlansRequest request, PreDefinedBundleResponse bundles)
         {
             var filteredResponse = new PreDefinedBundleResponse
             {
@@ -716,111 +718,160 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
 
             var filters = request?.Filters;
 
-            foreach (var group in bundles.PreDefinedBundles)
+            //Prepaid bundles Filters applied
+            var prepaidFilters = filters.FirstOrDefault(b => b.ProductCode == 1);
+            var prepaidBundles = bundles.PreDefinedBundles.FirstOrDefault(b => b.ProductCode == 1).PreDefinedBundle;
+            var filteredPrepaidBundles = ApplyFilters(prepaidFilters, prepaidBundles);
+            if (filteredPrepaidBundles.Any())
             {
-                var filteredBundles = new List<PreDefinedBundleV4>();
-
-                foreach (var bundle in group.PreDefinedBundle ?? new List<PreDefinedBundleV4>())
+                filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
                 {
-                    // ----- 1. Price Filter -----
-                    bool isPriceMatch = true;
+                    ProductCode = 1,
+                    PreDefinedBundle = filteredPrepaidBundles
+                });
+            }
 
-                    if (filters?.MinPrice.HasValue == true)
-                        isPriceMatch &= bundle.PlanCardPrice >= filters.MinPrice.Value;
-
-                    if (filters?.MaxPrice.HasValue == true)
-                        isPriceMatch &= bundle.PlanCardPrice <= filters.MaxPrice.Value;
-
-                    // ----- 2. Plan-Level Filters -----
-                    var matchingPlans = (bundle.Plan ?? new List<PreDefinedPlan>()).Where(plan =>
-                    {
-                        bool isMatch = true;
-                        string type = plan.Type?.ToLower() ?? string.Empty;
-
-                        // Filter VOICE plans when call min filter is provided
-                        if ((filters?.MinCallMin.HasValue == true || filters?.MaxCallMin.HasValue == true) && !type.Contains("voice"))
-                            return false;
-
-                        // Filter DATA plans when data filter is provided
-                        if ((filters?.MinData.HasValue == true || filters?.MaxData.HasValue == true) && !type.Contains("data"))
-                            return false;
-
-                        // ----- Call Minute Filters -----
-                        if (filters?.MinCallMin.HasValue == true && type.Contains("voice"))
-                            isMatch &= PlanDataHelper.ExtractMinutesFromName(plan.Name).GetValueOrDefault() >= filters.MinCallMin.Value;
-
-                        if (filters?.MaxCallMin.HasValue == true && type.Contains("voice"))
-                            isMatch &= PlanDataHelper.ExtractMinutesFromName(plan.Name).GetValueOrDefault() <= filters.MaxCallMin.Value;
-
-                        // ----- Data Filters -----
-                        if (filters?.MinData.HasValue == true && type.Contains("data"))
-                            isMatch &= PlanDataHelper.ExtractDataFromName(plan.Name).GetValueOrDefault() >= (double)filters.MinData.Value;
-
-                        if (filters?.MaxData.HasValue == true && type.Contains("data"))
-                            isMatch &= PlanDataHelper.ExtractDataFromName(plan.Name).GetValueOrDefault() <= (double)filters.MaxData.Value;
-
-                        // ----- Validity Filters -----
-                        if (filters?.Validity?.Any() == true)
-                            isMatch &= filters.Validity.Contains(plan.Validity);
-
-                        return isMatch;
-                    }).ToList();
-
-                    // ----- 3. Add Filtered Bundle if applicable -----
-                    bool shouldIncludeBundle = matchingPlans.Any() || !(
-                        filters?.MinData.HasValue == true ||
-                        filters?.MaxData.HasValue == true ||
-                        filters?.MinCallMin.HasValue == true ||
-                        filters?.MaxCallMin.HasValue == true ||
-                        (filters?.Validity?.Any() == true)
-                    );
-
-                    if (shouldIncludeBundle && isPriceMatch)
-                    {
-                        var bundleCopy = new PreDefinedBundleV4
-                        {
-                            ID = bundle.ID,
-                            Name = bundle.Name,
-                            IsPopular = bundle.IsPopular,
-                            OriginalPrice = bundle.OriginalPrice,
-                            DiscountPercentage = bundle.DiscountPercentage,
-                            DiscountedPrice = bundle.DiscountedPrice,
-                            DiscountValue = bundle.DiscountValue,
-                            VATPercentage = bundle.VATPercentage,
-                            DiscountedPriceVATExc = bundle.DiscountedPriceVATExc,
-                            OriginalPriceVATExc = bundle.OriginalPriceVATExc,
-                            PaymentFrequency = bundle.PaymentFrequency,
-                            PlanCode = bundle.PlanCode,
-                            Promotions = bundle.Promotions,
-                            MonthlyNetCost = bundle.MonthlyNetCost,
-                            MonthlyDiscountedPrice = bundle.MonthlyDiscountedPrice,
-                            simType = bundle.simType,
-                            MonthlyDiscountedPriceVATIncl = bundle.MonthlyDiscountedPriceVATIncl,
-                            DiscountedPriceVATIncl = bundle.DiscountedPriceVATIncl,
-                            PlanCardPrice = bundle.PlanCardPrice,
-                            PlanCardDiscountedPrice = bundle.PlanCardDiscountedPrice,
-                            OriginalPriceVATIncl = bundle.OriginalPriceVATIncl,
-                            PackTag = bundle.PackTag,
-                            ProductCode = bundle.ProductCode,
-                            Plan = matchingPlans
-                        };
-
-                        filteredBundles.Add(bundleCopy);
-                    }
-                }
-
-                if (filteredBundles.Any())
+            //Postpaid bundles Filters applied
+            var postpaidFilters = filters.FirstOrDefault(b => b.ProductCode == 10);
+            var postpaidBundles = bundles.PreDefinedBundles.FirstOrDefault(b => b.ProductCode == 10).PreDefinedBundle;
+            var filteredPostpaidBundles = ApplyFilters(postpaidFilters, postpaidBundles);
+            if (filteredPostpaidBundles.Any())
+            {
+                filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
                 {
-                    filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
-                    {
-                        ProductCode = group.ProductCode,
-                        PreDefinedBundle = filteredBundles
-                    });
-                }
+                    ProductCode = 10,
+                    PreDefinedBundle = filteredPostpaidBundles
+                });
+            }
+
+            //Internet bundles Filters applied
+            var internetFilters = filters.FirstOrDefault(b => b.ProductCode == 8);
+            var internetBundles = bundles.PreDefinedBundles.FirstOrDefault(b => b.ProductCode == 8).PreDefinedBundle;
+            var filteredInternetBundles = ApplyFilters(internetFilters, internetBundles);
+            if (filteredInternetBundles.Any())
+            {
+                filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
+                {
+                    ProductCode = 8,
+                    PreDefinedBundle = filteredInternetBundles
+                });
             }
 
             return filteredResponse;
         }
+
+        private List<PreDefinedBundleV4> ApplyFilters(PlanFilter filters, List<PreDefinedBundleV4> preDefinedBundles)
+        {
+
+            var priceFilter = filters != null ? filters.RangeBars.Where(r => r.Type.ToLower().Equals("price")).FirstOrDefault() : null;
+            var dataFilter = filters != null ? filters.RangeBars.Where(r => r.Type.ToLower().Equals("data")).FirstOrDefault() : null;
+            var minutesFilter = filters != null ? filters.RangeBars.Where(r => r.Type.ToLower().Equals("minutes")).FirstOrDefault() : null;
+
+            var filteredBundles = new List<PreDefinedBundleV4>();
+            foreach (var bundle in preDefinedBundles)
+            {
+                // ----- 1. Price Filter -----
+                bool isPriceMatch = true;
+
+                if (priceFilter != null)
+                {
+                    isPriceMatch &= bundle.PlanCardPrice >= priceFilter.MinValue;
+                    if (!priceFilter.IsUnlimited)
+                        isPriceMatch &= bundle.PlanCardPrice <= priceFilter.MaxValue;
+                }
+
+                // ----- 2. Other Filter -----
+                var matchingPlans = GetMatchingPlans(bundle, minutesFilter, dataFilter, filters);
+
+
+                if (matchingPlans.Any() && isPriceMatch)
+                {
+                    var bundleCopy = new PreDefinedBundleV4
+                    {
+                        ID = bundle.ID,
+                        Name = bundle.Name,
+                        IsPopular = bundle.IsPopular,
+                        OriginalPrice = bundle.OriginalPrice,
+                        DiscountPercentage = bundle.DiscountPercentage,
+                        DiscountedPrice = bundle.DiscountedPrice,
+                        DiscountValue = bundle.DiscountValue,
+                        VATPercentage = bundle.VATPercentage,
+                        DiscountedPriceVATExc = bundle.DiscountedPriceVATExc,
+                        OriginalPriceVATExc = bundle.OriginalPriceVATExc,
+                        PaymentFrequency = bundle.PaymentFrequency,
+                        PlanCode = bundle.PlanCode,
+                        Promotions = bundle.Promotions,
+                        MonthlyNetCost = bundle.MonthlyNetCost,
+                        MonthlyDiscountedPrice = bundle.MonthlyDiscountedPrice,
+                        simType = bundle.simType,
+                        MonthlyDiscountedPriceVATIncl = bundle.MonthlyDiscountedPriceVATIncl,
+                        DiscountedPriceVATIncl = bundle.DiscountedPriceVATIncl,
+                        PlanCardPrice = bundle.PlanCardPrice,
+                        PlanCardDiscountedPrice = bundle.PlanCardDiscountedPrice,
+                        OriginalPriceVATIncl = bundle.OriginalPriceVATIncl,
+                        PackTag = bundle.PackTag,
+                        ProductCode = bundle.ProductCode,
+                        Plan = matchingPlans
+                    };
+
+                    filteredBundles.Add(bundleCopy);
+                }
+            }
+
+            return filteredBundles;
+        }
+
+        public List<PreDefinedPlan> GetMatchingPlans(PreDefinedBundleV4 bundle, RangeBar minutesFilter, RangeBar dataFilter, PlanFilter filters)
+        {
+            var plans = bundle.Plan ?? new List<PreDefinedPlan>();
+            var matchingPlans = new List<PreDefinedPlan>();
+
+            foreach (var plan in plans)
+            {
+                bool isMatch = true;
+                string type = plan.Type?.ToLower() ?? string.Empty;
+
+                // ----- Minutes Filter -----
+                if (minutesFilter != null && type.Contains("voice"))
+                {
+                    var minutesValue = PlanDataHelper.ExtractMinutesFromName(plan.Name).GetValueOrDefault();
+
+                    if (minutesValue < minutesFilter.MinValue)
+                        isMatch = false;
+
+                    if (minutesValue > minutesFilter.MaxValue && !minutesFilter.IsUnlimited)
+                        isMatch = false;
+                }
+
+                // ----- Data Filter -----
+                if (dataFilter != null && type.Contains("data"))
+                {
+                    var dataValue = PlanDataHelper.ExtractDataFromName(plan.Name).GetValueOrDefault();
+
+                    if (dataValue < (double)dataFilter.MinValue)
+                        isMatch = false;
+
+                    if (dataValue > (double)dataFilter.MaxValue && !dataFilter.IsUnlimited)
+                        isMatch = false;
+                }
+
+                // ----- Validity Filter -----
+                if (filters?.Validity?.Any() == true)
+                {
+                    string validity = plan.Validity.ToString();
+                    if (!filters.Validity.Contains(validity))
+                        isMatch = false;
+                }
+
+                if (!isMatch)
+                    continue;
+
+                matchingPlans.Add(plan);
+            }
+
+            return matchingPlans;
+        }
+
 
         private long ConvertMillisecondsToMinutes(double milliseconds)
         {
@@ -853,7 +904,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             data.Size = byteCount;
             data.Type = "bytes";
             return data;
-        }       
+        }
     }
 }
 
