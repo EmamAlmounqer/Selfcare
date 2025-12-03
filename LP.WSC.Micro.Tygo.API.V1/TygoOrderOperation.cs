@@ -1,20 +1,21 @@
 ﻿using LP.WSC.Core.CASIntegration;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
-using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.Tygo.V1;
+using LP.WSC.Micro.Tygo.API.V1.Enums;
+using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Linq;
-using LP.WSC.NobillCommunicator;
-using System.Threading.Tasks;
 using System.Data.Entity;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.Tygo.API.V1
 {
@@ -1448,12 +1449,12 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         Address = string.Empty,
                         AdvancedPaymentAmount = 0,
                         Brand = "NotFound",
-                        CityID = customerEligibility?.CityID != null ? int.Parse(customerEligibility.CityID) : 0,
+                        CityID = 1, //This will be always passed as 1
                         CountryCode = bookedNumber.Nationality + "",
                         Email = registration.Email ?? bookedNumber.Email,
                         IAMToken = request.IAMToken,
                         IDNumber = bookedNumber.IDNumber,
-                        IDTypeCode = customerEligibility?.IDType,
+                        IDTypeCode = bookedNumber.IDType.ToIdTypeCode(),
                         IMSI = eSimDetails?.IMSI ?? string.Empty,
                         IsDefaultSubscription = true,
                         IsESIMActivation = true,
