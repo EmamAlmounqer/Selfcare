@@ -100,7 +100,7 @@ namespace LP.WSC.Core.CASIntegration
         public string imsi { get; set; }
 
         [DataMember]
-        public bool isSuccess { get; set; }
+        public bool? isSuccess { get; set; }
 
         [DataMember]
         public string msisdn { get; set; }
@@ -126,7 +126,7 @@ namespace LP.WSC.Core.CASIntegration
         public bool isEligible { get; set; }
 
         [DataMember]
-        public bool isSuccess { get; set; }
+        public bool? isSuccess { get; set; }
 
         [DataMember]
         public string responseCode { get; set; }

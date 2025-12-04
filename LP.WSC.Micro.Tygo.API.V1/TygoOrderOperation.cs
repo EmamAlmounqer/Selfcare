@@ -1495,21 +1495,22 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     CasActivationResponse casResponse = CASWrapper.CallCasActivation(casRequest);
 
                     // 9. Map CAS response to Tygo response format
-                    response.isSucceeded = casResponse.isSuccess;
+                    bool isSuccess = casResponse.isSuccess ?? false;
+                    response.isSucceeded = isSuccess;
                     response.apiStatusCode = casResponse.responseCode == 0 ? 200 : casResponse.responseCode;
-                    response.errorMessage = casResponse.isSuccess ? string.Empty : casResponse.responseMessage;
+                    response.errorMessage = isSuccess ? string.Empty : casResponse.responseMessage;
 
                     response.returnData = new CheckoutActivationReturnData
                     {
-                        isSuccess = casResponse.isSuccess,
-                        completed = casResponse.isSuccess,
-                        is_registered = casResponse.isSuccess,
+                        isSuccess = isSuccess,
+                        completed = isSuccess,
+                        is_registered = isSuccess,
                         esim_profile_link = casResponse.smdpUrl ?? string.Empty,
                         qr_code_url = !string.IsNullOrEmpty(casResponse.smdpUrl) ? GenerateQrCodeUrl(casResponse.smdpUrl) : string.Empty
                     };
 
                     // 10. Update database if activation was successful
-                    if (casResponse.isSuccess)
+                    if (isSuccess)
                     {
                         // Update ESimDetails
                         if (eSimDetails != null)
