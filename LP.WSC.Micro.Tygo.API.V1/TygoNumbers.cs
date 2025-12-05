@@ -170,8 +170,13 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
                     InitialexpiryDate = Intervalfun(GetTygoConfiguration("ReservationPeriodBeforeAccountCreation"));
 
-
-                    string productCode = db.UserSelectedPlan.Where(x => x.RegId == registration.ID).FirstOrDefault()?.ProductCode;
+                    //The following code is buggy but could be needed in the future.
+                    /* 
+                     Reasoning: userSelected plan is populated later during place order call 
+                     resulting in null value being populated here.
+                     */
+                    //string productCode = db.UserSelectedPlan.Where(x => x.RegId == registration.ID).FirstOrDefault()?.ProductCode;
+                    string productCode = "1"; // Since tygo default product code is 1
 
                     VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == _vanityVersion || x.Version == null));
                     Booked_Numbers booked_numbers = new Booked_Numbers();

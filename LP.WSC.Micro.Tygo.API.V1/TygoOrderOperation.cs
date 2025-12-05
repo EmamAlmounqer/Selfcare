@@ -1428,7 +1428,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
                     // 5. Get UserSelectedPlan for RatePlan and scProductCode
                     UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
-                    string ratePlan = "prepaid"; // Tygo is always prepaid
+                    string ratePlan = "Prepaid"; // Tygo is always prepaid
                     string scProductCode = userSelectedPlan?.ProductCode ?? tygoOrder.PlanID ?? "1";
 
                     // Determine RatePlan from ProductCode (check if postpaid)
@@ -1436,7 +1436,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     List<string> postpaidProducts = postpaidProductsConfig.ToStringList();
                     if (postpaidProducts.Contains(scProductCode) && (scProductCode == "10" || scProductCode == "11"))
                     {
-                        ratePlan = "postpaid";
+                        ratePlan = "Postpaid";
                     }
 
                     // 6. Get CustomerEligibililty for additional details
