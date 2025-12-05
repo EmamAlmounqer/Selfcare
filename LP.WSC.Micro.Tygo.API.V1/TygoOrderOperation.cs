@@ -1491,6 +1491,13 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         casRequest.simPrice = 0;
                     }
 
+                    // Log CAS activation request for debugging
+                    string casRequestJson = JsonConvert.SerializeObject(casRequest, Formatting.Indented);
+                    string debugInfo = $"CAS Activation Request Details:\n" +
+                        $"Original Request - tygoOrderID: {request.tygoOrderID}, VirginOrderID: {request.VirginOrderID}, ICCID: {request.iccid}\n" +
+                        $"CAS Request Model:\n{casRequestJson}";
+                    LP.WSC.Core.Logs.Logs.Information(debugInfo, "CheckoutActivation", null);
+
                     // 8. Call CAS activation
                     CasActivationResponse casResponse = CASWrapper.CallCasActivation(casRequest);
 
