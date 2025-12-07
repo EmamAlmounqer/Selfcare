@@ -60,6 +60,16 @@ namespace LP.WSC.Micro.Family.V3
                         CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == MainRegId);
                         if (oCustomerAgeRange != null)
                         {
+                            // check if have pending family onboarding
+                            var bookedNumberIds = db.UserSelectedPlan.Where(x => x.RegId == MainRegId && x.BookedNumberId!=null).Select(x => x.BookedNumberId);
+                            if(bookedNumberIds!=null && bookedNumberIds.Count()>0 && db.Booked_Numbers.Any(x=> bookedNumberIds.Contains(x.ID) && (x.ReservationStatus==1 ||(x.ReservationStatus==3 && x.BookingStatus==0))))
+                            {
+                                Results.Response = (new ValidationMsg())[ResponseCode.HavePendingFamilyNumber].Result;
+                                return Results;
+
+                            }
+                            // check if have pending family onboarding
+
                             if (oCustomerAgeRange.SubRegId == MainRegId)
                             {
                                 //

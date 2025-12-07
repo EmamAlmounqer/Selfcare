@@ -2561,13 +2561,6 @@ namespace LP.WSC.Micro.Family
             {
                 string verficationCode = string.Empty;
 
-                // check if have pending family onboarding
-                CustomerAgeRange pendingFamily = db.CustomerAgeRange.FirstOrDefault(x => x.MainRegId == regId && (x.Booked_Numbers == null || (x.Booked_Numbers.ReservationStatus==3 && x.Booked_Numbers.BookingStatus==0) || x.Booked_Numbers.ReservationStatus == 1));
-                if (pendingFamily != null)
-                {
-                    Result.Response = (new ValidationMsg())[ResponseCode.HavePendingFamilyNumber].Result;
-                    return Result;
-                }
                 ResponseResult Response = new ResponseResult();
                 // if we have number is initial will not insert dummy
                 // if we have selected plan with null bookied number
