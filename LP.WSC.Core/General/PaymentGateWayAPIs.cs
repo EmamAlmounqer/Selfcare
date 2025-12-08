@@ -1833,7 +1833,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                 return null;
             }
         }
-        public void AddCRMTicketWhenPaymentFailed(string paymentErrorCode, string PhoneNo, string ContactPhone, string Email, string PaymentFailureTicketCategory, string PaymentFailureSubTicketCategory, string Summary)
+        public void AddCRMTicketWhenPaymentFailed(string paymentErrorCode, string PhoneNo, string ContactPhone, string Email, string PaymentFailureTicketCategory, string PaymentFailureSubTicketCategory, string Summary,string description)
         {
             var paymentErrorToAddCRMTicket = GetKeyValue("PaymentErrorToAddCRMTicket") ?? "";
             if (!string.IsNullOrEmpty(paymentErrorToAddCRMTicket))
@@ -1847,7 +1847,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                     {
                         PhoneNo = PhoneNo,
                         Summary = Summary,
-                        Description = Summary,
+                        Description = description,
                         Group_ID = "",
                         Priorty = "",
                         Status = "",

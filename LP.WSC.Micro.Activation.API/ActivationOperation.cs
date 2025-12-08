@@ -42,6 +42,8 @@ namespace LP.WSC.Micro.Activation.API
         private static string CRMSIMType = ConfigurationManager.AppSettings["CRMSIMType"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static List<string> postpaidproducts = ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
+        private string TicketCategory = System.Configuration.ConfigurationManager.AppSettings["PaymentFailureTicketCategory"];
+        private string SubTicketCategory = System.Configuration.ConfigurationManager.AppSettings["PaymentFailureSubTicketCategory"];
 
         public DataContract.Activations.booleanResult token(string Token, string CreationDate)
         {
@@ -1710,17 +1712,18 @@ namespace LP.WSC.Micro.Activation.API
                             if (servicePayment != null)
                             {
                                 string Summary = "MSISDN" + " " + ":" + " " + UserCommitNumber.BookedNumber + "," + "Email" + " " + ":" + " " + UserCommitNumber?.Email + "," + "PaymentAuthorizationCode" + " " + ":" + " " + servicePayment.PAYID;
+                                string desc = "Activation has failed, and the payment was not captured.";
                                 AddTicketResponse AddTicket = CRMWrapper.AddTicket(new AddTicketRequest()
                                 {
                                     PhoneNo = UserCommitNumber.BookedNumber,
                                     Summary = Summary,
-                                    Description = Summary,
+                                    Description = desc,
                                     Group_ID = "",
                                     Priorty = "",
                                     Status = "",
                                     TicketType = "",
-                                    TicketCategory = "161",//"Other",
-                                    SubTicketCategory = "384",// "Other",
+                                    TicketCategory = TicketCategory,//"Other",
+                                    SubTicketCategory = SubTicketCategory,// "Other",
                                     Attachment = "",
                                     ContactPhone = UserCommitNumber.BookedNumber,
                                     PendingFor = "",

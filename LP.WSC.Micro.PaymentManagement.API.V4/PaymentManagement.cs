@@ -463,8 +463,8 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                                 var Msg = (new Described<ResponseCode>(ErrorMappingResponseCode)).ToString();
                                 var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == regId).OrderByDescending(x => x.Id).FirstOrDefault();
                                 string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {Processor_Response_Code})";
-
-                                paymentgateway.AddCRMTicketWhenPaymentFailed(Processor_Response_Code, contactNumberForCRMTicket, number.BookedNumber, customerAgeRange.Booked_Numbers.Email, TicketCategory, SubTicketCategory, Summary);
+                                string description = "Failed to authorize the payment details of the customer.";
+                                paymentgateway.AddCRMTicketWhenPaymentFailed(Processor_Response_Code, contactNumberForCRMTicket, number.BookedNumber, customerAgeRange.Booked_Numbers.Email, TicketCategory, SubTicketCategory, Summary, description);
 
                             }
                         }
@@ -1584,8 +1584,8 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                                 var Msg = (new Described<ResponseCode>(ErrorMappingResponseCode)).ToString();
                                 var customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == regId).OrderByDescending(x => x.Id).FirstOrDefault();
                                 string Summary = $"Email: {customerAgeRange.Booked_Numbers.Email} , MSISDN: {customerAgeRange.Booked_Numbers.BookedNumber} , reason: {Msg}(errorcode: {Processor_Response_Code})";
-
-                                paymentgateway.AddCRMTicketWhenPaymentFailed(Processor_Response_Code, contactNumberForCRMTicket, number.BookedNumber, customerAgeRange.Booked_Numbers.Email, TicketCategory, SubTicketCategory, Summary);
+                                string description = "Failed to authorize the payment details of the customer.";
+                                paymentgateway.AddCRMTicketWhenPaymentFailed(Processor_Response_Code, contactNumberForCRMTicket, number.BookedNumber, customerAgeRange.Booked_Numbers.Email, TicketCategory, SubTicketCategory, Summary, description);
                             }
                         }
                         else

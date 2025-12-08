@@ -1202,7 +1202,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         var contactInfo = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == regId);
                         var Msg = (new Described<ResponseCode>(responseCode)).ToString();
                         string Summary = $"Email: {number.Email} , MSISDN: {servicePayment.MSISDN} , reason: {Msg}(errorcode: {paymentresponse.Processor_Response_Code})";
-                        paymentgateway.AddCRMTicketWhenPaymentFailed(paymentresponse.Processor_Response_Code, contactNumberForCRMTicket, contactInfo.ContactNumber, number.Email, TicketCategory, SubTicketCategory, Summary);
+                        string description = "Failed to authorize the payment details of the customer.";
+                        paymentgateway.AddCRMTicketWhenPaymentFailed(paymentresponse.Processor_Response_Code, contactNumberForCRMTicket, contactInfo.ContactNumber, number.Email, TicketCategory, SubTicketCategory, Summary, description);
                     }
                     else
                     {
@@ -1668,7 +1669,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                            var contactInfo = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == regId);
                             var Msg = (new Described<ResponseCode>(responseCode)).ToString();
                             string Summary = $"Email: {number.Email} , MSISDN: {servicePayment.MSISDN} , reason: {Msg}(errorcode: {Response_Code})";
-                        paymentgateway.AddCRMTicketWhenPaymentFailed(Response_Code.ToString(), contactNumberForCRMTicket, contactInfo.ContactNumber, number.Email, TicketCategory, SubTicketCategory, Summary);
+                        string description = "Failed to authorize the payment details of the customer.";
+                        paymentgateway.AddCRMTicketWhenPaymentFailed(Response_Code.ToString(), contactNumberForCRMTicket, contactInfo.ContactNumber, number.Email, TicketCategory, SubTicketCategory, Summary, description);
 
                         
                     }
@@ -1855,7 +1857,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                                 var contactInfo=db.CustomerContactInfo.FirstOrDefault(x => x.RegId == regId);
                                 var Msg = (new Described<ResponseCode>(errorMappingResponseCode)).ToString();
                                 string Summary = $"Email: {bookednumber.Email} , MSISDN: {servicePayment.MSISDN} , reason: {Msg} (errorcode: {Response.Processor_Response_Code})";
-                                paymentGateWayAPIs.AddCRMTicketWhenPaymentFailed(Response.Processor_Response_Code, contactNumberForCRMTicket, contactInfo.ContactNumber, bookednumber.Email, TicketCategory, SubTicketCategory, Summary);
+                                string description = "Failed to authorize the payment details of the customer.";
+                                paymentGateWayAPIs.AddCRMTicketWhenPaymentFailed(Response.Processor_Response_Code, contactNumberForCRMTicket, contactInfo.ContactNumber, bookednumber.Email, TicketCategory, SubTicketCategory, Summary, description);
 
                             }
 
@@ -1898,7 +1901,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                                 var contactInfo = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == regId);
                                 var Msg = (new Described<ResponseCode>(errorMappingResponseCode)).ToString();
                                 string Summary = $"Email: {bookednumber.Email} , MSISDN: {servicePayment.MSISDN} , reason: {Msg} (errorcode: {Response.Processor_Response_Code})";
-                                paymentGateWayAPIs.AddCRMTicketWhenPaymentFailed(Response.Processor_Response_Code, contactNumberForCRMTicket, contactInfo.ContactNumber, bookednumber.Email, TicketCategory, SubTicketCategory, Summary);
+                                string description = "Failed to authorize the payment details of the customer.";
+                                paymentGateWayAPIs.AddCRMTicketWhenPaymentFailed(Response.Processor_Response_Code, contactNumberForCRMTicket, contactInfo.ContactNumber, bookednumber.Email, TicketCategory, SubTicketCategory, Summary, description);
 
                             }
                             return false;

@@ -25,6 +25,8 @@ namespace RetryChargePaymentServices
 
         private static string NotificationBrandFriendi = ConfigurationManager.AppSettings["NotificationBrandFriendi"] ?? "friendi";
         private static string NotificationBrandVirgin = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+        private string TicketCategory = System.Configuration.ConfigurationManager.AppSettings["PaymentFailureTicketCategory"];
+        private string SubTicketCategory = System.Configuration.ConfigurationManager.AppSettings["PaymentFailureSubTicketCategory"];
 
         private Timer timer;
         public Service1()
@@ -291,17 +293,18 @@ namespace RetryChargePaymentServices
                                         var Brand = 2;// for VM 
 
                                         string Summary = "MSISDN" + " " + ":" + " " + ContactPhone + "," + "Email" + " " + ":" + " " + email + "," + "PaymentAuthorizationCode" + " " + ":" + " " + item.PAYID;
+                                        string description = "Payment Capture has failed after successful payment authorisation and activation. Currently, outgoing network services are blocked kindly contact technical and the customer for assistance.";
                                         AddTicketResponse AddTicket = CRMWrapper.AddTicket(new AddTicketRequest()
                                         {
                                             PhoneNo = ContactPhone,
                                             Summary = Summary,
-                                            Description = Summary,
+                                            Description = description,
                                             Group_ID = "",
                                             Priorty = "",
                                             Status = "",
                                             TicketType = "",
-                                            TicketCategory = "11",//"End service",
-                                            SubTicketCategory = "28",// "Final prepaid Deactivation",
+                                            TicketCategory = TicketCategory,
+                                            SubTicketCategory = SubTicketCategory,
                                             Attachment = "",
                                             ContactPhone = ContactPhone,
                                             PendingFor = "",
