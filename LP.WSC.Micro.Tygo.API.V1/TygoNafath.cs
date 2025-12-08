@@ -34,6 +34,11 @@ namespace LP.WSC.Micro.Tygo.API.V1
             transID = statusResponse.transId;
             status = statusResponse.status;
 
+            if(statusResponse.status == null)
+            {
+                return false;
+            }
+
             return true;
         }
 

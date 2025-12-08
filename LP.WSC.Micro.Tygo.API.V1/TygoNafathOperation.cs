@@ -60,8 +60,11 @@ namespace LP.WSC.Micro.Tygo.API.V1
             else
             {
                 response.transId = transId;
-                response.status = status;
-                response.Response = (new ValidationMsg())[ResponseCode.Failed].Result;
+                if(status == null) 
+                {
+                    response.status = "INVALID";
+                }                
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             }
 
             return response;
