@@ -1711,8 +1711,10 @@ namespace LP.WSC.Micro.Activation.API
                             var servicePayment = db.ServicePayment.Where(x => x.RegId == regId).OrderByDescending(x => x.ID).FirstOrDefault(pt => pt.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || pt.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard);
                             if (servicePayment != null)
                             {
-                                string Summary = "MSISDN" + " " + ":" + " " + UserCommitNumber.BookedNumber + "," + "Email" + " " + ":" + " " + UserCommitNumber?.Email + "," + "PaymentAuthorizationCode" + " " + ":" + " " + servicePayment.PAYID;
+                                var contactInfo = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == regId);
+                                string Summary = $"MSISDN: {UserCommitNumber.BookedNumber}, Email: {UserCommitNumber?.Email}, PaymentAuthorizationCode:{servicePayment.PAYID}, ContactNumber: {contactInfo.ContactNumber}";
                                 string desc = "Activation has failed, and the payment was not captured.";
+                                
                                 AddTicketResponse AddTicket = CRMWrapper.AddTicket(new AddTicketRequest()
                                 {
                                     PhoneNo = UserCommitNumber.BookedNumber,
@@ -1725,7 +1727,7 @@ namespace LP.WSC.Micro.Activation.API
                                     TicketCategory = TicketCategory,//"Other",
                                     SubTicketCategory = SubTicketCategory,// "Other",
                                     Attachment = "",
-                                    ContactPhone = UserCommitNumber.BookedNumber,
+                                    ContactPhone = contactInfo.ContactNumber,
                                     PendingFor = "",
                                     Source = "",
                                     numberLimit = "",

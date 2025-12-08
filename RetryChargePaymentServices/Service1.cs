@@ -288,11 +288,12 @@ namespace RetryChargePaymentServices
                                     {
                                         string email = BookedNumber?.Email;
                                         string ContactPhone = item.MSISDN;
+                                        var contactInfo = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == item.RegId);
                                         BookedNumber.ServicePaymentId = item.ID;
                                         db.SaveChanges();
                                         var Brand = 2;// for VM 
 
-                                        string Summary = "MSISDN" + " " + ":" + " " + ContactPhone + "," + "Email" + " " + ":" + " " + email + "," + "PaymentAuthorizationCode" + " " + ":" + " " + item.PAYID;
+                                        string Summary = $"MSISDN: {ContactPhone} , Email: {email} , PaymentAuthorizationCode:{item.PAYID} , ContactNumber: {contactInfo.ContactNumber}";
                                         string description = "Payment Capture has failed after successful payment authorisation and activation. Currently, outgoing network services are blocked kindly contact technical and the customer for assistance.";
                                         AddTicketResponse AddTicket = CRMWrapper.AddTicket(new AddTicketRequest()
                                         {
@@ -306,7 +307,7 @@ namespace RetryChargePaymentServices
                                             TicketCategory = TicketCategory,
                                             SubTicketCategory = SubTicketCategory,
                                             Attachment = "",
-                                            ContactPhone = ContactPhone,
+                                            ContactPhone = contactInfo.ContactNumber,
                                             PendingFor = "",
                                             Source = "",
                                             numberLimit = "",
