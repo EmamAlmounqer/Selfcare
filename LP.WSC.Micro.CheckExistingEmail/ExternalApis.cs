@@ -4204,13 +4204,16 @@ namespace LP.WSC.Micro.ExternalApis
                                 parameterList.Add(new EventParam() { Name = "TopUpType", Value = "ONE-OFF" });
 
                                 string NobillAccountNo = String.Empty;
+                                string Email = "";
                                 if (FatherNumber != null)
                                 {
                                     NobillAccountNo = CommonUtilites.GetNobillAccountNumber(FatherNumber.BookedNumber, out subscriptionType);
+                                    Email = FatherNumber.Registration.Email;
                                 }
                                 else if (childNumber != null)
                                 {
                                     NobillAccountNo = CommonUtilites.GetNobillAccountNumber(childNumber.BookedNumber, out subscriptionType);
+                                    Email = childNumber.Registration.Email;
                                 }
                                 if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                                 {
@@ -4224,7 +4227,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     }
 
                                 }
-                                notification.CallNotification("AccountBalance/RechargeOnlinePayment", bookednumber.Registration.Email, new PostEventData() { EventParam = parameterList }, "FAMILY_ALLOWANCE", subscriptionType).GetAwaiter().GetResult();
+                                notification.CallNotification("AccountBalance/RechargeOnlinePayment", Email, new PostEventData() { EventParam = parameterList }, "FAMILY_ALLOWANCE", subscriptionType).GetAwaiter().GetResult();
                             }
                             else
                             {

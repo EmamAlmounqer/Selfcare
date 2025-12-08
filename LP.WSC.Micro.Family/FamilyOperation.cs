@@ -51,6 +51,7 @@ namespace LP.WSC.Micro.Family
         private static bool AllowedTestOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedTestOTP"]);
         private static string _customerTagName = ConfigurationManager.AppSettings["CustomerTagName"];
         private static bool IsKSA = bool.Parse(ConfigurationManager.AppSettings["IsKSA"] ?? "false");
+        private static bool IsForAuthPayment = bool.Parse(ConfigurationManager.AppSettings["IsForAuthPayment"] ?? "false");
 
         public CommitResult commitReservation(List<string> bookingCode)
         {
@@ -1852,12 +1853,22 @@ namespace LP.WSC.Micro.Family
                     if (PendingCustomer != null)
                     {
                         //// checking if there is paid number or paid plan, we should not clear anything
-                        if (PendingCustomer.BookedNumberId != null && (PendingCustomer.Booked_Numbers.ReservationStatus == 3 && PendingCustomer.Booked_Numbers.BookingStatus==1))
+                        if (PendingCustomer.BookedNumberId != null  && ((IsForAuthPayment && PendingCustomer.Booked_Numbers.ReservationStatus == 3 && PendingCustomer.Booked_Numbers.BookingStatus == 1) 
+                            || (!IsForAuthPayment && (PendingCustomer.Booked_Numbers.ServicePaymentId != null || PendingCustomer.Booked_Numbers.ReservationStatus == 3))))
                         {
                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Results;
                         }
                         if (PendingCustomer.BookedNumberId != null)
+                        {
+                            var customerPlan = db.UserSelectedPlan.Where(x => x.BookedNumberId == PendingCustomer.BookedNumberId && x.ServicePaymentId != null).FirstOrDefault();
+                            if (!IsForAuthPayment && customerPlan != null)
+                            {
+                                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Results;
+                            }
+                        }
+                        if (PendingCustomer.BookedNumberId != null && (IsForAuthPayment || PendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit))
                         {
                             //delete the number 
                             //Booked_Numbers numberdetails = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.initial);
@@ -1873,7 +1884,7 @@ namespace LP.WSC.Micro.Family
                         int? bookednumberid = PendingCustomer.BookedNumberId;
                         if (PendingCustomer.SubRegId == MainRegId)
                         {
-                            UserSelectedPlan oPlanDetails = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == PendingCustomer.MainRegId && (x.ServicePaymentId == null || x.ServicePayment.ServiceId== (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard || x.ServicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment));
+                            UserSelectedPlan oPlanDetails = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == PendingCustomer.MainRegId && (x.ServicePaymentId == null || x.ServicePayment.IsServiceDelivered == false || x.ServicePayment.ServiceId== (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard || x.ServicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment));
                             if (oPlanDetails != null && oPlanDetails.BookedNumberId == null)
                             {
                                 db.UserSelectedPlan.Remove(oPlanDetails);
@@ -1916,7 +1927,7 @@ namespace LP.WSC.Micro.Family
                             }
                             else
                             {
-                                if (PendingCustomer.BookedNumberId != null)
+                                if (PendingCustomer.BookedNumberId != null && (IsForAuthPayment || PendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit))
                                 {
                                     if (oPlanDetails != null)
                                         db.UserSelectedPlan.Remove(oPlanDetails);
@@ -1987,7 +1998,7 @@ namespace LP.WSC.Micro.Family
                         }
                         else
                         {
-                            UserSelectedPlan oPlanDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == PendingCustomer.SubRegId && (x.ServicePaymentId == null || x.ServicePayment.IsServiceDelivered == false));
+                            UserSelectedPlan oPlanDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == PendingCustomer.SubRegId && (x.ServicePaymentId == null || x.ServicePayment.IsServiceDelivered == false || x.ServicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard || x.ServicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment));
                             if (oPlanDetails != null)
                             {
                                 db.UserSelectedPlan.Remove(oPlanDetails);
@@ -2042,7 +2053,7 @@ namespace LP.WSC.Micro.Family
                                 PendingCustomer.Registration.Email = "";
                                 db.CustomerAgeRange.Remove(PendingCustomer);
                             }
-                            if (PendingCustomer.BookedNumberId != null)
+                            if (PendingCustomer.BookedNumberId != null && (IsForAuthPayment || PendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit))
                             {
                                 ESimDetails esimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingCustomer.SubRegId && x.IsValid == true && x.BookedNumberID == PendingCustomer.BookedNumberId);
                                 if (esimDetails != null)
