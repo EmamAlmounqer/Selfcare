@@ -1473,21 +1473,25 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         simPrice = 0                           
                     };
 
+                    // Use TotalAmount from TygoOrder which includes discounted price with VAT
+                    decimal orderTotalAmount = tygoOrder.TotalAmount ?? 0;
+
                     // Map payment details if ServicePayment exists
                     if (tygoOrder.ServicePayment != null)
                     {
                         casRequest.PaymentMethod = 5; //online payment
                         casRequest.ReceiptNumber = tygoOrder.ServicePayment.PaymentTransactionId + "" ?? string.Empty;
-                        casRequest.AdvancedPaymentAmount = tygoOrder.ServicePayment.Amount ?? 0;
-                        casRequest.PricePlanDeposit = tygoOrder.ServicePayment.Amount ?? 0;
+                        // Use TotalAmount from TygoOrder (discounted price with VAT) instead of ServicePayment.Amount
+                        casRequest.AdvancedPaymentAmount = orderTotalAmount;
+                        casRequest.PricePlanDeposit = orderTotalAmount;
                         casRequest.simPrice = 0; // eSIM has no SIM price
                     }
                     else
                     {
                         casRequest.PaymentMethod = 0;
                         casRequest.ReceiptNumber = string.Empty;
-                        casRequest.AdvancedPaymentAmount = 0;
-                        casRequest.PricePlanDeposit = 0;
+                        casRequest.AdvancedPaymentAmount = orderTotalAmount;
+                        casRequest.PricePlanDeposit = orderTotalAmount;
                         casRequest.simPrice = 0;
                     }
 
@@ -1666,19 +1670,30 @@ namespace LP.WSC.Micro.Tygo.API.V1
         private List<TygoFee> CalculateOrderFees(LP.WSC.Core.POPlanServices.PredefinedPlan planDetails, int vanityLevelId, WSCEntities db)
         {
             var fees = new List<TygoFee>();
-            // Get VAT percentage from web.config (should be set to 0.15 for 15% VAT)
-            // Note: ConfigurationManager is already imported at the top of the file
-            decimal vatPercent = Convert.ToDecimal(ConfigurationManager.AppSettings["VATPercent"]);
+            // VAT percentage read from web.config (value is percentage, e.g., 15 for 15%)
+            // Default to 15% if not configured
+            string vatPercentConfig = ConfigurationManager.AppSettings["VATPercent"];
+            decimal vatPercent = !string.IsNullOrEmpty(vatPercentConfig)
+                ? Convert.ToDecimal(vatPercentConfig) / 100m
+                : 0.15m; // Default to 15% if not configured
 
-            // Plan Fee - Use NetCostVATExc (excluding VAT) as the base amount from PO service
-            decimal planFeeExcVat = (decimal)planDetails.PlanPrice.NetCostVATExc;
+            // Plan Fee calculation: (PriceWithoutVAT - DiscountAmount) + VAT%
+            // Formula: TotalPlanPrice = (PriceWithoutVAT - DiscountAmount) + VAT%
+            // Which equals: (TotalCostVATExc - DiscountAmount) * (1 + vatPercent)
+            decimal priceWithoutVAT = (decimal)planDetails.PlanPrice.TotalCostVATExc;
+            decimal discountAmount = (decimal)planDetails.PlanPrice.DiscountAmount;
+            decimal planPriceAfterDiscount = priceWithoutVAT - discountAmount;
+
+            // Calculate VAT on discounted price
+            decimal planVATAmount = Math.Round(planPriceAfterDiscount * vatPercent, 2);
+            decimal planFeeWithVAT = planPriceAfterDiscount + planVATAmount;
 
             fees.Add(new TygoFee
             {
                 Id = 1,
                 Name = "رسوم الباقة",
                 NameEn = "Plan Fee",
-                Value = planFeeExcVat
+                Value = planPriceAfterDiscount // Plan fee excluding VAT
             });
 
             // Number Fee (based on vanity level)
@@ -1708,22 +1723,24 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 Value = 0 // eSIM has no delivery fee
             });
 
-            // Calculate subtotal (VAT exclusive amounts)
-            decimal subtotal = planFeeExcVat + numberFee;
+            // Calculate subtotal (VAT exclusive amounts: plan after discount + number fee)
+            decimal subtotal = planPriceAfterDiscount + numberFee;
 
-            // Calculate VAT Amount using percentage from web.config
-            decimal vatAmount = Math.Round(subtotal * vatPercent, 2);
-            
+            // Calculate VAT Amount: VAT on plan (already calculated) + VAT on number fee
+            decimal numberVATAmount = Math.Round(numberFee * vatPercent, 2);
+            decimal totalVATAmount = planVATAmount + numberVATAmount;
+
             fees.Add(new TygoFee
             {
                 Id = 4,
                 Name = "ضريبة القيمة المضافة",
                 NameEn = "VAT",
-                Value = vatAmount
+                Value = totalVATAmount
             });
 
-            // Calculate Total Amount (subtotal + VAT)
-            decimal totalAmount = subtotal + vatAmount;
+            // Calculate Total Amount: (Plan after discount + Number fee) + VAT
+            // This equals: (PriceWithoutVAT - DiscountAmount + NumberFee) + VAT%
+            decimal totalAmount = subtotal + totalVATAmount;
 
             fees.Add(new TygoFee
             {

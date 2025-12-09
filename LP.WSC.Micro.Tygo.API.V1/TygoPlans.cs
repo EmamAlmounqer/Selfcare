@@ -14,8 +14,9 @@ namespace LP.WSC.Micro.Tygo.API.V1
     public class TygoPlans
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
-        private string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");
-        private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
+        private string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");        
+        // VAT percentage read from web.config (value is percentage, e.g., 15 for 15%)
+        private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]) / 100m;
         private List<int> _excludedCodesFromVAT = System.Configuration.ConfigurationManager.AppSettings["ExcludedCodesFromVAT"].ToIntegerList();
 
 
@@ -67,7 +68,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 ServiceRequest serviceRequest = new ServiceRequest 
                 { 
                     ProductCode = productCode,
-                    ChannelID = 1 // Channel -> Web
+                    ChannelID = 5 // Channel -> Tygo
                 };
 
                 PredefinedPlanService = client.GetPredefinedPlans(serviceRequest, out resultCode);
@@ -126,6 +127,20 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         });
                     }
 
+                    // Calculate prices using formula: (PriceWithoutVAT - DiscountAmount) + VAT%
+                    // PriceWithoutVAT = TotalCostVATExc
+                    decimal priceWithoutVAT = (decimal)service.PlanPrice.TotalCostVATExc;
+                    decimal discountAmount = (decimal)service.PlanPrice.DiscountAmount;
+                    decimal priceAfterDiscount = priceWithoutVAT - discountAmount;
+                    decimal vatAmount = Math.Round(priceAfterDiscount * _vATPercent, 2);
+                    decimal totalPriceWithVAT = priceAfterDiscount + vatAmount;
+
+                    // Calculate monthly prices
+                    int commitmentPeriod = service.PlanPrice.CommitmentPeriod > 0 ? service.PlanPrice.CommitmentPeriod : 1;
+                    decimal monthlyPriceAfterDiscount = priceAfterDiscount / commitmentPeriod;
+                    decimal monthlyVATAmount = Math.Round(monthlyPriceAfterDiscount * _vATPercent, 2);
+                    decimal monthlyPriceWithVAT = monthlyPriceAfterDiscount + monthlyVATAmount;
+
                     // Create the bundle response with simplified pricing
                     getPreDefinedBundlesResponse.PreDefinedBundle.Add(new TygoPreDefinedBundle()
                     {
@@ -136,22 +151,22 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         DiscountedPrice = service.PlanPrice.NetCost,
                         DiscountPercentage = service.PlanPrice.DiscountPercent,
                         DiscountValue = service.PlanPrice.PromotionDiscountAmount,
-                        DiscountedPriceVATExc = service.PlanPrice.NetCostVATExc,
-                        OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
-                        VATPercentage = (decimal)(_vATPercent * 100), // Use VAT from web.config
+                        DiscountedPriceVATExc = priceAfterDiscount, // Price after discount, excluding VAT
+                        OriginalPriceVATExc = priceWithoutVAT,
+                        VATPercentage = (decimal)(_vATPercent * 100), // VAT percentage from config
                         Plan = plans,
                         Promotions = new List<TygoPackagePromotion>(), // Simplified - no promotions
                         PaymentFrequency = "Monthly",
                         PlanCode = service.PredefinedPlanNameEn,
                         MonthlyNetCost = service.PlanPrice.MonthlyNetCost,
-                        MonthlyDiscountedPrice = service.PlanPrice.NetCost / (service.PlanPrice.CommitmentPeriod > 0 ? service.PlanPrice.CommitmentPeriod : 1),
+                        MonthlyDiscountedPrice = monthlyPriceAfterDiscount,
                         simType = "both", // Simplified - support both SIM types
-                        // Calculate VAT-inclusive prices using VAT percentage from web.config
-                        MonthlyDiscountedPriceVATIncl = service.PlanPrice.NetCostVATExc * (1 + _vATPercent),
-                        DiscountedPriceVATIncl = service.PlanPrice.NetCostVATExc * (1 + _vATPercent),
-                        PlanCardDiscountedPrice = service.PlanPrice.NetCostVATExc * (1 + _vATPercent),
-                        PlanCardPrice = (service.PlanPrice.TotalCostVATExc - service.PlanPrice.DiscountAmount) * (1 + _vATPercent),
-                        OriginalPriceVATIncl = (service.PlanPrice.TotalCostVATExc - service.PlanPrice.DiscountAmount) * (1 + _vATPercent)
+                        // Calculate VAT-inclusive prices using formula: (PriceWithoutVAT - DiscountAmount) + VAT%
+                        MonthlyDiscountedPriceVATIncl = monthlyPriceWithVAT,
+                        DiscountedPriceVATIncl = totalPriceWithVAT,
+                        PlanCardDiscountedPrice = totalPriceWithVAT,
+                        PlanCardPrice = totalPriceWithVAT,
+                        OriginalPriceVATIncl = (priceWithoutVAT - discountAmount) * (1 + _vATPercent)
                     });
                 }
             }
