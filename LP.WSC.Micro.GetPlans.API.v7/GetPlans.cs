@@ -250,7 +250,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                     ResultCode ResultCode;
                     Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
-                    var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, int.Parse(NumberDetails.ProductCode), out ResultCode);
+                    int productCodeForCountriesWithOperator = string.IsNullOrWhiteSpace(MSISDN) ? productCodes : int.Parse(NumberDetails.ProductCode);
+                    var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, productCodeForCountriesWithOperator, out ResultCode);
                     var ProdcutCodes = client.GetProductsByCategory(FriendiCommitment);
                     if (filter != null)
                     {
