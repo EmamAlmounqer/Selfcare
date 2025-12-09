@@ -143,6 +143,10 @@ namespace LP.WSC.Micro.QuickTopUp.API
             paymentRequest.UserIp = userIp;
             paymentRequest.UID = uid;
             paymentRequest.Channel = !string.IsNullOrEmpty(brand) && brand.ToLower() == "friendi" && ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID.ToLower();
+            if (brand.ToLower() == "friendi-web")
+            {
+                paymentRequest.Channel = brand.ToLower();
+            }
             paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
             paymentRequest.IsOnlinePayment = true;
             paymentRequest.Benefited_UID = uid;

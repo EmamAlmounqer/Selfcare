@@ -195,6 +195,11 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             paymentRequest.UserIp = userIp;
                             paymentRequest.UID = MainUaid;
                             paymentRequest.Channel = ChannelID;
+                            string brand = HttpClientContext.Get("Virgin-Brand");
+                            if (brand.ToLower() == "friendi-web")
+                            {
+                                paymentRequest.Channel = brand.ToLower();
+                            }
                             paymentRequest.PaymentMethodID = eMethodID.RECURRING;
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                             if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
