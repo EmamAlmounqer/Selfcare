@@ -338,6 +338,7 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="MNPDetailsID" Type="int" />
           <Property Name="RetryActivationCount" Type="int" />
           <Property Name="IsTygoReg" Type="bit" />
+          <Property Name="LANG" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -1522,6 +1523,11 @@ warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not ha
           <Property Name="Adjustment Type" Type="nvarchar" MaxLength="250" />
           <Property Name="Process" Type="nvarchar" MaxLength="250" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'VMWSC.dbo.NobillReservationExport' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="NobillReservationExport">
+          <Property Name="MSISDN" Type="varchar" MaxLength="50" />
+        </EntityType>-->
         <EntityType Name="NotificationChannels">
           <Key>
             <PropertyRef Name="ID" />
@@ -1665,6 +1671,12 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="OperationTypeDelivery">
+          <Property Name="id" Type="int" />
+          <Property Name="Operation" Type="varchar" MaxLength="50" />
+        </EntityType>-->
         <EntityType Name="OTP">
           <Key>
             <PropertyRef Name="Id" />
@@ -2193,15 +2205,15 @@ warning 6002: The table/view 'VMWSC.dbo.Province_BackUp' does not have a primary
           <Property Name="ValidUntil" Type="datetime" />
           <Property Name="IsDissmissed" Type="bit" />
           <Property Name="StatusId" Type="int" />
-          <Property Name="Title" Type="nvarchar" MaxLength="100" />
-          <Property Name="SubTitle" Type="nvarchar" MaxLength="250" />
+          <Property Name="Title" Type="nvarchar(max)" />
+          <Property Name="SubTitle" Type="nvarchar(max)" />
           <Property Name="OtherText" Type="nvarchar" MaxLength="250" />
           <Property Name="IsDissmissable" Type="bit" />
           <Property Name="IconDowloadLink" Type="nvarchar" MaxLength="250" />
           <Property Name="Type" Type="nvarchar" MaxLength="50" />
           <Property Name="Priority" Type="int" />
-          <Property Name="Title_AR" Type="nvarchar" MaxLength="100" />
-          <Property Name="SubTitle_AR" Type="nvarchar" MaxLength="250" />
+          <Property Name="Title_AR" Type="nvarchar(max)" />
+          <Property Name="SubTitle_AR" Type="nvarchar(max)" />
           <Property Name="OtherText_AR" Type="nvarchar" MaxLength="250" />
         </EntityType>
         <EntityType Name="RegistrationLoginProvider">
@@ -6121,6 +6133,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <NavigationProperty Name="ShipmentDetails" Relationship="Self.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
           <NavigationProperty Name="Threshold" Relationship="Self.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
           <NavigationProperty Name="TygoOrders" Relationship="Self.FK_TygoOrders_BookedNumbers" FromRole="Booked_Numbers" ToRole="TygoOrders" />
+          <Property Name="LANG" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -8016,15 +8029,15 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="ValidUntil" Type="DateTime" Precision="3" />
           <Property Name="IsDissmissed" Type="Boolean" />
           <Property Name="StatusId" Type="Int32" />
-          <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="SubTitle" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Title" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="SubTitle" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="OtherText" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="IsDissmissable" Type="Boolean" />
           <Property Name="IconDowloadLink" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Priority" Type="Int32" />
-          <Property Name="Title_AR" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="SubTitle_AR" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Title_AR" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="SubTitle_AR" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="OtherText_AR" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="HomeScreenNotificationButton" Relationship="Self.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="RegistrationHomeScreenNotification" ToRole="HomeScreenNotificationButton" />
           <NavigationProperty Name="Registration" Relationship="Self.FK_RegistrationHomeScreenNotification_Registration" FromRole="RegistrationHomeScreenNotification" ToRole="Registration" />
@@ -11926,6 +11939,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySetMapping Name="Booked_Numbers">
             <EntityTypeMapping TypeName="VMWSCModel.Booked_Numbers">
               <MappingFragment StoreEntitySet="Booked_Numbers">
+                <ScalarProperty Name="LANG" ColumnName="LANG" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="BookedNumber" ColumnName="BookedNumber" />

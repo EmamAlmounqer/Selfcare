@@ -86,6 +86,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> MNPDetailsID { get; set; }
         public Nullable<int> RetryActivationCount { get; set; }
         public Nullable<bool> IsTygoReg { get; set; }
+        public string LANG { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }

@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="cda0bdf2c42e435ba01e6b9ad434ca63" Name="Diagram1">
+      <Diagram DiagramId="cda0bdf2c42e435ba01e6b9ad434ca63" Name="Diagram1" ZoomLevel="34">
         <EntityTypeShape EntityType="VMWSCModel.AbsherCategory" Width="1.5" PointX="17.75" PointY="13.5" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.AbsherDetails" Width="1.5" PointX="20" PointY="13" IsExpanded="true" />
         <EntityTypeShape EntityType="VMWSCModel.Access" Width="1.5" PointX="6" PointY="78.125" IsExpanded="true" />
