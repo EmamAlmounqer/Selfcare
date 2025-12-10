@@ -47,4 +47,27 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
         public string transId { set; get; }
     }
 
+    #region Standard Response Models
+
+    [Serializable]
+    [DataContract]
+    public class NafathLoginStandardResponse
+    {
+        [DataMember]
+        public string nafathTransactionId { get; set; }
+
+        [DataMember]
+        public string random { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CheckNafathRandomNumberStandardResponse
+    {
+        [DataMember]
+        public string status { get; set; }
+    }
+
+    #endregion
+
 }

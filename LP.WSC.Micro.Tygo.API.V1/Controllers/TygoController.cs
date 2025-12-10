@@ -41,7 +41,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             var param = new Dictionary<string, object> { { "pageNumber", pageNumber }, { "pageSize", pageSize }, { "vanityLevelIDs", vanityLevelIDs } };
 
             AvailableNumbersWithVanityLevelResponse returnParam = new AvailableNumbersWithVanityLevelResponse();
-            WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
@@ -56,28 +55,40 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.Unauthorized, faildresponse);
+                    var errorResponse = StandardApiResponse<AvailableNumbersStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.errorMessage = ex.Message;
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var errorResponse = StandardApiResponse<AvailableNumbersStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return Content(HttpStatusCode.OK, returnParam);
-
+                {
+                    var standardResponse = new List<AvailableNumbersStandardResponse>();
+                    if (returnParam.AvailableNumbers != null)
+                    {
+                        foreach (var num in returnParam.AvailableNumbers)
+                        {
+                            standardResponse.Add(new AvailableNumbersStandardResponse
+                            {
+                                number = num.MSISDN,
+                                vanity = new VanityStandardResponse { id = num.VanityLevel }
+                            });
+                        }
+                    }
+                    var successResponse = StandardApiResponse<AvailableNumbersStandardResponse>.Success(standardResponse);
+                    return Content(HttpStatusCode.OK, successResponse);
+                }
                 else
                 {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<AvailableNumbersStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
             }
@@ -107,7 +118,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
         
             ReserveNumberResponse returnParam = new ReserveNumberResponse();
-            WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
@@ -122,28 +132,49 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.Unauthorized, faildresponse);
+                    var errorResponse = StandardApiResponse<ReserveNumberStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.errorMessage = ex.Message;
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var errorResponse = StandardApiResponse<ReserveNumberStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return Content(HttpStatusCode.OK, returnParam);
+                {
+                    // Query database for BookingExpiryDate
+                    DateTime expiresAt = DateTime.Now;
+                    using (LP.WSC.DataAccess.WSCEntities db = new LP.WSC.DataAccess.WSCEntities())
+                    {
+                        var bookedNumber = db.Booked_Numbers
+                            .Where(x => x.NumberBookingCode == returnParam.BookingCode)
+                            .FirstOrDefault();
+                        
+                        if (bookedNumber != null && bookedNumber.BookingExpiryDate.HasValue)
+                        {
+                            expiresAt = bookedNumber.BookingExpiryDate.Value;
+                        }
+                    }
 
+                    var standardResponse = new ReserveNumberStandardResponse
+                    {
+                        identifier = MSISDN,
+                        reservationId = returnParam.BookingCode,
+                        source = "Tygo",
+                        expiresAt = expiresAt
+                    };
+                    var successResponse = StandardApiResponse<ReserveNumberStandardResponse>.Success(standardResponse);
+                    return Content(HttpStatusCode.OK, successResponse);
+                }
                 else
                 {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<ReserveNumberStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
             }
@@ -172,8 +203,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
            
 
-                      booleanResult returnParam = new booleanResult();
-            WebAPIResponse faildresponse;
+            booleanResult returnParam = new booleanResult();
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
@@ -188,28 +218,32 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.Unauthorized, faildresponse);
+                    var errorResponse = StandardApiResponse<UnreserveNumberStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.errorMessage = ex.Message;
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var errorResponse = StandardApiResponse<UnreserveNumberStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return Content(HttpStatusCode.OK, returnParam);
-
+                {
+                    var standardResponse = new UnreserveNumberStandardResponse
+                    {
+                        isSuccess = true
+                    };
+                    var successResponse = StandardApiResponse<UnreserveNumberStandardResponse>.Success(standardResponse);
+                    return Content(HttpStatusCode.OK, successResponse);
+                }
                 else
                 {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<UnreserveNumberStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
             }
@@ -237,7 +271,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
 
             booleanResult returnParam = new booleanResult();
-            WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
@@ -252,84 +285,37 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.Unauthorized, faildresponse);
+                    var errorResponse = StandardApiResponse<ExtendReservationStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.errorMessage = ex.Message;
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var errorResponse = StandardApiResponse<ExtendReservationStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return Content(HttpStatusCode.OK, returnParam);
-
+                {
+                    var standardResponse = new ExtendReservationStandardResponse
+                    {
+                        isSuccess = true
+                    };
+                    var successResponse = StandardApiResponse<ExtendReservationStandardResponse>.Success(standardResponse);
+                    return Content(HttpStatusCode.OK, successResponse);
+                }
                 else
                 {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<ExtendReservationStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
             }
         }
         #endregion
-
-        [HttpPost]
-        [Route("Register")]
-        public IHttpActionResult Register()
-        {
-            var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
-
-            booleanResult returnParam = new booleanResult();
-            WebAPIResponse faildresponse;
-            using (Audit audit = new Audit(param, () => returnParam))
-            {
-                try
-                {
-                    using (TygoRegistrationOperation opration = new TygoRegistrationOperation())
-                    {
-                        returnParam = opration.Register();
-                        outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "Tygo.Register");
-                    }
-                }
-                catch (FaultException ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.Unauthorized, faildresponse);
-                }
-                catch (Exception ex)
-                {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                }
-
-                if (returnParam.Response.Code == 8)
-                    return Content(HttpStatusCode.OK, returnParam);
-
-                else
-                {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
-                }
-
-            }
-        }
-
 
         #region Get Plans API Endpoint
 
@@ -351,7 +337,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "productCodes", productCodes } };
             GetTygoPreDefinedBundlesByProductCodeResponse getPreDefinedBundlesResponse = new GetTygoPreDefinedBundlesByProductCodeResponse();
-            WebAPIResponse faildresponse;
 
             using (Audit audit = new Audit(param, () => getPreDefinedBundlesResponse))
             {
@@ -369,18 +354,97 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     audit.NotifyError(ex.Message);
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     getPreDefinedBundlesResponse.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    return InternalServerError(ex);
+                    var errorResponse = StandardApiResponse<PlansStandardResponse>.ErrorFromReturnResponse(getPreDefinedBundlesResponse);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 if (getPreDefinedBundlesResponse.Response.Code == 8)
-                    return Ok(getPreDefinedBundlesResponse);
+                {
+                    var standardPlans = new List<PlansStandardResponse>();
+                    if (getPreDefinedBundlesResponse.PreDefinedBundles != null)
+                    {
+                        foreach (var productBundle in getPreDefinedBundlesResponse.PreDefinedBundles)
+                        {
+                            if (productBundle.PreDefinedBundle != null)
+                            {
+                                foreach (var bundle in productBundle.PreDefinedBundle)
+                                {
+                                    standardPlans.Add(MapToPlansStandardResponse(bundle));
+                                }
+                            }
+                        }
+                    }
+                    var successResponse = StandardApiResponse<PlansStandardResponse>.Success(standardPlans);
+                    return Content(HttpStatusCode.OK, successResponse);
+                }
                 else
                 {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = getPreDefinedBundlesResponse.Response.Code;
-                    faildresponse.ErrorMessage = getPreDefinedBundlesResponse.Response.ErrorMessage;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<PlansStandardResponse>.ErrorFromReturnResponse(getPreDefinedBundlesResponse);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
             }
+        }
+
+        private PlansStandardResponse MapToPlansStandardResponse(TygoPreDefinedBundle bundle)
+        {
+            var plan = bundle.Plan?.FirstOrDefault();
+            var dataPlan = bundle.Plan?.FirstOrDefault(p => p.Type?.ToLower() == "data");
+            var minutesPlan = bundle.Plan?.FirstOrDefault(p => p.Unit?.ToLower() == "minutes");
+            var smsPlan = bundle.Plan?.FirstOrDefault(p => p.Type?.ToLower() == "sms");
+
+            double localInternt = 0;
+            if (dataPlan != null)
+            {
+                localInternt = dataPlan.Value;
+                // Convert to GB if unit is MB
+                if (dataPlan.Unit?.ToLower() == "mb")
+                {
+                    localInternt = localInternt / 1024.0;
+                }
+            }
+
+            double minutesInSideProvider = minutesPlan?.Value ?? 0;
+            double smSForCurrentProvider = smsPlan?.Value ?? (minutesInSideProvider * 2);
+
+            int validityTimeInDays = plan?.Validity ?? 0;
+
+            return new PlansStandardResponse
+            {
+                id = bundle.ID,
+                name = bundle.Name ?? "",
+                planTypeId = 3,
+                simTypeId = 2,
+                contractTypeId = 1,
+                localInternt = localInternt,
+                simTypeName = "eSIM",
+                contractTypeName = "Prepaid",
+                socialMedia = 0,
+                price = bundle.OriginalPrice,
+                discountRate = bundle.DiscountPercentage.ToString(),
+                minutesInSideProvider = minutesInSideProvider,
+                minutesOutSideProvider = minutesInSideProvider,
+                validityTimeInDays = validityTimeInDays,
+                isAutoRenew = false,
+                isSupportFiveG = true,
+                isVisitor = false,
+                requiresPayment = true,
+                localCallsAfterFreeMinutes = 0,
+                dataAfterConsumingThePackage = 0,
+                smSForCurrentProvider = smSForCurrentProvider,
+                smSForOtherProvider = smSForCurrentProvider,
+                internationalCalls = 0,
+                internationalCallCountries = null,
+                numberOfMultipleSims = 0,
+                features = null,
+                multipleSims = new MultipleSimsStandardResponse { isApplicable = 0, count = 0 },
+                fairUsage = new FairUsageStandardResponse { isApplicable = 0, allowedUsageBeforeDowngrade = " ", speedAfterFairUsage = " " },
+                dataRoaming = new DataRoamingStandardResponse { isApplicable = 0, value = 0 },
+                dataRollover = new DataRolloverStandardResponse { isApplicable = 0, value = 0 },
+                socialNetworks = new List<SocialNetworkStandardResponse>
+                {
+                    new SocialNetworkStandardResponse { name = "snapchat", png = null, link = "https://www.snapchat.com/" },
+                    new SocialNetworkStandardResponse { name = "youtube", png = null, link = "https://youtube.com" }
+                }
+            };
         }
         #endregion
 
@@ -393,7 +457,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             var param = new Dictionary<string, object> { { "nafathTransactionId", nafathTransactionId } };
 
             CheckNafathRandomNumberResponse returnParam = new CheckNafathRandomNumberResponse();
-            WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
@@ -408,28 +471,32 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.Unauthorized, faildresponse);
+                    var errorResponse = StandardApiResponse<CheckNafathRandomNumberStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.errorMessage = ex.Message;
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var errorResponse = StandardApiResponse<CheckNafathRandomNumberStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return Content(HttpStatusCode.OK, returnParam);
-
+                {
+                    var standardResponse = new CheckNafathRandomNumberStandardResponse
+                    {
+                        status = returnParam.status ?? ""
+                    };
+                    var successResponse = StandardApiResponse<CheckNafathRandomNumberStandardResponse>.Success(standardResponse);
+                    return Content(HttpStatusCode.OK, successResponse);
+                }
                 else
                 {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<CheckNafathRandomNumberStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
             }

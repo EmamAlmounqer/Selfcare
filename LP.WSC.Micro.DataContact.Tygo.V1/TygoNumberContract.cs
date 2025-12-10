@@ -83,4 +83,60 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
         public string MSISDN { get; set; }
     }
 
+    #region Standard Response Models
+
+    [Serializable]
+    [DataContract]
+    public class AvailableNumbersStandardResponse
+    {
+        [DataMember]
+        public string number { get; set; }
+
+        [DataMember]
+        public VanityStandardResponse vanity { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class VanityStandardResponse
+    {
+        [DataMember]
+        public int id { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class ReserveNumberStandardResponse
+    {
+        [DataMember]
+        public string identifier { get; set; }
+
+        [DataMember]
+        public string reservationId { get; set; }
+
+        [DataMember]
+        public string source { get; set; }
+
+        [DataMember]
+        public DateTime expiresAt { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class UnreserveNumberStandardResponse
+    {
+        [DataMember]
+        public bool isSuccess { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class ExtendReservationStandardResponse
+    {
+        [DataMember]
+        public bool isSuccess { get; set; }
+    }
+
+    #endregion
+
 }

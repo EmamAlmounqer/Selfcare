@@ -699,29 +699,41 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
-                        // 5. Check OTP code matches stored value
-                        if (tygoOrder.OTP.Code != request.Code)
-                        {
-                            string errorDetails = $"Invalid OTP provided: " +
-                                $"request={request != null}, " +
-                                $"request.Code={request?.Code != null}, " +
-                                $"request.VirginOrderId={request?.VirginOrderId}";
-                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
-                            response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
-                            return response;
-                        }
+                        // 5. Check environment setting for testing mode
+                        string env = ConfigurationManager.AppSettings["env"]?.ToString() ?? "";
+                        bool isTestingMode = env.Equals("testing", StringComparison.OrdinalIgnoreCase);
 
-                        // 6. Check if OTP has expired
-                        if (DateTime.Now > tygoOrder.OTP.ExpiryDate)
+                        if (isTestingMode && request.Code == "123456")
                         {
-                            string errorDetails = $"OTP has expired: " +
-                                $"request={request != null}, " +
-                                $"request.Code={request?.Code != null}, " +
-                                $"request.VirginOrderId={request?.VirginOrderId}";
-                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
-                            response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
-                            response.Message = "The OTP has expired";
-                            return response;
+                            // Testing mode: Accept hardcoded OTP "123456" - bypass normal validation
+                            LP.WSC.Core.Logs.Logs.Information($"Testing mode enabled - OTP validation bypassed for VirginOrderId={request?.VirginOrderId}", "VerifyOrderOtp", null);
+                        }
+                        else
+                        {
+                            // Normal mode: Check OTP code matches stored value
+                            if (tygoOrder.OTP.Code != request.Code)
+                            {
+                                string errorDetails = $"Invalid OTP provided: " +
+                                    $"request={request != null}, " +
+                                    $"request.Code={request?.Code != null}, " +
+                                    $"request.VirginOrderId={request?.VirginOrderId}";
+                                LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
+                                response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                                return response;
+                            }
+
+                            // 6. Check if OTP has expired (only in normal mode)
+                            if (DateTime.Now > tygoOrder.OTP.ExpiryDate)
+                            {
+                                string errorDetails = $"OTP has expired: " +
+                                    $"request={request != null}, " +
+                                    $"request.Code={request?.Code != null}, " +
+                                    $"request.VirginOrderId={request?.VirginOrderId}";
+                                LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
+                                response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                                response.Message = "The OTP has expired";
+                                return response;
+                            }
                         }
 
                         // 7. Mark OTP as verified 
@@ -1508,7 +1520,14 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     // 9. Map CAS response to Tygo response format
                     bool isSuccess = casResponse.isSuccess ?? false;
                     response.isSucceeded = isSuccess;
-                    response.apiStatusCode = casResponse.responseCode == 0 ? 200 : casResponse.responseCode;
+                    if (casResponse.responseCode == 0 || casResponse.responseCode == null)
+                    {
+                        response.apiStatusCode = 200;
+                    }
+                    else
+                    {
+                        response.apiStatusCode = casResponse.responseCode;
+                    }
                     response.errorMessage = isSuccess ? string.Empty : casResponse.responseMessage;
 
                     response.returnData = new CheckoutActivationReturnData

@@ -30,19 +30,14 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "nationality_id_number", request.nationality_id_number }, { "service", request.service } };
             NafathLoginResponse returnParam = new NafathLoginResponse();
-            WebAPIResponse failedresponse;
 
             var iqamaOrSaudi = IdentifyIqamaOrSaudiId.IdentifyIdTypeFromIdNumber(request.nationality_id_number, "U"); //"U" means unknown, so user is neither Saudi national snor Iqama holder
 
             if (iqamaOrSaudi != "S" && iqamaOrSaudi != "I")
             {
                 returnParam.Response = (new ValidationMsg())[ResponseCode.CustomerNotSaudiOrIqmaHolder].Result;
-                failedresponse = new WebAPIResponse
-                {
-                    ErrorCode = returnParam.Response.Code,
-                    ErrorMessage = returnParam.Response.ErrorMessage,
-                };
-                return Content(HttpStatusCode.Unauthorized, failedresponse);
+                var errorResponse = StandardApiResponse<NafathLoginStandardResponse>.ErrorFromReturnResponse(returnParam);
+                return Content(HttpStatusCode.OK, errorResponse);
             }
 
             using (Audit audit = new Audit(param, () => returnParam))
@@ -59,28 +54,33 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    failedresponse = new WebAPIResponse();
-                    failedresponse.ErrorCode = returnParam.Response.Code;
-                    failedresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.Unauthorized, failedresponse);
+                    var errorResponse = StandardApiResponse<NafathLoginStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.errorMessage = ex.Message;
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var errorResponse = StandardApiResponse<NafathLoginStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return Content(HttpStatusCode.OK, returnParam);
-
+                {
+                    var standardResponse = new NafathLoginStandardResponse
+                    {
+                        nafathTransactionId = returnParam.transId,
+                        random = returnParam.random
+                    };
+                    var successResponse = StandardApiResponse<NafathLoginStandardResponse>.Success(standardResponse);
+                    return Content(HttpStatusCode.OK, successResponse);
+                }
                 else
                 {
-                    failedresponse = new WebAPIResponse();
-                    failedresponse.ErrorCode = returnParam.Response.Code;
-                    failedresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return Content(HttpStatusCode.InternalServerError, failedresponse);
+                    var errorResponse = StandardApiResponse<NafathLoginStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
             }
@@ -109,7 +109,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             };
 
             CheckoutActivationResponse returnParam = new CheckoutActivationResponse();
-            WebAPIResponse failedresponse;
 
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -125,44 +124,38 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    failedresponse = new WebAPIResponse();
-                    failedresponse.ErrorCode = returnParam.Response.Code;
-                    failedresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.InternalServerError, failedresponse);
+                    var errorResponse = StandardApiResponse<CheckoutActivationStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.errorMessage = ex.Message;
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var errorResponse = StandardApiResponse<CheckoutActivationStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
-                if (returnParam.Response.Code == 8 && returnParam.isSucceeded)
+                if (returnParam.Response.Code == 8 && returnParam.isSucceeded && returnParam.returnData != null)
                 {
-                    return Content(HttpStatusCode.OK, returnParam);
+                    var standardResponse = new CheckoutActivationStandardResponse
+                    {
+                        isSuccess = returnParam.returnData.isSuccess,
+                        completed = returnParam.returnData.completed,
+                        is_registered = returnParam.returnData.is_registered,
+                        esim_profile_link = returnParam.returnData.esim_profile_link,
+                        qr_code_url = returnParam.returnData.qr_code_url
+                    };
+                    var successResponse = StandardApiResponse<CheckoutActivationStandardResponse>.Success(standardResponse);
+                    return Content(HttpStatusCode.OK, successResponse);
                 }
                 else
                 {
-                    failedresponse = new WebAPIResponse();
-                    failedresponse.ErrorCode = returnParam.apiStatusCode != 0 ? returnParam.apiStatusCode : returnParam.Response.Code;
-                    failedresponse.ErrorMessage = !string.IsNullOrEmpty(returnParam.errorMessage) ? returnParam.errorMessage : returnParam.Response.ErrorMessage;
-                    
-                    HttpStatusCode statusCode = HttpStatusCode.InternalServerError;
-                    if (returnParam.apiStatusCode == 400)
-                    {
-                        statusCode = HttpStatusCode.BadRequest;
-                    }
-                    else if (returnParam.apiStatusCode == 404)
-                    {
-                        statusCode = HttpStatusCode.NotFound;
-                    }
-                    else if (returnParam.apiStatusCode == 500)
-                    {
-                        statusCode = HttpStatusCode.InternalServerError;
-                    }
-                    
-                    return Content(statusCode, failedresponse);
+                    int? errorCode = returnParam.apiStatusCode != 0 ? returnParam.apiStatusCode : returnParam.Response.Code;
+                    string errorMessage = !string.IsNullOrEmpty(returnParam.errorMessage) ? returnParam.errorMessage : returnParam.Response.ErrorMessage;
+                    var errorResponse = StandardApiResponse<CheckoutActivationStandardResponse>.Error(errorCode, errorMessage);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
             }
         }

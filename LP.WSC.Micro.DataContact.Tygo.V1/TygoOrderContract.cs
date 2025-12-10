@@ -661,6 +661,148 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
 
     #endregion
 
+    #region Standard Response Models
+
+    [Serializable]
+    [DataContract]
+    public class CheckEligibilityStandardResponse
+    {
+        [DataMember]
+        public bool isEligible { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PlaceOrderStandardResponse
+    {
+        [DataMember]
+        public string ProviderOrderId { get; set; }
+
+        [DataMember]
+        public string ProviderCheckoutId { get; set; }
+
+        [DataMember]
+        public string CurrentState { get; set; }
+
+        [DataMember]
+        public int SimTypeId { get; set; }
+
+        [DataMember]
+        public DateTime ExpiresAt { get; set; }
+
+        [DataMember]
+        public List<TygoFee> Fees { get; set; }
+
+        [DataMember]
+        public OtpStandardResponse otp { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class OtpStandardResponse
+    {
+        [DataMember]
+        public int id { get; set; }
+
+        [DataMember]
+        public string otp_for { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class VerifyOtpStandardResponse
+    {
+        [DataMember]
+        public string Message { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class ResendOtpStandardResponse
+    {
+        [DataMember]
+        public string id { get; set; }
+
+        [DataMember]
+        public string otp_for { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class ConfirmPaymentStandardResponse
+    {
+        [DataMember]
+        public string ProviderOrderId { get; set; }
+
+        [DataMember]
+        public string TygoOrderId { get; set; }
+
+        [DataMember]
+        public bool IsConfirm { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CancelOrderStandardResponse
+    {
+        [DataMember]
+        public string OrderId { get; set; }
+
+        [DataMember]
+        public string BookedNumber { get; set; }
+
+        [DataMember]
+        public string IdCardNumber { get; set; }
+
+        [DataMember]
+        public bool IsCancelled { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetOrderByIdStandardResponse
+    {
+        [DataMember]
+        public string orderId { get; set; }
+
+        [DataMember]
+        public string checkoutId { get; set; }
+
+        [DataMember]
+        public string simType { get; set; }
+
+        [DataMember]
+        public string orderStatus { get; set; }
+
+        [DataMember]
+        public TygoNumber Number { get; set; }
+
+        [DataMember]
+        public ESim ESim { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CheckoutActivationStandardResponse
+    {
+        [DataMember]
+        public bool isSuccess { get; set; }
+
+        [DataMember]
+        public bool completed { get; set; }
+
+        [DataMember]
+        public bool is_registered { get; set; }
+
+        [DataMember]
+        public string esim_profile_link { get; set; }
+
+        [DataMember]
+        public string qr_code_url { get; set; }
+    }
+
+    #endregion
+
     #region Validation Models
     
     /// <summary>

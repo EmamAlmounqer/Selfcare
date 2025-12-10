@@ -131,6 +131,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="StandardApiResponse.cs" />
     <Compile Include="TygoNumberContract.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TygoOrderContract.cs" />

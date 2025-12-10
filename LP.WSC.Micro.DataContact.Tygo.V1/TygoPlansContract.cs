@@ -115,4 +115,167 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
         [DataMember]
         public List<string> Countries { get; set; }
     }
+
+    #region Standard Response Models
+
+    [Serializable]
+    [DataContract]
+    public class PlansStandardResponse
+    {
+        [DataMember]
+        public int id { get; set; }
+
+        [DataMember]
+        public string name { get; set; }
+
+        [DataMember]
+        public int planTypeId { get; set; }
+
+        [DataMember]
+        public int simTypeId { get; set; }
+
+        [DataMember]
+        public int contractTypeId { get; set; }
+
+        [DataMember]
+        public double localInternt { get; set; }
+
+        [DataMember]
+        public string simTypeName { get; set; }
+
+        [DataMember]
+        public string contractTypeName { get; set; }
+
+        [DataMember]
+        public int socialMedia { get; set; }
+
+        [DataMember]
+        public decimal price { get; set; }
+
+        [DataMember]
+        public string discountRate { get; set; }
+
+        [DataMember]
+        public double minutesInSideProvider { get; set; }
+
+        [DataMember]
+        public double minutesOutSideProvider { get; set; }
+
+        [DataMember]
+        public int validityTimeInDays { get; set; }
+
+        [DataMember]
+        public bool isAutoRenew { get; set; }
+
+        [DataMember]
+        public bool isSupportFiveG { get; set; }
+
+        [DataMember]
+        public bool isVisitor { get; set; }
+
+        [DataMember]
+        public bool requiresPayment { get; set; }
+
+        [DataMember]
+        public int localCallsAfterFreeMinutes { get; set; }
+
+        [DataMember]
+        public int dataAfterConsumingThePackage { get; set; }
+
+        [DataMember]
+        public double smSForCurrentProvider { get; set; }
+
+        [DataMember]
+        public double smSForOtherProvider { get; set; }
+
+        [DataMember]
+        public int internationalCalls { get; set; }
+
+        [DataMember]
+        public object internationalCallCountries { get; set; }
+
+        [DataMember]
+        public int numberOfMultipleSims { get; set; }
+
+        [DataMember]
+        public string features { get; set; }
+
+        [DataMember]
+        public MultipleSimsStandardResponse multipleSims { get; set; }
+
+        [DataMember]
+        public FairUsageStandardResponse fairUsage { get; set; }
+
+        [DataMember]
+        public DataRoamingStandardResponse dataRoaming { get; set; }
+
+        [DataMember]
+        public DataRolloverStandardResponse dataRollover { get; set; }
+
+        [DataMember]
+        public List<SocialNetworkStandardResponse> socialNetworks { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class MultipleSimsStandardResponse
+    {
+        [DataMember]
+        public int isApplicable { get; set; }
+
+        [DataMember]
+        public int count { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class FairUsageStandardResponse
+    {
+        [DataMember]
+        public int isApplicable { get; set; }
+
+        [DataMember]
+        public string allowedUsageBeforeDowngrade { get; set; }
+
+        [DataMember]
+        public string speedAfterFairUsage { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class DataRoamingStandardResponse
+    {
+        [DataMember]
+        public int isApplicable { get; set; }
+
+        [DataMember]
+        public int value { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class DataRolloverStandardResponse
+    {
+        [DataMember]
+        public int isApplicable { get; set; }
+
+        [DataMember]
+        public int value { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SocialNetworkStandardResponse
+    {
+        [DataMember]
+        public string name { get; set; }
+
+        [DataMember]
+        public object png { get; set; }
+
+        [DataMember]
+        public string link { get; set; }
+    }
+
+    #endregion
 }

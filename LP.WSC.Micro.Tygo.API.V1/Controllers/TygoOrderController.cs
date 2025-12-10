@@ -36,7 +36,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             var param = new Dictionary<string, object> { { "IDNumber", checkEligibilityRequest.IDNumber }, { "IDType", checkEligibilityRequest.IDType }, { "NationalityID", checkEligibilityRequest.NationalityID }, { "CityId", checkEligibilityRequest.CityId } };
 
             CheckEligibilityResponse returnParam = new CheckEligibilityResponse();
-            WebAPIResponse faildresponse;
 
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -47,20 +46,24 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                         string.IsNullOrEmpty(checkEligibilityRequest.NationalityID) || string.IsNullOrEmpty(checkEligibilityRequest.CityId))
                     {
                         returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                        faildresponse = new WebAPIResponse();
-                        faildresponse.ErrorCode = returnParam.Response.Code;
-                        faildresponse.ErrorMessage = "All parameters are required";
-                        return Content(HttpStatusCode.BadRequest, faildresponse);
+                        var errorResponse = StandardApiResponse<CheckEligibilityStandardResponse>.Error(
+                            returnParam.Response.Code,
+                            "All parameters are required"
+                        );
+                        errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
+                        return Content(HttpStatusCode.OK, errorResponse);
                     }
 
                     // Validate KSA nationality requirement for Tygo
                     if (checkEligibilityRequest.NationalityID != "113") // 113 is KSA nationality code
                     {
                         returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                        faildresponse = new WebAPIResponse();
-                        faildresponse.ErrorCode = returnParam.Response.Code;
-                        faildresponse.ErrorMessage = "Only KSA nationals and iqama holders are eligible for Tygo services";
-                        return Content(HttpStatusCode.BadRequest, faildresponse);
+                        var errorResponse = StandardApiResponse<CheckEligibilityStandardResponse>.Error(
+                            returnParam.Response.Code,
+                            "Only KSA nationals and iqama holders are eligible for Tygo services"
+                        );
+                        errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
+                        return Content(HttpStatusCode.OK, errorResponse);
                     }
 
                     // Extract Device-id from headers
@@ -74,10 +77,12 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     if (string.IsNullOrEmpty(deviceId))
                     {
                         returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                        faildresponse = new WebAPIResponse();
-                        faildresponse.ErrorCode = returnParam.Response.Code;
-                        faildresponse.ErrorMessage = "Device-id header is required";
-                        return Content(HttpStatusCode.Unauthorized, faildresponse);
+                        var errorResponse = StandardApiResponse<CheckEligibilityStandardResponse>.Error(
+                            returnParam.Response.Code,
+                            "Device-id header is required"
+                        );
+                        errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
+                        return Content(HttpStatusCode.OK, errorResponse);
                     }
 
                     using (TygoOrderOperation tygoOperation = new TygoOrderOperation())
@@ -91,25 +96,36 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<CheckEligibilityStandardResponse>.Error(
+                        returnParam.Response.Code,
+                        ex.Message
+                    );
+                    errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var errorResponse = StandardApiResponse<CheckEligibilityStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return Content(HttpStatusCode.OK, returnParam);
+                {
+                    var standardResponse = new CheckEligibilityStandardResponse
+                    {
+                        isEligible = returnParam.IsEligible
+                    };
+                    var successResponse = StandardApiResponse<CheckEligibilityStandardResponse>.Success(standardResponse);
+                    return Content(HttpStatusCode.OK, successResponse);
+                }
                 else
                 {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<CheckEligibilityStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
             }
         }
@@ -131,7 +147,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             };
 
             GetOrderByIdResponse returnParam = new GetOrderByIdResponse();
-            WebAPIResponse faildresponse;
 
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -148,25 +163,36 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<GetOrderByIdStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.errorMessage = ex.Message;
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var errorResponse = StandardApiResponse<GetOrderByIdStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return Content(HttpStatusCode.OK, returnParam);
+                {
+                    var standardResponse = new GetOrderByIdStandardResponse
+                    {
+                        orderId = returnParam.ReturnData?.OrderId ?? "",
+                        checkoutId = returnParam.ReturnData?.CheckoutId ?? "",
+                        simType = returnParam.ReturnData?.SimType ?? "",
+                        orderStatus = returnParam.ReturnData?.OrderStatus ?? "",
+                        Number = returnParam.ReturnData?.Number,
+                        ESim = returnParam.ReturnData?.ESim
+                    };
+                    var successResponse = StandardApiResponse<GetOrderByIdStandardResponse>.Success(standardResponse);
+                    return Content(HttpStatusCode.OK, successResponse);
+                }
                 else
                 {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<GetOrderByIdStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
             }
         }
@@ -193,7 +219,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             };
 
             PlaceOrderResponse returnParam = new PlaceOrderResponse();
-            WebAPIResponse faildresponse;
 
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -210,25 +235,41 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<PlaceOrderStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.errorMessage = ex.Message;
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var errorResponse = StandardApiResponse<PlaceOrderStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return Content(HttpStatusCode.OK, returnParam);
+                {
+                    var standardResponse = new PlaceOrderStandardResponse
+                    {
+                        ProviderOrderId = returnParam.VirginOrderId,
+                        ProviderCheckoutId = returnParam.VirginCheckoutId,
+                        CurrentState = returnParam.CurrentState,
+                        SimTypeId = returnParam.SimTypeId,
+                        ExpiresAt = returnParam.ExpiresAt,
+                        Fees = returnParam.Fees,
+                        otp = returnParam.Otp != null ? new OtpStandardResponse
+                        {
+                            id = returnParam.Otp.Id,
+                            otp_for = returnParam.Otp.OtpFor
+                        } : null
+                    };
+                    var successResponse = StandardApiResponse<PlaceOrderStandardResponse>.Success(standardResponse);
+                    return Content(HttpStatusCode.OK, successResponse);
+                }
                 else
                 {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<PlaceOrderStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
             }
         }
@@ -253,7 +294,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             };
 
             VerifyOrderOtpResponse returnParam = new VerifyOrderOtpResponse();
-            WebAPIResponse faildresponse;
 
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -270,25 +310,31 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<VerifyOtpStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.errorMessage = ex.Message;
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var errorResponse = StandardApiResponse<VerifyOtpStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return Content(HttpStatusCode.OK, returnParam);
+                {
+                    var standardResponse = new VerifyOtpStandardResponse
+                    {
+                        Message = returnParam.Message ?? "OTP verified successfully"
+                    };
+                    var successResponse = StandardApiResponse<VerifyOtpStandardResponse>.Success(standardResponse);
+                    return Content(HttpStatusCode.OK, successResponse);
+                }
                 else
                 {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<VerifyOtpStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
             }
         }
@@ -312,7 +358,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             };
 
             ResendOrderOtpResponse returnParam = new ResendOrderOtpResponse();
-            WebAPIResponse faildresponse;
 
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -329,25 +374,32 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<ResendOtpStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.errorMessage = ex.Message;
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var errorResponse = StandardApiResponse<ResendOtpStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return Content(HttpStatusCode.OK, returnParam);
+                {
+                    var standardResponse = new ResendOtpStandardResponse
+                    {
+                        id = returnParam.Otp?.Id.ToString() ?? "",
+                        otp_for = returnParam.Otp?.OtpFor ?? ""
+                    };
+                    var successResponse = StandardApiResponse<ResendOtpStandardResponse>.Success(standardResponse);
+                    return Content(HttpStatusCode.OK, successResponse);
+                }
                 else
                 {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<ResendOtpStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
             }
         }
@@ -374,7 +426,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             };
 
             ConfirmOrderPaymentResponse returnParam = new ConfirmOrderPaymentResponse();
-            WebAPIResponse faildresponse;
 
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -391,25 +442,33 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<ConfirmPaymentStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.errorMessage = ex.Message;
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var errorResponse = StandardApiResponse<ConfirmPaymentStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return Content(HttpStatusCode.OK, returnParam);
+                {
+                    var standardResponse = new ConfirmPaymentStandardResponse
+                    {
+                        ProviderOrderId = returnParam.TygoOrderId,
+                        TygoOrderId = returnParam.TygoOrderId,
+                        IsConfirm = returnParam.IsConfirm
+                    };
+                    var successResponse = StandardApiResponse<ConfirmPaymentStandardResponse>.Success(standardResponse);
+                    return Content(HttpStatusCode.OK, successResponse);
+                }
                 else
                 {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<ConfirmPaymentStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
             }
         }
@@ -435,7 +494,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             };
 
             CancelOrderResponse returnParam = new CancelOrderResponse();
-            WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
@@ -450,28 +508,35 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    return Content(HttpStatusCode.InternalServerError, faildresponse);
+                    var errorResponse = StandardApiResponse<CancelOrderStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    errorResponse.errorMessage = ex.Message;
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var errorResponse = StandardApiResponse<CancelOrderStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return Content(HttpStatusCode.OK, returnParam);
-
+                {
+                    var standardResponse = new CancelOrderStandardResponse
+                    {
+                        OrderId = returnParam.OrderId,
+                        BookedNumber = returnParam.BookedNumber,
+                        IdCardNumber = returnParam.IdCardNumber,
+                        IsCancelled = returnParam.IsCancelled
+                    };
+                    var successResponse = StandardApiResponse<CancelOrderStandardResponse>.Success(standardResponse);
+                    return Content(HttpStatusCode.OK, successResponse);
+                }
                 else
                 {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    return Content(HttpStatusCode.BadRequest, faildresponse);
+                    var errorResponse = StandardApiResponse<CancelOrderStandardResponse>.ErrorFromReturnResponse(returnParam);
+                    return Content(HttpStatusCode.OK, errorResponse);
                 }
             }
         }
