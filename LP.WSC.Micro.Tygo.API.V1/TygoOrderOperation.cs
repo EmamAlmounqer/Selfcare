@@ -1459,7 +1459,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     {
                         AbsherToken = string.Empty, // May need to retrieve from context if available
                         Address = string.Empty,
-                        AdvancedPaymentAmount = 0,
+                        AdvancedPaymentAmount = tygoOrder.TotalAmount ?? 0,
                         Brand = "NotFound",
                         CityID = 1, //This will be always passed as 1
                         CountryCode = bookedNumber.Nationality + "",
@@ -1474,7 +1474,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         Language = "FOREIGN",
                         MSISDN = bookedNumber.BookedNumber,
                         PaymentMethod = 5,
-                        PricePlanDeposit = 0,
+                        PricePlanDeposit = tygoOrder.TotalAmount ?? 0,
                         Process = "NORMAL",
                         RatePlan = ratePlan,
                         ReceiptNumber = String.Empty,
@@ -1482,11 +1482,11 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         cRMContactID = registration.CustomerID,
                         deviceId = registration.DeviceId,
                         scProductCode = scProductCode,
-                        simPrice = 0                           
+                        simPrice = tygoOrder.TotalAmount ?? 0
                     };
 
                     // Use TotalAmount from TygoOrder which includes discounted price with VAT
-                    decimal orderTotalAmount = tygoOrder.TotalAmount ?? 0;
+                    decimal orderTotalAmount = tygoOrder.TotalAmount ?? 0;                   
 
                     // Map payment details if ServicePayment exists
                     if (tygoOrder.ServicePayment != null)
@@ -1696,11 +1696,11 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 ? Convert.ToDecimal(vatPercentConfig) / 100m
                 : 0.15m; // Default to 15% if not configured
 
-            // Plan Fee calculation: (PriceWithoutVAT - DiscountAmount) + VAT%
-            // Formula: TotalPlanPrice = (PriceWithoutVAT - DiscountAmount) + VAT%
-            // Which equals: (TotalCostVATExc - DiscountAmount) * (1 + vatPercent)
-            decimal priceWithoutVAT = (decimal)planDetails.PlanPrice.TotalCostVATExc;
-            decimal discountAmount = (decimal)planDetails.PlanPrice.DiscountAmount;
+            // Plan Fee calculation: (PriceWithoutVAT - TotalPromotionDiscountAmount) + VAT%
+            // Formula: TotalPlanPrice = (PriceWithoutVAT - TotalPromotionDiscountAmount) + VAT%
+            // Which equals: (TotalCostVATExc - TotalPromotionDiscountAmount) * (1 + vatPercent)
+            decimal priceWithoutVAT = (decimal)planDetails.PlanPrice.NetCost;
+            decimal discountAmount = (decimal)planDetails.PlanPrice.TotalPromotionDiscountAmount;
             decimal planPriceAfterDiscount = priceWithoutVAT - discountAmount;
 
             // Calculate VAT on discounted price

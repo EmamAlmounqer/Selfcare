@@ -14,9 +14,10 @@ namespace LP.WSC.Micro.Tygo.API.V1
     public class TygoPlans
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
-        private string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");        
+        private string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");
         // VAT percentage read from web.config (value is percentage, e.g., 15 for 15%)
         private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]) / 100m;
+        private int _promotionId = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["PromotionID"]);
         private List<int> _excludedCodesFromVAT = System.Configuration.ConfigurationManager.AppSettings["ExcludedCodesFromVAT"].ToIntegerList();
 
 
@@ -64,11 +65,15 @@ namespace LP.WSC.Micro.Tygo.API.V1
             // Direct call to POPlanServices without database dependencies
             using (POPlanServices client = new POPlanServices())
             {
+                PromotionRequest promotionRequest = new PromotionRequest();
+                promotionRequest.PromotionId = _promotionId;               
+
                 // Simple service request with product code and optional MSISDN
-                ServiceRequest serviceRequest = new ServiceRequest 
-                { 
-                    ProductCode = productCode,
-                    ChannelID = 5 // Channel -> Tygo
+                ServiceRequest serviceRequest = new ServiceRequest
+                {
+                    ProductCode = productCode,                   
+                    ChannelID = 5, // Channel -> Tygo
+                    Promotion = promotionRequest
                 };
 
                 PredefinedPlanService = client.GetPredefinedPlans(serviceRequest, out resultCode);
@@ -129,8 +134,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
                     // Calculate prices using formula: (PriceWithoutVAT - DiscountAmount) + VAT%
                     // PriceWithoutVAT = TotalCostVATExc
-                    decimal priceWithoutVAT = (decimal)service.PlanPrice.TotalCostVATExc;
-                    decimal discountAmount = (decimal)service.PlanPrice.DiscountAmount;
+                    decimal priceWithoutVAT = (decimal)service.PlanPrice.NetCost;
+                    decimal discountAmount = (decimal)service.PlanPrice.TotalPromotionDiscountAmount;
                     decimal priceAfterDiscount = priceWithoutVAT - discountAmount;
                     decimal vatAmount = Math.Round(priceAfterDiscount * _vATPercent, 2);
                     decimal totalPriceWithVAT = priceAfterDiscount + vatAmount;
