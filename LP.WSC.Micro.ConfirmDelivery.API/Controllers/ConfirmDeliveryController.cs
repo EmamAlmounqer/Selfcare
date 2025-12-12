@@ -233,7 +233,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
         /// <returns></returns>
         [Route("SaveDeliverSIMInfo")]
         [HttpPost]
-        public SaveDeliveryInfoResponse SaveDeliverSIMInfo(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, bool customerHasSIM, string address)
+        public SaveDeliveryInfoResponse SaveDeliverSIMInfo(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, string address)
         {
             var returnParam = new SaveDeliveryInfoResponse();
             WebAPIResponse faildresponse;

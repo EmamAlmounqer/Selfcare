@@ -722,40 +722,34 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             var prepaidFilters = filters.FirstOrDefault(b => b.ProductCode == 1);
             var prepaidBundles = bundles.PreDefinedBundles.FirstOrDefault(b => b.ProductCode == 1).PreDefinedBundle;
             var filteredPrepaidBundles = ApplyFilters(prepaidFilters, prepaidBundles);
-            if (filteredPrepaidBundles.Any())
+            
+            filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
             {
-                filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
-                {
-                    ProductCode = 1,
-                    PreDefinedBundle = filteredPrepaidBundles
-                });
-            }
+                ProductCode = 1,
+                PreDefinedBundle = filteredPrepaidBundles
+            });
 
             //Postpaid bundles Filters applied
             var postpaidFilters = filters.FirstOrDefault(b => b.ProductCode == 10);
             var postpaidBundles = bundles.PreDefinedBundles.FirstOrDefault(b => b.ProductCode == 10).PreDefinedBundle;
             var filteredPostpaidBundles = ApplyFilters(postpaidFilters, postpaidBundles);
-            if (filteredPostpaidBundles.Any())
+
+            filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
             {
-                filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
-                {
-                    ProductCode = 10,
-                    PreDefinedBundle = filteredPostpaidBundles
-                });
-            }
+                ProductCode = 10,
+                PreDefinedBundle = filteredPostpaidBundles
+            });
 
             //Internet bundles Filters applied
             var internetFilters = filters.FirstOrDefault(b => b.ProductCode == 8);
             var internetBundles = bundles.PreDefinedBundles.FirstOrDefault(b => b.ProductCode == 8).PreDefinedBundle;
             var filteredInternetBundles = ApplyFilters(internetFilters, internetBundles);
-            if (filteredInternetBundles.Any())
+            
+            filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
             {
-                filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
-                {
-                    ProductCode = 8,
-                    PreDefinedBundle = filteredInternetBundles
-                });
-            }
+                ProductCode = 8,
+                PreDefinedBundle = filteredInternetBundles
+            });
 
             return filteredResponse;
         }
@@ -856,7 +850,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                 }
 
                 // ----- Validity Filter -----
-                if (filters?.Validity?.Any() == true)
+                var validityFilter = filters?.Validity;
+
+                if (validityFilter != null && validityFilter.Count > 0 && !validityFilter.Contains("all"))
                 {
                     string validity = plan.Validity.ToString();
                     if (!filters.Validity.Contains(validity))
