@@ -443,8 +443,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                         address,
                         requestStatus);
                 }
-                response.DeliveryRequestID = saveDeliveryRequest.ID;
                 db.SaveChanges();
+                response.DeliveryRequestID = saveDeliveryRequest.ID;
 
                 response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 HttpClientContext.Add("ResponseCode", "8");
