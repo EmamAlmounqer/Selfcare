@@ -722,7 +722,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             var prepaidFilters = filters.FirstOrDefault(b => b.ProductCode == 1);
             var prepaidBundles = bundles.PreDefinedBundles.FirstOrDefault(b => b.ProductCode == 1).PreDefinedBundle;
             var filteredPrepaidBundles = ApplyFilters(prepaidFilters, prepaidBundles);
-            
+
             filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
             {
                 ProductCode = 1,
@@ -744,7 +744,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             var internetFilters = filters.FirstOrDefault(b => b.ProductCode == 8);
             var internetBundles = bundles.PreDefinedBundles.FirstOrDefault(b => b.ProductCode == 8).PreDefinedBundle;
             var filteredInternetBundles = ApplyFilters(internetFilters, internetBundles);
-            
+
             filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
             {
                 ProductCode = 8,
@@ -778,7 +778,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                 var matchingPlans = GetMatchingPlans(bundle, minutesFilter, dataFilter, filters);
 
 
-                if (matchingPlans.Any() && isPriceMatch)
+                if (matchingPlans != null && isPriceMatch)
                 {
                     var bundleCopy = new PreDefinedBundleV4
                     {
@@ -822,7 +822,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
 
             foreach (var plan in plans)
             {
-                bool isMatch = true;
                 string type = plan.Type?.ToLower() ?? string.Empty;
 
                 // ----- Minutes Filter -----
@@ -831,10 +830,10 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                     var minutesValue = PlanDataHelper.ExtractMinutesFromName(plan.Name).GetValueOrDefault();
 
                     if (minutesValue < minutesFilter.MinValue)
-                        isMatch = false;
+                        return null;
 
                     if (minutesValue > minutesFilter.MaxValue && !minutesFilter.IsUnlimited)
-                        isMatch = false;
+                        return null;
                 }
 
                 // ----- Data Filter -----
@@ -843,10 +842,10 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                     var dataValue = PlanDataHelper.ExtractDataFromName(plan.Name).GetValueOrDefault();
 
                     if (dataValue < (double)dataFilter.MinValue)
-                        isMatch = false;
+                        return null;
 
                     if (dataValue > (double)dataFilter.MaxValue && !dataFilter.IsUnlimited)
-                        isMatch = false;
+                        return null;
                 }
 
                 // ----- Validity Filter -----
@@ -854,13 +853,23 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
 
                 if (validityFilter != null && validityFilter.Count > 0 && !validityFilter.Contains("all"))
                 {
-                    string validity = plan.Validity.ToString();
-                    if (!filters.Validity.Contains(validity))
-                        isMatch = false;
-                }
+                    string planValidity = plan.Validity.ToString();
 
-                if (!isMatch)
-                    continue;
+                    bool isMonthlyPlan = planValidity == "28" || planValidity == "30";
+                    bool filterHasMonthly =
+                        validityFilter.Contains("28") || validityFilter.Contains("30");
+
+                    if (isMonthlyPlan)
+                    {
+                        if (!filterHasMonthly)
+                            return null;
+                    }
+                    else
+                    {
+                        if (!validityFilter.Contains(planValidity))
+                            return null;
+                    }
+                }
 
                 matchingPlans.Add(plan);
             }
