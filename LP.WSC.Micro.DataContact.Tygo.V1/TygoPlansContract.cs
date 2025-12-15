@@ -114,6 +114,16 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
         public int Validity { get; set; }
         [DataMember]
         public List<string> Countries { get; set; }
+        [DataMember]
+        public List<SocialChannels> SocialChannels { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SocialChannels
+    {
+        public string Code { set; get; }
+        public bool IsLimited { set; get; }
     }
 
     #region Standard Response Models
@@ -138,7 +148,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
         public int contractTypeId { get; set; }
 
         [DataMember]
-        public double localInternt { get; set; }
+        public int localInternt { get; set; }
 
         [DataMember]
         public string simTypeName { get; set; }
@@ -268,13 +278,10 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
     public class SocialNetworkStandardResponse
     {
         [DataMember]
-        public string name { get; set; }
+        public string Code { set; get; }
 
         [DataMember]
-        public object png { get; set; }
-
-        [DataMember]
-        public string link { get; set; }
+        public bool IsLimited { set; get; }
     }
 
     #endregion

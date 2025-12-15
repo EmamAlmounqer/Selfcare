@@ -11,6 +11,7 @@ using System.Web.Http;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.Tygo.API.V1.Auditing;
 using Audit = LP.WSC.Micro.Tygo.API.V1.Auditing.Audit;
+using LP.WSC.Core.POPlanServices;
 
 
 namespace LP.WSC.Micro.Tygo.API.V1.Controllers
@@ -337,14 +338,14 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "productCodes", productCodes } };
             GetTygoPreDefinedBundlesByProductCodeResponse getPreDefinedBundlesResponse = new GetTygoPreDefinedBundlesByProductCodeResponse();
-
+            TygoPlansOperation tygoPlansOperation = null;
             using (Audit audit = new Audit(param, () => getPreDefinedBundlesResponse))
             {
                 try
                 {
-                    using (TygoPlansOperation getPreDefinedBundleOperation = new TygoPlansOperation())
+                    using (tygoPlansOperation = new TygoPlansOperation())
                     {
-                        getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes);
+                        getPreDefinedBundlesResponse = tygoPlansOperation.GetPreDefinedBundlesByProductCode(productCodes);
                         outParam.Add("returnParam", getPreDefinedBundlesResponse);
                         audit.NotifyOutputParameters(outParam, "", "GetPlans");
                     }
@@ -368,7 +369,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                             {
                                 foreach (var bundle in productBundle.PreDefinedBundle)
                                 {
-                                    standardPlans.Add(MapToPlansStandardResponse(bundle));
+                                    standardPlans.Add(tygoPlansOperation.MapToPlansStandardResponse(bundle));
                                 }
                             }
                         }
@@ -383,72 +384,8 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 }
             }
         }
-
-        private PlansStandardResponse MapToPlansStandardResponse(TygoPreDefinedBundle bundle)
-        {
-            var plan = bundle.Plan?.FirstOrDefault();
-            var dataPlan = bundle.Plan?.FirstOrDefault(p => p.Type?.ToLower() == "data");
-            var minutesPlan = bundle.Plan?.FirstOrDefault(p => p.Unit?.ToLower() == "minutes");
-            var smsPlan = bundle.Plan?.FirstOrDefault(p => p.Type?.ToLower() == "sms");
-
-            double localInternt = 0;
-            if (dataPlan != null)
-            {
-                localInternt = dataPlan.Value;
-                // Convert to GB if unit is MB
-                if (dataPlan.Unit?.ToLower() == "mb")
-                {
-                    localInternt = localInternt / 1024.0;
-                }
-            }
-
-            double minutesInSideProvider = minutesPlan?.Value ?? 0;
-            double smSForCurrentProvider = smsPlan?.Value ?? (minutesInSideProvider * 2);
-
-            int validityTimeInDays = plan?.Validity ?? 0;
-
-            return new PlansStandardResponse
-            {
-                id = bundle.ID,
-                name = bundle.Name ?? "",
-                planTypeId = 3,
-                simTypeId = 2,
-                contractTypeId = 1,
-                localInternt = localInternt,
-                simTypeName = "eSIM",
-                contractTypeName = "Prepaid",
-                socialMedia = 0,
-                price = bundle.OriginalPrice,
-                discountRate = bundle.DiscountPercentage.ToString(),
-                minutesInSideProvider = minutesInSideProvider,
-                minutesOutSideProvider = minutesInSideProvider,
-                validityTimeInDays = validityTimeInDays,
-                isAutoRenew = false,
-                isSupportFiveG = true,
-                isVisitor = false,
-                requiresPayment = true,
-                localCallsAfterFreeMinutes = 0,
-                dataAfterConsumingThePackage = 0,
-                smSForCurrentProvider = smSForCurrentProvider,
-                smSForOtherProvider = smSForCurrentProvider,
-                internationalCalls = 0,
-                internationalCallCountries = null,
-                numberOfMultipleSims = 0,
-                features = null,
-                multipleSims = new MultipleSimsStandardResponse { isApplicable = 0, count = 0 },
-                fairUsage = new FairUsageStandardResponse { isApplicable = 0, allowedUsageBeforeDowngrade = " ", speedAfterFairUsage = " " },
-                dataRoaming = new DataRoamingStandardResponse { isApplicable = 0, value = 0 },
-                dataRollover = new DataRolloverStandardResponse { isApplicable = 0, value = 0 },
-                socialNetworks = new List<SocialNetworkStandardResponse>
-                {
-                    new SocialNetworkStandardResponse { name = "snapchat", png = null, link = "https://www.snapchat.com/" },
-                    new SocialNetworkStandardResponse { name = "youtube", png = null, link = "https://youtube.com" }
-                }
-            };
-        }
         #endregion
-
-
+        
         [HttpPost]
         [Route("CheckNafathRandomNumber")]
         public IHttpActionResult CheckNafathRandomNumber(string nafathTransactionId)

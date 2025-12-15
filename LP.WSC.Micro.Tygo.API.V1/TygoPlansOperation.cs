@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.General;
+using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContact.Tygo.Plans.V1;
 using System;
@@ -44,6 +45,73 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             }
             return Response;
+        }
+
+        public PlansStandardResponse MapToPlansStandardResponse(TygoPreDefinedBundle bundle)
+        {
+            var plan = bundle.Plan?.FirstOrDefault();
+            var dataPlan = bundle.Plan?.FirstOrDefault(p => p.Type.ToString() == eServiceType.DATA.ToString());
+            var socialDataPlan = bundle.Plan?.FirstOrDefault(p => p.Type.ToString() == eServiceType.DATA_SOCIAL.ToString());
+            var minutesPlan = bundle.Plan?.FirstOrDefault(p => p.Type.ToString() == eServiceType.VOICE_LCL.ToString());
+            var smsPlan = bundle.Plan?.FirstOrDefault(p => p.Type.ToString() == eServiceType.SMS_LCL.ToString());
+
+            double minutesInSideProvider = minutesPlan?.Value ?? 0;
+            double smSForCurrentProvider = smsPlan?.Value ?? (minutesInSideProvider * 2);
+
+            int validityTimeInDays = plan?.Validity ?? 0;
+
+            return new PlansStandardResponse
+            {
+                id = bundle.ID,
+                name = bundle.Name ?? "",
+                planTypeId = 3,
+                simTypeId = 2,
+                contractTypeId = 1,
+                localInternt = (int)(dataPlan?.Value ?? 0),
+                simTypeName = "eSIM",
+                contractTypeName = "Prepaid",
+                socialMedia = (int)(socialDataPlan?.Value ?? 0),
+                price = bundle.OriginalPrice,
+                discountRate = bundle.DiscountPercentage.ToString(),
+                minutesInSideProvider = minutesInSideProvider,
+                minutesOutSideProvider = minutesInSideProvider,
+                validityTimeInDays = validityTimeInDays,
+                isAutoRenew = false,
+                isSupportFiveG = true,
+                isVisitor = false,
+                requiresPayment = true,
+                localCallsAfterFreeMinutes = 0,
+                dataAfterConsumingThePackage = 0,
+                smSForCurrentProvider = smSForCurrentProvider,
+                smSForOtherProvider = smSForCurrentProvider,
+                internationalCalls = 0,
+                internationalCallCountries = null,
+                numberOfMultipleSims = 0,
+                features = null,
+                multipleSims = new MultipleSimsStandardResponse { isApplicable = 0, count = 0 },
+                fairUsage = new FairUsageStandardResponse { isApplicable = 0, allowedUsageBeforeDowngrade = " ", speedAfterFairUsage = " " },
+                dataRoaming = new DataRoamingStandardResponse { isApplicable = 0, value = 0 },
+                dataRollover = new DataRolloverStandardResponse { isApplicable = 0, value = 0 },
+                socialNetworks = ConvertSocialNetworks(bundle.Plan)
+            };
+        }
+
+
+        private List<SocialNetworkStandardResponse> ConvertSocialNetworks(List<TygoPreDefinedPlan> plans)
+        {
+            List<SocialNetworkStandardResponse> list = new List<SocialNetworkStandardResponse>();
+            foreach (var plan in plans)
+            {
+                foreach (var socialNetwork in plan.SocialChannels)
+                {
+                    SocialNetworkStandardResponse item = new SocialNetworkStandardResponse();
+                    item.Code = socialNetwork.Code;
+                    item.IsLimited = socialNetwork.IsLimited;
+
+                    list.Add(item);
+                }
+            }
+            return list;
         }
     }
 }

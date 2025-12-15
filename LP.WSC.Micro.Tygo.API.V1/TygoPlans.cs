@@ -100,23 +100,58 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     // Process each service in the plan
                     foreach (Service plan in service.ServiceList)
                     {
+                        var socialChannels = new List<SocialChannels>();
                         double originalSize = 0;
                         string originalUnit = string.Empty;
 
-                        // Simple unit conversion for DATA services
-                        if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA || 
-                            (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
+                        // Check for Voice/Minutes
+                        // add switch and case statements to convert any measurement to minutes
+                        if (plan.ServiceType == eServiceType.VOICE_LCL &&
+                            plan.Unit == eMeasurementUnit.MilliSeconds)
                         {
-                            originalSize = plan.InitialValue;
-                            originalUnit = "bytes";
+                            originalSize = (int)plan.InitialValue / 60000;
+                            originalUnit = "Minutes";                            
                         }
 
-                        // Simple unit conversion for VOICE services
-                        if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || 
-                            (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                        // Check for SMS
+                        // SMS = minutes time * 2
+                        if (plan.ServiceType == eServiceType.SMS_LCL &&
+                            plan.Unit == eMeasurementUnit.SMSs)
                         {
-                            originalSize = plan.InitialValue;
-                            originalUnit = "milliseconds";
+                            originalSize = ((int)plan.InitialValue / 60000) * 2;
+                            originalUnit = "SMSs";                            
+                        }
+
+                        // Check for Data
+
+                        if (plan.ServiceType == eServiceType.DATA &&
+                            plan.Unit == eMeasurementUnit.BYTES)
+                        {
+                            // Convert bytes to MBs
+                            if (plan.InitialValue != -1)
+                            {
+                                originalSize = (int)((plan.InitialValue / 1024.0) / 1024.0);
+                            }
+                            else
+                            {
+                                originalSize = plan.InitialValue;
+                            }
+                            originalUnit = "MBs";
+                        }
+
+                        if (plan.ServiceType == eServiceType.DATA_SOCIAL &&
+                           plan.Unit == eMeasurementUnit.BYTES)
+                        {
+                            if (plan.InitialValue != -1)
+                            {
+                                originalSize = (int)((plan.InitialValue / 1024.0) / 1024.0);                                
+                            }
+                            else
+                            {
+                                originalSize = plan.InitialValue;
+                            }
+                            originalUnit = "MBs";
+                            socialChannels.AddRange(ConvertSocialChannels(plan.SocialChannels));
                         }
 
                         plans.Add(new TygoPreDefinedPlan()
@@ -128,7 +163,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             PlanID = (int)plan.Id,
                             ChargingType = plan.ChargingType.ToString(),
                             Validity = plan.DurationInDays,
-                            Countries = new List<string>() // Simplified - no country lookup
+                            Countries = new List<string>(), // Simplified - no country lookup
+                            SocialChannels = socialChannels
                         });
                     }
 
@@ -177,6 +213,20 @@ namespace LP.WSC.Micro.Tygo.API.V1
             }
 
             return getPreDefinedBundlesResponse;
+        }
+
+        private List<SocialChannels> ConvertSocialChannels(List<LP.WSC.Core.POPlanServices.SocialChannel> socialChannels)
+        {
+            List<SocialChannels> list = new List<SocialChannels>();
+            foreach (var sc in socialChannels)
+            {
+                SocialChannels item = new SocialChannels();
+                item.Code = sc.Code;
+                item.IsLimited = sc.IsLimited;
+
+                list.Add(item);
+            }
+            return list;
         }
 
         /// <summary>
