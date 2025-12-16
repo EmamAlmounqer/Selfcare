@@ -119,7 +119,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 //-------------------------------------------------------------------------------------------------------------------------------------------------
                 UserCreditCard credit = db.UserCreditCard.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == regId && p.IsActive && p.CreditID != 0 /*&& p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort*/);
                 int currentCreditCardId = credit != null ? credit.CreditID : -99;
-
+                string brand = HttpClientContext.Get("Virgin-Brand")??"";
+                if (brand.ToLower() == "friendi-web")
+                {
+                    ChannelID = brand.ToLower();
+                }
                 var paymentresponse = paymentgateway.RegisterCreditCardWithVerification(currentCreditCardId, ALIAS, "-1", "", customerName, "", userReg.Email, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + BookedNumber, userReg.AccountNumber, ChannelID);
                 LPLogger.Information("STATUS=" + paymentresponse.STATUS ?? "STATUS is empty,error=" + paymentresponse.NCERRORPLUS ?? string.Empty);
                 var servicePayment = new ServicePayment
