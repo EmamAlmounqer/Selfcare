@@ -360,7 +360,12 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                 bookedNumber = db.Booked_Numbers.Where(bn => bn.RegId == regId
                     && (bn.ReservationStatus == (int)ReservationType.initial
                         || bn.ReservationStatus == (int)ReservationType.commit))
-                    .FirstOrDefault().BookedNumber;
+                    .FirstOrDefault()?.BookedNumber;
+
+                if (bookedNumber == null) {
+                    result.Response = new ValidationMsg()[ResponseCode.PaymentOrderIdNotExist].Result;
+                    return result;
+                }
 
                 ServicePayment servicePayment = db.ServicePayment
                     .Where(sp => sp.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding
@@ -377,7 +382,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
 
                 result.ReferenceNumber = servicePayment.OrderID;
                 result.DateTime = (DateTime)servicePayment.UpdateStatusDate;
-                result.PaymentMethod = servicePayment.PaymentTypeId;
+                result.PaymentMethod = (int)servicePayment.PaymentTypeId;
                 result.Amount = Math.Round(servicePayment.Amount.Value, 2);
             }
 
