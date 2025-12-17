@@ -333,14 +333,55 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.PaymentFailure].Result;
                 }
+            }
+            return Result;
+        }
 
+        public OnboardingPaymentSummaryResponse GetOnboardingPaymentSummary()
+        {
+            OnboardingPaymentSummaryResponse result = new OnboardingPaymentSummaryResponse();
+            int regId = 0;
+
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
+                if (regId == 0)
+                {
+                    result.Response = new ValidationMsg()[ResponseCode.CallloginFirst].Result;
+                    return result;
+                }
             }
 
+            string bookedNumber;
+            
+            using (WSCEntities db = new WSCEntities())
+            {
+                bookedNumber = db.Booked_Numbers.Where(bn => bn.RegId == regId
+                    && (bn.ReservationStatus == (int)ReservationType.initial
+                        || bn.ReservationStatus == (int)ReservationType.commit))
+                    .FirstOrDefault().BookedNumber;
 
+                ServicePayment servicePayment = db.ServicePayment
+                    .Where(sp => sp.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding
+                        && sp.RegId == regId
+                        && sp.MSISDN == bookedNumber
+                        && sp.IsConfirmed == true)
+                    .FirstOrDefault();
 
+                if (servicePayment == null)
+                {
+                    result.Response = new ValidationMsg()[ResponseCode.PaymentOrderIdNotExist].Result;
+                    return result;
+                }
 
+                result.ReferenceNumber = servicePayment.OrderID;
+                result.DateTime = (DateTime)servicePayment.UpdateStatusDate;
+                result.PaymentMethod = servicePayment.PaymentTypeId;
+                result.Amount = Math.Round(servicePayment.Amount.Value, 2);
+            }
 
-            return Result;
+            return result;
         }
     }
 }

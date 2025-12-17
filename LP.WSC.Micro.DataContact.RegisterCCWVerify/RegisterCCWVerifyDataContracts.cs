@@ -248,4 +248,18 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         [DataMember]
         public bool IsExpired{ set; get; }
     }
+
+    [DataContract]
+    [Serializable]
+    public class OnboardingPaymentSummaryResponse : ReturnResponse
+    {
+        [DataMember]
+        public string ReferenceNumber { get; set; }
+        [DataMember]
+        public DateTime DateTime { get; set; }
+        [DataMember]
+        public int PaymentMethod { get; set; }
+        [DataMember]
+        public decimal Amount { get; set; }
+    }
 }
