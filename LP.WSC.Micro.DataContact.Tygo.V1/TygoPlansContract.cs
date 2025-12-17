@@ -74,6 +74,8 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
         public decimal PlanCardDiscountedPrice { get; set; }
         [DataMember]
         public decimal OriginalPriceVATIncl { get; set; }
+        [DataMember]
+        public decimal PriceWithVATExcDiscount { get; set; }
     }
 
     [Serializable]
@@ -161,6 +163,13 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
 
         [DataMember]
         public decimal price { get; set; }
+
+        [DataMember]
+        public decimal priceVATInclDiscountIncl { get; set; }
+        [DataMember]
+        public decimal priceVATInclDiscountExc { get; set; }
+        [DataMember]
+        public decimal priceVATExcDiscountIncl { get; set; }
 
         [DataMember]
         public string discountRate { get; set; }
@@ -278,7 +287,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
     public class SocialNetworkStandardResponse
     {
         [DataMember]
-        public string Code { set; get; }
+        public string Name { set; get; }
 
         [DataMember]
         public bool IsLimited { set; get; }

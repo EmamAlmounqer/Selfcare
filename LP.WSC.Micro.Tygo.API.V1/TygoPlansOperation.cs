@@ -71,7 +71,10 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 simTypeName = "eSIM",
                 contractTypeName = "Prepaid",
                 socialMedia = (int)(socialDataPlan?.Value ?? 0),
-                price = bundle.OriginalPrice,
+                price = bundle.OriginalPriceVATExc,
+                priceVATInclDiscountIncl = bundle.PlanCardPrice,
+                priceVATExcDiscountIncl = bundle.DiscountedPriceVATExc,
+                priceVATInclDiscountExc = bundle.PriceWithVATExcDiscount,
                 discountRate = bundle.DiscountPercentage.ToString(),
                 minutesInSideProvider = minutesInSideProvider,
                 minutesOutSideProvider = minutesInSideProvider,
@@ -105,7 +108,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 foreach (var socialNetwork in plan.SocialChannels)
                 {
                     SocialNetworkStandardResponse item = new SocialNetworkStandardResponse();
-                    item.Code = socialNetwork.Code;
+                    item.Name = socialNetwork.Code;
                     item.IsLimited = socialNetwork.IsLimited;
 
                     list.Add(item);

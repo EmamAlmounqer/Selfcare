@@ -175,6 +175,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     decimal priceAfterDiscount = priceWithoutVAT - discountAmount;
                     decimal vatAmount = Math.Round(priceAfterDiscount * _vATPercent, 2);
                     decimal totalPriceWithVAT = priceAfterDiscount + vatAmount;
+                    decimal priceWithVATExcDiscount = priceWithoutVAT + vatAmount;
 
                     // Calculate monthly prices
                     int commitmentPeriod = service.PlanPrice.CommitmentPeriod > 0 ? service.PlanPrice.CommitmentPeriod : 1;
@@ -191,7 +192,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         OriginalPrice = service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount,
                         DiscountedPrice = service.PlanPrice.NetCost,
                         DiscountPercentage = service.PlanPrice.DiscountPercent,
-                        DiscountValue = service.PlanPrice.PromotionDiscountAmount,
+                        DiscountValue = service.PlanPrice.TotalPromotionDiscountAmount,
                         DiscountedPriceVATExc = priceAfterDiscount, // Price after discount, excluding VAT
                         OriginalPriceVATExc = priceWithoutVAT,
                         VATPercentage = (decimal)(_vATPercent * 100), // VAT percentage from config
@@ -207,7 +208,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         DiscountedPriceVATIncl = totalPriceWithVAT,
                         PlanCardDiscountedPrice = totalPriceWithVAT,
                         PlanCardPrice = totalPriceWithVAT,
-                        OriginalPriceVATIncl = (priceWithoutVAT - discountAmount) * (1 + _vATPercent)
+                        OriginalPriceVATIncl = (priceWithoutVAT - discountAmount) * (1 + _vATPercent),
+                        PriceWithVATExcDiscount = priceWithVATExcDiscount,
                     });
                 }
             }
