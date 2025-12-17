@@ -170,9 +170,9 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
                     // Calculate prices using formula: (PriceWithoutVAT - DiscountAmount) + VAT%
                     // PriceWithoutVAT = TotalCostVATExc
-                    decimal priceWithoutVAT = (decimal)service.PlanPrice.NetCost;
+                    decimal priceWithoutVAT = (decimal)service.PlanPrice.NetCost + (decimal)service.PlanPrice.TotalPromotionDiscountAmount;
                     decimal discountAmount = (decimal)service.PlanPrice.TotalPromotionDiscountAmount;
-                    decimal priceAfterDiscount = priceWithoutVAT - discountAmount;
+                    decimal priceAfterDiscount = (decimal)service.PlanPrice.NetCost;
                     decimal vatAmount = Math.Round(priceAfterDiscount * _vATPercent, 2);
                     decimal totalPriceWithVAT = priceAfterDiscount + vatAmount;
                     decimal priceWithVATExcDiscount = priceWithoutVAT + vatAmount;
