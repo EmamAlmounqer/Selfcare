@@ -253,13 +253,13 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
     [Serializable]
     public class OnboardingPaymentSummaryResponse : ReturnResponse
     {
-        [DataMember]
+        [DataMember(Name = "reference_number")]
         public string ReferenceNumber { get; set; }
-        [DataMember]
+        [DataMember(Name = "date_time")]
         public DateTime DateTime { get; set; }
-        [DataMember]
+        [DataMember(Name = "payment_method")]
         public int PaymentMethod { get; set; }
-        [DataMember]
+        [DataMember(Name = "amount")]
         public decimal Amount { get; set; }
     }
 }
