@@ -946,11 +946,8 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
 
             using (WSCEntities db = new WSCEntities())
             {
-                var request = db.DeliveryRequest.FirstOrDefault(
-                    x => x.RegID == regId && 
-                    x.RequestStatus == 
-                    (int)CallDeliveryAPIs.CarryDataContracts.
-                    DeliveryRequestStatus.Initial);
+                var request = db.OnboardingCustomerAddress
+                    .Where(a => a.RegId == regId).FirstOrDefault();
 
                 if (request == null)
                 {
@@ -973,8 +970,10 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                     response.Longitude = longitude;
                 }
 
+                response.CustomerName = request.CustomerName;
                 response.MobileNumber = request.MobileNumber;
                 response.AddressDetails = request.AddressDetails;
+                response.NavigationInstructions = request.NavigationInstruction;
             }
 
             response.Response = 

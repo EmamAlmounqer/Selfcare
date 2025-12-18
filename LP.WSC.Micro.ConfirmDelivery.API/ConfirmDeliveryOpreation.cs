@@ -7,6 +7,7 @@ using LP.WSC.Micro.DataContract.NBO.ConfirmDelivery;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Data.SqlClient;
 using System.Linq;
 using System.ServiceModel.Channels;
 using System.ServiceModel.Web;
@@ -392,114 +393,38 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
             CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus status = CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial)
         {
             var response = new SaveDeliveryInfoResponse();
-            DeliveryRequest saveDeliveryRequest;
-            string customerID = string.Empty;
-            Booked_Numbers booking = null;
-            var regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-
+            int regId = 0;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            
+            if (regId == 0)
+            {
+                response.Response = new ValidationMsg()[ResponseCode.CallloginFirst].Result;
+                return response;
+            }
+            bool isNew = true;
             using (WSCEntities db = new WSCEntities())
             {
-                customerID = db.Registration.FirstOrDefault(p => p.ID == regId).CustomerID;
-                booking = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 1);
-                if (booking == null)
-                {
-                    booking = new Booked_Numbers();
-                }
-                saveDeliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId);
-                CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus requestStatus = status;
+                var customerAddress = db.OnboardingCustomerAddress.Where(a => a.RegId == regId).FirstOrDefault();
 
+                if (customerAddress != null)  isNew = false;
+                else  customerAddress = new OnboardingCustomerAddress();
 
-                if (saveDeliveryRequest == null)
-                {
-                    saveDeliveryRequest = new DeliveryRequest();
-                    AddDeliveryInfo(saveDeliveryRequest,
-                        regId,
-                        booking.ID,
-                        longitude,
-                        latitude,
-                        navigationInstruction,
-                        mobileNumber,
-                        customerName,
-                        operation,
-                        address,
-                        requestStatus);
-                    db.DeliveryRequest.Add(saveDeliveryRequest);
-                }
-                else
-                {
-                    if (saveDeliveryRequest.DeliveryStatusId != null)
-                    {
-                        response.Response = (new ValidationMsg())[ResponseCode.YouAlreadyRequestedDeliveryYourDeliveryInProgress].Result;
-                        response.DeliveryRequestID = saveDeliveryRequest.ID;
-                        return response;
-                    }
-                    UpdateDeliveryInfo(saveDeliveryRequest,
-                        longitude,
-                        latitude,
-                        navigationInstruction,
-                        mobileNumber,
-                        customerName,
-                        operation,
-                        address,
-                        requestStatus);
-                }
+                customerAddress.RegId = regId;
+                customerAddress.MobileNumber = mobileNumber;
+                customerAddress.CustomerName = customerName;
+                customerAddress.Longitude = longitude.ToString();
+                customerAddress.Latitude = latitude.ToString();
+                customerAddress.AddressDetails = address;
+                customerAddress.NavigationInstruction = navigationInstruction;
+
+                if (isNew) db.OnboardingCustomerAddress.Add(customerAddress);
+
                 db.SaveChanges();
-                response.DeliveryRequestID = saveDeliveryRequest.ID;
 
                 response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                HttpClientContext.Add("ResponseCode", "8");
-                response.Response.Code = 8;
             }
             return response;
-        }
-        private void UpdateDeliveryInfo(DeliveryRequest deliveryRequest,
-            double longitude,
-            double latitude,
-            string navigationInstruction,
-            string mobileNumber,
-            string customerName,
-            int operation,
-            string address,
-            CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus status)
-        {
-            deliveryRequest.Latitude = latitude.ToString();
-            deliveryRequest.Longitude = longitude.ToString();
-            deliveryRequest.MobileNumber = mobileNumber;
-            deliveryRequest.NavigationInstructions = navigationInstruction;
-            deliveryRequest.CustomerName = customerName;
-            deliveryRequest.OperationType = operation;
-            deliveryRequest.RequestDateTime = DateTime.Now;
-            deliveryRequest.RequestStatus = (int)status;
-            deliveryRequest.AddressDetails = address;
-        }
-        private void AddDeliveryInfo(DeliveryRequest deliveryRequest,
-            int regId,
-            int bookingId,
-            double longitude,
-            double latitude,
-            string navigationInstruction,
-            string mobileNumber,
-            string customerName,
-            int operation,
-            string address,
-            CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus status)
-        {
-            deliveryRequest.Latitude = latitude.ToString();
-            deliveryRequest.Longitude = longitude.ToString();
-            deliveryRequest.RegID = regId;
-            deliveryRequest.NumberBookingID = bookingId;
-            deliveryRequest.CareemBookingID = "0";
-            deliveryRequest.MobileNumber = mobileNumber;
-            deliveryRequest.NavigationInstructions = navigationInstruction;
-            deliveryRequest.DriverName = "unknown driver_name";
-            deliveryRequest.DriverPhoneNumber = "unknown driver_number";
-            deliveryRequest.VehiclePlateNumber = "unknown license_plate";
-            deliveryRequest.CustomerName = customerName;
-            deliveryRequest.OperationType = operation;
-            deliveryRequest.RequestDateTime = DateTime.Now;
-            deliveryRequest.RequestStatus = (int)status;
-            deliveryRequest.DeliveryStatusId = null;
-            deliveryRequest.AddressDetails = address;
         }
     }
 }

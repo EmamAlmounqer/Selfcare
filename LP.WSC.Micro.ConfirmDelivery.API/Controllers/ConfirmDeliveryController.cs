@@ -1,12 +1,13 @@
-﻿using System;
+﻿using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Micro.DataContract.NBO.ConfirmDelivery;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
-using System.Web.Http;
 using System.ServiceModel;
-using LP.WSC.Core.General;
-using LP.WSC.Micro.DataContract.NBO.ConfirmDelivery;
+using System.Web.Http;
 using VMSA.Common.AuditLog;
 
 
@@ -236,29 +237,37 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
         public SaveDeliveryInfoResponse SaveDeliverSIMInfo(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, string address)
         {
             var returnParam = new SaveDeliveryInfoResponse();
-            WebAPIResponse faildresponse;
+            WebAPIResponse failedResponse;
             try
             {
                 using (ConfirmDeliveryOpreation opration = new ConfirmDeliveryOpreation())
                 {
-                    returnParam = opration.SaveDeliveryInfo(longitude, latitude, navigationInstruction, mobileNumber, customerName, operation, address);
+                    returnParam = opration.SaveDeliveryInfo(longitude, latitude, 
+                        navigationInstruction, mobileNumber, customerName, operation, address);
                 }
 
             }
             catch (Exception ex)
             {
                 Core.Logs.Logs.Error(ex, null);
-                SendResponse(0, HttpStatusCode.InternalServerError);
+                failedResponse = new WebAPIResponse();
+                failedResponse.ErrorCode = returnParam.Response.Code;
+                failedResponse.ErrorMessage = ex.Message;
+                SendResponse(failedResponse, HttpStatusCode.InternalServerError);
             }
 
             if (returnParam.Response.Code == 8)
-                return SendResponse(returnParam, HttpStatusCode.OK);
+            {
+                if (string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
+                    HttpClientContext.Add("ResponseCode", "8");
+                return SendResponse(returnParam);
+            }
             else
             {
-                faildresponse = new WebAPIResponse();
-                faildresponse.ErrorCode = returnParam.Response.Code;
-                faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                failedResponse = new WebAPIResponse();
+                failedResponse.ErrorCode = returnParam.Response.Code;
+                failedResponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                SendResponse(failedResponse, HttpStatusCode.InternalServerError);
                 return returnParam;
             }
         }

@@ -12,6 +12,8 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
+    using System.Data.Entity.Core.Objects;
+    using System.Linq;
     
     public partial class WSCEntities : DbContext
     {
@@ -48,6 +50,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AvailableEventsLookUps_Preprod> AvailableEventsLookUps_Preprod { get; set; }
         public virtual DbSet<BlockingInfo> BlockingInfo { get; set; }
         public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
+        public virtual DbSet<BookedNumbersRawEvent> BookedNumbersRawEvent { get; set; }
         public virtual DbSet<BookingStatus> BookingStatus { get; set; }
         public virtual DbSet<BoostersHistory> BoostersHistory { get; set; }
         public virtual DbSet<BQDetails> BQDetails { get; set; }
@@ -74,9 +77,11 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CRM_LogTransaction> CRM_LogTransaction { get; set; }
         public virtual DbSet<CustomerAdsConsumption> CustomerAdsConsumption { get; set; }
         public virtual DbSet<CustomerAgeRange> CustomerAgeRange { get; set; }
+        public virtual DbSet<CustomerAgeRangeRawEvent> CustomerAgeRangeRawEvent { get; set; }
         public virtual DbSet<CustomerContactInfo> CustomerContactInfo { get; set; }
         public virtual DbSet<CustomerDelivaryErrors> CustomerDelivaryErrors { get; set; }
         public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
+        public virtual DbSet<CustomerEligibililtyRawEvent> CustomerEligibililtyRawEvent { get; set; }
         public virtual DbSet<CustomerFlowStatusFlags> CustomerFlowStatusFlags { get; set; }
         public virtual DbSet<CustomerIdUpdate> CustomerIdUpdate { get; set; }
         public virtual DbSet<CustomerMigrationDetails> CustomerMigrationDetails { get; set; }
@@ -155,6 +160,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<NPSLogs> NPSLogs { get; set; }
         public virtual DbSet<OffersDetail> OffersDetail { get; set; }
         public virtual DbSet<OffersDetail_preprod> OffersDetail_preprod { get; set; }
+        public virtual DbSet<OnboardingCustomerAddress> OnboardingCustomerAddress { get; set; }
         public virtual DbSet<OneTimeRechargeByCardLog> OneTimeRechargeByCardLog { get; set; }
         public virtual DbSet<OperationType> OperationType { get; set; }
         public virtual DbSet<OTP> OTP { get; set; }
@@ -190,7 +196,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<PromotionType> PromotionType { get; set; }
         public virtual DbSet<PromoType> PromoType { get; set; }
         public virtual DbSet<Province> Province { get; set; }
-        public virtual DbSet<RawEvent> RawEvent { get; set; }
         public virtual DbSet<RechargServicestatus> RechargServicestatus { get; set; }
         public virtual DbSet<Recurrent> Recurrent { get; set; }
         public virtual DbSet<RecurrentTransaction> RecurrentTransaction { get; set; }
@@ -201,6 +206,9 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
         public virtual DbSet<RegistrationLoginProvider> RegistrationLoginProvider { get; set; }
         public virtual DbSet<RegistrationLoginProviderDetails> RegistrationLoginProviderDetails { get; set; }
+        public virtual DbSet<RegistrationLoginProviderDetailsRawEvent> RegistrationLoginProviderDetailsRawEvent { get; set; }
+        public virtual DbSet<RegistrationLoginProviderRawEvent> RegistrationLoginProviderRawEvent { get; set; }
+        public virtual DbSet<RegistrationRawEvent> RegistrationRawEvent { get; set; }
         public virtual DbSet<RegistrationStatus> RegistrationStatus { get; set; }
         public virtual DbSet<RegistrationUserProfile> RegistrationUserProfile { get; set; }
         public virtual DbSet<ReportCoverage> ReportCoverage { get; set; }
@@ -278,5 +286,282 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Province_BackUp> Province_BackUp { get; set; }
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<SIMDeliveryOptionMapping> SIMDeliveryOptionMapping { get; set; }
+        public virtual DbSet<GetProductSellingTransaction> GetProductSellingTransaction { get; set; }
+        public virtual DbSet<ProductSellingTransaction> ProductSellingTransaction { get; set; }
+        public virtual DbSet<RefundableTransactions> RefundableTransactions { get; set; }
+    
+        public virtual int ConfirmPayment(Nullable<int> paymentTransactionId, ObjectParameter result)
+        {
+            var paymentTransactionIdParameter = paymentTransactionId.HasValue ?
+                new ObjectParameter("PaymentTransactionId", paymentTransactionId) :
+                new ObjectParameter("PaymentTransactionId", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("ConfirmPayment", paymentTransactionIdParameter, result);
+        }
+    
+        public virtual int GetInstantCommissionReport(string from, string to, string dealerCode)
+        {
+            var fromParameter = from != null ?
+                new ObjectParameter("From", from) :
+                new ObjectParameter("From", typeof(string));
+    
+            var toParameter = to != null ?
+                new ObjectParameter("To", to) :
+                new ObjectParameter("To", typeof(string));
+    
+            var dealerCodeParameter = dealerCode != null ?
+                new ObjectParameter("DealerCode", dealerCode) :
+                new ObjectParameter("DealerCode", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetInstantCommissionReport", fromParameter, toParameter, dealerCodeParameter);
+        }
+    
+        public virtual int GetPendingFPEs()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetPendingFPEs");
+        }
+    
+        public virtual int sp_alterdiagram(string diagramname, Nullable<int> owner_id, Nullable<int> version, byte[] definition)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            var versionParameter = version.HasValue ?
+                new ObjectParameter("version", version) :
+                new ObjectParameter("version", typeof(int));
+    
+            var definitionParameter = definition != null ?
+                new ObjectParameter("definition", definition) :
+                new ObjectParameter("definition", typeof(byte[]));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_alterdiagram", diagramnameParameter, owner_idParameter, versionParameter, definitionParameter);
+        }
+    
+        public virtual int sp_creatediagram(string diagramname, Nullable<int> owner_id, Nullable<int> version, byte[] definition)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            var versionParameter = version.HasValue ?
+                new ObjectParameter("version", version) :
+                new ObjectParameter("version", typeof(int));
+    
+            var definitionParameter = definition != null ?
+                new ObjectParameter("definition", definition) :
+                new ObjectParameter("definition", typeof(byte[]));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_creatediagram", diagramnameParameter, owner_idParameter, versionParameter, definitionParameter);
+        }
+    
+        public virtual int sp_dropdiagram(string diagramname, Nullable<int> owner_id)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_dropdiagram", diagramnameParameter, owner_idParameter);
+        }
+    
+        public virtual ObjectResult<sp_helpdiagramdefinition_Result> sp_helpdiagramdefinition(string diagramname, Nullable<int> owner_id)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_helpdiagramdefinition_Result>("sp_helpdiagramdefinition", diagramnameParameter, owner_idParameter);
+        }
+    
+        public virtual ObjectResult<sp_helpdiagrams_Result> sp_helpdiagrams(string diagramname, Nullable<int> owner_id)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_helpdiagrams_Result>("sp_helpdiagrams", diagramnameParameter, owner_idParameter);
+        }
+    
+        public virtual int SP_IsSendStatus(Nullable<int> iD, ObjectParameter result)
+        {
+            var iDParameter = iD.HasValue ?
+                new ObjectParameter("ID", iD) :
+                new ObjectParameter("ID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_IsSendStatus", iDParameter, result);
+        }
+    
+        public virtual int sp_renamediagram(string diagramname, Nullable<int> owner_id, string new_diagramname)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            var new_diagramnameParameter = new_diagramname != null ?
+                new ObjectParameter("new_diagramname", new_diagramname) :
+                new ObjectParameter("new_diagramname", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_renamediagram", diagramnameParameter, owner_idParameter, new_diagramnameParameter);
+        }
+    
+        public virtual int sp_upgraddiagrams()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_upgraddiagrams");
+        }
+    
+        public virtual int SyncProducts()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SyncProducts");
+        }
+    
+        public virtual int usp_Backfill_BookedNumbers(string pkColumn, Nullable<int> batchSize, Nullable<int> startID, Nullable<int> endID)
+        {
+            var pkColumnParameter = pkColumn != null ?
+                new ObjectParameter("PkColumn", pkColumn) :
+                new ObjectParameter("PkColumn", typeof(string));
+    
+            var batchSizeParameter = batchSize.HasValue ?
+                new ObjectParameter("BatchSize", batchSize) :
+                new ObjectParameter("BatchSize", typeof(int));
+    
+            var startIDParameter = startID.HasValue ?
+                new ObjectParameter("StartID", startID) :
+                new ObjectParameter("StartID", typeof(int));
+    
+            var endIDParameter = endID.HasValue ?
+                new ObjectParameter("EndID", endID) :
+                new ObjectParameter("EndID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_Backfill_BookedNumbers", pkColumnParameter, batchSizeParameter, startIDParameter, endIDParameter);
+        }
+    
+        public virtual int usp_Backfill_CustomerAgeRange(string pkColumn, Nullable<int> batchSize, Nullable<int> startID, Nullable<int> endID)
+        {
+            var pkColumnParameter = pkColumn != null ?
+                new ObjectParameter("PkColumn", pkColumn) :
+                new ObjectParameter("PkColumn", typeof(string));
+    
+            var batchSizeParameter = batchSize.HasValue ?
+                new ObjectParameter("BatchSize", batchSize) :
+                new ObjectParameter("BatchSize", typeof(int));
+    
+            var startIDParameter = startID.HasValue ?
+                new ObjectParameter("StartID", startID) :
+                new ObjectParameter("StartID", typeof(int));
+    
+            var endIDParameter = endID.HasValue ?
+                new ObjectParameter("EndID", endID) :
+                new ObjectParameter("EndID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_Backfill_CustomerAgeRange", pkColumnParameter, batchSizeParameter, startIDParameter, endIDParameter);
+        }
+    
+        public virtual int usp_Backfill_CustomerEligibililty(string pkColumn, Nullable<int> batchSize, Nullable<int> startID, Nullable<int> endID)
+        {
+            var pkColumnParameter = pkColumn != null ?
+                new ObjectParameter("PkColumn", pkColumn) :
+                new ObjectParameter("PkColumn", typeof(string));
+    
+            var batchSizeParameter = batchSize.HasValue ?
+                new ObjectParameter("BatchSize", batchSize) :
+                new ObjectParameter("BatchSize", typeof(int));
+    
+            var startIDParameter = startID.HasValue ?
+                new ObjectParameter("StartID", startID) :
+                new ObjectParameter("StartID", typeof(int));
+    
+            var endIDParameter = endID.HasValue ?
+                new ObjectParameter("EndID", endID) :
+                new ObjectParameter("EndID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_Backfill_CustomerEligibililty", pkColumnParameter, batchSizeParameter, startIDParameter, endIDParameter);
+        }
+    
+        public virtual int usp_Backfill_Registration(string pkColumn, Nullable<int> batchSize, Nullable<int> startID, Nullable<int> endID)
+        {
+            var pkColumnParameter = pkColumn != null ?
+                new ObjectParameter("PkColumn", pkColumn) :
+                new ObjectParameter("PkColumn", typeof(string));
+    
+            var batchSizeParameter = batchSize.HasValue ?
+                new ObjectParameter("BatchSize", batchSize) :
+                new ObjectParameter("BatchSize", typeof(int));
+    
+            var startIDParameter = startID.HasValue ?
+                new ObjectParameter("StartID", startID) :
+                new ObjectParameter("StartID", typeof(int));
+    
+            var endIDParameter = endID.HasValue ?
+                new ObjectParameter("EndID", endID) :
+                new ObjectParameter("EndID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_Backfill_Registration", pkColumnParameter, batchSizeParameter, startIDParameter, endIDParameter);
+        }
+    
+        public virtual int usp_Backfill_RegistrationLoginProvider(string pkColumn, Nullable<int> batchSize, Nullable<int> startID, Nullable<int> endID)
+        {
+            var pkColumnParameter = pkColumn != null ?
+                new ObjectParameter("PkColumn", pkColumn) :
+                new ObjectParameter("PkColumn", typeof(string));
+    
+            var batchSizeParameter = batchSize.HasValue ?
+                new ObjectParameter("BatchSize", batchSize) :
+                new ObjectParameter("BatchSize", typeof(int));
+    
+            var startIDParameter = startID.HasValue ?
+                new ObjectParameter("StartID", startID) :
+                new ObjectParameter("StartID", typeof(int));
+    
+            var endIDParameter = endID.HasValue ?
+                new ObjectParameter("EndID", endID) :
+                new ObjectParameter("EndID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_Backfill_RegistrationLoginProvider", pkColumnParameter, batchSizeParameter, startIDParameter, endIDParameter);
+        }
+    
+        public virtual int usp_Backfill_RegistrationLoginProviderDetails(string pkColumn, Nullable<int> batchSize, Nullable<int> startID, Nullable<int> endID)
+        {
+            var pkColumnParameter = pkColumn != null ?
+                new ObjectParameter("PkColumn", pkColumn) :
+                new ObjectParameter("PkColumn", typeof(string));
+    
+            var batchSizeParameter = batchSize.HasValue ?
+                new ObjectParameter("BatchSize", batchSize) :
+                new ObjectParameter("BatchSize", typeof(int));
+    
+            var startIDParameter = startID.HasValue ?
+                new ObjectParameter("StartID", startID) :
+                new ObjectParameter("StartID", typeof(int));
+    
+            var endIDParameter = endID.HasValue ?
+                new ObjectParameter("EndID", endID) :
+                new ObjectParameter("EndID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_Backfill_RegistrationLoginProviderDetails", pkColumnParameter, batchSizeParameter, startIDParameter, endIDParameter);
+        }
     }
 }

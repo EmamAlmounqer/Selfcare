@@ -189,6 +189,9 @@
     <Compile Include="BlockingInfo.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="BookedNumbersRawEvent.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Booked_Numbers.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -309,6 +312,9 @@
     <Compile Include="CustomerAgeRange.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CustomerAgeRangeRawEvent.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="CustomerContactInfo.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -316,6 +322,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CustomerEligibililty.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CustomerEligibililtyRawEvent.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CustomerFlowStatusFlags.cs">
@@ -434,6 +443,9 @@
     </Compile>
     <Compile Include="GetCreditTransferTransactions_Result.cs">
       <DependentUpon>CreditTransferModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetProductSellingTransaction.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="GovernorateAreas.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -582,6 +594,9 @@
     <Compile Include="OffersDetail_preprod.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="OnboardingCustomerAddress.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="OneTimeRechargeByCardLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -669,6 +684,9 @@
     <Compile Include="ProductSellingException.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ProductSellingTransaction.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="PromoCode.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -712,9 +730,6 @@
     <Compile Include="Province_BackUp.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="RawEvent.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="RechargServicestatus.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -733,6 +748,9 @@
     <Compile Include="RedemptionLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="RefundableTransactions.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Registration.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -743,6 +761,15 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="RegistrationLoginProviderDetails.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RegistrationLoginProviderDetailsRawEvent.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RegistrationLoginProviderRawEvent.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RegistrationRawEvent.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="RegistrationStatus.cs">
@@ -827,6 +854,12 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="SocialQueueHistory.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_helpdiagramdefinition_Result.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_helpdiagrams_Result.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="StarterPlan.cs">

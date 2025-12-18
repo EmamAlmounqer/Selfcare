@@ -50,7 +50,5 @@ namespace LP.WSC.Micro.DataContract.NBO.ConfirmDelivery
     [DataContract]
     public class SaveDeliveryInfoResponse : ReturnResponse
     {
-        [DataMember]
-        public int DeliveryRequestID { set; get; }
     }
 }

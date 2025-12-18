@@ -12,14 +12,17 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class RawEvent
+    public partial class OnboardingCustomerAddress
     {
-        public long EventID { get; set; }
-        public string EventSource { get; set; }
-        public string EventType { get; set; }
-        public string Operation { get; set; }
-        public int EntityID { get; set; }
-        public string Payload { get; set; }
-        public System.DateTime EventTime { get; set; }
+        public int Id { get; set; }
+        public int RegId { get; set; }
+        public string Latitude { get; set; }
+        public string Longitude { get; set; }
+        public string NavigationInstruction { get; set; }
+        public string CustomerName { get; set; }
+        public string MobileNumber { get; set; }
+        public string AddressDetails { get; set; }
+    
+        public virtual Registration Registration { get; set; }
     }
 }

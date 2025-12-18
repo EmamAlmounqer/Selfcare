@@ -340,8 +340,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
 
             int regId = -1;
             if (ClientContext.Instance != null && 
-                (ClientContext.Instance["Email"] != null || 
-                ClientContext.Instance["RegId"] != null))
+                ClientContext.Instance["RegId"] != null)
             {
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }

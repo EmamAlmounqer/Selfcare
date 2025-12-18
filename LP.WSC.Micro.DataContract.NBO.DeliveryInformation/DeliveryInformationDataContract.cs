@@ -108,5 +108,9 @@ namespace LP.WSC.Micro.DataContract.NBO.DeliveryInformation
         public string MobileNumber { get; set; }
         [DataMember]
         public string AddressDetails { get; set; }
+        [DataMember]
+        public string CustomerName { get; set; }
+        [DataMember]
+        public string NavigationInstructions { get; set; }
     }
 }
