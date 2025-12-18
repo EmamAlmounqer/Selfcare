@@ -345,12 +345,12 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
 
-                if (regId == 0)
-                {
-                    result.Response = new ValidationMsg()[ResponseCode.CallloginFirst].Result;
-                    return result;
-                }
+            if (regId == 0)
+            {
+                result.Response = new ValidationMsg()[ResponseCode.CallloginFirst].Result;
+                return result;
             }
 
             string bookedNumber;
@@ -386,6 +386,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                 result.Amount = Math.Round(servicePayment.Amount.Value, 2);
             }
 
+            result.Response = new ValidationMsg()[ResponseCode.Success].Result;
             return result;
         }
     }
