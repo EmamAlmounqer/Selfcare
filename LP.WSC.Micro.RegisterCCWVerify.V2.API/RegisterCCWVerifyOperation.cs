@@ -368,7 +368,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                 }
 
                 ServicePayment servicePayment = db.ServicePayment
-                    .Where(sp => sp.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding
+                    .Where(sp => 
+                        (sp.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding
+                            || sp.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard)
                         && sp.RegId == regId
                         && sp.MSISDN == bookedNumber
                         && sp.IsConfirmed == true)
