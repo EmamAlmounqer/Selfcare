@@ -634,17 +634,16 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                             CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0"),
                                             RemainingCycleOfGetThirdFree = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0")
                                         });
-                                        if (Promotion != null && Promotion.Any(x => x.Type == "PercentDiscount") && pack.AutoRenewDiscountPercentage != 0 && !DiscountsPromotionClass.Contains(p.FreePlan.PromotionClass))
+                                        if (Promotion != null && Promotion.Any(x => x.Type == "PercentDiscount") && pack.AutoRenewDiscountPercentage != 0)
                                         {
-                                            pack.AutoRenewDiscountPercentage = 0;
-                                            if (pack.PriceDetails != null)
+                                            if (DiscountsPromotionClass.Contains(p.FreePlan.PromotionClass))
                                             {
-                                                var discountItem = pack.PriceDetails.FirstOrDefault(x => x.Type == "Discount");
-                                                if (discountItem != null)
-                                                {
-                                                    pack.PriceDetails.Remove(discountItem);
-                                                }
+                                                if (p.FreePlan.IsCVM == true)
+                                                    pack.AutoRenewDiscountPercentage = 0;
                                             }
+                                            else
+                                                pack.AutoRenewDiscountPercentage = 0;
+
 
                                         }
                                     }
@@ -2036,7 +2035,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                         if (priceResultCode.ErrorCode == "000")
                         {
-                            CurrentPlansResponseobj.Local.PackagePrice = planPrice.NetCost + planPrice.PromotionDiscountAmount;
+                            CurrentPlansResponseobj.Local.PackagePrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;//planPrice.NetCost + planPrice.PromotionDiscountAmount;
                             CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
                             CurrentPlansResponseobj.Local.PlanPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
 
