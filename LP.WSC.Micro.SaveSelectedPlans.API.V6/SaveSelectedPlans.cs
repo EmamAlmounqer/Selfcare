@@ -639,8 +639,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 savedPlan.DiscountedPrice = (float)planprice.NetCost;
                                 savedPlan.DiscountPercentage = (float)planprice.DiscountPercent;
                                 savedPlan.DiscountValue = (float)planprice.DiscountAmount;
-                                savedPlan.OriginalPrice = (float)planprice.NetCost;
-                                savedPlan.OriginalPriceVATExc = planprice.NetCostVATExc;
+                                savedPlan.OriginalPrice = (float)planprice.TotalCost;
+                                savedPlan.OriginalPriceVATExc = planprice.TotalCostVATExc;
                                 savedPlan.VATPercentage = planprice.VATPercentage;
                                 savedPlan.DiscountedPriceVATExc = planprice.NetCostVATExc;
                                 savedPlan.PriceDetails = planprice.PriceDetails == null ? null : planprice.PriceDetails.Select(x => new DataContract.SaveSelectedPlansV3.PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
