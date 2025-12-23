@@ -94,6 +94,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     Response.VATAmount = Response.VATAmount - ((Math.Round(planCost * multiplier, 3) / multiplier) * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]));
                 }
                 var originalVAT = Math.Round((Response.TotalOriginalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])), 3);
+                Response.OriginalVATAmount = originalVAT;
                 Response.TotalAmountVatIncluded = Math.Round((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier, 3) / multiplier;
                 Response.TotalOriginalAmountVatIncluded = Math.Round((Response.TotalOriginalAmountVatExcluded + originalVAT) * multiplier, 3) / multiplier;
                 Response.TotalDiscountAmount = Response.TotalOriginalAmountVatIncluded - Response.TotalAmountVatIncluded;

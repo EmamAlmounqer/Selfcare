@@ -361,6 +361,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public decimal VATAmount { set; get; }
         [DataMember]
+        public decimal OriginalVATAmount { set; get; }
+        [DataMember]
         public List<SubscriptionType> Promotions { set; get; }
         [DataMember]
         public bool isPlanPaid { set; get; }
