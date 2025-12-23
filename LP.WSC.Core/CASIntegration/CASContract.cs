@@ -68,6 +68,9 @@ namespace LP.WSC.Core.CASIntegration
         public string Process { get; set; }
 
         [DataMember]
+        public int[] PromotionIds { get; set; }
+
+        [DataMember]
         public string RatePlan { get; set; }
 
         [DataMember]

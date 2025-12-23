@@ -1482,7 +1482,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         cRMContactID = registration.CustomerID,
                         deviceId = registration.DeviceId,
                         scProductCode = scProductCode,
-                        simPrice = tygoOrder.TotalAmount ?? 0
+                        simPrice = tygoOrder.TotalAmount ?? 0,
+                        PromotionIds = new[] { 88 }
                     };
 
                     // Use TotalAmount from TygoOrder which includes discounted price with VAT

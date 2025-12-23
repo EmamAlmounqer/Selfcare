@@ -108,7 +108,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 foreach (var socialNetwork in plan.SocialChannels)
                 {
                     SocialNetworkStandardResponse item = new SocialNetworkStandardResponse();
-                    item.Name = socialNetwork.Code;
+                    item.name = socialNetwork.Code;
                     item.IsLimited = socialNetwork.IsLimited;
 
                     list.Add(item);

@@ -286,8 +286,8 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
     [DataContract]
     public class SocialNetworkStandardResponse
     {
-        [DataMember]
-        public string Name { set; get; }
+        [DataMember(Name = "name")]
+        public string name { set; get; }
 
         [DataMember]
         public bool IsLimited { set; get; }
