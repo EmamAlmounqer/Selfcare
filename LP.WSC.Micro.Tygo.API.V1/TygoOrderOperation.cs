@@ -68,8 +68,10 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     if (activeBooking != null)
                     {
                         activeBooking.IDNumber = IDNumber;
-                        activeBooking.IDType = int.Parse(IDType);
-                        activeBooking.Nationality = int.Parse(NationalityID);
+                        // Removed IDType and Nationality assignment to avoid FK constraint violations
+                        // These values will be stored in TygoOrder during PlaceOrder instead
+                        // activeBooking.IDType = int.Parse(IDType);
+                        // activeBooking.Nationality = int.Parse(NationalityID);
                         // Note: Eligibility result will be stored when PlaceOrder is called
                     }
 
@@ -438,8 +440,10 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         bookedNumber.Email = request.Customer.Email;
                         bookedNumber.CurrentMSISDN = request.Customer.ContactNumber;
                         bookedNumber.IDNumber = request.Nationality.Id;
-                        bookedNumber.IDType = int.Parse(request.Nationality.IdType);
-                        bookedNumber.Nationality = request.Nationality.CountryId;
+                        // Removed IDType and Nationality assignment to avoid FK constraint violations
+                        // These values will be stored in TygoOrder instead (see step 15)
+                        // bookedNumber.IDType = int.Parse(request.Nationality.IdType);
+                        // bookedNumber.Nationality = request.Nationality.CountryId;
 
                         // 8.5. Extend number reservation before creating order
                         // This ensures both BookingExpiryDate and TygoOrder.ExpiresAt are set to the extended value
@@ -567,6 +571,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             ExpiresAt = bookedNumber.BookingExpiryDate.Value,
                             FeesJson = JsonConvert.SerializeObject(fees),
                             TotalAmount = totalAmount,
+                            IDType = !string.IsNullOrEmpty(request.Nationality.IdType) ? int.Parse(request.Nationality.IdType) : (int?)null,
+                            Nationality = request.Nationality.CountryId > 0 ? (int?)request.Nationality.CountryId : null,
                             CreatedAt = DateTime.Now,
                             UpdatedAt = DateTime.Now
                         };
@@ -1462,11 +1468,11 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         AdvancedPaymentAmount = tygoOrder.TotalAmount ?? 0,
                         Brand = "NotFound",
                         CityID = 1, //This will be always passed as 1
-                        CountryCode = bookedNumber.Nationality + "",
+                        CountryCode = tygoOrder.Nationality.HasValue ? tygoOrder.Nationality.Value.ToString() : string.Empty,
                         Email = registration.Email ?? bookedNumber.Email,
                         IAMToken = request.IAMToken,
                         IDNumber = bookedNumber.IDNumber,
-                        IDTypeCode = bookedNumber.IDType.ToIdTypeCode(),
+                        IDTypeCode = tygoOrder.IDType.ToIdTypeCode(),
                         IMSI = eSimDetails?.IMSI ?? string.Empty,
                         IsDefaultSubscription = true,
                         IsESIMActivation = true,

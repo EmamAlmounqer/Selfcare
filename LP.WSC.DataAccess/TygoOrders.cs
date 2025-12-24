@@ -40,6 +40,8 @@ namespace LP.WSC.DataAccess
         public byte[] RowVersion { get; set; }
         public Nullable<bool> IsOtpVerified { get; set; }
         public Nullable<int> UserSelectedPlanID { get; set; }
+        public Nullable<int> IDType { get; set; }
+        public Nullable<int> Nationality { get; set; }
     
         public virtual Booked_Numbers Booked_Numbers { get; set; }
         public virtual ESimDetails ESimDetails { get; set; }

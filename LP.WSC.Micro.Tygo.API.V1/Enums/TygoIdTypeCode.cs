@@ -7,7 +7,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Enums
 {
     /// <summary>
     /// Enum representing ID Type codes for Tygo activation
-    /// Maps Booked_Numbers.IDType integer values to CAS activation IDTypeCode string values
+    /// Maps TygoOrder.IDType integer values to CAS activation IDTypeCode string values
     /// </summary>
     public enum TygoIdTypeCode
     {
@@ -45,9 +45,9 @@ namespace LP.WSC.Micro.Tygo.API.V1.Enums
         }
 
         /// <summary>
-        /// Converts Booked_Numbers.IDType integer value to IDTypeCode string
+        /// Converts TygoOrder.IDType integer value to IDTypeCode string
         /// </summary>
-        /// <param name="idType">The ID type integer value from Booked_Numbers</param>
+        /// <param name="idType">The ID type integer value from TygoOrder</param>
         /// <returns>"I" for IDType 1, "S" for IDType 2, or null if invalid</returns>
         public static string ToIdTypeCode(this int? idType)
         {
