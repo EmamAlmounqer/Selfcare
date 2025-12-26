@@ -109,7 +109,7 @@ namespace LP.WSC.Core.CASIntegration
         public string msisdn { get; set; }
 
         [DataMember]
-        public int responseCode { get; set; }
+        public int? responseCode { get; set; }  // Make nullable to handle null from CAS API
 
         [DataMember]
         public string responseMessage { get; set; }

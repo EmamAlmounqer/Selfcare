@@ -49,7 +49,25 @@ namespace LP.WSC.Core.CASIntegration
                 if (httpResponse.IsSuccessStatusCode)
                 {
                     var result = httpResponse.Content.ReadAsStringAsync().Result;
+                    
+                    // Log raw CAS response before deserialization
+                    LP.WSC.Core.Logs.Logs.Information(
+                        $"CAS Activation Response - Raw JSON: {result}", 
+                        "CAS-Activation", 
+                        null);
+                    
                     response = JsonConvert.DeserializeObject<CasActivationResponse>(result);
+                    
+                    // Log success/failure status after deserialization
+                    bool isSuccess = response.isSuccess ?? false;
+                    string statusMessage = isSuccess ? "SUCCESS" : "FAILED";
+                    string logMessage = $"CAS Activation Response - Status: {statusMessage}, " +
+                        $"ResponseCode: {response.responseCode?.ToString() ?? "null"}, " +
+                        $"ResponseMessage: {response.responseMessage ?? "null"}, " +
+                        $"IMSI: {response.imsi ?? "null"}, " +
+                        $"SMDPUrl: {response.smdpUrl ?? "null"}";
+                    
+                    LP.WSC.Core.Logs.Logs.Information(logMessage, "CAS-Activation", null);
                 }
                 else
                 {

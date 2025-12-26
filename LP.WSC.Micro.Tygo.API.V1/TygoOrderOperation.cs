@@ -485,28 +485,59 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         }
 
                         // 9. Get Plan Pricing
-                        // For Tygo: productCode comes from request.PlanId, id is always 1
+                        // Use GetPredefinedPlans with ChannelID and Promotion (same pattern as GetPlans API)
                         string productCode = "1";
-                        int planId = int.Parse(request.PlanId); // Always 1 for Tygo as per specification
+                        int planId = int.Parse(request.PlanId);
 
                         PredefinedPlan planDetails = null;
                         ResultCode resultCode;
 
-                        // Direct call to POPlanServices following the pattern
+                        // Get PromotionID from config (same as TygoPlans.cs)
+                        int promotionId = Convert.ToInt32(ConfigurationManager.AppSettings["PromotionID"]);
+
+                        // Use GetPredefinedPlans with ServiceRequest (reusing pattern from TygoPlans.cs)
                         using (POPlanServices planService = new POPlanServices())
                         {
-                            planDetails = planService.GetPredefinedPlanById(int.Parse(productCode), planId, out resultCode);
+                            PromotionRequest promotionRequest = new PromotionRequest();
+                            promotionRequest.PromotionId = promotionId;
+
+                            ServiceRequest serviceRequest = new ServiceRequest
+                            {
+                                ProductCode = int.Parse(productCode),
+                                ChannelID = 5, // Channel -> Tygo (same as GetPlans)
+                                Promotion = promotionRequest
+                            };
+
+                            // Log ServiceRequest being sent to SRE for debugging
+                            string serviceRequestJson = JsonConvert.SerializeObject(serviceRequest, Formatting.Indented);
+                            string sreRequestDetails = $"SRE ServiceRequest Details:\n" +
+                                $"PlanId='{request.PlanId}', " +
+                                $"ProductCode='{productCode}', " +
+                                $"ChannelID=5, " +
+                                $"PromotionId={promotionId}, " +
+                                $"RegId={registration.ID}\n" +
+                                $"ServiceRequest JSON:\n{serviceRequestJson}";
+                            LP.WSC.Core.Logs.Logs.Information(sreRequestDetails, "PlaceOrder", null);
+
+                            List<PredefinedPlan> plans = planService.GetPredefinedPlans(serviceRequest, out resultCode);
+
+                            // Find the specific plan by ID
+                            if (plans != null && resultCode.ErrorCode == "000")
+                            {
+                                planDetails = plans.FirstOrDefault(p => p.Id == planId);
+                            }
                         }
 
                         if (planDetails == null || resultCode.ErrorCode != "000")
                         {
-                            string errorDetails = $"POPlanServices.GetPredefinedPlanById failed: " +
+                            string errorDetails = $"POPlanServices.GetPredefinedPlans failed: " +
                                 $"PlanId='{request.PlanId}', " +
                                 $"ProductCode='{productCode}', " +
                                 $"Id={planId}, " +
                                 $"ErrorCode='{resultCode?.ErrorCode}', " +
                                 $"Message='{resultCode?.Message}', " +
                                 $"PlanDetails={planDetails != null}, " +
+                                $"PlanFound={planDetails != null}, " +
                                 $"RegId={registration.ID}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
                             response.Response = (new ValidationMsg())[ResponseCode.UnableToCallInternalService].Result;
@@ -1524,18 +1555,34 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     // 8. Call CAS activation
                     CasActivationResponse casResponse = CASWrapper.CallCasActivation(casRequest);
 
+                    // Log CAS response summary for CheckoutActivation context
+                    bool casSuccess = casResponse.isSuccess ?? false;
+                    string casResponseSummary = $"CheckoutActivation - CAS Response Summary: " +
+                        $"Success={casSuccess}, " +
+                        $"ResponseCode={casResponse.responseCode?.ToString() ?? "null"}, " +
+                        $"ResponseMessage={casResponse.responseMessage ?? "null"}, " +
+                        $"IMSI={casResponse.imsi ?? "null"}, " +
+                        $"SMDPUrl={casResponse.smdpUrl ?? "null"}, " +
+                        $"VirginOrderID={tygoOrder.VirginOrderId}, " +
+                        $"TygoOrderID={tygoOrder.TygoOrderId}";
+                    LP.WSC.Core.Logs.Logs.Information(casResponseSummary, "CheckoutActivation", null);
+
                     // 9. Map CAS response to Tygo response format
                     bool isSuccess = casResponse.isSuccess ?? false;
                     response.isSucceeded = isSuccess;
-                    if (casResponse.responseCode == 0 || casResponse.responseCode == null)
+                    
+                    // Handle nullable responseCode properly
+                    if (casResponse.responseCode == null || casResponse.responseCode == 0)
                     {
                         response.apiStatusCode = 200;
                     }
                     else
                     {
-                        response.apiStatusCode = casResponse.responseCode;
+                        response.apiStatusCode = casResponse.responseCode.Value;
                     }
-                    response.errorMessage = isSuccess ? string.Empty : casResponse.responseMessage;
+                    
+                    // Handle nullable responseMessage
+                    response.errorMessage = isSuccess ? string.Empty : (casResponse.responseMessage ?? "Unknown error");
 
                     response.returnData = new CheckoutActivationReturnData
                     {
@@ -1552,8 +1599,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         // Update ESimDetails
                         if (eSimDetails != null)
                         {
-                            eSimDetails.IMSI = casResponse.imsi;
-                            eSimDetails.SMDP_URL = casResponse.smdpUrl;
+                            eSimDetails.IMSI = casResponse.imsi ?? string.Empty;
+                            eSimDetails.SMDP_URL = casResponse.smdpUrl ?? string.Empty;
                             eSimDetails.IsValid = true;
                         }
 
@@ -1703,12 +1750,12 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 ? Convert.ToDecimal(vatPercentConfig) / 100m
                 : 0.15m; // Default to 15% if not configured
 
-            // Plan Fee calculation: (PriceWithoutVAT - TotalPromotionDiscountAmount) + VAT%
-            // Formula: TotalPlanPrice = (PriceWithoutVAT - TotalPromotionDiscountAmount) + VAT%
-            // Which equals: (TotalCostVATExc - TotalPromotionDiscountAmount) * (1 + vatPercent)
-            decimal priceWithoutVAT = (decimal)planDetails.PlanPrice.NetCost;
-            decimal discountAmount = (decimal)planDetails.PlanPrice.TotalPromotionDiscountAmount;
-            decimal planPriceAfterDiscount = priceWithoutVAT - discountAmount;
+            // Plan Fee calculation: NetCost is already the price AFTER discount
+            // Formula: TotalPlanPrice = NetCost + VAT%
+            // NetCost from SRE service is already discounted, so use it directly
+            decimal planPriceAfterDiscount = (decimal)planDetails.PlanPrice.NetCost;  // Already discounted price
+            decimal discountAmount = (decimal)planDetails.PlanPrice.TotalPromotionDiscountAmount;  // Discount amount
+            decimal originalPrice = planPriceAfterDiscount + discountAmount;  // Original price before discount (for display)
 
             // Calculate VAT on discounted price
             decimal planVATAmount = Math.Round(planPriceAfterDiscount * vatPercent, 2);
@@ -1719,7 +1766,16 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 Id = 1,
                 Name = "رسوم الباقة",
                 NameEn = "Plan Fee",
-                Value = planPriceAfterDiscount // Plan fee excluding VAT
+                Value = originalPrice // Show original price before discount (NetCost + TotalPromotionDiscountAmount)
+            });
+
+            // Discount Fee - always included in response, shown as negative value (0 if no discount)
+            fees.Add(new TygoFee
+            {
+                Id = 6,  // New ID for discount
+                Name = "خصم",
+                NameEn = "Discount",
+                Value = -discountAmount  // Negative value: -TotalPromotionDiscountAmount (will be 0 if no discount)
             });
 
             // Number Fee (based on vanity level)
@@ -1765,7 +1821,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
             });
 
             // Calculate Total Amount: (Plan after discount + Number fee) + VAT
-            // This equals: (PriceWithoutVAT - DiscountAmount + NumberFee) + VAT%
+            // This equals: (NetCost + NumberFee) + VAT%
+            // NetCost is already discounted, so total = NetCost * (1 + VAT%) + NumberFee * (1 + VAT%)
             decimal totalAmount = subtotal + totalVATAmount;
 
             fees.Add(new TygoFee
