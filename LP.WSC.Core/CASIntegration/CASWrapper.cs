@@ -30,7 +30,8 @@ namespace LP.WSC.Core.CASIntegration
         {
             CasActivationResponse response = new CasActivationResponse();
             HttpClient client = new HttpClient();
-            
+            client.Timeout = TimeSpan.FromSeconds(100);
+
             try
             {
                 // Use the configured URL directly (should be full URL)
