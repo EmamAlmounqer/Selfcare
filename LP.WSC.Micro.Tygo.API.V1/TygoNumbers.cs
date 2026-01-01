@@ -179,6 +179,14 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     string productCode = "1"; // Since tygo default product code is 1
 
                     VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == _vanityVersion || x.Version == null));
+                    
+                    // Check if there's already a primary number for this registration
+                    // If yes, set IsPrimary = false for the new number; otherwise set it to true
+                    bool hasExistingPrimaryNumber = db.Booked_Numbers.Any(x => 
+                        x.RegId == registration.ID && 
+                        x.IsPrimary == true && 
+                        x.ReservationStatus == (int)ReservationType.commit);
+                    
                     Booked_Numbers booked_numbers = new Booked_Numbers();
                     booked_numbers.RegId = registration.ID;
                     booked_numbers.BookedNumber = MSISDN;
@@ -190,7 +198,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     booked_numbers.UserIP = string.Empty;
                     booked_numbers.VanityLevelId = vanityDetails == null ? 0 : vanityDetails.Id;
                     booked_numbers.Language = "en";
-                    booked_numbers.IsPrimary = true;
+                    booked_numbers.IsPrimary = !hasExistingPrimaryNumber; // Set to false if primary exists, true otherwise
                     booked_numbers.ProductCode = productCode;
                     booked_numbers.IsTygoReg = true;
 

@@ -1511,7 +1511,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         Language = "FOREIGN",
                         MSISDN = bookedNumber.BookedNumber,
                         PaymentMethod = 5,
-                        PricePlanDeposit = tygoOrder.TotalAmount ?? 0,
+                        PricePlanDeposit = 0,
                         Process = "NORMAL",
                         RatePlan = ratePlan,
                         ReceiptNumber = String.Empty,
@@ -1533,7 +1533,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         casRequest.ReceiptNumber = tygoOrder.ServicePayment.PaymentTransactionId + "" ?? string.Empty;
                         // Use TotalAmount from TygoOrder (discounted price with VAT) instead of ServicePayment.Amount
                         casRequest.AdvancedPaymentAmount = orderTotalAmount;
-                        casRequest.PricePlanDeposit = orderTotalAmount;
+                        casRequest.PricePlanDeposit = 0;
                         casRequest.simPrice = 0; // eSIM has no SIM price
                     }
                     else
@@ -1541,7 +1541,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         casRequest.PaymentMethod = 0;
                         casRequest.ReceiptNumber = string.Empty;
                         casRequest.AdvancedPaymentAmount = orderTotalAmount;
-                        casRequest.PricePlanDeposit = orderTotalAmount;
+                        casRequest.PricePlanDeposit = 0;
                         casRequest.simPrice = 0;
                     }
 
@@ -1604,6 +1604,22 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             eSimDetails.IsValid = true;
                         }
 
+                        // Update Booked_Numbers
+                        if (bookedNumber != null)
+                        {
+                            bookedNumber.ReservationStatus = (int)ReservationType.commit; // Value 3
+                            bookedNumber.BookingStatus = 1; // Activated
+                            bookedNumber.ActivationState = 2; // Success
+                        }
+
+                        // Update Registration
+                        if (registration != null)
+                        {
+                            registration.AccountStatus = (int)AccountStatus.Active; // Value 1
+                            registration.AcountStatus = (int)DataContracts.StatusCode.RegisteredInWSC; // Value 2
+                            registration.IsSubscribed = true; // Value 1
+                        }
+
                         // Update TygoOrders
                         tygoOrder.ActivationStatus = ActivationStatus.Completed;
                         tygoOrder.OrderStatus = OrderStatus.Activated;
@@ -1615,6 +1631,12 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     }
                     else
                     {
+                        // Update Booked_Numbers on failure
+                        if (bookedNumber != null)
+                        {
+                            bookedNumber.ActivationState = 3; // Failure
+                        }
+
                         // Update activation status to Failed
                         tygoOrder.ActivationStatus = ActivationStatus.Failed;
                         tygoOrder.UpdatedAt = DateTime.Now;
