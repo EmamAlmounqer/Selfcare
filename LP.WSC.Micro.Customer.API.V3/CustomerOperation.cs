@@ -242,11 +242,13 @@ namespace LP.WSC.Micro.Customer.API
 
                         if (primaryNumber != null)
                         {
-                            if (Lang.ToLower() == "ar")
-                                Task.Run(() => NobillCustomerDetails.ModifySubscription(primaryNumber.BookedNumber, SubscribtionPropertyName.locale, SubscibtionPropertyValue.ar));
-                            else
-                                Task.Run(() => NobillCustomerDetails.ModifySubscription(primaryNumber.BookedNumber, SubscribtionPropertyName.locale, SubscibtionPropertyValue.en_GB));
-
+                            if (UpdateNobilLang)
+                            {
+                                if (Lang.ToLower() == "ar")
+                                    Task.Run(() => NobillCustomerDetails.ModifySubscription(primaryNumber.BookedNumber, SubscribtionPropertyName.locale, SubscibtionPropertyValue.ar));
+                                else
+                                    Task.Run(() => NobillCustomerDetails.ModifySubscription(primaryNumber.BookedNumber, SubscribtionPropertyName.locale, SubscibtionPropertyValue.en));
+                            }
                             string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
 
                             Email = primaryNumber.Email;

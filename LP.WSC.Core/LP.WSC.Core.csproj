@@ -947,6 +947,9 @@
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.ContentSubscriptionStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.CustomerPackageDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.CustomerRoamingSubscription.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1037,20 +1040,20 @@
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.TransferDenominiationHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\POPlanServices\PlanService.wsdl" />
-    <None Include="Service References\POPlanServices\PlanService.xsd">
+    <None Include="Service References\POPlanServices\PlanService1.wsdl" />
+    <None Include="Service References\POPlanServices\PlanService5.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService1.xsd">
+    <None Include="Service References\POPlanServices\PlanService51.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService2.xsd">
+    <None Include="Service References\POPlanServices\PlanService52.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService3.xsd">
+    <None Include="Service References\POPlanServices\PlanService53.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService4.xsd">
+    <None Include="Service References\POPlanServices\PlanService54.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.EventPaymentDetails.datasource">
@@ -1259,13 +1262,13 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\POPlanServices\PlanService1.disco" />
     <None Include="Service References\POPlanServices\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Service References\POPlanServices\configuration.svcinfo" />
     <None Include="Service References\POPlanServices\configuration91.svcinfo" />
-    <None Include="Service References\POPlanServices\PlanService.disco" />
     <None Include="Service References\wsPaymentGateWay\PaymentAPIs.disco" />
     <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.disco" />
     <None Include="Service References\PromotionService\Reference.svcmap">
