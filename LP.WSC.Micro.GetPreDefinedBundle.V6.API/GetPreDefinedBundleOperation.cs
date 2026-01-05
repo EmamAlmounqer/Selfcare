@@ -745,6 +745,10 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             var internetBundles = bundles.PreDefinedBundles.FirstOrDefault(b => b.ProductCode == 8).PreDefinedBundle;
             var filteredInternetBundles = ApplyFilters(internetFilters, internetBundles);
 
+            filteredInternetBundles = filteredInternetBundles
+                .OrderBy(b => b.MonthlyDiscountedPrice != 0m && b.MonthlyDiscountedPrice > 0m ? b.MonthlyDiscountedPrice : (b.PlanCardDiscountedPrice != 0m && b.PlanCardDiscountedPrice > 0m ? b.PlanCardDiscountedPrice : b.OriginalPrice))
+                .ToList();
+
             filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
             {
                 ProductCode = 8,
