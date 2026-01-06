@@ -820,7 +820,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
         }
 
         public List<PreDefinedPlan> GetMatchingPlans(PreDefinedBundleV4 bundle, RangeBar minutesFilter, RangeBar dataFilter, PlanFilter filters)
-        {
+            {
             var plans = bundle.Plan ?? new List<PreDefinedPlan>();
             var matchingPlans = new List<PreDefinedPlan>();
 
@@ -832,12 +832,15 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                 if (minutesFilter != null && type.Contains("voice"))
                 {
                     var minutesValue = PlanDataHelper.ExtractMinutesFromName(plan.Name).GetValueOrDefault();
+                    if (minutesValue != -1) // -1 = unlimited
+                    {
+                        if (minutesValue < minutesFilter.MinValue)
+                            return null;
+                    }
 
-                    if (minutesValue < minutesFilter.MinValue)
+                    if ((minutesValue == -1 || minutesValue > minutesFilter.MaxValue) && !minutesFilter.IsUnlimited)
                         return null;
 
-                    if (minutesValue > minutesFilter.MaxValue && !minutesFilter.IsUnlimited)
-                        return null;
                 }
 
                 // ----- Data Filter -----
@@ -845,10 +848,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                 {
                     var dataValue = PlanDataHelper.ExtractDataFromName(plan.Name).GetValueOrDefault();
 
-                    if (dataValue < (double)dataFilter.MinValue)
-                        return null;
-
-                    if (dataValue > (double)dataFilter.MaxValue && !dataFilter.IsUnlimited)
+                    if (dataValue != -1) // -1 = unlimited
+                    {
+                        if (dataValue < (double)dataFilter.MinValue)
+                            return null;
+                    }
+                    if ((dataValue == -1 || dataValue > (double)dataFilter.MaxValue) && !dataFilter.IsUnlimited)
                         return null;
                 }
 
