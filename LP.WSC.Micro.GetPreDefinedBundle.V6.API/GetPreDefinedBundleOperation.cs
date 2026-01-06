@@ -12,7 +12,6 @@ using System.Configuration;
 using System.Linq;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
-using System.Web;
 
 
 namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
@@ -27,6 +26,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
         private readonly string _familyAttributes = ConfigurationManager.AppSettings.Get("FamilyAttributes");
         private readonly string _regularAttributes = ConfigurationManager.AppSettings.Get("RegularAttributes");
         private readonly string _familyProcess = ConfigurationManager.AppSettings.Get("FamilyProcess");
+        private readonly string SERVICETYPE_DATA = "DATA";
+        private readonly string SERVICETYPE_VOICE = "VOICE";
 
         public PreDefinedBundleResponse GetPreDefinedBundlesByProductCode(PlansRequest request)
         {
@@ -584,29 +585,35 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
 
                         foreach (Service plan in service.ServiceList)
                         {
-                            double orignalSize = 0;
+                            double originalSize = 0;
                             string orignalUnit = string.Empty;
-                            if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
+
+                            if (plan.InitialValue == -1) originalSize = -1;
+                            if (IsPlanType((int)plan.ServiceType, SERVICETYPE_DATA))
                             {
-                                orignalSize = GetSizeType(plan.InitialValue).Size;
+                                originalSize = GetSizeType(plan.InitialValue).Size;
                                 orignalUnit = GetSizeType(plan.InitialValue).Type;
                             }
-                            if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                            else if (IsPlanType((int)plan.ServiceType, SERVICETYPE_VOICE))
                             {
-                                orignalSize = ConvertMillisecondsToMinutes(plan.InitialValue);
+                                originalSize = ConvertMillisecondsToMinutes(plan.InitialValue);
 
                             }
-                            plans.Add(new PreDefinedPlan()
+                            else
                             {
-                                Name = plan.Name,
-                                Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
-                                Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
-                                Value = string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
-                                PlanID = (int)plan.Id,
-                                ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
-                                Validity = plan.DurationInDays,
-                                SocialChannels = ConvertSocialChannels(plan.SocialChannels)
-                            });
+                                originalSize = plan.InitialValue;
+                            }
+                                plans.Add(new PreDefinedPlan()
+                                {
+                                    Name = plan.Name,
+                                    Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                    Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
+                                    Value = originalSize,
+                                    PlanID = (int)plan.Id,
+                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
+                                    Validity = plan.DurationInDays,
+                                    SocialChannels = ConvertSocialChannels(plan.SocialChannels)
+                                });
                         }
 
                         Promotion = new List<PackagePromotion>();
@@ -918,6 +925,16 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             data.Size = byteCount;
             data.Type = "bytes";
             return data;
+        }
+
+        private bool IsPlanType(int serviceType, string type)
+        {
+            if (Enum.IsDefined(typeof(LP.WSC.Core.Utilites.PlanType), serviceType))
+            {
+                LP.WSC.Core.Utilites.PlanType planType = (LP.WSC.Core.Utilites.PlanType)serviceType;
+                return planType.ToString().IndexOf(type, StringComparison.OrdinalIgnoreCase) >= 0;
+            }
+            return false;
         }
     }
 }
