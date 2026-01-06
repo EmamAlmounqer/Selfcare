@@ -642,6 +642,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ExtendSuspension = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ChangeProduct = 10,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -806,6 +809,18 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ActivateInactiveSubscriptionService = 52,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SwitchBuyThroughContent = 53,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MoveToPAYG = 54,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RenewRenewablePromotion = 55,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Rollover = 56,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1644,13 +1659,25 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPriceDiscount> DiscountsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<LP.WSC.Core.POPlanServices.BizErrorCodes> ErrorCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ExtensionPeriodInDaysField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionDTO> ExtraPromotionDetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.PlanDTO FreePlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int FreeServiceIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> FreeVolumeValueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsAllowedField;
@@ -1660,6 +1687,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<bool> IsAppliedPromotionWithSameServiceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsFreeVolumePlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<bool> IsIncludedWithOtherPromotionField;
@@ -1777,6 +1807,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<LP.WSC.Core.POPlanServices.BizErrorCodes> ErrorCode {
+            get {
+                return this.ErrorCodeField;
+            }
+            set {
+                if ((this.ErrorCodeField.Equals(value) != true)) {
+                    this.ErrorCodeField = value;
+                    this.RaisePropertyChanged("ErrorCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> ExpiryDate {
             get {
                 return this.ExpiryDateField;
@@ -1785,6 +1828,32 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ExpiryDateField.Equals(value) != true)) {
                     this.ExpiryDateField = value;
                     this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ExtensionPeriodInDays {
+            get {
+                return this.ExtensionPeriodInDaysField;
+            }
+            set {
+                if ((this.ExtensionPeriodInDaysField.Equals(value) != true)) {
+                    this.ExtensionPeriodInDaysField = value;
+                    this.RaisePropertyChanged("ExtensionPeriodInDays");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionDTO> ExtraPromotionDetails {
+            get {
+                return this.ExtraPromotionDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ExtraPromotionDetailsField, value) != true)) {
+                    this.ExtraPromotionDetailsField = value;
+                    this.RaisePropertyChanged("ExtraPromotionDetails");
                 }
             }
         }
@@ -1811,6 +1880,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.FreeServiceIdField.Equals(value) != true)) {
                     this.FreeServiceIdField = value;
                     this.RaisePropertyChanged("FreeServiceId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> FreeVolumeValue {
+            get {
+                return this.FreeVolumeValueField;
+            }
+            set {
+                if ((this.FreeVolumeValueField.Equals(value) != true)) {
+                    this.FreeVolumeValueField = value;
+                    this.RaisePropertyChanged("FreeVolumeValue");
                 }
             }
         }
@@ -1850,6 +1932,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsAppliedPromotionWithSameServiceTypeField.Equals(value) != true)) {
                     this.IsAppliedPromotionWithSameServiceTypeField = value;
                     this.RaisePropertyChanged("IsAppliedPromotionWithSameServiceType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsFreeVolumePlan {
+            get {
+                return this.IsFreeVolumePlanField;
+            }
+            set {
+                if ((this.IsFreeVolumePlanField.Equals(value) != true)) {
+                    this.IsFreeVolumePlanField = value;
+                    this.RaisePropertyChanged("IsFreeVolumePlan");
                 }
             }
         }
@@ -2000,7 +2095,16 @@ namespace LP.WSC.Core.POPlanServices {
         private int CommitmentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal DiscountAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private double DurationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ExtensionPeriodInDaysField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string GroupNameField;
@@ -2009,7 +2113,13 @@ namespace LP.WSC.Core.POPlanServices {
         private int IDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsCVMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsDoubleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsMetricsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsOptionalField;
@@ -2018,10 +2128,16 @@ namespace LP.WSC.Core.POPlanServices {
         private bool IsSelectedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsStandAloneField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PromotionClassField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PromotionDurationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<System.Collections.Generic.List<int>> SelectedPackagesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TypeField;
@@ -2091,6 +2207,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal DiscountAmount {
+            get {
+                return this.DiscountAmountField;
+            }
+            set {
+                if ((this.DiscountAmountField.Equals(value) != true)) {
+                    this.DiscountAmountField = value;
+                    this.RaisePropertyChanged("DiscountAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public double Duration {
             get {
                 return this.DurationField;
@@ -2099,6 +2228,32 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.DurationField.Equals(value) != true)) {
                     this.DurationField = value;
                     this.RaisePropertyChanged("Duration");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ExpiryDate {
+            get {
+                return this.ExpiryDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ExpiryDateField, value) != true)) {
+                    this.ExpiryDateField = value;
+                    this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ExtensionPeriodInDays {
+            get {
+                return this.ExtensionPeriodInDaysField;
+            }
+            set {
+                if ((this.ExtensionPeriodInDaysField.Equals(value) != true)) {
+                    this.ExtensionPeriodInDaysField = value;
+                    this.RaisePropertyChanged("ExtensionPeriodInDays");
                 }
             }
         }
@@ -2130,6 +2285,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsCVM {
+            get {
+                return this.IsCVMField;
+            }
+            set {
+                if ((this.IsCVMField.Equals(value) != true)) {
+                    this.IsCVMField = value;
+                    this.RaisePropertyChanged("IsCVM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool IsDouble {
             get {
                 return this.IsDoubleField;
@@ -2138,6 +2306,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsDoubleField.Equals(value) != true)) {
                     this.IsDoubleField = value;
                     this.RaisePropertyChanged("IsDouble");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsMetrics {
+            get {
+                return this.IsMetricsField;
+            }
+            set {
+                if ((this.IsMetricsField.Equals(value) != true)) {
+                    this.IsMetricsField = value;
+                    this.RaisePropertyChanged("IsMetrics");
                 }
             }
         }
@@ -2169,6 +2350,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsStandAlone {
+            get {
+                return this.IsStandAloneField;
+            }
+            set {
+                if ((this.IsStandAloneField.Equals(value) != true)) {
+                    this.IsStandAloneField = value;
+                    this.RaisePropertyChanged("IsStandAlone");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string PromotionClass {
             get {
                 return this.PromotionClassField;
@@ -2190,6 +2384,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.PromotionDurationField.Equals(value) != true)) {
                     this.PromotionDurationField = value;
                     this.RaisePropertyChanged("PromotionDuration");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<System.Collections.Generic.List<int>> SelectedPackages {
+            get {
+                return this.SelectedPackagesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SelectedPackagesField, value) != true)) {
+                    this.SelectedPackagesField = value;
+                    this.RaisePropertyChanged("SelectedPackages");
                 }
             }
         }
@@ -2418,6 +2625,518 @@ namespace LP.WSC.Core.POPlanServices {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BizErrorCodes", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+    public enum BizErrorCodes : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SuccessfulResult = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerHasNoSubscription = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidPlan = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NoDiscountRangeDefined = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InCorrectServiceIDs = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InCorrectPredefinedPlanID = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InCorrectVoucherStatus = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VoucherPlanNotDefined = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerPlanStatusIncorrect = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerPlanNotPaid = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToReserveVoucher = 10,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToUnReserveVoucher = 11,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerPlanNotFound = 12,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ReservedCustomerPlanNotFound = 13,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerHasActivePlan = 14,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InsufficientFund = 15,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlanAlreadyStopped = 16,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PaymentFailure = 17,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerHasNoActiveSubscriptions = 18,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ExceedsSpendingLimit = 19,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NumberIsNotActiveOrBlocked = 20,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CRMError = 21,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerHasNoSubscriptionPaymentDetails = 22,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerHasNoServiceTypeOfBooster = 23,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerServiceDetailsNotFoundInNobill = 24,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ServiceCounterNotFound = 25,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CounterNotFound = 26,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FailedToFetchAccountCounters = 27,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToGetSubscriptionType = 28,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToAdjustCounterBalance = 29,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToTransferBalanceToCounter = 30,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToRollbackBalanceToMainAccount = 31,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToChargeEvent = 32,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToCreditEvent = 33,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToAddCustomerMasterService = 34,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToAddCustomerService = 35,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToRefillCounter = 36,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToRemoveCustomerService = 37,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FailedToGetAccountBalance = 38,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToGetSubscriptionData = 39,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToGetListOfCustomerServices = 40,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToGetIsAccountHasCustomerService = 41,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToGetCustomerServiceDetailsByAccountNo = 42,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToModifyCustomerServiceByAccountNo = 43,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerHasPeindingPlan = 44,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToExtendCustomerServiceExpiryByAccountNo = 45,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Parameter_Required = 46,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Invalid_CardID = 47,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        No_Enabled_Event_Or_Default_Event_Configured = 48,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToAdjustAccountByReason = 49,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToExtendCustomerServiceExpiry = 50,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerNoFoundInAnyEnvironment = 51,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CardLimitIsNull = 52,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CardIdNotFoundAndNotProvided = 53,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        BundleTypeNotMatchAnyBasePlansType = 54,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerPlansSuspended = 55,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PaidMoneyNotFilledInCounters = 56,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FailedToSubscribe = 57,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        BundleIsNotEnabled = 58,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SubscrubedBundlesIsNotEnabled = 59,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidTransactionId = 60,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        GeneralPaymentError = 61,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ExpiredCreditCard = 62,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TransactionUsedByAnotherSubscription = 63,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TransactionAlreadyInUse = 64,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SubscriptionNotActive = 65,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SelfcareNotifyResumedPlanFailed = 66,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        OfflinePaymentIsNotSupportedbyCard = 67,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToConnectToRoamingService = 68,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TransactionBlockedbyFraudCheck = 69,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToCancelSchedualTerminatedPlans = 70,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        BundleIsNotAllowed = 71,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TransactionDeclined = 72,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerIsAlreadyCreated = 90,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotAllowedToDoAction = 84,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotAllowedToDoAfterSaleAction = 85,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotSupportedActionByProduct = 86,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToReserveEventIDWithAmount = 87,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToUnReserveEventIDWithAmount = 88,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIPServiceAlreadySubscribed = 74,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIPServiceAlreadyUnSubscribed = 75,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ActiveVOIPServiceNotFound = 77,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerBasePlanIsNotActive = 80,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NoPendingPromotion = 91,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SponsorCustomerIsNotActiveOrBlocked = 92,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NextPlanIsNotUpgrade = 93,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ErrorDuringTransferFromSponsoreCustomer = 94,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerIsNotSubscribedToPlan = 95,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidProductBundle = 96,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidPromotionDetails = 97,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotAllowedBecuaseOfThresholdValidation = 98,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlanIsNotAllowedForMutipleSubscription = 99,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        GeneralError = 100,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PaymentFailedForCustomerAge = 101,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TISError = 102,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ProviderDoesNotAllowSwitchChargingParty = 103,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FailedToSubscribeContentService = 104,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FailedToSuspendContentService = 105,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FailedToTerminateContentService = 106,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FailedToQueryContentService = 107,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FailedToFetchOOBContentService = 108,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TrialServiceShouldNotBeRenewed = 109,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidPromoCodeForPromotion = 110,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NewCustomersPromoCodeOnly = 111,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ExistingCustomersPromoCodeOnly = 112,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerMaxUsageCountPromotionExceeded = 113,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        OutOfScopeCustomerPriceRangePromotion = 114,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlansNotAllowedForPromotion = 115,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FailedToAddPromotion = 116,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidPlanTransferReceiverStatus = 117,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MaxAllowedTransfersReached = 118,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DeductionsForTransferFailed = 119,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TransferDeductionsFailed = 120,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidPlanTransferSenderStatus = 121,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidPlanTransferDenomiation = 122,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlanTransferInsufficientBalance = 123,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotEligibleToAddPromotion = 130,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToAdjustCounterValueByServiceKey = 131,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerDoesNotHaveTransferableServices = 132,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerHasAnActivePlanShare = 133,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerProductDoesnotAllowDataShare = 134,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SharePlanExceedTheMaxConsumersLimit = 135,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerNotFound = 136,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerDoesnotHasAnActivePlan = 137,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NoEnoughBalanceForPlanSharing = 138,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RemainingBalanceIsLessThanTheThreshold = 139,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SharerIsNotAllowedToSharePlan = 140,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToModifyCounterByAccountNo = 141,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FailedToSuspendPlanShare = 142,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlanShareExceedTheSharedPlanBalance = 143,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToSetAllowSharingForAccount = 144,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnableToRemoveCustomerServiceForAccountNum = 145,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SharerProductDoesNotAllowedToSharePlan = 146,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SharerHasNoProperPlanToShareFrom = 147,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerIsPartOfPlanShareAsConsumer = 148,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlanTransferNotAllowed = 149,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ReferrerLimitReached = 150,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RefereeLimitReached = 151,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RefereeOlderThanReferrer = 152,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MaximumRefereeActivationDaysExceeded = 153,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MinimumReferrerActivationDaysNotMet = 154,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlanNotEligible = 155,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotAllowedBecauseOfAgeRestriction = 156,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotAllowedToDoRecurringAction = 160,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MinimumBundleConsumptionLimitNotMet = 161,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MinimumSubscriptionConsumptionLimitNotMet = 162,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerReachedMaxLimitAllowedToPausePlan = 165,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerNotAllowedToExtendSuspension = 166,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerHasNoSuspendedPlan = 167,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerHasNoScheduledExtendSuspensionAction = 168,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerDoesNotHaveSuspenededSubscription = 169,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerAlreadyHasSuspendedPlan = 170,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotEligibleRedumptionForThisDuration = 171,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerIsNotSubscribedToTheService = 172,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MaxAllowedSwitchContentReached = 173,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerHasNoActiveContentService = 174,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RequestedServiceNotAllowedForActivationAfterSubscribe = 175,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotAllowedSwitchContentReachePromoLeftd = 176,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerMaxUsageCountInternatinalExceeded = 177,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InavlidSelectedProduct = 178,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotAllowedToChangeNextPlan = 179,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotAllowedToEarlyRenewDuringCommitment = 180,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerHasNoRenewableSubscriptions = 181,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SelfCareCustomersOnly = 182,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CutomerReachedMaxNumberOfStandaloneSubscriptions = 183,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerHasRemainingCommitmentCycles = 184,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidServiceType = 185,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerProductDoesNotAllowToGetSharedPlan = 186,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidReceiverProductDataTransfer = 187,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2900,6 +3619,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool AllowChangePlanField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> AutomaticResumeDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2942,6 +3664,19 @@ namespace LP.WSC.Core.POPlanServices {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool AllowChangePlan {
+            get {
+                return this.AllowChangePlanField;
+            }
+            set {
+                if ((this.AllowChangePlanField.Equals(value) != true)) {
+                    this.AllowChangePlanField = value;
+                    this.RaisePropertyChanged("AllowChangePlan");
+                }
             }
         }
         
@@ -3191,6 +3926,9 @@ namespace LP.WSC.Core.POPlanServices {
         private LP.WSC.Core.POPlanServices.NextRenewalDetails NextRenewalDetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool ShowOptInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.PlanSuspensionDetails SuspensionDetailsField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -3303,6 +4041,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.NextRenewalDetailsField, value) != true)) {
                     this.NextRenewalDetailsField = value;
                     this.RaisePropertyChanged("NextRenewalDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool ShowOptIn {
+            get {
+                return this.ShowOptInField;
+            }
+            set {
+                if ((this.ShowOptInField.Equals(value) != true)) {
+                    this.ShowOptInField = value;
+                    this.RaisePropertyChanged("ShowOptIn");
                 }
             }
         }
@@ -3661,6 +4412,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsBoosterField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsNeedTopupField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsNextRenewalPlanSameCurrentPlanField;
@@ -4023,6 +4777,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsBoosterField.Equals(value) != true)) {
                     this.IsBoosterField = value;
                     this.RaisePropertyChanged("IsBooster");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsNeedTopup {
+            get {
+                return this.IsNeedTopupField;
+            }
+            set {
+                if ((this.IsNeedTopupField.Equals(value) != true)) {
+                    this.IsNeedTopupField = value;
+                    this.RaisePropertyChanged("IsNeedTopup");
                 }
             }
         }
@@ -4542,6 +5309,9 @@ namespace LP.WSC.Core.POPlanServices {
         private LP.WSC.Core.POPlanServices.PromotionDTO PromotionDTOField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> PromotionExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PromotionIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4676,6 +5446,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.PromotionDTOField, value) != true)) {
                     this.PromotionDTOField = value;
                     this.RaisePropertyChanged("PromotionDTO");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> PromotionExpiryDate {
+            get {
+                return this.PromotionExpiryDateField;
+            }
+            set {
+                if ((this.PromotionExpiryDateField.Equals(value) != true)) {
+                    this.PromotionExpiryDateField = value;
+                    this.RaisePropertyChanged("PromotionExpiryDate");
                 }
             }
         }
@@ -4932,6 +5715,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         PausePlan = 15,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Rollover = 16,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -5036,6 +5822,15 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Cricket = 33,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        STARZPLAY_FR = 34,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        STC = 35,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        STCFM = 36,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         LineValidity = 37,
@@ -5560,6 +6355,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionRequest> PromotionsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eServiceCategory> ServiceCategoriesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eServiceChargingType> ServiceChargingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5704,6 +6502,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.PromotionsField, value) != true)) {
                     this.PromotionsField = value;
                     this.RaisePropertyChanged("Promotions");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eServiceCategory> ServiceCategories {
+            get {
+                return this.ServiceCategoriesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceCategoriesField, value) != true)) {
+                    this.ServiceCategoriesField = value;
+                    this.RaisePropertyChanged("ServiceCategories");
                 }
             }
         }
@@ -5897,6 +6708,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string VoucherTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> WeightField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> ZoneIdField;
@@ -6488,6 +7302,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.VoucherTypeField, value) != true)) {
                     this.VoucherTypeField = value;
                     this.RaisePropertyChanged("VoucherType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> Weight {
+            get {
+                return this.WeightField;
+            }
+            set {
+                if ((this.WeightField.Equals(value) != true)) {
+                    this.WeightField = value;
+                    this.RaisePropertyChanged("Weight");
                 }
             }
         }
@@ -8751,6 +9578,9 @@ namespace LP.WSC.Core.POPlanServices {
         private LP.WSC.Core.POPlanServices.NextCycleShareAction NextCycleShareActionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ReasonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime RemovedDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8807,6 +9637,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.NextCycleShareActionField, value) != true)) {
                     this.NextCycleShareActionField = value;
                     this.RaisePropertyChanged("NextCycleShareAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Reason {
+            get {
+                return this.ReasonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ReasonField, value) != true)) {
+                    this.ReasonField = value;
+                    this.RaisePropertyChanged("Reason");
                 }
             }
         }
@@ -10037,99 +10880,6 @@ namespace LP.WSC.Core.POPlanServices {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="RetryRenewSubscription", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
-    [System.SerializableAttribute()]
-    public partial class RetryRenewSubscription : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ErrorMessageField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal PaidAmountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int SubscriptionIdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.POPlanServices.eSubscriptionStatus SubscriptionStatusField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ErrorMessage {
-            get {
-                return this.ErrorMessageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ErrorMessageField, value) != true)) {
-                    this.ErrorMessageField = value;
-                    this.RaisePropertyChanged("ErrorMessage");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal PaidAmount {
-            get {
-                return this.PaidAmountField;
-            }
-            set {
-                if ((this.PaidAmountField.Equals(value) != true)) {
-                    this.PaidAmountField = value;
-                    this.RaisePropertyChanged("PaidAmount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int SubscriptionId {
-            get {
-                return this.SubscriptionIdField;
-            }
-            set {
-                if ((this.SubscriptionIdField.Equals(value) != true)) {
-                    this.SubscriptionIdField = value;
-                    this.RaisePropertyChanged("SubscriptionId");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.POPlanServices.eSubscriptionStatus SubscriptionStatus {
-            get {
-                return this.SubscriptionStatusField;
-            }
-            set {
-                if ((this.SubscriptionStatusField.Equals(value) != true)) {
-                    this.SubscriptionStatusField = value;
-                    this.RaisePropertyChanged("SubscriptionStatus");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="EligibileContentServices", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     [System.SerializableAttribute()]
     public partial class EligibileContentServices : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -10191,6 +10941,192 @@ namespace LP.WSC.Core.POPlanServices {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RetryRenewSubscription", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class RetryRenewSubscription : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ErrorMessageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PackageTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal PaidAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SubscriptionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.eSubscriptionStatus SubscriptionStatusField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ErrorMessage {
+            get {
+                return this.ErrorMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ErrorMessageField, value) != true)) {
+                    this.ErrorMessageField = value;
+                    this.RaisePropertyChanged("ErrorMessage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PackageType {
+            get {
+                return this.PackageTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PackageTypeField, value) != true)) {
+                    this.PackageTypeField = value;
+                    this.RaisePropertyChanged("PackageType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal PaidAmount {
+            get {
+                return this.PaidAmountField;
+            }
+            set {
+                if ((this.PaidAmountField.Equals(value) != true)) {
+                    this.PaidAmountField = value;
+                    this.RaisePropertyChanged("PaidAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SubscriptionId {
+            get {
+                return this.SubscriptionIdField;
+            }
+            set {
+                if ((this.SubscriptionIdField.Equals(value) != true)) {
+                    this.SubscriptionIdField = value;
+                    this.RaisePropertyChanged("SubscriptionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.eSubscriptionStatus SubscriptionStatus {
+            get {
+                return this.SubscriptionStatusField;
+            }
+            set {
+                if ((this.SubscriptionStatusField.Equals(value) != true)) {
+                    this.SubscriptionStatusField = value;
+                    this.RaisePropertyChanged("SubscriptionStatus");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ManageSubscriptionsRequest", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class ManageSubscriptionsRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.eSubscriptionAction SubscriptionActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<int> SubscriptionsIDsField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.eSubscriptionAction SubscriptionAction {
+            get {
+                return this.SubscriptionActionField;
+            }
+            set {
+                if ((this.SubscriptionActionField.Equals(value) != true)) {
+                    this.SubscriptionActionField = value;
+                    this.RaisePropertyChanged("SubscriptionAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<int> SubscriptionsIDs {
+            get {
+                return this.SubscriptionsIDsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SubscriptionsIDsField, value) != true)) {
+                    this.SubscriptionsIDsField = value;
+                    this.RaisePropertyChanged("SubscriptionsIDs");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="AddOnEligibility", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     [System.SerializableAttribute()]
     public partial class AddOnEligibility : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -10236,609 +11172,6 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ReasonField.Equals(value) != true)) {
                     this.ReasonField = value;
                     this.RaisePropertyChanged("Reason");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BizErrorCodes", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-    public enum BizErrorCodes : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SuccessfulResult = 0,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerHasNoSubscription = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidPlan = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NoDiscountRangeDefined = 3,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InCorrectServiceIDs = 4,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InCorrectPredefinedPlanID = 5,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InCorrectVoucherStatus = 6,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VoucherPlanNotDefined = 7,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerPlanStatusIncorrect = 8,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerPlanNotPaid = 9,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToReserveVoucher = 10,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToUnReserveVoucher = 11,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerPlanNotFound = 12,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ReservedCustomerPlanNotFound = 13,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerHasActivePlan = 14,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InsufficientFund = 15,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlanAlreadyStopped = 16,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PaymentFailure = 17,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerHasNoActiveSubscriptions = 18,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ExceedsSpendingLimit = 19,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NumberIsNotActiveOrBlocked = 20,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CRMError = 21,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerHasNoSubscriptionPaymentDetails = 22,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerHasNoServiceTypeOfBooster = 23,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerServiceDetailsNotFoundInNobill = 24,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ServiceCounterNotFound = 25,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CounterNotFound = 26,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FailedToFetchAccountCounters = 27,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToGetSubscriptionType = 28,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToAdjustCounterBalance = 29,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToTransferBalanceToCounter = 30,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToRollbackBalanceToMainAccount = 31,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToChargeEvent = 32,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToCreditEvent = 33,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToAddCustomerMasterService = 34,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToAddCustomerService = 35,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToRefillCounter = 36,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToRemoveCustomerService = 37,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FailedToGetAccountBalance = 38,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToGetSubscriptionData = 39,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToGetListOfCustomerServices = 40,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToGetIsAccountHasCustomerService = 41,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToGetCustomerServiceDetailsByAccountNo = 42,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToModifyCustomerServiceByAccountNo = 43,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerHasPeindingPlan = 44,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToExtendCustomerServiceExpiryByAccountNo = 45,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Parameter_Required = 46,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Invalid_CardID = 47,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        No_Enabled_Event_Or_Default_Event_Configured = 48,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToAdjustAccountByReason = 49,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToExtendCustomerServiceExpiry = 50,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerNoFoundInAnyEnvironment = 51,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CardLimitIsNull = 52,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CardIdNotFoundAndNotProvided = 53,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        BundleTypeNotMatchAnyBasePlansType = 54,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerPlansSuspended = 55,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PaidMoneyNotFilledInCounters = 56,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FailedToSubscribe = 57,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        BundleIsNotEnabled = 58,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SubscrubedBundlesIsNotEnabled = 59,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidTransactionId = 60,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        GeneralPaymentError = 61,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ExpiredCreditCard = 62,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        TransactionUsedByAnotherSubscription = 63,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        TransactionAlreadyInUse = 64,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SubscriptionNotActive = 65,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SelfcareNotifyResumedPlanFailed = 66,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        OfflinePaymentIsNotSupportedbyCard = 67,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToConnectToRoamingService = 68,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        TransactionBlockedbyFraudCheck = 69,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToCancelSchedualTerminatedPlans = 70,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        BundleIsNotAllowed = 71,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        TransactionDeclined = 72,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerIsAlreadyCreated = 90,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NotAllowedToDoAction = 84,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NotAllowedToDoAfterSaleAction = 85,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NotSupportedActionByProduct = 86,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToReserveEventIDWithAmount = 87,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToUnReserveEventIDWithAmount = 88,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VOIPServiceAlreadySubscribed = 74,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VOIPServiceAlreadyUnSubscribed = 75,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ActiveVOIPServiceNotFound = 77,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerBasePlanIsNotActive = 80,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NoPendingPromotion = 91,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SponsorCustomerIsNotActiveOrBlocked = 92,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NextPlanIsNotUpgrade = 93,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ErrorDuringTransferFromSponsoreCustomer = 94,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerIsNotSubscribedToPlan = 95,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidProductBundle = 96,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidPromotionDetails = 97,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NotAllowedBecuaseOfThresholdValidation = 98,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlanIsNotAllowedForMutipleSubscription = 99,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        GeneralError = 100,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PaymentFailedForCustomerAge = 101,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        TISError = 102,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ProviderDoesNotAllowSwitchChargingParty = 103,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FailedToSubscribeContentService = 104,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FailedToSuspendContentService = 105,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FailedToTerminateContentService = 106,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FailedToQueryContentService = 107,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FailedToFetchOOBContentService = 108,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        TrialServiceShouldNotBeRenewed = 109,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidPromoCodeForPromotion = 110,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NewCustomersPromoCodeOnly = 111,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ExistingCustomersPromoCodeOnly = 112,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerMaxUsageCountPromotionExceeded = 113,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        OutOfScopeCustomerPriceRangePromotion = 114,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlansNotAllowedForPromotion = 115,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FailedToAddPromotion = 116,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidPlanTransferReceiverStatus = 117,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        MaxAllowedTransfersReached = 118,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        DeductionsForTransferFailed = 119,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        TransferDeductionsFailed = 120,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidPlanTransferSenderStatus = 121,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidPlanTransferDenomiation = 122,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlanTransferInsufficientBalance = 123,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NotEligibleToAddPromotion = 130,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToAdjustCounterValueByServiceKey = 131,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerDoesNotHaveTransferableServices = 132,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerHasAnActivePlanShare = 133,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerProductDoesnotAllowDataShare = 134,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SharePlanExceedTheMaxConsumersLimit = 135,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerNotFound = 136,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerDoesnotHasAnActivePlan = 137,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NoEnoughBalanceForPlanSharing = 138,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        RemainingBalanceIsLessThanTheThreshold = 139,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SharerIsNotAllowedToSharePlan = 140,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToModifyCounterByAccountNo = 141,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FailedToSuspendPlanShare = 142,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlanShareExceedTheSharedPlanBalance = 143,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToSetAllowSharingForAccount = 144,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnableToRemoveCustomerServiceForAccountNum = 145,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SharerProductDoesNotAllowedToSharePlan = 146,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SharerHasNoProperPlanToShareFrom = 147,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerIsPartOfPlanShareAsConsumer = 148,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlanTransferNotAllowed = 149,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ReferrerLimitReached = 150,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        RefereeLimitReached = 151,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        RefereeOlderThanReferrer = 152,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        MaximumRefereeActivationDaysExceeded = 153,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        MinimumReferrerActivationDaysNotMet = 154,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlanNotEligible = 155,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NotAllowedBecauseOfAgeRestriction = 156,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NotAllowedToDoRecurringAction = 160,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        MinimumBundleConsumptionLimitNotMet = 161,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        MinimumSubscriptionConsumptionLimitNotMet = 162,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerReachedMaxLimitAllowedToPausePlan = 165,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerNotAllowedToExtendSuspension = 166,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerHasNoSuspendedPlan = 167,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerHasNoScheduledExtendSuspensionAction = 168,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerDoesNotHaveSuspenededSubscription = 169,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerAlreadyHasSuspendedPlan = 170,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NotEligibleRedumptionForThisDuration = 171,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InavlidSelectedProduct = 178,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerIsNotSubscribedToTheService = 172,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        MaxAllowedSwitchContentReached = 173,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerHasNoActiveContentService = 174,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        RequestedServiceNotAllowedForActivationAfterSubscribe = 175,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NotAllowedToChangeNextPlan = 179,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NotAllowedToEarlyRenewDuringCommitment = 180,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CutomerReachedMaxNumberOfStandaloneSubscriptions = 183,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerHasRemainingCommitmentCycles = 184,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidServiceType = 185,
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="CustomerPackageDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
-    [System.SerializableAttribute()]
-    public partial class CustomerPackageDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string NotificationNamesField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string PackCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int PackDurationInMonthsField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal PackPriceField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ServiceNamesField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string NotificationNames {
-            get {
-                return this.NotificationNamesField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.NotificationNamesField, value) != true)) {
-                    this.NotificationNamesField = value;
-                    this.RaisePropertyChanged("NotificationNames");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string PackCode {
-            get {
-                return this.PackCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.PackCodeField, value) != true)) {
-                    this.PackCodeField = value;
-                    this.RaisePropertyChanged("PackCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int PackDurationInMonths {
-            get {
-                return this.PackDurationInMonthsField;
-            }
-            set {
-                if ((this.PackDurationInMonthsField.Equals(value) != true)) {
-                    this.PackDurationInMonthsField = value;
-                    this.RaisePropertyChanged("PackDurationInMonths");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal PackPrice {
-            get {
-                return this.PackPriceField;
-            }
-            set {
-                if ((this.PackPriceField.Equals(value) != true)) {
-                    this.PackPriceField = value;
-                    this.RaisePropertyChanged("PackPrice");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ServiceNames {
-            get {
-                return this.ServiceNamesField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ServiceNamesField, value) != true)) {
-                    this.ServiceNamesField = value;
-                    this.RaisePropertyChanged("ServiceNames");
                 }
             }
         }
@@ -11190,13 +11523,6 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPromotionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPromotionDetailsResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PromotionDetails> GetPromotionDetailsAsync(int productCode, int promotionId, string pluginCode);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ClearCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/ClearCustomerPlanResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ClearCustomerPlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        void ClearCustomerPlan(string msisdn);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ClearCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/ClearCustomerPlanResponse")]
-        System.Threading.Tasks.Task ClearCustomerPlanAsync(string msisdn);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanById", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
         LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanById(int productCode, int id);
@@ -11461,12 +11787,12 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerSurchargeStatus", ReplyAction="http://tempuri.org/IPlanService/GetCustomerSurchargeStatusResponse")]
         System.Threading.Tasks.Task<string> GetCustomerSurchargeStatusAsync(string MSISDN, int surchargeId);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Core.POPlanServices.PlanSuspensionDetails GetPlanSuspensionDetails(string MSISDN);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct> GetPackagePriceListByProductCodes(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanSuspensionDetails> GetPlanSuspensionDetailsAsync(string MSISDN);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct>> GetPackagePriceListByProductCodesAsync(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToChangePlan", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToChangePlanResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAbilityToChangePlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -11475,12 +11801,12 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToChangePlan", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToChangePlanResponse")]
         System.Threading.Tasks.Task<bool> CheckAbilityToChangePlanAsync(string MSISDN);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct> GetPackagePriceListByProductCodes(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PlanSuspensionDetails GetPlanSuspensionDetails(string MSISDN);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct>> GetPackagePriceListByProductCodesAsync(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanSuspensionDetails> GetPlanSuspensionDetailsAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SuspendCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/SuspendCustomerPlanResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/SuspendCustomerPlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -11510,12 +11836,19 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ResumeSuspendedSubscription", ReplyAction="http://tempuri.org/IPlanService/ResumeSuspendedSubscriptionResponse")]
         System.Threading.Tasks.Task<bool> ResumeSuspendedSubscriptionAsync(string MSISDN, int subscriptionId);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetryRenew", ReplyAction="http://tempuri.org/IPlanService/RetryRenewResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/RetryRenewResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription> RetryRenew(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ClearCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/ClearCustomerPlanResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ClearCustomerPlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void ClearCustomerPlan(string msisdn);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetryRenew", ReplyAction="http://tempuri.org/IPlanService/RetryRenewResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription>> RetryRenewAsync(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ClearCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/ClearCustomerPlanResponse")]
+        System.Threading.Tasks.Task ClearCustomerPlanAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCurrentPlanPrice", ReplyAction="http://tempuri.org/IPlanService/GetCurrentPlanPriceResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetCurrentPlanPriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PlanPrice GetCurrentPlanPrice(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCurrentPlanPrice", ReplyAction="http://tempuri.org/IPlanService/GetCurrentPlanPriceResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetCurrentPlanPriceAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SwitchContentService", ReplyAction="http://tempuri.org/IPlanService/SwitchContentServiceResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/SwitchContentServiceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -11555,6 +11888,20 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionService", ReplyAction="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionServiceResponse")]
         System.Threading.Tasks.Task<bool> ActivateInactiveSubscriptionServiceAsync(string MSISDN, int subscriptionId, int serviceId);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetryRenew", ReplyAction="http://tempuri.org/IPlanService/RetryRenewResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/RetryRenewResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription> RetryRenew(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetryRenew", ReplyAction="http://tempuri.org/IPlanService/RetryRenewResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription>> RetryRenewAsync(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiryResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void NotifyPromotionBeforeExpiry(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiryResponse")]
+        System.Threading.Tasks.Task NotifyPromotionBeforeExpiryAsync(string MSISDN, int subscriptionId);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePriceResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
         LP.WSC.Core.POPlanServices.PlanPrice GetLastSubscriptionPackagePrice(LP.WSC.Core.POPlanServices.SubscribeRequest request, bool includeOptionalPromotions);
@@ -11562,12 +11909,12 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePriceResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetLastSubscriptionPackagePriceAsync(LP.WSC.Core.POPlanServices.SubscribeRequest request, bool includeOptionalPromotions);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnService", ReplyAction="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Core.POPlanServices.AddOnEligibility IsEligibleToPurchaseAddOnService(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptions", ReplyAction="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void ManageAllOrSpecificSubscriptions(LP.WSC.Core.POPlanServices.ManageSubscriptionsRequest manageSubscriptionsRequest);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnService", ReplyAction="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.AddOnEligibility> IsEligibleToPurchaseAddOnServiceAsync(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptions", ReplyAction="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResponse")]
+        System.Threading.Tasks.Task ManageAllOrSpecificSubscriptionsAsync(LP.WSC.Core.POPlanServices.ManageSubscriptionsRequest manageSubscriptionsRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CustomerHasAttribute", ReplyAction="http://tempuri.org/IPlanService/CustomerHasAttributeResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CustomerHasAttributeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -11576,12 +11923,65 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CustomerHasAttribute", ReplyAction="http://tempuri.org/IPlanService/CustomerHasAttributeResponse")]
         System.Threading.Tasks.Task<bool> CustomerHasAttributeAsync(string MSISDN, string Attribute);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerPackageDetails", ReplyAction="http://tempuri.org/IPlanService/GetCustomerPackageDetailsResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetCustomerPackageDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.CustomerPackageDetails> GetCustomerPackageDetails(string MSISDN);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYG", ReplyAction="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYGResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYGResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool HandleSubscriptionsToMovePAYG(string MSISDN, int subscriptionid);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerPackageDetails", ReplyAction="http://tempuri.org/IPlanService/GetCustomerPackageDetailsResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.CustomerPackageDetails>> GetCustomerPackageDetailsAsync(string MSISDN);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYG", ReplyAction="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYGResponse")]
+        System.Threading.Tasks.Task<bool> HandleSubscriptionsToMovePAYGAsync(string MSISDN, int subscriptionid);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomer", ReplyAction="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomerResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomerResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetAllPackagePriceListByCustomer(int ProductCode, bool includeOptionalPromotions, string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomer", ReplyAction="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomerResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetAllPackagePriceListByCustomerAsync(int ProductCode, bool includeOptionalPromotions, string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/OptInCustomer", ReplyAction="http://tempuri.org/IPlanService/OptInCustomerResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/OptInCustomerResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool OptInCustomer(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/OptInCustomer", ReplyAction="http://tempuri.org/IPlanService/OptInCustomerResponse")]
+        System.Threading.Tasks.Task<bool> OptInCustomerAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscount", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscountRespons" +
+            "e")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscountResultC" +
+            "odeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CheckAutoRenewAndIsEligibleUpfrontDiscount(string msisdn, System.Collections.Generic.List<int> serviceids, bool isEligibleUpfrontDiscount);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscount", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscountRespons" +
+            "e")]
+        System.Threading.Tasks.Task<bool> CheckAutoRenewAndIsEligibleUpfrontDiscountAsync(string msisdn, System.Collections.Generic.List<int> serviceids, bool isEligibleUpfrontDiscount);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtion", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CheckAutoRenewForLastSubscribtion(string msisdn, System.Collections.Generic.List<int> serviceids);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtion", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtionResponse")]
+        System.Threading.Tasks.Task<bool> CheckAutoRenewForLastSubscribtionAsync(string msisdn, System.Collections.Generic.List<int> serviceids);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceById", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PlanPrice GetSubscriptionPackagePriceById(string msisdn, int subscriptionId, bool includeOptionalPromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceById", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetSubscriptionPackagePriceByIdAsync(string msisdn, int subscriptionId, bool includeOptionalPromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnService", ReplyAction="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.AddOnEligibility IsEligibleToPurchaseAddOnService(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnService", ReplyAction="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.AddOnEligibility> IsEligibleToPurchaseAddOnServiceAsync(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibility", ReplyAction="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibilityResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibilityResultCodeFa" +
+            "ult", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CheckSubscriptionThresholdEligibility(string msisdn, System.Collections.Generic.List<int> serviceids);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibility", ReplyAction="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibilityResponse")]
+        System.Threading.Tasks.Task<bool> CheckSubscriptionThresholdEligibilityAsync(string msisdn, System.Collections.Generic.List<int> serviceids);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -11987,14 +12387,6 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.GetPromotionDetailsAsync(productCode, promotionId, pluginCode);
         }
         
-        public void ClearCustomerPlan(string msisdn) {
-            base.Channel.ClearCustomerPlan(msisdn);
-        }
-        
-        public System.Threading.Tasks.Task ClearCustomerPlanAsync(string msisdn) {
-            return base.Channel.ClearCustomerPlanAsync(msisdn);
-        }
-        
         public LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanById(int productCode, int id) {
             return base.Channel.GetPredefinedPlanById(productCode, id);
         }
@@ -12291,12 +12683,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.GetCustomerSurchargeStatusAsync(MSISDN, surchargeId);
         }
         
-        public LP.WSC.Core.POPlanServices.PlanSuspensionDetails GetPlanSuspensionDetails(string MSISDN) {
-            return base.Channel.GetPlanSuspensionDetails(MSISDN);
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct> GetPackagePriceListByProductCodes(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceListByProductCodes(productCodes, includeOptionalPromotions);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanSuspensionDetails> GetPlanSuspensionDetailsAsync(string MSISDN) {
-            return base.Channel.GetPlanSuspensionDetailsAsync(MSISDN);
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct>> GetPackagePriceListByProductCodesAsync(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceListByProductCodesAsync(productCodes, includeOptionalPromotions);
         }
         
         public bool CheckAbilityToChangePlan(string MSISDN) {
@@ -12307,12 +12699,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.CheckAbilityToChangePlanAsync(MSISDN);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct> GetPackagePriceListByProductCodes(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions) {
-            return base.Channel.GetPackagePriceListByProductCodes(productCodes, includeOptionalPromotions);
+        public LP.WSC.Core.POPlanServices.PlanSuspensionDetails GetPlanSuspensionDetails(string MSISDN) {
+            return base.Channel.GetPlanSuspensionDetails(MSISDN);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct>> GetPackagePriceListByProductCodesAsync(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions) {
-            return base.Channel.GetPackagePriceListByProductCodesAsync(productCodes, includeOptionalPromotions);
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanSuspensionDetails> GetPlanSuspensionDetailsAsync(string MSISDN) {
+            return base.Channel.GetPlanSuspensionDetailsAsync(MSISDN);
         }
         
         public bool SuspendCustomerPlan(string MSISDN, int SubscriptionId) {
@@ -12347,12 +12739,20 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.ResumeSuspendedSubscriptionAsync(MSISDN, subscriptionId);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription> RetryRenew(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds) {
-            return base.Channel.RetryRenew(MSISDN, SubscriptionIds);
+        public void ClearCustomerPlan(string msisdn) {
+            base.Channel.ClearCustomerPlan(msisdn);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription>> RetryRenewAsync(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds) {
-            return base.Channel.RetryRenewAsync(MSISDN, SubscriptionIds);
+        public System.Threading.Tasks.Task ClearCustomerPlanAsync(string msisdn) {
+            return base.Channel.ClearCustomerPlanAsync(msisdn);
+        }
+        
+        public LP.WSC.Core.POPlanServices.PlanPrice GetCurrentPlanPrice(string MSISDN) {
+            return base.Channel.GetCurrentPlanPrice(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetCurrentPlanPriceAsync(string MSISDN) {
+            return base.Channel.GetCurrentPlanPriceAsync(MSISDN);
         }
         
         public bool SwitchContentService(string MSISDN, int fromServiceId, int toServiceId, string pluginCode, int promotionId) {
@@ -12395,6 +12795,22 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.ActivateInactiveSubscriptionServiceAsync(MSISDN, subscriptionId, serviceId);
         }
         
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription> RetryRenew(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds) {
+            return base.Channel.RetryRenew(MSISDN, SubscriptionIds);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription>> RetryRenewAsync(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds) {
+            return base.Channel.RetryRenewAsync(MSISDN, SubscriptionIds);
+        }
+        
+        public void NotifyPromotionBeforeExpiry(string MSISDN, int subscriptionId) {
+            base.Channel.NotifyPromotionBeforeExpiry(MSISDN, subscriptionId);
+        }
+        
+        public System.Threading.Tasks.Task NotifyPromotionBeforeExpiryAsync(string MSISDN, int subscriptionId) {
+            return base.Channel.NotifyPromotionBeforeExpiryAsync(MSISDN, subscriptionId);
+        }
+        
         public LP.WSC.Core.POPlanServices.PlanPrice GetLastSubscriptionPackagePrice(LP.WSC.Core.POPlanServices.SubscribeRequest request, bool includeOptionalPromotions) {
             return base.Channel.GetLastSubscriptionPackagePrice(request, includeOptionalPromotions);
         }
@@ -12403,12 +12819,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.GetLastSubscriptionPackagePriceAsync(request, includeOptionalPromotions);
         }
         
-        public LP.WSC.Core.POPlanServices.AddOnEligibility IsEligibleToPurchaseAddOnService(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
-            return base.Channel.IsEligibleToPurchaseAddOnService(msisdn, serviceType);
+        public void ManageAllOrSpecificSubscriptions(LP.WSC.Core.POPlanServices.ManageSubscriptionsRequest manageSubscriptionsRequest) {
+            base.Channel.ManageAllOrSpecificSubscriptions(manageSubscriptionsRequest);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.AddOnEligibility> IsEligibleToPurchaseAddOnServiceAsync(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
-            return base.Channel.IsEligibleToPurchaseAddOnServiceAsync(msisdn, serviceType);
+        public System.Threading.Tasks.Task ManageAllOrSpecificSubscriptionsAsync(LP.WSC.Core.POPlanServices.ManageSubscriptionsRequest manageSubscriptionsRequest) {
+            return base.Channel.ManageAllOrSpecificSubscriptionsAsync(manageSubscriptionsRequest);
         }
         
         public bool CustomerHasAttribute(string MSISDN, string Attribute) {
@@ -12419,12 +12835,68 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.CustomerHasAttributeAsync(MSISDN, Attribute);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.CustomerPackageDetails> GetCustomerPackageDetails(string MSISDN) {
-            return base.Channel.GetCustomerPackageDetails(MSISDN);
+        public bool HandleSubscriptionsToMovePAYG(string MSISDN, int subscriptionid) {
+            return base.Channel.HandleSubscriptionsToMovePAYG(MSISDN, subscriptionid);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.CustomerPackageDetails>> GetCustomerPackageDetailsAsync(string MSISDN) {
-            return base.Channel.GetCustomerPackageDetailsAsync(MSISDN);
+        public System.Threading.Tasks.Task<bool> HandleSubscriptionsToMovePAYGAsync(string MSISDN, int subscriptionid) {
+            return base.Channel.HandleSubscriptionsToMovePAYGAsync(MSISDN, subscriptionid);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetAllPackagePriceListByCustomer(int ProductCode, bool includeOptionalPromotions, string MSISDN) {
+            return base.Channel.GetAllPackagePriceListByCustomer(ProductCode, includeOptionalPromotions, MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetAllPackagePriceListByCustomerAsync(int ProductCode, bool includeOptionalPromotions, string MSISDN) {
+            return base.Channel.GetAllPackagePriceListByCustomerAsync(ProductCode, includeOptionalPromotions, MSISDN);
+        }
+        
+        public bool OptInCustomer(string MSISDN) {
+            return base.Channel.OptInCustomer(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<bool> OptInCustomerAsync(string MSISDN) {
+            return base.Channel.OptInCustomerAsync(MSISDN);
+        }
+        
+        public bool CheckAutoRenewAndIsEligibleUpfrontDiscount(string msisdn, System.Collections.Generic.List<int> serviceids, bool isEligibleUpfrontDiscount) {
+            return base.Channel.CheckAutoRenewAndIsEligibleUpfrontDiscount(msisdn, serviceids, isEligibleUpfrontDiscount);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CheckAutoRenewAndIsEligibleUpfrontDiscountAsync(string msisdn, System.Collections.Generic.List<int> serviceids, bool isEligibleUpfrontDiscount) {
+            return base.Channel.CheckAutoRenewAndIsEligibleUpfrontDiscountAsync(msisdn, serviceids, isEligibleUpfrontDiscount);
+        }
+        
+        public bool CheckAutoRenewForLastSubscribtion(string msisdn, System.Collections.Generic.List<int> serviceids) {
+            return base.Channel.CheckAutoRenewForLastSubscribtion(msisdn, serviceids);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CheckAutoRenewForLastSubscribtionAsync(string msisdn, System.Collections.Generic.List<int> serviceids) {
+            return base.Channel.CheckAutoRenewForLastSubscribtionAsync(msisdn, serviceids);
+        }
+        
+        public LP.WSC.Core.POPlanServices.PlanPrice GetSubscriptionPackagePriceById(string msisdn, int subscriptionId, bool includeOptionalPromotions) {
+            return base.Channel.GetSubscriptionPackagePriceById(msisdn, subscriptionId, includeOptionalPromotions);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetSubscriptionPackagePriceByIdAsync(string msisdn, int subscriptionId, bool includeOptionalPromotions) {
+            return base.Channel.GetSubscriptionPackagePriceByIdAsync(msisdn, subscriptionId, includeOptionalPromotions);
+        }
+        
+        public LP.WSC.Core.POPlanServices.AddOnEligibility IsEligibleToPurchaseAddOnService(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+            return base.Channel.IsEligibleToPurchaseAddOnService(msisdn, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.AddOnEligibility> IsEligibleToPurchaseAddOnServiceAsync(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+            return base.Channel.IsEligibleToPurchaseAddOnServiceAsync(msisdn, serviceType);
+        }
+        
+        public bool CheckSubscriptionThresholdEligibility(string msisdn, System.Collections.Generic.List<int> serviceids) {
+            return base.Channel.CheckSubscriptionThresholdEligibility(msisdn, serviceids);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CheckSubscriptionThresholdEligibilityAsync(string msisdn, System.Collections.Generic.List<int> serviceids) {
+            return base.Channel.CheckSubscriptionThresholdEligibilityAsync(msisdn, serviceids);
         }
     }
 }

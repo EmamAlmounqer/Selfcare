@@ -25,7 +25,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
         private List<int> _excludedCodesFromVAT = System.Configuration.ConfigurationManager.AppSettings["ExcludedCodesFromVAT"].ToIntegerList();
         private readonly string _familyAttributes = ConfigurationManager.AppSettings.Get("FamilyAttributes");
         private readonly string _regularAttributes = ConfigurationManager.AppSettings.Get("RegularAttributes");
-        private readonly string _familyProcess = ConfigurationManager.AppSettings.Get("FamilyProcess");
+        private readonly string _familyProcess = "family";// ConfigurationManager.AppSettings.Get("FamilyProcess");
         private readonly string SERVICETYPE_DATA = "DATA";
         private readonly string SERVICETYPE_VOICE = "VOICE";
 
@@ -596,7 +596,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                             }
                             else if (IsPlanType((int)plan.ServiceType, SERVICETYPE_VOICE))
                             {
-                                originalSize = ConvertMillisecondsToMinutes(plan.InitialValue);
+                                originalSize = ConvertToInt(plan.InitialValue);
 
                             }
                             else
@@ -838,9 +838,10 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                 // ----- Minutes Filter -----
                 if (minutesFilter != null && type.Contains("voice"))
                 {
-                    var minutesValue = PlanDataHelper.ExtractMinutesFromName(plan.Name).GetValueOrDefault();
+                    var minutesValue = plan.Value;
                     if (minutesValue != -1) // -1 = unlimited
                     {
+                        minutesValue = PlanDataHelper.ConvertMilliSecondsToMinutes(plan.Value);
                         if (minutesValue < minutesFilter.MinValue)
                             return null;
                     }
@@ -853,10 +854,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                 // ----- Data Filter -----
                 if (dataFilter != null && type.Contains("data"))
                 {
-                    var dataValue = PlanDataHelper.ExtractDataFromName(plan.Name).GetValueOrDefault();
+                    var dataValue = plan.Value;
 
                     if (dataValue != -1) // -1 = unlimited
                     {
+                        dataValue = PlanDataHelper.ConvertBytesToGB(plan.Value);
                         if (dataValue < (double)dataFilter.MinValue)
                             return null;
                     }
@@ -894,10 +896,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
         }
 
 
-        private long ConvertMillisecondsToMinutes(double milliseconds)
+        private long ConvertToInt(double milliseconds)
         {
             return Convert.ToInt64(milliseconds);
         }
+
         private string UnitMaping(eMeasurementUnit unit)
         {
             if (unit == eMeasurementUnit.MilliSeconds)
