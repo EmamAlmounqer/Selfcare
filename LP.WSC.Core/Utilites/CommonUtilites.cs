@@ -2231,18 +2231,15 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.NumberSelected:
-                                if (SimActivated == true)
-                                    break;
-                                else if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial /*&& x.BookingExpiryDate >= DateTime.Now*/) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit /*&& x.BookingExpiryDate >= DateTime.Now*/) || number.Any(x => x.ReservationStatus == (int)ReservationType.commitToChangeNumber) || number.Any(x => x.ReservationStatus == (int)ReservationType.InitialToChangeNumber) || number.Any(x => x.ReservationStatus == (int)ReservationType.cancel && x.IsMNP == true && x.IsHidden == false))
+                      
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial /*&& x.BookingExpiryDate >= DateTime.Now*/) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit /*&& x.BookingExpiryDate >= DateTime.Now*/) || number.Any(x => x.ReservationStatus == (int)ReservationType.commitToChangeNumber) || number.Any(x => x.ReservationStatus == (int)ReservationType.InitialToChangeNumber) || number.Any(x => x.ReservationStatus == (int)ReservationType.cancel && x.IsMNP == true && x.IsHidden == false))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
                             case (int)FlowStatusFlags.PlanSelected:
-                                if (SimActivated == true)
-                                    break;
-                                else if (SimActivated == false && db.UserSelectedPlan.Any(p => p.RegId == RegId && (p.SubscriptionTypeIDs != "2,1" && p.SubscriptionTypeIDs != "1,2")))
+                               if (db.UserSelectedPlan.Any(p => p.RegId == RegId && (p.SubscriptionTypeIDs != "2,1" && p.SubscriptionTypeIDs != "1,2")))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2332,9 +2329,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
                             //Ask Adham on servise payment or Number with initial reservation  
                             case (int)FlowStatusFlags.PaymentPending:
-                                if (SimActivated == true)
-                                    break;
-                                else if (db.UserSelectedPlan.Any(x => x.RegId == RegId && (x.IsPlanPaid == false && (x.ServicePaymentId == 0 || x.ServicePaymentId == null))))
+                                 if (db.UserSelectedPlan.Any(x => x.RegId == RegId && (x.IsPlanPaid == false && (x.ServicePaymentId == 0 || x.ServicePaymentId == null))))
                                 {
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 }
@@ -2387,9 +2382,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.EsimSelected:
-                                if (SimActivated == true)
-                                    break;
-                                else if (db.ESimDetails.Any(p => p.RegID == RegId && p.IsESIM == true && p.IsValid == true))
+                               if (db.ESimDetails.Any(p => p.RegID == RegId && p.IsESIM == true && p.IsValid == true))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2404,9 +2397,7 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.AbsherTokenIsValid:
-                                if (SimActivated == true)
-                                    break;
-                                else if (db.AbsherDetails.Any(p => p.RegID == RegId && p.IsValid == true && p.Token != null && p.ExpiryTime > DateTime.Now))
+                                if (db.AbsherDetails.Any(p => p.RegID == RegId && p.IsValid == true && p.Token != null && p.ExpiryTime > DateTime.Now))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2429,8 +2420,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.SimAttached:
-                                if (SimActivated == true)
-                                    break;
+                              
                                 if (db.ESimDetails.Any(p => p.RegID == RegId && p.IsESIM == true && p.IsValid == true) || db.ESimDetails.Any(p => p.RegID == RegId && p.IMSI != null && p.IsValid == true))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
@@ -2438,8 +2428,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.ActivationFailed:
-                                if (SimActivated == true)
-                                    break;
+                                
                                 if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 3)))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
