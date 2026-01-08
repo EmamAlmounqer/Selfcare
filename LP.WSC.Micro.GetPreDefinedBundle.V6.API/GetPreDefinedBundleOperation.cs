@@ -233,6 +233,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             responseCode1 = "000";
             List<LP.WSC.Core.POPlanServices.PredefinedPlan> PredefinedPlanService = null;
             List<PreDefinedBundleV4> getPreDefinedBundlesResponse = new List<PreDefinedBundleV4>();
+            List<Core.ExternalProductAPIs.Country> countriesWithOperators = new List<Core.ExternalProductAPIs.Country>();
 
             List<PreDefinedPlan> plans = null;
             List<PackagePromotion> Promotion = null;
@@ -259,6 +260,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                 using (POPlanServices client = new POPlanServices())
                 {
                     productCode = productCode <= 0 ? client.GetProductCode(regId) : productCode;
+                    countriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, productCode, out resultCode);
+
                     string free_balance_flag = db.BusinessSettings.FirstOrDefault(x => x.Key == "free_balance_flag").Value;
                     if (free_balance_flag == "True")
                     {
@@ -603,17 +606,29 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                             {
                                 originalSize = plan.InitialValue;
                             }
-                                plans.Add(new PreDefinedPlan()
+                            List<string> _countries = new List<string>();
+
+                            if (plan.ZoneIds.Count > 0)
+                            {
+
+                                foreach (int Zones in plan.ZoneIds)
                                 {
-                                    Name = plan.Name,
-                                    Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
-                                    Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
-                                    Value = originalSize,
-                                    PlanID = (int)plan.Id,
-                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
-                                    Validity = plan.DurationInDays,
-                                    SocialChannels = ConvertSocialChannels(plan.SocialChannels)
-                                });
+                                    string _CountryCodeISO3 = countriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                    _countries.Add(_CountryCodeISO3);
+                                }
+                            }
+                            plans.Add(new PreDefinedPlan()
+                            {
+                                Name = plan.Name,
+                                Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
+                                Value = originalSize,
+                                PlanID = (int)plan.Id,
+                                ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
+                                Validity = plan.DurationInDays,
+                                SocialChannels = ConvertSocialChannels(plan.SocialChannels),
+                                Countries = _countries
+                            });
                         }
 
                         Promotion = new List<PackagePromotion>();

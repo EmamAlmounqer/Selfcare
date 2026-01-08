@@ -66,6 +66,26 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
                 OriginalplanCost = (decimal)Response.SavedPlans.Sum(p => p.OriginalPriceVATExc);
 
+                decimal vatMultiplier = decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
+                PriceBreakdown priceBreakdown = new PriceBreakdown();
+                priceBreakdown.PlanPriceVatExcluded = planCost;
+                priceBreakdown.PlanVat = Math.Round((planCost * vatMultiplier), 3);
+                priceBreakdown.PlanPriceVatIncluded = Math.Round((planCost + priceBreakdown.PlanVat), 3);
+                if (Response.NumberDetails != null && Response.NumberDetails.MSISDN != null)
+                {
+                    priceBreakdown.NumberPriceVatExcluded = Math.Round(Response.NumberDetails.DiscountedPrice * multiplier, 3) / multiplier;
+                    priceBreakdown.NumberVat = Math.Round((priceBreakdown.NumberPriceVatExcluded * vatMultiplier), 3);
+                    priceBreakdown.NumberPriceVatIncluded = Math.Round((priceBreakdown.NumberPriceVatExcluded + priceBreakdown.NumberVat), 3);
+                }
+                else
+                {
+                    priceBreakdown.NumberPriceVatExcluded = 0.000m;
+                    priceBreakdown.NumberVat = 0.000m;
+                    priceBreakdown.NumberPriceVatIncluded = 0.000m;
+                }
+
+                Response.PriceBreakdown = priceBreakdown;
+
                 if (postpaidproducts.Contains(prodCode))
                 {
                     planCost = 0;

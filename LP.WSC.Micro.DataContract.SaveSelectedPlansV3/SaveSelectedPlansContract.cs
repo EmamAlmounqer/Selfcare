@@ -316,6 +316,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
                 TotalOriginalAmountVatIncluded = res.TotalOriginalAmountVatIncluded,
                 TotalOriginalAmountVatExcluded = res.TotalOriginalAmountVatExcluded,
                 TotalDiscountAmount = res.TotalDiscountAmount,
+                PriceBreakdown = res.PriceBreakdown,
                 VATAmount = res.VATAmount,
                 Promotions = res.Promotions,
                 isPlanPaid = res.isPlanPaid,
@@ -336,6 +337,24 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
     [Serializable]
     [DataContract]
+    public class PriceBreakdown
+    {
+        [DataMember]
+        public decimal PlanPriceVatExcluded { get; set; }
+        [DataMember]
+        public decimal PlanVat { get; set; }
+        [DataMember]
+        public decimal PlanPriceVatIncluded { get; set; }
+        [DataMember]
+        public decimal NumberPriceVatExcluded { get; set; }
+        [DataMember]
+        public decimal NumberVat { get; set; }
+        [DataMember]
+        public decimal NumberPriceVatIncluded { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
     public class ConfirmationResponse : ReturnResponse
     {
         public ConfirmationResponse()
@@ -348,6 +367,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public List<Extra> Extras { get; set; }
         [DataMember]
         public BookedNumber NumberDetails { set; get; }
+        [DataMember]
+        public PriceBreakdown PriceBreakdown { get; set; }
         [DataMember]
         public decimal TotalAmountVatIncluded { set; get; }
         [DataMember]

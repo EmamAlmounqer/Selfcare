@@ -1216,7 +1216,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
         public decimal VanityDiscountedPriceCalculation(int regId, VanityLevels vanity, int ProductCode, decimal VanityPrice)
         {
 
-            //PromotionService.PromotionBenefit promotionBenefit = new PromotionService.PromotionBenefit();
+            PromotionService.PromotionBenefit promotionBenefit = new PromotionService.PromotionBenefit();
             WSCEntities db = new WSCEntities();
             Dictionary<string, string> _promotionDetails = new Dictionary<string, string>();
             _promotionDetails.Add("VanityLevel", vanity.Id.ToString());
