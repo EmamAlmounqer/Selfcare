@@ -77,12 +77,15 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
                     // Also maintain Registration-level eligibility for backward compatibility
                     // But allow different ID cards per booking (don't overwrite if different)
+                    // Convert IDType from integer string ("1", "2") to letter code ("I", "S") for compatibility with SIMDeliveryOptionMapping
+                    string convertedIdType = ConvertTygoIdTypeToStringCode(IDType);
+                    
                     if (UserRegistration.CustomerEligibililty == null)
                     {
                         UserRegistration.CustomerEligibililty = new CustomerEligibililty()
                         {
                             IDNumber = IDNumber,
-                            IDType = IDType,
+                            IDType = convertedIdType, // Store converted value ("I" or "S")
                             NationalityID = NationalityID,
                             CityID = CityId,
                             IsEligibile = isEligible
@@ -91,9 +94,10 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     else
                     {
                         // Only update if this is the same ID card, otherwise keep existing (family account support)
-                        if (UserRegistration.CustomerEligibililty.IDNumber == IDNumber &&
-                            UserRegistration.CustomerEligibililty.IDType == IDType)
+                        // Compare by IDNumber only since IDType format may have changed
+                        if (UserRegistration.CustomerEligibililty.IDNumber == IDNumber)
                         {
+                            UserRegistration.CustomerEligibililty.IDType = convertedIdType; // Update to converted value
                             UserRegistration.CustomerEligibililty.NationalityID = NationalityID;
                             UserRegistration.CustomerEligibililty.CityID = CityId;
                             UserRegistration.CustomerEligibililty.IsEligibile = isEligible;
@@ -112,6 +116,32 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     return Result;
                 }
+            }
+        }
+
+        /// <summary>
+        /// Converts Tygo IDType integer string to letter code format
+        /// "1" -> "I" (Iqama), "2" -> "S" (Saudi)
+        /// Other values are returned as-is for backward compatibility
+        /// </summary>
+        /// <param name="idType">IDType string value ("1", "2", or other codes)</param>
+        /// <returns>Converted letter code or original value</returns>
+        private string ConvertTygoIdTypeToStringCode(string idType)
+        {
+            if (string.IsNullOrWhiteSpace(idType))
+                return idType;
+            
+            string trimmedIdType = idType.Trim();
+            switch (trimmedIdType)
+            {
+                case "1":
+                    return "I"; // Iqama
+                case "2":
+                    return "S"; // Saudi
+                default:
+                    // Return as-is for non-Tygo ID types (K, P, G, B, etc.)
+                    // This maintains backward compatibility
+                    return idType;
             }
         }
 
@@ -1491,6 +1521,19 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     // 6. Get CustomerEligibililty for additional details
                     CustomerEligibililty customerEligibility = registration.CustomerEligibililty;
 
+                    // 6.5. Determine IDTypeCode - use CustomerEligibility.IDType if available, fallback to TygoOrder.IDType
+                    string idTypeCode = null;
+                    if (customerEligibility != null && !string.IsNullOrEmpty(customerEligibility.IDType))
+                    {
+                        // Use CustomerEligibility.IDType (already in correct format: "I", "S", etc.)
+                        idTypeCode = customerEligibility.IDType;
+                    }
+                    else if (tygoOrder.IDType.HasValue)
+                    {
+                        // Fallback to TygoOrder.IDType conversion (backward compatibility)
+                        idTypeCode = tygoOrder.IDType.ToIdTypeCode();
+                    }
+
                     // 7. Build CAS activation request
                     CasActivationRequest casRequest = new CasActivationRequest
                     {
@@ -1503,7 +1546,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         Email = registration.Email ?? bookedNumber.Email,
                         IAMToken = request.IAMToken,
                         IDNumber = bookedNumber.IDNumber,
-                        IDTypeCode = tygoOrder.IDType.ToIdTypeCode(),
+                        IDTypeCode = idTypeCode,
                         IMSI = eSimDetails?.IMSI ?? string.Empty,
                         IsDefaultSubscription = true,
                         IsESIMActivation = true,
