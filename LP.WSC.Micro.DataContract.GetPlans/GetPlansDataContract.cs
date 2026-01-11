@@ -52,6 +52,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public List<string> Countries { get; set; }
+        [DataMember]
+        public string TimeSegment { get; set; }
         public SubscribedPlan()
         {
             Region = new Region();

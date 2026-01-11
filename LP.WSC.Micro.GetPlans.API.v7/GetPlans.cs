@@ -1716,7 +1716,9 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                         PlanValidity = subscription.DurationInDays,
                                         SubscriptionID = subscription.SubscriptionId,
                                         canBoost = planType.Name == "VOICE-FLEXI" ? false : IfCanBoost,
-                                        Countries = _countries
+                                        Countries = _countries,
+                                        TimeSegment = subscription.TimeSegment.ToString()
+
                                     }
 
                                     );
@@ -2214,7 +2216,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
 
                                 newPlan.ServiceType = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString();
-
+                                TimeSegment = subscription.TimeSegment.ToString();
                                 newPlan.NextRenew = new List<PurchasablePlan>();
                                 newPlan.NextRenew.Add(newNext);
                             }
