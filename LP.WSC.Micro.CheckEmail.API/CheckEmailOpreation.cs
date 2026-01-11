@@ -584,7 +584,10 @@ namespace LP.WSC.Micro.CheckEmail.API
                     string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
                     if (subscriptionType == ConfigurationManager.AppSettings["HBBSubType"])
                     {
-                        status = (new ValidationMsg())[ResponseCode.HBBSubscriptionNotAllowed].Result;
+
+                        checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.HBBSubscriptionNotAllowed].Result;
+                        return checkmsisdnresp;
+
                     }
                     if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                     {
