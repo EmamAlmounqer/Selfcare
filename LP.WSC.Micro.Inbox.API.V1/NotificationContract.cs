@@ -89,21 +89,21 @@ namespace LP.WSC.Core.NotificationIntegration
         [DataMember]
         public int ID { get; set; }
         [DataMember]
-        public string title_en { get; set; }
+        public string titleEn { get; set; }
         [DataMember]
-        public string title_ar { get; set; }
+        public string titleAr { get; set; }
         [DataMember]
-        public string image_en { get; set; }
+        public string imageEn { get; set; }
         [DataMember]
-        public string image_ar { get; set; }
+        public string imageAr { get; set; }
         [DataMember]
-        public string message_Body_en { get; set; }
+        public string messageBodyEn { get; set; }
         [DataMember]
-        public string message_Body_ar { get; set; }
+        public string messageBodyAr { get; set; }
         [DataMember]
-        public string description_ar { get; set; }
+        public string descriptionAr { get; set; }
         [DataMember]
-        public string description_en { get; set; }
+        public string descriptionEn { get; set; }
         [DataMember]
         public string Strstatus { get; set; }
         [DataMember]

@@ -49,13 +49,13 @@
       <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
     </Reference>
     <Reference Include="ASPSnippets.FaceBookAPI">
-      <HintPath>..\LP.WSC.Micro.Promotion.API.v2\bin\aspsnippets.facebookapi.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\aspsnippets.facebookapi.dll</HintPath>
     </Reference>
     <Reference Include="ASPSnippets.GoogleAPI">
-      <HintPath>..\LP.WSC.Micro.Promotion.API.v2\bin\ASPSnippets.GoogleAPI.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\ASPSnippets.GoogleAPI.dll</HintPath>
     </Reference>
     <Reference Include="BasicAuthenticationUsingWCF">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\BasicAuthenticationUsingWCF.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\BasicAuthenticationUsingWCF.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.0.0\lib\net45\EntityFramework.dll</HintPath>
@@ -64,19 +64,19 @@
       <HintPath>..\packages\EntityFramework.6.0.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Facebook">
-      <HintPath>..\LP.WSC.Micro.FraudManagement.API\bin\Facebook.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\Facebook.dll</HintPath>
     </Reference>
     <Reference Include="Google.Apis">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Google.Apis.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\Google.Apis.dll</HintPath>
     </Reference>
     <Reference Include="Google.Apis.Core">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Google.Apis.Core.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\Google.Apis.Core.dll</HintPath>
     </Reference>
     <Reference Include="Google.Apis.PlatformServices">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Google.Apis.PlatformServices.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\Google.Apis.PlatformServices.dll</HintPath>
     </Reference>
     <Reference Include="itextsharp">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\itextsharp.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\itextsharp.dll</HintPath>
     </Reference>
     <Reference Include="LP.Core.Utilities">
       <HintPath>..\2.CoreModules\Utilities\bin\Debug\LP.Core.Utilities.dll</HintPath>
@@ -88,32 +88,32 @@
       <HintPath>..\LP.WSC.NobillCommunicator\bin\Debug\LP.WSC.NobillCommunicator.dll</HintPath>
     </Reference>
     <Reference Include="MailChimp">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\MailChimp.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\MailChimp.dll</HintPath>
     </Reference>
     <Reference Include="MailChimpHelper">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\MailChimpHelper.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\MailChimpHelper.dll</HintPath>
     </Reference>
     <Reference Include="Mandrill">
-      <HintPath>..\LP.WSC.Micro.Promotion.API.v2\bin\Mandrill.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\Mandrill.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.AI.Web">
-      <HintPath>..\LP.WSC.Micro.SaveSelectedPlans.API.V5\bin\Microsoft.AI.Web.dll</HintPath>
+      <HintPath>C:\Dlls\Microsoft.AI.Web.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.ApplicationInsights">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.ApplicationInsights.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\Microsoft.ApplicationInsights.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Caching">
-      <HintPath>..\LP.WSC.Micro.Offers.Api\bin\Microsoft.Practices.EnterpriseLibrary.Caching.dll</HintPath>
+      <HintPath>C:\Dlls\Microsoft.Practices.EnterpriseLibrary.Caching.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common">
-      <HintPath>..\LP.WSC.Micro.Offers.Api\bin\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+      <HintPath>C:\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Configuration.Design">
       <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging">
-      <HintPath>..\LP.WSC.Micro.Offers.Api\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+      <HintPath>C:\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.Design">
       <HintPath>..\..\..\..\..\pam_lp_1\Downloads\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.Design.dll</HintPath>
@@ -125,23 +125,23 @@
       <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.Practices.EnterpriseLibrary.Logging.Database.Configuration.Design.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.ServiceLocation">
-      <HintPath>..\LP.WSC.Micro.GetPlans.API.v6\bin\Microsoft.Practices.ServiceLocation.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity">
-      <HintPath>..\LP.WSC.Micro.GetPlans.API.v6\bin\Microsoft.Practices.Unity.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\Microsoft.Practices.Unity.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity.Interception">
-      <HintPath>..\LP.WSC.Micro.GetPlans.API.v6\bin\Microsoft.Practices.Unity.Interception.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\Microsoft.Practices.Unity.Interception.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.ServiceModel.Web">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Microsoft.ServiceModel.Web.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\Microsoft.ServiceModel.Web.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+    <Reference Include="Newtonsoft.Json, Version=13.0.1.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\Newtonsoft.Json.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -154,7 +154,7 @@
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\System.Net.Http.Formatting.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\System.Net.Http.Formatting.dll</HintPath>
     </Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
@@ -172,10 +172,10 @@
     </Reference>
     <Reference Include="System.Web.Http, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Downloads\Dlls\System.Web.Http.dll</HintPath>
+      <HintPath>C:\Dlls\System.Web.Http.dll</HintPath>
     </Reference>
     <Reference Include="System.Web.Http.WebHost">
-      <HintPath>..\..\..\..\Downloads\Dlls\System.Web.Http.WebHost.dll</HintPath>
+      <HintPath>C:\Dlls\System.Web.Http.WebHost.dll</HintPath>
     </Reference>
     <Reference Include="System.Web.Mvc, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>

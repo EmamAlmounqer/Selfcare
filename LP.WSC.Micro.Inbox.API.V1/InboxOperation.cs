@@ -63,8 +63,8 @@ namespace LP.WSC.Micro.Inbox.API.V1
                         {
                             DataContract.Message MassegeResponse = new DataContract.Message();
                             MassegeResponse.messageId = massege.ID;
-                            MassegeResponse.Summary = massege.description_en;
-                            MassegeResponse.Title = massege.title_en;
+                            MassegeResponse.Summary = massege.descriptionEn;
+                            MassegeResponse.Title = massege.titleEn;
                             MassegeResponse.Date = massege.sent_Date??DateTime.Now;
                             if (massege.statusId == (int)DataContract.InboxMessagesStatus.Read)
                             {
@@ -132,7 +132,7 @@ namespace LP.WSC.Micro.Inbox.API.V1
             InboxMessage inboxMessage = notification.GetMessageDetails(messageId, false);
             if (inboxMessage != null)
             {
-                messageDetails.MessagesHTML = inboxMessage.message_Body_en;
+                messageDetails.MessagesHTML = inboxMessage.messageBodyEn;
                 messageDetails.Response.Code = 8;
 
 
