@@ -347,9 +347,9 @@ namespace LP.WSC.Micro.Family
                                         var productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString()).FirstOrDefault();
 
                                         if (UserPlan.ProductCode != null && productcodes.Contains(UserPlan.ProductCode))
-                                           booked_Number.ProductCode = newCode.ToString();
-                                           
-                                        
+                                            booked_Number.ProductCode = newCode.ToString();
+
+
                                     }
                                     booked_Number.IsPrimary = true;
                                 }
@@ -1862,10 +1862,16 @@ namespace LP.WSC.Micro.Family
                         if (PendingCustomer.BookedNumberId != null)
                         {
                             var customerPlan = db.UserSelectedPlan.Where(x => x.BookedNumberId == PendingCustomer.BookedNumberId && x.ServicePaymentId != null).FirstOrDefault();
+
                             if (!IsForAuthPayment && customerPlan != null)
+
                             {
-                                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                return Results;
+                                var paymnetDetails = db.ServicePayment.FirstOrDefault(x => x.ID == customerPlan.ServicePaymentId);
+                                if (paymnetDetails != null && paymnetDetails.IsServiceDelivered == true && paymnetDetails.ServiceId == 34)
+                                {
+                                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Results;
+                                }
                             }
                         }
                         if (PendingCustomer.BookedNumberId != null && (IsForAuthPayment || PendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit))
