@@ -576,6 +576,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                     int serviceId = (int)LP.WSC.Core.Utilites.Services.FamilyPayment;
                     if (IsKSA)
                     {
+                        serviceId = (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment;
                         var Authpaymentresponse = AuthorizePayment(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, userIp, emailAddresss, MainUaid, ChannelID, number.BookedNumber, lstpayment);
                         
                         PaymentTransactionsId = Authpaymentresponse.PaymentTransactionsId;
