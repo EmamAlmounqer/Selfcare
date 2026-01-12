@@ -191,7 +191,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         Name = service.PredefinedPlanNameEn,
                         OriginalPrice = service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount,
                         DiscountedPrice = service.PlanPrice.NetCost,
-                        DiscountPercentage = service.PlanPrice.DiscountPercent,
+                        DiscountPercentage = priceWithoutVAT > 0 && discountAmount > 0
+                                            ? Math.Round((discountAmount / priceWithoutVAT) * 100, 2) : 0,
                         DiscountValue = service.PlanPrice.TotalPromotionDiscountAmount,
                         DiscountedPriceVATExc = priceAfterDiscount, // Price after discount, excluding VAT
                         OriginalPriceVATExc = priceWithoutVAT,

@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
+using System.ComponentModel.DataAnnotations;
 
 namespace LP.WSC.Micro.DataContact.Tygo.V1
 {
@@ -12,9 +13,13 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class CheckEligibilityRequest
     {
         [DataMember]
+        [Required(ErrorMessage = "Name is required")]
+        [RegularExpression(@"^[\p{L}\s]+$", ErrorMessage = "Name must contain only letters and spaces")]
         public string Name { get; set; }
-        
+
         [DataMember]
+        [Required(ErrorMessage = "National ID is required")]
+        [RegularExpression(@"^[0-9]{10}$", ErrorMessage = "National ID must contain exactly 10 digits")]
         public string NationalityID { get; set; }
         
         [DataMember]

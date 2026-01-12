@@ -107,8 +107,9 @@ namespace LP.WSC.Micro.Tygo.API.V1
             {
                 foreach (var socialNetwork in plan.SocialChannels)
                 {
-                    SocialNetworkStandardResponse item = new SocialNetworkStandardResponse();
-                    item.name = socialNetwork.Code;
+                    SocialNetworkStandardResponse item = new SocialNetworkStandardResponse();                    
+                    item.name = string.Equals(socialNetwork.Code, "INSTA", StringComparison.OrdinalIgnoreCase)
+                                ? "INSTAGRAM" : socialNetwork.Code;
                     item.IsLimited = socialNetwork.IsLimited;
 
                     list.Add(item);

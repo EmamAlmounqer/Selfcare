@@ -41,6 +41,25 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             {
                 try
                 {
+                    // Validate model using data annotations
+                    if (!ModelState.IsValid)
+                    {
+                        var firstError = ModelState.Values
+                            .SelectMany(v => v.Errors)
+                            .Select(e => e.ErrorMessage)
+                            .FirstOrDefault();
+
+                        string errorMessage = firstError ?? "Validation error occurred";
+
+                        returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                        var errorResponse = StandardApiResponse<CheckEligibilityStandardResponse>.Error(
+                            returnParam.Response.Code,
+                            errorMessage
+                        );
+                        errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
+                        return Content(HttpStatusCode.OK, errorResponse);
+                    }
+
                     // Validate required parameters
                     if (string.IsNullOrEmpty(checkEligibilityRequest.IDNumber) || string.IsNullOrEmpty(checkEligibilityRequest.IDType) ||
                         string.IsNullOrEmpty(checkEligibilityRequest.NationalityID) || string.IsNullOrEmpty(checkEligibilityRequest.CityId))
