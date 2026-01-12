@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.ComponentModel.DataAnnotations;
+using LP.WSC.Micro.DataContact.Tygo.V1.Validators;
 
 namespace LP.WSC.Micro.DataContact.Tygo.V1
 {
@@ -14,15 +15,16 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     {
         [DataMember]
         [Required(ErrorMessage = "Name is required")]
-        [RegularExpression(@"^[\p{L}\s]+$", ErrorMessage = "Name must contain only letters and spaces")]
-        public string Name { get; set; }
+        [StringTypeOnly(ErrorMessage = "Name must be a string data type")]
+        public object Name { get; set; }
 
         [DataMember]
-        [Required(ErrorMessage = "National ID is required")]
-        [RegularExpression(@"^[0-9]{10}$", ErrorMessage = "National ID must contain exactly 10 digits")]
+        [Required(ErrorMessage = "National ID is required")]        
         public string NationalityID { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "ID Number is required")]
+        [RegularExpression(@"^[0-9]{10}$", ErrorMessage = "ID Number must contain exactly 10 digits")]
         public string IDNumber { get; set; }
         
         [DataMember]
