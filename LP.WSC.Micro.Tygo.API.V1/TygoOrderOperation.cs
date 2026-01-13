@@ -1823,7 +1823,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
             decimal originalPrice = planPriceAfterDiscount + discountAmount;  // Original price before discount (for display)
 
             // Calculate VAT on discounted price
-            decimal planVATAmount = Math.Round(planPriceAfterDiscount * vatPercent, 2);
+            decimal planVATAmount = Math.Round(planPriceAfterDiscount * vatPercent, 2, MidpointRounding.AwayFromZero);
             decimal planFeeWithVAT = planPriceAfterDiscount + planVATAmount;
 
             fees.Add(new TygoFee
@@ -1874,7 +1874,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
             decimal subtotal = planPriceAfterDiscount + numberFee;
 
             // Calculate VAT Amount: VAT on plan (already calculated) + VAT on number fee
-            decimal numberVATAmount = Math.Round(numberFee * vatPercent, 2);
+            decimal numberVATAmount = Math.Round(numberFee * vatPercent, 2, MidpointRounding.AwayFromZero);
             decimal totalVATAmount = planVATAmount + numberVATAmount;
 
             fees.Add(new TygoFee
