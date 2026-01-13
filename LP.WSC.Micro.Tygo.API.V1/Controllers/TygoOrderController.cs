@@ -57,7 +57,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                             errorMessage
                         );
                         errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
-                        return Content(HttpStatusCode.OK, errorResponse);
+                        return Content(HttpStatusCode.BadRequest, errorResponse);
                     }
 
                     // Validate required parameters
