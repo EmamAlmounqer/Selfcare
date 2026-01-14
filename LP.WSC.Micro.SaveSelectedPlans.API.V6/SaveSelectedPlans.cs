@@ -36,6 +36,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
         private int pageSize = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageSize"]);
         private int pageIndex = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageIndex"]);
         private List<string> productcategoryfor5G = System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"].ToStringList();
+        private decimal vatMultipler = decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
 
 
 
@@ -641,8 +642,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 savedPlan.DiscountValue = (float)planprice.DiscountAmount;
                                 savedPlan.OriginalPrice = (float)planprice.TotalCost;
                                 savedPlan.OriginalPriceVATExc = planprice.TotalCostVATExc;
+                                savedPlan.OriginalVAT = Math.Round(planprice.TotalCostVATExc * vatMultipler, 3);
+                                savedPlan.OriginalPriceVATInc = Math.Round(planprice.TotalCostVATExc + (vatMultipler * planprice.TotalCostVATExc), 3);
                                 savedPlan.VATPercentage = planprice.VATPercentage;
                                 savedPlan.DiscountedPriceVATExc = planprice.NetCostVATExc;
+                                savedPlan.DiscountedVAT = Math.Round(planprice.NetCostVATExc * vatMultipler, 3);
+                                savedPlan.DiscountedPriceVATInc = Math.Round(savedPlan.DiscountedPriceVATExc + savedPlan.DiscountedVAT, 3);
                                 savedPlan.PriceDetails = planprice.PriceDetails == null ? null : planprice.PriceDetails.Select(x => new DataContract.SaveSelectedPlansV3.PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                 savedPlan.PlanCode = planCode;
                             }
@@ -656,6 +661,28 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 {
                                     if (p.PromotionDTO != null)
                                     {
+                                        DataContract.SaveSelectedPlansV3.PromotionDTO dto = new DataContract.SaveSelectedPlansV3.PromotionDTO();
+                                        dto = JsonConvert.DeserializeObject<DataContract.SaveSelectedPlansV3.PromotionDTO>(p.PromotionDTO.Value);
+                                        //adding more technical debt here since Baqah is configured as a promotion instead of a core service
+                                        if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()))
+                                        {
+                                            List<DataContract.SaveSelectedPlansV3.SocialChannels> socialChannels = null;
+                                            if (savedPlan.PlanCode.StartsWith("Baqah"))
+                                            {
+                                                socialChannels = GetSocialChannelsForBaqah();
+                                            }
+                                            savedPlan.Plans.Add(new SubscriptionType()
+                                            {
+                                                Name = p.Name,
+                                                Type = dto.Type,
+                                                Unit = UnitMaping(eMeasurementUnit.BYTES),
+                                                Value = dto.Value,
+                                                ID = dto.ID,
+                                                Validity = dto.Duration.ToString(),
+                                                PlanValidity = (int)dto.Duration,
+                                                SocialChannels = socialChannels
+                                            });
+                                        }
                                         if (userSelectedPlan.PromotionIDs != null)
                                         {
                                             List<string> promolist = (userSelectedPlan.PromotionIDs.ToStringList());
@@ -1376,6 +1403,48 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             );
 
             return contentServices;
+        }
+
+        private List<DataContract.SaveSelectedPlansV3.SocialChannels> GetSocialChannelsForBaqah()
+        {
+            return new List<DataContract.SaveSelectedPlansV3.SocialChannels>()
+            {
+                new DataContract.SaveSelectedPlansV3.SocialChannels()
+                {
+                    Code = "WHATSAPP",
+                    IsLimited = false
+                },
+                new DataContract.SaveSelectedPlansV3.SocialChannels()
+                {
+                    Code = "INSTA",
+                    IsLimited = false
+                },
+                new DataContract.SaveSelectedPlansV3.SocialChannels()
+                {
+                    Code = "YOUTUBE",
+                    IsLimited = false
+                },
+                new DataContract.SaveSelectedPlansV3.SocialChannels()
+                {
+                    Code = "TWITTER",
+                    IsLimited = false
+                },
+                new DataContract.SaveSelectedPlansV3.SocialChannels()
+                {
+                    Code = "FACEBOOK",
+                    IsLimited = false
+                },
+                new DataContract.SaveSelectedPlansV3.SocialChannels()
+                {
+                    Code = "SNAPCHAT",
+                    IsLimited = false
+                },
+                new DataContract.SaveSelectedPlansV3.SocialChannels()
+                {
+                    Code = "JAECO",
+                    IsLimited = false
+                }
+            };
         }
     }
 }

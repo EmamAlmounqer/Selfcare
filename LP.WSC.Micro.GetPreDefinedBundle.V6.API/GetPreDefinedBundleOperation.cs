@@ -6,6 +6,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
 using LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -640,15 +641,34 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                             {
                                 if (p.PromotionDTO != null)
                                 {
-                                    Promotion.Add(new PackagePromotion()
+                                    DataContract.GetPreDefinedBundle.PromotionDTO dto = new DataContract.GetPreDefinedBundle.PromotionDTO();
+                                    dto = JsonConvert.DeserializeObject<DataContract.GetPreDefinedBundle.PromotionDTO>(p.PromotionDTO.Value);
+                                    if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()))
                                     {
-                                        Type = p.PromotionDTO?.Type,
-                                        Value = p.PromotionDTO?.Value == null ? null : p.PromotionDTO.Value.Replace("_", "-"),
-                                        PromotionCode = p.PromotionId + "_" + p.PluginCode,
-                                        IsMetrics = p.FreePlan?.IsMetrics ?? false,
-                                        Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
-                                        ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
-                                    });
+                                        
+                                        plans.Add(new PreDefinedPlan()
+                                        {
+                                            Name = p.Name,
+                                            Type = dto.Type,
+                                            Unit = UnitMaping(eMeasurementUnit.BYTES),
+                                            Value = dto.Value,
+                                            PlanID = dto.ID,
+                                            Validity = (int)dto.Duration
+                                        });
+                                    }
+                                    else
+                                    {
+
+                                        Promotion.Add(new PackagePromotion()
+                                        {
+                                            Type = p.PromotionDTO?.Type,
+                                            Value = p.PromotionDTO?.Value == null ? null : p.PromotionDTO.Value.Replace("_", "-"),
+                                            PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                            IsMetrics = p.FreePlan?.IsMetrics ?? false,
+                                            Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
+                                            ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
+                                        });
+                                    }
                                 }
                                 else if (p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
                                 {

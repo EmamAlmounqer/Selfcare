@@ -232,6 +232,82 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public bool IsLimited { set; get; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class PromotionDTO
+    {
+        [DataMember]
+        public int ID { get; set; }
+
+        [DataMember]
+        public string Type { get; set; }
+
+        [DataMember]
+        public string Unit { get; set; }
+
+        [DataMember]
+        public long Value { get; set; }
+
+        [DataMember]
+        public double Duration { get; set; }
+
+        [DataMember]
+        public double Commitment { get; set; }
+
+        [DataMember]
+        public double PromotionDuration { get; set; }
+
+        [DataMember]
+        public bool AlreadyUsed { get; set; }
+
+        [DataMember]
+        public bool AlreadyStarted { get; set; }
+
+        [DataMember]
+        public double Worth { get; set; }
+
+        [DataMember]
+        public bool IsOptional { get; set; }
+
+        [DataMember]
+        public bool IsSelected { get; set; }
+
+        [DataMember]
+        public string GroupName { get; set; }
+
+        [DataMember]
+        public double WalletTopupTriggerValue { get; set; }
+
+        [DataMember]
+        public bool IsDouble { get; set; }
+
+        [DataMember]
+        public double WalletTopupTriggerValueV2 { get; set; }
+
+        [DataMember]
+        public string PromotionClass { get; set; }
+
+        [DataMember]
+        public int ExtensionPeriodInDays { get; set; }
+
+        [DataMember]
+        public string SelectedPackages { get; set; }
+
+        [DataMember]
+        public double DiscountAmount { get; set; }
+
+        [DataMember]
+        public bool IsCVM { get; set; }
+
+        [DataMember]
+        public bool IsStandAlone { get; set; }
+
+        [DataMember]
+        public bool IsMetrics { get; set; }
+
+        [DataMember]
+        public string ExpiryDate { get; set; }
+    }
 
     public class SizeType
     {
