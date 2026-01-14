@@ -191,7 +191,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         {
                             ReservationId = order.Booked_Numbers.NumberBookingCode,
                             ExpiresAt = order.Booked_Numbers.BookingExpiryDate.Value,
-                            Identifier = order.Booked_Numbers.CurrentMSISDN,
+                            Identifier = order.Booked_Numbers.BookedNumber,
                             Vanity = new Vanity
                             {
                                 Id = order.Booked_Numbers.VanityLevelId.Value
