@@ -477,7 +477,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 {
                     var standardResponse = new ConfirmPaymentStandardResponse
                     {
-                        ProviderOrderId = returnParam.TygoOrderId,
+                        ProviderOrderId = returnParam.VirginOrderId,
                         TygoOrderId = returnParam.TygoOrderId,
                         IsConfirm = returnParam.IsConfirm
                     };
