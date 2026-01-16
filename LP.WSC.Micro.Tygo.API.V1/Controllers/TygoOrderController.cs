@@ -106,7 +106,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
 
                     using (TygoOrderOperation tygoOperation = new TygoOrderOperation())
                     {
-                        returnParam = tygoOperation.CheckEligibility(checkEligibilityRequest.IDNumber, checkEligibilityRequest.IDType, checkEligibilityRequest.NationalityID, checkEligibilityRequest.CityId, deviceId);
+                        returnParam = tygoOperation.CheckEligibility(checkEligibilityRequest.IDNumber, checkEligibilityRequest.IDType, checkEligibilityRequest.NationalityID, "1", deviceId);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Tygo.CheckEligibility");
                     }
