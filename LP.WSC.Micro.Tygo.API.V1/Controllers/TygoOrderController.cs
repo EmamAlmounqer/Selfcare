@@ -62,7 +62,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
 
                     // Validate required parameters
                     if (string.IsNullOrEmpty(checkEligibilityRequest.IDNumber) || string.IsNullOrEmpty(checkEligibilityRequest.IDType) ||
-                        string.IsNullOrEmpty(checkEligibilityRequest.NationalityID) || string.IsNullOrEmpty(checkEligibilityRequest.CityId))
+                        string.IsNullOrEmpty(checkEligibilityRequest.NationalityID))
                     {
                         returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                         var errorResponse = StandardApiResponse<CheckEligibilityStandardResponse>.Error(
