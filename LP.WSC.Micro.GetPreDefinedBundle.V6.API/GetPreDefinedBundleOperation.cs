@@ -649,7 +649,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                                         plans.Add(new PreDefinedPlan()
                                         {
                                             Name = p.Name,
-                                            Type = dto.Type,
+                                            Type = dto.Type.Replace("_", "-"),
                                             Unit = UnitMaping(eMeasurementUnit.BYTES),
                                             Value = dto.Value,
                                             PlanID = dto.ID,

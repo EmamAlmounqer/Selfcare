@@ -662,27 +662,32 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                     if (p.PromotionDTO != null)
                                     {
                                         DataContract.SaveSelectedPlansV3.PromotionDTO dto = new DataContract.SaveSelectedPlansV3.PromotionDTO();
-                                        dto = JsonConvert.DeserializeObject<DataContract.SaveSelectedPlansV3.PromotionDTO>(p.PromotionDTO.Value);
-                                        //adding more technical debt here since Baqah is configured as a promotion instead of a core service
-                                        if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()))
+                                        if (p.PromotionDTO.Value != null)
                                         {
-                                            List<DataContract.SaveSelectedPlansV3.SocialChannels> socialChannels = null;
-                                            if (savedPlan.PlanCode.StartsWith("Baqah"))
+                                            //adding more technical debt here since Baqah is configured as a promotion instead of a core service
+                                            dto = JsonConvert.DeserializeObject<DataContract.SaveSelectedPlansV3.PromotionDTO>(p.PromotionDTO.Value);
+                                            if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()))
                                             {
-                                                socialChannels = GetSocialChannelsForBaqah();
+                                                List<DataContract.SaveSelectedPlansV3.SocialChannels> socialChannels = null;
+                                                if (savedPlan.PlanCode.StartsWith("Baqah"))
+                                                {
+                                                    socialChannels = GetSocialChannelsForBaqah();
+                                                }
+                                                savedPlan.Plans.Add(new SubscriptionType()
+                                                {
+                                                    Name = p.Name,
+                                                    Type = dto.Type.Replace("_", "-"),
+                                                    Unit = UnitMaping(eMeasurementUnit.BYTES),
+                                                    Value = dto.Value,
+                                                    ID = dto.ID,
+                                                    Validity = dto.Duration.ToString(),
+                                                    PlanValidity = (int)dto.Duration,
+                                                    SocialChannels = socialChannels
+                                                });
                                             }
-                                            savedPlan.Plans.Add(new SubscriptionType()
-                                            {
-                                                Name = p.Name,
-                                                Type = dto.Type,
-                                                Unit = UnitMaping(eMeasurementUnit.BYTES),
-                                                Value = dto.Value,
-                                                ID = dto.ID,
-                                                Validity = dto.Duration.ToString(),
-                                                PlanValidity = (int)dto.Duration,
-                                                SocialChannels = socialChannels
-                                            });
                                         }
+
+
                                         if (userSelectedPlan.PromotionIDs != null)
                                         {
                                             List<string> promolist = (userSelectedPlan.PromotionIDs.ToStringList());
