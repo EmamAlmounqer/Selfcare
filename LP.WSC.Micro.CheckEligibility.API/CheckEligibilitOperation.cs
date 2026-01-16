@@ -65,7 +65,7 @@ namespace LP.WSC.Micro.CheckEligibility.API
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
                     NationalitiesAPIResponse data = JsonConvert.DeserializeObject<NationalitiesAPIResponse>(result);
-                    ListOfNationalities = data.CountryList.Where(y => !string.IsNullOrWhiteSpace(y.IsoCode)).Select(x => new DataContract.CheckEligibility.ListOfNationalities()
+                    ListOfNationalities = data.CountryList.Where(y => !string.IsNullOrWhiteSpace(y.IsoCode) && y.IsoCode.Trim() != "null").Select(x => new DataContract.CheckEligibility.ListOfNationalities()
                     {
                         Id = x.Code.ToString(),
                         Nationality = x.Name,
