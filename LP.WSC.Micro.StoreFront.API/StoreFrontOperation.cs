@@ -6,6 +6,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.StoreFront.API.StoreFrontReference;
 using LP.WSC.Micro.StoreFront.DataContract;
+using Microsoft.Ajax.Utilities;
 using Newtonsoft.Json;
 using RestSharp;
 using ServiceStack;
@@ -19,7 +20,6 @@ using System.ServiceModel;
 using System.ServiceModel.Channels;
 using System.Threading.Tasks;
 using System.Web;
-using WebGrease.Css.Extensions;
 using GetSubCategoryByIdResponse = LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetSubCategoryByIdResponse;
 using MainCategory = LP.WSC.Micro.StoreFront.DataContract.MainCategory;
 
@@ -43,6 +43,7 @@ namespace LP.WSC.Micro.StoreFront.API
         private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
         private List<int> _excludedCodesFromVAT = System.Configuration.ConfigurationManager.AppSettings["ExcludedCodesFromVAT"].ToIntegerList();
         private readonly int _excludedMVIVASubCategoryId = Convert.ToInt16(ConfigurationManager.AppSettings.Get("ExcludedMVIVASubCategoryId"));
+        private readonly decimal _vatMultipler = 0.15m;
         #endregion
 
         // 1- Getting vanity details for current customer by RegID if StoreFrontTree contains any number card
@@ -1930,11 +1931,19 @@ namespace LP.WSC.Micro.StoreFront.API
             response = new BrowsePlansResponse()
             {
                 Response = (new ValidationMsg())[ResponseCode.Success].Result,
-                BrowsePlanList = browsePlansResponse.BrowsePlanList.Select(x => new DataContract.PlanData()
-                {
-                    ProductCode = int.Parse(x.ProductCode),
-                    PlanCardPrice = x.Price
-                }).ToList()
+                BrowsePlanList = browsePlansResponse.BrowsePlanList
+             .Select(x =>
+             {
+                 var price = x.Price ?? 0m;
+
+                 return new DataContract.PlanData()
+                 {
+                     ProductCode = int.Parse(x.ProductCode),
+                     PlanCardPrice = price,
+                     PlanCardPriceVatIncl = Math.Round(price + (price * _vatMultipler), 3)
+                 };
+             })
+             .ToList()
             };
             return response;
         }

@@ -818,6 +818,8 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         [DataMember]
 
         public decimal? PlanCardPrice { get; set; }
+        [DataMember]
+        public decimal? PlanCardPriceVatIncl { get; set; }
     }
 
     [DataContract]

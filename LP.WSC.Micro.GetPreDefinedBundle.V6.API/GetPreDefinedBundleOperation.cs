@@ -645,7 +645,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                                     dto = JsonConvert.DeserializeObject<DataContract.GetPreDefinedBundle.PromotionDTO>(p.PromotionDTO.Value);
                                     if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()))
                                     {
-                                        
+                                        List<SocialChannels> socialChannels = null;
+                                        if (service.Code.StartsWith("Baqah"))
+                                        {
+                                            socialChannels = GetSocialChannelsForBaqah();
+                                        }
                                         plans.Add(new PreDefinedPlan()
                                         {
                                             Name = p.Name,
@@ -653,12 +657,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                                             Unit = UnitMaping(eMeasurementUnit.BYTES),
                                             Value = dto.Value,
                                             PlanID = dto.ID,
-                                            Validity = (int)dto.Duration
+                                            Validity = (int)dto.Duration,
+                                            SocialChannels = socialChannels
                                         });
                                     }
                                     else
                                     {
-
                                         Promotion.Add(new PackagePromotion()
                                         {
                                             Type = p.PromotionDTO?.Type,
@@ -973,6 +977,48 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                 return planType.ToString().IndexOf(type, StringComparison.OrdinalIgnoreCase) >= 0;
             }
             return false;
+        }
+
+        private List<DataContract.GetPreDefinedBundle.SocialChannels> GetSocialChannelsForBaqah()
+        {
+            return new List<DataContract.GetPreDefinedBundle.SocialChannels>()
+            {
+                new DataContract.GetPreDefinedBundle.SocialChannels()
+                {
+                    Code = "WHATSAPP",
+                    IsLimited = false
+                },
+                new DataContract.GetPreDefinedBundle.SocialChannels()
+                {
+                    Code = "INSTA",
+                    IsLimited = false
+                },
+                new DataContract.GetPreDefinedBundle.SocialChannels()
+                {
+                    Code = "YOUTUBE",
+                    IsLimited = false
+                },
+                new DataContract.GetPreDefinedBundle.SocialChannels()
+                {
+                    Code = "TWITTER",
+                    IsLimited = false
+                },
+                new DataContract.GetPreDefinedBundle.SocialChannels()
+                {
+                    Code = "FACEBOOK",
+                    IsLimited = false
+                },
+                new DataContract.GetPreDefinedBundle.SocialChannels()
+                {
+                    Code = "SNAPCHAT",
+                    IsLimited = false
+                },
+                new DataContract.GetPreDefinedBundle.SocialChannels()
+                {
+                    Code = "JAECO",
+                    IsLimited = false
+                }
+            };
         }
     }
 }
