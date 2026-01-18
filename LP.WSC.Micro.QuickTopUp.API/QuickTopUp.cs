@@ -200,7 +200,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                     foreach (var _data in RechargeData.RechargesData)
                     {
                         var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Quick_Refill);
-                        ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MSISDN == _data.Number && x.ServiceId == (int)Core.Utilites.Services.QuickRecharge && x.PaymentStatus == (int)Core.Utilites.PaymentStatus.Initiated);
+                        ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MSISDN == _data.Number &&x.PaymentTransactionId == paymentresponse.PaymentTransactionsId && x.ServiceId == (int)Core.Utilites.Services.QuickRecharge && x.PaymentStatus == (int)Core.Utilites.PaymentStatus.Initiated);
                         OneTimeRechargeByCardLog oneTimeRechargeByCardLog = db.OneTimeRechargeByCardLog.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.Amount == _data.Amount && x.MSISDN == _data.Number);
                         oneTimeRechargeByCardLog.ServicePaymentId = servicePayment.ID;
                         db.SaveChanges();
@@ -210,7 +210,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
 
                             comment = "OnlinePaymentOneOFF-fromWEB" + ";" + paymentresponse.PAYID;
                             ModifyCustomerStatus(_data.Number);
-                            responseCode = CreditManagementAPIs.AccountAdjustment(_data.Number, _data.Amount + (_data.Amount * VATAmount), paymentresponse.OrderId/*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                            responseCode = CreditManagementAPIs.AccountAdjustment(_data.Number, _data.Amount + (_data.Amount * VATAmount), paymentresponse.OrderId+"_"+ servicePayment.ID/*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                             if (responseCode == 0 || responseCode == 15)
                             {
                                 if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, _data.Number, (int)ServiceStatus.Success))
@@ -861,8 +861,8 @@ namespace LP.WSC.Micro.QuickTopUp.API
                                 if (!payment.IsServiceDelivered)
                                 {
                                     ModifyCustomerStatus(payment.MSISDN);
-                                    
-                                    responseCode = CreditManagementAPIs.AccountAdjustment(payment.MSISDN, Convert.ToDecimal(payment.Amount),/* orderID/**/Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+
+                                    responseCode = CreditManagementAPIs.AccountAdjustment(payment.MSISDN, Convert.ToDecimal(payment.Amount),/* orderID/**/orderID + "_" + payment.ID, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                     if (responseCode == 0 || responseCode == 15)
                                     {
 

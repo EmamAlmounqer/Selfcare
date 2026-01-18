@@ -2037,7 +2037,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                         if (priceResultCode.ErrorCode == "000")
                         {
-                            CurrentPlansResponseobj.Local.PackagePrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;//planPrice.NetCost + planPrice.PromotionDiscountAmount;
+                            CurrentPlansResponseobj.Local.PackagePrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
                             CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
                             CurrentPlansResponseobj.Local.PlanPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
 

@@ -154,6 +154,10 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.ConfirmDelivery.API\LP.WSC.Micro.NBO.ConfirmDelivery.API.csproj">
       <Project>{7337E429-ADD9-4A12-832B-701517674479}</Project>
       <Name>LP.WSC.Micro.NBO.ConfirmDelivery.API</Name>
@@ -161,6 +165,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.QuickTopUp\LP.WSC.Micro.DataContract.QuickTopUp.csproj">
       <Project>{2d5761af-2467-4902-a165-62da98a9a96f}</Project>
       <Name>LP.WSC.Micro.DataContract.QuickTopUp</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.Family.PaymentManagement.API\LP.WSC.Micro.PaymentManagement.API.csproj">
+      <Project>{f0f3c0f6-ebf4-40a8-a39a-226e652f2bc2}</Project>
+      <Name>LP.WSC.Micro.PaymentManagement.API</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.NBO.CommitReservation\LP.WSC.Micro.NBO.CommitReservation.csproj">
       <Project>{e05ff71b-e269-415a-aba6-e0ce49a8a5a2}</Project>

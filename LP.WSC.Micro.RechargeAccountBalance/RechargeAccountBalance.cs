@@ -444,7 +444,6 @@ namespace LP.WSC.Micro.RechargeAccountBalance
             {
                 try
                 {
-
                     NobillRechargeConfiguration nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.OneTime_Refill);
                     ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == paymentTransactionId);
                     OneTimeRechargeByCardLog onetimerechargebycardlog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == servicepayment.ID);
@@ -502,9 +501,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 {
                                     comment = "ApplePay;" + servicepayment.PAYID;
                                 }
-                                //-------------------- modify from Qadri at 2025/06/29 for oman not needed
-                                //ModifyCustomerStatus(servicepayment.MSISDN);
-                                //-------------------- modify from Qadri at 2025/06/29 for oman not needed
+                              
+                                ModifyCustomerStatus(servicepayment.MSISDN);
+                               
                                 responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), /*Guid.NewGuid().ToString()/**/orderID, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                 if (responseCode == 0 || responseCode == 15)
                                 {

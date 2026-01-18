@@ -1,16 +1,18 @@
-﻿using System;
+﻿using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContract.QuickTopUp;
+using LP.WSC.Micro.NBO.CommitReservation;
+//using LP.WSC.Micro.ChangeNumber;
+using LP.WSC.Micro.NBO.ConfirmDelivery.API;
+using LP.WSC.Micro.QuickTopUp.API;
+using LP.WSC.Micro.RechargeAccountBalance;
+using LP.WSC.Micro.RegisterCCWVerify;
+using LP.WSC.Micro.RegisterCCWVerify.API;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using LP.WSC.Core.Utilites;
-using LP.WSC.DataAccess;
-using LP.WSC.Micro.NBO.CommitReservation;
-using LP.WSC.Micro.RegisterCCWVerify;
-using LP.WSC.Micro.RechargeAccountBalance;
-//using LP.WSC.Micro.ChangeNumber;
-using LP.WSC.Micro.NBO.ConfirmDelivery.API;
-using LP.WSC.Micro.RegisterCCWVerify.API;
-using LP.WSC.Micro.QuickTopUp.API;
+//using LP.WSC.Micro.QuickTopUp.API;
 //using LP.WSC.Micro.PostPaidBillManagment.API;
 //using LP.WSC.Micro.CreditLimitManagment.API;
 
@@ -21,7 +23,7 @@ namespace LP.ESBSubscriber
 
         public bool _ConfirmPayfortPayment(int paymentTransactionID, /*string cardid,*/ string orderId, ePaymentStatus status, /*string callBackData,*/ out int responseCode)
         {
-            bool result = false;
+            bool result = true;
             responseCode = 1;
             List<LP.WSC.Micro.DataContract.QuickTopUp.BalanceData> BalanceData = new List<LP.WSC.Micro.DataContract.QuickTopUp.BalanceData>();
             NumberBooking numberBookingObj = new NumberBooking();
@@ -62,6 +64,7 @@ namespace LP.ESBSubscriber
                     break;
                 case (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge:
                 case (int)LP.WSC.Core.Utilites.Services.TopUp:
+                //case (int)LP.WSC.Core.Utilites.Services.QuickRecharge:
 
 
                     //if (bool.Parse(System.Configuration.ConfigurationManager.AppSettings["IgnorefirstRechargeCall"]) && DeliveryCount <= 1)
@@ -73,7 +76,6 @@ namespace LP.ESBSubscriber
                     result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);
                     //}
                     break;
-
                 case (int)LP.WSC.Core.Utilites.Services.QuickRecharge:
 
                     result = quickTopupaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode, out BalanceData);

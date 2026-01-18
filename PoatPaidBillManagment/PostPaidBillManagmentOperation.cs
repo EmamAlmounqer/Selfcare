@@ -1319,7 +1319,7 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
                             try
                             {
 
-                                if (paymentresponse.Status.ToLower() != "capture" && paymentresponse.Status.ToLower() != "valid")
+                                if (paymentresponse.Status.ToLower() != "captured" && paymentresponse.Status.ToLower() != "valid")
                                 {
 
                                     if (paymentresponse.Status.All(char.IsDigit) && Convert.ToInt32(paymentresponse.Status) == -100)
