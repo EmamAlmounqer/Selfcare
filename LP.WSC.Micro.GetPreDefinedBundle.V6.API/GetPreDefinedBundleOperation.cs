@@ -1015,7 +1015,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                 },
                 new DataContract.GetPreDefinedBundle.SocialChannels()
                 {
-                    Code = "JAECO",
+                    Code = "JACO",
                     IsLimited = false
                 }
             };

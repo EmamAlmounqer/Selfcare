@@ -1446,7 +1446,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 },
                 new DataContract.SaveSelectedPlansV3.SocialChannels()
                 {
-                    Code = "JAECO",
+                    Code = "JACO",
                     IsLimited = false
                 }
             };
