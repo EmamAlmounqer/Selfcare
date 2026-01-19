@@ -200,7 +200,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                     foreach (var _data in RechargeData.RechargesData)
                     {
                         var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Quick_Refill);
-                        ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MSISDN == _data.Number &&x.PaymentTransactionId == paymentresponse.PaymentTransactionsId && x.ServiceId == (int)Core.Utilites.Services.QuickRecharge && x.PaymentStatus == (int)Core.Utilites.PaymentStatus.Initiated);
+                        ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MSISDN == _data.Number && x.PaymentTransactionId == paymentresponse.PaymentTransactionsId && x.ServiceId == (int)Core.Utilites.Services.QuickRecharge && x.PaymentStatus == (int)Core.Utilites.PaymentStatus.Initiated);
                         OneTimeRechargeByCardLog oneTimeRechargeByCardLog = db.OneTimeRechargeByCardLog.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.Amount == _data.Amount && x.MSISDN == _data.Number);
                         oneTimeRechargeByCardLog.ServicePaymentId = servicePayment.ID;
                         db.SaveChanges();
@@ -209,8 +209,24 @@ namespace LP.WSC.Micro.QuickTopUp.API
                             paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
 
                             comment = "OnlinePaymentOneOFF-fromWEB" + ";" + paymentresponse.PAYID;
+
+                            RechargeUniqueTransactionNumber rechargeUniqueTransaction = new RechargeUniqueTransactionNumber
+                            {
+                                DateTime = DateTime.Now,
+                                ServicePaymentId = servicePayment.ID,
+                                RechargeTransactionNumber = paymentresponse.OrderId + "_" + servicePayment.ID
+                            };
+                            try
+                            {
+                                db.RechargeUniqueTransactionNumber.Add(rechargeUniqueTransaction);
+                                db.SaveChanges();
+                            }
+                            catch
+                            {
+                                continue;
+                            }
                             ModifyCustomerStatus(_data.Number);
-                            responseCode = CreditManagementAPIs.AccountAdjustment(_data.Number, _data.Amount + (_data.Amount * VATAmount), paymentresponse.OrderId+"_"+ servicePayment.ID/*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                            responseCode = CreditManagementAPIs.AccountAdjustment(_data.Number, _data.Amount + (_data.Amount * VATAmount), paymentresponse.OrderId + "_" + servicePayment.ID/*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                             if (responseCode == 0 || responseCode == 15)
                             {
                                 if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, _data.Number, (int)ServiceStatus.Success))
@@ -232,6 +248,8 @@ namespace LP.WSC.Micro.QuickTopUp.API
                             }
                             else
                             {
+                                db.RechargeUniqueTransactionNumber.Remove(rechargeUniqueTransaction);
+                                db.SaveChanges();
                                 responseCode = 29;
                                 reCodee = 29;
                                 return paymentonetimeresults;
@@ -844,7 +862,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                     {
                         BalanceData balanceData = new BalanceData();
                         OneTimeRechargeByCardLog onetimerechargebycardlog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == payment.ID);
-                        if (servicepayment != null && payment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
+                        if (payment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
                         {
                             nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Quick_Refill);
                         }
@@ -854,102 +872,103 @@ namespace LP.WSC.Micro.QuickTopUp.API
                         }
                         if (status == ePaymentStatus.COMPLETED)
                         {
-                            if (servicepayment != null)
+                            decimal AmountWithoutVAT = payment.Amount / (1 + VATAmount) ?? 0;
+
+                            if (!payment.IsServiceDelivered)
                             {
-                                decimal AmountWithoutVAT = payment.Amount / (1 + VATAmount) ?? 0;
-
-                                if (!payment.IsServiceDelivered)
+                                RechargeUniqueTransactionNumber rechargeUniqueTransaction = new RechargeUniqueTransactionNumber
                                 {
-                                    ModifyCustomerStatus(payment.MSISDN);
-
-                                    responseCode = CreditManagementAPIs.AccountAdjustment(payment.MSISDN, Convert.ToDecimal(payment.Amount),/* orderID/**/orderID + "_" + payment.ID, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
-                                    if (responseCode == 0 || responseCode == 15)
-                                    {
-
-                                        payment.UpdateStatusDate = DateTime.Now;
-                                        payment.Status = 1;
-                                        payment.IsConfirmed = true;
-                                        payment.IsServiceDelivered = true;
-
-
-                                        balanceData.balance = GetBalance(payment.MSISDN);
-                                        balanceData.number = payment.MSISDN;
-                                        balanceData.rechargeAmount = AmountWithoutVAT;
-                                        balanceData.rechargeAmountWithVAT = payment.Amount ?? 0; ;
-
-                                        BalanceData.Add(balanceData);
-                                        if (payment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
-                                        {
-                                            //HttpClientContext.Add("ResponseCode", "Qucik_Topup");
-                                            //HttpClientContext.Add("uniqueDeviceId", payment.MSISDN.ToString());
-                                            //HttpClientContext.Add("Amount", payment.Amount.ToString());
-                                            //HttpClientContext.Add("Balance", balanceData.balance.ToString());
-                                            string language = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
-
-                                            List<LP.WSC.Core.Utilites.EventParam> param = new List<LP.WSC.Core.Utilites.EventParam>();
-                                            param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "language", Value = language });
-                                            param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "Amount", Value = AmountWithoutVAT.ToString() });
-                                            param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "uniqueDeviceId", Value = payment.MSISDN.ToString() });
-                                            param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "Balance", Value = balanceData.balance.ToString() });
-                                            notification.CallNotification("AccountBalance/OnlineTopUPOneOff", payment.MSISDN, new PostEventData() { EventParam = param }, "Recharge").GetAwaiter().GetResult();
-                                        }
-                                        try
-                                        {
-                                            if (onetimerechargebycardlog != null)
-                                                onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
-                                        }
-                                        catch
-                                        {
-
-                                        }
-
-                                        db.SaveChanges();
-
-
-
-                                        //return true;
-                                    }
-
-                                    else
-                                    {
-                                        payment.UpdateStatusDate = DateTime.Now;
-                                        payment.Status = (int)status;
-                                        payment.IsConfirmed = true;
-                                        payment.IsServiceDelivered = false;
-
-                                        responseCode = -1;
-                                        //UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.FailedPermanently);
-                                        return false;
-                                    }
+                                    DateTime = DateTime.Now,
+                                    ServicePaymentId = payment.ID,
+                                    RechargeTransactionNumber = orderID + "_" + payment.ID
+                                };
+                                try
+                                {
+                                    db.RechargeUniqueTransactionNumber.Add(rechargeUniqueTransaction);
+                                    db.SaveChanges();
                                 }
+                                catch
+                                {
+                                    continue;
+                                }
+                                ModifyCustomerStatus(payment.MSISDN);
+
+                                responseCode = CreditManagementAPIs.AccountAdjustment(payment.MSISDN, Convert.ToDecimal(payment.Amount),/* orderID/**/orderID + "_" + payment.ID, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                                if (responseCode == 0 || responseCode == 15)
+                                {
+
+                                    payment.UpdateStatusDate = DateTime.Now;
+                                    payment.Status = 1;
+                                    payment.IsConfirmed = true;
+                                    payment.IsServiceDelivered = true;
+                                    try
+                                    {
+                                        if (onetimerechargebycardlog != null)
+                                            onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
+                                    }
+                                    catch
+                                    {
+
+                                    }
+
+                                    db.SaveChanges();
+                                    balanceData.balance = GetBalance(payment.MSISDN);
+                                    balanceData.number = payment.MSISDN;
+                                    balanceData.rechargeAmount = AmountWithoutVAT;
+                                    balanceData.rechargeAmountWithVAT = payment.Amount ?? 0; ;
+
+                                    BalanceData.Add(balanceData);
+                                    if (payment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
+                                    {
+                                        //HttpClientContext.Add("ResponseCode", "Qucik_Topup");
+                                        //HttpClientContext.Add("uniqueDeviceId", payment.MSISDN.ToString());
+                                        //HttpClientContext.Add("Amount", payment.Amount.ToString());
+                                        //HttpClientContext.Add("Balance", balanceData.balance.ToString());
+                                        string language = !string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Lang")) ? (string)HttpClientContext.Get("Virgin-Lang") : "en";
+
+                                        List<LP.WSC.Core.Utilites.EventParam> param = new List<LP.WSC.Core.Utilites.EventParam>();
+                                        param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "language", Value = language });
+                                        param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "Amount", Value = AmountWithoutVAT.ToString() });
+                                        param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "uniqueDeviceId", Value = payment.MSISDN.ToString() });
+                                        param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "Balance", Value = balanceData.balance.ToString() });
+                                        notification.CallNotification("AccountBalance/OnlineTopUPOneOff", payment.MSISDN, new PostEventData() { EventParam = param }, "Recharge").GetAwaiter().GetResult();
+                                    }
+
+                                }
+
                                 else
                                 {
-
-                                    List<LP.WSC.Core.Utilites.EventParam> param = new List<LP.WSC.Core.Utilites.EventParam>();
-                                    param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "Amount", Value = AmountWithoutVAT.ToString() });
-                                    // param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "SonMSISDN", Value = MSISDN });
-                                    param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "MSISDN", Value = payment.MSISDN });
-                                    // param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
-                                    param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "TopUpType", Value = "ONE-OFF-Web" });
-                                    HttpClientContext.Add("OnlineTopUPOneOff", param);
-                                    HttpClientContext.Add("ResponseCode", "Recharge");
-                                    ResponseCode = HttpClientContext.Get("ResponseCode");
-                                    HttpClientContext.Add("ResponseCode", "Recharge");
-
-                                    postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<Core.Utilites.EventParam>>("OnlineTopUPOneOff"));
-
-                                    Task.Run(async () => await CommonUtilites.CallNotification("AccountBalance/OnlineTopUPOneOff", postEventData, payment.MSISDN, ResponseCode));
-
-                                    responseCode = 0;
-                                    //return true;
+                                    db.RechargeUniqueTransactionNumber.Remove(rechargeUniqueTransaction);
+                                    payment.UpdateStatusDate = DateTime.Now;
+                                    payment.Status = (int)status;
+                                    payment.IsConfirmed = true;
+                                    payment.IsServiceDelivered = false;
+                                    db.SaveChanges();
+                                    responseCode = -1;
+                                    //UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.FailedPermanently);
+                                    //return false;
                                 }
-
-
                             }
                             else
                             {
-                                responseCode = -2;
-                                return false;
+
+                                List<LP.WSC.Core.Utilites.EventParam> param = new List<LP.WSC.Core.Utilites.EventParam>();
+                                param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "Amount", Value = AmountWithoutVAT.ToString() });
+                                // param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "SonMSISDN", Value = MSISDN });
+                                param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "MSISDN", Value = payment.MSISDN });
+                                // param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
+                                param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "TopUpType", Value = "ONE-OFF-Web" });
+                                HttpClientContext.Add("OnlineTopUPOneOff", param);
+                                HttpClientContext.Add("ResponseCode", "Recharge");
+                                ResponseCode = HttpClientContext.Get("ResponseCode");
+                                HttpClientContext.Add("ResponseCode", "Recharge");
+
+                                postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<Core.Utilites.EventParam>>("OnlineTopUPOneOff"));
+
+                                Task.Run(async () => await CommonUtilites.CallNotification("AccountBalance/OnlineTopUPOneOff", postEventData, payment.MSISDN, ResponseCode));
+
+                                responseCode = 0;
+                                //return true;
                             }
                         }
                         else if (status == ePaymentStatus.DECLINED)
@@ -957,8 +976,10 @@ namespace LP.WSC.Micro.QuickTopUp.API
 
                             var oneTimeRechargeByCardLog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == payment.ID);
                             if (oneTimeRechargeByCardLog != null)
+                            {
                                 oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Failed;
-                            db.SaveChanges();
+                                db.SaveChanges();
+                            }
                             responseCode = 5;
                             //return true;
                         }
