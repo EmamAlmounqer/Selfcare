@@ -765,9 +765,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             var filters = request?.Filters;
 
             //Prepaid bundles Filters applied
+            double prePaidMinutesMaxValue = 0;
+            double prePaidDataMaxValue = 0;
+            decimal prePaidPriceMaxValue = 0;
             var prepaidFilters = filters.FirstOrDefault(b => b.ProductCode == 1);
             var prepaidBundles = bundles.PreDefinedBundles.FirstOrDefault(b => b.ProductCode == 1).PreDefinedBundle;
-            var filteredPrepaidBundles = ApplyFilters(prepaidFilters, prepaidBundles);
+            var filteredPrepaidBundles = ApplyFilters(prepaidFilters, prepaidBundles, out prePaidMinutesMaxValue, out prePaidDataMaxValue, out prePaidPriceMaxValue);
 
             filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
             {
@@ -776,9 +779,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             });
 
             //Postpaid bundles Filters applied
+            double postPaidMinutesMaxValue = 0;
+            double postPaidDataMaxValue = 0;
+            decimal postPaidPriceMaxValue = 0;
             var postpaidFilters = filters.FirstOrDefault(b => b.ProductCode == 10);
             var postpaidBundles = bundles.PreDefinedBundles.FirstOrDefault(b => b.ProductCode == 10).PreDefinedBundle;
-            var filteredPostpaidBundles = ApplyFilters(postpaidFilters, postpaidBundles);
+            var filteredPostpaidBundles = ApplyFilters(postpaidFilters, postpaidBundles, out postPaidMinutesMaxValue, out postPaidDataMaxValue, out postPaidPriceMaxValue);
 
             filteredResponse.PreDefinedBundles.Add(new GetPreDefinedBundlesByProductCodeV4
             {
@@ -787,9 +793,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             });
 
             //Internet bundles Filters applied
+            double internetMinutesMaxValue = 0;
+            double internetDataMaxValue = 0;
+            decimal internetPriceMaxValue = 0;
             var internetFilters = filters.FirstOrDefault(b => b.ProductCode == 8);
             var internetBundles = bundles.PreDefinedBundles.FirstOrDefault(b => b.ProductCode == 8).PreDefinedBundle;
-            var filteredInternetBundles = ApplyFilters(internetFilters, internetBundles);
+            var filteredInternetBundles = ApplyFilters(internetFilters, internetBundles, out internetMinutesMaxValue, out internetDataMaxValue, out internetPriceMaxValue);
 
             filteredInternetBundles = filteredInternetBundles
                 .OrderBy(b => b.MonthlyDiscountedPrice != 0m && b.MonthlyDiscountedPrice > 0m ? b.MonthlyDiscountedPrice : (b.PlanCardDiscountedPrice != 0m && b.PlanCardDiscountedPrice > 0m ? b.PlanCardDiscountedPrice : b.OriginalPrice))
@@ -801,10 +810,22 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                 PreDefinedBundle = filteredInternetBundles
             });
 
+            UpdatePlanFilterLimits(
+                prePaidMinutesMaxValue,
+                prePaidDataMaxValue,
+                prePaidPriceMaxValue,
+                postPaidMinutesMaxValue,
+                postPaidDataMaxValue,
+                postPaidPriceMaxValue,
+                internetMinutesMaxValue,
+                internetDataMaxValue,
+                internetPriceMaxValue
+            );
+
             return filteredResponse;
         }
 
-        private List<PreDefinedBundleV4> ApplyFilters(PlanFilter filters, List<PreDefinedBundleV4> preDefinedBundles)
+        private List<PreDefinedBundleV4> ApplyFilters(PlanFilter filters, List<PreDefinedBundleV4> preDefinedBundles, out double minutesMaxValue, out double dataMaxValue, out decimal priceMaxValue)
         {
 
             var priceFilter = filters != null ? filters.RangeBars.Where(r => r.Type.ToLower().Equals("price")).FirstOrDefault() : null;
@@ -812,17 +833,26 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             var minutesFilter = filters != null ? filters.RangeBars.Where(r => r.Type.ToLower().Equals("minutes")).FirstOrDefault() : null;
 
             var filteredBundles = new List<PreDefinedBundleV4>();
+            priceMaxValue = 0;
+            minutesMaxValue = 0;
+            dataMaxValue = 0;
             foreach (var bundle in preDefinedBundles)
             {
                 // ----- 1. Price Filter -----
                 bool isPriceMatch = true;
-
+                if (priceMaxValue < bundle.PlanCardPrice) priceMaxValue = bundle.PlanCardPrice;
                 if (priceFilter != null)
                 {
                     isPriceMatch &= bundle.PlanCardPrice >= priceFilter.MinValue;
                     if (!priceFilter.IsUnlimited)
                         isPriceMatch &= bundle.PlanCardPrice <= priceFilter.MaxValue;
                 }
+                var voicePlansList = bundle.Plan.Where(x => x.Type.ToLower().Contains("voice"));
+                minutesMaxValue = voicePlansList.Count() > 0 ? voicePlansList.Max(x => x.Value) : 0;
+                minutesMaxValue = minutesMaxValue > 0 ? PlanDataHelper.ConvertMilliSecondsToMinutes(minutesMaxValue) : 60;
+                var dataPlansList = bundle.Plan.Where(x => x.Type.ToLower().Contains("data"));
+                dataMaxValue = dataPlansList.Count() > 0 ? dataPlansList.Max(x => x.Value) : 0;
+                dataMaxValue = dataMaxValue > 0 ? PlanDataHelper.ConvertBytesToGB(dataMaxValue) : 100;
 
                 // ----- 2. Other Filter -----
                 var matchingPlans = GetMatchingPlans(bundle, minutesFilter, dataFilter, filters);
@@ -866,13 +896,14 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
         }
 
         public List<PreDefinedPlan> GetMatchingPlans(PreDefinedBundleV4 bundle, RangeBar minutesFilter, RangeBar dataFilter, PlanFilter filters)
-            {
+        {
             var plans = bundle.Plan ?? new List<PreDefinedPlan>();
             var matchingPlans = new List<PreDefinedPlan>();
 
             foreach (var plan in plans)
             {
                 string type = plan.Type?.ToLower() ?? string.Empty;
+
 
                 // ----- Minutes Filter -----
                 if (minutesFilter != null && type.Contains("voice"))
@@ -934,6 +965,43 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             return matchingPlans;
         }
 
+        public void UpdatePlanFilterLimits(
+            double prePaidMinutesMaxValue = 0,
+            double prePaidDataMaxValue = 0,
+            decimal prePaidPriceMaxValue = 0,
+            double postPaidMinutesMaxValue = 0,
+            double postPaidDataMaxValue = 0,
+            decimal postPaidPriceMaxValue = 0,
+            double internetMinutesMaxValue = 0,
+            double internetDataMaxValue = 0,
+            decimal internetPriceMaxValue = 0)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                var isModified = false;
+                var prePaidPlanRangeBarsJson = GetFiltersJson(prePaidPriceMaxValue, prePaidDataMaxValue, prePaidMinutesMaxValue, false);
+                var postPaidPlanRangeBarsJson = GetFiltersJson(postPaidPriceMaxValue, postPaidDataMaxValue, postPaidMinutesMaxValue, false);
+                var internetPlanRangeBarsJson = GetFiltersJson(internetPriceMaxValue, internetDataMaxValue, internetMinutesMaxValue, true);
+
+                var prePaidPlanConfig = db.PlanFiltersConfiguration.FirstOrDefault(x => x.ProductCode == "1");
+                var postPaidPlanConfig = db.PlanFiltersConfiguration.FirstOrDefault(x => x.ProductCode == "10");
+                var internetPlanConfig = db.PlanFiltersConfiguration.FirstOrDefault(x => x.ProductCode == "8");
+
+                if (prePaidPlanConfig.RangeBars != prePaidPlanRangeBarsJson ||
+                    postPaidPlanConfig.RangeBars != postPaidPlanRangeBarsJson ||
+                    internetPlanConfig.RangeBars != internetPlanRangeBarsJson)
+                    isModified = true;
+
+                if (isModified)
+                {
+                    prePaidPlanConfig.RangeBars = prePaidPlanRangeBarsJson;
+                    postPaidPlanConfig.RangeBars = postPaidPlanRangeBarsJson;
+                    internetPlanConfig.RangeBars = internetPlanRangeBarsJson;
+
+                    db.SaveChanges();
+                }
+            }
+        }
 
         private long ConvertToInt(double milliseconds)
         {
@@ -967,6 +1035,43 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
             data.Size = byteCount;
             data.Type = "bytes";
             return data;
+        }
+        public string GetFiltersJson(decimal priceMaxValue, double dataMaxValue, double minutesMaxValue, bool areInternetPlans)
+        {
+            var rangeBars = new List<RangeBar>
+            {
+                new RangeBar
+                {
+                    Id = 1,
+                    Type = "price",
+                    MinValue = 0,
+                    MaxValue = (int) priceMaxValue,
+                    IsUnlimited = false
+                },
+                new RangeBar
+                {
+                    Id = 3,
+                    Type = "data",
+                    MinValue = 0,
+                    MaxValue = (int) dataMaxValue,
+                    IsUnlimited = true
+                }
+
+            };
+            if (!areInternetPlans)
+            {
+                rangeBars.Add(
+                    new RangeBar
+                    {
+                        Id = 2,
+                        Type = "minutes",
+                        MinValue = 0,
+                        MaxValue = (int)minutesMaxValue,
+                        IsUnlimited = true
+                    });
+            }
+
+            return JsonConvert.SerializeObject(rangeBars);
         }
 
         private bool IsPlanType(int serviceType, string type)
