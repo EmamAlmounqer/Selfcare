@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="WSCModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="WSCModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="AbsherCategory">
           <Key>
             <PropertyRef Name="ID" />
@@ -1556,6 +1556,11 @@ warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not ha
           <Property Name="Adjustment Type" Type="nvarchar" MaxLength="250" />
           <Property Name="Process" Type="nvarchar" MaxLength="250" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'VMWSC.dbo.NobillReservationExport' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="NobillReservationExport">
+          <Property Name="MSISDN" Type="varchar" MaxLength="50" />
+        </EntityType>-->
         <EntityType Name="NotificationChannels">
           <Key>
             <PropertyRef Name="ID" />
@@ -1712,6 +1717,12 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="OperationTypeDelivery">
+          <Property Name="id" Type="int" />
+          <Property Name="Operation" Type="varchar" MaxLength="50" />
+        </EntityType>-->
         <EntityType Name="OTP">
           <Key>
             <PropertyRef Name="Id" />
@@ -2120,6 +2131,15 @@ warning 6002: The table/view 'VMWSC.dbo.Province_BackUp' does not have a primary
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="ArabicDescription" Type="nvarchar" MaxLength="50" />
           <Property Name="EnglishDescription" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="RechargeUniqueTransactionNumber">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServicePaymentId" Type="bigint" Nullable="false" />
+          <Property Name="RechargeTransactionNumber" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="DateTime" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="RechargServicestatus">
           <Key>
@@ -5221,6 +5241,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <EntitySet Name="PromotionType" EntityType="Self.PromotionType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoType" EntityType="Self.PromoType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Province" EntityType="Self.Province" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RechargeUniqueTransactionNumber" EntityType="Self.RechargeUniqueTransactionNumber" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="RechargServicestatus" EntityType="Self.RechargServicestatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Recurrent" EntityType="Self.Recurrent" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="RecurrentTransaction" EntityType="Self.RecurrentTransaction" Schema="dbo" store:Type="Tables" />
@@ -6060,8 +6081,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             <End Role="WSCSessionData" EntitySet="WSCSessionData" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="WSCModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -12172,6 +12192,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             <Parameter Name="StartID" Mode="In" Type="Int32" />
             <Parameter Name="EndID" Mode="In" Type="Int32" />
           </FunctionImport>
+          <EntitySet Name="RechargeUniqueTransactionNumber" EntityType="WSCModel.RechargeUniqueTransactionNumber" />
         </EntityContainer>
         <ComplexType Name="sp_helpdiagramdefinition_Result">
           <Property Type="Int32" Name="version" Nullable="true" />
@@ -12184,6 +12205,15 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
           <Property Type="Int32" Name="OwnerID" Nullable="false" />
         </ComplexType>
+        <EntityType Name="RechargeUniqueTransactionNumber">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServicePaymentId" Type="Int64" Nullable="false" />
+          <Property Name="RechargeTransactionNumber" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DateTime" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -15570,6 +15600,16 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <FunctionImportMapping FunctionImportName="usp_Backfill_Registration" FunctionName="WSCModel.Store.usp_Backfill_Registration" />
           <FunctionImportMapping FunctionImportName="usp_Backfill_RegistrationLoginProvider" FunctionName="WSCModel.Store.usp_Backfill_RegistrationLoginProvider" />
           <FunctionImportMapping FunctionImportName="usp_Backfill_RegistrationLoginProviderDetails" FunctionName="WSCModel.Store.usp_Backfill_RegistrationLoginProviderDetails" />
+          <EntitySetMapping Name="RechargeUniqueTransactionNumber">
+            <EntityTypeMapping TypeName="WSCModel.RechargeUniqueTransactionNumber">
+              <MappingFragment StoreEntitySet="RechargeUniqueTransactionNumber">
+                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+                <ScalarProperty Name="RechargeTransactionNumber" ColumnName="RechargeTransactionNumber" />
+                <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

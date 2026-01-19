@@ -415,6 +415,7 @@
         <AssociationConnector Association="WSCModel.FK_WSCSessionData_WSCSessionData2" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.CourierProvince" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.AccessTypeOptions" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="WSCModel.RechargeUniqueTransactionNumber" Width="1.5" PointX="17.375" PointY="36.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

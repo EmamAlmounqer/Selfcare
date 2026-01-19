@@ -730,6 +730,9 @@
     <Compile Include="Province_BackUp.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="RechargeUniqueTransactionNumber.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="RechargServicestatus.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
