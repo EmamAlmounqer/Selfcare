@@ -226,6 +226,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                                 continue;
                             }
                             ModifyCustomerStatus(_data.Number);
+                            LP.WSC.Core.Logs.Logs.Information($"{_data.Number}, {_data.Amount},{paymentresponse.OrderId}_{servicePayment.ID}", "QuickTopUpConfirmAccountAdjustment");
                             responseCode = CreditManagementAPIs.AccountAdjustment(_data.Number, _data.Amount + (_data.Amount * VATAmount), paymentresponse.OrderId + "_" + servicePayment.ID/*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                             if (responseCode == 0 || responseCode == 15)
                             {
@@ -892,7 +893,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                                     continue;
                                 }
                                 ModifyCustomerStatus(payment.MSISDN);
-
+                                LP.WSC.Core.Logs.Logs.Information($"{payment.MSISDN}, {payment.Amount},{orderID}_{payment.ID}", "QuickTopUpConfirmAccountAdjustment");
                                 responseCode = CreditManagementAPIs.AccountAdjustment(payment.MSISDN, Convert.ToDecimal(payment.Amount),/* orderID/**/orderID + "_" + payment.ID, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                 if (responseCode == 0 || responseCode == 15)
                                 {
