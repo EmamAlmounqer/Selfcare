@@ -191,9 +191,6 @@
     <None Include="Web References\VMNobillAPIs\AccountData.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
-    <None Include="Web References\VMNobillAPIs\BarringGroupsDTO.datasource">
-      <DependentUpon>Reference.map</DependentUpon>
-    </None>
     <None Include="Web References\VMNobillAPIs\collectionData.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
@@ -227,11 +224,13 @@
     <None Include="Web References\VMNobillAPIs\GETfiDealer.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
+    <None Include="Web References\VMNobillAPIs\IDType.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
     <None Include="Web References\VMNobillAPIs\MukminfonDealer.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
-    <None Include="Web References\VMNobillAPIs\NobillCallsEndpointService.wsdl" />
-    <None Include="Web References\VMNobillAPIs\NobillCallsSoap.wsdl" />
+    <None Include="Web References\VMNobillAPIs\NobillCalls.wsdl" />
     <None Include="Web References\VMNobillAPIs\PropertiesValues.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
@@ -281,10 +280,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <WebReferenceUrl Include="http://nobill-integration-seta.apps-preprod.friendisaudi.internal/services/nobill%3fwsdl">
+    <WebReferenceUrl Include="http://10.1.132.49/FRiENDiAPIs/NobillCalls.asmx">
       <UrlBehavior>Dynamic</UrlBehavior>
       <RelPath>Web References\VMNobillAPIs\</RelPath>
-      <UpdateFromURL>http://nobill-integration-seta.apps-preprod.friendisaudi.internal/services/nobill%3fwsdl</UpdateFromURL>
+      <UpdateFromURL>http://10.1.132.49/FRiENDiAPIs/NobillCalls.asmx</UpdateFromURL>
       <ServiceLocationURL>
       </ServiceLocationURL>
       <CachedDynamicPropName>
@@ -295,6 +294,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\NumberManagementCalls\NumberManagementCalls.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\VMNobillAPIs\NobillCalls.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

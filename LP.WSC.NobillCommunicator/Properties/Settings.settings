@@ -3,7 +3,7 @@
   <Profiles />
   <Settings>
     <Setting Name="LP_WSC_NobillCommunicator_VMNobillAPIs_NobillCalls" Type="(Web Service URL)" Scope="Application">
-      <Value Profile="(Default)">http://nobill-integration-seta.apps-preprod.friendisaudi.internal/services/nobill</Value>
+      <Value Profile="(Default)">http://10.1.132.49/FRiENDiAPIs/NobillCalls.asmx</Value>
     </Setting>
   </Settings>
 </SettingsFile>
