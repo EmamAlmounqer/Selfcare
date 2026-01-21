@@ -14,7 +14,7 @@ namespace LP.WSC.NobillCommunicator
         public static int voucherRefill(string MSISDN, string voucherPin, out VoucherRefill voucherRefillDetails)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 result = serviceInstance.Voucherrefill(MSISDN, voucherPin, out voucherRefillDetails);
@@ -25,7 +25,7 @@ namespace LP.WSC.NobillCommunicator
         public static int GetVoucherDetails(string voucherCode, out Voucher voucher)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 result = serviceInstance.GetVoucherDetails(voucherCode, out voucher);
@@ -36,7 +36,7 @@ namespace LP.WSC.NobillCommunicator
         {
             int result = -1;
 
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 result = serviceInstance.GetCustomerServiceData(MSISDN, out customerServiceDataDetails);
@@ -48,7 +48,7 @@ namespace LP.WSC.NobillCommunicator
         {
             int result = -1;
 
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 string NUMBER_REPLACEMENT_SMS_SENDING_PHONE = ConfigurationManager.AppSettings["REGISTRATION_SMS_SENDING_PHONE"];
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
@@ -61,10 +61,10 @@ namespace LP.WSC.NobillCommunicator
         public static int AccountAdjustment(string MSISDN, decimal amount, string transactionNumber, string adjustmentReason, string adjustmentType,string comment)
         {
             int result = 0;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                result = serviceInstance.AdjustAccountByReason(MSISDN, amount, transactionNumber, adjustmentReason, adjustmentType,comment);
+                result = serviceInstance.AdjustAccountByReasonIdempotent(MSISDN, amount, transactionNumber, adjustmentReason, adjustmentType,comment);
             }
             return result;
         }
@@ -72,7 +72,7 @@ namespace LP.WSC.NobillCommunicator
         public static int AdjustCounterBalance(string MSISDN, decimal amount, int CounterID, string adjustmentReason , string comment)
         {
             int result = 0;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 result = serviceInstance.AdjustCounterBalance(MSISDN, amount, CounterID, adjustmentReason, comment);
@@ -83,7 +83,7 @@ namespace LP.WSC.NobillCommunicator
         public static int ChargeEvent(string MSISDN, int eventId)
         {
             int result = 0;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 result = serviceInstance.ChargeEvent(MSISDN, eventId, null);
@@ -95,7 +95,7 @@ namespace LP.WSC.NobillCommunicator
         public static int GetAccountData(string MSISDN, out AccountData accountDataDetails)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 result = serviceInstance.GetAccountData(MSISDN, out accountDataDetails);
@@ -105,7 +105,7 @@ namespace LP.WSC.NobillCommunicator
         public static int GetAccountCounters(string MSISDN, out  Counter[] counterStrike)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 result = serviceInstance.GetAccountCounters(MSISDN, out counterStrike);

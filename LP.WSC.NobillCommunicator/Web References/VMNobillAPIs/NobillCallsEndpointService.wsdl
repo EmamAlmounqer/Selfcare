@@ -1,0 +1,2362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns1="http://tempuri.org/" xmlns:ns2="http://schemas.xmlsoap.org/soap/http" xmlns:tns="http://soap.nobill.itgma.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" name="NobillCallsEndpointService" targetNamespace="http://soap.nobill.itgma.com/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import namespace="http://tempuri.org/" location="http://nobill-integration-seta.apps-preprod.friendisaudi.internal/services/nobill?wsdl=NobillCallsSoap.wsdl" />
+  <wsdl:types />
+  <wsdl:binding name="NobillCallsEndpointServiceSoapBinding" type="ns1:NobillCallsSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetTransactionsData">
+      <soap:operation soapAction="http://tempuri.org/GetTransactionsData" style="document" />
+      <wsdl:input name="GetTransactionsData">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetTransactionsDataResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReserveEventWithAmount">
+      <soap:operation soapAction="http://tempuri.org/ReserveEventWithAmount" style="document" />
+      <wsdl:input name="ReserveEventWithAmount">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReserveEventWithAmountResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReplacePhoneNumber">
+      <soap:operation soapAction="http://tempuri.org/ReplacePhoneNumber" style="document" />
+      <wsdl:input name="ReplacePhoneNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReplacePhoneNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllowedIMEIs">
+      <soap:operation soapAction="http://tempuri.org/GetAllowedIMEIs" style="document" />
+      <wsdl:input name="GetAllowedIMEIs">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAllowedIMEIsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountDataByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/GetAccountDataByAccountNo" style="document" />
+      <wsdl:input name="GetAccountDataByAccountNo">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAccountDataByAccountNoResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceWithExpiryDateAndInitialBalance">
+      <soap:operation soapAction="http://tempuri.org/AddCustomerServiceWithExpiryDateAndInitialBalance" style="document" />
+      <wsdl:input name="AddCustomerServiceWithExpiryDateAndInitialBalance">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AddCustomerServiceWithExpiryDateAndInitialBalanceResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateIDTypeByAccountNumber">
+      <soap:operation soapAction="http://tempuri.org/UpdateIDTypeByAccountNumber" style="document" />
+      <wsdl:input name="UpdateIDTypeByAccountNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateIDTypeByAccountNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustAccountBalance">
+      <soap:operation soapAction="http://tempuri.org/AdjustAccountBalance" style="document" />
+      <wsdl:input name="AdjustAccountBalance">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AdjustAccountBalanceResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExtendSubscriptionExpiry">
+      <soap:operation soapAction="http://tempuri.org/ExtendSubscriptionExpiry" style="document" />
+      <wsdl:input name="ExtendSubscriptionExpiry">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ExtendSubscriptionExpiryResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CompletePortIn">
+      <soap:operation soapAction="http://tempuri.org/CompletePortIn" style="document" />
+      <wsdl:input name="CompletePortIn">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CompletePortInResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerService">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerService" style="document" />
+      <wsdl:input name="GetCustomerService">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerServiceResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LastCalledNumber">
+      <soap:operation soapAction="http://tempuri.org/LastCalledNumber" style="document" />
+      <wsdl:input name="LastCalledNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="LastCalledNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAccountHistoryV2">
+      <soap:operation soapAction="http://tempuri.org/GetUserAccountHistoryV2" style="document" />
+      <wsdl:input name="GetUserAccountHistoryV2">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetUserAccountHistoryV2Response">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveCounterRefillByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/RemoveCounterRefillByAccountNo" style="document" />
+      <wsdl:input name="RemoveCounterRefillByAccountNo">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="RemoveCounterRefillByAccountNoResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeletePhoneNumber">
+      <soap:operation soapAction="http://tempuri.org/DeletePhoneNumber" style="document" />
+      <wsdl:input name="DeletePhoneNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeletePhoneNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceWithExpiryDateAndInitialBalanceByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/AddCustomerServiceWithExpiryDateAndInitialBalanceByAccountNo" style="document" />
+      <wsdl:input name="AddCustomerServiceWithExpiryDateAndInitialBalanceByAccountNo">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AddCustomerServiceWithExpiryDateAndInitialBalanceByAccountNoResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustCounterInstanceBalance">
+      <soap:operation soapAction="http://tempuri.org/AdjustCounterInstanceBalance" style="document" />
+      <wsdl:input name="AdjustCounterInstanceBalance">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AdjustCounterInstanceBalanceResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceWithExpiryDate">
+      <soap:operation soapAction="http://tempuri.org/AddCustomerServiceWithExpiryDate" style="document" />
+      <wsdl:input name="AddCustomerServiceWithExpiryDate">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AddCustomerServiceWithExpiryDateResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddAllowedIMEIs">
+      <soap:operation soapAction="http://tempuri.org/AddAllowedIMEIs" style="document" />
+      <wsdl:input name="AddAllowedIMEIs">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AddAllowedIMEIsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIDType">
+      <soap:operation soapAction="http://tempuri.org/GetIDType" style="document" />
+      <wsdl:input name="GetIDType">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetIDTypeResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferFromCounterToMainAccountDifferentMSISDN">
+      <soap:operation soapAction="http://tempuri.org/TransferFromCounterToMainAccountDifferentMSISDN" style="document" />
+      <wsdl:input name="TransferFromCounterToMainAccountDifferentMSISDN">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferFromCounterToMainAccountDifferentMSISDNResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReleasePortedOutNumber">
+      <soap:operation soapAction="http://tempuri.org/ReleasePortedOutNumber" style="document" />
+      <wsdl:input name="ReleasePortedOutNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReleasePortedOutNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetSubscriptionProperty">
+      <soap:operation soapAction="http://tempuri.org/SetSubscriptionProperty" style="document" />
+      <wsdl:input name="SetSubscriptionProperty">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SetSubscriptionPropertyResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateVoucher">
+      <soap:operation soapAction="http://tempuri.org/ActivateVoucher" style="document" />
+      <wsdl:input name="ActivateVoucher">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateVoucherResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifyCustomerService">
+      <soap:operation soapAction="http://tempuri.org/ModifyCustomerService" style="document" />
+      <wsdl:input name="ModifyCustomerService">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ModifyCustomerServiceResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSummary">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerSummary" style="document" />
+      <wsdl:input name="GetCustomerSummary">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerSummaryResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifySubscribtionExOldIN">
+      <soap:operation soapAction="http://tempuri.org/modifySubscribtionExOldIN" style="document" />
+      <wsdl:input name="modifySubscribtionExOldIN">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="modifySubscribtionExOldINResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountCustomerServicesListInternal">
+      <soap:operation soapAction="http://tempuri.org/GetAccountCustomerServicesListInternal" style="document" />
+      <wsdl:input name="GetAccountCustomerServicesListInternal">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAccountCustomerServicesListInternalResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerPortOut">
+      <soap:operation soapAction="http://tempuri.org/DeleteCustomerPortOut" style="document" />
+      <wsdl:input name="DeleteCustomerPortOut">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeleteCustomerPortOutResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscribtionDataNoCache">
+      <soap:operation soapAction="http://tempuri.org/GetSubscribtionDataNoCache" style="document" />
+      <wsdl:input name="GetSubscribtionDataNoCache">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubscribtionDataNoCacheResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustAccountByReasonIdempotent">
+      <soap:operation soapAction="http://tempuri.org/AdjustAccountByReasonIdempotent" style="document" />
+      <wsdl:input name="AdjustAccountByReasonIdempotent">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AdjustAccountByReasonIdempotentResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustCounterValueByServiceKey">
+      <soap:operation soapAction="http://tempuri.org/AdjustCounterValueByServiceKey" style="document" />
+      <wsdl:input name="AdjustCounterValueByServiceKey">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AdjustCounterValueByServiceKeyResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateAccount">
+      <soap:operation soapAction="http://tempuri.org/CreateAccount" style="document" />
+      <wsdl:input name="CreateAccount">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CreateAccountResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFNFNumbers">
+      <soap:operation soapAction="http://tempuri.org/GetFNFNumbers" style="document" />
+      <wsdl:input name="GetFNFNumbers">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetFNFNumbersResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReplacePhoneNumberPortIn">
+      <soap:operation soapAction="http://tempuri.org/ReplacePhoneNumberPortIn" style="document" />
+      <wsdl:input name="ReplacePhoneNumberPortIn">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReplacePhoneNumberPortInResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UnReserveNumber">
+      <soap:operation soapAction="http://tempuri.org/UnReserveNumber" style="document" />
+      <wsdl:input name="UnReserveNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UnReserveNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifyCustomerServiceWithExpiryDateAndValue">
+      <soap:operation soapAction="http://tempuri.org/ModifyCustomerServiceWithExpiryDateAndValue" style="document" />
+      <wsdl:input name="ModifyCustomerServiceWithExpiryDateAndValue">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ModifyCustomerServiceWithExpiryDateAndValueResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyWahh2UMobilePortInResubmission">
+      <soap:operation soapAction="http://tempuri.org/NotifyWahh2UMobilePortInResubmission" style="document" />
+      <wsdl:input name="NotifyWahh2UMobilePortInResubmission">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyWahh2UMobilePortInResubmissionResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSimData">
+      <soap:operation soapAction="http://tempuri.org/GetSimData" style="document" />
+      <wsdl:input name="GetSimData">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSimDataResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomer">
+      <soap:operation soapAction="http://tempuri.org/GetCustomer" style="document" />
+      <wsdl:input name="GetCustomer">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendHTTPSMS">
+      <soap:operation soapAction="http://tempuri.org/SendHTTPSMS" style="document" />
+      <wsdl:input name="SendHTTPSMS">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SendHTTPSMSResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyGETfiMobilePortInResubmission">
+      <soap:operation soapAction="http://tempuri.org/NotifyGETfiMobilePortInResubmission" style="document" />
+      <wsdl:input name="NotifyGETfiMobilePortInResubmission">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyGETfiMobilePortInResubmissionResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetPropertyByMSISDN">
+      <soap:operation soapAction="http://tempuri.org/SetPropertyByMSISDN" style="document" />
+      <wsdl:input name="SetPropertyByMSISDN">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SetPropertyByMSISDNResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChargeMMS">
+      <soap:operation soapAction="http://tempuri.org/ChargeMMS" style="document" />
+      <wsdl:input name="ChargeMMS">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ChargeMMSResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyWahh2UNumberChange">
+      <soap:operation soapAction="http://tempuri.org/NotifyWahh2UNumberChange" style="document" />
+      <wsdl:input name="NotifyWahh2UNumberChange">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyWahh2UNumberChangeResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReplaceSIMNewIN">
+      <soap:operation soapAction="http://tempuri.org/ReplaceSIMNewIN" style="document" />
+      <wsdl:input name="ReplaceSIMNewIN">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReplaceSIMNewINResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReserveEventWithAmountAndTimeOut">
+      <soap:operation soapAction="http://tempuri.org/ReserveEventWithAmountAndTimeOut" style="document" />
+      <wsdl:input name="ReserveEventWithAmountAndTimeOut">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReserveEventWithAmountAndTimeOutResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyMukminfonMobileSIMReplacement">
+      <soap:operation soapAction="http://tempuri.org/NotifyMukminfonMobileSIMReplacement" style="document" />
+      <wsdl:input name="NotifyMukminfonMobileSIMReplacement">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyMukminfonMobileSIMReplacementResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVoucherPin">
+      <soap:operation soapAction="http://tempuri.org/GetVoucherPin" style="document" />
+      <wsdl:input name="GetVoucherPin">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetVoucherPinResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VoucherTopup">
+      <soap:operation soapAction="http://tempuri.org/VoucherTopup" style="document" />
+      <wsdl:input name="VoucherTopup">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="VoucherTopupResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustCounterBalance">
+      <soap:operation soapAction="http://tempuri.org/AdjustCounterBalance" style="document" />
+      <wsdl:input name="AdjustCounterBalance">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AdjustCounterBalanceResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMukminfonDealers">
+      <soap:operation soapAction="http://tempuri.org/GetMukminfonDealers" style="document" />
+      <wsdl:input name="GetMukminfonDealers">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetMukminfonDealersResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferFromCounterToCounterDifferentAccountAllAmount">
+      <soap:operation soapAction="http://tempuri.org/TransferFromCounterToCounterDifferentAccountAllAmount" style="document" />
+      <wsdl:input name="TransferFromCounterToCounterDifferentAccountAllAmount">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferFromCounterToCounterDifferentAccountAllAmountResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BlockedCountries">
+      <soap:operation soapAction="http://tempuri.org/BlockedCountries" style="document" />
+      <wsdl:input name="BlockedCountries">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="BlockedCountriesResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelReservation">
+      <soap:operation soapAction="http://tempuri.org/CancelReservation" style="document" />
+      <wsdl:input name="CancelReservation">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CancelReservationResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAccountEx">
+      <soap:operation soapAction="http://tempuri.org/DeleteAccountEx" style="document" />
+      <wsdl:input name="DeleteAccountEx">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeleteAccountExResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeActivateSims">
+      <soap:operation soapAction="http://tempuri.org/DeActivateSims" style="document" />
+      <wsdl:input name="DeActivateSims">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeActivateSimsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustAccountByReason">
+      <soap:operation soapAction="http://tempuri.org/AdjustAccountByReason" style="document" />
+      <wsdl:input name="AdjustAccountByReason">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AdjustAccountByReasonResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckPortInNumber">
+      <soap:operation soapAction="http://tempuri.org/CheckPortInNumber" style="document" />
+      <wsdl:input name="CheckPortInNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CheckPortInNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferFromCounterToCounterDifferentAccount">
+      <soap:operation soapAction="http://tempuri.org/TransferFromCounterToCounterDifferentAccount" style="document" />
+      <wsdl:input name="TransferFromCounterToCounterDifferentAccount">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferFromCounterToCounterDifferentAccountResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateBestMobileSubscriberWithPortIn">
+      <soap:operation soapAction="http://tempuri.org/ActivateBestMobileSubscriberWithPortIn" style="document" />
+      <wsdl:input name="ActivateBestMobileSubscriberWithPortIn">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateBestMobileSubscriberWithPortInResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifySubscribtionEx">
+      <soap:operation soapAction="http://tempuri.org/modifySubscribtionEx" style="document" />
+      <wsdl:input name="modifySubscribtionEx">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="modifySubscribtionExResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UnReserveNumberForActivation">
+      <soap:operation soapAction="http://tempuri.org/UnReserveNumberForActivation" style="document" />
+      <wsdl:input name="UnReserveNumberForActivation">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UnReserveNumberForActivationResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerServiceData">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerServiceData" style="document" />
+      <wsdl:input name="GetCustomerServiceData">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerServiceDataResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerServiceExpiry">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerServiceExpiry" style="document" />
+      <wsdl:input name="GetCustomerServiceExpiry">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerServiceExpiryResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateDeviation">
+      <soap:operation soapAction="http://tempuri.org/CreateDeviation" style="document" />
+      <wsdl:input name="CreateDeviation">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CreateDeviationResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAndReserveNumberForActivation">
+      <soap:operation soapAction="http://tempuri.org/GetAndReserveNumberForActivation" style="document" />
+      <wsdl:input name="GetAndReserveNumberForActivation">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAndReserveNumberForActivationResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BlockCountry">
+      <soap:operation soapAction="http://tempuri.org/BlockCountry" style="document" />
+      <wsdl:input name="BlockCountry">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="BlockCountryResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionValueByICCID">
+      <soap:operation soapAction="http://tempuri.org/GetSubscriptionValueByICCID" style="document" />
+      <wsdl:input name="GetSubscriptionValueByICCID">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubscriptionValueByICCIDResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UnblockChargedActivities">
+      <soap:operation soapAction="http://tempuri.org/UnblockChargedActivities" style="document" />
+      <wsdl:input name="UnblockChargedActivities">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UnblockChargedActivitiesResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustConfiguredData">
+      <soap:operation soapAction="http://tempuri.org/AdjustConfiguredData" style="document" />
+      <wsdl:input name="AdjustConfiguredData">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AdjustConfiguredDataResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByIMSI">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerByIMSI" style="document" />
+      <wsdl:input name="GetCustomerByIMSI">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerByIMSIResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BlockVoucher">
+      <soap:operation soapAction="http://tempuri.org/BlockVoucher" style="document" />
+      <wsdl:input name="BlockVoucher">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="BlockVoucherResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateFRiENDiSubscriberWithDynamicAllocation">
+      <soap:operation soapAction="http://tempuri.org/ActivateFRiENDiSubscriberWithDynamicAllocation" style="document" />
+      <wsdl:input name="ActivateFRiENDiSubscriberWithDynamicAllocation">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateFRiENDiSubscriberWithDynamicAllocationResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustConfiguredSMS">
+      <soap:operation soapAction="http://tempuri.org/AdjustConfiguredSMS" style="document" />
+      <wsdl:input name="AdjustConfiguredSMS">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AdjustConfiguredSMSResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifyCounterByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/modifyCounterByAccountNo" style="document" />
+      <wsdl:input name="modifyCounterByAccountNo">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="modifyCounterByAccountNoResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DRMSLogin">
+      <soap:operation soapAction="http://tempuri.org/DRMSLogin" style="document" />
+      <wsdl:input name="DRMSLogin">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DRMSLoginResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateVouchersVT">
+      <soap:operation soapAction="http://tempuri.org/ActivateVouchersVT" style="document" />
+      <wsdl:input name="ActivateVouchersVT">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateVouchersVTResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferCredite">
+      <soap:operation soapAction="http://tempuri.org/TransferCredite" style="document" />
+      <wsdl:input name="TransferCredite">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferCrediteResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifySubscribtion">
+      <soap:operation soapAction="http://tempuri.org/modifySubscribtion" style="document" />
+      <wsdl:input name="modifySubscribtion">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="modifySubscribtionResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferCounterFundWithAmount">
+      <soap:operation soapAction="http://tempuri.org/TransferCounterFundWithAmount" style="document" />
+      <wsdl:input name="TransferCounterFundWithAmount">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferCounterFundWithAmountResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CallBarring">
+      <soap:operation soapAction="http://tempuri.org/CallBarring" style="document" />
+      <wsdl:input name="CallBarring">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CallBarringResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateSubscription">
+      <soap:operation soapAction="http://tempuri.org/CreateSubscription" style="document" />
+      <wsdl:input name="CreateSubscription">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CreateSubscriptionResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateSims">
+      <soap:operation soapAction="http://tempuri.org/ActivateSims" style="document" />
+      <wsdl:input name="ActivateSims">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateSimsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateIDTypeExe">
+      <soap:operation soapAction="http://tempuri.org/UpdateIDTypeExe" style="document" />
+      <wsdl:input name="UpdateIDTypeExe">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateIDTypeExeResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionsDatabyQuantity">
+      <soap:operation soapAction="http://tempuri.org/GetTransactionsDatabyQuantity" style="document" />
+      <wsdl:input name="GetTransactionsDatabyQuantity">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetTransactionsDatabyQuantityResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVoucherDetails">
+      <soap:operation soapAction="http://tempuri.org/GetVoucherDetails" style="document" />
+      <wsdl:input name="GetVoucherDetails">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetVoucherDetailsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReserveEvent">
+      <soap:operation soapAction="http://tempuri.org/ReserveEvent" style="document" />
+      <wsdl:input name="ReserveEvent">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReserveEventResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionsDataWithTrafficFilter">
+      <soap:operation soapAction="http://tempuri.org/GetTransactionsDataWithTrafficFilter" style="document" />
+      <wsdl:input name="GetTransactionsDataWithTrafficFilter">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetTransactionsDataWithTrafficFilterResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferFundsUnified">
+      <soap:operation soapAction="http://tempuri.org/TransferFundsUnified" style="document" />
+      <wsdl:input name="TransferFundsUnified">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferFundsUnifiedResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExtendCustomerServiceExpiry">
+      <soap:operation soapAction="http://tempuri.org/ExtendCustomerServiceExpiry" style="document" />
+      <wsdl:input name="ExtendCustomerServiceExpiry">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ExtendCustomerServiceExpiryResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RefillCounter">
+      <soap:operation soapAction="http://tempuri.org/RefillCounter" style="document" />
+      <wsdl:input name="RefillCounter">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="RefillCounterResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomerByNumber">
+      <soap:operation soapAction="http://tempuri.org/UpdateCustomerByNumber" style="document" />
+      <wsdl:input name="UpdateCustomerByNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateCustomerByNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExtendCounterExpiryDate">
+      <soap:operation soapAction="http://tempuri.org/ExtendCounterExpiryDate" style="document" />
+      <wsdl:input name="ExtendCounterExpiryDate">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ExtendCounterExpiryDateResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferCounterFund">
+      <soap:operation soapAction="http://tempuri.org/TransferCounterFund" style="document" />
+      <wsdl:input name="TransferCounterFund">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferCounterFundResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionValueByIMSI">
+      <soap:operation soapAction="http://tempuri.org/GetSubscriptionValueByIMSI" style="document" />
+      <wsdl:input name="GetSubscriptionValueByIMSI">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubscriptionValueByIMSIResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UnblockVoucher">
+      <soap:operation soapAction="http://tempuri.org/UnblockVoucher" style="document" />
+      <wsdl:input name="UnblockVoucher">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UnblockVoucherResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateNumberToWrongStatus">
+      <soap:operation soapAction="http://tempuri.org/UpdateNumberToWrongStatus" style="document" />
+      <wsdl:input name="UpdateNumberToWrongStatus">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateNumberToWrongStatusResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckVoucherStatus">
+      <soap:operation soapAction="http://tempuri.org/CheckVoucherStatus" style="document" />
+      <wsdl:input name="CheckVoucherStatus">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CheckVoucherStatusResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPropertyValueByMSISDN">
+      <soap:operation soapAction="http://tempuri.org/GetPropertyValueByMSISDN" style="document" />
+      <wsdl:input name="GetPropertyValueByMSISDN">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetPropertyValueByMSISDNResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsSIMAvailable">
+      <soap:operation soapAction="http://tempuri.org/IsSIMAvailable" style="document" />
+      <wsdl:input name="IsSIMAvailable">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="IsSIMAvailableResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UnblockCountry">
+      <soap:operation soapAction="http://tempuri.org/UnblockCountry" style="document" />
+      <wsdl:input name="UnblockCountry">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UnblockCountryResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VoucherDataVT">
+      <soap:operation soapAction="http://tempuri.org/VoucherDataVT" style="document" />
+      <wsdl:input name="VoucherDataVT">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="VoucherDataVTResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferAccount">
+      <soap:operation soapAction="http://tempuri.org/TransferAccount" style="document" />
+      <wsdl:input name="TransferAccount">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferAccountResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyWahh2UMobileActivationWithPortIn">
+      <soap:operation soapAction="http://tempuri.org/NotifyWahh2UMobileActivationWithPortIn" style="document" />
+      <wsdl:input name="NotifyWahh2UMobileActivationWithPortIn">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyWahh2UMobileActivationWithPortInResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateGETfiSubscriberWithDynamicAllocation">
+      <soap:operation soapAction="http://tempuri.org/ActivateGETfiSubscriberWithDynamicAllocation" style="document" />
+      <wsdl:input name="ActivateGETfiSubscriberWithDynamicAllocation">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateGETfiSubscriberWithDynamicAllocationResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChargeEventWithCreditAbility">
+      <soap:operation soapAction="http://tempuri.org/ChargeEventWithCreditAbility" style="document" />
+      <wsdl:input name="ChargeEventWithCreditAbility">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ChargeEventWithCreditAbilityResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableImsiNumbers">
+      <soap:operation soapAction="http://tempuri.org/GetAvailableImsiNumbers" style="document" />
+      <wsdl:input name="GetAvailableImsiNumbers">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAvailableImsiNumbersResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSIMValueByIMSI">
+      <soap:operation soapAction="http://tempuri.org/GetSIMValueByIMSI" style="document" />
+      <wsdl:input name="GetSIMValueByIMSI">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSIMValueByIMSIResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeVouchersExpiryVT">
+      <soap:operation soapAction="http://tempuri.org/ChangeVouchersExpiryVT" style="document" />
+      <wsdl:input name="ChangeVouchersExpiryVT">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ChangeVouchersExpiryVTResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListOfCustomerServices">
+      <soap:operation soapAction="http://tempuri.org/ListOfCustomerServices" style="document" />
+      <wsdl:input name="ListOfCustomerServices">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ListOfCustomerServicesResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifyCounterByMSISDN">
+      <soap:operation soapAction="http://tempuri.org/modifyCounterByMSISDN" style="document" />
+      <wsdl:input name="modifyCounterByMSISDN">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="modifyCounterByMSISDNResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferFromMainAccountToCounter">
+      <soap:operation soapAction="http://tempuri.org/TransferFromMainAccountToCounter" style="document" />
+      <wsdl:input name="TransferFromMainAccountToCounter">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferFromMainAccountToCounterResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateSubscriptionPortIn">
+      <soap:operation soapAction="http://tempuri.org/CreateSubscriptionPortIn" style="document" />
+      <wsdl:input name="CreateSubscriptionPortIn">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CreateSubscriptionPortInResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateMukminfonSubscriberWithDynamicAllocation">
+      <soap:operation soapAction="http://tempuri.org/ActivateMukminfonSubscriberWithDynamicAllocation" style="document" />
+      <wsdl:input name="ActivateMukminfonSubscriberWithDynamicAllocation">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateMukminfonSubscriberWithDynamicAllocationResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAccount">
+      <soap:operation soapAction="http://tempuri.org/DeleteAccount" style="document" />
+      <wsdl:input name="DeleteAccount">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeleteAccountResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPropertyValue">
+      <soap:operation soapAction="http://tempuri.org/GetPropertyValue" style="document" />
+      <wsdl:input name="GetPropertyValue">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetPropertyValueResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomer">
+      <soap:operation soapAction="http://tempuri.org/DeleteCustomer" style="document" />
+      <wsdl:input name="DeleteCustomer">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeleteCustomerResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReuseSIM">
+      <soap:operation soapAction="http://tempuri.org/ReuseSIM" style="document" />
+      <wsdl:input name="ReuseSIM">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReuseSIMResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustCounterValueByCounterName">
+      <soap:operation soapAction="http://tempuri.org/AdjustCounterValueByCounterName" style="document" />
+      <wsdl:input name="AdjustCounterValueByCounterName">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AdjustCounterValueByCounterNameResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChargeEvent">
+      <soap:operation soapAction="http://tempuri.org/ChargeEvent" style="document" />
+      <wsdl:input name="ChargeEvent">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ChargeEventResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvilableNumbers">
+      <soap:operation soapAction="http://tempuri.org/GetAvilableNumbers" style="document" />
+      <wsdl:input name="GetAvilableNumbers">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAvilableNumbersResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscribtionDataByImsi">
+      <soap:operation soapAction="http://tempuri.org/GetSubscribtionDataByImsi" style="document" />
+      <wsdl:input name="GetSubscribtionDataByImsi">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubscribtionDataByImsiResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateWahh2USubscriberWithDynamicAllocation">
+      <soap:operation soapAction="http://tempuri.org/ActivateWahh2USubscriberWithDynamicAllocation" style="document" />
+      <wsdl:input name="ActivateWahh2USubscriberWithDynamicAllocation">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateWahh2USubscriberWithDynamicAllocationResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVoucherDetailsBySerial">
+      <soap:operation soapAction="http://tempuri.org/GetVoucherDetailsBySerial" style="document" />
+      <wsdl:input name="GetVoucherDetailsBySerial">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetVoucherDetailsBySerialResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RechargeAmount">
+      <soap:operation soapAction="http://tempuri.org/RechargeAmount" style="document" />
+      <wsdl:input name="RechargeAmount">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="RechargeAmountResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChargeEventWithAmountAndTax">
+      <soap:operation soapAction="http://tempuri.org/ChargeEventWithAmountAndTax" style="document" />
+      <wsdl:input name="ChargeEventWithAmountAndTax">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ChargeEventWithAmountAndTaxResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateSpecificCustomerPortIn">
+      <soap:operation soapAction="http://tempuri.org/CreateSpecificCustomerPortIn" style="document" />
+      <wsdl:input name="CreateSpecificCustomerPortIn">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CreateSpecificCustomerPortInResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReplaceSIM">
+      <soap:operation soapAction="http://tempuri.org/ReplaceSIM" style="document" />
+      <wsdl:input name="ReplaceSIM">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReplaceSIMResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferCounterFundSameNumber">
+      <soap:operation soapAction="http://tempuri.org/TransferCounterFundSameNumber" style="document" />
+      <wsdl:input name="TransferCounterFundSameNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferCounterFundSameNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerPortBack">
+      <soap:operation soapAction="http://tempuri.org/DeleteCustomerPortBack" style="document" />
+      <wsdl:input name="DeleteCustomerPortBack">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeleteCustomerPortBackResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionsDataWithCounterName">
+      <soap:operation soapAction="http://tempuri.org/GetTransactionsDataWithCounterName" style="document" />
+      <wsdl:input name="GetTransactionsDataWithCounterName">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetTransactionsDataWithCounterNameResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeAccountTypeAndSubscriptionType">
+      <soap:operation soapAction="http://tempuri.org/ChangeAccountTypeAndSubscriptionType" style="document" />
+      <wsdl:input name="ChangeAccountTypeAndSubscriptionType">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ChangeAccountTypeAndSubscriptionTypeResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionValueByIMSIEx">
+      <soap:operation soapAction="http://tempuri.org/GetSubscriptionValueByIMSIEx" style="document" />
+      <wsdl:input name="GetSubscriptionValueByIMSIEx">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubscriptionValueByIMSIExResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetProperty">
+      <soap:operation soapAction="http://tempuri.org/SetProperty" style="document" />
+      <wsdl:input name="SetProperty">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SetPropertyResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateBestMobileSubscriberWithDynamicAllocation">
+      <soap:operation soapAction="http://tempuri.org/ActivateBestMobileSubscriberWithDynamicAllocation" style="document" />
+      <wsdl:input name="ActivateBestMobileSubscriberWithDynamicAllocation">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateBestMobileSubscriberWithDynamicAllocationResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustSMS_MINUTESCounter">
+      <soap:operation soapAction="http://tempuri.org/AdjustSMS_MINUTESCounter" style="document" />
+      <wsdl:input name="AdjustSMS_MINUTESCounter">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AdjustSMS_MINUTESCounterResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExtendCustomerServiceExpiryWithExpiryDate">
+      <soap:operation soapAction="http://tempuri.org/ExtendCustomerServiceExpiryWithExpiryDate" style="document" />
+      <wsdl:input name="ExtendCustomerServiceExpiryWithExpiryDate">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ExtendCustomerServiceExpiryWithExpiryDateResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateIDType">
+      <soap:operation soapAction="http://tempuri.org/UpdateIDType" style="document" />
+      <wsdl:input name="UpdateIDType">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateIDTypeResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckOnlineRechargeAdjustment">
+      <soap:operation soapAction="http://tempuri.org/CheckOnlineRechargeAdjustment" style="document" />
+      <wsdl:input name="CheckOnlineRechargeAdjustment">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CheckOnlineRechargeAdjustmentResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetRBTStatus">
+      <soap:operation soapAction="http://tempuri.org/SetRBTStatus" style="document" />
+      <wsdl:input name="SetRBTStatus">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SetRBTStatusResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddBundle">
+      <soap:operation soapAction="http://tempuri.org/AddBundle" style="document" />
+      <wsdl:input name="AddBundle">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AddBundleResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyMukminfonMobilePortInResubmission">
+      <soap:operation soapAction="http://tempuri.org/NotifyMukminfonMobilePortInResubmission" style="document" />
+      <wsdl:input name="NotifyMukminfonMobilePortInResubmission">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyMukminfonMobilePortInResubmissionResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyMukminfonNumberChange">
+      <soap:operation soapAction="http://tempuri.org/NotifyMukminfonNumberChange" style="document" />
+      <wsdl:input name="NotifyMukminfonNumberChange">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyMukminfonNumberChangeResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyGETfiSIMReplacement">
+      <soap:operation soapAction="http://tempuri.org/NotifyGETfiSIMReplacement" style="document" />
+      <wsdl:input name="NotifyGETfiSIMReplacement">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyGETfiSIMReplacementResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditEvent">
+      <soap:operation soapAction="http://tempuri.org/CreditEvent" style="document" />
+      <wsdl:input name="CreditEvent">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CreditEventResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferFromMainAccountToCounterDifferentAccount">
+      <soap:operation soapAction="http://tempuri.org/TransferFromMainAccountToCounterDifferentAccount" style="document" />
+      <wsdl:input name="TransferFromMainAccountToCounterDifferentAccount">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferFromMainAccountToCounterDifferentAccountResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExtendCustomerServiceExpiryByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/ExtendCustomerServiceExpiryByAccountNo" style="document" />
+      <wsdl:input name="ExtendCustomerServiceExpiryByAccountNo">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ExtendCustomerServiceExpiryByAccountNoResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBestMobileSubscriptionDetails">
+      <soap:operation soapAction="http://tempuri.org/GetBestMobileSubscriptionDetails" style="document" />
+      <wsdl:input name="GetBestMobileSubscriptionDetails">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetBestMobileSubscriptionDetailsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionDataByICCID">
+      <soap:operation soapAction="http://tempuri.org/GetSubscriptionDataByICCID" style="document" />
+      <wsdl:input name="GetSubscriptionDataByICCID">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubscriptionDataByICCIDResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustDataCounterMBs">
+      <soap:operation soapAction="http://tempuri.org/AdjustDataCounterMBs" style="document" />
+      <wsdl:input name="AdjustDataCounterMBs">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AdjustDataCounterMBsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAllowedIMEIs">
+      <soap:operation soapAction="http://tempuri.org/UpdateAllowedIMEIs" style="document" />
+      <wsdl:input name="UpdateAllowedIMEIs">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateAllowedIMEIsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChargeEventWithAmountV2">
+      <soap:operation soapAction="http://tempuri.org/ChargeEventWithAmountV2" style="document" />
+      <wsdl:input name="ChargeEventWithAmountV2">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ChargeEventWithAmountV2Response">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferCounterFundSpecicifAmountSameNumber">
+      <soap:operation soapAction="http://tempuri.org/TransferCounterFundSpecicifAmountSameNumber" style="document" />
+      <wsdl:input name="TransferCounterFundSpecicifAmountSameNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferCounterFundSpecicifAmountSameNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChargeReservedEventWithCreditAbility">
+      <soap:operation soapAction="http://tempuri.org/ChargeReservedEventWithCreditAbility" style="document" />
+      <wsdl:input name="ChargeReservedEventWithCreditAbility">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ChargeReservedEventWithCreditAbilityResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferFromCounterToMainDifferentAccount">
+      <soap:operation soapAction="http://tempuri.org/TransferFromCounterToMainDifferentAccount" style="document" />
+      <wsdl:input name="TransferFromCounterToMainDifferentAccount">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferFromCounterToMainDifferentAccountResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InvalidateVoucher">
+      <soap:operation soapAction="http://tempuri.org/InvalidateVoucher" style="document" />
+      <wsdl:input name="InvalidateVoucher">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="InvalidateVoucherResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyWahh2UMobileSIMReplacement">
+      <soap:operation soapAction="http://tempuri.org/NotifyWahh2UMobileSIMReplacement" style="document" />
+      <wsdl:input name="NotifyWahh2UMobileSIMReplacement">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyWahh2UMobileSIMReplacementResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RefillMoneyCounter">
+      <soap:operation soapAction="http://tempuri.org/RefillMoneyCounter" style="document" />
+      <wsdl:input name="RefillMoneyCounter">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="RefillMoneyCounterResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferFromCounterToMainAccount">
+      <soap:operation soapAction="http://tempuri.org/TransferFromCounterToMainAccount" style="document" />
+      <wsdl:input name="TransferFromCounterToMainAccount">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferFromCounterToMainAccountResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSIMValueByICCID">
+      <soap:operation soapAction="http://tempuri.org/GetSIMValueByICCID" style="document" />
+      <wsdl:input name="GetSIMValueByICCID">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSIMValueByICCIDResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifyCustomerDataByAccountNumber">
+      <soap:operation soapAction="http://tempuri.org/ModifyCustomerDataByAccountNumber" style="document" />
+      <wsdl:input name="ModifyCustomerDataByAccountNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ModifyCustomerDataByAccountNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MigrateCustomer">
+      <soap:operation soapAction="http://tempuri.org/MigrateCustomer" style="document" />
+      <wsdl:input name="MigrateCustomer">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="MigrateCustomerResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeActivateVouchers">
+      <soap:operation soapAction="http://tempuri.org/DeActivateVouchers" style="document" />
+      <wsdl:input name="DeActivateVouchers">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeActivateVouchersResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustCounterValue">
+      <soap:operation soapAction="http://tempuri.org/AdjustCounterValue" style="document" />
+      <wsdl:input name="AdjustCounterValue">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AdjustCounterValueResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DealerToCustomerTransferCredit">
+      <soap:operation soapAction="http://tempuri.org/DealerToCustomerTransferCredit" style="document" />
+      <wsdl:input name="DealerToCustomerTransferCredit">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DealerToCustomerTransferCreditResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExtendCounterExpiry">
+      <soap:operation soapAction="http://tempuri.org/ExtendCounterExpiry" style="document" />
+      <wsdl:input name="ExtendCounterExpiry">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ExtendCounterExpiryResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceWithActivationDateByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/AddCustomerServiceWithActivationDateByAccountNo" style="document" />
+      <wsdl:input name="AddCustomerServiceWithActivationDateByAccountNo">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AddCustomerServiceWithActivationDateByAccountNoResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWahhDealers">
+      <soap:operation soapAction="http://tempuri.org/GetWahhDealers" style="document" />
+      <wsdl:input name="GetWahhDealers">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetWahhDealersResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Voucherrefill">
+      <soap:operation soapAction="http://tempuri.org/Voucherrefill" style="document" />
+      <wsdl:input name="Voucherrefill">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="VoucherrefillResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerServicesList">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerServicesList" style="document" />
+      <wsdl:input name="GetCustomerServicesList">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerServicesListResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSIMValue">
+      <soap:operation soapAction="http://tempuri.org/GetSIMValue" style="document" />
+      <wsdl:input name="GetSIMValue">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSIMValueResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifyAccount">
+      <soap:operation soapAction="http://tempuri.org/ModifyAccount" style="document" />
+      <wsdl:input name="ModifyAccount">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ModifyAccountResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GETfiDealerToCustomerTransferCredit">
+      <soap:operation soapAction="http://tempuri.org/GETfiDealerToCustomerTransferCredit" style="document" />
+      <wsdl:input name="GETfiDealerToCustomerTransferCredit">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GETfiDealerToCustomerTransferCreditResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceWithExpiryDateByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/AddCustomerServiceWithExpiryDateByAccountNo" style="document" />
+      <wsdl:input name="AddCustomerServiceWithExpiryDateByAccountNo">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AddCustomerServiceWithExpiryDateByAccountNoResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVirginCreditTransferData">
+      <soap:operation soapAction="http://tempuri.org/GetVirginCreditTransferData" style="document" />
+      <wsdl:input name="GetVirginCreditTransferData">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetVirginCreditTransferDataResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCreditTransferValueByServiceName">
+      <soap:operation soapAction="http://tempuri.org/GetCreditTransferValueByServiceName" style="document" />
+      <wsdl:input name="GetCreditTransferValueByServiceName">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCreditTransferValueByServiceNameResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerByAccountNumber">
+      <soap:operation soapAction="http://tempuri.org/DeleteCustomerByAccountNumber" style="document" />
+      <wsdl:input name="DeleteCustomerByAccountNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeleteCustomerByAccountNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RefillCounterByMSISDN">
+      <soap:operation soapAction="http://tempuri.org/RefillCounterByMSISDN" style="document" />
+      <wsdl:input name="RefillCounterByMSISDN">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="RefillCounterByMSISDNResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReplaceSIMwithCounters">
+      <soap:operation soapAction="http://tempuri.org/ReplaceSIMwithCounters" style="document" />
+      <wsdl:input name="ReplaceSIMwithCounters">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReplaceSIMwithCountersResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsAccountHasCustomerService">
+      <soap:operation soapAction="http://tempuri.org/IsAccountHasCustomerService" style="document" />
+      <wsdl:input name="IsAccountHasCustomerService">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="IsAccountHasCustomerServiceResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferFund">
+      <soap:operation soapAction="http://tempuri.org/TransferFund" style="document" />
+      <wsdl:input name="TransferFund">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferFundResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateVouchersVT">
+      <soap:operation soapAction="http://tempuri.org/CreateVouchersVT" style="document" />
+      <wsdl:input name="CreateVouchersVT">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CreateVouchersVTResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RefillCounterByMSISDNAndValue">
+      <soap:operation soapAction="http://tempuri.org/RefillCounterByMSISDNAndValue" style="document" />
+      <wsdl:input name="RefillCounterByMSISDNAndValue">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="RefillCounterByMSISDNAndValueResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReleaseLiftNumbers">
+      <soap:operation soapAction="http://tempuri.org/ReleaseLiftNumbers" style="document" />
+      <wsdl:input name="ReleaseLiftNumbers">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReleaseLiftNumbersResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHomeLocations">
+      <soap:operation soapAction="http://tempuri.org/GetHomeLocations" style="document" />
+      <wsdl:input name="GetHomeLocations">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetHomeLocationsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendSMPPSMS">
+      <soap:operation soapAction="http://tempuri.org/SendSMPPSMS" style="document" />
+      <wsdl:input name="SendSMPPSMS">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SendSMPPSMSResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSimDataByIMSI">
+      <soap:operation soapAction="http://tempuri.org/GetSimDataByIMSI" style="document" />
+      <wsdl:input name="GetSimDataByIMSI">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSimDataByIMSIResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByNumber">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerByNumber" style="document" />
+      <wsdl:input name="GetCustomerByNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerByNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveCustomerService">
+      <soap:operation soapAction="http://tempuri.org/RemoveCustomerService" style="document" />
+      <wsdl:input name="RemoveCustomerService">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="RemoveCustomerServiceResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChargeEventWithAmount">
+      <soap:operation soapAction="http://tempuri.org/ChargeEventWithAmount" style="document" />
+      <wsdl:input name="ChargeEventWithAmount">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ChargeEventWithAmountResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCreditTransferValue">
+      <soap:operation soapAction="http://tempuri.org/GetCreditTransferValue" style="document" />
+      <wsdl:input name="GetCreditTransferValue">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCreditTransferValueResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscribtionDataNewIN">
+      <soap:operation soapAction="http://tempuri.org/GetSubscribtionDataNewIN" style="document" />
+      <wsdl:input name="GetSubscribtionDataNewIN">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubscribtionDataNewINResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReserveSpecialNumber">
+      <soap:operation soapAction="http://tempuri.org/ReserveSpecialNumber" style="document" />
+      <wsdl:input name="ReserveSpecialNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReserveSpecialNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerDataByAccountNumber">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerDataByAccountNumber" style="document" />
+      <wsdl:input name="GetCustomerDataByAccountNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerDataByAccountNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountValue">
+      <soap:operation soapAction="http://tempuri.org/GetAccountValue" style="document" />
+      <wsdl:input name="GetAccountValue">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAccountValueResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGETfiDealers">
+      <soap:operation soapAction="http://tempuri.org/GetGETfiDealers" style="document" />
+      <wsdl:input name="GetGETfiDealers">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetGETfiDealersResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRejectionReason">
+      <soap:operation soapAction="http://tempuri.org/UpdateRejectionReason" style="document" />
+      <wsdl:input name="UpdateRejectionReason">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateRejectionReasonResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReceiveVouchersVT">
+      <soap:operation soapAction="http://tempuri.org/ReceiveVouchersVT" style="document" />
+      <wsdl:input name="ReceiveVouchersVT">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReceiveVouchersVTResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHomeLocations">
+      <soap:operation soapAction="http://tempuri.org/UpdateHomeLocations" style="document" />
+      <wsdl:input name="UpdateHomeLocations">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateHomeLocationsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifyAccountType">
+      <soap:operation soapAction="http://tempuri.org/modifyAccountType" style="document" />
+      <wsdl:input name="modifyAccountType">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="modifyAccountTypeResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRetailer">
+      <soap:operation soapAction="http://tempuri.org/GetRetailer" style="document" />
+      <wsdl:input name="GetRetailer">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetRetailerResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifySubscribtionExNewIN">
+      <soap:operation soapAction="http://tempuri.org/modifySubscribtionExNewIN" style="document" />
+      <wsdl:input name="modifySubscribtionExNewIN">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="modifySubscribtionExNewINResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveCustomerServiceByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/RemoveCustomerServiceByAccountNo" style="document" />
+      <wsdl:input name="RemoveCustomerServiceByAccountNo">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="RemoveCustomerServiceByAccountNoResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomerExe">
+      <soap:operation soapAction="http://tempuri.org/UpdateCustomerExe" style="document" />
+      <wsdl:input name="UpdateCustomerExe">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateCustomerExeResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCounter">
+      <soap:operation soapAction="http://tempuri.org/AddCounter" style="document" />
+      <wsdl:input name="AddCounter">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AddCounterResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerService">
+      <soap:operation soapAction="http://tempuri.org/AddCustomerService" style="document" />
+      <wsdl:input name="AddCustomerService">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AddCustomerServiceResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSimDataByICCID">
+      <soap:operation soapAction="http://tempuri.org/GetSimDataByICCID" style="document" />
+      <wsdl:input name="GetSimDataByICCID">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSimDataByICCIDResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEki">
+      <soap:operation soapAction="http://tempuri.org/GetEki" style="document" />
+      <wsdl:input name="GetEki">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetEkiResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdjustCounterValueUsingNobillUnits">
+      <soap:operation soapAction="http://tempuri.org/AdjustCounterValueUsingNobillUnits" style="document" />
+      <wsdl:input name="AdjustCounterValueUsingNobillUnits">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AdjustCounterValueUsingNobillUnitsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifyCustomerServiceByAccountNoV2">
+      <soap:operation soapAction="http://tempuri.org/ModifyCustomerServiceByAccountNoV2" style="document" />
+      <wsdl:input name="ModifyCustomerServiceByAccountNoV2">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ModifyCustomerServiceByAccountNoV2Response">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAlternativeContactNumber">
+      <soap:operation soapAction="http://tempuri.org/UpdateAlternativeContactNumber" style="document" />
+      <wsdl:input name="UpdateAlternativeContactNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateAlternativeContactNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CallBarringList">
+      <soap:operation soapAction="http://tempuri.org/CallBarringList" style="document" />
+      <wsdl:input name="CallBarringList">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CallBarringListResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddHomeLocations">
+      <soap:operation soapAction="http://tempuri.org/AddHomeLocations" style="document" />
+      <wsdl:input name="AddHomeLocations">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AddHomeLocationsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MakeVouchersAvailableVT">
+      <soap:operation soapAction="http://tempuri.org/MakeVouchersAvailableVT" style="document" />
+      <wsdl:input name="MakeVouchersAvailableVT">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="MakeVouchersAvailableVTResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssociateVouchersVT">
+      <soap:operation soapAction="http://tempuri.org/AssociateVouchersVT" style="document" />
+      <wsdl:input name="AssociateVouchersVT">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AssociateVouchersVTResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifySubscribtionOldIN">
+      <soap:operation soapAction="http://tempuri.org/modifySubscribtionOldIN" style="document" />
+      <wsdl:input name="modifySubscribtionOldIN">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="modifySubscribtionOldINResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSimDataByIMSIEX">
+      <soap:operation soapAction="http://tempuri.org/GetSimDataByIMSIEX" style="document" />
+      <wsdl:input name="GetSimDataByIMSIEX">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSimDataByIMSIEXResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyGETfiMobileActivationWithPortIn">
+      <soap:operation soapAction="http://tempuri.org/NotifyGETfiMobileActivationWithPortIn" style="document" />
+      <wsdl:input name="NotifyGETfiMobileActivationWithPortIn">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyGETfiMobileActivationWithPortInResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveFNFOnnetNumber">
+      <soap:operation soapAction="http://tempuri.org/RemoveFNFOnnetNumber" style="document" />
+      <wsdl:input name="RemoveFNFOnnetNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="RemoveFNFOnnetNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeAssociateSims">
+      <soap:operation soapAction="http://tempuri.org/DeAssociateSims" style="document" />
+      <wsdl:input name="DeAssociateSims">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeAssociateSimsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateEVoucher">
+      <soap:operation soapAction="http://tempuri.org/CreateEVoucher" style="document" />
+      <wsdl:input name="CreateEVoucher">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CreateEVoucherResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomer">
+      <soap:operation soapAction="http://tempuri.org/UpdateCustomer" style="document" />
+      <wsdl:input name="UpdateCustomer">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateCustomerResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionValue">
+      <soap:operation soapAction="http://tempuri.org/GetSubscriptionValue" style="document" />
+      <wsdl:input name="GetSubscriptionValue">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubscriptionValueResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscribtionData">
+      <soap:operation soapAction="http://tempuri.org/GetSubscribtionData" style="document" />
+      <wsdl:input name="GetSubscribtionData">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSubscribtionDataResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChargeReservedEvent">
+      <soap:operation soapAction="http://tempuri.org/ChargeReservedEvent" style="document" />
+      <wsdl:input name="ChargeReservedEvent">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ChargeReservedEventResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountCounters">
+      <soap:operation soapAction="http://tempuri.org/GetAccountCounters" style="document" />
+      <wsdl:input name="GetAccountCounters">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAccountCountersResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerWithForceControl">
+      <soap:operation soapAction="http://tempuri.org/DeleteCustomerWithForceControl" style="document" />
+      <wsdl:input name="DeleteCustomerWithForceControl">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeleteCustomerWithForceControlResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifyCustomerServiceByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/ModifyCustomerServiceByAccountNo" style="document" />
+      <wsdl:input name="ModifyCustomerServiceByAccountNo">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ModifyCustomerServiceByAccountNoResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerServiceDetailsByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerServiceDetailsByAccountNo" style="document" />
+      <wsdl:input name="GetCustomerServiceDetailsByAccountNo">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerServiceDetailsByAccountNoResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteNumbers">
+      <soap:operation soapAction="http://tempuri.org/DeleteNumbers" style="document" />
+      <wsdl:input name="DeleteNumbers">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeleteNumbersResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountData">
+      <soap:operation soapAction="http://tempuri.org/GetAccountData" style="document" />
+      <wsdl:input name="GetAccountData">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetAccountDataResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerData">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerData" style="document" />
+      <wsdl:input name="GetCustomerData">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerDataResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReceiveSims">
+      <soap:operation soapAction="http://tempuri.org/ReceiveSims" style="document" />
+      <wsdl:input name="ReceiveSims">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ReceiveSimsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerByCustomerNumber">
+      <soap:operation soapAction="http://tempuri.org/DeleteCustomerByCustomerNumber" style="document" />
+      <wsdl:input name="DeleteCustomerByCustomerNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeleteCustomerByCustomerNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExtendCustomerServiceExpiryWithExpiryDateByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/ExtendCustomerServiceExpiryWithExpiryDateByAccountNo" style="document" />
+      <wsdl:input name="ExtendCustomerServiceExpiryWithExpiryDateByAccountNo">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ExtendCustomerServiceExpiryWithExpiryDateByAccountNoResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferDataFromCounterToCounter">
+      <soap:operation soapAction="http://tempuri.org/TransferDataFromCounterToCounter" style="document" />
+      <wsdl:input name="TransferDataFromCounterToCounter">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferDataFromCounterToCounterResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferServiceCounterBalanceToSingleCounter">
+      <soap:operation soapAction="http://tempuri.org/TransferServiceCounterBalanceToSingleCounter" style="document" />
+      <wsdl:input name="TransferServiceCounterBalanceToSingleCounter">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferServiceCounterBalanceToSingleCounterResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DisassociateVouchersVT">
+      <soap:operation soapAction="http://tempuri.org/DisassociateVouchersVT" style="document" />
+      <wsdl:input name="DisassociateVouchersVT">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DisassociateVouchersVTResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssociateSims">
+      <soap:operation soapAction="http://tempuri.org/AssociateSims" style="document" />
+      <wsdl:input name="AssociateSims">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AssociateSimsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateSpecificCustomer">
+      <soap:operation soapAction="http://tempuri.org/CreateSpecificCustomer" style="document" />
+      <wsdl:input name="CreateSpecificCustomer">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CreateSpecificCustomerResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyMukminfonMobileActivationWithPortIn">
+      <soap:operation soapAction="http://tempuri.org/NotifyMukminfonMobileActivationWithPortIn" style="document" />
+      <wsdl:input name="NotifyMukminfonMobileActivationWithPortIn">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyMukminfonMobileActivationWithPortInResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerServiceByAccountNo">
+      <soap:operation soapAction="http://tempuri.org/AddCustomerServiceByAccountNo" style="document" />
+      <wsdl:input name="AddCustomerServiceByAccountNo">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AddCustomerServiceByAccountNoResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddFNFOnnetNumber">
+      <soap:operation soapAction="http://tempuri.org/AddFNFOnnetNumber" style="document" />
+      <wsdl:input name="AddFNFOnnetNumber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AddFNFOnnetNumberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckCustomerService">
+      <soap:operation soapAction="http://tempuri.org/CheckCustomerService" style="document" />
+      <wsdl:input name="CheckCustomerService">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CheckCustomerServiceResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyGETfiNumberChange">
+      <soap:operation soapAction="http://tempuri.org/NotifyGETfiNumberChange" style="document" />
+      <wsdl:input name="NotifyGETfiNumberChange">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyGETfiNumberChangeResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionsDataWithStaticCounterRecordIndexs">
+      <soap:operation soapAction="http://tempuri.org/GetTransactionsDataWithStaticCounterRecordIndexs" style="document" />
+      <wsdl:input name="GetTransactionsDataWithStaticCounterRecordIndexs">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetTransactionsDataWithStaticCounterRecordIndexsResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifyCustomerData">
+      <soap:operation soapAction="http://tempuri.org/modifyCustomerData" style="document" />
+      <wsdl:input name="modifyCustomerData">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="modifyCustomerDataResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MukminfonTransferCreditForDealerToCustomer">
+      <soap:operation soapAction="http://tempuri.org/MukminfonTransferCreditForDealerToCustomer" style="document" />
+      <wsdl:input name="MukminfonTransferCreditForDealerToCustomer">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="MukminfonTransferCreditForDealerToCustomerResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferServiceCounterBalance">
+      <soap:operation soapAction="http://tempuri.org/TransferServiceCounterBalance" style="document" />
+      <wsdl:input name="TransferServiceCounterBalance">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferServiceCounterBalanceResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomerForVirginActivation">
+      <soap:operation soapAction="http://tempuri.org/UpdateCustomerForVirginActivation" style="document" />
+      <wsdl:input name="UpdateCustomerForVirginActivation">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="UpdateCustomerForVirginActivationResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferMoney">
+      <soap:operation soapAction="http://tempuri.org/TransferMoney" style="document" />
+      <wsdl:input name="TransferMoney">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferMoneyResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RefillCounterWithExpiry">
+      <soap:operation soapAction="http://tempuri.org/RefillCounterWithExpiry" style="document" />
+      <wsdl:input name="RefillCounterWithExpiry">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="RefillCounterWithExpiryResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerRollback">
+      <soap:operation soapAction="http://tempuri.org/DeleteCustomerRollback" style="document" />
+      <wsdl:input name="DeleteCustomerRollback">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DeleteCustomerRollbackResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CallUnBarring">
+      <soap:operation soapAction="http://tempuri.org/CallUnBarring" style="document" />
+      <wsdl:input name="CallUnBarring">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CallUnBarringResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByAccount">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerByAccount" style="document" />
+      <wsdl:input name="GetCustomerByAccount">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCustomerByAccountResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAccountHistory">
+      <soap:operation soapAction="http://tempuri.org/GetUserAccountHistory" style="document" />
+      <wsdl:input name="GetUserAccountHistory">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetUserAccountHistoryResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCountryByCode">
+      <soap:operation soapAction="http://tempuri.org/GetCountryByCode" style="document" />
+      <wsdl:input name="GetCountryByCode">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetCountryByCodeResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyFRiENDiActivationWithPortIn">
+      <soap:operation soapAction="http://tempuri.org/NotifyFRiENDiActivationWithPortIn" style="document" />
+      <wsdl:input name="NotifyFRiENDiActivationWithPortIn">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="NotifyFRiENDiActivationWithPortInResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPropertiesValues">
+      <soap:operation soapAction="http://tempuri.org/GetPropertiesValues" style="document" />
+      <wsdl:input name="GetPropertiesValues">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetPropertiesValuesResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateBestMobileSubscriber">
+      <soap:operation soapAction="http://tempuri.org/ActivateBestMobileSubscriber" style="document" />
+      <wsdl:input name="ActivateBestMobileSubscriber">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ActivateBestMobileSubscriberResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="NobillCallsEndpointService">
+    <wsdl:port name="NobillCallsEndpointPort" binding="tns:NobillCallsEndpointServiceSoapBinding">
+      <soap:address location="http://nobill-integration-seta.apps-preprod.friendisaudi.internal/services/nobill" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

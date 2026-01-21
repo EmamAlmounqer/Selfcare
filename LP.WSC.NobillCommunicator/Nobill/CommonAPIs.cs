@@ -15,7 +15,7 @@ namespace LP.WSC.NobillCommunicator
         {
             int result = -1;
 
-                using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+                using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
                 {
                     string userName = ConfigurationManager.AppSettings.Get("NobillCallsServiceUserName");
                     string password = ConfigurationManager.AppSettings.Get("NobillCallsServicePassword");
@@ -32,7 +32,7 @@ namespace LP.WSC.NobillCommunicator
         public static int reservEvent(string MSISDN, int eventID, out int reservedID)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 result = serviceInstance.ReserveEvent(MSISDN, eventID,null, out  reservedID);
@@ -43,7 +43,7 @@ namespace LP.WSC.NobillCommunicator
         public static int ChargeReservedEvent(string MSISDN, int reservedID)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 result = serviceInstance.ChargeReservedEvent(MSISDN, reservedID,null);
@@ -55,7 +55,7 @@ namespace LP.WSC.NobillCommunicator
         public static int ReplacePhoneNumber(string OldMSISDN, string NewMSISDN)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 result = serviceInstance.ReplacePhoneNumber(OldMSISDN, NewMSISDN);
@@ -66,7 +66,7 @@ namespace LP.WSC.NobillCommunicator
         public static int cancelReservation(string MSISDN, int reservedID)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 result = serviceInstance.CancelReservation(MSISDN, reservedID);
@@ -78,7 +78,7 @@ namespace LP.WSC.NobillCommunicator
         {
             int result;
 
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 result = serviceInstance.ModifyCustomerService(msisdn, serviceName, propertyName, value);
@@ -91,7 +91,7 @@ namespace LP.WSC.NobillCommunicator
         {
             msisdn = msisdn.StartsWith(COUNTRY_CODE) ? msisdn : COUNTRY_CODE + msisdn;
             Counter[] counters = null;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
 

@@ -17,7 +17,7 @@ namespace LP.WSC.NobillCommunicator
             List<collectionData> response = new List<collectionData>();
             UserAccountHistory[] finalData = null;
             int returnValue;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 response = serviceInstance.GetTransactionsData(request.MSISDN, request.fromDate.ToString("yyyy-MM-dd HH:mm:ss"), request.toDate.ToString("yyyy-MM-dd HH:mm:ss"),
@@ -31,7 +31,7 @@ namespace LP.WSC.NobillCommunicator
             List<collectionData> response = new List<collectionData>();
             UserAccountHistory[] finalData = null;
             int returnValue;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 response = serviceInstance.GetTransactionsDataWithStaticCounterRecordIndexs(request.MSISDN, request.fromDate.ToString("yyyy-MM-dd HH:mm:ss"), request.toDate.ToString("yyyy-MM-dd HH:mm:ss"),

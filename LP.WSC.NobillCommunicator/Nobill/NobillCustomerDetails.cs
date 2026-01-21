@@ -29,11 +29,11 @@ namespace LP.WSC.NobillCommunicator
         public static int GetCustomer(string MSISDN, out VMNobillAPIs.CustomerDetails customerDetails)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
 
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 //MSISDN = "96898400515";
                 result = serviceInstance.GetCustomer(MSISDN, out customerDetails);
             }
@@ -43,10 +43,10 @@ namespace LP.WSC.NobillCommunicator
         public static int GetCustomerData(string MSISDN, out VMNobillAPIs.CustomerData customerDataDetails)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 //MSISDN = "96898400515";
                 result = serviceInstance.GetCustomerData(MSISDN, out customerDataDetails);
             }
@@ -56,10 +56,10 @@ namespace LP.WSC.NobillCommunicator
         public static int GetCustomerByIMSI(string IMSI, out VMNobillAPIs.CustomerDetails customerDetailsBYIMSI)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 //MSISDN = "96898400515";
                 result = serviceInstance.GetCustomerByIMSI(IMSI, out customerDetailsBYIMSI);
             }
@@ -69,10 +69,10 @@ namespace LP.WSC.NobillCommunicator
         public static int GetSubscribtionDataByImsi(string IMSI, out VMNobillAPIs.SubscribtionData customerDetailsBYIMSI)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 //MSISDN = "96898400515";
                 result = serviceInstance.GetSubscribtionDataByImsi(IMSI, out customerDetailsBYIMSI);
             }
@@ -82,11 +82,11 @@ namespace LP.WSC.NobillCommunicator
         {
             int result;
 
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
-                result = serviceInstance.modifyCustomerData(customerNo, methodName, value);
+                
+                result = serviceInstance.modifyCustomerData(customerNo, methodName.ToString(), value);
             }
 
             return (result == 0);
@@ -96,10 +96,10 @@ namespace LP.WSC.NobillCommunicator
         {
             int result;
 
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 result = serviceInstance.SetProperty(customerNo, propertyName, value);
             }
 
@@ -110,10 +110,10 @@ namespace LP.WSC.NobillCommunicator
         {
             int result;
 
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 result = serviceInstance.GetPropertyValue(customerNo, propertyName, out value);
             }
 
@@ -123,10 +123,10 @@ namespace LP.WSC.NobillCommunicator
         public static int GetPropertiseData(string customerNO, out PropertiesValues propertiesDetails)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 //customerNO = "79675";
                 result = serviceInstance.GetPropertiesValues(customerNO, out propertiesDetails);
             }
@@ -136,10 +136,10 @@ namespace LP.WSC.NobillCommunicator
         public static int GetCustomerServiceData(string MSISDN, out CustomerServiceData CustomerServicDetails)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 //MSISDN = "96898400515";
                 result = serviceInstance.GetCustomerServiceData(MSISDN, out CustomerServicDetails);
             }
@@ -149,10 +149,10 @@ namespace LP.WSC.NobillCommunicator
         public static int GetSimeData(string MSISDN, out SIMData simDataDetails)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 result = serviceInstance.GetSimData(MSISDN, out simDataDetails);
             }
             return result;
@@ -161,10 +161,10 @@ namespace LP.WSC.NobillCommunicator
         public static bool GetListCustomerServicesData(string MSISDN, string serviceName, out int returnValue)
         {
             bool result = false;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 //MSISDN = "96898400515";
                 result = serviceInstance.ListOfCustomerServices(MSISDN, serviceName, out returnValue);
             }
@@ -174,10 +174,10 @@ namespace LP.WSC.NobillCommunicator
         public static bool GetCustomerServicesList(string msisdn, out string[] customerServices, out int returnValue)
         {
             bool result = false;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 result = serviceInstance.GetCustomerServicesList(msisdn, out customerServices, out returnValue);
             }
             return result;
@@ -186,10 +186,10 @@ namespace LP.WSC.NobillCommunicator
         public static int GetSubscribtionData(string MSISDN, out SubscribtionData subscribtionDataDetails)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 result = serviceInstance.GetSubscribtionData(MSISDN, out subscribtionDataDetails);
 
             }
@@ -200,10 +200,10 @@ namespace LP.WSC.NobillCommunicator
         {
             int result = -1;
 
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 //MSISDN = "96898400515";
                 result = serviceInstance.GetAccountData(MSISDN, out accountDataDetails);
             }
@@ -236,11 +236,11 @@ namespace LP.WSC.NobillCommunicator
         {
             int result;
 
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
-                result = serviceInstance.modifySubscribtion(msisdn, propertyName, value);
+                
+                result = serviceInstance.modifySubscribtion(msisdn, propertyName.ToString(), value.ToString());
             }
 
             return result;
@@ -250,10 +250,10 @@ namespace LP.WSC.NobillCommunicator
         {
             int result;
 
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 result = serviceInstance.AddCustomerService(msisdn, csName);
             }
 
@@ -264,10 +264,10 @@ namespace LP.WSC.NobillCommunicator
         {
             int result;
 
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 result = serviceInstance.ModifyCustomerService(msisdn, serviceName, propertyName, value);
             }
 
@@ -278,10 +278,10 @@ namespace LP.WSC.NobillCommunicator
         {
             int result;
 
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
+                
                 result = serviceInstance.RemoveCustomerService(msisdn, csName);
             }
 
@@ -292,11 +292,11 @@ namespace LP.WSC.NobillCommunicator
         {
             int result;
 
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
-                result = serviceInstance.GetCreditTransferValueByServiceName(msisdn, item, serviceName, out itemValue);
+                
+                result = serviceInstance.GetCreditTransferValueByServiceName(msisdn, item.ToString(), serviceName, out itemValue,out string pin);
             }
 
             return result;
@@ -305,7 +305,7 @@ namespace LP.WSC.NobillCommunicator
 
         public string GetCounterValue(string msisdn, int counterID)
         {
-            using (VMNobillAPIs.NobillCalls client = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService client = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 client.Credentials = new System.Net.NetworkCredential(userName, password);
                 VMNobillAPIs.Counter[] counters = null;
@@ -327,7 +327,7 @@ namespace LP.WSC.NobillCommunicator
 
         public bool AdjustCounterBalance(string msisdn, decimal amount, int counterID, string adjustmentReason, string comments)
         {
-            using (VMNobillAPIs.NobillCalls client = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService client = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 client.Credentials = new System.Net.NetworkCredential(userName, password);
                 client.PreAuthenticate = true;
@@ -345,17 +345,180 @@ namespace LP.WSC.NobillCommunicator
         public static int CallUnBarring(string MSISDN, string csName, BarringType barringType, string numberOrGroup)
         {
             int result = -1;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            using (VMNobillAPIs.NobillCallsEndpointService serviceInstance = new VMNobillAPIs.NobillCallsEndpointService())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                serviceInstance.PreAuthenticate = true;
-                result = serviceInstance.CallUnBarring(MSISDN, csName, barringType, numberOrGroup);
+                
+                result = serviceInstance.CallUnBarring(MSISDN, csName, barringType.ToString(), numberOrGroup);
             }
             return result;
         }
 
+        
 
+    }
+    public enum BarringType
+    {
 
+        /// <remarks/>
+        NotSet,
 
+        /// <remarks/>
+        Country,
+
+        /// <remarks/>
+        Number,
+    }
+    public enum SubscribtionPropertyName
+    {
+
+        /// <remarks/>
+        phoneno,
+
+        /// <remarks/>
+        locale,
+
+        /// <remarks/>
+        sendpostcallbalance,
+
+        /// <remarks/>
+        spokenlocale,
+
+        /// <remarks/>
+        password,
+
+        /// <remarks/>
+        expiry_date,
+
+        /// <remarks/>
+        status,
+
+        /// <remarks/>
+        subscriptiontype,
+
+        /// <remarks/>
+        blocked,
+
+        /// <remarks/>
+        unbarrefill,
+
+        /// <remarks/>
+        sharing_allowed,
+    }
+
+    public enum ModifyCustomerData
+    {
+
+        /// <remarks/>
+        cellphone,
+
+        /// <remarks/>
+        email,
+
+        /// <remarks/>
+        firstname,
+
+        /// <remarks/>
+        lastname,
+
+        /// <remarks/>
+        birthdate,
+
+        /// <remarks/>
+        homephone,
+    }
+    public enum SubscibtionPropertyValue
+    {
+
+        /// <remarks/>
+        en_GB,
+
+        /// <remarks/>
+        ar,
+
+        /// <remarks/>
+        en_NZ,
+        /// <remarks/>
+        en,
+        /// <remarks/>
+        ar_SA,
+
+        /// <remarks/>
+        ur,
+
+        /// <remarks/>
+        hi,
+
+        /// <remarks/>
+        bn,
+
+        /// <remarks/>
+        ml,
+
+        /// <remarks/>
+        True,
+
+        /// <remarks/>
+        False,
+
+        /// <remarks/>
+        yes,
+
+        /// <remarks/>
+        no,
+
+        /// <remarks/>
+        activeInUse,
+
+        /// <remarks/>
+        Frozen,
+
+        /// <remarks/>
+        Cold,
+
+        /// <remarks/>
+        ms,
+
+        /// <remarks/>
+        tl,
+
+        /// <remarks/>
+        zh,
+
+        /// <remarks/>
+        id,
+
+        /// <remarks/>
+        vi,
+
+        /// <remarks/>
+        ne,
+
+        /// <remarks/>
+        blockall,
+
+        /// <remarks/>
+        blockchargeactivity,
+
+        /// <remarks/>
+        unblock,
+
+        /// <remarks/>
+        Cooling,
+    }
+    public enum CreditTransferItem
+    {
+
+        /// <remarks/>
+        p_pin,
+
+        /// <remarks/>
+        p_maxamount,
+
+        /// <remarks/>
+        pin,
+
+        /// <remarks/>
+        maxamount,
     }
 }
