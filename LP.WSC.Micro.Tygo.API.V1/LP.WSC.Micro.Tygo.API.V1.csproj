@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
@@ -118,6 +118,9 @@
     <Reference Include="System.Web.Mvc">
       <HintPath>C:\Dlls\System.Web.Mvc.dll</HintPath>
     </Reference>
+    <Reference Include="System.Web.WebPages.Deployment">
+      <HintPath>C:\Dlls\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Abstractions" />
@@ -152,10 +155,6 @@
       <Private>True</Private>
       <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
     </Reference>
-    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <Private>True</Private>
-      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
-    </Reference>
     <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <Private>True</Private>
       <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
@@ -179,6 +178,11 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Auditing\Audit.cs" />
     <Compile Include="BookingCodeGenerator.cs" />
+    <Compile Include="Connected Services\ActivationService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Controllers\TygoActivationController.cs" />
     <Compile Include="Controllers\TygoOrderController.cs" />
     <Compile Include="Controllers\TygoController.cs" />
@@ -202,6 +206,372 @@
     <Compile Include="VMAuth.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\ActivationService\configuration91.svcinfo" />
+    <None Include="Connected Services\ActivationService\configuration.svcinfo" />
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.AccountDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ActivateByIAMTokenResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ActivateSIMSTCCActivateSIMSTCCResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ActivateVASCOCustomerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ActivateVirginResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ActivateVirginVanityNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ActivationContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ActivationData.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ActivationDataV2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ActivationDetailsReport.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ActivationDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ActivationGradeReportSummary.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ActivationPlanDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ActivationSummaryReportFPE.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ArrayOfKeyValueOfstringstringKeyValueOfstringstring.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.AvailableNumber.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.BaseResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.BatchActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.CallNotificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.CancelPortInResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ChangeActivationSubtypeInSematiResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ChangeOfOwnerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ChangeSubscriptionTypeDSTResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ChangeSubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.CheckCustomerSubscriptionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.CheckEligibilityServiceByMSISDNResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.CheckEligibilityServiceV2Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.CheckPortInStatusResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.City.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.CommissionReport.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.CountryContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.CustomerActivation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.CustomerActivationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.CustomerActivePlanDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.CustomerSubscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.DealerActivation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.DealerActivationByCreationDate.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.DeliveryContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.DeliveryReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.EligibilityServiceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ErrorLog.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GenderContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetActivationCountersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetActivationDetailsReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetActivationOTPDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetActivationsByDealerListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetActivationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetAllNumbersRealtedByNumberIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetAllowedIDTypesByIMSIResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetAvailableNumbersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetAvailableProductsBySubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetAvailableProductsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetCityListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetCommissionReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetCountryListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetDailyActivationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetGenderListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetIdDetailsByIMSIResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetIdTypeListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetNationalityListByIDTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetNationalityListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetProductsCatalogsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetServiceProvidersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetSubscriptionTypeInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetSubscriptionTypeLookupsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetSubscriptionTypesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetTerminationReasonsListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetTopupAmountsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetTotalSIMsCashCollectionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetVanityActivationRatePlanResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetVanityTypesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetVASCOActivationDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.GetVirginKitStatusResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.IdTypeContract.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.IdVerificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.IMSIStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.IsPhysicalFormDeliveredResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.LogFingerprintNFIQTrialsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.M2MActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ModernTradeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.MTDataCustomeMTReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.NotifyCustomerActionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.NumberInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.OTPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ProductCatalog.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ProductCategoryDC.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ProductSellingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ReplaceSIMResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ReservationInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ReSubmitFailedOwnershipChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ResubmitRejectedRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ResubmitRejectedRequestVirginResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.RollbackActivationByFormResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.RollbackOwnershipChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.SearchLogsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.SelfCareSIMReplacementResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.SelfCareSIMTerminationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.Subscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.SubscriptionTypeDTO.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.TelecomProvider.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.TerminateMSISDNInActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.TerminationReasonModel.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.TerminationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.UmrahBatchActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.UmrahIMSIActivationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ValidateIDBookingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ValidateSimCardResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.ValidateUpateIdentityMasterResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.VanityRatePlan.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.VanityTypeDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.VASCOActivationDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.VerifyChangeSubscriptionTypeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.VerifyCustomerIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.VerifyCustomerSubscriptionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.VerifyIMSIResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.VerifyMFSusersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.VerifyVirginCustomerIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Tygo.API.V1.ActivationService.VerifyVirginVanityNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\ActivationService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -215,6 +585,8 @@
     <Folder Include="App_Data\" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\ActivationService\CasEndpointService.wsdl" />
+    <None Include="Connected Services\ActivationService\IActivationService.wsdl" />
     <None Include="packages.config" />
     <Content Include="readme.md" />
   </ItemGroup>
@@ -250,6 +622,9 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\ActivationService\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

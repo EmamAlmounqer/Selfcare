@@ -1556,11 +1556,6 @@ warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not ha
           <Property Name="Adjustment Type" Type="nvarchar" MaxLength="250" />
           <Property Name="Process" Type="nvarchar" MaxLength="250" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.NobillReservationExport' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="NobillReservationExport">
-          <Property Name="MSISDN" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="NotificationChannels">
           <Key>
             <PropertyRef Name="ID" />
@@ -1717,12 +1712,6 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="OperationTypeDelivery">
-          <Property Name="id" Type="int" />
-          <Property Name="Operation" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="OTP">
           <Key>
             <PropertyRef Name="Id" />
@@ -2761,6 +2750,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="UserSelectedPlanID" Type="int" />
           <Property Name="IDType" Type="int" />
           <Property Name="Nationality" Type="int" />
+          <Property Name="OtpReferenceNo" Type="nvarchar" MaxLength="100" />
         </EntityType>
         <EntityType Name="UniqueNumber">
           <Key>
@@ -8886,6 +8876,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <NavigationProperty Name="UserSelectedPlan" Relationship="Self.FK_TygoOrders_UserSelectedPlan" FromRole="TygoOrders" ToRole="UserSelectedPlan" />
           <Property Name="IDType" Type="Int32" />
           <Property Name="Nationality" Type="Int32" />
+          <Property Name="OtpReferenceNo" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="UniqueNumber">
           <Key>
@@ -14941,6 +14932,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <EntitySetMapping Name="TygoOrders">
             <EntityTypeMapping TypeName="WSCModel.TygoOrders">
               <MappingFragment StoreEntitySet="TygoOrders">
+                <ScalarProperty Name="OtpReferenceNo" ColumnName="OtpReferenceNo" />
                 <ScalarProperty Name="Nationality" ColumnName="Nationality" />
                 <ScalarProperty Name="IDType" ColumnName="IDType" />
                 <ScalarProperty Name="ID" ColumnName="ID" />

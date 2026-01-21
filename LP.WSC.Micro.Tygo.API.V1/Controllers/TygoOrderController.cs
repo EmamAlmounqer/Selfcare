@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.General;
+using LP.WSC.Core.General;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.Tygo.Plans.V1;
 using LP.WSC.Micro.DataContact.Tygo.V1;
@@ -308,7 +308,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>
             {
-                { "VirginOrderId", request?.VirginOrderId },
+                { "OtpId", request?.OtpId },
                 { "Code", request?.Code }
             };
 

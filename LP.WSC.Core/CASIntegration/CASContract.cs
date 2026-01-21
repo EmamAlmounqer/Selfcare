@@ -90,6 +90,9 @@ namespace LP.WSC.Core.CASIntegration
 
         [DataMember]
         public decimal simPrice { get; set; }
+
+        [DataMember]
+        public string ReferenceNo { get; set; }
     }
 
     /// <summary>

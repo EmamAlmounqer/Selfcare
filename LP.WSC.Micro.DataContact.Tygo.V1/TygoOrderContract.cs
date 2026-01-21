@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.General;
+using LP.WSC.Core.General;
 using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
@@ -204,7 +204,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class TygoOtp
     {
         [DataMember]
-        public int Id { get; set; }
+        public string Id { get; set; }
         
         [DataMember]
         public string OtpFor { get; set; }
@@ -219,7 +219,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class VerifyOrderOtpRequest  
     {
         [DataMember]
-        public string VirginOrderId { get; set; }
+        public string OtpId { get; set; }
         
         [DataMember]
         public string Code { get; set; }
@@ -709,7 +709,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class OtpStandardResponse
     {
         [DataMember]
-        public int id { get; set; }
+        public string id { get; set; }
 
         [DataMember]
         public string otp_for { get; set; }
