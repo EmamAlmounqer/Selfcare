@@ -4496,6 +4496,25 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+	  <s:element name="AdjustAccountByReasonIdempotent">
+                <s:complexType>
+                    <s:sequence>
+                        <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string"/>
+                        <s:element minOccurs="1" maxOccurs="1" name="amount" type="s:decimal"/>
+                        <s:element minOccurs="1" maxOccurs="1" name="transactionNumber" type="s:string"/>
+                        <s:element minOccurs="0" maxOccurs="1" name="adjustmentReason" type="s:string"/>
+                        <s:element minOccurs="0" maxOccurs="1" name="adjustmentType" type="s:string"/>
+                        <s:element minOccurs="0" maxOccurs="1" name="comment" type="s:string"/>
+                    </s:sequence>
+                </s:complexType>
+            </s:element>
+            <s:element name="AdjustAccountByReasonResponseIdempotent">
+                <s:complexType>
+                    <s:sequence>
+                        <s:element minOccurs="1" maxOccurs="1" name="AdjustAccountByReasonResult" type="s:int"/>
+                    </s:sequence>
+                </s:complexType>
+            </s:element>
       <s:element name="AdjustCounterBalance">
         <s:complexType>
           <s:sequence>
@@ -6349,6 +6368,12 @@
   <wsdl:message name="AdjustAccountByReasonSoapOut">
     <wsdl:part name="parameters" element="tns:AdjustAccountByReasonResponse" />
   </wsdl:message>
+      <wsdl:message name="AdjustAccountByReasonIdempotentSoapIn">
+        <wsdl:part name="parameters" element="tns:AdjustAccountByReasonIdempotent"/>
+    </wsdl:message>
+    <wsdl:message name="AdjustAccountByReasonIdempotentSoapOut">
+        <wsdl:part name="parameters" element="tns:AdjustAccountByReasonResponseIdempotent"/>
+    </wsdl:message>
   <wsdl:message name="AdjustCounterBalanceSoapIn">
     <wsdl:part name="parameters" element="tns:AdjustCounterBalance" />
   </wsdl:message>
@@ -7420,6 +7445,10 @@
       <wsdl:input message="tns:AdjustAccountByReasonSoapIn" />
       <wsdl:output message="tns:AdjustAccountByReasonSoapOut" />
     </wsdl:operation>
+	<wsdl:operation name="AdjustAccountByReasonIdempotent">
+            <wsdl:input message="tns:AdjustAccountByReasonIdempotentSoapIn"/>
+            <wsdl:output message="tns:AdjustAccountByReasonIdempotentSoapOut"/>
+        </wsdl:operation>
     <wsdl:operation name="AdjustCounterBalance">
       <wsdl:input message="tns:AdjustCounterBalanceSoapIn" />
       <wsdl:output message="tns:AdjustCounterBalanceSoapOut" />
@@ -9631,6 +9660,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+	 <wsdl:operation name="AdjustAccountByReasonIdempotent">
+            <soap:operation soapAction="http://tempuri.org/AdjustAccountByReasonIdempotent" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
     <wsdl:operation name="AdjustCounterBalance">
       <soap:operation soapAction="http://tempuri.org/AdjustCounterBalance" style="document" />
       <wsdl:input>
@@ -11947,6 +11985,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+	<wsdl:operation name="AdjustAccountByReasonIdempotent">
+            <soap12:operation soapAction="http://tempuri.org/AdjustAccountByReasonIdempotent" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
     <wsdl:operation name="AdjustCounterBalance">
       <soap12:operation soapAction="http://tempuri.org/AdjustCounterBalance" style="document" />
       <wsdl:input>
