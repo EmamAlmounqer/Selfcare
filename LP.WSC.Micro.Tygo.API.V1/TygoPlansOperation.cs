@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.General;
+using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContact.Tygo.Plans.V1;
@@ -75,7 +75,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 priceVATInclDiscountIncl = bundle.PlanCardPrice,
                 priceVATExcDiscountIncl = bundle.DiscountedPriceVATExc,
                 priceVATInclDiscountExc = bundle.PriceWithVATExcDiscount,
-                discountRate = bundle.DiscountPercentage.ToString(),
+                discountRate = (bundle.DiscountPercentage / 100m).ToString("0.00"),
                 minutesInSideProvider = minutesInSideProvider,
                 minutesOutSideProvider = minutesInSideProvider,
                 validityTimeInDays = validityTimeInDays,

@@ -1488,13 +1488,12 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 {
                     // 1. Validate request parameters
                     if (request == null || string.IsNullOrEmpty(request.IAMToken) || 
-                        string.IsNullOrEmpty(request.iccid) || 
                         (string.IsNullOrEmpty(request.tygoOrderID) && string.IsNullOrEmpty(request.VirginOrderID)))
                     {
                         response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
                         response.isSucceeded = false;
                         response.apiStatusCode = 400;
-                        response.errorMessage = "Missing required fields: IAMToken, iccid, and either tygoOrderID or VirginOrderID are required";
+                        response.errorMessage = "Missing required fields: IAMToken, and either tygoOrderID or VirginOrderID are required";
                         return response;
                     }
 
@@ -1698,7 +1697,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         // Update ESimDetails
                         if (eSimDetails != null)
                         {
-                            eSimDetails.IMSI = casResponse.imsi ?? string.Empty;
+                            // Do not populate IMSI for eSIM - eSIM should have IMSI = NULL (aligned with non-Tygo behavior)
+                            // eSimDetails.IMSI = casResponse.imsi ?? string.Empty;  // Removed - eSIM doesn't use IMSI
                             eSimDetails.SMDP_URL = casResponse.smdpUrl ?? string.Empty;
                             eSimDetails.IsValid = true;
                         }
