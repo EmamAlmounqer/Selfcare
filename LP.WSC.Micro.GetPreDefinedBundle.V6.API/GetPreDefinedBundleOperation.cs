@@ -641,38 +641,25 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                             {
                                 if (p.PromotionDTO != null)
                                 {
-                                    DataContract.GetPreDefinedBundle.PromotionDTO dto = new DataContract.GetPreDefinedBundle.PromotionDTO();
-                                    dto = JsonConvert.DeserializeObject<DataContract.GetPreDefinedBundle.PromotionDTO>(p.PromotionDTO.Value);
-                                    if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()))
+                                    if (p.PromotionDTO.Value != null)
                                     {
-                                        List<SocialChannels> socialChannels = null;
-                                        if (service.Code.StartsWith("Baqah"))
+                                        PromotionDtoValue dto = JsonConvert.DeserializeObject<PromotionDtoValue>(p.PromotionDTO.Value);
+                                        if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()) && service.Code.ToLower().StartsWith("baqah"))
                                         {
-                                            socialChannels = GetSocialChannelsForBaqah();
+                                            dto.SocialChannels = GetSocialChannelsForBaqah();
+                                            p.PromotionDTO.Value = JsonConvert.SerializeObject(dto);
                                         }
-                                        plans.Add(new PreDefinedPlan()
-                                        {
-                                            Name = p.Name,
-                                            Type = dto.Type.Replace("_", "-"),
-                                            Unit = UnitMaping(eMeasurementUnit.BYTES),
-                                            Value = dto.Value,
-                                            PlanID = dto.ID,
-                                            Validity = (int)dto.Duration,
-                                            SocialChannels = socialChannels
-                                        });
                                     }
-                                    else
+                                    Promotion.Add(new PackagePromotion()
                                     {
-                                        Promotion.Add(new PackagePromotion()
-                                        {
-                                            Type = p.PromotionDTO?.Type,
-                                            Value = p.PromotionDTO?.Value == null ? null : p.PromotionDTO.Value.Replace("_", "-"),
-                                            PromotionCode = p.PromotionId + "_" + p.PluginCode,
-                                            IsMetrics = p.FreePlan?.IsMetrics ?? false,
-                                            Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
-                                            ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
-                                        });
-                                    }
+                                        Type = p.PromotionDTO?.Type,
+                                        Value = p.PromotionDTO?.Value == null ? null : p.PromotionDTO.Value.Replace("_", "-"),
+                                        PromotionCode = p.PromotionId + "_" + p.PluginCode,
+                                        IsMetrics = p.FreePlan?.IsMetrics ?? false,
+                                        Validity = Convert.ToInt16(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "PromotionValidity" || x.Type == "PromotionValidity ")?.Value),
+                                        ExtendedValidity = p.FreePlan?.ExtensionPeriodInDays ?? 0
+                                    });
+                                    
                                 }
                                 else if (p.PluginCode != null && p.PluginCode.ToLower().Contains("merchant"))
                                 {
@@ -1086,44 +1073,24 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
 
         private List<DataContract.GetPreDefinedBundle.SocialChannels> GetSocialChannelsForBaqah()
         {
-            return new List<DataContract.GetPreDefinedBundle.SocialChannels>()
+            string socialChannelsConfig = ConfigurationManager.AppSettings["BaqahSocialChannels"];
+
+            if (string.IsNullOrWhiteSpace(socialChannelsConfig))
+                return new List<DataContract.GetPreDefinedBundle.SocialChannels>();
+
+            var channelCodes = socialChannelsConfig
+                                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                                .Select(c => c.Trim())
+                                .ToList();
+
+            // Build the list dynamically
+            var socialChannels = channelCodes.Select(code => new DataContract.GetPreDefinedBundle.SocialChannels
             {
-                new DataContract.GetPreDefinedBundle.SocialChannels()
-                {
-                    Code = "WHATSAPP",
-                    IsLimited = false
-                },
-                new DataContract.GetPreDefinedBundle.SocialChannels()
-                {
-                    Code = "INSTA",
-                    IsLimited = false
-                },
-                new DataContract.GetPreDefinedBundle.SocialChannels()
-                {
-                    Code = "YOUTUBE",
-                    IsLimited = false
-                },
-                new DataContract.GetPreDefinedBundle.SocialChannels()
-                {
-                    Code = "TWITTER",
-                    IsLimited = false
-                },
-                new DataContract.GetPreDefinedBundle.SocialChannels()
-                {
-                    Code = "FACEBOOK",
-                    IsLimited = false
-                },
-                new DataContract.GetPreDefinedBundle.SocialChannels()
-                {
-                    Code = "SNAPCHAT",
-                    IsLimited = false
-                },
-                new DataContract.GetPreDefinedBundle.SocialChannels()
-                {
-                    Code = "JACO",
-                    IsLimited = false
-                }
-            };
+                Code = code,
+                IsLimited = false
+            }).ToList();
+
+            return socialChannels;
         }
     }
 }

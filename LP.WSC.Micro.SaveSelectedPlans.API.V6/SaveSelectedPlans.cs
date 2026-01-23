@@ -472,6 +472,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             List<SavedPlan> SavedPlans = new List<SavedPlan>();
             string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
             string planCode = "";
+            int bundleId = 0;
 
             if (RegID == 0 && string.IsNullOrWhiteSpace(deviceId))
             {
@@ -614,6 +615,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 if (PredefinedPlanService != null && PredefinedPlanService.Count > 0)
                                 {
                                     planCode = PredefinedPlanService.Select(x => x.PredefinedPlanNameEn).FirstOrDefault();
+                                    bundleId = PredefinedPlanService.Select(x => x.Id).FirstOrDefault();
                                 }
                             }
                             catch
@@ -656,38 +658,27 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)
                             {
                                 savedPlan.PlanPromotions = new List<Promotions>();
-
+                                List<DataContract.SaveSelectedPlansV3.SocialChannels> socialChannels = null;
                                 planprice.Promotions.ForEach(p =>
                                 {
                                     if (p.PromotionDTO != null)
                                     {
-                                        DataContract.SaveSelectedPlansV3.PromotionDTO dto = new DataContract.SaveSelectedPlansV3.PromotionDTO();
                                         if (p.PromotionDTO.Value != null)
                                         {
-                                            //adding more technical debt here since Baqah is configured as a promotion instead of a core service
-                                            dto = JsonConvert.DeserializeObject<DataContract.SaveSelectedPlansV3.PromotionDTO>(p.PromotionDTO.Value);
-                                            if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()))
+                                            try
                                             {
-                                                List<DataContract.SaveSelectedPlansV3.SocialChannels> socialChannels = null;
-                                                if (savedPlan.PlanCode.StartsWith("Baqah"))
+                                                PromotionDtoValue dto = JsonConvert.DeserializeObject<PromotionDtoValue>(p.PromotionDTO.Value);
+                                                if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()) && savedPlan.PlanCode.ToLower().StartsWith("baqah"))
                                                 {
                                                     socialChannels = GetSocialChannelsForBaqah();
                                                 }
-                                                savedPlan.Plans.Add(new SubscriptionType()
-                                                {
-                                                    Name = p.Name,
-                                                    Type = dto.Type.Replace("_", "-"),
-                                                    Unit = UnitMaping(eMeasurementUnit.BYTES),
-                                                    Value = dto.Value,
-                                                    ID = dto.ID,
-                                                    Validity = dto.Duration.ToString(),
-                                                    PlanValidity = (int)dto.Duration,
-                                                    SocialChannels = socialChannels
-                                                });
                                             }
+                                            catch (Exception ex)
+                                            {
+                                                Core.Logs.Logs.Error(ex, ex.Message);
+                                            }
+                                            
                                         }
-
-
                                         if (userSelectedPlan.PromotionIDs != null)
                                         {
                                             List<string> promolist = (userSelectedPlan.PromotionIDs.ToStringList());
@@ -757,7 +748,22 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                             IsSelected = "false";
                                             if (p.FreePlan != null && !p.FreePlan.IsOptional /*&& isIncludePromotion == false*/)
                                             {
-                                                savedPlan.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+                                                string value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode;
+                                                if (socialChannels != null)
+                                                {
+                                                    string socialChannelsJson = "\"SocialChannels\":" + JsonConvert.SerializeObject(socialChannels);
+
+                                                    // Insert before the final closing brace of the JSON object
+                                                    int insertPos = value.LastIndexOf('}');
+                                                    if (insertPos > 0)
+                                                    {
+                                                        value = value.Insert(insertPos, "," + socialChannelsJson);
+                                                    }
+
+                                                    // We can reset socialChannels for the next promotion
+                                                    socialChannels = null;
+                                                }
+                                                savedPlan.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = value });
                                             }
                                             //else
                                             //{
@@ -799,6 +805,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     }
                     savedPlan.ID = "0";
                     savedPlan.IsBundle = false;
+                    savedPlan.BundleId = bundleId;
 
                     List<Promotions> contentServices = GetContentServicesForProduct(int.Parse(savedPlan.ProductCode), savedPlan.Plans.Select(p => p.ID).ToList());
                     if (contentServices != null && contentServices.Count > 0)
@@ -1412,44 +1419,23 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
         private List<DataContract.SaveSelectedPlansV3.SocialChannels> GetSocialChannelsForBaqah()
         {
-            return new List<DataContract.SaveSelectedPlansV3.SocialChannels>()
+            string socialChannelsConfig = ConfigurationManager.AppSettings["BaqahSocialChannels"];
+
+            if (string.IsNullOrWhiteSpace(socialChannelsConfig))
+                return new List<DataContract.SaveSelectedPlansV3.SocialChannels>();
+
+            var channelCodes = socialChannelsConfig
+                                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                                .Select(c => c.Trim())
+                                .ToList();
+
+            var socialChannels = channelCodes.Select(code => new DataContract.SaveSelectedPlansV3.SocialChannels
             {
-                new DataContract.SaveSelectedPlansV3.SocialChannels()
-                {
-                    Code = "WHATSAPP",
-                    IsLimited = false
-                },
-                new DataContract.SaveSelectedPlansV3.SocialChannels()
-                {
-                    Code = "INSTA",
-                    IsLimited = false
-                },
-                new DataContract.SaveSelectedPlansV3.SocialChannels()
-                {
-                    Code = "YOUTUBE",
-                    IsLimited = false
-                },
-                new DataContract.SaveSelectedPlansV3.SocialChannels()
-                {
-                    Code = "TWITTER",
-                    IsLimited = false
-                },
-                new DataContract.SaveSelectedPlansV3.SocialChannels()
-                {
-                    Code = "FACEBOOK",
-                    IsLimited = false
-                },
-                new DataContract.SaveSelectedPlansV3.SocialChannels()
-                {
-                    Code = "SNAPCHAT",
-                    IsLimited = false
-                },
-                new DataContract.SaveSelectedPlansV3.SocialChannels()
-                {
-                    Code = "JACO",
-                    IsLimited = false
-                }
-            };
+                Code = code,
+                IsLimited = false
+            }).ToList();
+
+            return socialChannels;
         }
     }
 }
