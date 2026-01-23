@@ -97,16 +97,15 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     }
                     else
                     {
-                        // Only update if this is the same ID card, otherwise keep existing (family account support)
-                        // Compare by IDNumber only since IDType format may have changed
-                        if (UserRegistration.CustomerEligibililty.IDNumber == IDNumber)
-                        {
-                            UserRegistration.CustomerEligibililty.IDType = convertedIdType; // Update to converted value
-                            UserRegistration.CustomerEligibililty.NationalityID = NationalityID;
-                            UserRegistration.CustomerEligibililty.CityID = CityId;
-                            UserRegistration.CustomerEligibililty.IsEligibile = isEligible;
-                        }
-                        // If different ID card, eligibility is stored per booking above
+                        // Always update CustomerEligibility to reflect what was actually checked with CAS
+                        // This ensures DB reflects the exact values used for eligibility check, regardless of IDNumber match
+                        // The eligibility result (IsEligibile) is specific to the ID card checked in this request
+                        UserRegistration.CustomerEligibililty.IDNumber = IDNumber;
+                        UserRegistration.CustomerEligibililty.IDType = convertedIdType; // Store converted value ("I" or "S")
+                        UserRegistration.CustomerEligibililty.NationalityID = NationalityID;
+                        UserRegistration.CustomerEligibililty.CityID = CityId;
+                        UserRegistration.CustomerEligibililty.IsEligibile = isEligible;
+                        // Note: Eligibility is also stored per booking (line 74) to support multiple ID cards per Registration
                     }
 
                     Result.IsEligible = isEligible;
@@ -1579,8 +1578,11 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     string idTypeCode = null;
                     if (customerEligibility != null && !string.IsNullOrEmpty(customerEligibility.IDType))
                     {
-                        // Use CustomerEligibility.IDType (already in correct format: "I", "S", etc.)
-                        idTypeCode = customerEligibility.IDType;
+                        // Convert IDType to ensure it's in correct format ("I", "S", etc.) for CAS API
+                        // This handles backward compatibility for old CustomerEligibility records that may have 
+                        // IDType stored as integer strings ("1" for Iqama, "2" for Saudi) instead of letter codes.
+                        // The conversion ensures CAS receives the expected format regardless of when the record was created.
+                        idTypeCode = ConvertTygoIdTypeToStringCode(customerEligibility.IDType);
                     }
                     else if (tygoOrder.IDType.HasValue)
                     {
