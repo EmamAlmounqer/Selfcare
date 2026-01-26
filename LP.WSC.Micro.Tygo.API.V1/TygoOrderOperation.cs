@@ -184,6 +184,46 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         return response;
                     }
                     
+                    // Fetch SMDP URL dynamically from CAS if order is activated
+                    string smdpUrl = string.Empty;
+                    if (order.OrderStatus == OrderStatus.Activated && order.ESimDetails != null && order.Booked_Numbers != null)
+                    {
+                        try
+                        {
+                            // Get MSISDN and ensure it's in 966 format
+                            string msisdn = order.Booked_Numbers.BookedNumber;
+                            if (!string.IsNullOrEmpty(msisdn))
+                            {
+                                // Normalize MSISDN to ensure 966 prefix format
+                                msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
+                                
+                                // Call CAS to retrieve SMDP URL
+                                RetrieveEsimQRResponse casResponse = CASWrapper.RetrieveEsimQR(msisdn);
+                                
+                                if (casResponse != null && casResponse.success)
+                                {
+                                    smdpUrl = casResponse.smdb ?? string.Empty;
+                                }
+                                else
+                                {
+                                    // Log error but don't fail the entire request
+                                    Core.Logs.Logs.IntegrationError("GetOrderById-RetrieveEsimQR",
+                                        $"Failed to retrieve SMDP URL for MSISDN: {msisdn}, VirginOrderId: {virginOrderId}");
+                                    smdpUrl = string.Empty;
+                                }
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            // Log error but don't fail the entire request
+                            Core.Logs.Logs.Error(new Exception(
+                                $"GetOrderById - Exception retrieving SMDP URL for VirginOrderId: {virginOrderId}, " +
+                                $"MSISDN: {order.Booked_Numbers?.BookedNumber ?? "null"}, " +
+                                $"Exception: {ex.Message}", ex), null);
+                            smdpUrl = string.Empty;
+                        }
+                    }
+                    
                     response.ReturnData = new TygoOrderModel()
                     {
                         OrderId = order.VirginOrderId,
@@ -202,7 +242,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         },
                         ESim = order.ESimDetails == null? null : new ESim
                         {
-                            Smdp = order.OrderStatus == OrderStatus.Activated? order.ESimDetails.SMDP_URL : ""
+                            Smdp = smdpUrl
                         },
                         CreatedAt = order.CreatedAt,
                     };
@@ -1701,7 +1741,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         {
                             // Do not populate IMSI for eSIM - eSIM should have IMSI = NULL (aligned with non-Tygo behavior)
                             // eSimDetails.IMSI = casResponse.imsi ?? string.Empty;  // Removed - eSIM doesn't use IMSI
-                            eSimDetails.SMDP_URL = casResponse.smdpUrl ?? string.Empty;
+                            // Do not store SMDP_URL for compliance - it will be fetched dynamically from CAS when needed
                             eSimDetails.IsValid = true;
                         }
 

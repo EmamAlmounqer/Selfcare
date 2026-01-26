@@ -14,11 +14,21 @@ namespace LP.WSC.Core.CASIntegration
     public class CASWrapper
     {
         private static string _baseAddress = string.Empty;
+        private static AuthenticationHeaderValue _basicAuthHeader = null;
 
         static CASWrapper()
         {
             // Default to the provided CAS endpoint, but allow override via config
             _baseAddress = ConfigurationManager.AppSettings["CASBaseUrl"];
+
+            // Initialize Basic Auth header once from config
+            string casUserName = ConfigurationManager.AppSettings["CASUserName"];
+            string casPassword = ConfigurationManager.AppSettings["CASPassword"];
+            if (!string.IsNullOrEmpty(casUserName) && !string.IsNullOrEmpty(casPassword))
+            {
+                string credentials = Convert.ToBase64String(Encoding.UTF8.GetBytes($"{casUserName}:{casPassword}"));
+                _basicAuthHeader = new AuthenticationHeaderValue("Basic", credentials);
+            }
         }
 
         /// <summary>
@@ -39,6 +49,11 @@ namespace LP.WSC.Core.CASIntegration
                 string endpoint = "/tygo/activation";
                 client.DefaultRequestHeaders.Accept.Clear();
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("*/*")); // ACCEPT HEADER
+                
+                if (_basicAuthHeader != null)
+                {
+                    client.DefaultRequestHeaders.Authorization = _basicAuthHeader;
+                }
                 
                 HttpRequestMessage httpRequest = new HttpRequestMessage(HttpMethod.Post, baseUri + endpoint);
                 
@@ -147,6 +162,11 @@ namespace LP.WSC.Core.CASIntegration
                     client.DefaultRequestHeaders.Accept.Clear();
                     client.DefaultRequestHeaders.Accept.Add(new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("*/*"));
 
+                    if (_basicAuthHeader != null)
+                    {
+                        client.DefaultRequestHeaders.Authorization = _basicAuthHeader;
+                    }
+
                     // Serialize request data
                     string jsonContent = JsonConvert.SerializeObject(requestData);
                     var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
@@ -181,6 +201,81 @@ namespace LP.WSC.Core.CASIntegration
                 response.isEligible = false;
                 response.responseCode = "-1";
                 response.responseMessage = $"Exception calling CAS API: {ex.Message}";
+            }
+
+            return response;
+        }
+
+        /// <summary>
+        /// Retrieves eSIM QR code (SMDP URL) from CAS REST API endpoint
+        /// </summary>
+        /// <param name="msisdn">MSISDN in 966 format (e.g., 966570413674)</param>
+        /// <returns>RetrieveEsimQRResponse with success flag and smdb value</returns>
+        public static RetrieveEsimQRResponse RetrieveEsimQR(string msisdn)
+        {
+            RetrieveEsimQRResponse response = new RetrieveEsimQRResponse();
+            HttpClient client = new HttpClient();
+            client.Timeout = TimeSpan.FromSeconds(30);
+
+            try
+            {
+                // Use the configured URL directly (should be full URL)
+                Uri baseUri = new Uri(_baseAddress);
+                string endpoint = $"/esim/retrieveEsimQR/{msisdn}";
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                
+                if (_basicAuthHeader != null)
+                {
+                    client.DefaultRequestHeaders.Authorization = _basicAuthHeader;
+                }
+
+                HttpRequestMessage httpRequest = new HttpRequestMessage(HttpMethod.Get, baseUri + endpoint);
+
+                HttpResponseMessage httpResponse = Task.Run(() => client.SendAsync(httpRequest)).Result;
+
+                if (httpResponse.IsSuccessStatusCode)
+                {
+                    var result = httpResponse.Content.ReadAsStringAsync().Result;
+
+                    // Log raw CAS response before deserialization
+                    LP.WSC.Core.Logs.Logs.Information(
+                        $"CAS RetrieveEsimQR Response - Raw JSON: {result}",
+                        "CAS-RetrieveEsimQR",
+                        null);
+
+                    response = JsonConvert.DeserializeObject<RetrieveEsimQRResponse>(result);
+
+                    // Log success/failure status after deserialization
+                    string statusMessage = response.success ? "SUCCESS" : "FAILED";
+                    string logMessage = $"CAS RetrieveEsimQR Response - Status: {statusMessage}, " +
+                        $"MSISDN: {msisdn}, " +
+                        $"SMDB: {response.smdb ?? "null"}";
+
+                    LP.WSC.Core.Logs.Logs.Information(logMessage, "CAS-RetrieveEsimQR", null);
+                }
+                else
+                {
+                    string errorContent = httpResponse.Content?.ReadAsStringAsync().Result ?? string.Empty;
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CAS-RetrieveEsimQR",
+                        $"StatusCode: {httpResponse.StatusCode}, ReasonPhrase: {httpResponse.ReasonPhrase}, Content: {errorContent}");
+
+                    // Set error response
+                    response.success = false;
+                    response.smdb = string.Empty;
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("CAS-RetrieveEsimQR", $"Exception: {ex.Message}, MSISDN: {msisdn}", ex);
+
+                // Set error response
+                response.success = false;
+                response.smdb = string.Empty;
+            }
+            finally
+            {
+                client?.Dispose();
             }
 
             return response;

@@ -140,5 +140,36 @@ namespace LP.WSC.Core.CASIntegration
         [DataMember]
         public string responseMessage { get; set; }
     }
+
+    /// <summary>
+    /// CAS RetrieveEsimQR Success Response DTO matching the CAS REST API response structure
+    /// </summary>
+    [Serializable]
+    [DataContract]
+    public class RetrieveEsimQRResponse
+    {
+        [DataMember]
+        public bool success { get; set; }
+
+        [DataMember]
+        public string smdb { get; set; }
+    }
+
+    /// <summary>
+    /// CAS RetrieveEsimQR Error Response DTO matching the CAS REST API error response structure
+    /// </summary>
+    [Serializable]
+    [DataContract]
+    public class RetrieveEsimQRErrorResponse
+    {
+        [DataMember]
+        public string status { get; set; }
+
+        [DataMember]
+        public string message { get; set; }
+
+        [DataMember]
+        public string[] errors { get; set; }
+    }
 }
 
