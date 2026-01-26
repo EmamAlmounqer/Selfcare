@@ -316,15 +316,15 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
-                        // 1.5. Validate SimType - only eSIM (SimType = 1) is allowed
+                        // 1.5. Validate SimType - only eSIM (SimType = 2) is allowed
                         if (request.SimType != SimType.ESIM)
                         {
                             string errorDetails = $"PlaceOrder validation failed - Invalid SimType: " +
                                 $"SimType={request.SimType}, " +
-                                $"Only eSIM (SimType=1) is allowed";
+                                $"Only eSIM (SimType=2) is allowed";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
                             response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                            response.Response.ErrorMessage = "Only eSIM is allowed (SimType = 1)";
+                            response.Response.ErrorMessage = "Only eSIM is allowed (SimType = 2)";
                             return response;
                         }
 

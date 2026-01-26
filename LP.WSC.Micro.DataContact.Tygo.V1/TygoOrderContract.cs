@@ -401,16 +401,16 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     /// </summary>
     public static class SimType
     {
-        public const int ESIM = 1;
-        public const int PhysicalSIM = 2;
+        public const int ESIM = 2;
+        public const int PhysicalSIM = 1;
 
         public static string GetSimTypeString(int simType)
         {
             switch (simType)
             {
-                case ESIM: return nameof(ESIM);
                 case PhysicalSIM: return nameof(PhysicalSIM);
-                default: return nameof(ESIM);
+                case ESIM: return nameof(ESIM);
+                default: return string.Empty;
             }
         }
     }
