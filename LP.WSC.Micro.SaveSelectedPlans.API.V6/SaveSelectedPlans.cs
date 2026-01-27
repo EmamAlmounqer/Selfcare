@@ -642,7 +642,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 savedPlan.DiscountedPrice = (float)planprice.NetCost;
                                 savedPlan.DiscountPercentage = (float)planprice.DiscountPercent;
                                 savedPlan.DiscountValue = (float)planprice.DiscountAmount;
-                                savedPlan.OriginalPrice = (float)planprice.TotalCost;
+                                savedPlan.OriginalPrice = (float)planprice.NetCost;
                                 savedPlan.OriginalPriceVATExc = planprice.TotalCostVATExc;
                                 savedPlan.OriginalVAT = Math.Round(planprice.TotalCostVATExc * vatMultipler, 3);
                                 savedPlan.OriginalPriceVATInc = Math.Round(planprice.TotalCostVATExc + (vatMultipler * planprice.TotalCostVATExc), 3);
@@ -789,7 +789,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
                                 PromotionBenefit benefit =
                                     client.EvalutePromotion(productCode, promoCode.PromoID, promoCode.PluginCode, null, serviceId, out responseResult);
-                                if (responseResult.ErrorCode == "000")
+                                if (responseResult.ErrorCode == "000" && benefit.PromotionDTO != null)
                                 {
                                     savedPlan.PlanPromotions.Add(
                                         new Promotions() 
