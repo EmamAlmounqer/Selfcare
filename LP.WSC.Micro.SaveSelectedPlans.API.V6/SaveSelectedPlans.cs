@@ -547,7 +547,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                             {
                                 OffersDetail offerDetails = offersDetailsList.FirstOrDefault(x => x.PromotionId == promo.PromotionId);
 
-                                PromoCode promoDetails = promoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.ExpiryDate > DateTime.Now);
+                                PromoCode promoDetails = promoCodes.FirstOrDefault(x => x.PromoID == promo.PromotionId && x.PluginCode == promo.PluginCode && x.ExpiryDate > DateTime.Now);
                                 var poPromo = new PromotionRequest();
                                 if (offerDetails != null)
                                 {
@@ -643,9 +643,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 savedPlan.DiscountPercentage = (float)planprice.DiscountPercent;
                                 savedPlan.DiscountValue = (float)planprice.DiscountAmount;
                                 savedPlan.OriginalPrice = (float)planprice.NetCost;
-                                savedPlan.OriginalPriceVATExc = planprice.TotalCostVATExc;
+                                savedPlan.OriginalPriceVATExc = planprice.NetCostVATExc;
                                 savedPlan.OriginalVAT = Math.Round(planprice.TotalCostVATExc * vatMultipler, 3);
-                                savedPlan.OriginalPriceVATInc = Math.Round(planprice.TotalCostVATExc + (vatMultipler * planprice.TotalCostVATExc), 3);
+                                savedPlan.OriginalPriceVATInc = Math.Round(planprice.NetCostVATExc + (vatMultipler * planprice.NetCostVATExc), 3);
                                 savedPlan.VATPercentage = planprice.VATPercentage;
                                 savedPlan.DiscountedPriceVATExc = planprice.NetCostVATExc;
                                 savedPlan.DiscountedVAT = Math.Round(planprice.NetCostVATExc * vatMultipler, 3);
@@ -740,7 +740,22 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                             }
                                             else if (p.FreePlan != null && !p.FreePlan.IsOptional)
                                             {
-                                                savedPlan.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+                                                string value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode;
+                                                if (socialChannels != null)
+                                                {
+                                                    string socialChannelsJson = "\"SocialChannels\":" + JsonConvert.SerializeObject(socialChannels);
+
+                                                    // Insert before the final closing brace of the JSON object
+                                                    int insertPos = value.LastIndexOf('}');
+                                                    if (insertPos > 0)
+                                                    {
+                                                        value = value.Insert(insertPos, "," + socialChannelsJson);
+                                                    }
+
+                                                    // We can reset socialChannels for the next promotion
+                                                    socialChannels = null;
+                                                }
+                                                savedPlan.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = value });
                                             }
                                         }
                                         else
@@ -866,7 +881,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         var promoCode = db.PromoCode.FirstOrDefault(z => z.ID == PromoForLater.PromoCodeID);
                         ResultCode responseResult;
                         PromotionBenefit benefit = Client.EvalutePromotion(Client.GetProductCode(RegID), promoCode.PromoID, promoCode.PluginCode, null, null, out responseResult);
-                        if (responseResult.ErrorCode == "000")
+                        if (responseResult.ErrorCode == "000" && benefit.PromotionDTO != null)
                             savedPlan.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
                     }
 
