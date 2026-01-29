@@ -522,7 +522,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
                 if (userSelectedPlan != null /*&& userSelectedPlan.IsPlanPaid==false*/)
                 {
-                    savedPlan.Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID);
+                    savedPlan.Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID, savedPlan.ProductCode);
                     string IsSelected = "true";
                     using (POPlanServices client = new POPlanServices())
                     {
@@ -843,7 +843,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
                     foreach (var item in selectedBundle.Plan)
                     {
-                        var AvailablePlans = GetAvailablePlans(PLAN_TYPES, out response).AvailablePlans.First(p => p.Name == item.Name);
+                        var AvailablePlans = GetAvailablePlans(PLAN_TYPES, out response, savedPlan.ProductCode).AvailablePlans.First(p => p.Name == item.Name);
                         SubscriptionTypeobj = new SubscriptionType();
                         SubscriptionTypeobj.Name = item.Name;
                         SubscriptionTypeobj.Type = item.Type;
@@ -900,7 +900,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
         /// <param name="serviceTypes"></param>
         /// <param name="planIds"></param>
         /// <returns></returns>
-        public List<SubscriptionType> GetAvailable(string serviceIds, out List<int> planIds)
+        public List<SubscriptionType> GetAvailable(string serviceIds, out List<int> planIds, string productCode = "1")
         {
             string responseCode = null;
             List<int> serviceIdsList = serviceIds.ToIntegerList();
@@ -909,7 +909,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             List<SubscriptionType> plans = new List<SubscriptionType>();
             using (WSCEntities db = new WSCEntities())
             {
-                var availablePlans = GetAvailablePlans(serviceIds, out responseCode);
+                var availablePlans = GetAvailablePlans(serviceIds, out responseCode, productCode);
                 foreach (int planTypeID in serviceIdsList)
                 {
                     foreach (var item in availablePlans.AvailablePlans)
@@ -948,15 +948,17 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
         /// <param name="serviceTypes"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public AvailablePlansResponse GetAvailablePlans(string serviceIds, out string responseCode)
+        public AvailablePlansResponse GetAvailablePlans(string serviceIds, out string responseCode, string productCode = "1")
         {
             responseCode = "0";
             AvailablePlansResponse result = new AvailablePlansResponse();
             List<Core.ExternalProductAPIs.Country> countriesWithOperators = new List<Core.ExternalProductAPIs.Country>();
             List<PurchasablePlan> plans = new List<PurchasablePlan>();
             ResultCode resultCode = null;
-           
-            List<Service> availableServices = null;
+            int productCodeInt = 0;
+            _ = int.TryParse(productCode, out productCodeInt) ? productCodeInt : 1;
+
+            List <Service> availableServices = null;
 
             if (string.IsNullOrEmpty(serviceIds) 
                 || serviceIds.StartsWith(",") 
@@ -977,7 +979,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
                 using (POPlanServices client = new POPlanServices())
                 {
-                    countriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, 1, out resultCode);
+                    countriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_IN_ROM, productCodeInt, out resultCode);
                     availableServices = client.GetServices(new ServiceRequest { ServiceIds = serviceIdsList }, out resultCode);
                     responseCode = resultCode.ErrorCode;
 
