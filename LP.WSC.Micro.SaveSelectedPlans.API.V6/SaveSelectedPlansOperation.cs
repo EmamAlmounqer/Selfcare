@@ -321,8 +321,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     }
                 }
 
-                // Recalculate discount amount with restored original values
-                Response.TotalDiscountAmount = Response.TotalOriginalAmountVatIncluded - Response.TotalAmountVatIncluded;
+                decimal? promoDiscountAmount = Response.SavedPlans.Select(p => p.PromotionDiscountValue).Sum();
+                if (promoDiscountAmount != null && promoDiscountAmount > 0)
+                {
+                    Response.TotalPromotionDiscountAmount = promoDiscountAmount.Value;
+                }
 
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;

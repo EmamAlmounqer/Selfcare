@@ -642,6 +642,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 savedPlan.DiscountedPrice = (float)planprice.NetCost;
                                 savedPlan.DiscountPercentage = (float)planprice.DiscountPercent;
                                 savedPlan.DiscountValue = (float)planprice.DiscountAmount;
+                                savedPlan.PromotionDiscountValue = planprice.TotalPromotionDiscountAmount;
                                 savedPlan.OriginalPrice = (float)planprice.NetCost;
                                 savedPlan.OriginalPriceVATExc = planprice.NetCostVATExc;
                                 savedPlan.OriginalVAT = Math.Round(planprice.TotalCostVATExc * vatMultipler, 3);
@@ -713,7 +714,22 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                             }
                                             else if (p.FreePlan != null && !p.FreePlan.IsOptional)
                                             {
-                                                savedPlan.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+                                                string value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode;
+                                                if (socialChannels != null)
+                                                {
+                                                    string socialChannelsJson = "\"SocialChannels\":" + JsonConvert.SerializeObject(socialChannels);
+
+                                                    // Insert before the final closing brace of the JSON object
+                                                    int insertPos = value.LastIndexOf('}');
+                                                    if (insertPos > 0)
+                                                    {
+                                                        value = value.Insert(insertPos, "," + socialChannelsJson);
+                                                    }
+
+                                                    // We can reset socialChannels for the next promotion
+                                                    socialChannels = null;
+                                                }
+                                                savedPlan.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = value });
                                             }
                                         }
                                         else if (appliedOffers != null && appliedOffers.Count == 1)
