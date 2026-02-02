@@ -4179,7 +4179,7 @@ namespace LP.WSC.Micro.ExternalApis
                         servicepayment.Status = (int)status;
                         servicepayment.IsConfirmed = true;
                         servicepayment.IsServiceDelivered = true;
-
+                        db.SaveChanges();
                         if (servicepayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.TopUp)
                         {
                             NotificationEngine notification = new NotificationEngine();
@@ -4264,9 +4264,9 @@ namespace LP.WSC.Micro.ExternalApis
                         servicepayment.Status = (int)status;
                         servicepayment.IsConfirmed = true;
                         servicepayment.IsServiceDelivered = false;
+                        db.SaveChanges();
                     }
                     responseCode = ResponseCode.Success;
-                    db.SaveChanges();
                 }
                 else
                 {
