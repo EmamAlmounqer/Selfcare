@@ -1802,7 +1802,7 @@ namespace LP.WSC.Micro.ExternalApis
                             }
                         }
                         
-                        if (AuthPayment != null)
+                        if (AuthPayment != null && !number.IsMNP)
                         {
                             var isforFamily = false;
                             if (AuthPayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || AuthPayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)
@@ -1816,9 +1816,9 @@ namespace LP.WSC.Micro.ExternalApis
                             UpdateAuthorizeRequest.Subscribername = null;
                             UpdateAuthorizeRequest.UserIp = "10.10.10.10";
                             UpdateAuthorizeRequest.Channel = null;
-                            UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_Charge";
+                            UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING.ToString()+"_"+ Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION.ToString() + "_" + number.BookedNumber + "_Charge";
                             if (isforFamily)
-                                UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString() + "_" + number.BookedNumber + "_Charge";
+                                UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString() + Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION.ToString() + "_" + "_" + number.BookedNumber + "_Charge";
 
                             UpdateAuthorizeRequest.Ownertelno = null;
                             UpdateAuthorizeRequest.Ownertown = null;
@@ -1983,7 +1983,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 };
                                 db.ServicePayment.Add(servicePayment);
                                 db.SaveChanges();
-                                NobillCustomerDetails.ModifySubscription(AuthPayment.MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockchargeactivity);
+                                NobillCustomerDetails.ModifySubscription(number.BookedNumber, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockchargeactivity);
                                 //-------------------------------chargeAuthorizedAmount
                             }
                             NotificationEngine notification = new NotificationEngine();

@@ -224,7 +224,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 ChannelId = ChannelID,
                                 CreationDate = DateTime.Now,
                                 RegId = RegID,
-                               
+                                PAYID = paymentresponse.PAYID,
+                                OrderID = paymentresponse.OrderId,
+
 
                             };
                             db.ServicePayment.Add(obj);
@@ -347,7 +349,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 ChannelId = ChannelID,
                                 CreationDate = DateTime.Now,
                                 RegId = RegIdForMSISDN.RegId,
-
+                                PAYID = paymentresponse.PAYID,
+                                OrderID = paymentresponse.OrderId,
                             };
                             db.ServicePayment.Add(obj);
                             db.SaveChanges();
@@ -632,6 +635,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             ChannelId = ChannelID,
                             CreationDate = DateTime.Now,
                             RegId = RegID,
+                            PAYID = paymentresponse.PAYID,
+                            OrderID = paymentresponse.OrderId,
 
                         };
                         db.ServicePayment.Add(obj);
@@ -759,6 +764,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             ChannelId = ChannelID,
                             CreationDate = DateTime.Now,
                             RegId = RegIdForCreditCardHolder,
+                            PAYID = paymentresponse.PAYID,
+                            OrderID = paymentresponse.OrderId,
 
                         };
                         db.ServicePayment.Add(obj);
