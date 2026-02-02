@@ -69,7 +69,10 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
-        
+
+        [DataMember]
+        public string PackTag { get; set; }
+
     }
 
 

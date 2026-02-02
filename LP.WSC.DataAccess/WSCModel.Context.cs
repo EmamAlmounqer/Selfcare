@@ -290,6 +290,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ProductSellingTransaction> ProductSellingTransaction { get; set; }
         public virtual DbSet<RefundableTransactions> RefundableTransactions { get; set; }
         public virtual DbSet<RechargeUniqueTransactionNumber> RechargeUniqueTransactionNumber { get; set; }
+        public virtual DbSet<PopularPlans> PopularPlans { get; set; }
     
         public virtual int ConfirmPayment(Nullable<int> paymentTransactionId, ObjectParameter result)
         {

@@ -1867,6 +1867,16 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="ID" Type="int" Nullable="false" />
           <Property Name="Name" Type="varchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="PopularPlans">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductCode" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="BundleId" Type="int" Nullable="false" />
+          <Property Name="PlanCode" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="PackTag" Type="nvarchar" MaxLength="200" Nullable="false" />
+        </EntityType>
         <EntityType Name="PostPaidBillPayments">
           <Key>
             <PropertyRef Name="Id" />
@@ -5210,6 +5220,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <EntitySet Name="PlanFiltersConfiguration" EntityType="Self.PlanFiltersConfiguration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PlanTransactionHistory" EntityType="Self.PlanTransactionHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PlanType" EntityType="Self.PlanType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PopularPlans" EntityType="Self.PopularPlans" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PostPaidBillPayments" EntityType="Self.PostPaidBillPayments" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PostpaidPricePlans" EntityType="Self.PostpaidPricePlans" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Preference" EntityType="Self.Preference" Schema="dbo" store:Type="Tables" />
@@ -12184,6 +12195,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             <Parameter Name="EndID" Mode="In" Type="Int32" />
           </FunctionImport>
           <EntitySet Name="RechargeUniqueTransactionNumber" EntityType="WSCModel.RechargeUniqueTransactionNumber" />
+          <EntitySet Name="PopularPlans" EntityType="WSCModel.PopularPlans" />
         </EntityContainer>
         <ComplexType Name="sp_helpdiagramdefinition_Result">
           <Property Type="Int32" Name="version" Nullable="true" />
@@ -12204,6 +12216,16 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="ServicePaymentId" Type="Int64" Nullable="false" />
           <Property Name="RechargeTransactionNumber" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="DateTime" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="PopularPlans">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="BundleId" Type="Int32" Nullable="false" />
+          <Property Name="PlanCode" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="PackTag" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -15598,6 +15620,17 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
                 <ScalarProperty Name="DateTime" ColumnName="DateTime" />
                 <ScalarProperty Name="RechargeTransactionNumber" ColumnName="RechargeTransactionNumber" />
                 <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PopularPlans">
+            <EntityTypeMapping TypeName="WSCModel.PopularPlans">
+              <MappingFragment StoreEntitySet="PopularPlans">
+                <ScalarProperty Name="PackTag" ColumnName="PackTag" />
+                <ScalarProperty Name="PlanCode" ColumnName="PlanCode" />
+                <ScalarProperty Name="BundleId" ColumnName="BundleId" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
