@@ -66,24 +66,20 @@ namespace LP.WSC.Core.CASIntegration
                 {
                     var result = httpResponse.Content.ReadAsStringAsync().Result;
                     
-                    // Log raw CAS response before deserialization
-                    LP.WSC.Core.Logs.Logs.Information(
-                        $"CAS Activation Response - Raw JSON: {result}", 
-                        "CAS-Activation", 
-                        null);
-                    
                     response = JsonConvert.DeserializeObject<CasActivationResponse>(result);
                     
-                    // Log success/failure status after deserialization
+                    // Log success/failure status after deserialization (without sensitive data)
                     bool isSuccess = response.isSuccess ?? false;
                     string statusMessage = isSuccess ? "SUCCESS" : "FAILED";
                     string logMessage = $"CAS Activation Response - Status: {statusMessage}, " +
                         $"ResponseCode: {response.responseCode?.ToString() ?? "null"}, " +
-                        $"ResponseMessage: {response.responseMessage ?? "null"}, " +
-                        $"IMSI: {response.imsi ?? "null"}, " +
-                        $"SMDPUrl: {response.smdpUrl ?? "null"}";
+                        $"ResponseMessage: {response.responseMessage ?? "null"}";
                     
-                    LP.WSC.Core.Logs.Logs.Information(logMessage, "CAS-Activation", null);
+                    // Only log on failure to avoid logging sensitive data
+                    if (!isSuccess)
+                    {
+                        LP.WSC.Core.Logs.Logs.Information(logMessage, "CAS-Activation", null);
+                    }
                 }
                 else
                 {
@@ -238,21 +234,17 @@ namespace LP.WSC.Core.CASIntegration
                 {
                     var result = httpResponse.Content.ReadAsStringAsync().Result;
 
-                    // Log raw CAS response before deserialization
-                    LP.WSC.Core.Logs.Logs.Information(
-                        $"CAS RetrieveEsimQR Response - Raw JSON: {result}",
-                        "CAS-RetrieveEsimQR",
-                        null);
-
                     response = JsonConvert.DeserializeObject<RetrieveEsimQRResponse>(result);
 
-                    // Log success/failure status after deserialization
+                    // Log success/failure status after deserialization (without sensitive data)
                     string statusMessage = response.success ? "SUCCESS" : "FAILED";
-                    string logMessage = $"CAS RetrieveEsimQR Response - Status: {statusMessage}, " +
-                        $"MSISDN: {msisdn}, " +
-                        $"SMDB: {response.smdb ?? "null"}";
+                    string logMessage = $"CAS RetrieveEsimQR Response - Status: {statusMessage}";
 
-                    LP.WSC.Core.Logs.Logs.Information(logMessage, "CAS-RetrieveEsimQR", null);
+                    // Only log on failure to avoid logging sensitive data
+                    if (!response.success)
+                    {
+                        LP.WSC.Core.Logs.Logs.Information(logMessage, "CAS-RetrieveEsimQR", null);
+                    }
                 }
                 else
                 {

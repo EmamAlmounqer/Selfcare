@@ -18,6 +18,8 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
     [RoutePrefix("api/order")]
     public class TygoOrderController : ApiController
     {
+        
+
         #region Order API Endpoints
 
         /// <summary>
@@ -56,6 +58,9 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                             returnParam.Response.Code,
                             errorMessage
                         );
+                        // CheckEligibility requires additional returnData for error response
+                        //CheckEligibility couldn't use the generic HandleInvalidModelState<T> method and kept its own implementation 
+                        //it needs to add the returnData object that other endpoints don't require.
                         errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
                         return Content(HttpStatusCode.BadRequest, errorResponse);
                     }
@@ -171,6 +176,19 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             {
                 try
                 {
+                    // Not updated the model validation as it will impact the api contract shared with tygo
+                    // Note: Using manual validation for primitive [FromUri] parameters
+                    // as ModelState.IsValid doesn't work reliably with primitive URI parameters
+                    if (string.IsNullOrEmpty(virginOrderId))
+                    {
+                        returnParam.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
+                        var errorResponse = StandardApiResponse<GetOrderByIdStandardResponse>.Error(
+                            returnParam.Response.Code,
+                            "OrderId is required"
+                        );
+                        return Content(HttpStatusCode.BadRequest, errorResponse);
+                    }
+
                     using (TygoOrderOperation tygoOperation = new TygoOrderOperation())
                     {
                         returnParam = await tygoOperation.GetOrderById(virginOrderId);
@@ -243,6 +261,12 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             {
                 try
                 {
+                    // Validate model using data annotations
+                    if (!ModelState.IsValid)
+                    {
+                        return HandleInvalidModelState<PlaceOrderStandardResponse>(returnParam);
+                    }
+
                     using (TygoOrderOperation tygoOperation = new TygoOrderOperation())
                     {
                         returnParam = tygoOperation.PlaceOrder(request);
@@ -318,6 +342,12 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             {
                 try
                 {
+                    // Validate model using data annotations
+                    if (!ModelState.IsValid)
+                    {
+                        return HandleInvalidModelState<VerifyOtpStandardResponse>(returnParam);
+                    }
+
                     using (TygoOrderOperation tygoOperation = new TygoOrderOperation())
                     {
                         returnParam = tygoOperation.VerifyOrderOtp(request);
@@ -382,6 +412,12 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             {
                 try
                 {
+                    // Validate model using data annotations
+                    if (!ModelState.IsValid)
+                    {
+                        return HandleInvalidModelState<ResendOtpStandardResponse>(returnParam);
+                    }
+
                     using (TygoOrderOperation tygoOperation = new TygoOrderOperation())
                     {
                         returnParam = tygoOperation.ResendOrderOtp(request);
@@ -450,6 +486,12 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             {
                 try
                 {
+                    // Validate model using data annotations
+                    if (!ModelState.IsValid)
+                    {
+                        return HandleInvalidModelState<ConfirmPaymentStandardResponse>(returnParam);
+                    }
+
                     using (TygoOrderOperation tygoOperation = new TygoOrderOperation())
                     {
                         returnParam = tygoOperation.ConfirmOrderPayment(request);
@@ -558,6 +600,33 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     return Content(HttpStatusCode.OK, errorResponse);
                 }
             }
+        }
+
+        #endregion
+
+        #region Helper Methods
+
+        /// <summary>
+        /// Handles invalid model state validation by extracting error messages and returning standardized error response
+        /// </summary>
+        /// <typeparam name="T">The response type for the standard API response</typeparam>
+        /// <param name="returnParam">Return parameter object containing response information</param>
+        /// <returns>BadRequest response with validation error details</returns>
+        private IHttpActionResult HandleInvalidModelState<T>(ReturnResponse returnParam)
+        {
+            var firstError = ModelState.Values
+                .SelectMany(v => v.Errors)
+                .Select(e => e.ErrorMessage)
+                .FirstOrDefault();
+
+            string errorMessage = firstError ?? "Validation error occurred";
+
+            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+            var errorResponse = StandardApiResponse<T>.Error(
+                returnParam.Response.Code,
+                errorMessage
+            );
+            return Content(HttpStatusCode.BadRequest, errorResponse);
         }
 
         #endregion

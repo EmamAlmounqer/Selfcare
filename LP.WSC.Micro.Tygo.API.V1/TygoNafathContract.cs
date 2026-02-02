@@ -1,5 +1,6 @@
-﻿using LP.WSC.Core.General;
+using LP.WSC.Core.General;
 using System;
+using System.ComponentModel.DataAnnotations;
 using System.Runtime.Serialization;
 
 namespace LP.WSC.Micro.DataContact.Tygo.V1
@@ -10,9 +11,11 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class NafathLoginRequest
     {
         [DataMember]
+        [Required(ErrorMessage = "nationality_id_number is required")]
         public string nationality_id_number { set; get; }
 
         [DataMember]
+        [Required(ErrorMessage = "service is required")]
         public string service { set; get; }
     }
 

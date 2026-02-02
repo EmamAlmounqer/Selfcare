@@ -41,9 +41,9 @@ namespace LP.WSC.Micro.Tygo.API.V1
             {
                 try
                 {
-                    // Find Registration record using deviceId
+                    // Find Registration record using deviceId. Allow recurring customer to proceed as well if active
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.DeviceId == deviceId &&
-                        x.AccountStatus == (int)DataContracts.StatusCode.RegisteredInWSC && x.IsActive);
+                        (x.AccountStatus == (int)DataContracts.StatusCode.RegisteredInWSC || x.IsActive));
 
                     if (UserRegistration == null)
                     {
@@ -325,6 +325,19 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
                             response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                             response.Response.ErrorMessage = "Only eSIM is allowed (SimType = 2)";
+                            return response;
+                        }
+
+                        // 1.6. Validate customer eligibility - only eligible customers can place orders
+                        if (request.Nationality.Eligible != true)
+                        {
+                            string errorDetails = $"PlaceOrder validation failed - Customer is not eligible: " +
+                                $"NationalityId={request.Nationality.CountryId}, " +
+                                $"IdType={request.Nationality.IdType}, " +
+                                $"Eligible={request.Nationality.Eligible}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response.ErrorMessage = "Customer is not eligible to place an order";
                             return response;
                         }
 
@@ -816,8 +829,50 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
                             return response;
                         }
+                        // 2. Find order by ReferenceNo stored in OtpReferenceNo field
+                        // Note: OtpReferenceNo field needs to be added to TygoOrders table via database migration
+                        var tygoOrder = db.TygoOrders.Where(x => x.OtpReferenceNo == request.OtpId)
+                            .FirstOrDefault();
 
-                        // 2. Validate OTP using CAS ValidateOTP
+                        if (tygoOrder == null)
+                        {
+                            string errorDetails = $"No matching order found for ReferenceNo: " +
+                                $"OtpId={request?.OtpId}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.Invalidorderid].Result;
+                            response.Message = "Order not found for the provided OTP reference";
+                            return response;
+                        }
+
+                        // 3. Check if reservation has expired
+                        // Expired reservations cannot verify OTP against the order
+                        // This prevents customers from proceeding with expired bookings
+                        if (tygoOrder.ExpiresAt < DateTime.Now)
+                        {
+                            string errorDetails = $"Cannot verify OTP. Reservation has expired. " +
+                                        $"OtpId={request?.OtpId}, " +
+                                        $"VirginOrderId={tygoOrder.VirginOrderId}, " +
+                                        $"ExpiresAt={tygoOrder.ExpiresAt}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Message = "Cannot verify OTP. Reservation has expired.";
+                            return response;
+                        }
+
+                        //4. Check if OTP was already verified
+                        // Prevent resend after verification to maintain security and prevent unnecessary OTP generation
+                        if (tygoOrder.IsOtpVerified == true)
+                        {
+                            string errorDetails = $"Cannot resend OTP. OTP has already been verified. " +
+                                        $"VirginOrderId={tygoOrder.VirginOrderId}, " +
+                                        $"IsOtpVerified={tygoOrder.IsOtpVerified}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.InvalidOperationType].Result;
+                            response.Response.ErrorMessage = "OTP has already been verified. Cannot resend.";  // Changed from response.Message
+                            return response;
+                        }
+
+                        // 5. If all steps have passed call CAS, Validate OTP using CAS ValidateOTP
                         bool isValid = false;
                         try
                         {
@@ -854,20 +909,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
-                        // 3. Find order by ReferenceNo stored in OtpReferenceNo field
-                        // Note: OtpReferenceNo field needs to be added to TygoOrders table via database migration
-                        var tygoOrder = db.TygoOrders.Where(x => x.OtpReferenceNo == request.OtpId)
-                            .FirstOrDefault();
-
-                        if (tygoOrder == null)
-                        {
-                            string errorDetails = $"No matching order found for ReferenceNo: " +
-                                $"OtpId={request?.OtpId}";
-                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
-                            response.Response = (new ValidationMsg())[ResponseCode.Invalidorderid].Result;
-                            response.Message = "Order not found for the provided OTP reference";
-                            return response;
-                        }
+                        
 
                         // 4. Update IsOtpVerified based on CAS validation result
                         tygoOrder.IsOtpVerified = isValid;
@@ -949,6 +991,31 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                         $"request.VirginOrderId={request?.VirginOrderId != null}, ";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidOperationType].Result;
+                            return response;
+                        }
+
+                        //3.5. Check if order expiry date has passed
+                        if (order.ExpiresAt < DateTime.Now)
+                        {
+                            string errorDetails = $"Cannot resend OTP. Order has expired. " +
+                                        $"VirginOrderId={request?.VirginOrderId}, " +
+                                        $"ExpiresAt={order.ExpiresAt}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response.ErrorMessage = "Cannot resend OTP. Booking has expired.";
+                            return response;
+                        }
+
+                        //3.6. Check if OTP was already verified
+                        // Prevent resend after verification to maintain security and prevent unnecessary OTP generation
+                        if (order.IsOtpVerified == true)
+                        {
+                            string errorDetails = $"Cannot resend OTP. OTP has already been verified. " +
+                                        $"VirginOrderId={request?.VirginOrderId}, " +
+                                        $"IsOtpVerified={order.IsOtpVerified}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.InvalidOperationType].Result;
+                            response.Message = "OTP has already been verified. Cannot resend.";
                             return response;
                         }
 
@@ -1105,17 +1172,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
-                        // 2. Validate payment amount is positive
-                        if (request.Amount <= 0)
-                        {
-                            string errorDetails = $"ConfirmOrderPayment validation failed - Invalid payment amount: {request.Amount}";
-                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ConfirmOrderPayment", null);
-                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                            response.Response.ErrorMessage = "Payment amount must be greater than zero.";
-                            return response;
-                        }
-
-                        // 3. Find TygoOrders record by VirginOrderId
+                        // 2. Find TygoOrders record by VirginOrderId
                         var tygoOrder = db.TygoOrders
                             .FirstOrDefault(x => x.VirginOrderId == request.VirginOrderId);
 
@@ -1147,7 +1204,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
-                        // 5. Validate OTP has been verified
+                        // 5. Validate OTP has been verified (check before amount validation)
                         if (!tygoOrder.IsOtpVerified.HasValue || !tygoOrder.IsOtpVerified.Value)
                         {
                             string errorDetails = $"ConfirmOrderPayment - OTP not verified: " +
@@ -1159,7 +1216,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
-                        // 6. Check for duplicate payment confirmation
+                        // 7. Check for duplicate payment confirmation
                         if (tygoOrder.ServicePaymentID.HasValue)
                         {
                             string errorDetails = $"ConfirmOrderPayment - Duplicate payment confirmation attempt: " +
@@ -1171,7 +1228,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
-                        // 7. Verify payment amount matches order total (with tolerance for decimal comparison)
+                        // 8. Verify payment amount matches order total (with tolerance for decimal comparison)
                         if (tygoOrder.TotalAmount.HasValue)
                         {
                             decimal amountDifference = Math.Abs(tygoOrder.TotalAmount.Value - request.Amount);
@@ -1189,7 +1246,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             }
                         }
 
-                        // 8. Get MSISDN from Booked_Numbers
+                        // 9. Get MSISDN from Booked_Numbers
                         if (tygoOrder.Booked_Numbers == null)
                         {
                             db.Entry(tygoOrder).Reference(x => x.Booked_Numbers).Load();
@@ -1218,7 +1275,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
-                        // 9. Create ServicePayment record
+                        // 10. Create ServicePayment record
                         ServicePayment servicePayment = new ServicePayment
                         {
                             MSISDN = msisdn,
@@ -1253,6 +1310,50 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         if (request.PaymentStatus)
                         {
                             tygoOrder.OrderStatus = OrderStatus.PaymentConfirmed;
+                            
+                            // 10.5. Extend reservation period after successful payment confirmation
+                            try
+                            {
+                                string extendReservationType = GetTygoConfiguration("ReservationPeriodAfterPayment", db);
+                                
+                                if (!string.IsNullOrEmpty(extendReservationType))
+                                {
+                                    DateTime extendedExpiryDate = CalculateReservationExpiry(extendReservationType);
+                                    
+                                    // Update BookingExpiryDate in Booked_Numbers
+                                    if (tygoOrder.Booked_Numbers != null)
+                                    {
+                                        tygoOrder.Booked_Numbers.BookingExpiryDate = extendedExpiryDate;
+                                    }
+                                    
+                                    // Update ExpiresAt in TygoOrders
+                                    tygoOrder.ExpiresAt = extendedExpiryDate;
+                                    
+                                    // Log successful extension
+                                    LP.WSC.Core.Logs.Logs.Information(
+                                        $"Reservation extended after payment confirmation: " +
+                                        $"VirginOrderId={request.VirginOrderId}, " +
+                                        $"ExtendedExpiryDate={extendedExpiryDate}, " +
+                                        $"ReservationPeriod={extendReservationType}",
+                                        "ConfirmOrderPayment",
+                                        null);
+                                }
+                                else
+                                {
+                                    // Log warning if configuration is missing but continue
+                                    LP.WSC.Core.Logs.Logs.Information(
+                                        $"ReservationPeriodAfterPayment configuration not found. Reservation not extended after payment.",
+                                        "ConfirmOrderPayment",
+                                        null);
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                // Log error but continue - payment confirmation should not fail if extension fails
+                                LP.WSC.Core.Logs.Logs.Error(
+                                    new Exception($"Failed to extend reservation after payment confirmation: {ex.Message}", ex),
+                                    $"VirginOrderId={request?.VirginOrderId}");
+                            }
                         }
                         else
                         {

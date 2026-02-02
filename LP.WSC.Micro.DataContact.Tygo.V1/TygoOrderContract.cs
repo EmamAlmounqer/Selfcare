@@ -28,6 +28,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
         public string IDNumber { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "ID Type is required")]
         public string IDType { get; set; }
         
         [DataMember]
@@ -51,7 +52,8 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     [DataContract]
     public class GetOrderByIdRequest
     {
-        [DataMember(IsRequired = true)]
+        [DataMember]
+        [Required(ErrorMessage = "OrderId is required")]
         public string OrderId { get; set; }
     }
 
@@ -75,18 +77,22 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class PlaceOrderRequest
     {
         [DataMember]
+        [Required(ErrorMessage = "Nationality is required")]
         public TygoNationality Nationality { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "Number is required")]
         public TygoNumber Number { get; set; }
         
         [DataMember]
         public TygoCustomer Customer { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "SimType is required")]
         public int SimType { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "PlanId is required")]
         public string PlanId { get; set; }
         
         [DataMember]
@@ -98,15 +104,19 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class TygoNationality
     {
         [DataMember]
+        [Required(ErrorMessage = "Id is required")]
         public string Id { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "IdType is required")]
         public string IdType { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "Eligible is required")]
         public bool Eligible { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "CountryId is required")]
         public int CountryId { get; set; }
     }
     //Please update based on individual usage
@@ -115,9 +125,11 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class TygoNumber
     {
         [DataMember]
+        [Required(ErrorMessage = "ReservationId is required")]
         public string ReservationId { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "Identifier is required")]
         public string Identifier { get; set; }
 
         [DataMember]
@@ -141,9 +153,11 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class TygoCustomer
     {
         [DataMember]
+        [Required(ErrorMessage = "Email is required")]
         public string Email { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "Contact Number is required to send OTP")]
         public string ContactNumber { get; set; }
         
         [DataMember]
@@ -219,9 +233,11 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class VerifyOrderOtpRequest  
     {
         [DataMember]
+        [Required(ErrorMessage = "OtpId is required")]
         public string OtpId { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "Code is required")]
         public string Code { get; set; }
         
         [DataMember]
@@ -245,6 +261,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class ResendOrderOtpRequest
     {
         [DataMember]
+        [Required(ErrorMessage = "ProviderOrderId is required")]
         public string VirginOrderId { get; set; }
     }
     //Please update based on individual usage
@@ -268,27 +285,33 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class ConfirmOrderPaymentRequest
     {
         [DataMember]
+        [Required(ErrorMessage = "ProviderOrderId is required")]
         public string VirginOrderId { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "Amount is required")]
         public decimal Amount { get; set; }
         
         [DataMember]
         public string VirginCheckoutId { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "TygoCheckoutId is required")]
         public string TygoCheckoutId { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "TygoTransactionId is required")]
         public string TygoTransactionId { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "PaymentStatus is required")]
         public bool PaymentStatus { get; set; }
         
         [DataMember]
         public DateTime Date { get; set; }
         
         [DataMember]
+        [Required(ErrorMessage = "TygoOrderId is required")]
         public string TygoOrderId { get; set; }
         
         [DataMember]
@@ -611,15 +634,18 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class CheckoutActivationRequest
     {
         [DataMember]
+        [Required(ErrorMessage = "IAMToken is required")]
         public string IAMToken { get; set; }
 
         [DataMember]
         public string iccid { get; set; }
 
         [DataMember]
+        [Required(ErrorMessage = "tygoOrderID is required")]
         public string tygoOrderID { get; set; }
 
         [DataMember]
+        [Required(ErrorMessage = "ProviderOrderId is required")]
         public string VirginOrderID { get; set; }
     }
 

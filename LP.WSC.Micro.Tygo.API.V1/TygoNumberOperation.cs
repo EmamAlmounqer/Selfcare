@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core;
+using LP.WSC.Core;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
@@ -159,6 +159,12 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 response.Response = (new ValidationMsg())[ResponseCode.YouCanNotCancelYourOwnNumber].Result;
                 response.IsSuccess = false;
                 response.Message = "Cannot cancel your own number";
+            }
+            else if (result == 4)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                response.IsSuccess = false;
+                response.Message = "Cannot unreserve number. Order is in a state that prevents unreservation.";
             }
             else
             {

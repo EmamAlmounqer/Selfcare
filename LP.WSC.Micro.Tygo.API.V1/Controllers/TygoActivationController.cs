@@ -1,4 +1,4 @@
-﻿using LP.Core.Utilities.CheckEligibility;
+using LP.Core.Utilities.CheckEligibility;
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContact.Tygo.V1;
 using System;
@@ -22,14 +22,21 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
     [RoutePrefix("api/Activation")]
     public class TygoActivationController : ApiController
     {
+        
 
         [HttpPost]
         [Route("NafathLogin")]
         public IHttpActionResult NafathLogin([FromBody] NafathLoginRequest request)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "nationality_id_number", request.nationality_id_number }, { "service", request.service } };
+            var param = new Dictionary<string, object> { { "nationality_id_number", request?.nationality_id_number }, { "service", request?.service } };
             NafathLoginResponse returnParam = new NafathLoginResponse();
+
+            // Validate model using data annotations
+            if (!ModelState.IsValid)
+            {
+                return HandleInvalidModelState<NafathLoginStandardResponse>(returnParam);
+            }
 
             var iqamaOrSaudi = IdentifyIqamaOrSaudiId.IdentifyIdTypeFromIdNumber(request.nationality_id_number, "U"); //"U" means unknown, so user is neither Saudi national snor Iqama holder
 
@@ -114,6 +121,12 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             {
                 try
                 {
+                    // Validate model using data annotations
+                    if (!ModelState.IsValid)
+                    {
+                        return HandleInvalidModelState<CheckoutActivationStandardResponse>(returnParam);
+                    }
+
                     using (TygoOrderOperation operation = new TygoOrderOperation())
                     {
                         returnParam = operation.CheckoutActivation(request);
@@ -159,5 +172,31 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 }
             }
         }
+        #region Helper Methods
+
+        /// <summary>
+        /// Handles invalid model state validation by extracting error messages and returning standardized error response
+        /// </summary>
+        /// <typeparam name="T">The response type for the standard API response</typeparam>
+        /// <param name="returnParam">Return parameter object containing response information</param>
+        /// <returns>BadRequest response with validation error details</returns>
+        private IHttpActionResult HandleInvalidModelState<T>(ReturnResponse returnParam)
+        {
+            var firstError = ModelState.Values
+                .SelectMany(v => v.Errors)
+                .Select(e => e.ErrorMessage)
+                .FirstOrDefault();
+
+            string errorMessage = firstError ?? "Validation error occurred";
+
+            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+            var errorResponse = StandardApiResponse<T>.Error(
+                returnParam.Response.Code,
+                errorMessage
+            );
+            return Content(HttpStatusCode.BadRequest, errorResponse);
+        }
+
+        #endregion
     }
 }

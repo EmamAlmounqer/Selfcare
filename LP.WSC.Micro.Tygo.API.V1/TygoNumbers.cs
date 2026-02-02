@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
@@ -336,6 +336,22 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 int responseCode = -1;
                 foreach (var number in bookedNumbers)
                 {
+                    // Check if there's a TygoOrder linked to this specific booking
+                    var linkedOrder = db.TygoOrders.FirstOrDefault(x => x.BookedNumberID == number.ID);
+                    
+                    if (linkedOrder != null)
+                    {
+                        // Block unreserve if order is in a state that prevents it
+                        if (linkedOrder.OrderStatus == OrderStatus.PaymentConfirmed ||
+                            linkedOrder.OrderStatus == OrderStatus.Activated ||
+                            linkedOrder.OrderStatus == OrderStatus.Cancelled)
+                        {
+                            // Return error on first invalid booking
+                            result = 4; // New result code for "Cannot unreserve - order in invalid state"
+                            return false;
+                        }
+                    }
+                    
                     // Unreserve each matching booking (should typically be one, but handle multiple for safety)
                     responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
                     if (responseCode == 0)
