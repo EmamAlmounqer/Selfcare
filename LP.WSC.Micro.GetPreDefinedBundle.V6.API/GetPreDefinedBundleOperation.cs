@@ -643,11 +643,18 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                                 {
                                     if (p.PromotionDTO.Value != null)
                                     {
-                                        PromotionDtoValue dto = JsonConvert.DeserializeObject<PromotionDtoValue>(p.PromotionDTO.Value);
-                                        if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()) && service.Code.ToLower().StartsWith("baqah"))
+                                        try
                                         {
-                                            dto.SocialChannels = GetSocialChannelsForBaqah();
-                                            p.PromotionDTO.Value = JsonConvert.SerializeObject(dto);
+                                            PromotionDtoValue dto = JsonConvert.DeserializeObject<PromotionDtoValue>(p.PromotionDTO.Value);
+                                            if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()) && service.Code.ToLower().StartsWith("baqah"))
+                                            {
+                                                dto.SocialChannels = GetSocialChannelsForBaqah();
+                                                p.PromotionDTO.Value = JsonConvert.SerializeObject(dto);
+                                            }
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            Core.Logs.Logs.Error(ex, ex.Message);
                                         }
                                     }
                                     Promotion.Add(new PackagePromotion()
