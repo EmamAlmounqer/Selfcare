@@ -643,10 +643,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 savedPlan.DiscountPercentage = (float)planprice.DiscountPercent;
                                 savedPlan.DiscountValue = (float)planprice.DiscountAmount;
                                 savedPlan.PromotionDiscountValue = planprice.TotalPromotionDiscountAmount;
-                                savedPlan.OriginalPrice = (float)planprice.NetCost;
-                                savedPlan.OriginalPriceVATExc = planprice.NetCostVATExc;
+                                savedPlan.OriginalPrice = (float)planprice.TotalCost - (float)planprice.DiscountAmount;
+                                savedPlan.OriginalPriceVATExc = Math.Round(planprice.TotalCostVATExc - planprice.DiscountAmount, 3);
                                 savedPlan.OriginalVAT = Math.Round(planprice.TotalCostVATExc * vatMultipler, 3);
-                                savedPlan.OriginalPriceVATInc = Math.Round(planprice.NetCostVATExc + (vatMultipler * planprice.NetCostVATExc), 3);
+                                savedPlan.OriginalPriceVATInc = Math.Round(savedPlan.OriginalPriceVATExc + (vatMultipler * savedPlan.OriginalPriceVATExc), 3);
                                 savedPlan.VATPercentage = planprice.VATPercentage;
                                 savedPlan.DiscountedPriceVATExc = planprice.NetCostVATExc;
                                 savedPlan.DiscountedVAT = Math.Round(planprice.NetCostVATExc * vatMultipler, 3);
@@ -738,7 +738,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                         {
                                             var promotionId = appliedOffers.FirstOrDefault().PromotionId;
                                             var PromoDetails = db.OffersDetail.FirstOrDefault(x => x.PromotionId == promotionId);
-                                            if (p.FreePlan != null && p.FreePlan.IsOptional && (string.IsNullOrEmpty(PromoDetails.PluginCode) || PromoDetails.PluginCode.Contains(p.PluginCode) || p.PluginCode == null) && PromoDetails.PromotionId == p.PromotionId)
+                                            if (PromoDetails != null && (p.FreePlan != null && p.FreePlan.IsOptional && (string.IsNullOrEmpty(PromoDetails.PluginCode) || PromoDetails.PluginCode.Contains(p.PluginCode) || p.PluginCode == null) && PromoDetails.PromotionId == p.PromotionId))
                                             {
                                                 //if(!userSelectedPlan.PromotionIDs.Contains(p.PromotionId + "_" + p.PluginCode))
                                                 //{
