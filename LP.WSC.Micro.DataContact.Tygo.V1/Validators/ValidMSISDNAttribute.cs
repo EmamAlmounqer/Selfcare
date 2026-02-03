@@ -11,7 +11,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1.Validators
     [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter)]
     public class ValidMSISDNAttribute : ValidationAttribute
     {
-        public int MinLength { get; set; } = 10; // Minimum digits for phone number
+        public int MinLength { get; set; } = 9; // Minimum digits for local phone number (will be normalized with country code)
         public int MaxLength { get; set; } = 15; // Maximum digits for international numbers
 
         public override bool IsValid(object value)

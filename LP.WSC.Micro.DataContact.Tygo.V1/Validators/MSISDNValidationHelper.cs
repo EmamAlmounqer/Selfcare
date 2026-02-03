@@ -9,14 +9,14 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1.Validators
     /// </summary>
     public static class MSISDNValidationHelper
     {
-        private const int DefaultMinLength = 10;
+        private const int DefaultMinLength = 9; // Allow 9-digit local numbers (will be normalized with country code)
         private const int DefaultMaxLength = 15;
 
         /// <summary>
         /// Validates MSISDN format - must contain only digits without spaces or formatting characters
         /// </summary>
         /// <param name="msisdn">The MSISDN to validate</param>
-        /// <param name="minLength">Minimum length (default: 10)</param>
+        /// <param name="minLength">Minimum length (default: 9)</param>
         /// <param name="maxLength">Maximum length (default: 15)</param>
         /// <param name="errorMessage">Output parameter containing error message if validation fails</param>
         /// <returns>True if valid, false otherwise</returns>

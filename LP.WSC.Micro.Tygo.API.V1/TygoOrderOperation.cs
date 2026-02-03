@@ -451,8 +451,19 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         }
 
                         // 1.7. Validate customer eligibility from database (defense in depth)
-                        if (registration != null && registration.CustomerEligibililty != null)
+                        if (registration != null)
                         {
+                            // Check if eligibility record exists
+                            if (registration.CustomerEligibililty == null)
+                            {
+                                string errorDetails = $"PlaceOrder validation failed - Customer eligibility not checked. Please call CheckEligibility first";
+                                LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
+                                response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                                response.Response.ErrorMessage = "Customer eligibility check required. Please call CheckEligibility first.";
+                                return response;
+                            }
+                            
+                            // Check if customer is eligible
                             if (registration.CustomerEligibililty.IsEligibile != true)
                             {
                                 string errorDetails = $"PlaceOrder validation failed - Customer eligibility check failed. Please call customer eligibility again: " +
@@ -1281,7 +1292,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                     $"Difference={amountDifference}";
                                 LP.WSC.Core.Logs.Logs.Information(errorDetails, "ConfirmOrderPayment", null);
                                 response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                                response.Response.ErrorMessage = $"Payment amount ({request.Amount}) does not match order total ({tygoOrder.TotalAmount.Value}).";
+                                response.Response.ErrorMessage = $"Payment amount ({request.Amount}) does not match order total.";
                                 return response;
                             }
                         }
