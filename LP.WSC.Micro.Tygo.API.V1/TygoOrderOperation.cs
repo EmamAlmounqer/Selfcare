@@ -152,7 +152,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
         #region GetOrderById
 
-        public async Task<GetOrderByIdResponse> GetOrderById(string virginOrderId)
+        public async Task<GetOrderByIdResponse> GetOrderById(string virginOrderId, string deviceId)
         {
             GetOrderByIdResponse response = new GetOrderByIdResponse();
 
@@ -165,10 +165,28 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 return response;
             }
 
+            // Validate device-id and find Registration
+            if (string.IsNullOrEmpty(deviceId))
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
+                return response;
+            }
+
             using (WSCEntities db = new WSCEntities())
             {
                 try
                 {
+                    // Find Registration by device-id
+                    Registration requestingRegistration = db.Registration.FirstOrDefault(x => 
+                        x.DeviceId == deviceId && 
+                        (x.AccountStatus == (int)DataContracts.StatusCode.RegisteredInWSC || x.IsActive));
+
+                    if (requestingRegistration == null)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.DeviceIdNotRegistered].Result;
+                        return response;
+                    }
+
                     var order = await db.TygoOrders
                         .Include(x=>x.ESimDetails)
                         .Include(x=>x.Booked_Numbers)
@@ -181,6 +199,14 @@ namespace LP.WSC.Micro.Tygo.API.V1
                            $"VirginOrderId= {virginOrderId != null}";
                         Core.Logs.Logs.Information(errorDetails, null);
                         response.Response = (new ValidationMsg())[ResponseCode.OrderNotFound].Result;
+                        return response;
+                    }
+
+                    // Validate order ownership - device-id must belong to the Registration that created the order
+                    if (order.RegID != requestingRegistration.ID)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.AccessDenied].Result;
+                        response.Response.ErrorMessage = "You do not have permission to access this order";
                         return response;
                     }
                     
@@ -422,6 +448,20 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
                             response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                             return response;
+                        }
+
+                        // 1.7. Validate customer eligibility from database (defense in depth)
+                        if (registration != null && registration.CustomerEligibililty != null)
+                        {
+                            if (registration.CustomerEligibililty.IsEligibile != true)
+                            {
+                                string errorDetails = $"PlaceOrder validation failed - Customer eligibility check failed. Please call customer eligibility again: " +
+                                    $"IsEligibile={registration.CustomerEligibililty.IsEligibile}";
+                                LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
+                                response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                                response.Response.ErrorMessage = "Customer eligibility check failed. Please call CheckEligibility first.";
+                                return response;
+                            }
                         }
 
                         // 6. Handle recurring customer: Link to existing Registration if email exists

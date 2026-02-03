@@ -130,6 +130,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
         
         [DataMember]
         [Required(ErrorMessage = "Identifier is required")]
+        [ValidMSISDN(ErrorMessage = "Identifier must be a valid phone number format")]
         public string Identifier { get; set; }
 
         [DataMember]
@@ -154,10 +155,13 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     {
         [DataMember]
         [Required(ErrorMessage = "Email is required")]
+        [ValidEmailAddress(ErrorMessage = "Email must be a valid email address format")]
+        [StringLength(254, ErrorMessage = "Email cannot exceed 254 characters")]
         public string Email { get; set; }
         
         [DataMember]
         [Required(ErrorMessage = "Contact Number is required to send OTP")]
+        [ValidMSISDN(ErrorMessage = "Contact Number must be a valid phone number format")]
         public string ContactNumber { get; set; }
         
         [DataMember]

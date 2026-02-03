@@ -189,9 +189,26 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                         return Content(HttpStatusCode.BadRequest, errorResponse);
                     }
 
+                    // Extract Device-id from headers
+                    string deviceId = string.Empty;
+                    if (Request.Headers.TryGetValues("Device-id", out var device))
+                    {
+                        deviceId = device.FirstOrDefault();
+                    }
+
+                    if (string.IsNullOrEmpty(deviceId))
+                    {
+                        returnParam.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
+                        var errorResponse = StandardApiResponse<GetOrderByIdStandardResponse>.Error(
+                            returnParam.Response.Code,
+                            "Device-id header is required"
+                        );
+                        return Content(HttpStatusCode.Unauthorized, errorResponse);
+                    }
+
                     using (TygoOrderOperation tygoOperation = new TygoOrderOperation())
                     {
-                        returnParam = await tygoOperation.GetOrderById(virginOrderId);
+                        returnParam = await tygoOperation.GetOrderById(virginOrderId, deviceId);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Tygo.GetOrderById");
                     }

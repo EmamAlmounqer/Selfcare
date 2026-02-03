@@ -5,11 +5,13 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.Tygo.V1;
+using LP.WSC.Micro.DataContact.Tygo.V1.Validators;
 using LP.WSC.NobillCommunicator;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 
 namespace LP.WSC.Micro.Tygo.API.V1
@@ -41,11 +43,28 @@ namespace LP.WSC.Micro.Tygo.API.V1
         public ReserveNumberResponse ReserveNumber(string MSISDN)
         {
             ReserveNumberResponse response = new ReserveNumberResponse();
+            
+            // Validate MSISDN format using reusable validation helper
+            // This prevents injection of special characters or non-numeric values
+            string errorMessage;
+            if (!MSISDNValidationHelper.IsValidMSISDN(MSISDN, out errorMessage))
+            {
+                if (string.IsNullOrEmpty(MSISDN))
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
+                }
+                else
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+                }
+                return response;
+            }
+
             TygoNumbers numberBookingObj = new TygoNumbers();
             TygoRegistrationOperation tygoRegistration = new TygoRegistrationOperation();
             int result = 0;
             string bookingCode = string.Empty;
-            MSISDN = MSISDN.Replace(" ", "");
+            // MSISDN is already validated and contains only digits, no need to clean
             string _bookingCode = string.Empty;
             string ReservationDate = string.Empty;
             bool initialreservation = false;
@@ -133,11 +152,31 @@ namespace LP.WSC.Micro.Tygo.API.V1
         public booleanResult UnReserveNumber(string MSISDN)
         {
             booleanResult response = new booleanResult();
+            
+            // Validate MSISDN format using reusable validation helper
+            string errorMessage;
+            if (!MSISDNValidationHelper.IsValidMSISDN(MSISDN, out errorMessage))
+            {
+                if (string.IsNullOrEmpty(MSISDN))
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
+                    response.IsSuccess = false;
+                    response.Message = "MSISDN is required";
+                }
+                else
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+                    response.IsSuccess = false;
+                    response.Message = errorMessage ?? "MSISDN must contain only digits without spaces or formatting characters";
+                }
+                return response;
+            }
+
             TygoNumbers tygoNumbers = new TygoNumbers();
             string bookingCode = string.Empty;
             int result = 0;
             string deviceId = HttpClientContext.Get("device-Id");
-            MSISDN = MSISDN.Replace(" ", "");
+            // MSISDN is already validated and contains only digits, no need to clean
             bool unReserveResult = tygoNumbers.UnReserveNumber(MSISDN, deviceId, out result);
             
             response.MSISDN = MSISDN; // Always include MSISDN in response
@@ -180,11 +219,31 @@ namespace LP.WSC.Micro.Tygo.API.V1
         public booleanResult ExtendNumberReservation(string MSISDN)
         {
             booleanResult response = new booleanResult();
+            
+            // Validate MSISDN format using reusable validation helper
+            string errorMessage;
+            if (!MSISDNValidationHelper.IsValidMSISDN(MSISDN, out errorMessage))
+            {
+                if (string.IsNullOrEmpty(MSISDN))
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
+                    response.IsSuccess = false;
+                    response.Message = "MSISDN is required";
+                }
+                else
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+                    response.IsSuccess = false;
+                    response.Message = errorMessage ?? "MSISDN must contain only digits without spaces or formatting characters";
+                }
+                return response;
+            }
+
             TygoNumbers tygoNumbers = new TygoNumbers();
             string bookingCode = string.Empty;
             string deviceId = HttpClientContext.Get("device-Id");
             int result = 0;
-            MSISDN = MSISDN.Replace(" ", "");
+            // MSISDN is already validated and contains only digits, no need to clean
             bool extentResult = tygoNumbers.ExtendNumberReservation(MSISDN, deviceId, out result);
             if (extentResult && result == 0)
             {

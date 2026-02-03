@@ -1,6 +1,7 @@
-﻿using LP.WSC.Core.General;
+using LP.WSC.Core.General;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.Tygo.V1;
+using LP.WSC.Micro.DataContact.Tygo.V1.Validators;
 using LP.WSC.Micro.DataContact.Tygo.Plans.V1;
 using System;
 using System.Collections.Generic;
@@ -114,7 +115,6 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
         [Route("Numbers/ReserveNumber")]
         public IHttpActionResult ReserveNumber(string MSISDN)
         {
-           
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
         
@@ -123,6 +123,18 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             {
                 try
                 {
+                    // Validate MSISDN format at controller level (defense in depth)
+                    string errorMessage;
+                    if (!MSISDNValidationHelper.IsValidMSISDN(MSISDN, out errorMessage))
+                    {
+                        returnParam.Response = string.IsNullOrEmpty(MSISDN) 
+                            ? (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result
+                            : (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+                        var errorResponse = StandardApiResponse<ReserveNumberStandardResponse>.ErrorFromReturnResponse(returnParam);
+                        errorResponse.errorMessage = errorMessage ?? "Invalid MSISDN format";
+                        return Content(HttpStatusCode.BadRequest, errorResponse);
+                    }
+
                     using (TygoNumberOperation opration = new TygoNumberOperation())
                     {
                         returnParam = opration.ReserveNumber(MSISDN);
