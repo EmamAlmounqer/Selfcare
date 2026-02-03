@@ -1686,15 +1686,22 @@ namespace LP.WSC.Micro.ExternalApis
                         }
                         if (ProccessRefund)
                         {
-
-                            var servicePayment = db.ServicePayment.Where(x => x.RegId == UpdateBookedNumberStatus.RegId).OrderByDescending(x => x.ID).FirstOrDefault();
-                            if (servicePayment != null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard))
+                            var AuthPayment = db.ServicePayment.Where(x => x.RegId == UpdateBookedNumberStatus.RegId && (x.PaymentStatus == null || x.PaymentStatus != (int)Core.wsPaymentGateWay.PaymentStatus.Void) && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(x => x.ID).FirstOrDefault();
+                            if (AuthPayment == null)
+                            {
+                                var childNumber = db.CustomerAgeRange.FirstOrDefault(x => x.SubRegId == UpdateBookedNumberStatus.RegId);
+                                if (childNumber != null)
+                                {
+                                    AuthPayment = db.ServicePayment.Where(x => x.RegId == childNumber.MainRegId && (x.PaymentStatus == null || x.PaymentStatus != (int)Core.wsPaymentGateWay.PaymentStatus.Void) && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(x => x.ID).FirstOrDefault();
+                                }
+                            }
+                            if (AuthPayment != null)
                             {
                                 PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
                                 UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
 
                                 UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
-                                UpdateAuthorizeRequest.AuthID = servicePayment.PAYID;
+                                UpdateAuthorizeRequest.AuthID = AuthPayment.PAYID;
                                 UpdateAuthorizeRequest.Subscribername = null;
                                 UpdateAuthorizeRequest.UserIp = "10.10.10.10";
                                 UpdateAuthorizeRequest.Channel = null;
@@ -1708,7 +1715,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                                 if (UpdateAuthorizeResponse.response.IsSuccess)
                                 {
-                                    servicePayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.Void;
+                                    AuthPayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.Void;
                                     db.SaveChanges();
                                 }
                             }
