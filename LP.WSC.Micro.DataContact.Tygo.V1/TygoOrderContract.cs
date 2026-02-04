@@ -19,19 +19,23 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
         public object Name { get; set; }
 
         [DataMember]
-        [Required(ErrorMessage = "National ID is required")]        
+        [Required(ErrorMessage = "National ID is required")]
+        [StringTypeOnly(ErrorMessage = "National ID contains unsafe characters")]
         public string NationalityID { get; set; }
         
         [DataMember]
         [Required(ErrorMessage = "ID Number is required")]
         [RegularExpression(@"^[0-9]{10}$", ErrorMessage = "ID Number must contain exactly 10 digits")]
+        [StringTypeOnly(ErrorMessage = "ID Number contains unsafe characters")]
         public string IDNumber { get; set; }
         
         [DataMember]
         [Required(ErrorMessage = "ID Type is required")]
+        [StringTypeOnly(ErrorMessage = "ID Type contains unsafe characters")]
         public string IDType { get; set; }
         
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "City ID contains unsafe characters")]
         public string CityId { get; set; }
     }    
 
@@ -54,6 +58,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     {
         [DataMember]
         [Required(ErrorMessage = "OrderId is required")]
+        [StringTypeOnly(ErrorMessage = "OrderId contains unsafe characters")]
         public string OrderId { get; set; }
     }
 
@@ -93,6 +98,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
         
         [DataMember]
         [Required(ErrorMessage = "PlanId is required")]
+        [StringTypeOnly(ErrorMessage = "PlanId contains unsafe characters")]
         public string PlanId { get; set; }
         
         [DataMember]
@@ -105,10 +111,13 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     {
         [DataMember]
         [Required(ErrorMessage = "Id is required")]
+        [RegularExpression(@"^[0-9]{10}$", ErrorMessage = "ID Number must contain exactly 10 digits")]
+        [StringTypeOnly(ErrorMessage = "Id contains unsafe characters")]
         public string Id { get; set; }
         
         [DataMember]
         [Required(ErrorMessage = "IdType is required")]
+        [StringTypeOnly(ErrorMessage = "IdType contains unsafe characters")]
         public string IdType { get; set; }
         
         [DataMember]
@@ -126,6 +135,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     {
         [DataMember]
         [Required(ErrorMessage = "ReservationId is required")]
+        [StringTypeOnly(ErrorMessage = "ReservationId contains unsafe characters")]
         public string ReservationId { get; set; }
         
         [DataMember]
@@ -171,6 +181,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
         public bool ContactNumberVerified { get; set; }
         
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "Name contains unsafe characters")]
         public string Name { get; set; }
     }
     //Please update based on individual usage
@@ -238,13 +249,16 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     {
         [DataMember]
         [Required(ErrorMessage = "OtpId is required")]
+        [StringTypeOnly(ErrorMessage = "OtpId contains unsafe characters")]
         public string OtpId { get; set; }
         
         [DataMember]
         [Required(ErrorMessage = "Code is required")]
+        [StringTypeOnly(ErrorMessage = "Code contains unsafe characters")]
         public string Code { get; set; }
         
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "Source contains unsafe characters")]
         public string Source { get; set; }
     }
     //Please update based on individual usage
@@ -290,6 +304,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     {
         [DataMember]
         [Required(ErrorMessage = "ProviderOrderId is required")]
+        [StringTypeOnly(ErrorMessage = "VirginOrderId contains unsafe characters")]
         public string VirginOrderId { get; set; }
         
         [DataMember]
@@ -297,14 +312,17 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
         public decimal Amount { get; set; }
         
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "VirginCheckoutId contains unsafe characters")]
         public string VirginCheckoutId { get; set; }
         
         [DataMember]
         [Required(ErrorMessage = "TygoCheckoutId is required")]
+        [StringTypeOnly(ErrorMessage = "TygoCheckoutId contains unsafe characters")]
         public string TygoCheckoutId { get; set; }
         
         [DataMember]
         [Required(ErrorMessage = "TygoTransactionId is required")]
+        [StringTypeOnly(ErrorMessage = "TygoTransactionId contains unsafe characters")]
         public string TygoTransactionId { get; set; }
         
         [DataMember]
@@ -319,9 +337,11 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
         public string TygoOrderId { get; set; }
         
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "EntityType contains unsafe characters")]
         public string EntityType { get; set; }
         
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "Source contains unsafe characters")]
         public string Source { get; set; }
     }
     //Please update based on individual usage
@@ -348,15 +368,19 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class CancelOrderRequest
     {
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "TygoOrderId contains unsafe characters")]
         public string TygoOrderId { get; set; }
         
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "ReservedNumber contains unsafe characters")]
         public string ReservedNumber { get; set; }
         
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "IdCardNumber contains unsafe characters")]
         public string IdCardNumber { get; set; }
         
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "CardType contains unsafe characters")]
         public string CardType { get; set; }
         
         [DataMember]
@@ -476,17 +500,22 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     /// </summary>
     public class CreateOrderRequest
     {
+        [StringTypeOnly(ErrorMessage = "VirginOrderId contains unsafe characters")]
         public string VirginOrderId { get; set; }
+        [StringTypeOnly(ErrorMessage = "VirginCheckoutId contains unsafe characters")]
         public string VirginCheckoutId { get; set; }
+        [StringTypeOnly(ErrorMessage = "TygoOrderId contains unsafe characters")]
         public string TygoOrderId { get; set; }
         public int RegID { get; set; }
         public int BookedNumberID { get; set; }
         public int? ESimDetailsID { get; set; }
         public int? OtpID { get; set; }
         public int? UserSelectedPlanID { get; set; }
+        [StringTypeOnly(ErrorMessage = "PlanID contains unsafe characters")]
         public string PlanID { get; set; }
         public int SimTypeId { get; set; }
         public DateTime ExpiresAt { get; set; }
+        [StringTypeOnly(ErrorMessage = "FeesJson contains unsafe characters")]
         public string FeesJson { get; set; }
         public decimal? TotalAmount { get; set; }
     }
@@ -496,13 +525,18 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     /// </summary>
     public class UpdateOrderRequest
     {
+        [StringTypeOnly(ErrorMessage = "VirginOrderId contains unsafe characters")]
         public string VirginOrderId { get; set; }
         public int? OrderStatus { get; set; }
         public int? ServicePaymentID { get; set; }
+        [StringTypeOnly(ErrorMessage = "TygoCheckoutId contains unsafe characters")]
         public string TygoCheckoutId { get; set; }
+        [StringTypeOnly(ErrorMessage = "TygoTransactionId contains unsafe characters")]
         public string TygoTransactionId { get; set; }
+        [StringTypeOnly(ErrorMessage = "PaymentEntityType contains unsafe characters")]
         public string PaymentEntityType { get; set; }
         public DateTime? PaymentDate { get; set; }
+        [StringTypeOnly(ErrorMessage = "NafathTransactionId contains unsafe characters")]
         public string NafathTransactionId { get; set; }
         public int? ActivationStatus { get; set; }
     }
@@ -516,6 +550,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     /// </summary>
     public class FeeCalculationRequest
     {
+        [StringTypeOnly(ErrorMessage = "PlanID contains unsafe characters")]
         public string PlanID { get; set; }
         public int ProductCode { get; set; }
         public decimal BasePrice { get; set; }
@@ -543,9 +578,12 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class FeeBreakdown
     {
         public int Id { get; set; }
+        [StringTypeOnly(ErrorMessage = "Name contains unsafe characters")]
         public string Name { get; set; }
+        [StringTypeOnly(ErrorMessage = "NameEn contains unsafe characters")]
         public string NameEn { get; set; }
         public decimal Value { get; set; }
+        [StringTypeOnly(ErrorMessage = "FeeType contains unsafe characters")]
         public string FeeType { get; set; }
     }
     
@@ -558,9 +596,12 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     /// </summary>
     public class CreateOtpRequest
     {
+        [StringTypeOnly(ErrorMessage = "ContactNumber contains unsafe characters")]
         public string ContactNumber { get; set; }
+        [StringTypeOnly(ErrorMessage = "OrderId contains unsafe characters")]
         public string OrderId { get; set; }
         public int ExpiryMinutes { get; set; }
+        [StringTypeOnly(ErrorMessage = "OtpType contains unsafe characters")]
         public string OtpType { get; set; }
     }
     
@@ -569,8 +610,11 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     /// </summary>
     public class VerifyOtpRequest
     {
+        [StringTypeOnly(ErrorMessage = "OtpId contains unsafe characters")]
         public string OtpId { get; set; }
+        [StringTypeOnly(ErrorMessage = "OtpCode contains unsafe characters")]
         public string OtpCode { get; set; }
+        [StringTypeOnly(ErrorMessage = "ContactNumber contains unsafe characters")]
         public string ContactNumber { get; set; }
     }
     
@@ -580,13 +624,16 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class OtpModel
     {
         public int Id { get; set; }
+        [StringTypeOnly(ErrorMessage = "OtpCode contains unsafe characters")]
         public string OtpCode { get; set; }
+        [StringTypeOnly(ErrorMessage = "ContactNumber contains unsafe characters")]
         public string ContactNumber { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime ExpiresAt { get; set; }
         public bool IsVerified { get; set; }
         public bool IsActive { get; set; }
         public int AttemptCount { get; set; }
+        [StringTypeOnly(ErrorMessage = "OrderId contains unsafe characters")]
         public string OrderId { get; set; }
     }
     
@@ -599,14 +646,20 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     /// </summary>
     public class PaymentConfirmationRequest
     {
+        [StringTypeOnly(ErrorMessage = "VirginOrderId contains unsafe characters")]
         public string VirginOrderId { get; set; }
         public decimal Amount { get; set; }
+        [StringTypeOnly(ErrorMessage = "VirginCheckoutId contains unsafe characters")]
         public string VirginCheckoutId { get; set; }
+        [StringTypeOnly(ErrorMessage = "TygoCheckoutId contains unsafe characters")]
         public string TygoCheckoutId { get; set; }
+        [StringTypeOnly(ErrorMessage = "TygoTransactionId contains unsafe characters")]
         public string TygoTransactionId { get; set; }
         public bool PaymentStatus { get; set; }
         public DateTime PaymentDate { get; set; }
+        [StringTypeOnly(ErrorMessage = "TygoOrderId contains unsafe characters")]
         public string TygoOrderId { get; set; }
+        [StringTypeOnly(ErrorMessage = "EntityType contains unsafe characters")]
         public string EntityType { get; set; }
     }
     
@@ -616,13 +669,18 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     public class ServicePaymentModel
     {
         public int ID { get; set; }
+        [StringTypeOnly(ErrorMessage = "PaymentReference contains unsafe characters")]
         public string PaymentReference { get; set; }
         public decimal Amount { get; set; }
+        [StringTypeOnly(ErrorMessage = "PaymentMethod contains unsafe characters")]
         public string PaymentMethod { get; set; }
+        [StringTypeOnly(ErrorMessage = "EntityType contains unsafe characters")]
         public string EntityType { get; set; }
         public DateTime PaymentDate { get; set; }
         public bool PaymentStatus { get; set; }
+        [StringTypeOnly(ErrorMessage = "TransactionId contains unsafe characters")]
         public string TransactionId { get; set; }
+        [StringTypeOnly(ErrorMessage = "CheckoutId contains unsafe characters")]
         public string CheckoutId { get; set; }
     }
     
@@ -639,17 +697,21 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     {
         [DataMember]
         [Required(ErrorMessage = "IAMToken is required")]
+        [StringTypeOnly(ErrorMessage = "IAMToken contains unsafe characters")]
         public string IAMToken { get; set; }
 
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "iccid contains unsafe characters")]
         public string iccid { get; set; }
 
         [DataMember]
         [Required(ErrorMessage = "tygoOrderID is required")]
+        [StringTypeOnly(ErrorMessage = "tygoOrderID contains unsafe characters")]
         public string tygoOrderID { get; set; }
 
         [DataMember]
         [Required(ErrorMessage = "ProviderOrderId is required")]
+        [StringTypeOnly(ErrorMessage = "VirginOrderID contains unsafe characters")]
         public string VirginOrderID { get; set; }
     }
 
@@ -857,10 +919,15 @@ namespace LP.WSC.Micro.DataContact.Tygo.V1
     /// </summary>
     public class EligibilityCheckRequest
     {
+        [StringTypeOnly(ErrorMessage = "Name contains unsafe characters")]
         public string Name { get; set; }
+        [StringTypeOnly(ErrorMessage = "NationalityID contains unsafe characters")]
         public string NationalityID { get; set; }
+        [StringTypeOnly(ErrorMessage = "IDNumber contains unsafe characters")]
         public string IDNumber { get; set; }
+        [StringTypeOnly(ErrorMessage = "IDType contains unsafe characters")]
         public string IDType { get; set; }
+        [StringTypeOnly(ErrorMessage = "CityId contains unsafe characters")]
         public string CityId { get; set; }
     }
     

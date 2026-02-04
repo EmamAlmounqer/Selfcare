@@ -1223,6 +1223,16 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
+                        // Validate PaymentStatus must be true
+                        if (!request.PaymentStatus)
+                        {
+                            string errorDetails = $"ConfirmOrderPayment - PaymentStatus is false: VirginOrderId={request.VirginOrderId}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ConfirmOrderPayment", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response.ErrorMessage = "Payment confirmation requires PaymentStatus to be true.";
+                            return response;
+                        }
+
                         // 2. Find TygoOrders record by VirginOrderId
                         var tygoOrder = db.TygoOrders
                             .FirstOrDefault(x => x.VirginOrderId == request.VirginOrderId);

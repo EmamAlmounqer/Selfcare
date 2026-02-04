@@ -1,10 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Runtime.Serialization;
 using LP.WSC.Core.General;
+using System.ComponentModel.DataAnnotations;
+using LP.WSC.Micro.DataContact.Tygo.V1.Validators;
 
 namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
 {
@@ -33,6 +35,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
         [DataMember]
         public int ID { get; set; }
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "Name contains unsafe characters")]
         public string Name { get; set; }
         [DataMember]
         public bool IsPopular { get; set; }
@@ -63,6 +66,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
         [DataMember]
         public decimal MonthlyDiscountedPrice { get; set; }
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "simType contains unsafe characters")]
         public string simType { get; set; }
         [DataMember]
         public decimal MonthlyDiscountedPriceVATIncl { get; set; }
@@ -83,10 +87,13 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
     public class TygoPackagePromotion
     {
         [DataMember] 
+        [StringTypeOnly(ErrorMessage = "Type contains unsafe characters")]
         public string Type { get; set; }
         [DataMember] 
+        [StringTypeOnly(ErrorMessage = "Value contains unsafe characters")]
         public string Value { get; set; }
         [DataMember] 
+        [StringTypeOnly(ErrorMessage = "PromotionCode contains unsafe characters")]
         public string PromotionCode { get; set; }
         [DataMember] 
         public bool IsMetrics { get; set; }
@@ -101,16 +108,20 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
     public class TygoPreDefinedPlan
     {
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "Name contains unsafe characters")]
         public string Name { get; set; }
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "Type contains unsafe characters")]
         public string Type { get; set; }
         [DataMember]
         public double Value { get; set; }
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "Unit contains unsafe characters")]
         public string Unit { get; set; }
         [DataMember]
         public int PlanID { get; set; }
         [DataMember]
+        [StringTypeOnly(ErrorMessage = "ChargingType contains unsafe characters")]
         public string ChargingType { get; set; }
         [DataMember]
         public int Validity { get; set; }
@@ -124,6 +135,7 @@ namespace LP.WSC.Micro.DataContact.Tygo.Plans.V1
     [DataContract]
     public class SocialChannels
     {
+        [StringTypeOnly(ErrorMessage = "Code contains unsafe characters")]
         public string Code { set; get; }
         public bool IsLimited { set; get; }
     }
