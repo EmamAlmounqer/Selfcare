@@ -43,6 +43,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> IDType { get; set; }
         public Nullable<int> Nationality { get; set; }
         public string OtpReferenceNo { get; set; }
+        public string NafathTransactionStatus { get; set; }
     
         public virtual Booked_Numbers Booked_Numbers { get; set; }
         public virtual ESimDetails ESimDetails { get; set; }

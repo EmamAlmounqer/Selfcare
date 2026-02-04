@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.SematiIntegration;
+using LP.WSC.Core.SematiIntegration;
 
 namespace LP.WSC.Micro.Tygo.API.V1
 {
@@ -40,6 +40,19 @@ namespace LP.WSC.Micro.Tygo.API.V1
             }
 
             return true;
+        }
+
+        /// <summary>
+        /// Checks the Nafath transaction status via Semati
+        /// </summary>
+        /// <param name="nafathTransactionId">The Nafath transaction ID (IAMToken value from activation request)</param>
+        /// <returns>Status string (PENDING, COMPLETED, FAILED, EXPIRED) or null if status is unavailable</returns>
+        public string CheckNafathStatus(string nafathTransactionId)
+        {
+            CheckStatusRequest request = new CheckStatusRequest() { transId = nafathTransactionId };
+            var statusResponse = SematiWrapper.CheckStatus(request);
+
+            return statusResponse.status;
         }
 
     }

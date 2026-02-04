@@ -2,6 +2,7 @@ using LP.WSC.Core.CASIntegration;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.SematiIntegration;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
@@ -1708,6 +1709,33 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         response.apiStatusCode = 400;
                         response.errorMessage = "Missing required fields: IAMToken, and either tygoOrderID or VirginOrderID are required";
                         return response;
+                    }
+
+                    // 1.5. Validate IAMToken (NafathTransactionId) status via Semati (unless in testing mode)
+                    string env = ConfigurationManager.AppSettings["env"]?.ToString() ?? string.Empty;
+                    if (env != "testing")
+                    {
+                        TygoNafath tygoNafath = new TygoNafath();
+                        string nafathStatus = tygoNafath.CheckNafathStatus(request.IAMToken);
+                        
+                        if (string.IsNullOrEmpty(nafathStatus))
+                        {
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.isSucceeded = false;
+                            response.apiStatusCode = 400;
+                            response.errorMessage = "Unable to retrieve Nafath status";
+                            return response;
+                        }
+                        
+                        // Compare case-insensitively - status should be COMPLETED to proceed
+                        if (!nafathStatus.Equals("COMPLETED", StringComparison.OrdinalIgnoreCase))
+                        {
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.isSucceeded = false;
+                            response.apiStatusCode = 400;
+                            response.errorMessage = $"Nafath status is {nafathStatus}";
+                            return response;
+                        }
                     }
 
                     // 2. Retrieve TygoOrders record

@@ -2751,7 +2751,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="TotalAmount" Type="decimal" Precision="18" Scale="2" />
           <Property Name="PaymentEntityType" Type="nvarchar" MaxLength="50" />
           <Property Name="PaymentDate" Type="datetime" />
-          <Property Name="NafathTransactionId" Type="nvarchar" MaxLength="100" />
+          <Property Name="NafathTransactionStatus" Type="nvarchar" MaxLength="100" />
           <Property Name="ActivationStatus" Type="int" />
           <Property Name="CreatedAt" Type="datetime" Nullable="false" />
           <Property Name="UpdatedAt" Type="datetime" Nullable="false" />
@@ -8872,7 +8872,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="PaymentEntityType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="PaymentDate" Type="DateTime" Precision="3" />
-          <Property Name="NafathTransactionId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="ActivationStatus" Type="Int32" />
           <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="UpdatedAt" Type="DateTime" Nullable="false" Precision="3" />
@@ -8888,6 +8887,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="IDType" Type="Int32" />
           <Property Name="Nationality" Type="Int32" />
           <Property Name="OtpReferenceNo" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NafathTransactionStatus" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="UniqueNumber">
           <Key>
@@ -14954,6 +14954,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <EntitySetMapping Name="TygoOrders">
             <EntityTypeMapping TypeName="WSCModel.TygoOrders">
               <MappingFragment StoreEntitySet="TygoOrders">
+                <ScalarProperty Name="NafathTransactionStatus" ColumnName="NafathTransactionStatus" />
                 <ScalarProperty Name="OtpReferenceNo" ColumnName="OtpReferenceNo" />
                 <ScalarProperty Name="Nationality" ColumnName="Nationality" />
                 <ScalarProperty Name="IDType" ColumnName="IDType" />
@@ -14976,7 +14977,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
                 <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
                 <ScalarProperty Name="PaymentEntityType" ColumnName="PaymentEntityType" />
                 <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
-                <ScalarProperty Name="NafathTransactionId" ColumnName="NafathTransactionId" />
                 <ScalarProperty Name="ActivationStatus" ColumnName="ActivationStatus" />
                 <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
                 <ScalarProperty Name="UpdatedAt" ColumnName="UpdatedAt" />
