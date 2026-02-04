@@ -671,9 +671,30 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                             try
                                             {
                                                 PromotionDtoValue dto = JsonConvert.DeserializeObject<PromotionDtoValue>(p.PromotionDTO.Value);
-                                                if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()) && savedPlan.PlanCode.ToLower().StartsWith("baqah"))
+                                                if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()))
                                                 {
-                                                    socialChannels = GetSocialChannelsForBaqah();
+                                                    if (savedPlan.PlanCode.ToLower().StartsWith("baqah"))
+                                                        socialChannels = GetSocialChannelsForBaqah();
+                                                    else
+                                                    {
+                                                        var request = new ServiceRequest { ServiceIds = new List<int> { dto.ID } };
+                                                        var services = client.GetServices(request, out var code);
+
+                                                        bool isSuccessful = code.ErrorCode == "000";
+                                                        var data = services.FirstOrDefault();
+
+                                                        if (isSuccessful && data?.SocialChannels?.Any() == true)
+                                                        {
+                                                            foreach (var channel in data.SocialChannels)
+                                                            {
+                                                                socialChannels.Add(new DataContract.SaveSelectedPlansV3.SocialChannels()
+                                                                {
+                                                                    Code = channel.Code,
+                                                                    IsLimited = channel.IsLimited,
+                                                                });
+                                                            }
+                                                        }
+                                                    }
                                                 }
                                             }
                                             catch (Exception ex)

@@ -646,10 +646,30 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                                         try
                                         {
                                             PromotionDtoValue dto = JsonConvert.DeserializeObject<PromotionDtoValue>(p.PromotionDTO.Value);
-                                            if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()) && service.Code.ToLower().StartsWith("baqah"))
+                                            if (dto.Type.Equals(eServiceType.DATA_SOCIAL.ToString()))
                                             {
-                                                dto.SocialChannels = GetSocialChannelsForBaqah();
-                                                p.PromotionDTO.Value = JsonConvert.SerializeObject(dto);
+                                                if (service.Code.ToLower().StartsWith("baqah"))
+                                                {
+                                                    dto.SocialChannels = GetSocialChannelsForBaqah();
+                                                    p.PromotionDTO.Value = JsonConvert.SerializeObject(dto);
+                                                }
+                                                else
+                                                {
+                                                    using (var client = new POPlanServices())
+                                                    {
+                                                        var request = new ServiceRequest { ServiceIds = new List<int> { dto.ID } };
+                                                        var services = client.GetServices(request, out var responseCode);
+
+                                                        bool isSuccessful = responseCode.ErrorCode == "000";
+                                                        var data = services.FirstOrDefault();
+
+                                                        if (isSuccessful && data?.SocialChannels?.Any() == true)
+                                                        {
+                                                            dto.SocialChannels = ConvertSocialChannels(data.SocialChannels);
+                                                            p.PromotionDTO.Value = JsonConvert.SerializeObject(dto);
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                         catch (Exception ex)
