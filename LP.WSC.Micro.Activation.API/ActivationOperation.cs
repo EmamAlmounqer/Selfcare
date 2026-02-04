@@ -1546,7 +1546,8 @@ namespace LP.WSC.Micro.Activation.API
                 {
                     if (UserCommitNumber != null)
                     {
-                        if ((UserCommitNumber.IsMNP == true && UserCommitNumber.MNPStatusID == 6 && UserCommitNumber.ReservationStatus == 3) || UserCommitNumber.ActivationState ==2)
+                        if ((UserCommitNumber.IsMNP == true && UserCommitNumber.MNPStatusID == 6 && UserCommitNumber.ReservationStatus == 3)
+                            || (UserCommitNumber.RedemptionTime!=null && UserCommitNumber.ActivationState!=3))
                         {
                             requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return requestActivation;

@@ -2732,7 +2732,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                 Booked_Numbers UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && ((x.ReservationStatus == 3 && x.BookingStatus == 0) /*|| (x.ReservationStatus == 1)*/) && x.BookingExpiryDate >= DateTime.Now);
                 if (UserCommitNumber != null)
                 {
-                    if ( UserCommitNumber.ActivationState == 2)
+                    if (UserCommitNumber.RedemptionTime != null && UserCommitNumber.ActivationState != 3)
                     {
                         requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return requestActivation;
