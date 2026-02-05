@@ -70,6 +70,15 @@ namespace LP.WSC.Micro.Tygo.API.V1
             bool initialreservation = false;
             // calling registration
             string deviceId = HttpClientContext.Get("device-Id");
+            
+            // Validate device-id: must not be empty and must be at least 2 characters long(randomly choose this)
+            if (string.IsNullOrEmpty(deviceId) || deviceId.Length < 2)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
+                response.Response.ErrorMessage = "Please provide a device-id to reserve a number";
+                return response;
+            }
+            
             var registration = tygoRegistration.Register();
             if (registration.Response.IsSuccess == true)
             {
