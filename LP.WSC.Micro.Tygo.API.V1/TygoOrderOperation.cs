@@ -149,6 +149,83 @@ namespace LP.WSC.Micro.Tygo.API.V1
             }
         }
 
+        /// <summary>
+        /// Validation result for national ID matching
+        /// </summary>
+        private class NationalIdValidationResult
+        {
+            public bool IsValid { get; set; }
+            public string ErrorMessage { get; set; }
+        }
+
+        /// <summary>
+        /// Validates that the national ID fields from PlaceOrder request match the values stored in CustomerEligibililty table from CheckEligibility call
+        /// </summary>
+        /// <param name="requestIdNumber">ID Number from PlaceOrder request (request.Nationality.Id)</param>
+        /// <param name="requestIdType">ID Type from PlaceOrder request (request.Nationality.IdType) - expects "1" or "2"</param>
+        /// <param name="requestCountryId">Country ID from PlaceOrder request (request.Nationality.CountryId)</param>
+        /// <param name="customerEligibility">CustomerEligibililty record from database</param>
+        /// <returns>Validation result with IsValid flag and ErrorMessage if validation fails</returns>
+        private NationalIdValidationResult ValidateNationalIdMatch(
+            string requestIdNumber,
+            string requestIdType,
+            int requestCountryId,
+            CustomerEligibililty customerEligibility)
+        {
+            if (customerEligibility == null)
+            {
+                return new NationalIdValidationResult
+                {
+                    IsValid = false,
+                    ErrorMessage = "Customer eligibility record not found"
+                };
+            }
+
+            // Validate IDNumber match
+            if (string.IsNullOrWhiteSpace(requestIdNumber) || 
+                string.IsNullOrWhiteSpace(customerEligibility.IDNumber) ||
+                !requestIdNumber.Trim().Equals(customerEligibility.IDNumber.Trim(), StringComparison.OrdinalIgnoreCase))
+            {
+                return new NationalIdValidationResult
+                {
+                    IsValid = false,
+                    ErrorMessage = "National ID number does not match the value used in eligibility check"
+                };
+            }
+
+            // Validate IDType match (convert PlaceOrder format "1"/"2" to CustomerEligibility format "I"/"S")
+            string convertedRequestIdType = ConvertTygoIdTypeToStringCode(requestIdType);
+            if (string.IsNullOrWhiteSpace(convertedRequestIdType) ||
+                string.IsNullOrWhiteSpace(customerEligibility.IDType) ||
+                !convertedRequestIdType.Trim().Equals(customerEligibility.IDType.Trim(), StringComparison.OrdinalIgnoreCase))
+            {
+                return new NationalIdValidationResult
+                {
+                    IsValid = false,
+                    ErrorMessage = "National ID type does not match the value used in eligibility check"
+                };
+            }
+
+            // Validate CountryId/NationalityID match
+            string requestCountryIdString = requestCountryId.ToString();
+            if (string.IsNullOrWhiteSpace(requestCountryIdString) ||
+                string.IsNullOrWhiteSpace(customerEligibility.NationalityID) ||
+                !requestCountryIdString.Trim().Equals(customerEligibility.NationalityID.Trim(), StringComparison.OrdinalIgnoreCase))
+            {
+                return new NationalIdValidationResult
+                {
+                    IsValid = false,
+                    ErrorMessage = "Nationality/Country ID does not match the value used in eligibility check"
+                };
+            }
+
+            return new NationalIdValidationResult
+            {
+                IsValid = true,
+                ErrorMessage = string.Empty
+            };
+        }
+
         #endregion
 
         #region GetOrderById
@@ -472,6 +549,27 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                 LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
                                 response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                                 response.Response.ErrorMessage = "Customer eligibility check failed. Please call CheckEligibility first.";
+                                return response;
+                            }
+
+                            // Validate that national ID fields match the values used in CheckEligibility
+                            var validationResult = ValidateNationalIdMatch(
+                                request.Nationality.Id,
+                                request.Nationality.IdType,
+                                request.Nationality.CountryId,
+                                registration.CustomerEligibililty);
+
+                            if (!validationResult.IsValid)
+                            {
+                                // Log detailed error for internal debugging (includes sensitive data for troubleshooting)
+                                string errorDetails = $"PlaceOrder validation failed - National ID mismatch: {validationResult.ErrorMessage}. " +
+                                    $"Request values - IDNumber: '{request.Nationality.Id}', IDType: '{request.Nationality.IdType}', CountryId: '{request.Nationality.CountryId}'. " +
+                                    $"Stored values - IDNumber: '{registration.CustomerEligibililty.IDNumber}', IDType: '{registration.CustomerEligibililty.IDType}', NationalityID: '{registration.CustomerEligibililty.NationalityID}'";
+                                LP.WSC.Core.Logs.Logs.Information(errorDetails, "PlaceOrder", null);
+                                
+                                // Return generic error message without sensitive data
+                                response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                                response.Response.ErrorMessage = "National ID validation failed. Please use the same national ID values that were used in the eligibility check.";
                                 return response;
                             }
                         }
