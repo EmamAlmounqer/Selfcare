@@ -170,13 +170,13 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 {
                     response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
                     response.IsSuccess = false;
-                    response.Message = "MSISDN is required";
+                    response.Response.ErrorMessage = "MSISDN is required";
                 }
                 else
                 {
                     response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
                     response.IsSuccess = false;
-                    response.Message = errorMessage ?? "MSISDN must contain only digits without spaces or formatting characters";
+                    response.Response.ErrorMessage = errorMessage ?? "MSISDN must contain only digits without spaces or formatting characters";
                 }
                 return response;
             }
@@ -200,25 +200,25 @@ namespace LP.WSC.Micro.Tygo.API.V1
             {
                 response.Response = (new ValidationMsg())[ResponseCode.ThereisnoReservedforthisDeviceId].Result;
                 response.IsSuccess = false;
-                response.Message = "No reservation found for this device";
+                response.Response.ErrorMessage = "No reservation found for this device";
             }
             else if (result == 3)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.YouCanNotCancelYourOwnNumber].Result;
                 response.IsSuccess = false;
-                response.Message = "Cannot cancel your own number";
+                response.Response.ErrorMessage = "Cannot cancel your own number";
             }
             else if (result == 4)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                 response.IsSuccess = false;
-                response.Message = "Cannot unreserve number. Order is in a state that prevents unreservation.";
+                response.Response.ErrorMessage = "Cannot unreserve number. Order is in a state that prevents unreservation.";
             }
             else
             {
                 response.Response = (new ValidationMsg())[ResponseCode.Failed].Result;
                 response.IsSuccess = false;
-                response.Message = "Failed to unreserve number";
+                response.Response.ErrorMessage = "Failed to unreserve number";
             }
             
             return response;
@@ -237,13 +237,13 @@ namespace LP.WSC.Micro.Tygo.API.V1
                 {
                     response.Response = (new ValidationMsg())[ResponseCode.MissingRequiredFields].Result;
                     response.IsSuccess = false;
-                    response.Message = "MSISDN is required";
+                    response.Response.ErrorMessage = "MSISDN is required";
                 }
                 else
                 {
                     response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
                     response.IsSuccess = false;
-                    response.Message = errorMessage ?? "MSISDN must contain only digits without spaces or formatting characters";
+                    response.Response.ErrorMessage = errorMessage ?? "MSISDN must contain only digits without spaces or formatting characters";
                 }
                 return response;
             }

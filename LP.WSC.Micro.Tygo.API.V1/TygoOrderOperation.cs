@@ -904,7 +904,9 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             CreatedAt = DateTime.Now,
                             UpdatedAt = DateTime.Now,
                             IsOtpVerified = false, // OTP not yet verified
-                            OtpReferenceNo = otpReferenceNo // Store CAS ReferenceNo for lookup
+                            OtpReferenceNo = otpReferenceNo, // Store CAS ReferenceNo for lookup
+                            OtpResendCount = 0, // Initialize resend counter (initial OTP doesn't count as resend)
+                            OtpValidationAttempts = 0 // Initialize validation attempts counter
                         };
                         db.TygoOrders.Add(tygoOrder);
 
@@ -990,7 +992,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                 $"OtpId={request?.OtpId}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.Invalidorderid].Result;
-                            response.Message = "Order not found for the provided OTP reference";
+                            response.Response.ErrorMessage = "Order not found for the provided OTP reference";
                             return response;
                         }
 
@@ -1005,24 +1007,81 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                         $"ExpiresAt={tygoOrder.ExpiresAt}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                            response.Message = "Cannot verify OTP. Reservation has expired.";
+                            response.Response.ErrorMessage = "Cannot verify OTP. Reservation has expired.";
                             return response;
                         }
 
-                        //4. Check if OTP was already verified
+                        //4. Check if order has been cancelled due to OTP limits
+                        if (tygoOrder.OrderStatus == OrderStatus.Cancelled)
+                        {
+                            string errorDetails = $"Cannot verify OTP. Order has been cancelled. " +
+                                        $"VirginOrderId={tygoOrder.VirginOrderId}, " +
+                                        $"OrderStatus={tygoOrder.OrderStatus}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response.ErrorMessage = "Maximum OTP retry limit reached. Please start a new order.";
+                            return response;
+                        }
+
+                        //4.1. Check if OTP was already verified
                         // Prevent resend after verification to maintain security and prevent unnecessary OTP generation
                         if (tygoOrder.IsOtpVerified == true)
                         {
-                            string errorDetails = $"Cannot resend OTP. OTP has already been verified. " +
+                            string errorDetails = $"Cannot verify OTP. OTP has already been verified. " +
                                         $"VirginOrderId={tygoOrder.VirginOrderId}, " +
                                         $"IsOtpVerified={tygoOrder.IsOtpVerified}";
-                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidOperationType].Result;
-                            response.Response.ErrorMessage = "OTP has already been verified. Cannot resend.";  // Changed from response.Message
+                            response.Response.ErrorMessage = "OTP has already been verified.";
                             return response;
                         }
 
-                        // 5. If all steps have passed call CAS, Validate OTP using CAS ValidateOTP
+                        //4.2. Check if validation attempt limit has been reached
+                        // Only block validation if BOTH resend limit AND validation attempts are exhausted
+                        if (tygoOrder.OtpValidationAttempts >= 3)
+                        {
+                            // Check if resends are still available
+                            if (tygoOrder.OtpResendCount < 3)
+                            {
+                                string errorDetails = $"Maximum OTP validation attempts reached. Resends available. " +
+                                            $"VirginOrderId={tygoOrder.VirginOrderId}, " +
+                                            $"OtpValidationAttempts={tygoOrder.OtpValidationAttempts}, " +
+                                            $"OtpResendCount={tygoOrder.OtpResendCount}";
+                                LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
+                                response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                                response.Response.ErrorMessage = "Maximum OTP validation attempts reached. Please request a new OTP.";
+                                return response;
+                            }
+                            else
+                            {
+                                // Both resends and validation attempts exhausted, cancel the order
+                                string errorDetails = $"Maximum OTP retry limit reached. Cancelling order. " +
+                                            $"VirginOrderId={tygoOrder.VirginOrderId}, " +
+                                            $"OtpValidationAttempts={tygoOrder.OtpValidationAttempts}, " +
+                                            $"OtpResendCount={tygoOrder.OtpResendCount}";
+                                LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
+                                
+                                try
+                                {
+                                    CancelOrderDueToOtpLimitExceeded(tygoOrder, db);
+                                }
+                                catch (Exception cancelEx)
+                                {
+                                    LP.WSC.Core.Logs.Logs.Error(cancelEx, $"Failed to cancel order after OTP limit exceeded");
+                                }
+                                
+                                response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                                response.Response.ErrorMessage = "Maximum OTP retry limit reached. Please start a new order.";
+                                return response;
+                            }
+                        }
+
+                        // 5. Increment validation attempt counter before validation
+                        tygoOrder.OtpValidationAttempts += 1;
+                        // Save the increment immediately to ensure it's persisted even if validation fails
+                        db.SaveChanges();
+
+                        // 6. If all steps have passed call CAS, Validate OTP using CAS ValidateOTP
                         bool isValid = false;
                         try
                         {
@@ -1037,11 +1096,45 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                         $"OtpId={request?.OtpId}, " +
                                         $"Code={request?.Code != null}, " +
                                         $"OTPType=1, " +
+                                        $"OtpValidationAttempts={tygoOrder.OtpValidationAttempts}, " +
+                                        $"OtpResendCount={tygoOrder.OtpResendCount}, " +
                                         $"responseMessage={validateResponse?.responseMessage ?? "N/A"}";
                                     LP.WSC.Core.Logs.Logs.Information(errorDetails, "VerifyOrderOtp", null);
-                                    response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
-                                    response.Message = "Invalid OTP code";
-                                    return response;
+                                    
+                                    // Check if validation attempt limit has been reached after this failed attempt
+                                    if (tygoOrder.OtpValidationAttempts >= 3)
+                                    {
+                                        // Check if resends are still available
+                                        if (tygoOrder.OtpResendCount < 3)
+                                        {
+                                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                                            response.Response.ErrorMessage = "Maximum OTP validation attempts reached. Please request a new OTP.";
+                                            return response;
+                                        }
+                                        else
+                                        {
+                                            // All resends exhausted, cancel the order
+                                            try
+                                            {
+                                                CancelOrderDueToOtpLimitExceeded(tygoOrder, db);
+                                            }
+                                            catch (Exception cancelEx)
+                                            {
+                                                LP.WSC.Core.Logs.Logs.Error(cancelEx, $"Failed to cancel order after OTP limit exceeded");
+                                            }
+                                            
+                                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                                            response.Response.ErrorMessage = "Maximum OTP retry limit reached. Please start a new order.";
+                                            return response;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        // Still have attempts remaining, return invalid OTP error
+                                        response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                                        response.Response.ErrorMessage = "Invalid OTP code";
+                                        return response;
+                                    }
                                 }
                             }
                         }
@@ -1055,15 +1148,15 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                 $"InnerException={ex.InnerException?.Message ?? "N/A"}";
                             LP.WSC.Core.Logs.Logs.IntegrationError("Tygo-VerifyOrderOtp-ValidateOTP", errorDetails, ex);
                             response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                            response.Message = "Failed to validate OTP";
+                            response.Response.ErrorMessage = "Failed to validate OTP";
                             return response;
                         }
 
                         
 
-                        // 4. Update IsOtpVerified based on CAS validation result
+                        // 7. Update IsOtpVerified based on CAS validation result (validation succeeded)
                         tygoOrder.IsOtpVerified = isValid;
-                        db.SaveChanges();
+                        db.SaveChanges(); // Save validation attempt count and verification status
 
                         response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }
@@ -1134,6 +1227,20 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         //3. Prevents resend for completed / cancelled orders
                         var order = db.TygoOrders.Where(x => x.VirginOrderId == request.VirginOrderId)
                             .FirstOrDefault();
+                        
+                        //3.1. Check if order was cancelled due to OTP limits (before generic cancelled check)
+                        if (order.OrderStatus == OrderStatus.Cancelled && order.OtpResendCount >= 3 && order.OtpValidationAttempts >= 3)
+                        {
+                            string errorDetails = $"Cannot resend OTP. Maximum OTP retry limit reached. " +
+                                        $"VirginOrderId={request?.VirginOrderId}, " +
+                                        $"OtpResendCount={order.OtpResendCount}, " +
+                                        $"OtpValidationAttempts={order.OtpValidationAttempts}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response.ErrorMessage = "Maximum OTP retry limit reached. Please start a new order.";
+                            return response;
+                        }
+                        
                         if(order.OrderStatus == OrderStatus.Cancelled || order.OrderStatus == OrderStatus.Failed || order.OrderStatus == OrderStatus.PaymentConfirmed)
                         {
                             string errorDetails = $"Cannot resend OTP. Order status is completed or cancelled. " +
@@ -1141,6 +1248,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                         $"request.VirginOrderId={request?.VirginOrderId != null}, ";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidOperationType].Result;
+                            response.Response.ErrorMessage = "Cannot resend OTP. Order status is completed or cancelled.";
                             return response;
                         }
 
@@ -1165,7 +1273,19 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                         $"IsOtpVerified={order.IsOtpVerified}";
                             LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
                             response.Response = (new ValidationMsg())[ResponseCode.InvalidOperationType].Result;
-                            response.Message = "OTP has already been verified. Cannot resend.";
+                            response.Response.ErrorMessage = "OTP has already been verified. Cannot resend.";
+                            return response;
+                        }
+
+                        //3.7. Check OTP resend limit (maximum 3 resends after place-order)
+                        if (order.OtpResendCount >= 3)
+                        {
+                            string errorDetails = $"Maximum OTP resend limit reached. " +
+                                        $"VirginOrderId={request?.VirginOrderId}, " +
+                                        $"OtpResendCount={order.OtpResendCount}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ResendOrderOtp", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response.ErrorMessage = "Maximum OTP resend limit reached. Please start a new order.";
                             return response;
                         }
 
@@ -1239,7 +1359,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                 $"InnerException={ex.InnerException?.Message ?? "N/A"}";
                             LP.WSC.Core.Logs.Logs.IntegrationError("Tygo-ResendOrderOtp-SendOTP", errorDetails, ex);
                             response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                            response.Message = "Failed to resend OTP";
+                            response.Response.ErrorMessage = "Failed to resend OTP";
                             return response;
                         }
 
@@ -1247,6 +1367,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         order.OtpReferenceNo = newOtpReferenceNo;
                         order.IsOtpVerified = false; // Reset verification status when resending
                         order.OtpID = null; // No longer using OTP table
+                        order.OtpResendCount += 1; // Increment resend counter
+                        order.OtpValidationAttempts = 0; // Reset validation attempts for new OTP
 
                         db.SaveChanges();
 
@@ -1774,7 +1896,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     response.IsCancelled = false;
-                    response.Message = "Order Not Cancelled";
+                    response.Response.ErrorMessage = "Order Not Cancelled";
                 }
             }
             
@@ -2297,6 +2419,85 @@ namespace LP.WSC.Micro.Tygo.API.V1
             });
 
             return fees;
+        }
+
+        /// <summary>
+        /// Cancels an order programmatically when OTP limits are exceeded
+        /// </summary>
+        /// <param name="tygoOrder">The TygoOrders entity to cancel</param>
+        /// <param name="db">Database context</param>
+        private void CancelOrderDueToOtpLimitExceeded(TygoOrders tygoOrder, WSCEntities db)
+        {
+            try
+            {
+                // Load Booked_Numbers navigation property if not already loaded
+                if (tygoOrder.Booked_Numbers == null)
+                {
+                    db.Entry(tygoOrder).Reference(x => x.Booked_Numbers).Load();
+                }
+
+                // Attempt to unreserve number if reservation is still in "initial" status
+                Booked_Numbers bookedNumberRecord = tygoOrder.Booked_Numbers;
+                if (bookedNumberRecord != null && !string.IsNullOrEmpty(bookedNumberRecord.BookedNumber))
+                {
+                    bool shouldUnreserve = bookedNumberRecord.ReservationStatus == (int)ReservationType.initial ||
+                                           bookedNumberRecord.ReservationStatus == (int)ReservationType.InitialToChangeNumber;
+                    
+                    if (shouldUnreserve)
+                    {
+                        bool hasCommittedReservations = db.Booked_Numbers.Any(y => 
+                            y.BookedNumber == bookedNumberRecord.BookedNumber && 
+                            (y.ReservationStatus == (int)ReservationType.commit || 
+                             y.ReservationStatus == (int)ReservationType.CommitedWaitingPayment));
+                        
+                        if (!hasCommittedReservations)
+                        {
+                            try
+                            {
+                                int unreserveResponseCode = NumberBookingAPIs.UnReserveNumber(bookedNumberRecord.BookedNumber);
+                                if (unreserveResponseCode != 0 && unreserveResponseCode != 5)
+                                {
+                                    LP.WSC.Core.Logs.Logs.Information(
+                                        $"UnReserveNumber returned code {unreserveResponseCode} for number {bookedNumberRecord.BookedNumber}. Continuing with cancellation.", 
+                                        "CancelOrderDueToOtpLimitExceeded", null);
+                                }
+                            }
+                            catch (Exception unreserveEx)
+                            {
+                                LP.WSC.Core.Logs.Logs.Error(unreserveEx, $"Failed to unreserve number {bookedNumberRecord.BookedNumber} during OTP limit cancellation");
+                            }
+                        }
+                    }
+                }
+
+                // Update TygoOrders.OrderStatus to Cancelled (4)
+                tygoOrder.OrderStatus = OrderStatus.Cancelled;
+                tygoOrder.UpdatedAt = DateTime.Now;
+
+                // Update Booked_Numbers table
+                if (bookedNumberRecord != null)
+                {
+                    bookedNumberRecord.ReservationStatus = (int)ReservationType.cancel;
+                    bookedNumberRecord.CancelReservationTime = DateTime.Now;
+                    bookedNumberRecord.PaymentStatus = 3; // Cancelled
+                }
+
+                db.SaveChanges();
+
+                string logDetails = $"Order cancelled due to OTP limit exceeded. " +
+                    $"VirginOrderId={tygoOrder.VirginOrderId}, " +
+                    $"OtpResendCount={tygoOrder.OtpResendCount}, " +
+                    $"OtpValidationAttempts={tygoOrder.OtpValidationAttempts}";
+                LP.WSC.Core.Logs.Logs.Information(logDetails, "CancelOrderDueToOtpLimitExceeded", null);
+            }
+            catch (Exception ex)
+            {
+                string errorDetails = $"Failed to cancel order due to OTP limit exceeded. " +
+                    $"VirginOrderId={tygoOrder?.VirginOrderId ?? "N/A"}, " +
+                    $"Exception={ex.Message}";
+                LP.WSC.Core.Logs.Logs.Error(new Exception(errorDetails, ex), null);
+                throw;
+            }
         }
 
         /// <summary>
