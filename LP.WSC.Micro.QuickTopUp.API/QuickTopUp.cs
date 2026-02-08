@@ -27,7 +27,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
         private string defaultRecordforUnreigesterdUsers = System.Configuration.ConfigurationManager.AppSettings["defaultRecordforUnreigesterdUsers"] ?? "966000000000";
         private string FriendiFreeDataCS = System.Configuration.ConfigurationManager.AppSettings["FriendiFreeDataCS"] ?? "CS_FA_0_Data_Bonus_3DSecure_10MB";
         private string VirginFreeDataCS = System.Configuration.ConfigurationManager.AppSettings["VirginFreeDataCS"] ?? "CS_VM_0_Data_Bonus_3DSecure_10MB";
-        private bool IsOman = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOman"]);
+        private bool IsOman = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOman"]??"false");
         private decimal MaxRechargeAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MaxRechargeAmount"]);
         private string AggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["AggWalletCounter"];
         private string FRiENDiAggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["FRiENDiAggWalletCounter"];
@@ -492,7 +492,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                     foreach (var _data in RechargeData.RechargesData)
                     {
                         var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Quick_Refill);
-                        ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MSISDN == _data.Number && x.ServiceId == (int)Core.Utilites.Services.QuickRecharge && x.PaymentStatus == (int)Core.Utilites.PaymentStatus.Initiated);
+                        ServicePayment servicePayment = db.ServicePayment.FirstOrDefault(x => x.MSISDN == _data.Number && x.PaymentTransactionId== paymentresponse.PaymentTransactionsId);
                         OneTimeRechargeByCardLog oneTimeRechargeByCardLog = db.OneTimeRechargeByCardLog.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.Amount == _data.Amount && x.MSISDN == _data.Number);
                         oneTimeRechargeByCardLog.ServicePaymentId = servicePayment.ID;
                         db.SaveChanges();
@@ -502,7 +502,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
 
                             comment = "OnlinePaymentOneOFF-fromWEB" + ";" + paymentresponse.PAYID;
                             ModifyCustomerStatus(_data.Number);
-                            responseCode = CreditManagementAPIs.AccountAdjustment(_data.Number, _data.Amount + (_data.Amount * VATAmount), paymentresponse.OrderId/*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                            responseCode = CreditManagementAPIs.AccountAdjustment(_data.Number, _data.Amount + (_data.Amount * VATAmount), paymentresponse.OrderId + "_" + servicePayment.ID, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                             if (responseCode == 0 || responseCode == 15)
                             {
                                 if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, _data.Number, (int)ServiceStatus.Success))
@@ -1257,7 +1257,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                     foreach (var _data in RechargeData.RechargesData)
                     {
                         var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Quick_Refill);
-                        ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MSISDN == _data.Number && x.ServiceId == (int)Core.Utilites.Services.QuickRecharge && x.PaymentStatus == (int)Core.Utilites.PaymentStatus.Initiated);
+                        ServicePayment servicePayment = db.ServicePayment.FirstOrDefault(x => x.MSISDN == _data.Number && x.PaymentTransactionId==paymentresponse.PaymentTransactionsId);
                         OneTimeRechargeByCardLog oneTimeRechargeByCardLog = db.OneTimeRechargeByCardLog.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.Amount == _data.Amount && x.MSISDN == _data.Number);
                         oneTimeRechargeByCardLog.ServicePaymentId = servicePayment.ID;
                         db.SaveChanges();
@@ -1266,7 +1266,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
                             paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
 
                             comment = "OnlinePaymentOneOFF-fromWEB" + ";" + paymentresponse.PAYID;
-                            responseCode = CreditManagementAPIs.AccountAdjustment(_data.Number, _data.Amount + (_data.Amount * VATAmount), paymentresponse.OrderId/*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                            responseCode = CreditManagementAPIs.AccountAdjustment(_data.Number, _data.Amount + (_data.Amount * VATAmount), paymentresponse.OrderId+"_"+ servicePayment.ID, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                             if (responseCode == 0 || responseCode == 15)
                             {
                                 if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, _data.Number, (int)ServiceStatus.Success))
@@ -1344,6 +1344,10 @@ namespace LP.WSC.Micro.QuickTopUp.API
 
         public bool ModifyCustomerStatus(string MSISDN)
         {
+            if (IsOman)
+            {
+                return true;
+            }
             #region Check nobill status
             IRestResponse response = null;
             RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseModifyStatusURL"]);
