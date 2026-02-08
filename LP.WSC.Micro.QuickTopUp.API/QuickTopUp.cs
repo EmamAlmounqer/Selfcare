@@ -210,21 +210,6 @@ namespace LP.WSC.Micro.QuickTopUp.API
 
                             comment = "OnlinePaymentOneOFF-fromWEB" + ";" + paymentresponse.PAYID;
 
-                            RechargeUniqueTransactionNumber rechargeUniqueTransaction = new RechargeUniqueTransactionNumber
-                            {
-                                DateTime = DateTime.Now,
-                                ServicePaymentId = servicePayment.ID,
-                                RechargeTransactionNumber = paymentresponse.OrderId + "_" + servicePayment.ID
-                            };
-                            try
-                            {
-                                db.RechargeUniqueTransactionNumber.Add(rechargeUniqueTransaction);
-                                db.SaveChanges();
-                            }
-                            catch
-                            {
-                                continue;
-                            }
                             ModifyCustomerStatus(_data.Number);
                             LP.WSC.Core.Logs.Logs.Information($"{_data.Number}, {_data.Amount},{paymentresponse.OrderId}_{servicePayment.ID}", "QuickTopUpConfirmAccountAdjustment");
                             responseCode = CreditManagementAPIs.AccountAdjustment(_data.Number, _data.Amount + (_data.Amount * VATAmount), paymentresponse.OrderId + "_" + servicePayment.ID/*Guid.NewGuid().ToString()*/, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
@@ -249,8 +234,6 @@ namespace LP.WSC.Micro.QuickTopUp.API
                             }
                             else
                             {
-                                db.RechargeUniqueTransactionNumber.Remove(rechargeUniqueTransaction);
-                                db.SaveChanges();
                                 responseCode = 29;
                                 reCodee = 29;
                                 return paymentonetimeresults;
@@ -877,21 +860,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
 
                             if (!payment.IsServiceDelivered)
                             {
-                                RechargeUniqueTransactionNumber rechargeUniqueTransaction = new RechargeUniqueTransactionNumber
-                                {
-                                    DateTime = DateTime.Now,
-                                    ServicePaymentId = payment.ID,
-                                    RechargeTransactionNumber = orderID + "_" + payment.ID
-                                };
-                                try
-                                {
-                                    db.RechargeUniqueTransactionNumber.Add(rechargeUniqueTransaction);
-                                    db.SaveChanges();
-                                }
-                                catch
-                                {
-                                    continue;
-                                }
+                                
                                 ModifyCustomerStatus(payment.MSISDN);
                                 LP.WSC.Core.Logs.Logs.Information($"{payment.MSISDN}, {payment.Amount},{orderID}_{payment.ID}", "QuickTopUpConfirmAccountAdjustment");
                                 responseCode = CreditManagementAPIs.AccountAdjustment(payment.MSISDN, Convert.ToDecimal(payment.Amount),/* orderID/**/orderID + "_" + payment.ID, nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
@@ -939,7 +908,6 @@ namespace LP.WSC.Micro.QuickTopUp.API
 
                                 else
                                 {
-                                    db.RechargeUniqueTransactionNumber.Remove(rechargeUniqueTransaction);
                                     payment.UpdateStatusDate = DateTime.Now;
                                     payment.Status = (int)status;
                                     payment.IsConfirmed = true;

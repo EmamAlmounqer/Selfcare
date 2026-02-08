@@ -58,21 +58,21 @@
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\LP.WSC.Micro.CreditTransfer.V2.API\bin\EntityFramework.dll</HintPath>
+      <HintPath>..\..\..\..\..\..\Dlls\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework.SqlServer">
-      <HintPath>..\LP.WSC.Micro.CreditTransfer.V2.API\bin\EntityFramework.SqlServer.dll</HintPath>
+      <HintPath>..\..\..\..\..\..\Dlls\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Practices.ServiceLocation">
-      <HintPath>..\..\..\..\Downloads\Dlls\Microsoft.Practices.ServiceLocation.dll</HintPath>
+      <HintPath>..\..\..\..\..\..\Dlls\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity">
-      <HintPath>..\..\..\..\Downloads\Dlls\Microsoft.Practices.Unity.dll</HintPath>
+      <HintPath>..\..\..\..\..\..\Dlls\Microsoft.Practices.Unity.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity.Interception">
       <HintPath>..\LP.WSC.Micro.GetPlans.API.v6\bin\Microsoft.Practices.Unity.Interception.dll</HintPath>
-      <HintPath>..\..\..\..\Downloads\Dlls\Microsoft.Practices.Unity.Interception.dll</HintPath>
+      <HintPath>..\..\..\..\..\..\Dlls\Microsoft.Practices.Unity.Interception.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity">
       <HintPath>..\..\selfcare\External\Dlls\Microsoft.Practices.Unity.dll</HintPath>
@@ -91,7 +91,7 @@
       <HintPath>C:\Dlls\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core">
-      <HintPath>..\GetLookUps.API\bin\Swashbuckle.Core.dll</HintPath>
+      <HintPath>..\..\..\..\..\..\Dlls\Swashbuckle.Core.dll</HintPath>
     </Reference>
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Net.Http.Formatting, Version=5.2.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
