@@ -28,6 +28,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
         private string FriendiFreeDataCS = System.Configuration.ConfigurationManager.AppSettings["FriendiFreeDataCS"] ?? "CS_FA_0_Data_Bonus_3DSecure_10MB";
         private string VirginFreeDataCS = System.Configuration.ConfigurationManager.AppSettings["VirginFreeDataCS"] ?? "CS_VM_0_Data_Bonus_3DSecure_10MB";
         private bool IsOman = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOman"]??"false");
+        private bool CallModifyStatus = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["CallModifyStatus"] ??"false");
         private decimal MaxRechargeAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MaxRechargeAmount"]);
         private string AggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["AggWalletCounter"];
         private string FRiENDiAggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["FRiENDiAggWalletCounter"];
@@ -1312,7 +1313,7 @@ namespace LP.WSC.Micro.QuickTopUp.API
 
         public bool ModifyCustomerStatus(string MSISDN)
         {
-            if (IsOman)
+            if (!CallModifyStatus)
             {
                 return true;
             }
