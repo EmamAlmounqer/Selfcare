@@ -169,7 +169,7 @@ namespace LP.WSC.Micro.CheckEligibility.API
             return Result;
         }
 
-        public GetTypeResponse GetType()
+        public GetTypeResponse GetType(string MSISDN)
         {
 
             GetTypeResponse Result = new GetTypeResponse();
@@ -182,9 +182,20 @@ namespace LP.WSC.Micro.CheckEligibility.API
             using (WSCEntities db = new WSCEntities())
             {
                 int customerCode = 0;
-                int registrationId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                
                 // checking customer product code
-                Booked_Numbers booked = db.Booked_Numbers.Where(x => x.RegId == registrationId).FirstOrDefault();
+                Booked_Numbers booked=new Booked_Numbers();
+                if (!string.IsNullOrEmpty(MSISDN))
+                {
+                    booked = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber==MSISDN && x.ReservationStatus==3);
+                }
+                else
+                {
+                    int registrationId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
+                    booked = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registrationId);
+                }
+                    
                 if (booked != null) customerCode = Convert.ToInt16(booked.ProductCode);
 
                 using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())

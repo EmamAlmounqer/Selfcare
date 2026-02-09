@@ -177,7 +177,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
         #endregion
         [Route("Type")]
         [HttpGet]
-        public GetTypeResponse GetType()
+        public GetTypeResponse GetType(string MSISDN = "")
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -191,7 +191,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API.Controllers
 
                     using (CheckEligibilitOperation checkEligibilitOperation = new CheckEligibilitOperation())
                     {
-                        returnParam = checkEligibilitOperation.GetType();
+                        returnParam = checkEligibilitOperation.GetType(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetType");
                     }
