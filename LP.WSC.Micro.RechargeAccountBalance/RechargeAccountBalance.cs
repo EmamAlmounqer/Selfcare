@@ -21,6 +21,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
     public class RechargeAccountBalance
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private bool CallModifyCustomerStatus = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["CallModifyCustomerStatus"]??"false");
         private int MaximumAllowedWalletAmount = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAllowedWalletAmount"]);
         private int _maximumAmountAllowedForOfflinePayment = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAmountAllowedForOfflinePayment"] ?? "200");
 
@@ -826,6 +827,10 @@ namespace LP.WSC.Micro.RechargeAccountBalance
         //}
         public bool ModifyCustomerStatus(string MSISDN)
         {
+            if (!CallModifyCustomerStatus)
+            {
+                return true;
+            }
             #region Check nobill status
             IRestResponse response = null;
             RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseModifyStatusURL"]);
