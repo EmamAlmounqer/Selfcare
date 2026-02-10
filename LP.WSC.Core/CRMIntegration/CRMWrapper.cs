@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.Logs;
+using LP.WSC.Core.Logs;
 using LP.WSC.Core.SendEmailPRTGAndCriticalError;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataContracts;
@@ -1496,7 +1496,12 @@ namespace LP.WSC.Core.CRMIntegration
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             //request.Headers.Add("Content-Type", "application/json");
-            request.Headers.Add("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(ConfigurationManager.AppSettings["UserName"] + ":" + ConfigurationManager.AppSettings["Password"])));
+            // Check environment variables first, then fallback to web.config
+            string userName = Environment.GetEnvironmentVariable("TYGO_CRM_USERNAME") 
+                ?? ConfigurationManager.AppSettings["UserName"];
+            string password = Environment.GetEnvironmentVariable("TYGO_CRM_PASSWORD") 
+                ?? ConfigurationManager.AppSettings["Password"];
+            request.Headers.Add("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes(userName + ":" + password)));
             return base.SendAsync(request, cancellationToken);
         }
     }

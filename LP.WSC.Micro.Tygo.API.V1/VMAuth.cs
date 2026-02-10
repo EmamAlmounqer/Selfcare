@@ -1,4 +1,5 @@
-﻿using System.Configuration;
+using System;
+using System.Configuration;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -9,7 +10,9 @@ namespace LP.WSC.Micro.Tygo.API.V1
 {
     public class VMAuth : AuthorizationFilterAttribute
     {
-        private static readonly string _scAppKey = ConfigurationManager.AppSettings["ScAppKey"];
+        // Check environment variable first, then fallback to web.config
+        string _scAppKey = Environment.GetEnvironmentVariable("TYGO_SC_APP_KEY") 
+            ?? ConfigurationManager.AppSettings["ScAppKey"];
         public override void OnAuthorization(HttpActionContext actionContext)
         {
             var request = actionContext.Request;
@@ -31,7 +34,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
             {
                 actionContext.Response = request.CreateResponse(
                     HttpStatusCode.Unauthorized,
-                    new { Message = "Missing or invalid sc-app-key header" });
+                    new { Message = "Missing or invalid sc-app-key header." });
                 return;
             }
 

@@ -22,8 +22,11 @@ namespace LP.WSC.Core.CASIntegration
             _baseAddress = ConfigurationManager.AppSettings["CASBaseUrl"];
 
             // Initialize Basic Auth header once from config
-            string casUserName = ConfigurationManager.AppSettings["CASUserName"];
-            string casPassword = ConfigurationManager.AppSettings["CASPassword"];
+            // Check environment variables first, then fallback to web.config
+            string casUserName = Environment.GetEnvironmentVariable("TYGO_CAS_USERNAME") 
+                ?? ConfigurationManager.AppSettings["CASUserName"];
+            string casPassword = Environment.GetEnvironmentVariable("TYGO_CAS_PASSWORD") 
+                ?? ConfigurationManager.AppSettings["CASPassword"];
             if (!string.IsNullOrEmpty(casUserName) && !string.IsNullOrEmpty(casPassword))
             {
                 string credentials = Convert.ToBase64String(Encoding.UTF8.GetBytes($"{casUserName}:{casPassword}"));

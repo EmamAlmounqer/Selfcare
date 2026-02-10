@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.Logs;
+using LP.WSC.Core.Logs;
 using LP.WSC.Core.SessionsManagement;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -30,8 +30,11 @@ namespace LP.WSC.Core.SematiIntegration
         static SematiWrapper()
         {
             _baseAddress = ConfigurationManager.AppSettings["SematiBaseAddress"];
-            _sematiUserName = ConfigurationManager.AppSettings["SematiUserName"];
-            _sematiPassword = ConfigurationManager.AppSettings["SematiPassword"];
+            // Check environment variables first, then fallback to web.config
+            _sematiUserName = Environment.GetEnvironmentVariable("TYGO_SEMATI_USERNAME") 
+                ?? ConfigurationManager.AppSettings["SematiUserName"];
+            _sematiPassword = Environment.GetEnvironmentVariable("TYGO_SEMATI_PASSWORD") 
+                ?? ConfigurationManager.AppSettings["SematiPassword"];
         }
 
         private static HttpClient GetHttpClient()
