@@ -444,6 +444,8 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public string PackTag { get; set; }
         [DataMember]
         public int ProductCode { set; get; }
+        [DataMember]
+        public string HighlightService { get; set; }
     }
 
     public class PlanSearchFilters
