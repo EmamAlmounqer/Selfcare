@@ -180,12 +180,25 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
                     VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == _vanityVersion || x.Version == null));
                     
-                    // Check if there's already a primary number for this registration
+                    // Check if there's already a primary number for this CustomerID (across all registrations)
                     // If yes, set IsPrimary = false for the new number; otherwise set it to true
-                    bool hasExistingPrimaryNumber = db.Booked_Numbers.Any(x => 
-                        x.RegId == registration.ID && 
-                        x.IsPrimary == true && 
-                        x.ReservationStatus == (int)ReservationType.commit);
+                    // This ensures only one primary number per CustomerID (parent + child accounts)
+                    bool hasExistingPrimaryNumber = false;
+                    if (!string.IsNullOrEmpty(registration.CustomerID))
+                    {
+                        hasExistingPrimaryNumber = db.Booked_Numbers.Any(x => 
+                            x.Registration.CustomerID == registration.CustomerID && 
+                            x.IsPrimary == true && 
+                            x.ReservationStatus == (int)ReservationType.commit);
+                    }
+                    else
+                    {
+                        // Fallback to RegId check if CustomerID is not available
+                        hasExistingPrimaryNumber = db.Booked_Numbers.Any(x => 
+                            x.RegId == registration.ID && 
+                            x.IsPrimary == true && 
+                            x.ReservationStatus == (int)ReservationType.commit);
+                    }
                     
                     Booked_Numbers booked_numbers = new Booked_Numbers();
                     booked_numbers.RegId = registration.ID;

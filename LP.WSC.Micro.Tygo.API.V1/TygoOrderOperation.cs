@@ -280,8 +280,15 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         return response;
                     }
 
-                    // Validate order ownership - device-id must belong to the Registration that created the order
-                    if (order.RegID != requestingRegistration.ID)
+                    // Validate order ownership - device-id must belong to the Registration that created the order,
+                    // OR the requesting registration must have Access to the order's booked number (family parent accessing child's order)
+                    bool isDirectOwner = order.RegID == requestingRegistration.ID;
+                    bool hasAccessViaFamily = db.Access.Any(a =>
+                        a.RegID == requestingRegistration.ID &&
+                        a.BookedNumberID == order.BookedNumberID &&
+                        a.AccessTypeID == 1);
+
+                    if (!isDirectOwner && !hasAccessViaFamily)
                     {
                         response.Response = (new ValidationMsg())[ResponseCode.AccessDenied].Result;
                         response.Response.ErrorMessage = "You do not have permission to access this order";
@@ -528,6 +535,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
+                        int parentRegId = registration.ID;  // Device holder / parent - used for Access and CustomerAgeRange
+
                         // 1.7. Validate customer eligibility from database (defense in depth)
                         if (registration != null)
                         {
@@ -574,22 +583,170 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             }
                         }
 
-                        // 6. Handle recurring customer: Link to existing Registration if email exists
-                        if (isRecurringCustomer && existingRegistrationByEmail.ID != registration.ID)
+                        // 6. Handle recurring customer scenarios using helper function
+                        string deviceId = registration.DeviceId;
+                        var scenarioResult = RecurringCustomerScenarioHelper.HandleRecurringCustomerScenario(
+                            deviceId,
+                            request.Customer.Email,
+                            registration,
+                            existingRegistrationByEmail,
+                            bookedNumber);
+
+                        // log the scenerio result for debugging
+                        string scenarioLogDetails = $"RecurringCustomerScenarioHelper result: " +
+                            $"DeviceId='{deviceId}', " +
+                            $"Email='{request.Customer.Email}', " +
+                            $"RegId={registration.ID}, " +
+                            $"ExistingRegistrationByEmailId={(existingRegistrationByEmail != null ? existingRegistrationByEmail.ID.ToString() : "null")}, " +
+                            $"ChildAccountCreated={scenarioResult.ChildAccountCreated}, " +
+                            $"ShouldLinkToExistingRegistration={scenarioResult.ShouldLinkToExistingRegistration}, " +
+                            $"LinkedRegistrationId={(scenarioResult.LinkedRegistration != null ? scenarioResult.LinkedRegistration.ID.ToString() : "null")}, " +
+                            $"IsBlocked={scenarioResult.IsBlocked}, " +
+                            $"ErrorResponseCode={scenarioResult.ErrorResponseCode}";
+                        LP.WSC.Core.Logs.Logs.Information(scenarioLogDetails, "PlaceOrder", null);
+
+                        // Handle blocked scenario (Scenario 3)
+                        if (scenarioResult.IsBlocked)
                         {
-                            // Link this booking to the existing Registration (family account)
-                            bookedNumber.RegId = existingRegistrationByEmail.ID;
-                            registration = existingRegistrationByEmail;
+                            response.Response = (new ValidationMsg())[scenarioResult.ErrorResponseCode.Value].Result;
+                            response.Response.ErrorMessage = scenarioResult.ErrorMessage;
+                            return response;
+                        }
+
+                        // Handle error from child account creation
+                        if (scenarioResult.ErrorResponseCode.HasValue)
+                        {
+                            response.Response = (new ValidationMsg())[scenarioResult.ErrorResponseCode.Value].Result;
+                            response.Response.ErrorMessage = scenarioResult.ErrorMessage;
+                            return response;
+                        }
+
+                        // Scenario 1 and 2: Create new Registration record (without device-id) for child account
+                        if ((scenarioResult.Scenario == RecurringCustomerScenarioResult.ScenarioType.Scenario1 || 
+                             scenarioResult.Scenario == RecurringCustomerScenarioResult.ScenarioType.Scenario2) &&
+                            scenarioResult.ChildAccountCreated)
+                        {
+                            // Create new Registration record for child account (no device-id, linked via CustomerID)
+                            Registration newChildRegistration = new Registration()
+                            {
+                                DateTime = DateTime.Now,
+                                AccountStatus = (int)DataContracts.StatusCode.RegisteredInWSC,
+                                IsActive = true,
+                                DeviceId = null, // No device-id for child accounts
+                                ProductCode = "1",
+                                IsLoggedin = false,
+                                IsEmailValidated = request.Customer.EmailVerified,
+                                IsEmailVerified = request.Customer.EmailVerified,
+                                WeightDeliveryQueue = 0,
+                                IsDealerReg = false,
+                                Email = request.Customer.Email,
+                                IDNumber = request.Nationality.Id,
+                                IDType = int.Parse(request.Nationality.IdType),
+                                PrimaryMSISDN = request.Customer.ContactNumber,
+                                ChannelID = "TYGO",
+                                CustomerID = scenarioResult.ParentCustomerID ?? registration.CustomerID, // Same CustomerID as parent
+                                AccountNumber = null // NULL for child registrations (per CSV pattern)
+                            };
+
+                            db.Registration.Add(newChildRegistration);
+                            db.SaveChanges();
+
+                            // Link bookedNumber to the new child registration
+                            bookedNumber.RegId = newChildRegistration.ID;
+                            // Ensure CRMAccountID is set (it was set in helper, but ensure it's persisted)
+                            if (!string.IsNullOrEmpty(scenarioResult.ChildAccountNo))
+                            {
+                                bookedNumber.CRMAccountID = scenarioResult.ChildAccountNo;
+                            }
+                            registration = newChildRegistration;
+
+                            // Create Access record so parent can see/manage child number (family convention)
+                            var access = new Access
+                            {
+                                RegID = parentRegId,
+                                BookedNumberID = bookedNumber.ID,
+                                AccessTypeID = 1,
+                                TagName = "child-diffEmail"
+                            };
+                            db.Access.Add(access);
+
+                            var customerAgeRange = new CustomerAgeRange
+                            {
+                                MainRegId = parentRegId,
+                                SubRegId = newChildRegistration.ID,
+                                BookedNumberId = bookedNumber.ID,
+                                AgeRangeId = 2,
+                                TagName = "child-diffEmail",
+                                CreationDate = DateTime.Now
+                            };
+                            db.CustomerAgeRange.Add(customerAgeRange);
+
                             LP.WSC.Core.Logs.Logs.Information(
-                                $"Recurring customer detected. Linking booking to existing Registration: " +
+                                $"Created new Registration record for child account ({scenarioResult.Scenario}): " +
                                 $"Email='{request.Customer.Email}', " +
-                                $"ExistingRegId={existingRegistrationByEmail.ID}, " +
+                                $"NewRegId={newChildRegistration.ID}, " +
+                                $"CustomerID='{scenarioResult.ParentCustomerID ?? registration.CustomerID}', " +
+                                $"AccountNumber=NULL (child registration), " +
+                                $"CRMAccountID='{bookedNumber.CRMAccountID}', " +
                                 $"BookedNumberID={bookedNumber.ID}",
                                 "PlaceOrder", null);
                         }
+                        // Link to existing registration if needed (for other scenarios)
+                        else if (scenarioResult.ShouldLinkToExistingRegistration && scenarioResult.LinkedRegistration != null)
+                        {
+                            bookedNumber.RegId = scenarioResult.LinkedRegistration.ID;
+                            registration = scenarioResult.LinkedRegistration;
 
-                        // 6.5. Update Registration with customer data (skip for recurring customers)
-                        if (!isRecurringCustomer)
+                            // Create Access record - parent can see/manage child number
+                            var access = new Access
+                            {
+                                RegID = parentRegId,
+                                BookedNumberID = bookedNumber.ID,
+                                AccessTypeID = 1,
+                                TagName = "child-diffEmail"
+                            };
+                            db.Access.Add(access);
+
+                            var customerAgeRange = new CustomerAgeRange
+                            {
+                                MainRegId = parentRegId,
+                                SubRegId = scenarioResult.LinkedRegistration.ID,
+                                BookedNumberId = bookedNumber.ID,
+                                AgeRangeId = 2,
+                                TagName = "child-diffEmail",
+                                CreationDate = DateTime.Now
+                            };
+                            db.CustomerAgeRange.Add(customerAgeRange);
+                        }
+                        // Same registration, second order (parent or child adding another number) - Create CustomerAgeRange only
+                        // Do NOT create for Scenario None (first-time parent) - avoids cyclic self-reference
+                        else if (bookedNumber.RegId == parentRegId &&
+                                 !scenarioResult.ChildAccountCreated &&
+                                 !scenarioResult.ShouldLinkToExistingRegistration &&
+                                 scenarioResult.Scenario == RecurringCustomerScenarioResult.ScenarioType.Scenario2)
+                        {
+                            var customerAgeRange = new CustomerAgeRange
+                            {
+                                MainRegId = parentRegId,
+                                SubRegId = parentRegId,
+                                BookedNumberId = bookedNumber.ID,
+                                AgeRangeId = 2,
+                                TagName = "child-sameEmail",
+                                CreationDate = DateTime.Now
+                            };
+                            db.CustomerAgeRange.Add(customerAgeRange);
+                        }
+
+                        // 6.5. Update Registration with customer data (skip for recurring customers and newly created child registrations)
+                        isRecurringCustomer = existingRegistrationByEmail != null;
+                        // Skip registration updates for newly created child registrations (Scenario 1 and 2)
+                        bool isNewChildRegistration = scenarioResult.ShouldCreateNewRegistration || 
+                            (scenarioResult.Scenario == RecurringCustomerScenarioResult.ScenarioType.Scenario1 && 
+                             scenarioResult.ChildAccountCreated) ||
+                            (scenarioResult.Scenario == RecurringCustomerScenarioResult.ScenarioType.Scenario2 && 
+                             scenarioResult.ChildAccountCreated);
+                        
+                        if (!isRecurringCustomer && !isNewChildRegistration)
                         {
                             registration.Email = request.Customer.Email;
                             registration.IDNumber = request.Nationality.Id;
@@ -602,24 +759,11 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             registration.AccountStatus = (int)DataContracts.StatusCode.RegisteredInWSC; // Value 2
                         }
 
-                        // 6.6. For recurring customers, validate and reuse existing CustomerID and AccountNumber
-                        bool hasExistingCrmData = false;
-                        if (isRecurringCustomer && registration != null)
-                        {
-                            if (!string.IsNullOrEmpty(registration.CustomerID) && 
-                                !string.IsNullOrEmpty(registration.AccountNumber))
-                            {
-                                // Reuse existing CRM data - no need to call CRM
-                                hasExistingCrmData = true;
-                                LP.WSC.Core.Logs.Logs.Information(
-                                    $"Recurring customer with existing CRM data. Reusing: " +
-                                    $"Email='{request.Customer.Email}', " +
-                                    $"CustomerID='{registration.CustomerID}', " +
-                                    $"AccountNumber='{registration.AccountNumber}', " +
-                                    $"RegId={registration.ID}",
-                                    "PlaceOrder", null);
-                            }
-                        }
+                        // Track if we have existing CRM data (for skipping AddCustomer call)
+                        bool hasExistingCrmData = scenarioResult.ChildAccountCreated || 
+                            (isRecurringCustomer && !string.IsNullOrEmpty(registration.CustomerID) && 
+                             !string.IsNullOrEmpty(registration.AccountNumber));
+                        
 
                         // 7. Create CRM Account if needed (skip for recurring customers with existing CRM data)
                         if (!isRecurringCustomer && string.IsNullOrEmpty(registration.CustomerID))
@@ -634,16 +778,78 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                 // Handle CRMResponseCode = 1 (customer already exists)
                                 if (crmResponse.CRMResponseCode == 1)
                                 {
-                                    // Customer exists in CRM but not in our system - log and continue
-                                    LP.WSC.Core.Logs.Logs.Information(
-                                        $"Customer already exists in CRM but not in Registration: " +
-                                        $"Email='{request.Customer.Email}', " +
-                                        $"StatusCode={crmResponse.StatusCode}, " +
-                                        $"CRMResponseCode={crmResponse.CRMResponseCode}, " +
-                                        $"RegId={registration.ID}. " +
-                                        $"TODO: Implement CRM customer lookup API to retrieve AccountNo and ContactId.",
-                                        "PlaceOrder", null);
-                                    // Continue without CRM integration - customer lookup API will be implemented later
+                                    // Customer exists in CRM - try to create child account if ContactId is available
+                                    if (crmResponse.Data != null && !string.IsNullOrEmpty(crmResponse.Data.ContactId))
+                                    {
+                                        try
+                                        {
+                                            AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() 
+                                            { 
+                                                EmailAddress = request.Customer.Email, 
+                                                ContactID = Convert.ToInt32(crmResponse.Data.ContactId) 
+                                            });
+                                            
+                                            if (AddAccounts.StatusCode == (int)CRMEnums.CRM_Response.Success && 
+                                                AddAccounts.Data != null && 
+                                                !string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
+                                            {
+                                                registration.CustomerID = crmResponse.Data.ContactId;
+                                                registration.AccountNumber = crmResponse.Data.AccountNo;
+                                                bookedNumber.CRMAccountID = AddAccounts.Data.AccountNo;
+                                                LP.WSC.Core.Logs.Logs.Information(
+                                                    $"Customer exists in CRM, child account created: " +
+                                                    $"Email='{request.Customer.Email}', " +
+                                                    $"ChildAccountNo='{AddAccounts.Data.AccountNo}', " +
+                                                    $"CustomerID='{crmResponse.Data.ContactId}', " +
+                                                    $"RegId={registration.ID}",
+                                                    "PlaceOrder", null);
+                                            }
+                                            else
+                                            {
+                                                // AddAccounts failed - email cannot be used
+                                                string errorDetails = $"CRM AddAccounts failed after AddCustomer returned existing customer: " +
+                                                    $"Email='{request.Customer.Email}', " +
+                                                    $"StatusCode={AddAccounts.StatusCode}, " +
+                                                    $"CRMResponseCode={AddAccounts.CRMResponseCode}, " +
+                                                    $"Status='{AddAccounts.Status}', " +
+                                                    $"Message='{AddAccounts.Message}', " +
+                                                    $"RegId={registration.ID}";
+                                                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccounts in PlaceOrder",
+                                                    "Email=" + request.Customer.Email,
+                                                    errorDetails);
+                                                
+                                                response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                                                response.Response.ErrorMessage = "Unable to create account with this email address. Please use a different email address.";
+                                                return response;
+                                            }
+                                        }
+                                        catch (Exception addAccountsEx)
+                                        {
+                                            LP.WSC.Core.Logs.Logs.Error(addAccountsEx, 
+                                                $"CRM AddAccounts exception after AddCustomer returned existing customer: " +
+                                                $"Email='{request.Customer.Email}', " +
+                                                $"RegId={registration.ID}");
+                                            
+                                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                                            response.Response.ErrorMessage = "Unable to create account with this email address. Please use a different email address.";
+                                            return response;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        // Customer exists but no ContactId available - cannot proceed
+                                        LP.WSC.Core.Logs.Logs.Information(
+                                            $"Customer already exists in CRM but ContactId not available: " +
+                                            $"Email='{request.Customer.Email}', " +
+                                            $"StatusCode={crmResponse.StatusCode}, " +
+                                            $"CRMResponseCode={crmResponse.CRMResponseCode}, " +
+                                            $"RegId={registration.ID}",
+                                            "PlaceOrder", null);
+                                        
+                                        response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                                        response.Response.ErrorMessage = "Unable to create account with this email address. Please use a different email address.";
+                                        return response;
+                                    }
                                 }
                                 else if (crmResponse.StatusCode == (int)CRMEnums.CRM_Response.Success &&
                                     crmResponse.Data != null &&
@@ -653,6 +859,17 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                     // Success - update Registration with CRM data
                                     registration.CustomerID = crmResponse.Data.ContactId;
                                     registration.AccountNumber = crmResponse.Data.AccountNo;
+                                    // Update bookedNumber.CRMAccountID for new customers
+                                    bookedNumber.CRMAccountID = crmResponse.Data.AccountNo;
+                                    
+                                    LP.WSC.Core.Logs.Logs.Information(
+                                        $"New customer CRM account created successfully: " +
+                                        $"Email='{request.Customer.Email}', " +
+                                        $"AccountNo='{crmResponse.Data.AccountNo}', " +
+                                        $"CustomerID='{crmResponse.Data.ContactId}', " +
+                                        $"RegId={registration.ID}, " +
+                                        $"CRMAccountID set in bookedNumber",
+                                        "PlaceOrder", null);
                                 }
                                 else
                                 {
@@ -2052,6 +2269,54 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         idTypeCode = tygoOrder.IDType.ToIdTypeCode();
                     }
 
+                    // 6.6. Get parentNobillCustomerNo (nobillcontactid) from CRM for CAS activation - only for family onboarding
+                    // First-time: empty string. Family: VirginOrderID -> TygoOrder -> Registration.CustomerID -> ReadCustomer -> nobillcontactid
+                    bool isFamilyMember = string.IsNullOrEmpty(registration.AccountNumber) ||
+                                         db.CustomerAgeRange.Any(x => x.BookedNumberId == bookedNumber.ID);
+                    string parentNobillCustomerNo = string.Empty;
+
+                    if (isFamilyMember && !string.IsNullOrEmpty(registration.CustomerID))
+                    {
+                        try
+                        {
+                            ReadCustomerResponse readCustomerResponse = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = registration.CustomerID });
+                            if (readCustomerResponse != null &&
+                                readCustomerResponse.StatusCode == (int)CRMEnums.CRM_Response.Success &&
+                                readCustomerResponse.Data != null &&
+                                !string.IsNullOrEmpty(readCustomerResponse.Data.nobillcontactid))
+                            {
+                                parentNobillCustomerNo = readCustomerResponse.Data.nobillcontactid;
+                                LP.WSC.Core.Logs.Logs.Information(
+                                    $"CheckoutActivation - parentNobillCustomerNo retrieved from CRM (family onboarding): " +
+                                    $"VirginOrderID={request.VirginOrderID}, " +
+                                    $"CustomerID={registration.CustomerID}, " +
+                                    $"nobillcontactid={parentNobillCustomerNo}",
+                                    "CheckoutActivation", null);
+                            }
+                            else
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReadCustomer in CheckoutActivation",
+                                    $"VirginOrderID={request.VirginOrderID}",
+                                    $"ReadCustomer did not return nobillcontactid: StatusCode={readCustomerResponse?.StatusCode}, HasData={readCustomerResponse?.Data != null}");
+                                response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                response.isSucceeded = false;
+                                response.apiStatusCode = 500;
+                                response.errorMessage = "The account addition in CRM failed. Please contact support.";
+                                return response;
+                            }
+                        }
+                        catch (Exception readCrmEx)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(readCrmEx,
+                                $"CheckoutActivation - ReadCustomer exception: VirginOrderID={request.VirginOrderID}, CustomerID={registration.CustomerID}");
+                            response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                            response.isSucceeded = false;
+                            response.apiStatusCode = 500;
+                            response.errorMessage = "The account addition in CRM failed. Please contact support.";
+                            return response;
+                        }
+                    }
+
                     // 7. Build CAS activation request
                     CasActivationRequest casRequest = new CasActivationRequest
                     {
@@ -2076,13 +2341,17 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         Process = "NORMAL",
                         RatePlan = ratePlan,
                         ReceiptNumber = String.Empty,
-                        cRMAccountID = registration.AccountNumber,
+                        cRMAccountID = !string.IsNullOrEmpty(bookedNumber.CRMAccountID) 
+                            ? bookedNumber.CRMAccountID 
+                            : registration.AccountNumber,
                         cRMContactID = registration.CustomerID,
                         deviceId = registration.DeviceId,
                         scProductCode = scProductCode,
                         simPrice = tygoOrder.TotalAmount ?? 0,
                         PromotionIds = new[] { 88 },
-                        ReferenceNo = tygoOrder.OtpReferenceNo
+                        ReferenceNo = tygoOrder.OtpReferenceNo,
+                        IsFamilyMember = isFamilyMember,
+                        ParentNobillCustomerNo = parentNobillCustomerNo ?? string.Empty
                     };
 
                     // Use TotalAmount from TygoOrder which includes discounted price with VAT

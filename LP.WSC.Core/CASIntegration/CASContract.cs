@@ -93,6 +93,15 @@ namespace LP.WSC.Core.CASIntegration
 
         [DataMember]
         public string ReferenceNo { get; set; }
+
+        [DataMember]
+        public bool IsFamilyMember { get; set; }
+
+        /// <summary>
+        /// Nobill Customer No (nobillcontactid) from CRM ReadCustomer response - used for family activation
+        /// </summary>
+        [DataMember]
+        public string ParentNobillCustomerNo { get; set; }
     }
 
     /// <summary>
