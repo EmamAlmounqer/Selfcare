@@ -1774,6 +1774,18 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             return response;
                         }
 
+                        // 9.5. Validate reservation has not expired
+                        if (tygoOrder.ExpiresAt < DateTime.Now ||
+                            (tygoOrder.Booked_Numbers.BookingExpiryDate.HasValue &&
+                             tygoOrder.Booked_Numbers.BookingExpiryDate.Value < DateTime.Now))
+                        {
+                            string errorDetails = $"ConfirmOrderPayment - Reservation expired: VirginOrderId={request.VirginOrderId}, ExpiresAt={tygoOrder.ExpiresAt}";
+                            LP.WSC.Core.Logs.Logs.Information(errorDetails, "ConfirmOrderPayment", null);
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.Response.ErrorMessage = "Cannot confirm payment. Reservation has expired.";
+                            return response;
+                        }
+
                         // 10. Create ServicePayment record
                         ServicePayment servicePayment = new ServicePayment
                         {
@@ -2234,6 +2246,17 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         response.isSucceeded = false;
                         response.apiStatusCode = 400;
                         response.errorMessage = "OTP must be verified before activation.";
+                        return response;
+                    }
+
+                    // 5.5. Validate reservation has not expired
+                    if (tygoOrder.ExpiresAt < DateTime.Now ||
+                        (bookedNumber.BookingExpiryDate.HasValue && bookedNumber.BookingExpiryDate.Value < DateTime.Now))
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                        response.isSucceeded = false;
+                        response.apiStatusCode = 400;
+                        response.errorMessage = "Cannot activate. Reservation has expired.";
                         return response;
                     }
 
