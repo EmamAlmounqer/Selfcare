@@ -52,7 +52,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                             .Select(e => e.ErrorMessage)
                             .FirstOrDefault();
 
-                        string errorMessage = firstError ?? "Validation error occurred";
+                        string errorMessage = !string.IsNullOrEmpty(firstError) ? firstError : "Validation error occurred";
 
                         returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                         var errorResponse = StandardApiResponse<CheckEligibilityStandardResponse>.Error(
@@ -644,7 +644,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 .Select(e => e.ErrorMessage)
                 .FirstOrDefault();
 
-            string errorMessage = firstError ?? "Validation error occurred";
+            string errorMessage = !string.IsNullOrEmpty(firstError) ? firstError : "Validation error occurred";
 
             returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
             var errorResponse = StandardApiResponse<T>.Error(
