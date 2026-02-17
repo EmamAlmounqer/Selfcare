@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http.Controllers;
 using System.Web.Http.Filters;
+using LP.WSC.Micro.DataContact.Tygo.V1;
 
 namespace LP.WSC.Micro.Tygo.API.V1
 {
@@ -32,9 +33,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
             // Validate sc-app-key header
             if (string.IsNullOrEmpty(scAppKey) || scAppKey != _scAppKey)
             {
-                actionContext.Response = request.CreateResponse(
-                    HttpStatusCode.Unauthorized,
-                    new { Message = "Missing or invalid sc-app-key header." });
+                var errorResponse = StandardApiResponse<object>.Error(-401, "Missing or invalid sc-app-key header.");
+                actionContext.Response = request.CreateResponse(HttpStatusCode.Unauthorized, errorResponse);
                 return;
             }
 
@@ -65,9 +65,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
             // For non-GetPlans endpoints, device-id is still required
             if (!isGetPlansEndpoint && deviceId == null)
             {
-                actionContext.Response = request.CreateResponse(
-                    HttpStatusCode.Unauthorized,
-                    new { Message = "Missing device-Id header" });
+                var errorResponse = StandardApiResponse<object>.Error(-401, "Missing device-Id header");
+                actionContext.Response = request.CreateResponse(HttpStatusCode.Unauthorized, errorResponse);
                 return;
             }
         }

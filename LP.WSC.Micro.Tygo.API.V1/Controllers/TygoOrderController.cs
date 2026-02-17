@@ -2,6 +2,7 @@ using LP.WSC.Core.General;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.Tygo.Plans.V1;
 using LP.WSC.Micro.DataContact.Tygo.V1;
+using LP.WSC.Micro.Tygo.API.V1.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -75,7 +76,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                             "All parameters are required"
                         );
                         errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
-                        return Content(HttpStatusCode.OK, errorResponse);
+                        return Content(HttpStatusCode.BadRequest, errorResponse);
                     }
 
                     // Validate KSA nationality requirement for Tygo
@@ -87,7 +88,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                             "Only KSA nationals and iqama holders are eligible for Tygo services"
                         );
                         errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
-                        return Content(HttpStatusCode.OK, errorResponse);
+                        return Content(HttpStatusCode.BadRequest, errorResponse);
                     }
 
                     // Extract Device-id from headers
@@ -106,7 +107,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                             "Device-id header is required"
                         );
                         errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
-                        return Content(HttpStatusCode.OK, errorResponse);
+                        return Content(HttpStatusCode.BadRequest, errorResponse);
                     }
 
                     using (TygoOrderOperation tygoOperation = new TygoOrderOperation())
@@ -125,7 +126,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                         ex.Message
                     );
                     errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.BadRequest, errorResponse);
                 }
                 catch (Exception ex)
                 {
@@ -133,7 +134,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     var errorResponse = StandardApiResponse<CheckEligibilityStandardResponse>.ErrorFromReturnResponse(returnParam);
                     errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.InternalServerError, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
@@ -149,7 +150,8 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 {
                     var errorResponse = StandardApiResponse<CheckEligibilityStandardResponse>.ErrorFromReturnResponse(returnParam);
                     errorResponse.returnData.Add(new CheckEligibilityStandardResponse { isEligible = false });
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    var httpStatus = TygoHttpStatusHelper.GetStatusForError(0, returnParam.Response?.Code);
+                    return Content(httpStatus, errorResponse);
                 }
             }
         }
@@ -219,14 +221,14 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     var errorResponse = StandardApiResponse<GetOrderByIdStandardResponse>.ErrorFromReturnResponse(returnParam);
                     errorResponse.errorMessage = ex.Message;
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.BadRequest, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     var errorResponse = StandardApiResponse<GetOrderByIdStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.InternalServerError, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
@@ -246,7 +248,8 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 else
                 {
                     var errorResponse = StandardApiResponse<GetOrderByIdStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    var httpStatus = TygoHttpStatusHelper.GetStatusForError(0, returnParam.Response?.Code);
+                    return Content(httpStatus, errorResponse);
                 }
             }
         }
@@ -297,14 +300,14 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     var errorResponse = StandardApiResponse<PlaceOrderStandardResponse>.ErrorFromReturnResponse(returnParam);
                     errorResponse.errorMessage = ex.Message;
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.BadRequest, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     var errorResponse = StandardApiResponse<PlaceOrderStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.InternalServerError, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
@@ -329,7 +332,8 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 else
                 {
                     var errorResponse = StandardApiResponse<PlaceOrderStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    var httpStatus = TygoHttpStatusHelper.GetStatusForError(0, returnParam.Response?.Code);
+                    return Content(httpStatus, errorResponse);
                 }
             }
         }
@@ -378,14 +382,14 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     var errorResponse = StandardApiResponse<VerifyOtpStandardResponse>.ErrorFromReturnResponse(returnParam);
                     errorResponse.errorMessage = ex.Message;
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.BadRequest, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     var errorResponse = StandardApiResponse<VerifyOtpStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.InternalServerError, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
@@ -400,7 +404,8 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 else
                 {
                     var errorResponse = StandardApiResponse<VerifyOtpStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    var httpStatus = TygoHttpStatusHelper.GetStatusForError(0, returnParam.Response?.Code);
+                    return Content(httpStatus, errorResponse);
                 }
             }
         }
@@ -448,14 +453,14 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     var errorResponse = StandardApiResponse<ResendOtpStandardResponse>.ErrorFromReturnResponse(returnParam);
                     errorResponse.errorMessage = ex.Message;
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.BadRequest, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     var errorResponse = StandardApiResponse<ResendOtpStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.InternalServerError, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
@@ -471,7 +476,8 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 else
                 {
                     var errorResponse = StandardApiResponse<ResendOtpStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    var httpStatus = TygoHttpStatusHelper.GetStatusForError(0, returnParam.Response?.Code);
+                    return Content(httpStatus, errorResponse);
                 }
             }
         }
@@ -522,14 +528,14 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     var errorResponse = StandardApiResponse<ConfirmPaymentStandardResponse>.ErrorFromReturnResponse(returnParam);
                     errorResponse.errorMessage = ex.Message;
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.BadRequest, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     var errorResponse = StandardApiResponse<ConfirmPaymentStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.InternalServerError, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
@@ -546,7 +552,8 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 else
                 {
                     var errorResponse = StandardApiResponse<ConfirmPaymentStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    var httpStatus = TygoHttpStatusHelper.GetStatusForError(0, returnParam.Response?.Code);
+                    return Content(httpStatus, errorResponse);
                 }
             }
         }
@@ -589,14 +596,14 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     var errorResponse = StandardApiResponse<CancelOrderStandardResponse>.ErrorFromReturnResponse(returnParam);
                     errorResponse.errorMessage = ex.Message;
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.BadRequest, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     var errorResponse = StandardApiResponse<CancelOrderStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.InternalServerError, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
@@ -614,7 +621,8 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 else
                 {
                     var errorResponse = StandardApiResponse<CancelOrderStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    var httpStatus = TygoHttpStatusHelper.GetStatusForError(0, returnParam.Response?.Code);
+                    return Content(httpStatus, errorResponse);
                 }
             }
         }

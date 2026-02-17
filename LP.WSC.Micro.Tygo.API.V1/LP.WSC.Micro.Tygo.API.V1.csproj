@@ -187,6 +187,7 @@
     <Compile Include="Controllers\TygoOrderController.cs" />
     <Compile Include="Controllers\TygoController.cs" />
     <Compile Include="Enums\TygoIdTypeCode.cs" />
+    <Compile Include="Helpers\TygoHttpStatusHelper.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>

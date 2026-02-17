@@ -1,6 +1,7 @@
 using LP.Core.Utilities.CheckEligibility;
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContact.Tygo.V1;
+using LP.WSC.Micro.Tygo.API.V1.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -44,7 +45,7 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
             {
                 returnParam.Response = (new ValidationMsg())[ResponseCode.CustomerNotSaudiOrIqmaHolder].Result;
                 var errorResponse = StandardApiResponse<NafathLoginStandardResponse>.ErrorFromReturnResponse(returnParam);
-                return Content(HttpStatusCode.OK, errorResponse);
+                return Content(HttpStatusCode.BadRequest, errorResponse);
             }
 
             using (Audit audit = new Audit(param, () => returnParam))
@@ -64,14 +65,14 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     var errorResponse = StandardApiResponse<NafathLoginStandardResponse>.ErrorFromReturnResponse(returnParam);
                     errorResponse.errorMessage = ex.Message;
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.BadRequest, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     var errorResponse = StandardApiResponse<NafathLoginStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.InternalServerError, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8)
@@ -87,7 +88,8 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                 else
                 {
                     var errorResponse = StandardApiResponse<NafathLoginStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    var httpStatus = TygoHttpStatusHelper.GetStatusForError(0, returnParam.Response?.Code);
+                    return Content(httpStatus, errorResponse);
                 }
 
             }
@@ -140,14 +142,14 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     var errorResponse = StandardApiResponse<CheckoutActivationStandardResponse>.ErrorFromReturnResponse(returnParam);
                     errorResponse.errorMessage = ex.Message;
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.BadRequest, errorResponse);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     var errorResponse = StandardApiResponse<CheckoutActivationStandardResponse>.ErrorFromReturnResponse(returnParam);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    return Content(HttpStatusCode.InternalServerError, errorResponse);
                 }
 
                 if (returnParam.Response.Code == 8 && returnParam.isSucceeded && returnParam.returnData != null)
@@ -168,7 +170,8 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                     int? errorCode = returnParam.apiStatusCode != 0 ? returnParam.apiStatusCode : returnParam.Response.Code;
                     string errorMessage = !string.IsNullOrEmpty(returnParam.errorMessage) ? returnParam.errorMessage : returnParam.Response.ErrorMessage;
                     var errorResponse = StandardApiResponse<CheckoutActivationStandardResponse>.Error(errorCode, errorMessage);
-                    return Content(HttpStatusCode.OK, errorResponse);
+                    var httpStatus = TygoHttpStatusHelper.GetStatusForError(returnParam.apiStatusCode, returnParam.Response?.Code);
+                    return Content(httpStatus, errorResponse);
                 }
             }
         }

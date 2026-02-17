@@ -55,6 +55,17 @@ namespace LP.WSC.Micro.Tygo.API.V1
             return statusResponse.status;
         }
 
+        /// <summary>
+        /// Gets the full Nafath status response from Semati including token for CAS activation.
+        /// </summary>
+        /// <param name="nafathTransactionId">The Nafath transaction ID (IAMToken value from activation request)</param>
+        /// <returns>CheckStatusResponse with status, token, etc. or null if unavailable</returns>
+        public CheckStatusResponse GetNafathStatusResponse(string nafathTransactionId)
+        {
+            CheckStatusRequest request = new CheckStatusRequest() { transId = nafathTransactionId };
+            return SematiWrapper.CheckStatus(request);
+        }
+
     }
 
 }

@@ -63,8 +63,9 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         .FirstOrDefault();
 
                     // Check eligibility with external service
-                    // Check eligibility with external service
-                    var casResponse = CASWrapper.CheckEligibilityWithExternalService(CityId, IDNumber, IDType, NationalityID, subscriptionType);
+                    // CAS expects letter codes ("I", "S") - convert numeric ("1", "2") before calling
+                    string idTypeForCas = ConvertTygoIdTypeToStringCode(IDType);
+                    var casResponse = CASWrapper.CheckEligibilityWithExternalService(CityId, IDNumber, idTypeForCas, NationalityID, subscriptionType);
 
                     // Map isEligible from CAS response
                     bool isEligible = casResponse != null && casResponse.isEligible;
@@ -82,15 +83,12 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
                     // Also maintain Registration-level eligibility for backward compatibility
                     // But allow different ID cards per booking (don't overwrite if different)
-                    // Convert IDType from integer string ("1", "2") to letter code ("I", "S") for compatibility with SIMDeliveryOptionMapping
-                    string convertedIdType = ConvertTygoIdTypeToStringCode(IDType);
-                    
                     if (UserRegistration.CustomerEligibililty == null)
                     {
                         UserRegistration.CustomerEligibililty = new CustomerEligibililty()
                         {
                             IDNumber = IDNumber,
-                            IDType = convertedIdType, // Store converted value ("I" or "S")
+                            IDType = idTypeForCas, // Store letter code ("I" or "S")
                             NationalityID = NationalityID,
                             CityID = CityId,
                             IsEligibile = isEligible
@@ -102,7 +100,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         // This ensures DB reflects the exact values used for eligibility check, regardless of IDNumber match
                         // The eligibility result (IsEligibile) is specific to the ID card checked in this request
                         UserRegistration.CustomerEligibililty.IDNumber = IDNumber;
-                        UserRegistration.CustomerEligibililty.IDType = convertedIdType; // Store converted value ("I" or "S")
+                        UserRegistration.CustomerEligibililty.IDType = idTypeForCas; // Store letter code ("I" or "S")
                         UserRegistration.CustomerEligibililty.NationalityID = NationalityID;
                         UserRegistration.CustomerEligibililty.CityID = CityId;
                         UserRegistration.CustomerEligibililty.IsEligibile = isEligible;
@@ -2160,14 +2158,15 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         return response;
                     }
 
-                    // 1.5. Validate IAMToken (NafathTransactionId) status via Semati (unless in testing mode)
+                    // 1.5. Validate IAMToken (NafathTransactionId) status via Semati and get token for CAS (unless in testing mode)
+                    string iamTokenForCas = request.IAMToken;
                     string env = ConfigurationManager.AppSettings["env"]?.ToString() ?? string.Empty;
                     if (env != "testing")
                     {
                         TygoNafath tygoNafath = new TygoNafath();
-                        string nafathStatus = tygoNafath.CheckNafathStatus(request.IAMToken);
+                        CheckStatusResponse sematiResponse = tygoNafath.GetNafathStatusResponse(request.IAMToken);
                         
-                        if (string.IsNullOrEmpty(nafathStatus))
+                        if (sematiResponse == null || string.IsNullOrEmpty(sematiResponse.status))
                         {
                             response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                             response.isSucceeded = false;
@@ -2177,14 +2176,25 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         }
                         
                         // Compare case-insensitively - status should be COMPLETED to proceed
-                        if (!nafathStatus.Equals("COMPLETED", StringComparison.OrdinalIgnoreCase))
+                        if (!sematiResponse.status.Equals("COMPLETED", StringComparison.OrdinalIgnoreCase))
                         {
                             response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                             response.isSucceeded = false;
                             response.apiStatusCode = 400;
-                            response.errorMessage = $"Nafath status is {nafathStatus}";
+                            response.errorMessage = $"Nafath status is {sematiResponse.status}";
                             return response;
                         }
+                        
+                        if (string.IsNullOrEmpty(sematiResponse.token))
+                        {
+                            response.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            response.isSucceeded = false;
+                            response.apiStatusCode = 400;
+                            response.errorMessage = "Semati returned COMPLETED but no IAM token";
+                            return response;
+                        }
+                        
+                        iamTokenForCas = sematiResponse.token;
                     }
 
                     // 2. Retrieve TygoOrders record
@@ -2350,7 +2360,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         CityID = 1, //This will be always passed as 1
                         CountryCode = tygoOrder.Nationality.HasValue ? tygoOrder.Nationality.Value.ToString() : string.Empty,
                         Email = registration.Email ?? bookedNumber.Email,
-                        IAMToken = request.IAMToken,
+                        IAMToken = iamTokenForCas,
                         IDNumber = bookedNumber.IDNumber,
                         IDTypeCode = idTypeCode,
                         IMSI = eSimDetails?.IMSI ?? string.Empty,
@@ -2444,7 +2454,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         completed = isSuccess,
                         is_registered = isSuccess,
                         esim_profile_link = casResponse.smdpUrl ?? string.Empty,
-                        qr_code_url = !string.IsNullOrEmpty(casResponse.smdpUrl) ? GenerateQrCodeUrl(casResponse.smdpUrl) : string.Empty
+                        qr_code_url = casResponse.smdpUrl ?? string.Empty
                     };
 
                     // 10. Update database if activation was successful
