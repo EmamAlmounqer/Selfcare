@@ -2320,9 +2320,19 @@ namespace LP.WSC.Micro.ExternalApisV2
             {
                 try
                 {
-                    Booked_Numbers UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber==MSISDN &&
-                    (x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) &&
-                    x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
+                    Booked_Numbers UserCommitNumber = new Booked_Numbers();
+                    if (!string.IsNullOrEmpty(Email))
+                    {
+                        UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email &&
+                       (x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) &&
+                       x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
+                    }
+                    else
+                    {
+                         UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN &&
+                        (x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber) &&
+                        x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
+                    }
                     if (UserCommitNumber != null)
                     {
                         NumberBookingAPIs.UnReserveNumber(UserCommitNumber.BookedNumber);
