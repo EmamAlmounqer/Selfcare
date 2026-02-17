@@ -35,8 +35,7 @@ namespace LP.WSC.Micro.Deactivation.API
         public ReasonsResponse GetReasons()
         {
             ReasonsResponse oReasonsResponse = new ReasonsResponse();
-            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
-            {
+
 
                 try
                 {
@@ -63,12 +62,7 @@ namespace LP.WSC.Micro.Deactivation.API
                     oReasonsResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                     return oReasonsResponse;
                 }
-            }
-            else
-            {
-                oReasonsResponse.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return oReasonsResponse;
-            }
+
 
         }
 
@@ -659,7 +653,7 @@ namespace LP.WSC.Micro.Deactivation.API
                             }
                             else
                             {
-                                response.MSISDNType = "";
+                                response.MSISDNType = MSISDNType.Prepaid.ToString();
                             }
                             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return response;

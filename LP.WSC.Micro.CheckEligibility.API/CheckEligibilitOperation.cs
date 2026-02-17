@@ -169,7 +169,7 @@ namespace LP.WSC.Micro.CheckEligibility.API
             return Result;
         }
 
-        public GetTypeResponse GetType(string MSISDN)
+        public GetTypeResponse GetType()
         {
 
             GetTypeResponse Result = new GetTypeResponse();
@@ -185,17 +185,11 @@ namespace LP.WSC.Micro.CheckEligibility.API
                 
                 // checking customer product code
                 Booked_Numbers booked=new Booked_Numbers();
-                if (!string.IsNullOrEmpty(MSISDN))
-                {
-                    booked = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber==MSISDN && x.ReservationStatus==3);
-                }
-                else
+                if (ClientContext.Instance != null && !string.IsNullOrEmpty(ClientContext.Instance["RegId"]))
                 {
                     int registrationId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-
                     booked = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registrationId);
                 }
-                    
                 if (booked != null) customerCode = Convert.ToInt16(booked.ProductCode);
 
                 using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
@@ -216,8 +210,9 @@ namespace LP.WSC.Micro.CheckEligibility.API
                             Id = result.Code,
                             Type = result.Name
                         };
-
-                        if (
+                        if (booked != null)
+                        {
+                            if (
                             (booked.IsMNP && (Type.Id == _GCCTypeId || Type.Id == _VISATypeId))
                             ||
                             (_prepaidCodes.Any(value => value == customerCode) && !_eligibleTypesForPrepaid.Any(code => code == Type.Id))
@@ -226,11 +221,11 @@ namespace LP.WSC.Micro.CheckEligibility.API
                             || (_PassportTypeIds.Any(code => code == Type.Id) && (!_eligibleCodesForPassportType.Any(code => code == customerCode /*|| booked.IsMNP*/)))
 
                             )
-                            continue;
+                                continue;
 
-                        if (booked.IsMNP && _NONEligibleTypesForMNP.Any(code => code == Type.Id))
-                            continue;
-
+                            if (booked.IsMNP && _NONEligibleTypesForMNP.Any(code => code == Type.Id))
+                                continue;
+                        }
                         ListOfTypes.Add(Type);
 
                     }
