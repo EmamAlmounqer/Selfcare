@@ -918,7 +918,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                 },
                 new RangeBar
                 {
-                    Id = 3,
+                    Id = 2,
                     Type = "data",
                     MinValue = 0,
                     MaxValue = (int) dataMaxValue,
@@ -931,7 +931,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                 rangeBars.Add(
                     new RangeBar
                     {
-                        Id = 2,
+                        Id = 3,
                         Type = "minutes",
                         MinValue = 0,
                         MaxValue = (int)minutesMaxValue,
