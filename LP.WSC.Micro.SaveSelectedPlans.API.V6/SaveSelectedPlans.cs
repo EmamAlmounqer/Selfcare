@@ -655,7 +655,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 savedPlan.PlanCode = planCode;
                             }
 
-                            savedPlan.PackTag = GetPackTagFromBundleId(bundleId);
 
                             savedPlan.PlanPromotions = new List<Promotions>();
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)
@@ -685,6 +684,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
                                                         if (isSuccessful && data?.SocialChannels?.Any() == true)
                                                         {
+                                                            socialChannels = new List<DataContract.SaveSelectedPlansV3.SocialChannels>();
                                                             foreach (var channel in data.SocialChannels)
                                                             {
                                                                 socialChannels.Add(new DataContract.SaveSelectedPlansV3.SocialChannels()
@@ -1492,17 +1492,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             }).ToList();
 
             return socialChannels;
-        }
-
-        private string GetPackTagFromBundleId(int bundleId)
-        {
-            string packTag = string.Empty;
-            using (WSCEntities db = new WSCEntities())
-            {
-                var popularPlan = db.PopularPlans.FirstOrDefault(x => x.BundleId == bundleId);
-                packTag = popularPlan != null ? popularPlan.PackTag : string.Empty;
-            }
-            return packTag;
         }
     }
 }
