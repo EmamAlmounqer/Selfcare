@@ -390,7 +390,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
 
     [Serializable]
     [DataContract]
-    public class PreDefinedBundleV4
+    public class PreDefinedBundleV4 : MVIVAblueStrips
     {
         [DataMember]
         public int ID { set; get; }
@@ -468,6 +468,9 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public string ServiceTypes { get; set; }
         public bool IncludeVanityPlan { get; set; }
         public bool Is5G {  get; set; }
+        public string Plugins { get; set; } = null;
+        public bool IsEligibleForMviva { get; set; } = false;
+        public string productCode { get; set; }
         public List<PlanFilter> Filters { get; set; }
     }
     [Serializable]
