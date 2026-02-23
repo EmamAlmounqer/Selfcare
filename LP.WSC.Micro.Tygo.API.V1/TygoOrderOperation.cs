@@ -123,7 +123,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
         /// <summary>
         /// Converts Tygo IDType integer string to letter code format
-        /// "1" -> "I" (Iqama), "2" -> "S" (Saudi)
+        /// "1" -> "S" (Saudi), "2" -> "I" (Iqama)
         /// Other values are returned as-is for backward compatibility
         /// </summary>
         /// <param name="idType">IDType string value ("1", "2", or other codes)</param>
@@ -137,9 +137,9 @@ namespace LP.WSC.Micro.Tygo.API.V1
             switch (trimmedIdType)
             {
                 case "1":
-                    return "I"; // Iqama
-                case "2":
                     return "S"; // Saudi
+                case "2":
+                    return "I"; // Iqama
                 default:
                     // Return as-is for non-Tygo ID types (K, P, G, B, etc.)
                     // This maintains backward compatibility
@@ -2292,7 +2292,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     {
                         // Convert IDType to ensure it's in correct format ("I", "S", etc.) for CAS API
                         // This handles backward compatibility for old CustomerEligibility records that may have 
-                        // IDType stored as integer strings ("1" for Iqama, "2" for Saudi) instead of letter codes.
+                        // IDType stored as integer strings ("1" for Saudi, "2" for Iqama) instead of letter codes.
                         // The conversion ensures CAS receives the expected format regardless of when the record was created.
                         idTypeCode = ConvertTygoIdTypeToStringCode(customerEligibility.IDType);
                     }
