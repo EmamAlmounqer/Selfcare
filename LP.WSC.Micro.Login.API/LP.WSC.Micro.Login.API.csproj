@@ -93,17 +93,17 @@
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Downloads\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+      <HintPath>C:\Dlls\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\2.CoreModules\Utilities\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity">
-      <HintPath>..\..\..\..\Downloads\Dlls\Microsoft.Practices.Unity.dll</HintPath>
+      <HintPath>C:\Dlls\Microsoft.Practices.Unity.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity.Interception">
-      <HintPath>..\..\..\BK_1\selfcare\selfcare\External\Dlls\Microsoft.Practices.Unity.Interception.dll</HintPath>
+      <HintPath>C:\Dlls\Microsoft.Practices.Unity.Interception.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
@@ -558,6 +558,10 @@
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.DataContracts\LP.WSC.DataContracts.csproj">
       <Project>{50c844d6-c547-4863-8bb6-4b629b58acf5}</Project>

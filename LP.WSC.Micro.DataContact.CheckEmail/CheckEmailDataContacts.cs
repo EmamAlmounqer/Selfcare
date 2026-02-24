@@ -74,5 +74,11 @@ namespace LP.WSC.Micro.DataContact.CheckEmail
         public string Email { set; get; }
     }
 
-   
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+    }
+
+
 }

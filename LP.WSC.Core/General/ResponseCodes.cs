@@ -3590,7 +3590,7 @@ namespace LP.WSC.Core.General
         [Description("No offers available for this customer.")]
         [WSCEnumAttribute("-7356")]
         NoOffersAvailableForThisCustomer,
-        
+
 
         [Description("This MSISDN doesn’t exist")]
         [WSCEnumAttribute("-7357")]
@@ -3600,17 +3600,17 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7440")]
         ReportsnotdeliveredtoTCC,
 
-        
+
         [Description("Invalid Operator Tcn")]
         [WSCEnumAttribute("-7441")]
         InvalidOperatorTcn,
 
-        
+
         [Description("No compliance record for reporter number")]
         [WSCEnumAttribute("-7442")]
         Nocompliancerecordforreporternumber,
 
-        
+
 
         [Description("Error with submit feedback, please try again")]
         [WSCEnumAttribute("-7443")]
@@ -3658,7 +3658,23 @@ namespace LP.WSC.Core.General
         OrderNotFound,
         [Description("HavePendingFamilyNumber")]
         [WSCEnumAttribute("-7900")]
-        HavePendingFamilyNumber
+        HavePendingFamilyNumber,
+
+        [Description("There is no otp request for the number")]
+        [WSCEnumAttribute("-7901")]
+        NoOTPrequest,
+
+        [Description("MaxOTPAttemptsExceeded")]
+        [WSCEnumAttribute("-7902")]
+        MaxOTPAttemptsExceeded,
+
+        [Description("EmailAndPasswordMatchOTPSent")]
+        [WSCEnumAttribute("-7903")]
+        EmailAndPasswordMatchOTPSent,
+
+        
+
+
 
 
     }

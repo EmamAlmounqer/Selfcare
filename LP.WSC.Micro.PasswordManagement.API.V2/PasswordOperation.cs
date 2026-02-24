@@ -214,7 +214,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
 
 
 
-                Registration registration = db.Registration.OrderByDescending(x=>x.DateTime).FirstOrDefault(p => p.Email.Equals(_MSISDNOrEmail, StringComparison.CurrentCultureIgnoreCase));
+                Registration registration = db.Registration.OrderByDescending(x => x.DateTime).FirstOrDefault(p => p.Email.Equals(_MSISDNOrEmail, StringComparison.CurrentCultureIgnoreCase));
                 if (registration != null)
                 {
                     if (string.IsNullOrWhiteSpace(code))
@@ -224,40 +224,47 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                         if (!registration.IsEmailVerified || (registration.IsEmailVerified && (registration.AccountStatus == (int)AccountStatus.AccountRecovery || registration.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)) || string.IsNullOrEmpty(code))
                         {
                             bool alreadyHasPassword = string.IsNullOrEmpty(registration.Password) ? false : true;
-                            if (CommonUtilites.ValidPassword(newPassword))
+                            if (!alreadyHasPassword)
                             {
-                                registration.Password = CommonSecurity.EncryptPassword(newPassword);
-                                //registration.IsEmailVerified = true;
-                                db.SaveChanges();
-                                if (string.IsNullOrEmpty(registration.Password))
+                                if (CommonUtilites.ValidPassword(newPassword))
                                 {
-                                    Booked_Numbers bookedNumber = registration.Booked_Numbers.FirstOrDefault(p => p.RegId == registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
-                                    if (bookedNumber != null)
+                                    registration.Password = CommonSecurity.EncryptPassword(newPassword);
+                                    //registration.IsEmailVerified = true;
+                                    db.SaveChanges();
+                                    if (string.IsNullOrEmpty(registration.Password))
                                     {
-                                        HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
-                                        HttpClientContext.Add("ResponseCode", "9");
+                                        Booked_Numbers bookedNumber = registration.Booked_Numbers.FirstOrDefault(p => p.RegId == registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                                        if (bookedNumber != null)
+                                        {
+                                            HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
+                                            HttpClientContext.Add("ResponseCode", "9");
+                                        }
+                                        else
+                                            HttpClientContext.Add("BookedNumber", string.Empty);
                                     }
-                                    else
-                                        HttpClientContext.Add("BookedNumber", string.Empty);
-                                }
-                                else if (!alreadyHasPassword && string.IsNullOrEmpty(code))
-                                {
-                                    HttpClientContext.Add("ResponseCode", "11"); // to stop sending email during sign up 
-                                }
-                                if (ChannelID.ToLower() != "web")
-                                {
-                                    string APISessionId = ClientContext.APISessionId();
-                                    System.Threading.Tasks.Task.Run(() =>
-                                    CommonSession.ClearSessionsDBExceptSessionID(registration.Email, APISessionId));
+                                    else if (!alreadyHasPassword && string.IsNullOrEmpty(code))
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "11"); // to stop sending email during sign up 
+                                    }
+                                    if (ChannelID.ToLower() != "web")
+                                    {
+                                        string APISessionId = ClientContext.APISessionId();
+                                        System.Threading.Tasks.Task.Run(() =>
+                                        CommonSession.ClearSessionsDBExceptSessionID(registration.Email, APISessionId));
 
-                                    //System.Threading.Tasks.Task.Run(() => 
-                                    //CommonSession.ClearSessionsDBExceptSessionID(registration.Email, ClientContext.APISessionId()));
+                                        //System.Threading.Tasks.Task.Run(() => 
+                                        //CommonSession.ClearSessionsDBExceptSessionID(registration.Email, ClientContext.APISessionId()));
+                                    }
+                                    return (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
-                                return (new ValidationMsg())[ResponseCode.Success].Result;
+                                else
+                                {
+                                    return (new ValidationMsg())[ResponseCode.RegPasswordInvalid].Result;
+                                }
                             }
                             else
                             {
-                                return (new ValidationMsg())[ResponseCode.RegPasswordInvalid].Result;
+                                return (new ValidationMsg())[ResponseCode.YouAlreadyHavePassword].Result;
                             }
                         }
                         //}

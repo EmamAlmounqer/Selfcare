@@ -33,6 +33,7 @@ namespace LP.WSC.DataAccess
         public Nullable<decimal> TotalAmount { get; set; }
         public string PaymentEntityType { get; set; }
         public Nullable<System.DateTime> PaymentDate { get; set; }
+        public string NafathTransactionStatus { get; set; }
         public Nullable<int> ActivationStatus { get; set; }
         public System.DateTime CreatedAt { get; set; }
         public System.DateTime UpdatedAt { get; set; }
@@ -42,7 +43,6 @@ namespace LP.WSC.DataAccess
         public Nullable<int> IDType { get; set; }
         public Nullable<int> Nationality { get; set; }
         public string OtpReferenceNo { get; set; }
-        public string NafathTransactionStatus { get; set; }
         public int OtpResendCount { get; set; }
         public int OtpValidationAttempts { get; set; }
     

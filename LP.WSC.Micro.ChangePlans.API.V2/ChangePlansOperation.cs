@@ -713,7 +713,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                         return result;
                     }
 
-                    if(number.ProductCode!=null && ( number.ProductCode=="10" || number.ProductCode=="11") )
+                    if(number.ProductCode!=null && ( number.ProductCode=="10" || number.ProductCode=="11" || number.ProductCode == "12") )
                     {
                         result.HasEligiblePlanForUpdate = true;
                         result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="e8d6057cb0b84a089b7e048de1b3c267" Name="Diagram1">
+      <Diagram DiagramId="e8d6057cb0b84a089b7e048de1b3c267" Name="Diagram1" ZoomLevel="78">
         <EntityTypeShape EntityType="WSCModel.AbsherCategory" Width="1.5" PointX="17.75" PointY="13.5" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.AbsherDetails" Width="1.5" PointX="20" PointY="13" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.Access" Width="1.5" PointX="6" PointY="80.375" IsExpanded="true" />
@@ -223,7 +223,6 @@
         <EntityTypeShape EntityType="WSCModel.ThresholdType" Width="1.5" PointX="12" PointY="103.875" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.TransactionStatus" Width="1.5" PointX="5.25" PointY="68.125" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.TygoConfigurations" Width="1.5" PointX="32.75" PointY="31.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="WSCModel.TygoOrders" Width="1.5" PointX="11.25" PointY="87" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.UniqueNumber" Width="1.5" PointX="0.75" PointY="33.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.UpdateEmailRequest" Width="1.5" PointX="3" PointY="123" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.UserCreditCard" Width="1.5" PointX="33.75" PointY="10.75" IsExpanded="true" />
@@ -242,7 +241,6 @@
         <EntityTypeShape EntityType="WSCModel.VanityLevelsWithNoPromo" Width="1.5" PointX="33.75" PointY="20.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.Verification" Width="1.5" PointX="3" PointY="144.875" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.VerificationDetails" Width="1.5" PointX="24.75" PointY="33.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="WSCModel.VerificationOTP" Width="1.5" PointX="33.75" PointY="27.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.VerifyEmail" Width="1.5" PointX="3" PointY="148.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.WebToolLog" Width="1.5" PointX="34.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.WhiteListEmails" Width="1.5" PointX="34.75" PointY="4.75" IsExpanded="true" />
@@ -297,7 +295,6 @@
         <AssociationConnector Association="WSCModel.FK_PromoCode_Booked_Numbers" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_TygoOrders_BookedNumbers" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_BoostersHistory_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_MonitoredProcess_BusinessProcess" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ChangeNumberLog_Registration" ManuallyRouted="false" />
@@ -325,7 +322,6 @@
         <AssociationConnector Association="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_DenominationLog_DenominationLog" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_TygoOrders_ESimDetails" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ExtraPromoCode_PromoCode1" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_GovernorateAreas_Governorates" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_IdentityAddresses_GovernorateAreas" ManuallyRouted="false" />
@@ -352,7 +348,6 @@
         <AssociationConnector Association="WSCModel.FK_OnboardingCustomerAddress_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_OneTimeRechargeByCardLog_RechargServicestatus" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_OneTimeRechargeByCardLog_ServicePayment" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_TygoOrders_OTP" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_PACIRequests_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_PaymentBatchTransactions_PaymentBatchTransactions" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_PaymentTransactions_PaymentBatchTransactions" ManuallyRouted="false" />
@@ -383,7 +378,6 @@
         <AssociationConnector Association="WSCModel.FK_RegistrationUserProfile_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_SocialQueueHistory_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_SubscribeBilling_Registration" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_TygoOrders_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_UpdateEmailRequest_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_UserIdentity_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_UserNotificationPermissions_Registration1" ManuallyRouted="false" />
@@ -397,7 +391,6 @@
         <AssociationConnector Association="WSCModel.FK_WSCAPIRoles_SCModules" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ServicePayment_Services" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ServicePaymentRetryDetails_ServicePayment" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_TygoOrders_ServicePayment" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedPlan_ServicePayment" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_Settings_CategoryId" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_SIMDeliveryOptionMapping_SIMDeliveryOption" ManuallyRouted="false" />
@@ -406,7 +399,6 @@
         <AssociationConnector Association="WSCModel.FK_Threshold_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ThresholdTransaction_Threshold" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ThresholdTransaction_TransactionStatus" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_TygoOrders_UserSelectedPlan" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_VanityLevelPromotions_VanityLevels" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_VanityLevels_VanityLevels" ManuallyRouted="false" />
@@ -417,6 +409,14 @@
         <AssociationConnector Association="WSCModel.AccessTypeOptions" ManuallyRouted="false" />
         <EntityTypeShape EntityType="WSCModel.RechargeUniqueTransactionNumber" Width="1.5" PointX="17.375" PointY="36.75" />
         <EntityTypeShape EntityType="WSCModel.PopularPlans" Width="1.5" PointX="37.375" PointY="0.75" />
+        <EntityTypeShape EntityType="WSCModel.TygoOrders" Width="2.375" PointX="11.25" PointY="87.875" IsExpanded="true" />
+        <AssociationConnector Association="WSCModel.FK_TygoOrders_BookedNumbers" />
+        <AssociationConnector Association="WSCModel.FK_TygoOrders_ESimDetails" />
+        <AssociationConnector Association="WSCModel.FK_TygoOrders_OTP" />
+        <AssociationConnector Association="WSCModel.FK_TygoOrders_Registration" />
+        <AssociationConnector Association="WSCModel.FK_TygoOrders_ServicePayment" />
+        <AssociationConnector Association="WSCModel.FK_TygoOrders_UserSelectedPlan" />
+        <EntityTypeShape EntityType="WSCModel.VerificationOTP" Width="1.5" PointX="37.375" PointY="3.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

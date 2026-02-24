@@ -245,7 +245,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ThresholdType> ThresholdType { get; set; }
         public virtual DbSet<TransactionStatus> TransactionStatus { get; set; }
         public virtual DbSet<TygoConfigurations> TygoConfigurations { get; set; }
-        public virtual DbSet<TygoOrders> TygoOrders { get; set; }
         public virtual DbSet<UniqueNumber> UniqueNumber { get; set; }
         public virtual DbSet<UpdateEmailRequest> UpdateEmailRequest { get; set; }
         public virtual DbSet<UserCreditCard> UserCreditCard { get; set; }
@@ -264,7 +263,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<VanityLevelsWithNoPromo> VanityLevelsWithNoPromo { get; set; }
         public virtual DbSet<Verification> Verification { get; set; }
         public virtual DbSet<VerificationDetails> VerificationDetails { get; set; }
-        public virtual DbSet<VerificationOTP> VerificationOTP { get; set; }
         public virtual DbSet<VerifyEmail> VerifyEmail { get; set; }
         public virtual DbSet<WebToolLog> WebToolLog { get; set; }
         public virtual DbSet<WhiteListEmails> WhiteListEmails { get; set; }
@@ -291,6 +289,8 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RefundableTransactions> RefundableTransactions { get; set; }
         public virtual DbSet<RechargeUniqueTransactionNumber> RechargeUniqueTransactionNumber { get; set; }
         public virtual DbSet<PopularPlans> PopularPlans { get; set; }
+        public virtual DbSet<TygoOrders> TygoOrders { get; set; }
+        public virtual DbSet<VerificationOTP> VerificationOTP { get; set; }
     
         public virtual int ConfirmPayment(Nullable<int> paymentTransactionId, ObjectParameter result)
         {

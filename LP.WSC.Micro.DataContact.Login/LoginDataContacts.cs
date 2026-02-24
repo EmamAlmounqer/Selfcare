@@ -166,6 +166,16 @@ namespace LP.WSC.Micro.DataContact.Login
         WrongOTPORExpired,
         [EnumMember]
         InValidMSISDN,
+        [EnumMember]
+        EmailAndPasswordMatchOTPSent,
+        [EnumMember]
+        OTPSentSuccessfully,
+        [EnumMember]
+        Success,
+        [EnumMember]
+        MaxOTPAttemptsExceeded,
+        [EnumMember]
+        MaxOTPRetryExceeded,
 
     }
     [Serializable]

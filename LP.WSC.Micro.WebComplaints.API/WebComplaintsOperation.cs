@@ -1,17 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
-using LP.WSC.Micro.DataContact.WebComplaints;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
-using System.Configuration;
+using LP.WSC.Micro.DataContact.WebComplaints;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
-using LP.WSC.Core.CRMIntegration;
+using Newtonsoft.Json;
+using RestSharp;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
 using System.Diagnostics;
+using System.Linq;
+using System.Net;
+using System.Web;
+using Method = RestSharp.Method;
 
 namespace LP.WSC.Micro.WebComplaints.API
 {
@@ -49,8 +53,36 @@ namespace LP.WSC.Micro.WebComplaints.API
                     
                     if (subscribtionDetails.subscriptiontype == ConfigurationManager.AppSettings["HBBSubType"])
                     {
-                        //Activation call to get the contact number 
+                        Results.ISHBB = true;
 
+                        RestClient client = new RestClient(ConfigurationManager.AppSettings["HbbCasBaseAddress"]);
+                        RestRequest request = new RestRequest("/api/hbb/customerDetails", Method.POST); // Change to GET if needed
+
+                        request.AddParameter("msisdn", MSISDN, ParameterType.GetOrPost);
+
+                        IRestResponse response = client.Execute(request);
+
+                        Console.WriteLine(response.Content);
+
+                        if (response.StatusCode != HttpStatusCode.OK)
+                        {
+                            Results.Response = new ValidationMsg()[ResponseCode.LpGeneralerror].Result;
+                            return Results;
+                        }
+
+                        HBBResponseAPIResponse hbbResponse =
+                            JsonConvert.DeserializeObject<HBBResponseAPIResponse>(response.Content);
+
+                        if (hbbResponse.contactNumber != null)
+                        {
+                            hbbResponse.contactNumber =
+                                CommonUtilites.AddCountryCodeToMSISDN(hbbResponse.contactNumber);
+
+                            Results.ContactNumber = hbbResponse.contactNumber;
+
+                            string maskContactNumber = MaskContactNumber(hbbResponse.contactNumber);
+                            Results.MaskContactNumber = maskContactNumber;
+                        }
                     }
 
                 }
@@ -379,6 +411,18 @@ namespace LP.WSC.Micro.WebComplaints.API
             }
 
 
+        }
+
+        public string MaskContactNumber(string contactNumber)
+        {
+            if (string.IsNullOrEmpty(contactNumber) || contactNumber.Length <= 6)
+            {
+                return contactNumber;
+            }
+            string text = contactNumber.Substring(3);
+            string arg = text.Substring(0, 2);
+            string arg2 = text.Substring(text.Length - 4);
+            return $"{arg}***{arg2}";
         }
     }
 }

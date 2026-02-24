@@ -38,6 +38,13 @@ namespace LP.WSC.Micro.CheckEmail.API
         private static int RetryRequestOTPCount = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPCount"] ?? "5");
         private static int RetryRequestOTPBlockTime = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPBlockTime"] ?? "30");
 
+        private static bool SendOTPForEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SendOTPForEmail"]);
+        private static bool SendOTPForExistingNumber = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SendOTPForExistingNumber"]);
+        private readonly string _expiryPeriodForOTP = System.Configuration.ConfigurationManager.AppSettings["ExpiryPeriodForOTP"];
+        private readonly string _expiryPeriodForOTPinMin = System.Configuration.ConfigurationManager.AppSettings["ExpiryPeriodForOTPinMin"];
+        private readonly bool _enableTestOTP = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableTestOTP"]);
+        private readonly string _testOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
+
         APIResponse APIResultResponse = null;
         public CheckEmailResponse CheckEmail(string email)
         {
@@ -767,6 +774,361 @@ namespace LP.WSC.Micro.CheckEmail.API
             {
                 result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                 return result;
+            }
+        }
+
+        public CheckEmailResponse EmailWithOTP(string email)
+        {
+            bool IfHaveBookedNumber = true;
+            List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
+            string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+            CheckEmailResponse checkemailresp = new CheckEmailResponse()
+            {
+                Response = (new ValidationMsg())[ResponseCode.Success].Result
+            };
+            ResponseResult status = null;
+            RegexUtilities regUtil = new RegexUtilities();
+            if (!regUtil.IsValidEmail(email))
+            {
+                status = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                checkemailresp.Status.Code = status.Code;
+                checkemailresp.Status.Name = status.IsSuccess ? status.SuccessMessage : status.ErrorMessage;
+                return checkemailresp;
+            }
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).OrderByDescending(x => x.DateTime).FirstOrDefault();
+                if (user != null)
+                {
+                    IfHaveBookedNumber = db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.BookingStatus == 1));
+                }
+
+                if (user != null)
+                {
+                    POPlanServices Client = new POPlanServices();
+                    // var POProdact = Client.GetProductsByCategory(System.Configuration.ConfigurationManager.AppSettings["productAttribute"] ?? null).Select(x => x.ProductCode.ToString()).ToList();
+                    if (DeviceId != null)
+                    {
+                        new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(user.ID, DeviceId, "CheckEmail")).Start();
+                    }
+                    if (user != null && user.TerminationDate != null)
+                    {
+                        status = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+                    }
+                    else if (user.IsEmailVerified == false && string.IsNullOrEmpty(user.Password) && !SkipVerificationEmail)
+                    {
+                        status = (new ValidationMsg())[ResponseCode.NotVerifiedEmaild].Result;
+                    }
+                    else if (!IfHaveBookedNumber)
+                    {
+                        status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                    }
+                    else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial))))
+                    {
+                        List<Booked_Numbers> UserBookedNumber = db.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
+                        if (!(UserBookedNumber.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.AccessTypeID == 1 /*&& (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)*/))))
+                            status = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+
+                        else if (UserBookedNumber.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.AccessTypeID == 1 /*&& (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)*/)))
+                        {
+                            status = (new ValidationMsg())[ResponseCode.PrimayTermienatedAndhadAnotherActiveNumber].Result;
+                        }
+                    }
+                    else if (IfHaveBookedNumber && user.Booked_Numbers.Any(x => x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary))
+                    {
+                        var UserActiveNumber = user.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.IsPrimary);
+                        if (UserActiveNumber != null && !string.IsNullOrEmpty(user.Password))
+                        {
+                            string subscriptionType = string.Empty;
+                            string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(UserActiveNumber.BookedNumber, out subscriptionType);
+                            if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                            {
+                                string brand = HttpClientContext.Get("Virgin-Brand");
+                                if (brand != null && brand.ToLower() == "friendi")
+                                {
+                                    //Validate the subscription type before proceed with registrtion
+                                    if (!_FRiENDilstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                    {
+                                        status = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotFRiENDiDigital].Result;
+
+                                    }
+                                    else
+                                    {
+                                        status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+                                    }
+                                }
+                                else
+                                {
+                                    if (!_VirginlstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                    {
+                                        status = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
+
+                                    }
+                                    else if (subscriptionType == "Virgin_Postpaid_Voice_Cust")
+                                    {
+                                        string[] customerServices;
+                                        int returnValue = 0;
+                                        bool NobillCustomerService = NobillCustomerDetails.GetCustomerServicesList(UserActiveNumber.BookedNumber, out customerServices, out returnValue);
+
+                                        if (NobillCustomerService)
+                                        {
+                                            List<string> customerServicesList = customerServices.ToList();
+
+                                            if (customerServicesList.Any(y => y == "CS_VM_Postpaid_Standard" || y == "CS_VM_Postpaid_Premium"))
+                                            {
+                                                status = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotVirginDigital].Result;
+
+                                            }
+                                            else
+                                            {
+                                                status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+                                    }
+
+                                }
+                            }
+
+                            ///-----------------------send teh otp to the activae number  ----------
+                            if(status.Code==2)
+                            {
+                                if (SendOTPForExistingNumber)
+                                {
+
+                                    var existingOTP = db.OTP.Where(x => x.MSISDN == UserActiveNumber.BookedNumber && !x.IsUsed && x.ExpiryDate > DateTime.Now).FirstOrDefault();
+                                    if (existingOTP != null)
+                                    {
+                                        if (!string.IsNullOrEmpty(UserActiveNumber.BookedNumber))
+                                        {
+                                            NotificationEngine notification = new NotificationEngine();
+                                            List<EventParam> parameterList = new List<EventParam>();
+
+                                            parameterList = new List<EventParam>();
+                                            parameterList.Add(new EventParam() { Name = "VerficationCode", Value = existingOTP.Code });
+                                            parameterList.Add(new EventParam() { Name = "ExpiryInMin", Value = _expiryPeriodForOTPinMin });
+
+                                            notification.CallNotification("Auction/OTP", UserActiveNumber.BookedNumber, new PostEventData() { EventParam = parameterList }, "OTP").GetAwaiter().GetResult();
+
+                                        }
+
+
+                                    }
+                                    else
+                                    {
+                                        LP.WSC.DataAccess.OTP newOTP = new LP.WSC.DataAccess.OTP();
+                                        newOTP.Code = _enableTestOTP ? _testOTP : CommonUtilites.GeneratePin();
+                                        newOTP.Email = UserActiveNumber.BookedNumber;
+
+                                        newOTP.CreationDate = DateTime.Now;
+                                        newOTP.ExpiryDate = DateTime.Now.Add(ConvertToTimeSpan(_expiryPeriodForOTP));
+                                        db.OTP.Add(newOTP);
+                                        db.SaveChanges();
+
+
+
+                                        // NETriggers
+
+                                        if (!string.IsNullOrEmpty(UserActiveNumber.BookedNumber))
+                                        {
+                                            NotificationEngine notification = new NotificationEngine();
+                                            List<EventParam> parameterList = new List<EventParam>();
+
+                                            parameterList = new List<EventParam>();
+                                            parameterList.Add(new EventParam() { Name = "VerficationCode", Value = newOTP.Code });
+                                            parameterList.Add(new EventParam() { Name = "ExpiryInMin", Value = _expiryPeriodForOTPinMin });
+
+                                            notification.CallNotification("Auction/OTP", UserActiveNumber.BookedNumber, new PostEventData() { EventParam = parameterList }, "OTP").GetAwaiter().GetResult();
+
+                                        }
+
+                                        ////--------------------------------------------------------------------------------
+                                    }
+
+                                }
+                            }
+                            //------------------------------------------------------------------------
+
+                        }
+                        else if (string.IsNullOrEmpty(user.Password))
+                            status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
+                    }
+                    else if (!string.IsNullOrEmpty(user.Password))
+                    {
+                        status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+                    }
+                    else
+                    {
+                        if (_SREWrapperFlag)
+                        {
+                            // because of this story(BA-8780)
+                            using (POPlanServices client = new POPlanServices())
+                            {
+                                Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                                if (client.GetProductByCode(client.GetProductCode(user), out resultCode).ProductAttributes.Any(p => p.Key == _productCategoryKey && p.Value == _VVIP_ProductCategoryValue))
+                                {
+                                    status = (new ValidationMsg())[ResponseCode.VVIP_PasswordIsNotSet].Result;
+                                }
+                                else
+                                {
+                                    status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
+                                }
+                            }
+                        }
+
+                        else
+                        {
+                            status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
+                        }
+
+                    }
+
+
+                }
+                else
+                {
+                    //-----------------------------
+
+                    VerifiEmailAddress(email);
+                    user = db.Registration.OrderByDescending(p => p.DateTime).FirstOrDefault(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
+
+
+                    if (user != null && user.TerminationDate != null && user.IsActive == false)
+                    {
+                        status = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+                    }
+                    //else if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+                    //{
+                    if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                    {
+                        status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                        if (SendOTPForEmail)
+                        {
+
+                            var existingOTP = db.OTP.Where(x => x.Email == email && !x.IsUsed && x.ExpiryDate > DateTime.Now).FirstOrDefault();
+                            if (existingOTP != null)
+                            {
+                                if (!string.IsNullOrEmpty(email))
+                                {
+                                    NotificationEngine notification = new NotificationEngine();
+                                    List<EventParam> parameterList = new List<EventParam>();
+
+                                    parameterList = new List<EventParam>();
+                                    parameterList.Add(new EventParam() { Name = "VerficationCode", Value = existingOTP.Code });
+                                    parameterList.Add(new EventParam() { Name = "ExpiryInMin", Value = _expiryPeriodForOTPinMin });
+
+                                    notification.CallNotification("Auction/OTP", email, new PostEventData() { EventParam = parameterList }, "OTP").GetAwaiter().GetResult();
+
+                                }
+
+
+                            }
+                            else
+                            {
+                                LP.WSC.DataAccess.OTP newOTP = new LP.WSC.DataAccess.OTP();
+                                newOTP.Code = _enableTestOTP ? _testOTP : CommonUtilites.GeneratePin();
+                                newOTP.Email = email;
+
+                                newOTP.CreationDate = DateTime.Now;
+                                newOTP.ExpiryDate = DateTime.Now.Add(ConvertToTimeSpan(_expiryPeriodForOTP));
+                                db.OTP.Add(newOTP);
+                                db.SaveChanges();
+
+
+
+                                // NETriggers
+
+                                if (!string.IsNullOrEmpty(email))
+                                {
+                                    NotificationEngine notification = new NotificationEngine();
+                                    List<EventParam> parameterList = new List<EventParam>();
+
+                                    parameterList = new List<EventParam>();
+                                    parameterList.Add(new EventParam() { Name = "VerficationCode", Value = newOTP.Code });
+                                    parameterList.Add(new EventParam() { Name = "ExpiryInMin", Value = _expiryPeriodForOTPinMin });
+
+                                    notification.CallNotification("Auction/OTP", email, new PostEventData() { EventParam = parameterList }, "OTP").GetAwaiter().GetResult();
+
+                                }
+
+                                ////--------------------------------------------------------------------------------
+                            }
+
+                        }
+                        else
+                        {
+                            status = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                        }
+                        //}
+                        //else
+                        //{
+                        //    status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                        //}
+
+
+                    }
+                }
+
+                checkemailresp.Status.Code = status.Code;
+                checkemailresp.Status.Name = status.IsSuccess ? status.SuccessMessage : status.ErrorMessage;
+                return checkemailresp;
+
+            }
+        }
+
+        public static TimeSpan ConvertToTimeSpan(string timeString)
+        {
+            string[] parts = timeString.Split(' ');
+
+            string[] firstPart = parts[0].Split(':');
+            int days = int.Parse(firstPart[0]);
+            int hours = int.Parse(firstPart[1]);
+
+            string[] secondPart = parts[1].Split(':');
+            int minutes = int.Parse(secondPart[0]);
+            int seconds = int.Parse(secondPart[1]);
+
+            return new TimeSpan(days, hours, minutes, seconds);
+        }
+
+        public booleanResult VerifyOTPForEmail(string oTP, string email)
+        {
+            booleanResult response = new booleanResult();
+
+            if (string.IsNullOrEmpty(oTP) && string.IsNullOrEmpty(email))
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidData].Result;
+                return response;
+            }
+
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (_enableTestOTP && oTP == _testOTP)
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                var existingOTP = db.OTP.Where(x => x.Code == oTP && x.Email == email && !x.IsUsed && x.ExpiryDate > DateTime.Now).FirstOrDefault();
+                if (existingOTP != null)
+                {
+                    existingOTP.IsUsed = true;
+                    db.SaveChanges();
+                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                else
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+
+                }
+                return response;
             }
         }
     }

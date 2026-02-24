@@ -28,15 +28,22 @@ namespace LP.WSC.Micro.Login.API
 {
     public class LoginOperation : OperationBase
     {
+        private string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
+        private bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+        //private string DummyPhoneNumberForNONVirginNumbers = ConfigurationManager.AppSettings["DummyPhoneNumberForNONVirginNumbers"].ToString();
+        private int RetryRequestOTPCount = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPCount"] ?? "5");
+        private int RetryRequestOTPBlockTime = Convert.ToInt16(ConfigurationManager.AppSettings["RetryRequestOTPBlockTime"] ?? "30");
+        private string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
+
 
         private string ExtendedInitialReservePeriod = ConfigurationManager.AppSettings["ExtendedInitialReservePeriod"];
         private string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string ReservationCustomerNumber = System.Configuration.ConfigurationManager.AppSettings["RESERVATION_CUSTOMERNO"];
         private int MaximumCountOfReservedNumbers = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumCountOfReservedNumbers"]);
         private string Force_3ds = System.Configuration.ConfigurationManager.AppSettings["Force_3ds"];
-        private int PromoDiscountID = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["PromoDiscountID"]);
-        private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
-        private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
+        //private int PromoDiscountID = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["PromoDiscountID"]);
+        //private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
+        //private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
         private bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
         private string testOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
@@ -48,7 +55,7 @@ namespace LP.WSC.Micro.Login.API
         private List<int> productCodefor5G = System.Configuration.ConfigurationManager.AppSettings["productCodefor5G"].ToIntegerList();
         private List<string> postpaidproducts = System.Configuration.ConfigurationManager.AppSettings["postpaidproducts"].ToStringList();
         private List<string> _eligibilieTypesForEmail = System.Configuration.ConfigurationManager.AppSettings["EligibilieTypesForEmail"].ToStringList();
-
+        private bool EnableOTP = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["EnableOTP"]);
 
 
 
@@ -160,7 +167,7 @@ namespace LP.WSC.Micro.Login.API
             return new booleanResult();
         }
 
-        internal RegistrationValidationResponse CheckUserData(string Email, string Password, string Lang, out UserProfileData UserProfileData, bool SkipPassword, bool isSocial)
+        internal RegistrationValidationResponse CheckUserData(string Email, string Password, string Lang, string OTP, out UserProfileData UserProfileData, bool SkipPassword, bool isSocial)
         {
             RegistrationValidationResponse Response = new RegistrationValidationResponse();
             Response.Result = new StatusInformation();
@@ -287,6 +294,44 @@ namespace LP.WSC.Micro.Login.API
                             Registration RegidForOwner = db.Registration.FirstOrDefault(z => z.ID == Access.RegID);
                             OwnerEmail = RegidForOwner.Email;
 
+                        }
+
+                        if (EnableOTP)
+                        {
+                            var Activenumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
+                            if (Activenumber != null && Activenumber.BookedNumber != null)
+                            {
+                                if (string.IsNullOrEmpty(OTP))
+                                {
+
+
+                                    //send otp ---
+                                    Response.loginStatus = SendOTP(Activenumber.BookedNumber);
+                                    if (Response.loginStatus == LoginStatus.OTPSentSuccessfully)
+                                    {
+                                        Response.loginStatus = LoginStatus.EmailAndPasswordMatchOTPSent;
+                                        return Response;
+                                    }
+                                    else
+                                    {
+                                        return Response;
+                                    }
+
+
+                                }
+                                else
+                                {
+                                    if (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)
+                                    { }
+                                    else
+                                    {
+                                        //Validate otp
+                                        Response.loginStatus = VerifyOTP(Activenumber.BookedNumber, OTP);
+                                        if (Response.loginStatus != LoginStatus.Success)
+                                            return Response;
+                                    }
+                                }
+                            }
                         }
 
                         //if (GetActivationDate)
@@ -586,7 +631,7 @@ namespace LP.WSC.Micro.Login.API
                             HttpClientContext.Add("ResponseCode", "9");
                             UserProfileData userdata = new UserProfileData();
                             userdata.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                            return CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
+                            return CheckUserData(Email, Password, Lang, OTP, out userdata, SkipPassword, isSocial);
                         }
                     }
                     //}
@@ -949,7 +994,7 @@ namespace LP.WSC.Micro.Login.API
             return Response;
         }
 
-        internal LoginData Login(string Email, string Password, string Lang, bool SkipPassword = false, bool isSocial = false, string MSISDN = "")
+        internal LoginData Login(string Email, string Password, string Lang, string OTP, bool SkipPassword = false, bool isSocial = false, string MSISDN = "")
         {
             string parentNumber = null;
             UserProfileData userdata = new UserProfileData();
@@ -984,9 +1029,29 @@ namespace LP.WSC.Micro.Login.API
                 logindata.Response = validationMsg[ResponseCode.ItlookslikeyouregisteredthroughGooglebefore].Result;
                 return logindata;
             }
-            logindata.ValidationResponse = CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
+            logindata.ValidationResponse = CheckUserData(Email, Password, Lang, OTP, out userdata, SkipPassword, isSocial);
             if (string.IsNullOrEmpty(userdata?.EmailAddress))
                 userdata = new UserProfileData { EmailAddress = Email, OwnerEmail = Email };
+            if (logindata.ValidationResponse.loginStatus == LoginStatus.EmailAndPasswordMatchOTPSent)
+            {
+                logindata.Response = validationMsg[ResponseCode.EmailAndPasswordMatchOTPSent].Result;
+                return logindata;
+            }
+            if (logindata.ValidationResponse.loginStatus == LoginStatus.MaxOTPRetryExceeded)
+            {
+                logindata.Response = validationMsg[ResponseCode.YouReachedTheMaximumNumberOfRetry].Result;
+                return logindata;
+            }
+            if (logindata.ValidationResponse.loginStatus == LoginStatus.WrongOTPORExpired)
+            {
+                logindata.Response = validationMsg[ResponseCode.InvalidOTP].Result;
+                return logindata;
+            }
+            if (logindata.ValidationResponse.loginStatus == LoginStatus.MaxOTPAttemptsExceeded)
+            {
+                logindata.Response = validationMsg[ResponseCode.MaxOTPAttemptsExceeded].Result;
+                return logindata;
+            }
             if (logindata.ValidationResponse.loginStatus == LoginStatus.Faild)
             {
                 logindata.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
@@ -1329,7 +1394,7 @@ namespace LP.WSC.Micro.Login.API
                 }
                 //bool skipPassword = string.IsNullOrEmpty(registrationObj?.Password) ? true : false;
                 //string Password = CommonSecurity.DecryptPassword(registrationObj?.Password);
-                logindata = Login(SocialLoginResult.email, null/*Password*/, lang, true /*skipPassword*/, true);
+                logindata = Login(SocialLoginResult.email, null/*Password*/, lang, null, true /*skipPassword*/, true);
                 logindata.Profile.isSocialLogin = true;
                 if (ClientContext.Instance != null)
                     ClientContext.Instance.Add("IsSocialLogin", "True");
@@ -1675,6 +1740,159 @@ namespace LP.WSC.Micro.Login.API
                 }
             }
 
+        }
+
+        private LoginStatus SendOTP(string MSISDN)
+        {
+            string verficationCode = string.Empty;
+            WSCEntities db = new WSCEntities();
+            VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1);
+            if (ExistVerification != null)
+            {
+                if (RetryRequestOTPCount <= (ExistVerification.RetryCount ?? 1) && ExistVerification.LastRetryDatetime != null && ExistVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                {
+                    return LoginStatus.MaxOTPRetryExceeded;
+                }
+                ExistVerification.RetryCount = (ExistVerification.RetryCount == null ? 1 : ExistVerification.RetryCount) + 1;
+                if (ExistVerification.RetryCount > RetryRequestOTPCount)
+                {
+                    ExistVerification.RetryCount = 1;
+                }
+                ExistVerification.LastRetryDatetime = DateTime.Now;
+                verficationCode = ExistVerification.Code;
+                db.SaveChanges();
+
+            }
+
+            else
+            {
+                int retryCount = 1;
+                VerificationOTP oldVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.Status == 1);
+                if (oldVerification != null)
+                {
+                    if (RetryRequestOTPCount <= (oldVerification.RetryCount ?? 1) && oldVerification.LastRetryDatetime != null && oldVerification.LastRetryDatetime.Value.AddMinutes(RetryRequestOTPBlockTime) >= DateTime.Now)
+                    {
+                        return LoginStatus.WrongOTPORExpired;
+                    }
+                    retryCount = (oldVerification.RetryCount ?? 1) + 1;
+                    if (retryCount > RetryRequestOTPCount)
+                    {
+                        retryCount = 1;
+                    }
+                }
+
+                verficationCode = CommonUtilites.GeneratePin();
+                //ADD RECORD TO VERFICATION TABLE
+                VerificationOTP verficationOTPTbl = (new VerificationOTP
+                {
+                    MSISDN = MSISDN,
+                    Code = verficationCode,
+                    CodeDateTime = DateTime.Now,
+                    ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                    Status = 1,
+                    RetryCount = retryCount,
+                    LastRetryDatetime = DateTime.Now
+                });
+                db.VerificationOTP.Add(verficationOTPTbl);
+                db.SaveChanges();
+
+            }
+
+
+            NotificationEngine notification = new NotificationEngine();
+            List<EventParam> parameterList = new List<EventParam>();
+
+            parameterList = new List<EventParam>();
+            parameterList.Add(new EventParam() { Name = "VerficationCode", Value = verficationCode });
+            parameterList.Add(new EventParam() { Name = "ExpiryInMin", Value = VerficationCodeExpiryPeriod });
+            parameterList.Add(new EventParam() { Name = "Lang", Value = "en" });
+            //parameterList.Add(new EventParam() { Name = "MSISDN", Value = MSISDN });
+
+            notification.CallNotification("Complaints/OTP", MSISDN, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+
+            return LoginStatus.OTPSentSuccessfully;
+
+        }
+
+        private LoginStatus VerifyOTP(string MSISDN, string OTP)
+        {
+            int maxRetryCount = Convert.ToInt32(ConfigurationManager.AppSettings["OTP_MaxRetryCount"]);
+            int retryBlockMinutes = Convert.ToInt32(ConfigurationManager.AppSettings["OTP_RetryBlockMinutes"]);
+            WSCEntities db = new WSCEntities();
+            if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            var now = DateTime.Now;
+
+            VerificationOTP otpRecord = db.VerificationOTP.OrderByDescending(x => x.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.Status == 1);
+
+
+            if (otpRecord == null)
+            {
+                //Result.Response = (new ValidationMsg())[ResponseCode.NoOTPrequest].Result;
+                return LoginStatus.WrongOTPORExpired;
+            }
+
+            if (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)
+            {
+                return LoginStatus.Success;
+            }
+            else
+            {
+                int retryCount = otpRecord.ValidationRetryCount ?? 0;
+
+                //  If user already reached max attempts
+                if (retryCount >= maxRetryCount)
+                {
+                    if (otpRecord.LastValidationRetryDatetime.HasValue)
+                    {
+                        var minutesPassed = (now - otpRecord.LastValidationRetryDatetime.Value).TotalMinutes;
+
+                        if (minutesPassed < retryBlockMinutes)
+                        {
+                            //Result.Response = (new ValidationMsg())[ResponseCode.MaxOTPAttemptsExceeded].Result;
+                            return LoginStatus.MaxOTPAttemptsExceeded;
+                        }
+                        else
+                        {
+                            // Reset after block window
+                            retryCount = 0;
+                            otpRecord.ValidationRetryCount = 0;
+                        }
+                    }
+                }
+
+                //  SUCCESS CASE
+                if (otpRecord.Code == OTP && otpRecord.ExpiryDate > now)
+                {
+                    otpRecord.Status = 0;
+                    otpRecord.ValidationRetryCount = 0;
+                    otpRecord.LastValidationRetryDatetime = null;
+
+                    db.SaveChanges();
+
+                    return LoginStatus.Success;
+
+                }
+                else if (otpRecord.Code == OTP && otpRecord.ExpiryDate < now)
+                {
+                    otpRecord.ValidationRetryCount = retryCount + 1;
+                    otpRecord.LastValidationRetryDatetime = now;
+
+
+                    db.SaveChanges();
+                    //Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                    return LoginStatus.WrongOTPORExpired;
+                }
+                else
+                {
+                    // FAILED ATTEMPT
+                    otpRecord.ValidationRetryCount = retryCount + 1;
+                    otpRecord.LastValidationRetryDatetime = now;
+
+                    db.SaveChanges();
+                    //Result.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                    return LoginStatus.WrongOTPORExpired;
+                }
+            }
         }
 
         private int GetRegId(string email)
@@ -2294,6 +2512,11 @@ namespace LP.WSC.Micro.Login.API
             else
                 return null;
         }
+
+
+
+
+
 
         //private static void Register(string LoginId, WSCAPISession WSCAPISession, string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial)
         //{

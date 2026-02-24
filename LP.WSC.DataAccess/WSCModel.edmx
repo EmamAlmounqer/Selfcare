@@ -3045,6 +3045,9 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="UpdateTime" Type="datetime" />
           <Property Name="RetryCount" Type="int" />
           <Property Name="LastRetryDatetime" Type="datetime" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="ValidationRetryCount" Type="int" />
+          <Property Name="LastValidationRetryDatetime" Type="datetime" />
         </EntityType>
         <EntityType Name="VerifyEmail">
           <Key>
@@ -6415,7 +6418,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <NavigationProperty Name="PromoCode1" Relationship="Self.FK_PromoCode_Booked_Numbers" FromRole="Booked_Numbers" ToRole="PromoCode" />
           <NavigationProperty Name="ShipmentDetails" Relationship="Self.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
           <NavigationProperty Name="Threshold" Relationship="Self.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
-          <NavigationProperty Name="TygoOrders" Relationship="Self.FK_TygoOrders_BookedNumbers" FromRole="Booked_Numbers" ToRole="TygoOrders" />
+          <NavigationProperty Name="TygoOrders" Relationship="WSCModel.FK_TygoOrders_BookedNumbers" FromRole="Booked_Numbers" ToRole="TygoOrders" />
         </EntityType>
         <EntityType Name="BookedNumbersRawEvent">
           <Key>
@@ -7155,7 +7158,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="BookedNumberID" Type="Int32" />
           <Property Name="IsQSA" Type="Boolean" Nullable="false" />
           <Property Name="SMDP_URL" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="TygoOrders" Relationship="Self.FK_TygoOrders_ESimDetails" FromRole="ESimDetails" ToRole="TygoOrders" />
+          <NavigationProperty Name="TygoOrders" Relationship="WSCModel.FK_TygoOrders_ESimDetails" FromRole="ESimDetails" ToRole="TygoOrders" />
         </EntityType>
         <EntityType Name="ExchangePricePlan">
           <Key>
@@ -7782,7 +7785,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="ExpiryDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="IsUsed" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="TygoOrders" Relationship="Self.FK_TygoOrders_OTP" FromRole="OTP" ToRole="TygoOrders" />
+          <NavigationProperty Name="TygoOrders" Relationship="WSCModel.FK_TygoOrders_OTP" FromRole="OTP" ToRole="TygoOrders" />
         </EntityType>
         <EntityType Name="OTPMonitoredProcess">
           <Key>
@@ -8327,7 +8330,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <NavigationProperty Name="RegistrationUserProfile" Relationship="Self.FK_RegistrationUserProfile_Registration" FromRole="Registration" ToRole="RegistrationUserProfile" />
           <NavigationProperty Name="SocialQueueHistory" Relationship="Self.FK_SocialQueueHistory_Registration" FromRole="Registration" ToRole="SocialQueueHistory" />
           <NavigationProperty Name="SubscribeBilling" Relationship="Self.FK_SubscribeBilling_Registration" FromRole="Registration" ToRole="SubscribeBilling" />
-          <NavigationProperty Name="TygoOrders" Relationship="Self.FK_TygoOrders_Registration" FromRole="Registration" ToRole="TygoOrders" />
           <NavigationProperty Name="UpdateEmailRequest" Relationship="Self.FK_UpdateEmailRequest_Registration" FromRole="Registration" ToRole="UpdateEmailRequest" />
           <NavigationProperty Name="UserIdentity" Relationship="Self.FK_UserIdentity_Registration" FromRole="Registration" ToRole="UserIdentity" />
           <NavigationProperty Name="UserNotificationPermissions" Relationship="Self.FK_UserNotificationPermissions_Registration1" FromRole="Registration" ToRole="UserNotificationPermissions" />
@@ -8335,6 +8337,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <NavigationProperty Name="UserSignature" Relationship="Self.FK_UserSignature_Registration" FromRole="Registration" ToRole="UserSignature" />
           <NavigationProperty Name="Verification" Relationship="Self.FK_Verification_Registration" FromRole="Registration" ToRole="Verification" />
           <NavigationProperty Name="VerifyEmail" Relationship="Self.FK_VerifyEmail_Registration" FromRole="Registration" ToRole="VerifyEmail" />
+          <NavigationProperty Name="TygoOrders" Relationship="WSCModel.FK_TygoOrders_Registration" FromRole="Registration" ToRole="TygoOrders" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -8607,8 +8610,8 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <NavigationProperty Name="PaymentStatus1" Relationship="Self.FK_ServicePayment_PaymentStatus" FromRole="ServicePayment" ToRole="PaymentStatus" />
           <NavigationProperty Name="Services" Relationship="Self.FK_ServicePayment_Services" FromRole="ServicePayment" ToRole="Services" />
           <NavigationProperty Name="ServicePaymentRetryDetails" Relationship="Self.FK_ServicePaymentRetryDetails_ServicePayment" FromRole="ServicePayment" ToRole="ServicePaymentRetryDetails" />
-          <NavigationProperty Name="TygoOrders" Relationship="Self.FK_TygoOrders_ServicePayment" FromRole="ServicePayment" ToRole="TygoOrders" />
           <NavigationProperty Name="UserSelectedPlan" Relationship="Self.FK_UserSelectedPlan_ServicePayment" FromRole="ServicePayment" ToRole="UserSelectedPlan" />
+          <NavigationProperty Name="TygoOrders" Relationship="WSCModel.FK_TygoOrders_ServicePayment" FromRole="ServicePayment" ToRole="TygoOrders" />
         </EntityType>
         <EntityType Name="ServicePaymentRetryDetails">
           <Key>
@@ -9056,7 +9059,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="IsPlanPaid" Type="Boolean" Nullable="false" />
           <Property Name="PromotionIDs" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="ServicePayment" Relationship="Self.FK_UserSelectedPlan_ServicePayment" FromRole="UserSelectedPlan" ToRole="ServicePayment" />
-          <NavigationProperty Name="TygoOrders" Relationship="Self.FK_TygoOrders_UserSelectedPlan" FromRole="UserSelectedPlan" ToRole="TygoOrders" />
+          <NavigationProperty Name="TygoOrders" Relationship="WSCModel.FK_TygoOrders_UserSelectedPlan" FromRole="UserSelectedPlan" ToRole="TygoOrders" />
         </EntityType>
         <EntityType Name="UserSignature">
           <Key>
@@ -9181,20 +9184,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="RegId" Type="Int32" Nullable="false" />
           <Property Name="CreationDate" Type="DateTime" Precision="3" />
           <Property Name="ScannedDocumentPageID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="VerificationOTP">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="MSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="CodeDateTime" Type="DateTime" Precision="3" />
-          <Property Name="ExpiryDate" Type="DateTime" Precision="3" />
-          <Property Name="Status" Type="Int32" />
-          <Property Name="UpdateTime" Type="DateTime" Precision="3" />
-          <Property Name="RetryCount" Type="Int32" />
-          <Property Name="LastRetryDatetime" Type="DateTime" Precision="3" />
         </EntityType>
         <EntityType Name="VerifyEmail">
           <Key>
@@ -9860,18 +9849,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TygoOrders_BookedNumbers">
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="1" />
-          <End Role="TygoOrders" Type="Self.TygoOrders" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TygoOrders">
-              <PropertyRef Name="BookedNumberID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_BoostersHistory_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
           <End Role="BoostersHistory" Type="Self.BoostersHistory" Multiplicity="*" />
@@ -10196,18 +10173,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TygoOrders_ESimDetails">
-          <End Role="ESimDetails" Type="Self.ESimDetails" Multiplicity="0..1" />
-          <End Role="TygoOrders" Type="Self.TygoOrders" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ESimDetails">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TygoOrders">
-              <PropertyRef Name="ESimDetailsID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_ExtraPromoCode_PromoCode1">
           <End Role="PromoCode" Type="Self.PromoCode" Multiplicity="1" />
           <End Role="ExtraPromoCode" Type="Self.ExtraPromoCode" Multiplicity="*" />
@@ -10519,18 +10484,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             </Principal>
             <Dependent Role="OneTimeRechargeByCardLog">
               <PropertyRef Name="ServicePaymentId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TygoOrders_OTP">
-          <End Role="OTP" Type="Self.OTP" Multiplicity="0..1" />
-          <End Role="TygoOrders" Type="Self.TygoOrders" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="OTP">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="TygoOrders">
-              <PropertyRef Name="OtpID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -10894,18 +10847,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TygoOrders_Registration">
-          <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
-          <End Role="TygoOrders" Type="Self.TygoOrders" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Registration">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TygoOrders">
-              <PropertyRef Name="RegID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_UpdateEmailRequest_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
           <End Role="UpdateEmailRequest" Type="Self.UpdateEmailRequest" Multiplicity="*" />
@@ -11062,18 +11003,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TygoOrders_ServicePayment">
-          <End Role="ServicePayment" Type="Self.ServicePayment" Multiplicity="0..1" />
-          <End Role="TygoOrders" Type="Self.TygoOrders" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ServicePayment">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TygoOrders">
-              <PropertyRef Name="ServicePaymentID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_UserSelectedPlan_ServicePayment">
           <End Role="ServicePayment" Type="Self.ServicePayment" Multiplicity="0..1" />
           <End Role="UserSelectedPlan" Type="Self.UserSelectedPlan" Multiplicity="*" />
@@ -11167,18 +11096,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             </Principal>
             <Dependent Role="ThresholdTransaction">
               <PropertyRef Name="StatusId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TygoOrders_UserSelectedPlan">
-          <End Role="UserSelectedPlan" Type="Self.UserSelectedPlan" Multiplicity="0..1" />
-          <End Role="TygoOrders" Type="Self.TygoOrders" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="UserSelectedPlan">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TygoOrders">
-              <PropertyRef Name="UserSelectedPlanID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -11481,7 +11398,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <EntitySet Name="ThresholdType" EntityType="Self.ThresholdType" />
           <EntitySet Name="TransactionStatus" EntityType="Self.TransactionStatus" />
           <EntitySet Name="TygoConfigurations" EntityType="Self.TygoConfigurations" />
-          <EntitySet Name="TygoOrders" EntityType="Self.TygoOrders" />
           <EntitySet Name="UniqueNumber" EntityType="Self.UniqueNumber" />
           <EntitySet Name="UpdateEmailRequest" EntityType="Self.UpdateEmailRequest" />
           <EntitySet Name="UserCreditCard" EntityType="Self.UserCreditCard" />
@@ -11500,7 +11416,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <EntitySet Name="VanityLevelsWithNoPromo" EntityType="Self.VanityLevelsWithNoPromo" />
           <EntitySet Name="Verification" EntityType="Self.Verification" />
           <EntitySet Name="VerificationDetails" EntityType="Self.VerificationDetails" />
-          <EntitySet Name="VerificationOTP" EntityType="Self.VerificationOTP" />
           <EntitySet Name="VerifyEmail" EntityType="Self.VerifyEmail" />
           <EntitySet Name="WebToolLog" EntityType="Self.WebToolLog" />
           <EntitySet Name="WhiteListEmails" EntityType="Self.WhiteListEmails" />
@@ -11645,10 +11560,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Threshold" EntitySet="Threshold" />
           </AssociationSet>
-          <AssociationSet Name="FK_TygoOrders_BookedNumbers" Association="Self.FK_TygoOrders_BookedNumbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="TygoOrders" EntitySet="TygoOrders" />
-          </AssociationSet>
           <AssociationSet Name="FK_BoostersHistory_Registration" Association="Self.FK_BoostersHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="BoostersHistory" EntitySet="BoostersHistory" />
@@ -11757,10 +11668,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             <End Role="Denomination" EntitySet="Denomination" />
             <End Role="DenominationLog" EntitySet="DenominationLog" />
           </AssociationSet>
-          <AssociationSet Name="FK_TygoOrders_ESimDetails" Association="Self.FK_TygoOrders_ESimDetails">
-            <End Role="ESimDetails" EntitySet="ESimDetails" />
-            <End Role="TygoOrders" EntitySet="TygoOrders" />
-          </AssociationSet>
           <AssociationSet Name="FK_ExtraPromoCode_PromoCode1" Association="Self.FK_ExtraPromoCode_PromoCode1">
             <End Role="PromoCode" EntitySet="PromoCode" />
             <End Role="ExtraPromoCode" EntitySet="ExtraPromoCode" />
@@ -11864,10 +11771,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <AssociationSet Name="FK_OneTimeRechargeByCardLog_ServicePayment" Association="Self.FK_OneTimeRechargeByCardLog_ServicePayment">
             <End Role="ServicePayment" EntitySet="ServicePayment" />
             <End Role="OneTimeRechargeByCardLog" EntitySet="OneTimeRechargeByCardLog" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TygoOrders_OTP" Association="Self.FK_TygoOrders_OTP">
-            <End Role="OTP" EntitySet="OTP" />
-            <End Role="TygoOrders" EntitySet="TygoOrders" />
           </AssociationSet>
           <AssociationSet Name="FK_PACIRequests_Registration" Association="Self.FK_PACIRequests_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -11989,10 +11892,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             <End Role="Registration" EntitySet="Registration" />
             <End Role="SubscribeBilling" EntitySet="SubscribeBilling" />
           </AssociationSet>
-          <AssociationSet Name="FK_TygoOrders_Registration" Association="Self.FK_TygoOrders_Registration">
-            <End Role="Registration" EntitySet="Registration" />
-            <End Role="TygoOrders" EntitySet="TygoOrders" />
-          </AssociationSet>
           <AssociationSet Name="FK_UpdateEmailRequest_Registration" Association="Self.FK_UpdateEmailRequest_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="UpdateEmailRequest" EntitySet="UpdateEmailRequest" />
@@ -12045,10 +11944,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             <End Role="ServicePayment" EntitySet="ServicePayment" />
             <End Role="ServicePaymentRetryDetails" EntitySet="ServicePaymentRetryDetails" />
           </AssociationSet>
-          <AssociationSet Name="FK_TygoOrders_ServicePayment" Association="Self.FK_TygoOrders_ServicePayment">
-            <End Role="ServicePayment" EntitySet="ServicePayment" />
-            <End Role="TygoOrders" EntitySet="TygoOrders" />
-          </AssociationSet>
           <AssociationSet Name="FK_UserSelectedPlan_ServicePayment" Association="Self.FK_UserSelectedPlan_ServicePayment">
             <End Role="ServicePayment" EntitySet="ServicePayment" />
             <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
@@ -12080,10 +11975,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <AssociationSet Name="FK_ThresholdTransaction_TransactionStatus" Association="Self.FK_ThresholdTransaction_TransactionStatus">
             <End Role="TransactionStatus" EntitySet="TransactionStatus" />
             <End Role="ThresholdTransaction" EntitySet="ThresholdTransaction" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TygoOrders_UserSelectedPlan" Association="Self.FK_TygoOrders_UserSelectedPlan">
-            <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
-            <End Role="TygoOrders" EntitySet="TygoOrders" />
           </AssociationSet>
           <AssociationSet Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns" Association="Self.FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
             <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
@@ -12200,6 +12091,32 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           </FunctionImport>
           <EntitySet Name="RechargeUniqueTransactionNumber" EntityType="WSCModel.RechargeUniqueTransactionNumber" />
           <EntitySet Name="PopularPlans" EntityType="WSCModel.PopularPlans" />
+          <EntitySet Name="TygoOrders" EntityType="WSCModel.TygoOrders" />
+          <AssociationSet Name="FK_TygoOrders_BookedNumbers" Association="WSCModel.FK_TygoOrders_BookedNumbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_ESimDetails" Association="WSCModel.FK_TygoOrders_ESimDetails">
+            <End Role="ESimDetails" EntitySet="ESimDetails" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_OTP" Association="WSCModel.FK_TygoOrders_OTP">
+            <End Role="OTP" EntitySet="OTP" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_Registration" Association="WSCModel.FK_TygoOrders_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_ServicePayment" Association="WSCModel.FK_TygoOrders_ServicePayment">
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TygoOrders_UserSelectedPlan" Association="WSCModel.FK_TygoOrders_UserSelectedPlan">
+            <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
+            <End Role="TygoOrders" EntitySet="TygoOrders" />
+          </AssociationSet>
+          <EntitySet Name="VerificationOTP" EntityType="WSCModel.VerificationOTP" />
         </EntityContainer>
         <ComplexType Name="sp_helpdiagramdefinition_Result">
           <Property Type="Int32" Name="version" Nullable="true" />
@@ -12230,6 +12147,137 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="BundleId" Type="Int32" Nullable="false" />
           <Property Name="PlanCode" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="PackTag" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TygoOrders">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VirginOrderId" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="VirginCheckoutId" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TygoOrderId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TygoCheckoutId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TygoTransactionId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="BookedNumberID" Type="Int32" Nullable="false" />
+          <Property Name="ServicePaymentID" Type="Int32" />
+          <Property Name="ESimDetailsID" Type="Int32" />
+          <Property Name="OtpID" Type="Int32" />
+          <Property Name="OrderStatus" Type="Int32" Nullable="false" />
+          <Property Name="PlanID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SimTypeId" Type="Int32" Nullable="false" />
+          <Property Name="ExpiresAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FeesJson" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="PaymentEntityType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PaymentDate" Type="DateTime" Precision="3" />
+          <Property Name="NafathTransactionStatus" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ActivationStatus" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="RowVersion" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="IsOtpVerified" Type="Boolean" />
+          <Property Name="UserSelectedPlanID" Type="Int32" />
+          <Property Name="IDType" Type="Int32" />
+          <Property Name="Nationality" Type="Int32" />
+          <Property Name="OtpReferenceNo" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="OtpResendCount" Type="Int32" Nullable="false" />
+          <Property Name="OtpValidationAttempts" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_TygoOrders_BookedNumbers" FromRole="TygoOrders" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="ESimDetails" Relationship="WSCModel.FK_TygoOrders_ESimDetails" FromRole="TygoOrders" ToRole="ESimDetails" />
+          <NavigationProperty Name="OTP" Relationship="WSCModel.FK_TygoOrders_OTP" FromRole="TygoOrders" ToRole="OTP" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_TygoOrders_Registration" FromRole="TygoOrders" ToRole="Registration" />
+          <NavigationProperty Name="ServicePayment" Relationship="WSCModel.FK_TygoOrders_ServicePayment" FromRole="TygoOrders" ToRole="ServicePayment" />
+          <NavigationProperty Name="UserSelectedPlan" Relationship="WSCModel.FK_TygoOrders_UserSelectedPlan" FromRole="TygoOrders" ToRole="UserSelectedPlan" />
+        </EntityType>
+        <Association Name="FK_TygoOrders_BookedNumbers">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
+          <End Type="WSCModel.TygoOrders" Role="TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TygoOrders_ESimDetails">
+          <End Type="WSCModel.ESimDetails" Role="ESimDetails" Multiplicity="0..1" />
+          <End Type="WSCModel.TygoOrders" Role="TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ESimDetails">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="ESimDetailsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TygoOrders_OTP">
+          <End Type="WSCModel.OTP" Role="OTP" Multiplicity="0..1" />
+          <End Type="WSCModel.TygoOrders" Role="TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OTP">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="OtpID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TygoOrders_Registration">
+          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="1" />
+          <End Type="WSCModel.TygoOrders" Role="TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="RegID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TygoOrders_ServicePayment">
+          <End Type="WSCModel.ServicePayment" Role="ServicePayment" Multiplicity="0..1" />
+          <End Type="WSCModel.TygoOrders" Role="TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServicePayment">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="ServicePaymentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TygoOrders_UserSelectedPlan">
+          <End Type="WSCModel.UserSelectedPlan" Role="UserSelectedPlan" Multiplicity="0..1" />
+          <End Type="WSCModel.TygoOrders" Role="TygoOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserSelectedPlan">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TygoOrders">
+              <PropertyRef Name="UserSelectedPlanID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="VerificationOTP">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CodeDateTime" Type="DateTime" Precision="3" />
+          <Property Name="ExpiryDate" Type="DateTime" Precision="3" />
+          <Property Name="Status" Type="Int32" />
+          <Property Name="UpdateTime" Type="DateTime" Precision="3" />
+          <Property Name="RetryCount" Type="Int32" />
+          <Property Name="LastRetryDatetime" Type="DateTime" Precision="3" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ValidationRetryCount" Type="Int32" />
+          <Property Name="LastValidationRetryDatetime" Type="DateTime" Precision="3" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -15278,21 +15326,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="VerificationOTP">
-            <EntityTypeMapping TypeName="WSCModel.VerificationOTP">
-              <MappingFragment StoreEntitySet="VerificationOTP">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
-                <ScalarProperty Name="Code" ColumnName="Code" />
-                <ScalarProperty Name="CodeDateTime" ColumnName="CodeDateTime" />
-                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
-                <ScalarProperty Name="Status" ColumnName="Status" />
-                <ScalarProperty Name="UpdateTime" ColumnName="UpdateTime" />
-                <ScalarProperty Name="RetryCount" ColumnName="RetryCount" />
-                <ScalarProperty Name="LastRetryDatetime" ColumnName="LastRetryDatetime" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="VerifyEmail">
             <EntityTypeMapping TypeName="WSCModel.VerifyEmail">
               <MappingFragment StoreEntitySet="VerifyEmail">
@@ -15638,6 +15671,61 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
                 <ScalarProperty Name="BundleId" ColumnName="BundleId" />
                 <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TygoOrders">
+            <EntityTypeMapping TypeName="WSCModel.TygoOrders">
+              <MappingFragment StoreEntitySet="TygoOrders">
+                <ScalarProperty Name="OtpValidationAttempts" ColumnName="OtpValidationAttempts" />
+                <ScalarProperty Name="OtpResendCount" ColumnName="OtpResendCount" />
+                <ScalarProperty Name="OtpReferenceNo" ColumnName="OtpReferenceNo" />
+                <ScalarProperty Name="Nationality" ColumnName="Nationality" />
+                <ScalarProperty Name="IDType" ColumnName="IDType" />
+                <ScalarProperty Name="UserSelectedPlanID" ColumnName="UserSelectedPlanID" />
+                <ScalarProperty Name="IsOtpVerified" ColumnName="IsOtpVerified" />
+                <ScalarProperty Name="RowVersion" ColumnName="RowVersion" />
+                <ScalarProperty Name="UpdatedAt" ColumnName="UpdatedAt" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="ActivationStatus" ColumnName="ActivationStatus" />
+                <ScalarProperty Name="NafathTransactionStatus" ColumnName="NafathTransactionStatus" />
+                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+                <ScalarProperty Name="PaymentEntityType" ColumnName="PaymentEntityType" />
+                <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+                <ScalarProperty Name="FeesJson" ColumnName="FeesJson" />
+                <ScalarProperty Name="ExpiresAt" ColumnName="ExpiresAt" />
+                <ScalarProperty Name="SimTypeId" ColumnName="SimTypeId" />
+                <ScalarProperty Name="PlanID" ColumnName="PlanID" />
+                <ScalarProperty Name="OrderStatus" ColumnName="OrderStatus" />
+                <ScalarProperty Name="OtpID" ColumnName="OtpID" />
+                <ScalarProperty Name="ESimDetailsID" ColumnName="ESimDetailsID" />
+                <ScalarProperty Name="ServicePaymentID" ColumnName="ServicePaymentID" />
+                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="TygoTransactionId" ColumnName="TygoTransactionId" />
+                <ScalarProperty Name="TygoCheckoutId" ColumnName="TygoCheckoutId" />
+                <ScalarProperty Name="TygoOrderId" ColumnName="TygoOrderId" />
+                <ScalarProperty Name="VirginCheckoutId" ColumnName="VirginCheckoutId" />
+                <ScalarProperty Name="VirginOrderId" ColumnName="VirginOrderId" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VerificationOTP">
+            <EntityTypeMapping TypeName="WSCModel.VerificationOTP">
+              <MappingFragment StoreEntitySet="VerificationOTP">
+                <ScalarProperty Name="LastValidationRetryDatetime" ColumnName="LastValidationRetryDatetime" />
+                <ScalarProperty Name="ValidationRetryCount" ColumnName="ValidationRetryCount" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="LastRetryDatetime" ColumnName="LastRetryDatetime" />
+                <ScalarProperty Name="RetryCount" ColumnName="RetryCount" />
+                <ScalarProperty Name="UpdateTime" ColumnName="UpdateTime" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+                <ScalarProperty Name="CodeDateTime" ColumnName="CodeDateTime" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

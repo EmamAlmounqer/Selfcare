@@ -201,6 +201,25 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
 
             }
 
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var Numberdetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && x.ReservationStatus==3 && x.BookingStatus==1);
+
+                    if (Numberdetails == null)
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        return Result;
+                    }
+                }
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
 
             if (!string.IsNullOrEmpty(MSISDN))
             {

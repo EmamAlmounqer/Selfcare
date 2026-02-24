@@ -28,6 +28,8 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
         private static string PendingReservationApiURL = ConfigurationManager.AppSettings["PendingReservationApiURL"];
         private static string SCAPIConfirmationURL = ConfigurationManager.AppSettings["SCAPIConfirmationURL"];
         private static string ConfirmationApiURL = ConfigurationManager.AppSettings["ConfirmationApiURL"];
+        private static string FixDriverPhoneNumber = ConfigurationManager.AppSettings["FixDriverPhoneNumber"];
+        
         private static Boolean AllowedCOD = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedCOD"]);
 
 
@@ -465,7 +467,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             };
                             if (DriverDetailsobj.DriverPhoneNumber == "unknown driver_number")
                             {
-                                DriverDetailsobj.DriverPhoneNumber = "966573996836";
+                                DriverDetailsobj.DriverPhoneNumber = FixDriverPhoneNumber;
                             }
 
                         }

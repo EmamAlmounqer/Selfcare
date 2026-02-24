@@ -38,10 +38,10 @@ namespace LP.WSC.Micro.Login.API.Controllers
         #endregion
         [Route("Login")]
         [HttpPost]
-        public LoginData Login(string Email, string Password, string Lang)
+        public LoginData Login(string Email, string Password, string Lang ,string OTP = null)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "Email", Email }, { "Password", (string.IsNullOrWhiteSpace(Password) ? null : CommonSecurity.EncryptPassword(Password)) } };
+            var param = new Dictionary<string, object> { { "Email", Email }, { "Password", (string.IsNullOrWhiteSpace(Password) ? null : CommonSecurity.EncryptPassword(Password)) },{ "OTP", OTP } };
             LoginData returnParam = new LoginData();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -50,7 +50,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 {
                     using (LoginOperation wscOperation = new LoginOperation())
                     {
-                        returnParam = wscOperation.Login(Email, Password, Lang);
+                        returnParam = wscOperation.Login(Email, Password, Lang, OTP);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Login");
                         // return returnParam;
@@ -605,10 +605,10 @@ namespace LP.WSC.Micro.Login.API.Controllers
         #endregion
         [Route("LoginByMsisdn")]
         [HttpPost]
-        public LoginData LoginMsisdn(string MSISDN, string Password, string Lang)
+        public LoginData LoginMsisdn(string MSISDN, string Password, string Lang, string OTP = null)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "Password", (string.IsNullOrWhiteSpace(Password) ? null : CommonSecurity.EncryptPassword(Password)) } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "Password", (string.IsNullOrWhiteSpace(Password) ? null : CommonSecurity.EncryptPassword(Password)) }, { "OTP", OTP } };
             LoginData returnParam = new LoginData();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -618,7 +618,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     using (LoginOperation wscOperation = new LoginOperation())
                     {
                         string Email = wscOperation.GetEmailByMSISD(MSISDN);
-                        returnParam = wscOperation.Login(Email, Password, Lang, MSISDN: MSISDN);
+                        returnParam = wscOperation.Login(Email, Password, Lang,OTP, MSISDN: MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "LoginByMsisdn");
 

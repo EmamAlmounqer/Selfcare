@@ -90,8 +90,22 @@ namespace LP.WSC.Micro.DataContact.WebComplaints
         public string ContactNumber { set; get; }
 
         [DataMember]
+        public string MaskContactNumber { get; set; }
+
+        [DataMember]
         public bool ISHBB { set; get; }
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class HBBResponseAPIResponse
+    {
+        [DataMember]
+        public string email { get; set; }
+
+        [DataMember]
+        public string contactNumber { get; set; }
+    }
 
 }
