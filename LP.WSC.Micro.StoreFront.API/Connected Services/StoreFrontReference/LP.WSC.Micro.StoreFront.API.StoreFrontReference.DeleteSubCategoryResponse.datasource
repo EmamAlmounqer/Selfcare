@@ -6,5 +6,5 @@
     cause the file to be unrecognizable by the program.
 -->
 <GenericObjectDataSource DisplayName="DeleteSubCategoryResponse" Version="1.0" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
-   <TypeInfo>LP.WSC.Micro.StoreFront.API.StoreFrontReference.DeleteSubCategoryResponse, LP.WSC.Micro.StoreFront.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
+   <TypeInfo>LP.WSC.Micro.StoreFront.API.StoreFrontReference.DeleteSubCategoryResponse, Connected Services.StoreFrontReference.Reference.cs.dll, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
 </GenericObjectDataSource>

@@ -25,6 +25,8 @@ namespace StoreFront.DataAccess
         public string Category { get; set; }
         public string Tag { get; set; }
         public Nullable<System.DateTime> AvailableFrom { get; set; }
+        public string PlanIds { get; set; }
+        public Nullable<int> ProductCode { get; set; }
     
         public virtual Banners Banners { get; set; }
     }

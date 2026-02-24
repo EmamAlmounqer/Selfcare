@@ -31,7 +31,7 @@ namespace StoreFront.DataAccess
         public Nullable<System.DateTime> DeletionDate { get; set; }
         public int Order { get; set; }
         public string DeepLink { get; set; }
-        public bool DisplayForNONLoggedInUsers { get; set; }
+        public Nullable<bool> DisplayForNONLoggedInUsers { get; set; }
     
         public virtual Brands Brands { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

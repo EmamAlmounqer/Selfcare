@@ -17,5 +17,6 @@ namespace StoreFront.DataAccess
         public int Id { get; set; }
         public string ProductCode { get; set; }
         public Nullable<decimal> Price { get; set; }
+        public int Order { get; set; }
     }
 }

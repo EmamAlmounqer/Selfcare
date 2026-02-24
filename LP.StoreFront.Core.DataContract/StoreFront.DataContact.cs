@@ -849,6 +849,10 @@ namespace LP.StoreFront.Core.DataContract
         public string Tag { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public Nullable<System.DateTime> AvailableFrom { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public Nullable<int> ProductCode { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public string PlanIds { get; set;  }
 
     }
 

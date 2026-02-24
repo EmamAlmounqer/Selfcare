@@ -4926,6 +4926,12 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         private System.Nullable<int> LimitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PlanIdsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ProductCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ReferralBonusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5008,6 +5014,32 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((this.LimitField.Equals(value) != true)) {
                     this.LimitField = value;
                     this.RaisePropertyChanged("Limit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string PlanIds {
+            get {
+                return this.PlanIdsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlanIdsField, value) != true)) {
+                    this.PlanIdsField = value;
+                    this.RaisePropertyChanged("PlanIds");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<int> ProductCode {
+            get {
+                return this.ProductCodeField;
+            }
+            set {
+                if ((this.ProductCodeField.Equals(value) != true)) {
+                    this.ProductCodeField = value;
+                    this.RaisePropertyChanged("ProductCode");
                 }
             }
         }

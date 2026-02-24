@@ -1889,6 +1889,8 @@ namespace LP.WSC.Micro.StoreFront.API
             data.Category = extras.Category;
             data.Tag = extras.Tag;
             data.AvailableFrom = extras.AvailableFrom;
+            data.PlanIDs = extras.PlanIds;
+            data.ProductCode = extras.ProductCode;
 
             return data;
         }
@@ -1967,7 +1969,7 @@ namespace LP.WSC.Micro.StoreFront.API
 
         public PopularPlansResponse GetPopularPlans(string MSISDN)
         {
-            PopularPlans bundles = new PopularPlans();
+            DataContract.PopularPlans bundles = new DataContract.PopularPlans();
             PopularPlansResponse response = new PopularPlansResponse();
 
             GetPopularPlansResponse configResponse = GetPopularPlansConfig();
@@ -2020,7 +2022,7 @@ namespace LP.WSC.Micro.StoreFront.API
             return response;
         }
 
-        private PopularPlansResponse GetPopularPlansResponse(PopularPlans bundles, GetPopularPlansResponse configResponse)
+        private PopularPlansResponse GetPopularPlansResponse(DataContract.PopularPlans bundles, GetPopularPlansResponse configResponse)
         {
             PopularPlansResponse response = new PopularPlansResponse();
             List<PreDefinedBundleV4> preDefinedBundleList = new List<PreDefinedBundleV4>();
@@ -2074,10 +2076,10 @@ namespace LP.WSC.Micro.StoreFront.API
             return response;
         }
 
-        public PopularPlans GetPreDefinedBundlesByProductCode(string productCodes, int regId, string MSISDN, out string responseCode)
+        public DataContract.PopularPlans GetPreDefinedBundlesByProductCode(string productCodes, int regId, string MSISDN, out string responseCode)
         {
             string responseCode1 = "000";
-            PopularPlans response = new PopularPlans();
+            DataContract.PopularPlans response = new DataContract.PopularPlans();
             List<PreDefinedBundleV4> list = new List<PreDefinedBundleV4>();
 
             foreach (var item in productCodes.Split(','))

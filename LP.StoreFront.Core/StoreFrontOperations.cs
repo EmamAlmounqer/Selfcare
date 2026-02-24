@@ -116,7 +116,7 @@ namespace LP.Storefront.Core
                     DeletionDate = x.DeletionDate.Value,
                     DeeplLink = x.DeepLink,
                     DisplayInChangePlan = x.DisplayInChangePlan,
-                    DisplayOnlyToNonLoggedInUsers = x.DisplayForNONLoggedInUsers
+                    DisplayOnlyToNonLoggedInUsers = x.DisplayForNONLoggedInUsers ?? false
                 }).ToList();
 
                 response.List.ForEach(x => x.NameKey = string.Format(_mainNameKey, x.Id));
@@ -2342,7 +2342,9 @@ namespace LP.Storefront.Core
                             TermsUrl = d.TermsUrl,
                             Category = d.Category,
                             Tag = d.Tag,
-                            AvailableFrom = d.AvailableFrom
+                            AvailableFrom = d.AvailableFrom,
+                            PlanIds = d.PlanIds,
+                            ProductCode = d.ProductCode
                         }).FirstOrDefault()
                     }).ToList();                
             response.BannerList = banners;

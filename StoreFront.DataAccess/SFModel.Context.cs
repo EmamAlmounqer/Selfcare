@@ -54,7 +54,6 @@ namespace StoreFront.DataAccess
         public virtual DbSet<ShapeTypeAssociation> ShapeTypeAssociation { get; set; }
         public virtual DbSet<SubCategories> SubCategories { get; set; }
         public virtual DbSet<SubCategoryOrdering> SubCategoryOrdering { get; set; }
-        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<Systems> Systems { get; set; }
         public virtual DbSet<TreeItems> TreeItems { get; set; }
         public virtual DbSet<Types> Types { get; set; }

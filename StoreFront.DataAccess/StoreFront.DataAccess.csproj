@@ -183,9 +183,6 @@
     <Compile Include="SubCategoryOrdering.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="sysdiagrams.cs">
-      <DependentUpon>SFModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="Systems.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
