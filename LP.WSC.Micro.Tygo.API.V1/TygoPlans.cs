@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.Utilites;
+using LP.WSC.Core.Utilites;
 using LP.WSC.Core.POPlanServices;
 using System;
 using System.Collections.Generic;
@@ -173,9 +173,10 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     decimal priceWithoutVAT = (decimal)service.PlanPrice.NetCost + (decimal)service.PlanPrice.TotalPromotionDiscountAmount;
                     decimal discountAmount = (decimal)service.PlanPrice.TotalPromotionDiscountAmount;
                     decimal priceAfterDiscount = (decimal)service.PlanPrice.NetCost;
-                    decimal vatAmount = Math.Round(priceAfterDiscount * _vATPercent, 2);
-                    decimal totalPriceWithVAT = priceAfterDiscount + vatAmount;
-                    decimal priceWithVATExcDiscount = priceWithoutVAT + vatAmount;
+                    decimal vatAmountOnDiscounted = Math.Round(priceAfterDiscount * _vATPercent, 2);
+                    decimal vatAmountOnOriginal = Math.Round(priceWithoutVAT * _vATPercent, 2);
+                    decimal totalPriceWithVAT = priceAfterDiscount + vatAmountOnDiscounted;
+                    decimal priceWithVATExcDiscount = priceWithoutVAT + vatAmountOnOriginal;
 
                     // Calculate monthly prices
                     int commitmentPeriod = service.PlanPrice.CommitmentPeriod > 0 ? service.PlanPrice.CommitmentPeriod : 1;
