@@ -2396,6 +2396,12 @@ namespace LP.WSC.Micro.ExternalApisV2
                             var cardTRemove = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive).ToList();
                             if (cardTRemove.Count > 0)
                                 db.UserCreditCard.RemoveRange(cardTRemove);
+                            var sessionID=db.WSCSessionData.FirstOrDefault(x => x.APIKey == "Email" && x.APIValue == UserCommitNumber.Email)?.SessionID;
+                            if (sessionID!=null)
+                            {
+                                db.WSCSessionData.RemoveRange(db.WSCSessionData.Where(x => x.SessionID == sessionID).AsEnumerable());
+                                db.WSCSession.Remove(db.WSCSession.FirstOrDefault(x => x.ID == sessionID));
+                            }
                         }
                         db.UserSelectedPlan.RemoveRange(db.UserSelectedPlan.Where(x => x.RegId == regId && x.BookedNumberId == UserCommitNumber.ID).AsEnumerable());
                         db.ESimDetails.RemoveRange(db.ESimDetails.Where(x => x.RegID == regId && x.BookedNumberID == UserCommitNumber.ID).AsEnumerable());
