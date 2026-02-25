@@ -175,6 +175,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<PlanFiltersConfiguration> PlanFiltersConfiguration { get; set; }
         public virtual DbSet<PlanTransactionHistory> PlanTransactionHistory { get; set; }
         public virtual DbSet<PlanType> PlanType { get; set; }
+        public virtual DbSet<PopularPlans> PopularPlans { get; set; }
         public virtual DbSet<PostPaidBillPayments> PostPaidBillPayments { get; set; }
         public virtual DbSet<PostpaidPricePlans> PostpaidPricePlans { get; set; }
         public virtual DbSet<Preference> Preference { get; set; }
@@ -196,6 +197,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<PromotionType> PromotionType { get; set; }
         public virtual DbSet<PromoType> PromoType { get; set; }
         public virtual DbSet<Province> Province { get; set; }
+        public virtual DbSet<RechargeUniqueTransactionNumber> RechargeUniqueTransactionNumber { get; set; }
         public virtual DbSet<RechargServicestatus> RechargServicestatus { get; set; }
         public virtual DbSet<Recurrent> Recurrent { get; set; }
         public virtual DbSet<RecurrentTransaction> RecurrentTransaction { get; set; }
@@ -245,6 +247,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ThresholdType> ThresholdType { get; set; }
         public virtual DbSet<TransactionStatus> TransactionStatus { get; set; }
         public virtual DbSet<TygoConfigurations> TygoConfigurations { get; set; }
+        public virtual DbSet<TygoOrders> TygoOrders { get; set; }
         public virtual DbSet<UniqueNumber> UniqueNumber { get; set; }
         public virtual DbSet<UpdateEmailRequest> UpdateEmailRequest { get; set; }
         public virtual DbSet<UserCreditCard> UserCreditCard { get; set; }
@@ -263,6 +266,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<VanityLevelsWithNoPromo> VanityLevelsWithNoPromo { get; set; }
         public virtual DbSet<Verification> Verification { get; set; }
         public virtual DbSet<VerificationDetails> VerificationDetails { get; set; }
+        public virtual DbSet<VerificationOTP> VerificationOTP { get; set; }
         public virtual DbSet<VerifyEmail> VerifyEmail { get; set; }
         public virtual DbSet<WebToolLog> WebToolLog { get; set; }
         public virtual DbSet<WhiteListEmails> WhiteListEmails { get; set; }
@@ -287,10 +291,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<GetProductSellingTransaction> GetProductSellingTransaction { get; set; }
         public virtual DbSet<ProductSellingTransaction> ProductSellingTransaction { get; set; }
         public virtual DbSet<RefundableTransactions> RefundableTransactions { get; set; }
-        public virtual DbSet<RechargeUniqueTransactionNumber> RechargeUniqueTransactionNumber { get; set; }
-        public virtual DbSet<PopularPlans> PopularPlans { get; set; }
-        public virtual DbSet<TygoOrders> TygoOrders { get; set; }
-        public virtual DbSet<VerificationOTP> VerificationOTP { get; set; }
     
         public virtual int ConfirmPayment(Nullable<int> paymentTransactionId, ObjectParameter result)
         {

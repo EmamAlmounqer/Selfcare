@@ -42,6 +42,7 @@ namespace LP.WSC.DataAccess
             this.RegistrationUserProfile = new HashSet<RegistrationUserProfile>();
             this.SocialQueueHistory = new HashSet<SocialQueueHistory>();
             this.SubscribeBilling = new HashSet<SubscribeBilling>();
+            this.TygoOrders = new HashSet<TygoOrders>();
             this.UpdateEmailRequest = new HashSet<UpdateEmailRequest>();
             this.UserIdentity = new HashSet<UserIdentity>();
             this.UserNotificationPermissions = new HashSet<UserNotificationPermissions>();
@@ -49,7 +50,6 @@ namespace LP.WSC.DataAccess
             this.UserSignature = new HashSet<UserSignature>();
             this.Verification = new HashSet<Verification>();
             this.VerifyEmail = new HashSet<VerifyEmail>();
-            this.TygoOrders = new HashSet<TygoOrders>();
         }
     
         public int ID { get; set; }
@@ -135,6 +135,8 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<SubscribeBilling> SubscribeBilling { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TygoOrders> TygoOrders { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UpdateEmailRequest> UpdateEmailRequest { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserIdentity> UserIdentity { get; set; }
@@ -148,7 +150,5 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<Verification> Verification { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VerifyEmail> VerifyEmail { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TygoOrders> TygoOrders { get; set; }
     }
 }

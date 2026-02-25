@@ -79,11 +79,71 @@ namespace LP.WSC.Micro.GetPlans.API.V8.Controllers
             }
         }
 
-       
+        #region API Validation MSG
+        [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
+        [APIResponse(-180, "FAILED.")]
+        #endregion
+        [Route("AvailablePacks")]
+        [HttpPost]
+        public AvailablePacksCombinedResponse AvailablePacks([FromBody] AvailablePacksRequest request)
+        {
+            if (request == null)
+            {
+                var emptyResponse = new AvailablePacksCombinedResponse();
+                emptyResponse.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                return emptyResponse;
+            }
 
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "request", request } };
 
-        
+            AvailablePacksCombinedResponse returnParam = new AvailablePacksCombinedResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (GetPlansOperation opration = new GetPlansOperation())
+                    {
+                        returnParam = opration.AvailablePacks(request);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "AvailablePacksPost");
+                    }
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
 
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
 
     }
 }

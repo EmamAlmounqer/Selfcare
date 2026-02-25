@@ -1383,6 +1383,73 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     {
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class PlanSearchFilters
+    {
+        [DataMember]
+        public string Filter { get; set; }
+        [DataMember]
+        public decimal? MinPrice { get; set; }
+        [DataMember]
+        public decimal? MaxPrice { get; set; }
+        [DataMember]
+        public decimal? MinData { get; set; }
+        [DataMember]
+        public decimal? MaxData { get; set; }
+        [DataMember]
+        public int? MinCallMin { get; set; }
+        [DataMember]
+        public int? MaxCallMin { get; set; }
+        [DataMember]
+        public List<double> Validity { get; set; }
+        [DataMember]
+        public List<string> CallingDestinations { get; set; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class AvailablePacksRequest
+    {
+        [DataMember]
+        public string MSISDN { get; set; }
+        [DataMember]
+        public string ProductCodes { get; set; }
+        [DataMember]
+        public string ServiceTypes { get; set; }
+        /// <summary>
+        /// Pack type: 7 = Combo/Mix, 8 = Single (Data or Call based on ServiceTypes).
+        /// When null or 0, returns all three categories (combo, data, call).
+        /// </summary>
+        [DataMember]
+        public int? PackType { get; set; }
+        [DataMember]
+        public string Sort { get; set; }
+        [DataMember]
+        public bool IsEligibleForMviva { get; set; }
+        [DataMember]
+        public PlanSearchFilters PlanSearchFilters { get; set; }
+    }
+
+    /// <summary>
+    /// Response for AvailablePacks API when pack type is not specified.
+    /// Returns combo, data, and call packs. When a specific pack type is requested, only that category is populated and others are null.
+    /// </summary>
+    [Serializable]
+    [DataContract]
+    public class AvailablePacksCombinedResponse : ReturnResponse
+    {
+        [DataMember]
+        public availablePacksResponse combo { get; set; }
+
+        [DataMember]
+        public availablePacksResponse data { get; set; }
+
+        [DataMember]
+        public availablePacksResponse call { get; set; }
+    }
 }
 
 public class Message
