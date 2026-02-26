@@ -716,17 +716,21 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     //------------------------------
                     var registration = db.Registration.FirstOrDefault(x => x.ID == RegID && x.IsActive);
                     //var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
 
 
+                    //----------Security check to ensure the MSISDN is associated with the regId assigned to the session ID
+
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && (x.ReservationStatus == 3 || x.ReservationStatus == 1) && x.BookedNumber == MSISDN);
 
                     if (bookednumber == null)
                     {
                         return new DataContract.SaveSelectedPlansV3.PackSubscribeResponse
                         {
-                            Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result
+                            Response = (new ValidationMsg())[ResponseCode.IncorrectPhoneNumber].Result
                         };
                     }
+                    //------------------------------------------------------------------------------------------------------------
+
                     using (POPlanServices Client = new POPlanServices())
                     {
                         ResultCode Plansresult = new ResultCode();
@@ -1259,10 +1263,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             }
 
         }
-
-
-
-
 
         public DataContract.SaveSelectedPlansV3.booleanResult UpdateAutoRenewStatus(string MSISDN, string SubscriptionId, bool IsEnable)
         {

@@ -1090,6 +1090,33 @@ namespace LP.WSC.Core.CRMIntegration
         public string ReceiptNumber { get; set; }
     }
 
+   
+    public class CRMPendingInvoiceResponse
+    {
+       
+        public string MSISDN { get; set; }
+
+       
+        public decimal Amount { get; set; }
+
+      
+        public string Status { get; set; }
+
+       
+        public string DueDate { get; set; }
+
+       
+        public string SuspensionDate { get; set; }
+
+       
+        public string ReceiptNumber { get; set; }
+
+       
+        public string NumberType { get; set; }
+
+        
+        public string Email { get; set; }
+    }
 
 }
 

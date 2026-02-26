@@ -4684,7 +4684,8 @@ namespace LP.WSC.Core.Utilites
         AuthorizeForOnboardingWithSaveCard = 31,
         AuthorizeForFamilyPayment = 32,
         AuthorizeForFamilyPaymentWithSaveCard = 33,
-        CaptureForFamilyPayment = 34
+        CaptureForFamilyPayment = 34,
+        PayPostPaidBillForTerminated = 35
     }
 
 

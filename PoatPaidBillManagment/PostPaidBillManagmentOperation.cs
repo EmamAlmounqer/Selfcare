@@ -223,6 +223,14 @@ namespace LP.WSC.Micro.PostPaidBillManagment.API
 
             if (!string.IsNullOrEmpty(MSISDN))
             {
+                SubscribtionData subscribtionDetails = null;
+                int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                if (NobillResult != 0)
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.NumberIsTerminatedOrIncorrect].Result;
+                    return Result;
+
+                }
 
                 Result.InvoicesList = new List<DataContract.PostPaidBillManagment.InvoiceDetails>();
                 InvoicesListResponse.InvoicesList = new List<Core.CRMIntegration.InvoiceDetails>();

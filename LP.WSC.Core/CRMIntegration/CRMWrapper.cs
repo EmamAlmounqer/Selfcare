@@ -1436,6 +1436,47 @@ namespace LP.WSC.Core.CRMIntegration
             }
             return oMigrateResponse;
         }
+
+        public static List<CRMPendingInvoiceResponse> GetUnpaidInvoice(string CivilID)
+        {
+            List<CRMPendingInvoiceResponse> oGetendingInvoice = new List<CRMPendingInvoiceResponse>();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "CRMService/bills/unpaid/" + CivilID);
+
+                //var JsonObjDMSDocument = JsonConvert.SerializeObject(oCRMFlowStatus);
+                //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                Log("CRM-GetTicketLookups", "", response);
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oGetendingInvoice = JsonConvert.DeserializeObject<List<CRMPendingInvoiceResponse>>(result);
+
+
+                }
+                //else
+                //{
+                //    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_OutgoingintlPAYG, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-OutgoingintlPAYG", "StatusCode: " + response.StatusCode);
+                //}
+                //if (oGetTicketLookups.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-OutgoingintlPAYG", "ErrorCode: " + oGetTicketLookups.StatusCode + " message: " + oGetTicketLookups.Status);
+                //}
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_GetUnpaidInvoice, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("GetUnpaidInvoice", "ex: " + ex);
+            }
+            return oGetendingInvoice;
+        }
         private static async void Log(string _methodName,string Request, HttpResponseMessage response)
         {
             try
