@@ -624,7 +624,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
         [APIResponse(-180, "FAILED.")]
         [Route("PopularPlans")]
         [HttpGet]
-        public PopularPlansResponse GetPopularPlans(string MSISDN)
+        public PopularPlansResponse GetPopularPlans(string MSISDN=null)
         {
             var param = new Dictionary<string, object>();
 
