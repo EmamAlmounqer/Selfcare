@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.General;
+using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
@@ -1849,7 +1849,11 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                 filtered = filtered.Where(pack =>
                 {
                     decimal totalDataGB = GetTotalDataInGB(pack);
-                    if (totalDataGB < 0) return true;
+                    if (totalDataGB < 0)
+                    {
+                        if (maxData.HasValue && maxData.Value >= 0) return false;
+                        return true;
+                    }
                     if (minData.HasValue && totalDataGB < (decimal)minData.Value) return false;
                     if (maxData.HasValue && maxData.Value >= 0 && totalDataGB > (decimal)maxData.Value) return false;
                     return true;
@@ -1861,7 +1865,11 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                 filtered = filtered.Where(pack =>
                 {
                     decimal totalMinutes = GetTotalCallMinutes(pack);
-                    if (totalMinutes < 0) return true;
+                    if (totalMinutes < 0)
+                    {
+                        if (maxCallMin.HasValue && maxCallMin.Value >= 0) return false;
+                        return true;
+                    }
                     if (minCallMin.HasValue && totalMinutes < minCallMin.Value) return false;
                     if (maxCallMin.HasValue && maxCallMin.Value >= 0 && totalMinutes > maxCallMin.Value) return false;
                     return true;

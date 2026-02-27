@@ -8885,6 +8885,48 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="Key" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Value" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
         </EntityType>
+        <EntityType Name="TygoOrders">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VirginOrderId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="VirginCheckoutId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TygoOrderId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TygoCheckoutId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TygoTransactionId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="BookedNumberID" Type="Int32" Nullable="false" />
+          <Property Name="ServicePaymentID" Type="Int32" />
+          <Property Name="ESimDetailsID" Type="Int32" />
+          <Property Name="OtpID" Type="Int32" />
+          <Property Name="OrderStatus" Type="Int32" Nullable="false" />
+          <Property Name="PlanID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SimTypeId" Type="Int32" Nullable="false" />
+          <Property Name="ExpiresAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FeesJson" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="PaymentEntityType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PaymentDate" Type="DateTime" Precision="3" />
+          <Property Name="NafathTransactionStatus" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ActivationStatus" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="RowVersion" Type="Binary" MaxLength="8" FixedLength="true" Nullable="false" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="IsOtpVerified" Type="Boolean" />
+          <Property Name="UserSelectedPlanID" Type="Int32" />
+          <Property Name="IDType" Type="Int32" />
+          <Property Name="Nationality" Type="Int32" />
+          <Property Name="OtpReferenceNo" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="OtpResendCount" Type="Int32" Nullable="false" />
+          <Property Name="OtpValidationAttempts" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="Self.FK_TygoOrders_BookedNumbers" FromRole="TygoOrders" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="ESimDetails" Relationship="Self.FK_TygoOrders_ESimDetails" FromRole="TygoOrders" ToRole="ESimDetails" />
+          <NavigationProperty Name="OTP" Relationship="Self.FK_TygoOrders_OTP" FromRole="TygoOrders" ToRole="OTP" />
+          <NavigationProperty Name="Registration" Relationship="Self.FK_TygoOrders_Registration" FromRole="TygoOrders" ToRole="Registration" />
+          <NavigationProperty Name="ServicePayment" Relationship="Self.FK_TygoOrders_ServicePayment" FromRole="TygoOrders" ToRole="ServicePayment" />
+          <NavigationProperty Name="UserSelectedPlan" Relationship="Self.FK_TygoOrders_UserSelectedPlan" FromRole="TygoOrders" ToRole="UserSelectedPlan" />
+        </EntityType>
         <EntityType Name="UniqueNumber">
           <Key>
             <PropertyRef Name="Id" />
