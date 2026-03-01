@@ -688,5 +688,42 @@ namespace LP.WSC.Micro.QuickTopUp.API
                 result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return result;
         }
+        public booleanResult ConfirmRechargeUsingDebitCardWeb(string OrderID, string Status)
+        {
+            string Email = string.Empty;
+            int responceCode = -1;
+            booleanResult Response = new booleanResult();
+            QuickTopUp oQuickTopUp = new QuickTopUp();
+            bool result = oQuickTopUp.ConfirmRechargeUsingDebitCardWeb(OrderID, Status, out responceCode);
+            if (result)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responceCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                //return Response;
+            }
+            else if (responceCode == -4)
+                Response.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
+            else if (responceCode == -5)
+                Response.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+            else if (responceCode == -6)
+                Response.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
+            else if (responceCode == -8)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                //return Response;
+            }
+            else if (responceCode == -3)
+                Response.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+            else if (responceCode == -10)
+                Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+            else
+                Response.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
+
+            return Response;
+
+        }
     }
 }
