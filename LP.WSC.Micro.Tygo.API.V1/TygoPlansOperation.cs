@@ -52,11 +52,13 @@ namespace LP.WSC.Micro.Tygo.API.V1
             var plan = bundle.Plan?.FirstOrDefault();
             var dataPlan = bundle.Plan?.FirstOrDefault(p => p.Type.ToString() == eServiceType.DATA.ToString());
             var socialDataPlan = bundle.Plan?.FirstOrDefault(p => p.Type.ToString() == eServiceType.DATA_SOCIAL.ToString());
-            var minutesPlan = bundle.Plan?.FirstOrDefault(p => p.Type.ToString() == eServiceType.VOICE_LCL.ToString());
+            // Use VOICE_LCL first (local), fallback to VOICE_FLEXI (Flexi/roaming)
+            var minutesPlan = bundle.Plan?.FirstOrDefault(p => p.Type.ToString() == eServiceType.VOICE_LCL.ToString())
+                ?? bundle.Plan?.FirstOrDefault(p => p.Type.ToString() == eServiceType.VOICE_FLEXI.ToString());
             var smsPlan = bundle.Plan?.FirstOrDefault(p => p.Type.ToString() == eServiceType.SMS_LCL.ToString());
 
             double minutesInSideProvider = minutesPlan?.Value ?? 0;
-            double smSForCurrentProvider = smsPlan?.Value ?? (minutesInSideProvider * 2);
+            double smSForCurrentProvider = smsPlan?.Value ?? (minutesInSideProvider >= 0 ? minutesInSideProvider * 2 : minutesInSideProvider);
 
             int validityTimeInDays = plan?.Validity ?? 0;
 
