@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -238,6 +238,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                                             campaignId = offer.campaignId,
                                             priority = offer.priority,
                                             cardStyle = message.cardStyle,
+                                            onlyBanner = string.Equals(message.cardStyle, "bannerOnly", StringComparison.OrdinalIgnoreCase),
                                             imageIdUrl = message.imageIdUrl,
                                             header = message.header,
                                             text = message.text,
@@ -248,6 +249,7 @@ namespace LP.WSC.Micro.Ads.v2.API
                                             blueStrip = message.blueStrip1,
                                             blueStrip2 = message.blueStrip2,
                                             offerCategory = offer.offerCategory,
+                                            offerSubCategory = offer.offerSubCategory ?? "Default",
                                             categoryName = message.categoryName,
                                             offerName = offer.offerName,
                                             offerStartDate = offer.offerStartDate,
@@ -261,7 +263,8 @@ namespace LP.WSC.Micro.Ads.v2.API
                                             planIdEventId = message.planIdEventId,
                                             blueStripIconsUrl1 = message.blueStripIconsUrl1,
                                             blueStripIconsUrl2 = message.blueStripIconsUrl2,
-                                            navigationId5 = message.navigationId5
+                                            navigationId5 = message.navigationId5,
+                                            deepLink = message.navigationId1 ?? string.Empty
                                         }
                                     };
 

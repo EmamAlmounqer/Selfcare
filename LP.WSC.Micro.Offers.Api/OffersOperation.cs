@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.General;
+using LP.WSC.Core.General;
 using LP.WSC.Core.PelatroIntergration;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
@@ -1566,6 +1566,7 @@ namespace LP.WSC.Micro.Offers.Api
                 offerEndDate = sourceOffer.offerEndDate,
                 priority = sourceOffer.priority,
                 cardStyle = primaryMessage?.message?.cardStyle ?? string.Empty,
+                onlyBanner = string.Equals(primaryMessage?.message?.cardStyle, "bannerOnly", StringComparison.OrdinalIgnoreCase),
                 imageIdUrl = primaryMessage?.message?.imageIdUrl ?? string.Empty,
                 header = primaryMessage?.message?.header ?? string.Empty,
                 text = primaryMessage?.message?.text ?? string.Empty,
@@ -1590,6 +1591,8 @@ namespace LP.WSC.Micro.Offers.Api
                 blueStripIconsUrl1 = primaryMessage?.message?.blueStripIconsUrl1 ?? string.Empty,
                 blueStripIconsUrl2 = primaryMessage?.message?.blueStripIconsUrl2 ?? string.Empty,
                 blueStripIconsUrl3 = primaryMessage?.message?.blueStripIconsUrl3 ?? string.Empty,
+                navigationId1 = primaryMessage?.message?.navigationId1 ?? string.Empty,
+                deepLink = primaryMessage?.message?.navigationId1 ?? string.Empty,
                 navigationId5 = primaryMessage?.message?.navigationId5 ?? string.Empty,
                 bannerFlag = primaryMessage?.message?.bannerFlag ?? string.Empty,
                 PreDefinedBundle = GetPlans(primaryMessage?.message?.planIdEventId ?? string.Empty, primaryMessage?.message ?? null, MSISDN, out productCode, out ContentType),

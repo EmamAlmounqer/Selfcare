@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.ServiceModel;
@@ -105,6 +105,8 @@ namespace LP.WSC.Micro.DataContract.Ads
         [DataMember]
         public string cardStyle { get; set; }
         [DataMember]
+        public bool onlyBanner { get; set; }
+        [DataMember]
         public string imageIdUrl { get; set; }
         [DataMember]
         public string header { get; set; }
@@ -124,6 +126,8 @@ namespace LP.WSC.Micro.DataContract.Ads
         public string blueStrip2 { get; set; }
         [DataMember]
         public string offerCategory { get; set; }
+        [DataMember]
+        public string offerSubCategory { get; set; }
         [DataMember]
         public string categoryName { get; set; }
         [DataMember]
@@ -152,6 +156,8 @@ namespace LP.WSC.Micro.DataContract.Ads
         public string blueStripIconsUrl2 { get; set; }
         [DataMember]
         public string navigationId5 { get; set; }
+        [DataMember]
+        public string deepLink { get; set; }
         [DataMember]
         public string bannerFlag { get; set; }
     }
