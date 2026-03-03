@@ -191,14 +191,14 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             return string.Empty;
         }
 
-        public List<GetPreDefinedBundlesByProductCodeV3> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, string MSISDN, string plugins, bool IsEligibleForMviva, out string responseCode)
+        public List<GetPreDefinedBundlesByProductCodeV3> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, string MSISDN, string plugins, bool IsEligibleForMviva, bool IsMvivaTab, out string responseCode)
         {
             string responseCode1 = "000";
             List<GetPreDefinedBundlesByProductCodeV3> PreDefinedBundlesByProductCode = new List<GetPreDefinedBundlesByProductCodeV3>();
 
             foreach (var item in productCodes.Split(','))
             {
-                PreDefinedBundlesByProductCode.Add(GetPreDefinedBundlesByProductCode(int.Parse(item), regId, MSISDN, plugins, IsEligibleForMviva, out responseCode1));
+                PreDefinedBundlesByProductCode.Add(GetPreDefinedBundlesByProductCode(int.Parse(item), regId, MSISDN, plugins, IsEligibleForMviva, IsMvivaTab, out responseCode1));
             }
             responseCode = responseCode1;
             return PreDefinedBundlesByProductCode;
@@ -223,7 +223,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
         /// <param name="MSISDN">optional</param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public GetPreDefinedBundlesByProductCodeV3 GetPreDefinedBundlesByProductCode(int productCode, int regId, string MSISDN, string plugins, bool IsEligibleForMviva, out string responseCode1)
+        public GetPreDefinedBundlesByProductCodeV3 GetPreDefinedBundlesByProductCode(int productCode, int regId, string MSISDN, string plugins, bool IsEligibleForMviva, bool IsMvivaTab, out string responseCode1)
         {
             Booked_Numbers NumberDetails = null;
             int Channel = 1;
@@ -688,8 +688,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     }
 
 
-
-
+                    if (!IsEligibleForMviva && IsMvivaTab)
+                        PredefinedPlanService = PredefinedPlanService.Where(x => x.IsHotOffer).ToList();
 
 
                     foreach (PredefinedPlan service in PredefinedPlanService)
@@ -959,9 +959,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                                                     Value = p.PromotionDTO.Value.Replace("_", "-"),
                                                                     PromotionCode = p.PromotionId + "_" + p.PluginCode,
                                                                     IsMetrics = false,
-                                                                    CustomerPromotionDurationCurrentCycle=Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x=>x.Type== "CustomerPromotionDurationCurrentCycle")?.Value?? "0"),
+                                                                    CustomerPromotionDurationCurrentCycle = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "CustomerPromotionDurationCurrentCycle")?.Value ?? "0"),
                                                                     RemainingCycleOfGetThirdFree = Convert.ToDecimal(p.ExtraPromotionDetails?.FirstOrDefault(x => x.Type == "RemainingCycleOfGetThirdFree")?.Value ?? "0"),
-                                                                   
+
 
                                                                 });
                                                             }

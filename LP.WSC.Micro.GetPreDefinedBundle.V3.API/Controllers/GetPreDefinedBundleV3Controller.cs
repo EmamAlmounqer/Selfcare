@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
         #endregion
         [Route("PreDefined")]
         [HttpGet]
-        public GetPreDefinedBundlesByProductCodeV3Response PreDefined(string productCodes, string MSISDN, bool? isIncludePromotion = false, bool? IsEligibleForMviva = false, bool? iS5GPlan = false, string plugins = null)
+        public GetPreDefinedBundlesByProductCodeV3Response PreDefined(string productCodes, string MSISDN, bool? isIncludePromotion = false, bool? IsEligibleForMviva = false, bool? IsMvivaTab = false, bool? iS5GPlan = false, string plugins = null)
         {
             var param = new Dictionary<string, object>();
             param.Add("productCode", productCodes);
@@ -36,7 +36,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
                 {
                     using (GetPreDefinedBundleOperation getPreDefinedBundleOperation = new GetPreDefinedBundleOperation())
                     {
-                        getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes, MSISDN, plugins, (bool)IsEligibleForMviva);
+                        getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes, MSISDN, plugins, (bool)IsEligibleForMviva, (bool)IsMvivaTab);
 
                         // getPreDefinedBundlesResponse.Response.Code = 8;
                         outParam.Add("getPreDefinedBundlesResponse", getPreDefinedBundlesResponse);

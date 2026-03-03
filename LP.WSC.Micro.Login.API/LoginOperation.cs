@@ -997,6 +997,7 @@ namespace LP.WSC.Micro.Login.API
         internal LoginData Login(string Email, string Password, string Lang, string OTP, bool SkipPassword = false, bool isSocial = false, string MSISDN = "")
         {
             string parentNumber = null;
+            string OldSessionId = (string)HttpClientContext.Get("SessionId");
             UserProfileData userdata = new UserProfileData();
             LoginData logindata = new LoginData();
             RegexUtilities regUtil = new RegexUtilities();
@@ -1065,6 +1066,8 @@ namespace LP.WSC.Micro.Login.API
             logindata.Profile.PassportID = logindata.ValidationResponse.PassportID;
             logindata.Profile.isoCode = logindata.ValidationResponse.isoCode;
             logindata.Profile.TypeId = logindata.ValidationResponse.TypeId;
+            if (string.IsNullOrEmpty(Password))
+                CommonSession.ClearSessionsDBExceptSessionID(Email, OldSessionId);
 
             string channelId = (string)HttpClientContext.Get("ChannelID") ?? "Web";
             if (logindata.ValidationResponse.loginStatus == LoginStatus.EmailAddressNotVerfied)
