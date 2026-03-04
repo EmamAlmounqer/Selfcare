@@ -16,6 +16,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data.Entity;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -2310,43 +2311,73 @@ namespace LP.WSC.Micro.Tygo.API.V1
 
                     if (isFamilyMember && !string.IsNullOrEmpty(registration.CustomerID))
                     {
-                        try
+                        // Raw SQL used instead of EF LINQ. The transformed EF query was taking approximately 30 seconds
+                        // and causing timeouts due to an inefficient join plan. This raw SQL with EXISTS completes in milliseconds.
+                        const string sqlHasAnyPrimary = @"
+                            SELECT CASE WHEN EXISTS (
+                                SELECT 1
+                                FROM Booked_Numbers bn
+                                INNER JOIN Registration r ON bn.RegId = r.ID
+                                WHERE r.CustomerID = @CustomerID
+                                  AND bn.IsPrimary = 1
+                                  AND bn.ReservationStatus = @CommitValue
+                                  AND bn.BookingStatus = 1
+                            ) THEN 1 ELSE 0 END";
+                        int commitValueForPrimary = (int)ReservationType.commit;
+                        var hasAnyPrimaryResult = db.Database.SqlQuery<int>(sqlHasAnyPrimary,
+                            new SqlParameter("CustomerID", registration.CustomerID),
+                            new SqlParameter("CommitValue", commitValueForPrimary)).FirstOrDefault();
+                        bool hasAnyPrimary = hasAnyPrimaryResult == 1;
+
+                        if (!hasAnyPrimary)
                         {
-                            ReadCustomerResponse readCustomerResponse = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = registration.CustomerID });
-                            if (readCustomerResponse != null &&
-                                readCustomerResponse.StatusCode == (int)CRMEnums.CRM_Response.Success &&
-                                readCustomerResponse.Data != null &&
-                                !string.IsNullOrEmpty(readCustomerResponse.Data.nobillcontactid))
+                            // First registration: no primary exists yet. Skip ReadCustomer (would fail—no Nobill account).
+                            // Treat as first-time activation: IsFamilyMember=false, parentNobillCustomerNo=empty.
+                            // Proceed to CAS—do not call ReadCustomer.
+                            isFamilyMember = false;
+                            parentNobillCustomerNo = string.Empty;
+                        }
+                        else
+                        {
+                            // True family onboarding: primary exists. Call ReadCustomer to get parentNobillCustomerNo.
+                            try
                             {
-                                parentNobillCustomerNo = readCustomerResponse.Data.nobillcontactid;
-                                LP.WSC.Core.Logs.Logs.Information(
-                                    $"CheckoutActivation - parentNobillCustomerNo retrieved from CRM (family onboarding): " +
-                                    $"VirginOrderID={request.VirginOrderID}, " +
-                                    $"CustomerID={registration.CustomerID}, " +
-                                    $"nobillcontactid={parentNobillCustomerNo}",
-                                    "CheckoutActivation", null);
+                                ReadCustomerResponse readCustomerResponse = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = registration.CustomerID });
+                                if (readCustomerResponse != null &&
+                                    readCustomerResponse.StatusCode == (int)CRMEnums.CRM_Response.Success &&
+                                    readCustomerResponse.Data != null &&
+                                    !string.IsNullOrEmpty(readCustomerResponse.Data.nobillcontactid))
+                                {
+                                    parentNobillCustomerNo = readCustomerResponse.Data.nobillcontactid;
+                                    LP.WSC.Core.Logs.Logs.Information(
+                                        $"CheckoutActivation - parentNobillCustomerNo retrieved from CRM (family onboarding): " +
+                                        $"VirginOrderID={request.VirginOrderID}, " +
+                                        $"CustomerID={registration.CustomerID}, " +
+                                        $"nobillcontactid={parentNobillCustomerNo}",
+                                        "CheckoutActivation", null);
+                                }
+                                else
+                                {
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReadCustomer in CheckoutActivation",
+                                        $"VirginOrderID={request.VirginOrderID}",
+                                        $"ReadCustomer did not return nobillcontactid: StatusCode={readCustomerResponse?.StatusCode}, HasData={readCustomerResponse?.Data != null}");
+                                    response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                    response.isSucceeded = false;
+                                    response.apiStatusCode = 500;
+                                    response.errorMessage = "The account addition in CRM failed. Please contact support.";
+                                    return response;
+                                }
                             }
-                            else
+                            catch (Exception readCrmEx)
                             {
-                                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReadCustomer in CheckoutActivation",
-                                    $"VirginOrderID={request.VirginOrderID}",
-                                    $"ReadCustomer did not return nobillcontactid: StatusCode={readCustomerResponse?.StatusCode}, HasData={readCustomerResponse?.Data != null}");
+                                LP.WSC.Core.Logs.Logs.Error(readCrmEx,
+                                    $"CheckoutActivation - ReadCustomer exception: VirginOrderID={request.VirginOrderID}, CustomerID={registration.CustomerID}");
                                 response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                                 response.isSucceeded = false;
                                 response.apiStatusCode = 500;
                                 response.errorMessage = "The account addition in CRM failed. Please contact support.";
                                 return response;
                             }
-                        }
-                        catch (Exception readCrmEx)
-                        {
-                            LP.WSC.Core.Logs.Logs.Error(readCrmEx,
-                                $"CheckoutActivation - ReadCustomer exception: VirginOrderID={request.VirginOrderID}, CustomerID={registration.CustomerID}");
-                            response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                            response.isSucceeded = false;
-                            response.apiStatusCode = 500;
-                            response.errorMessage = "The account addition in CRM failed. Please contact support.";
-                            return response;
                         }
                     }
 
@@ -2475,6 +2506,57 @@ namespace LP.WSC.Micro.Tygo.API.V1
                             bookedNumber.ReservationStatus = (int)ReservationType.commit; // Value 3
                             bookedNumber.BookingStatus = 1; // Activated
                             bookedNumber.ActivationState = 2; // Success
+
+                            // Raw SQL used instead of EF LINQ. The transformed EF query
+                            // (db.Booked_Numbers.Any(x => x.Registration.CustomerID == registration.CustomerID && x.IsPrimary && ...))
+                            // was taking approximately 30 seconds and causing timeouts due to an inefficient join plan.
+                            // This raw SQL with EXISTS completes in milliseconds.
+                            bool hasExistingPrimaryNumber = false;
+                            int commitValue = (int)ReservationType.commit;
+
+                            if (!string.IsNullOrEmpty(registration.CustomerID))
+                            {
+                                const string sqlByCustomerId = @"
+                                    SELECT CASE WHEN EXISTS (
+                                        SELECT 1
+                                        FROM Booked_Numbers bn
+                                        INNER JOIN Registration r ON bn.RegId = r.ID
+                                        WHERE r.CustomerID = @CustomerID
+                                          AND bn.IsPrimary = 1
+                                          AND bn.ReservationStatus = @CommitValue
+                                          AND bn.BookingStatus = 1
+                                          AND bn.ID != @BookedNumberId
+                                    ) THEN 1 ELSE 0 END";
+                                var result = db.Database.SqlQuery<int>(sqlByCustomerId,
+                                    new SqlParameter("CustomerID", registration.CustomerID),
+                                    new SqlParameter("CommitValue", commitValue),
+                                    new SqlParameter("BookedNumberId", bookedNumber.ID)).FirstOrDefault();
+                                hasExistingPrimaryNumber = result == 1;
+                            }
+                            // The else condition handles edge case where CustomerID is not set against the registration record
+                            else
+                            {
+                                const string sqlByRegId = @"
+                                    SELECT CASE WHEN EXISTS (
+                                        SELECT 1
+                                        FROM Booked_Numbers bn
+                                        WHERE bn.RegId = @RegId
+                                          AND bn.IsPrimary = 1
+                                          AND bn.ReservationStatus = @CommitValue
+                                          AND bn.BookingStatus = 1
+                                          AND bn.ID != @BookedNumberId
+                                    ) THEN 1 ELSE 0 END";
+                                var result = db.Database.SqlQuery<int>(sqlByRegId,
+                                    new SqlParameter("RegId", registration.ID),
+                                    new SqlParameter("CommitValue", commitValue),
+                                    new SqlParameter("BookedNumberId", bookedNumber.ID)).FirstOrDefault();
+                                hasExistingPrimaryNumber = result == 1;
+                            }
+
+                            if (!hasExistingPrimaryNumber)
+                            {
+                                bookedNumber.IsPrimary = true; // First activation - select as leader
+                            }
                         }
 
                         // Update Registration
