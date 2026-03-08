@@ -36,7 +36,7 @@ namespace LP.WSC.Micro.EvaluateCustomer.API.Controllers
             {
                 EvaluateCustomerOperation evaluateCustomerOperation = new EvaluateCustomerOperation();
                 returnParam = await evaluateCustomerOperation.Scoring(CustomerID, idType,/*amount, productType, idExpiryDate,*/ firstName,/* secondName,*/ familyName, dateOfBirth, gender, nationality, maritalStatus);
-                Logging.Log(CustomerID, returnParam, null);
+                //Logging.Log(CustomerID, returnParam, null);
             }
             catch (Exception ex)
             {
