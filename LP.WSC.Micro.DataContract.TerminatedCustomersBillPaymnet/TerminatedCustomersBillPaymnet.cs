@@ -10,6 +10,113 @@ using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet
 {
+
+    [Serializable]
+    [DataContract]
+    public class UnpaidBillsResponse
+    {
+        [DataMember(Name = "success")]
+        public bool Success { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class TerminatedPaymentRequest
+    {
+        [DataMember(Name = "civilId")]
+        public string CivilId { get; set; }
+
+        [DataMember(Name = "payments")]
+        public List<PaymentModel> Payments { get; set; }
+
+        [DataMember(Name = "paymentMethod")]
+        public PaymentMethodRequest PaymentMethod { get; set; }
+
+        [DataMember(Name = "totalAmount")]
+        public decimal TotalAmount { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PaymentMethodRequest
+    {
+        [DataMember(Name = "type")]
+        public string Type { get; set; }
+
+        [DataMember(Name = "cardToken")]
+        public string CardToken { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PaymentModel
+    {
+        [DataMember(Name = "msisdn")]
+        public string Msisdn { get; set; }
+
+        [DataMember(Name = "receiptNumber")]
+        public string ReceiptNumber { get; set; }
+
+        [DataMember(Name = "amount")]
+        public decimal Amount { get; set; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class PaidBillItem
+    {
+        [DataMember(Name = "msisdn")]
+        public string Msisdn { get; set; }
+
+        [DataMember(Name = "receiptNumber")]
+        public string ReceiptNumber { get; set; }
+
+        [DataMember(Name = "amount")]
+        public decimal Amount { get; set; }
+
+        [DataMember(Name = "paymentStatus")]
+        public string PaymentStatus { get; set; }
+    }
+
+    
+    [Serializable]
+    [DataContract]
+    public class TerminatedPaymentResponse
+    {
+        [DataMember(Name = "transactionId")]
+        public string TransactionId { get; set; }
+
+        [DataMember(Name = "status")]
+        public string Status { get; set; }
+
+        [DataMember(Name = "paidBills")]
+        public List<PaidBillItem> PaidBills { get; set; }
+
+        [DataMember(Name = "totalPaid")]
+        public decimal TotalPaid { get; set; }
+
+        [DataMember(Name = "paymentDate")]
+        public string PaymentDate { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SecureLinkBillItem
+    {
+        [DataMember(Name = "msisdn")]
+        public string Msisdn { get; set; }
+
+        [DataMember(Name = "amount")]
+        public decimal Amount { get; set; }
+
+        [DataMember(Name = "status")]
+        public string Status { get; set; }
+
+        [DataMember(Name = "receiptNumber")]
+        public string ReceiptNumber { get; set; }
+    }
+
     [Serializable]
     [DataContract]
     public class BillPaymentData

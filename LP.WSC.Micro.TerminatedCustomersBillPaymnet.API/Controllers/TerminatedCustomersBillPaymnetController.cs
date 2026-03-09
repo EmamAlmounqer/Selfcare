@@ -1,21 +1,92 @@
-﻿using System;
+﻿using LP.WSC.Core.General;
+using LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet;
+using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
-using System.Web.Http;
 using System.ServiceModel;
 using System.Web;
-using LP.WSC.Core.General;
-
+using System.Web.Http;
 using VMSA.Common.AuditLog;
-using LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet;
 
 namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
 {
     [RoutePrefix("")]
     public class TerminatedCustomersBillPaymentController : ApiControllerMaster
     {
+        /// <summary>
+        /// Check unpaid bills for a civil ID (notification service). Returns success status.
+        /// </summary>
+        [Route("bills/unpaid")]
+        [HttpPost]
+        public IHttpActionResult UnpaidBills([FromUri] string civilId)
+        {
+            try
+            {
+                return Ok(new UnpaidBillsResponse { Success = true });
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                return InternalServerError();
+            }
+        }
+
+        /// <summary>
+        /// Get bills associated with a secure link ID.
+        /// </summary>
+        [Route("secure-links")]
+        [HttpGet]
+        public IHttpActionResult GetSecureLinkBills([FromUri] string secureLinkId)
+        {
+            try
+            {
+                var items = new List<SecureLinkBillItem>
+                {
+                    new SecureLinkBillItem { Msisdn = "9322", Amount = 500m, Status = "terminated", ReceiptNumber = "adfs34" },
+                    new SecureLinkBillItem { Msisdn = "9323", Amount = 250m, Status = "terminated", ReceiptNumber = "adfs35" }
+                };
+                return Ok(items);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                return InternalServerError();
+            }
+        }
+
+        /// <summary>
+        /// Process terminated customer payment.
+        /// </summary>
+        [Route("payment/terminated")]
+        [HttpPost]
+        public IHttpActionResult TerminatedPayment([FromBody] TerminatedPaymentRequest request)
+        {
+            try
+            {
+                var response = new TerminatedPaymentResponse
+                {
+                    TransactionId = "TXN123456789",
+                    Status = "SUCCESS",
+                    PaidBills = new List<PaidBillItem>
+                    {
+                        new PaidBillItem { Msisdn = "9322", ReceiptNumber = "adfs34", Amount = 500m, PaymentStatus = "PAID" },
+                        new PaidBillItem { Msisdn = "9323", ReceiptNumber = "adfs35", Amount = 250m, PaymentStatus = "PAID" }
+                    },
+                    TotalPaid = 750m,
+                    PaymentDate = DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture)
+                };
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                return InternalServerError();
+            }
+        }
+
         [Route("PendingBillsPayment")]
         [HttpGet]
         public PendingBillsPaymentResponse PendingBillsPayment(string CivilID)

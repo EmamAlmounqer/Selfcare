@@ -298,7 +298,7 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             TerminatedCustomersBillPayment OnlineBillsPaymentobj = new TerminatedCustomersBillPayment();
             List<NumberList> _NumberList = new List<NumberList>();
 
-            result = OnlineBillsPaymentobj.OnlineConfirmBillsPayment(Orderid, Statusid, out responseCode, out _NumberList);
+            OnlineBillsPaymentobj.OnlineConfirmBillsPayment(Orderid, Statusid, out responseCode, out _NumberList);
 
             if (responseCode == 0)
             {
