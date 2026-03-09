@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.General;
+using LP.WSC.Core.General;
 using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
@@ -482,7 +482,9 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember]
         public List<string> Validity { get; set; }
         [DataMember]
-        public List<RangeBar> RangeBars { get; set; }        
+        public List<RangeBar> RangeBars { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public List<string> CallingDestinations { get; set; }
     }
     [Serializable]
     [DataContract]
@@ -496,6 +498,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public int MinValue { get; set; }
         [DataMember]
         public int MaxValue { get; set; }
+        
         [DataMember]
         public bool IsUnlimited { get; set; }
     }    

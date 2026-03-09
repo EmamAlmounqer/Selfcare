@@ -1,13 +1,19 @@
-﻿using LP.WSC.Core.General;
+using LP.WSC.Core.General;
+using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Web;
+using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.ExternalProductAPIs;
+using Service = LP.WSC.Core.POPlanServices.Service;
+using PredefinedPlan = LP.WSC.Core.POPlanServices.PredefinedPlan;
 
 
 namespace LP.WSC.Micro.GetPreDefinedBundle.API
@@ -66,26 +72,132 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
             return Response;
         }
 
-        public List<PlanFilter> GetPlanFilters()
+        /// <summary>
+        /// Gets plan filters. For Virgin (or when productCode not in Friendi list): reads from DB (PlanFiltersConfiguration).
+        /// For Friendi product code: derives filters in-memory from SRE (GetPredefinedPlans + GetServices + GetCountriesWithOperators).
+        /// When productCode is omitted and PlanFilters_ProductCodes is set, returns filters for each code in that list (Friendi from SRE, others from DB).
+        /// </summary>
+        public List<PlanFilter> GetPlanFilters(string productCode = null)
+        {
+            var friendiProductCodes = GetFriendiProductCodes();
+
+            if (!string.IsNullOrWhiteSpace(productCode))
+            {
+                int productCodeInt = 0;
+                int.TryParse(productCode.Trim(), out productCodeInt);
+                bool isFriendi = friendiProductCodes.Contains(productCode.Trim(), StringComparer.OrdinalIgnoreCase);
+                if (isFriendi && productCodeInt != 0)
+                    return GetPlanFiltersFromAvailablePacks(productCodeInt);
+                var fromDb = GetPlanFiltersFromDb();
+                if (productCodeInt != 0)
+                    return fromDb.Where(f => f.ProductCode == productCodeInt).ToList();
+                return fromDb;
+            }
+
+            var productCodesConfig = GetPlanFiltersProductCodes();
+            if (productCodesConfig != null && productCodesConfig.Count > 0)
+            {
+                var result = new List<PlanFilter>();
+                var dbFilters = GetPlanFiltersFromDb();
+                foreach (var codeStr in productCodesConfig)
+                {
+                    int code = 0;
+                    if (!int.TryParse(codeStr?.Trim(), out code) || code == 0) continue;
+                    bool isFriendi = friendiProductCodes.Contains(codeStr.Trim(), StringComparer.OrdinalIgnoreCase);
+                    if (isFriendi)
+                    {
+                        var friendiFilters = GetPlanFiltersFromAvailablePacks(code);
+                        if (friendiFilters != null && friendiFilters.Count > 0)
+                            result.AddRange(friendiFilters);
+                    }
+                    else
+                    {
+                        var match = dbFilters.FirstOrDefault(f => f.ProductCode == code);
+                        if (match != null)
+                            result.Add(match);
+                    }
+                }
+                if (result.Count > 0)
+                    return result;
+            }
+
+            return GetPlanFiltersFromDb();
+        }
+
+        private static List<string> GetPlanFiltersProductCodes()
+        {
+            var config = ConfigurationManager.AppSettings["PlanFilters_ProductCodes"];
+            if (string.IsNullOrWhiteSpace(config)) return new List<string>();
+            return config.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(s => s.Trim()).ToList();
+        }
+
+        private static List<string> GetFriendiProductCodes()
+        {
+            var config = ConfigurationManager.AppSettings["PlanFilters_FriendiProductCodes"];
+            if (string.IsNullOrWhiteSpace(config)) return new List<string>();
+            return config.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(s => s.Trim()).ToList();
+        }
+
+        private List<PlanFilter> GetPlanFiltersFromAvailablePacks(int productCode)
+        {
+            // Same pattern as GetPlansOperation.AvailablePacks: first gather combo, data, and call in a single response, then compute filters from it
+            var availablePacks = PlanFiltersFromSRE.GetAvailablePacksFromSRE(productCode);
+            if (availablePacks == null)
+                return new List<PlanFilter>();
+            var bounds = PlanFiltersFromSRE.ComputeFilterBoundsFromAvailablePacks(availablePacks);
+            if (bounds == null)
+                return new List<PlanFilter>();
+
+            var planFilter = new PlanFilter
+            {
+                ProductCode = productCode,
+                Validity = (bounds.ValidityDays ?? new List<double>()).Select(d => d.ToString()).ToList(),
+                CallingDestinations = bounds.Countries ?? new List<string>(),
+                RangeBars = new List<RangeBar>
+                {
+                    new RangeBar
+                    {
+                        Id = 1,
+                        Type = "price",
+                        MinValue = bounds.MinPrice,
+                        MaxValue = bounds.MaxPrice > bounds.MinPrice ? bounds.MaxPrice : bounds.MinPrice + 1,
+                        IsUnlimited = false
+                    },
+                    new RangeBar
+                    {
+                        Id = 2,
+                        Type = "Data",
+                        MinValue = bounds.MinDataGB,
+                        MaxValue = bounds.MaxDataGB > bounds.MinDataGB ? bounds.MaxDataGB : bounds.MinDataGB + 1,
+                        IsUnlimited = bounds.HasUnlimitedData
+                    },
+                    new RangeBar
+                    {
+                        Id = 3,
+                        Type = "minutes",
+                        MinValue = bounds.MinMinutes,
+                        MaxValue = bounds.MaxMinutes > bounds.MinMinutes ? bounds.MaxMinutes : bounds.MinMinutes + 1,
+                        IsUnlimited = bounds.HasUnlimitedMinutes
+                    }
+                }
+            };
+            return new List<PlanFilter> { planFilter };
+        }
+
+        private List<PlanFilter> GetPlanFiltersFromDb()
         {
             var result = new List<PlanFilter>();
-
             using (WSCEntities db = new WSCEntities())
             {
                 var planConfigs = db.PlanFiltersConfiguration.ToList();
-                
                 if (planConfigs == null || !planConfigs.Any())
-                {
                     return result;
-                }
 
                 foreach (var p in planConfigs)
                 {
                     int code = 0;
                     if (!string.IsNullOrWhiteSpace(p.ProductCode))
-                    {
                         int.TryParse(p.ProductCode.Trim(), out code);
-                    }
 
                     var planFilter = new PlanFilter
                     {
@@ -95,12 +207,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
                             : JsonConvert.DeserializeObject<List<string>>(p.Validity),
                         RangeBars = string.IsNullOrEmpty(p.RangeBars)
                             ? new List<RangeBar>()
-                            : JsonConvert.DeserializeObject<List<RangeBar>>(p.RangeBars)
+                            : JsonConvert.DeserializeObject<List<RangeBar>>(p.RangeBars),
+                        CallingDestinations = new List<string>()
                     };
-
                     result.Add(planFilter);
                 }
-
                 return result;
             }
         }

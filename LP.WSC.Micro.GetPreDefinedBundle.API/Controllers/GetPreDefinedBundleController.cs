@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Web.Http;
 using System.ServiceModel;
@@ -136,9 +136,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API.Controllers
                     faildresponse.ErrorMessage = getPreDefinedBundlesResponse.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
-               
-
-              
                 catch (Exception ex)
                 {
                     audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
@@ -162,10 +159,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API.Controllers
 
         [Route("PlanFilters")]
         [HttpGet]
-        public PlanFiltersResponse GetPlanFilters()
+        public PlanFiltersResponse GetPlanFilters([FromUri] string productCode = null)
         {
             var param = new Dictionary<string, object>();
-           
+            if (!string.IsNullOrEmpty(productCode))
+                param.Add("productCode", productCode);
             var outParam = new Dictionary<string, object>();
             PlanFiltersResponse response = new PlanFiltersResponse();
             WebAPIResponse faildresponse;
@@ -175,7 +173,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API.Controllers
                 {
                     using (GetPreDefinedBundleOperation getPreDefinedBundleOperation = new GetPreDefinedBundleOperation())
                     {
-                        response.PlanFilters = getPreDefinedBundleOperation.GetPlanFilters();
+                        response.PlanFilters = getPreDefinedBundleOperation.GetPlanFilters(productCode);
                         outParam.Add("planFiltersResponse", response);
                         audit.NotifyOutputParameters(outParam, "", "GetPlanFilters");
                         return response;

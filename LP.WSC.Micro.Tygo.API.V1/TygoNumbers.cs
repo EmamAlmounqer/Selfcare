@@ -179,7 +179,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                     string productCode = "1"; // Since tygo default product code is 1
 
                     VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == _vanityVersion || x.Version == null));
-                    
+
                     Booked_Numbers booked_numbers = new Booked_Numbers();
                     booked_numbers.RegId = registration.ID;
                     booked_numbers.BookedNumber = MSISDN;

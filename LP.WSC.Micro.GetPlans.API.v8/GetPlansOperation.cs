@@ -129,7 +129,7 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                 return combinedResponse;
             }
 
-            GetPlans getPlansObj = new GetPlans();
+            LP.WSC.Micro.GetPlans.API.V8.GetPlans getPlansObj = new LP.WSC.Micro.GetPlans.API.V8.GetPlans();
             string filterVal = request.PlanSearchFilters?.Filter;
             string sortVal = request.Sort;
             int packTypeVal = request.PackType ?? 0;
@@ -217,6 +217,6 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                 .Select(s => { int v; return int.TryParse(s.Trim(), out v) ? v : (int?)null; })
                 .Where(v => v.HasValue).Select(v => v.Value);
             return ids.Any(id => dataIds.Contains(id));
-        }       
+        }
     }
 }

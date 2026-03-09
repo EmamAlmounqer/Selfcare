@@ -1962,6 +1962,68 @@ namespace LP.WSC.Micro.GetPlans.API.V8
             return totalMs / 60000m;
         }
 
+        /// <summary>
+        /// Computes filter bounds (price, data, minutes, validity, countries) from a list of packs.
+        /// Used by Predefined/PlanFilters API for Friendi in-memory filter derivation.
+        /// </summary>
+        public static FilterBoundsFromPacksResult ComputeFilterBoundsFromPacks(List<availablePacks> packs)
+        {
+            var result = new FilterBoundsFromPacksResult();
+            if (packs == null || packs.Count == 0)
+                return result;
+
+            var prices = new List<decimal>();
+            var dataGbList = new List<decimal>();
+            var minutesList = new List<decimal>();
+            var validityDaysSet = new HashSet<double>();
+            var countriesSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            bool hasUnlimitedData = false;
+            bool hasUnlimitedMinutes = false;
+
+            foreach (var pack in packs)
+            {
+                if (pack == null) continue;
+                if (pack.Price > 0)
+                    prices.Add(pack.Price);
+                if (pack.ValidityInDays > 0)
+                    validityDaysSet.Add(pack.ValidityInDays);
+                if (pack.Countries != null)
+                    foreach (var c in pack.Countries)
+                        if (!string.IsNullOrWhiteSpace(c))
+                            countriesSet.Add(c.Trim());
+                if (pack.Services != null)
+                {
+                    foreach (var s in pack.Services)
+                        if (s?.Countries != null)
+                            foreach (var c in s.Countries)
+                                if (!string.IsNullOrWhiteSpace(c))
+                                    countriesSet.Add(c.Trim());
+                }
+                decimal dataGb = GetTotalDataInGB(pack);
+                if (dataGb < 0)
+                    hasUnlimitedData = true;
+                else if (dataGb > 0)
+                    dataGbList.Add(dataGb);
+                decimal minutes = GetTotalCallMinutes(pack);
+                if (minutes < 0)
+                    hasUnlimitedMinutes = true;
+                else if (minutes > 0)
+                    minutesList.Add(minutes);
+            }
+
+            result.MinPrice = prices.Count > 0 ? (int)prices.Min() : 0;
+            result.MaxPrice = prices.Count > 0 ? (int)Math.Ceiling(prices.Max()) : 0;
+            result.MinDataGB = dataGbList.Count > 0 ? (int)dataGbList.Min() : 0;
+            result.MaxDataGB = dataGbList.Count > 0 ? (int)Math.Ceiling(dataGbList.Max()) : 0;
+            result.HasUnlimitedData = hasUnlimitedData;
+            result.MinMinutes = minutesList.Count > 0 ? (int)minutesList.Min() : 0;
+            result.MaxMinutes = minutesList.Count > 0 ? (int)Math.Ceiling(minutesList.Max()) : 0;
+            result.HasUnlimitedMinutes = hasUnlimitedMinutes;
+            result.ValidityDays = validityDaysSet.OrderBy(x => x).ToList();
+            result.Countries = countriesSet.OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList();
+            return result;
+        }
+
         public string FilterMVIVAOffers(string MvivaInAppOffers, string SeviceIds)
         {
 
@@ -2163,6 +2225,23 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                     return "English";
             }
         }
+    }
+
+    /// <summary>
+    /// Result of computing filter bounds from a list of packs. Used by Predefined/PlanFilters for Friendi.
+    /// </summary>
+    public class FilterBoundsFromPacksResult
+    {
+        public int MinPrice { get; set; }
+        public int MaxPrice { get; set; }
+        public int MinDataGB { get; set; }
+        public int MaxDataGB { get; set; }
+        public bool HasUnlimitedData { get; set; }
+        public int MinMinutes { get; set; }
+        public int MaxMinutes { get; set; }
+        public bool HasUnlimitedMinutes { get; set; }
+        public List<double> ValidityDays { get; set; }
+        public List<string> Countries { get; set; }
     }
 }
 
