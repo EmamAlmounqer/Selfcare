@@ -338,6 +338,8 @@
     <Compile Include="SessionsManagement\NotificationContract.cs" />
     <Compile Include="SessionsManagement\ParameterInspection.cs" />
     <Compile Include="SessionsManagement\VMKSAAuthentication.cs" />
+    <Compile Include="SurveyLinkIntegration\SurveyContract.cs" />
+    <Compile Include="SurveyLinkIntegration\SurveyWrapper.cs" />
     <Compile Include="TapPaymentsIntegration\TapPaymentsContract.cs" />
     <Compile Include="TapPaymentsIntegration\TapPaymentsWrapper.cs" />
     <Compile Include="TaxInvoiceSystemIntegration\TaxInvoiceSystemContract.cs" />
