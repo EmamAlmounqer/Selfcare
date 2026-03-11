@@ -1093,6 +1093,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPriceDiscount> DiscountsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.Dictionary<string, string> FeatureAttributesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<bool> IsEnabledField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1224,6 +1227,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.DiscountsField, value) != true)) {
                     this.DiscountsField = value;
                     this.RaisePropertyChanged("Discounts");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.Dictionary<string, string> FeatureAttributes {
+            get {
+                return this.FeatureAttributesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FeatureAttributesField, value) != true)) {
+                    this.FeatureAttributesField = value;
+                    this.RaisePropertyChanged("FeatureAttributes");
                 }
             }
         }
@@ -6629,6 +6645,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int EventIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.Dictionary<string, string> FeatureAttributesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string GLCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6951,6 +6970,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.EventIdField.Equals(value) != true)) {
                     this.EventIdField = value;
                     this.RaisePropertyChanged("EventId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.Dictionary<string, string> FeatureAttributes {
+            get {
+                return this.FeatureAttributesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FeatureAttributesField, value) != true)) {
+                    this.FeatureAttributesField = value;
+                    this.RaisePropertyChanged("FeatureAttributes");
                 }
             }
         }

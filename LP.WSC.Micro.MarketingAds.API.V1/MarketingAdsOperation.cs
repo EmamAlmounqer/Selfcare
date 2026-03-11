@@ -125,26 +125,22 @@ namespace LP.WSC.Micro.MarketingAds.API.V1
                         return Result;
                     }
                 }
-                ApitStatusRequest RequestData = new ApitStatusRequest();
 
-                RequestData.phoneNumber = StatusRequest.phoneNumber;
-                RequestData.allow = StatusRequest.allow;
-                RequestData.consestType = StatusRequest.consestType;
-                RequestData.channel = HttpClientContext.Get("ChannelID");
-
-                string requestData = Newtonsoft.Json.JsonConvert.SerializeObject(RequestData);
-
-                //if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
-                //{
-                //    regId = int.Parse(ClientContext.Instance["RegId"]);
                 int responseCode = -1;
                 try
                 {
                     var client = new RestClient(sematiPostCallRegistryUrl);
                     var request = new RestRequest(Method.PUT);
-                    request.AddHeader("Authorization", "Basic " + Convert.ToBase64String(System.Text.Encoding.ASCII.GetBytes(sematiUserName + ":" + sematiPassword)));
+
+                    request.AddHeader("Authorization", "Basic " + Convert.ToBase64String(
+                        System.Text.Encoding.ASCII.GetBytes(sematiUserName + ":" + sematiPassword)));
+
                     request.AddHeader("Content-Type", "application/json");
-                    request.AddParameter("application/json", requestData, ParameterType.RequestBody);
+
+                    request.AddQueryParameter("phoneNumber", StatusRequest.phoneNumber);
+                    request.AddQueryParameter("allow", StatusRequest.allow.ToString());
+                    request.AddQueryParameter("consestType", StatusRequest.consestType);
+                    request.AddQueryParameter("channel", HttpClientContext.Get("ChannelID"));
 
                     var response = client.Execute(request);
 

@@ -446,6 +446,9 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public int ProductCode { set; get; }
         [DataMember]
         public string HighlightService { get; set; }
+        [DataMember]
+        public Dictionary<string, string> FeatureAttributes { get; set; }
+
     }
 
     public class PlanSearchFilters

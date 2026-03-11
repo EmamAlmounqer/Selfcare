@@ -232,7 +232,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                         MVIVAblueStripIconsUrl3 = bundle.MVIVAblueStripIconsUrl3,
                         MVIVAnavigationId5 = bundle.MVIVAnavigationId5,
                         MVIVAofferEndDate = bundle.MVIVAofferEndDate,
-                        MVIVAofferStartDate = bundle.MVIVAofferStartDate
+                        MVIVAofferStartDate = bundle.MVIVAofferStartDate,
+                        FeatureAttributes = bundle.FeatureAttributes,
                     });
                 }
 
@@ -637,7 +638,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                         MVIVAblueStripIconsUrl3 = mVIVAblueStrips.MVIVAblueStripIconsUrl3,
                         MVIVAnavigationId5 = mVIVAblueStrips.MVIVAnavigationId5,
                         MVIVAofferEndDate = mVIVAblueStrips.MVIVAofferEndDate,
-                        MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate
+                        MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate,
+                        FeatureAttributes = service.PlanPrice.FeatureAttributes
                     };
                     predefinedBundle.HighlightService = PredefinedBundleUtil.GetHighlightService(predefinedBundle);
                     getPreDefinedBundlesResponse.Add(predefinedBundle);

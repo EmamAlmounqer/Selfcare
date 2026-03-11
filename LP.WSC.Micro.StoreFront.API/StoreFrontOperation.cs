@@ -663,9 +663,8 @@ namespace LP.WSC.Micro.StoreFront.API
                             MVIVAblueStripIconsUrl3 = mVIVAblueStrips.MVIVAblueStripIconsUrl3,
                             MVIVAnavigationId5 = mVIVAblueStrips.MVIVAnavigationId5,
                             MVIVAofferEndDate = mVIVAblueStrips.MVIVAofferEndDate,
-                            MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate
-
-
+                            MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate,
+                            FeatureAttributes = service.PlanPrice.FeatureAttributes
                         });
                     }
                     getPreDefinedBundlesResponse.ProductCode = productCode;
@@ -2064,7 +2063,8 @@ namespace LP.WSC.Micro.StoreFront.API
                         ProductCode = b.ProductCode,
                         Promotions = b.Promotions,
                         simType = b.simType,
-                        VATPercentage = b.VATPercentage
+                        VATPercentage = b.VATPercentage,
+                        FeatureAttributes = b.FeatureAttributes
                     })
                     .ToList();
 
@@ -2548,7 +2548,8 @@ namespace LP.WSC.Micro.StoreFront.API
                             DiscountedPriceVATIncl = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             PlanCardPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
-                            OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount)))
+                            OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
+                            FeatureAttributes = service.PlanPrice.FeatureAttributes
                         });
                     }
                 }

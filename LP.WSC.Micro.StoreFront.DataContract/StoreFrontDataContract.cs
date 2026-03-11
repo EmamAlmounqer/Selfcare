@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.General;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -95,6 +96,9 @@ namespace LP.WSC.Micro.StoreFront.DataContract
 
         [DataMember]
         public decimal OriginalPriceVATIncl { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public Dictionary<string, string> FeatureAttributes { get; set; }
 
     }
 
@@ -907,6 +911,10 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public string PackTag { get; set; }
         [DataMember]
         public int ProductCode { set; get; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public Dictionary<string, string> FeatureAttributes { get; set; }
+
     }
 
     #region Enums
