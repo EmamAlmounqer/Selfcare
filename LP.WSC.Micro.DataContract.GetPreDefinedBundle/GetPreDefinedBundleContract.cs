@@ -1,4 +1,5 @@
 using LP.WSC.Core.General;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
@@ -446,10 +447,16 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public int ProductCode { set; get; }
         [DataMember]
         public string HighlightService { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]
-        public Dictionary<string, string> FeatureAttributes { get; set; }
+        public Dictionary<string, List<CodeItem>> FeatureAttributes { get; set; }
 
     }
+    public class CodeItem
+    {
+        public string Code { get; set; }
+    }
+
 
     public class PlanSearchFilters
     {

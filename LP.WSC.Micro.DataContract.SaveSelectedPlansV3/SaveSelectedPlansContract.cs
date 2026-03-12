@@ -8,6 +8,7 @@ using System.Runtime.Serialization;
 using LP.WSC.Micro.DataContract.Extras;
 using System.Security.Cryptography.X509Certificates;
 using LP.WSC.Core.ExternalProductAPIs;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 {
@@ -409,6 +410,10 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
         [DataMember]
         public bool EnablePayLater { set; get; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public Dictionary<string, string> FeatureAttributes { get; set; }
+
     }
 
 

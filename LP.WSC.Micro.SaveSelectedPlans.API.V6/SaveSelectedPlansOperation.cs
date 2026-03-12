@@ -326,6 +326,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 {
                     Response.TotalPromotionDiscountAmount = promoDiscountAmount.Value;
                 }
+                Response.FeatureAttributes= predefinedPlan?.PlanPrice?.FeatureAttributes;
 
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
