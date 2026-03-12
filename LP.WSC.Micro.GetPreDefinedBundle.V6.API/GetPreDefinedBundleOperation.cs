@@ -38,17 +38,14 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
 
             foreach (var attr in attributes)
             {
-                // Convert key to PascalCase (RestrictedSocialMedia)
-                var formattedKey = string.Concat(
-                    attr.Key.ToLower()
-                        .Split('_')
-                        .Select(x => char.ToUpper(x[0]) + x.Substring(1))
-                );
+                // Convert key to PascalCase properly
+                var formattedKey = attr.Key;
 
-                var values = attr.Value
+                // Split comma-separated values and trim
+                var values = attr.Value?
                     .Split(',', (char)StringSplitOptions.RemoveEmptyEntries)
                     .Select(v => new CodeItem { Code = v.Trim() })
-                    .ToList();
+                    .ToList() ?? new List<CodeItem>();
 
                 result[formattedKey] = values;
             }

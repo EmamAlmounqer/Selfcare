@@ -1,14 +1,15 @@
-﻿using System;
+﻿using LP.WSC.Core.ExternalProductAPIs;
+using LP.WSC.Core.General;
+using LP.WSC.Micro.DataContract.Extras;
+using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Serialization;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
-using LP.WSC.Core.General;
-using System.Runtime.Serialization;
-using LP.WSC.Micro.DataContract.Extras;
-using System.Security.Cryptography.X509Certificates;
-using LP.WSC.Core.ExternalProductAPIs;
-using Newtonsoft.Json;
+using static LP.WSC.Core.General.TransformFeatures;
 
 namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 {
@@ -73,7 +74,9 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
         [DataMember]
         public string PackTag { get; set; }
-
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public Dictionary<string, List<CodeItem>> FeatureAttributes { get; set; }
     }
 
 
@@ -410,9 +413,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
         [DataMember]
         public bool EnablePayLater { set; get; }
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        [DataMember]
-        public Dictionary<string, string> FeatureAttributes { get; set; }
+       
 
     }
 

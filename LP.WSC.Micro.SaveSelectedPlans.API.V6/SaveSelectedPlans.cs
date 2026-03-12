@@ -91,8 +91,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 {
                     int bookedNumberId;
                     var bookednumber = db.Booked_Numbers
-                        .FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == 1 || 
-                        x.ReservationStatus == 3 || 
+                        .FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == 1 ||
+                        x.ReservationStatus == 3 ||
                         x.ReservationStatus == (int)ReservationType.commitToChangeNumber ||
                         x.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && x.BookingStatus != 1);
 
@@ -143,7 +143,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                         request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
                                         request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
                                         request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                                        
+
                                         request.AddParameter("MSISDN", Available5GNumbers.Numbers.FirstOrDefault().Value, ParameterType.QueryString);
                                         request.AddParameter("lang", "en", ParameterType.QueryString);
 
@@ -153,10 +153,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                         //----------------Reserve 5G Numbers -----------------------------------------//
 
                                         booked_number = db.Booked_Numbers
-                                            .FirstOrDefault(x => x.RegId == RegID && 
-                                            (x.ReservationStatus == 1 || 
-                                                x.ReservationStatus == 3 || 
-                                                x.ReservationStatus == (int)ReservationType.commitToChangeNumber || 
+                                            .FirstOrDefault(x => x.RegId == RegID &&
+                                            (x.ReservationStatus == 1 ||
+                                                x.ReservationStatus == 3 ||
+                                                x.ReservationStatus == (int)ReservationType.commitToChangeNumber ||
                                                 x.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && x.BookingStatus != 1);
 
                                         if (booked_number != null)
@@ -215,9 +215,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
                                 booked_number = db.Booked_Numbers
                                     .FirstOrDefault(x => x.RegId == RegID &&
-                                    (x.ReservationStatus == 1 || 
-                                    x.ReservationStatus == 3 || 
-                                    x.ReservationStatus == (int)ReservationType.commitToChangeNumber || 
+                                    (x.ReservationStatus == 1 ||
+                                    x.ReservationStatus == 3 ||
+                                    x.ReservationStatus == (int)ReservationType.commitToChangeNumber ||
                                     x.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && x.BookingStatus != 1);
 
                                 if (booked_number != null)
@@ -237,8 +237,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     {
                         NumberResponse numberDetails = NobillCommunicator.NumberBookingAPIs.GetNumberDetails(booked_number.BookedNumber);
                         if (numberDetails != null &&
-                                numberDetails.Number != null && 
-                                numberDetails.Number.Category == FiveGCategory && 
+                                numberDetails.Number != null &&
+                                numberDetails.Number.Category == FiveGCategory &&
                                 productcategoryfor5G.Contains(booked_number.ProductCode))
                         {
                             responseCode = NobillCommunicator.NumberBookingAPIs.UnReserveNumber(booked_number.BookedNumber);
@@ -257,16 +257,16 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         ResultCode oResultCode = new ResultCode();
                         var serviceIds = selectedSubscriptionTypeIDs.ToIntegerList();
                         var AvailablePlans = client.GetPackagePrice(
-                            new SubscribeRequest 
-                            { 
-                                ServiceIds = serviceIds, 
-                                CustomerInfo = new SRECustomerInfo 
-                                { 
-                                    ProductCode = Convert.ToInt32(productCode) 
-                                }, 
-                                Promotion = null 
-                            }, 
-                            true, 
+                            new SubscribeRequest
+                            {
+                                ServiceIds = serviceIds,
+                                CustomerInfo = new SRECustomerInfo
+                                {
+                                    ProductCode = Convert.ToInt32(productCode)
+                                },
+                                Promotion = null
+                            },
+                            true,
                             out oResultCode);
 
                         if (oResultCode != null && oResultCode.ErrorCode != "000")
@@ -328,7 +328,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         {
                             if (!string.IsNullOrEmpty(deviceId))
                             {
-                                UserSelectedPlan userOldPlanBydeviceId = 
+                                UserSelectedPlan userOldPlanBydeviceId =
                                     db.UserSelectedPlan.FirstOrDefault(p => p.DeviceId == deviceId && p.RegId == 0);
                                 if (userOldPlanBydeviceId != null)
                                 {
@@ -487,10 +487,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 if (registration != null && !string.IsNullOrEmpty(registration.ProductCode))
                     savedPlan.ProductCode = registration.ProductCode;
 
-                bool isCustomerHasActiveNumber = 
+                bool isCustomerHasActiveNumber =
                     db.Booked_Numbers
-                        .Where(x => x.RegId == RegID && 
-                            x.ReservationStatus == 3 && 
+                        .Where(x => x.RegId == RegID &&
+                            x.ReservationStatus == 3 &&
                             x.BookingStatus == 1)
                         .FirstOrDefault() != null ? true : false;
 
@@ -503,19 +503,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     .FirstOrDefault(x => x.RegId == SRegID);
                 //isPlansPaid = db.ServicePayment.Any(x => x.ID == userSelectedPlan.ServicePaymentId && x.PaymentStatus ==  (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed && x.IsConfirmed == true);
                 //bool isCustomerHasActiveNumber = db.Booked_Numbers.Where(x => x.RegId == RegID && x.ReservationStatus == 3 && x.BookingStatus == 1).FirstOrDefault() != null ? true : false;
-                
-                if (userSelectedPlan != null && 
-                        userSelectedPlan.ProductCode != null && 
-                        savedPlan.ProductCode != userSelectedPlan.ProductCode && 
+
+                if (userSelectedPlan != null &&
+                        userSelectedPlan.ProductCode != null &&
+                        savedPlan.ProductCode != userSelectedPlan.ProductCode &&
                         !isCustomerHasActiveNumber)
                 {
                     savedPlan.ProductCode = userSelectedPlan.ProductCode;
                     registration.ProductCode = userSelectedPlan.ProductCode;
                     db.SaveChanges();
                 }
-                var bookednumber = 
+                var bookednumber =
                     db.Booked_Numbers
-                    .FirstOrDefault(x => x.RegId == RegID && 
+                    .FirstOrDefault(x => x.RegId == RegID &&
                         (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
 
                 //if (bookednumber != null && bookednumber.PromotionID != null)
@@ -575,15 +575,15 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                             }
 
                             planprice = client.GetPackagePrice(
-                                new SubscribeRequest 
-                                { 
-                                    ServiceIds = planID, 
-                                    CustomerInfo = new SRECustomerInfo 
-                                    { 
-                                        ProductCode = productCode, 
+                                new SubscribeRequest
+                                {
+                                    ServiceIds = planID,
+                                    CustomerInfo = new SRECustomerInfo
+                                    {
+                                        ProductCode = productCode,
                                         MSISDN = bookednumber?.BookedNumber
-                                    }, 
-                                    Promotions = Promotions 
+                                    },
+                                    Promotions = Promotions
                                 }, isIncludePromotion, out priceResultCode);
                         }
                         else
@@ -610,7 +610,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                             {
                                 List<int> ServiceIds = userSelectedPlan.SubscriptionTypeIDs.ToIntegerList();
                                 ResultCode resultCode;
-                                var PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = null, ServiceIds = ServiceIds
+                                var PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest
+                                {
+                                    ProductCode = productCode,
+                                    MSISDN = null,
+                                    ServiceIds = ServiceIds
                                 }, out resultCode);
                                 if (PredefinedPlanService != null && PredefinedPlanService.Count > 0)
                                 {
@@ -621,10 +625,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                             catch
                             {
 
-                            };
-                            if (userSelectedPlan.PromotionId != null 
-                                    && userSelectedPlan.PromotionId != 0 
-                                    && bookednumber != null 
+                            }
+                            ;
+                            if (userSelectedPlan.PromotionId != null
+                                    && userSelectedPlan.PromotionId != 0
+                                    && bookednumber != null
                                     && bookednumber.VanityLevelId != 0)
                             {
                                 savedPlan.DiscountedPrice = 0;
@@ -654,8 +659,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 savedPlan.PriceDetails = planprice.PriceDetails == null ? null : planprice.PriceDetails.Select(x => new DataContract.SaveSelectedPlansV3.PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                 savedPlan.PlanCode = planCode;
                             }
-
-
+                            if (planprice != null)
+                                savedPlan.FeatureAttributes = LP.WSC.Core.General.TransformFeatures.TransformFeatureAttributes(planprice.FeatureAttributes);
                             savedPlan.PlanPromotions = new List<Promotions>();
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)
                             {
@@ -701,7 +706,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                             {
                                                 Core.Logs.Logs.Error(ex, ex.Message);
                                             }
-                                            
+
                                         }
                                         if (userSelectedPlan.PromotionIDs != null)
                                         {
@@ -846,11 +851,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 if (responseResult.ErrorCode == "000" && benefit.PromotionDTO != null)
                                 {
                                     savedPlan.PlanPromotions.Add(
-                                        new Promotions() 
-                                        { 
-                                            IsPromoCode = true, 
-                                            Type = benefit.PromotionDTO.Type, 
-                                            Value = benefit.PromotionDTO.Value.Replace("_", "-") 
+                                        new Promotions()
+                                        {
+                                            IsPromoCode = true,
+                                            Type = benefit.PromotionDTO.Type,
+                                            Value = benefit.PromotionDTO.Value.Replace("_", "-")
                                         }
                                     );
                                 }
@@ -969,9 +974,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 IsChangeBase = false,
                                 SubscriptionID = 0,
                                 PlanValidity = item.PlanValidity,
-                                Countries=item.Countries,
+                                Countries = item.Countries,
                                 SocialChannels = ConvertSocialChannels(item.SocialChannels)
-                                
+
                             });
                         }
                     }
@@ -997,11 +1002,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             int productCodeInt = 0;
             _ = int.TryParse(productCode, out productCodeInt) ? productCodeInt : 1;
 
-            List <Service> availableServices = null;
+            List<Service> availableServices = null;
 
-            if (string.IsNullOrEmpty(serviceIds) 
-                || serviceIds.StartsWith(",") 
-                || !(Regex.Match(serviceIds.Trim(), @"([0-9],[0-9])$").Success 
+            if (string.IsNullOrEmpty(serviceIds)
+                || serviceIds.StartsWith(",")
+                || !(Regex.Match(serviceIds.Trim(), @"([0-9],[0-9])$").Success
                 || Regex.Match(serviceIds.Trim(), @"([0-9]){1}$").Success))
             {
                 responseCode = "-1";
@@ -1038,7 +1043,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         purchasablePlan.ID = service.Id;
                         purchasablePlan.Name = service.Name;
                         purchasablePlan.Price = (float)service.Cost;
-                        purchasablePlan.Type = 
+                        purchasablePlan.Type =
                             (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
                         purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
                         purchasablePlan.Validity = service.DurationInDays.ToString();
@@ -1050,13 +1055,13 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                             purchasablePlan.Unit = "milliseconds";
                         }
-                        purchasablePlan.PriceDetails = 
-                            service.PriceDetails == null ? 
-                                null : 
+                        purchasablePlan.PriceDetails =
+                            service.PriceDetails == null ?
+                                null :
                                 service.PriceDetails
                                     .Select(x => new DataContract.GetPlans.PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
-                      
-                        if(service.ZoneIds.Count>0)
+
+                        if (service.ZoneIds.Count > 0)
                         {
                             List<string> _countries = new List<string>();
                             if (service.ZoneIds.Count > 0)
@@ -1192,7 +1197,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         SimPrice = IsEsim ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : vanity.PriceWithoutPlan - vanity.Price,
                         IsMNP = number.IsMNP,
                         IsEsim = IsEsim,
-                        IsNumberPaid = ((number.ServicePaymentId != null && number.ServicePaymentId != 0 && number.ServicePayment.Amount>= VanityDiscountedPriceCalculation(RegId, vanity, Convert.ToInt16(number.ProductCode), vanity.Price) && number.ServicePayment.IsConfirmed == true) || number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber),
+                        IsNumberPaid = ((number.ServicePaymentId != null && number.ServicePaymentId != 0 && number.ServicePayment.Amount >= VanityDiscountedPriceCalculation(RegId, vanity, Convert.ToInt16(number.ProductCode), vanity.Price) && number.ServicePayment.IsConfirmed == true) || number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber),
                     };
 
                     if (isPlanPaid /*&& number.VanityLevelId != 0*/ && number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial)

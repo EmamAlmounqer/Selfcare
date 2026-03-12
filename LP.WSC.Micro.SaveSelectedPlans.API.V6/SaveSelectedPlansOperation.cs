@@ -257,14 +257,15 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     {
                         List<int> planIds = Response.SavedPlans.FirstOrDefault().Plans.Select(x => x.ID).ToList();
                         predefinedPlan = client.GetPredefinedPlans(
-                            new ServiceRequest { ProductCode = Convert.ToInt16(prodCode), ServiceIds = planIds }, 
+                            new ServiceRequest { ProductCode = Convert.ToInt16(prodCode), ServiceIds = planIds },
                             out ResultCode resultCode).FirstOrDefault();
+
                     }
                 }
 
                 if (postpaidproducts.Contains(prodCode))
                 {
-                    
+
                     if (Response.SavedPlans.Any(x => x.Plans != null))
                     {
                         //
@@ -272,8 +273,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         Registration userAccount = context.Registration.FirstOrDefault(x => x.ID == RegID);
                         CustomerEligibililty customerEligibililtyInfo = context.CustomerEligibililty.FirstOrDefault(x => x.ID == userAccount.CustomerEligibililtyID);
                         //POPlanServices POclient = new POPlanServices();
-                        
-                        
+
+
                         if (customerEligibililtyInfo != null)
                         {
                             evaluateCustomerResponse = CRMWrapper.EvaluateCustomer(new EvaluateCustomerRequest() { CustomerIDNumber = customerEligibililtyInfo.IDNumber, MSISDN = null, PPLCode = predefinedPlan.Code, TransactionType = 1 });
@@ -293,7 +294,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
                                 if (Response.NumberDetails != null)
                                 {
-                                   
+
                                     Response.TotalAmountVatExcluded += Math.Round(Response.NumberDetails.DiscountedPrice * multiplier, 3) / multiplier;
                                     Response.TotalOriginalAmountVatExcluded += Math.Round(((planCost == 0 ? (Response.NumberDetails.Price == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price) : (Response.NumberDetails.DiscountedPrice == 0 ? Response.NumberDetails.Price : Response.NumberDetails.Price)) + (Response.NumberDetails.IsEsim == true ? Response.NumberDetails.SimPrice : 0)) * multiplier, 3) / multiplier;
 
@@ -326,7 +327,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 {
                     Response.TotalPromotionDiscountAmount = promoDiscountAmount.Value;
                 }
-                Response.FeatureAttributes= predefinedPlan?.PlanPrice?.FeatureAttributes;
 
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
@@ -360,9 +360,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
             if (prodCode == null)
                 return response;
-            
+
             bool isMbb = mbbProducts.Contains(prodCode);
-            
+
             if (isMbb)
                 return response;
 
@@ -372,9 +372,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
             //if there's no number assigned to user at this point,
             //reserve a free random number, save metadata, fetch numberdetails from db
-            if (string.IsNullOrWhiteSpace(confirmationResponse.NumberDetails?.MSISDN)) 
+            if (string.IsNullOrWhiteSpace(confirmationResponse.NumberDetails?.MSISDN))
             {
-                numberMetadata = 
+                numberMetadata =
                     await MakeHttpRequestAsync<BookedNumberOld>(_randomNumberApiUrl, RestSharp.Method.POST, "RandomNumberDetails");
 
                 if (numberMetadata.MSISDN == null)
@@ -402,8 +402,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 numberDetails = confirmationResponse.NumberDetails;
             }
 
-            response.NumberDetails = BookedNumberOverview.From(numberDetails,numberMetadata);
-    
+            response.NumberDetails = BookedNumberOverview.From(numberDetails, numberMetadata);
+
             return response;
         }
         private SummaryResult GetSummary()
@@ -426,7 +426,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             return summaryResult;
         }
 
-        private async Task<T> MakeHttpRequestAsync<T>(string url, RestSharp.Method method, string specificObj=null, Dictionary<string, string> queryParams = null) where T : new()
+        private async Task<T> MakeHttpRequestAsync<T>(string url, RestSharp.Method method, string specificObj = null, Dictionary<string, string> queryParams = null) where T : new()
         {
             var client = new RestClient(url);
             var request = new RestRequest(method);

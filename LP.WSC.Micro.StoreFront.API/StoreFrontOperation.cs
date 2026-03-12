@@ -664,7 +664,7 @@ namespace LP.WSC.Micro.StoreFront.API
                             MVIVAnavigationId5 = mVIVAblueStrips.MVIVAnavigationId5,
                             MVIVAofferEndDate = mVIVAblueStrips.MVIVAofferEndDate,
                             MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate,
-                            FeatureAttributes = service.PlanPrice.FeatureAttributes
+                            FeatureAttributes = LP.WSC.Core.General.TransformFeatures.TransformFeatureAttributes(service.PlanPrice.FeatureAttributes)
                         });
                     }
                     getPreDefinedBundlesResponse.ProductCode = productCode;
@@ -2549,7 +2549,8 @@ namespace LP.WSC.Micro.StoreFront.API
                             PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             PlanCardPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
                             OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
-                            FeatureAttributes = service.PlanPrice.FeatureAttributes
+                            FeatureAttributes = LP.WSC.Core.General.TransformFeatures.TransformFeatureAttributes(service.PlanPrice.FeatureAttributes)
+
                         });
                     }
                 }

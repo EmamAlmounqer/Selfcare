@@ -207,6 +207,7 @@
     <Compile Include="General\PaymentsManagement.cs" />
     <Compile Include="General\ResponseCodes.cs" />
     <Compile Include="General\ReturnResponse.cs" />
+    <Compile Include="General\TransformFeatures.cs" />
     <Compile Include="General\WSCExtensions.cs" />
     <Compile Include="Integration\CheckBlackList.cs" />
     <Compile Include="Integration\CAS-ServicesIntegration.cs" />

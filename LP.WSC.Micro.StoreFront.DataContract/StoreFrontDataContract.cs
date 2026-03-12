@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
+using static LP.WSC.Core.General.TransformFeatures;
 
 namespace LP.WSC.Micro.StoreFront.DataContract
 {
@@ -98,7 +99,7 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public decimal OriginalPriceVATIncl { get; set; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]
-        public Dictionary<string, string> FeatureAttributes { get; set; }
+        public Dictionary<string, List<CodeItem>> FeatureAttributes { get; set; }
 
     }
 
@@ -913,7 +914,7 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public int ProductCode { set; get; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]
-        public Dictionary<string, string> FeatureAttributes { get; set; }
+        public Dictionary<string, List<CodeItem>> FeatureAttributes { get; set; }
 
     }
 
