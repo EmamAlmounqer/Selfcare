@@ -620,6 +620,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 {
                                     planCode = PredefinedPlanService.Select(x => x.PredefinedPlanNameEn).FirstOrDefault();
                                     bundleId = PredefinedPlanService.Select(x => x.Id).FirstOrDefault();
+
                                 }
                             }
                             catch

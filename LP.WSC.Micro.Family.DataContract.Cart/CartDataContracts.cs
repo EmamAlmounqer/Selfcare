@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.General;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
@@ -309,7 +310,9 @@ namespace LP.WSC.Micro.DataContract.Cart
         public bool IsPlanPaid { set; get; }
         [DataMember]
         public string PlanCode { set; get; }
-
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public Dictionary<string, object> FeatureAttributes { get; set; }
     }
 
     [Serializable]

@@ -99,7 +99,7 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public decimal OriginalPriceVATIncl { get; set; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]
-        public Dictionary<string, List<CodeItem>> FeatureAttributes { get; set; }
+        public Dictionary<string,object> FeatureAttributes { get; set; }
 
     }
 
@@ -914,7 +914,7 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public int ProductCode { set; get; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]
-        public Dictionary<string, List<CodeItem>> FeatureAttributes { get; set; }
+        public Dictionary<string, object> FeatureAttributes { get; set; }
 
     }
 

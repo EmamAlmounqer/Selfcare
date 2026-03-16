@@ -32,26 +32,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
         private readonly string SERVICETYPE_DATA = "DATA";
         private readonly string SERVICETYPE_VOICE = "VOICE";
 
-        public static Dictionary<string, List<CodeItem>> TransformFeatureAttributes(Dictionary<string, string> attributes)
-        {
-            var result = new Dictionary<string, List<CodeItem>>();
-
-            foreach (var attr in attributes)
-            {
-                // Convert key to PascalCase properly
-                var formattedKey = attr.Key;
-
-                // Split comma-separated values and trim
-                var values = attr.Value?
-                    .Split(',', (char)StringSplitOptions.RemoveEmptyEntries)
-                    .Select(v => new CodeItem { Code = v.Trim() })
-                    .ToList() ?? new List<CodeItem>();
-
-                result[formattedKey] = values;
-            }
-
-            return result;
-        }
         public PreDefinedBundleResponse GetPreDefinedBundlesByProductCode(PlansRequest request)
         {
             PreDefinedBundleResponse response = new PreDefinedBundleResponse();
@@ -659,7 +639,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                         MVIVAnavigationId5 = mVIVAblueStrips.MVIVAnavigationId5,
                         MVIVAofferEndDate = mVIVAblueStrips.MVIVAofferEndDate,
                         MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate,
-                        FeatureAttributes = TransformFeatureAttributes(service.PlanPrice.FeatureAttributes)
+                        FeatureAttributes = LP.WSC.Core.General.TransformFeatures.TransformFeatureAttributes(service.PlanPrice.FeatureAttributes)
                     };
                     predefinedBundle.HighlightService = PredefinedBundleUtil.GetHighlightService(predefinedBundle);
                     getPreDefinedBundlesResponse.Add(predefinedBundle);

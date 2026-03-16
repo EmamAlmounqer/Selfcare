@@ -154,6 +154,9 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
 
         [DataMember]
         public decimal OriginalPriceVATIncl { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public Dictionary<string, object> FeatureAttributes { get; set; }
     }
 
     [Serializable]
@@ -449,7 +452,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public string HighlightService { get; set; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]
-        public Dictionary<string, List<CodeItem>> FeatureAttributes { get; set; }
+        public Dictionary<string, object> FeatureAttributes { get; set; }
 
     }
     public class CodeItem
