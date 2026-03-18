@@ -1070,7 +1070,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
                                 foreach (int Zones in service.ZoneIds)
                                 {
-                                    string _CountryCodeISO3 = countriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                    var countryWithOperator = countriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones));
+                                    if (countryWithOperator == null) continue;
+                                    string _CountryCodeISO3 = countryWithOperator.CountryCodeISO3;
                                     _countries.Add(_CountryCodeISO3);
                                 }
                             }
