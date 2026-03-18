@@ -492,7 +492,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
 
                             foreach (int Zones in plan.ZoneIds)
                             {
-                                string _CountryCodeISO3 = countriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                var countryWithOperator = countriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones));
+                                if (countryWithOperator == null) continue;
+                                string _CountryCodeISO3 = countryWithOperator.CountryCodeISO3;
                                 _countries.Add(_CountryCodeISO3);
                             }
                         }
