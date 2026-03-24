@@ -199,6 +199,7 @@
     <Compile Include="DMSIntegration\DMSWrapper.cs" />
     <Compile Include="eNETIntegration\eNETContract.cs" />
     <Compile Include="eNETIntegration\eNetWrapper.cs" />
+    <Compile Include="General\ApiConstants.cs" />
     <Compile Include="General\BaseSwaggerConfig.cs" />
     <Compile Include="General\CustomExceptions.cs" />
     <Compile Include="General\ActionMonitoringModule.cs" />

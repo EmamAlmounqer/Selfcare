@@ -1,19 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Web.Http;
-using System.ServiceModel;
-using LP.WSC.Core.General;
+﻿using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
-using VMSA.Common.AuditLog;
-using System.Net;
+using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Net;
+using System.ServiceModel;
+using System.Web.Http;
+using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
 {
     [RoutePrefix("")]
     public class GetPreDefinedBundleV3Controller : ApiControllerMaster
     {
+
         #region API Validation MSG
         [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
         [APIResponse(-180, "FAILED.")]
@@ -23,13 +24,16 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
         public GetPreDefinedBundlesByProductCodeV3Response PreDefined(string productCodes, string MSISDN, bool? isIncludePromotion = false, bool? IsEligibleForMviva = false, bool? IsMvivaTab = false, bool? iS5GPlan = false, string plugins = null)
         {
             var param = new Dictionary<string, object>();
-            param.Add("productCode", productCodes);
-            param.Add("MSISDN", MSISDN);
-            param.Add("IsEligibleForMviva", IsEligibleForMviva);
-            param.Add("plugins", plugins);
+            param.Add(ApiConstants.QueryParams.ProductCodes, productCodes);
+            param.Add(ApiConstants.QueryParams.MSISDN, MSISDN);
+            param.Add(ApiConstants.QueryParams.IsEligibleForMviva, IsEligibleForMviva);
+            param.Add(ApiConstants.QueryParams.Plugins, plugins);
+ 
+
+
             var outParam = new Dictionary<string, object>();
             GetPreDefinedBundlesByProductCodeV3Response getPreDefinedBundlesResponse = new GetPreDefinedBundlesByProductCodeV3Response();
-            WebAPIResponse faildresponse;
+            WebAPIResponse faildresponse =  null;
             using (Audit audit = new Audit(param, () => getPreDefinedBundlesResponse))
             {
                 try
@@ -44,41 +48,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
                         //return getPreDefinedBundlesResponse;
                     }
                 }
-                catch (SessionTimeOutException stoe)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                    getPreDefinedBundlesResponse.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = getPreDefinedBundlesResponse.Response.Code;
-                    faildresponse.ErrorMessage = getPreDefinedBundlesResponse.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-                }
-                catch (UnAuthorizedException e)
-                {
-                    getPreDefinedBundlesResponse.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = getPreDefinedBundlesResponse.Response.Code;
-                    faildresponse.ErrorMessage = getPreDefinedBundlesResponse.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-                }
-                catch (LoginIdExpireException)
-                {
-                    getPreDefinedBundlesResponse.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = getPreDefinedBundlesResponse.Response.Code;
-                    faildresponse.ErrorMessage = getPreDefinedBundlesResponse.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-                }
-
-
-
                 catch (Exception ex)
                 {
-                    // audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    getPreDefinedBundlesResponse.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    HandleException(ex, ref getPreDefinedBundlesResponse, ref faildresponse);
                 }
+
                 if (getPreDefinedBundlesResponse.Response.Code == 8)
                     return SendResponse(getPreDefinedBundlesResponse, HttpStatusCode.OK);
                 else
@@ -91,6 +65,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
                 }
             }
         }
+       
+    
 
 
         [Route("UpsellingPlan")]
@@ -98,10 +74,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
         public GetUpsellingPlanResponse Upselling(int ProductCodes, string MSISDN, bool? isIncludePromotion = false)
         {
             var param = new Dictionary<string, object>();
+            param.Add(ApiConstants.QueryParams.ProductCodes, ProductCodes);
+            param.Add(ApiConstants.QueryParams.MSISDN, MSISDN);
+            param.Add(ApiConstants.QueryParams.IsIncludePromotion, isIncludePromotion);
 
-            param.Add("productCode", ProductCodes);
-            param.Add("MSISDN", MSISDN);
-            param.Add("isIncludePromotion", isIncludePromotion);
+
             var outParam = new Dictionary<string, object>();
             GetUpsellingPlanResponse oGetUpsellingPlan = new GetUpsellingPlanResponse();
             WebAPIResponse faildresponse;
@@ -318,5 +295,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
         }
     }
 }
+
 
 

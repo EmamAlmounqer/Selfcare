@@ -42,5 +42,82 @@ namespace LP.WSC.Core.General
 
             return response;
         }
+
+        /// <summary>
+        /// Generic exception handler usable by all controllers
+        /// </summary>
+        protected void HandleException<TResponse>(
+            Exception ex,
+            ref TResponse response,
+            ref WebAPIResponse failedResponse)
+            where TResponse : class
+        {
+            if (ex is SessionTimeOutException)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                SetValidationResponse(ref response, ResponseCode.SessionTimeOut);
+                failedResponse = BuildFailedResponse(response);
+                SendResponse(failedResponse, HttpStatusCode.Unauthorized);
+            }
+            else if (ex is UnAuthorizedException)
+            {
+                var unauthorizedEx = (UnAuthorizedException)ex;
+                SetValidationResponse(ref response, unauthorizedEx._ResponseCode);
+                failedResponse = BuildFailedResponse(response);
+                SendResponse(failedResponse, HttpStatusCode.Unauthorized);
+            }
+            else if (ex is LoginIdExpireException)
+            {
+                SetValidationResponse(ref response, ResponseCode.LoginIdExpired);
+                failedResponse = BuildFailedResponse(response);
+                SendResponse(failedResponse, HttpStatusCode.Unauthorized);
+            }
+            else
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                SetValidationResponse(ref response, ResponseCode.LpGeneralerror);
+            }
+        }
+
+        /// <summary>
+        /// Sets response.Response using reflection
+        /// </summary>
+        private void SetValidationResponse<TResponse>(
+            ref TResponse response,
+            ResponseCode responseCode)
+            where TResponse : class
+        {
+            var responseProp = typeof(TResponse).GetProperty("Response");
+            if (responseProp == null)
+                return;
+
+            var validationResult = (new ValidationMsg())[responseCode].Result;
+            responseProp.SetValue(response, validationResult, null);
+        }
+
+        /// <summary>
+        /// Builds WebAPIResponse from response.Response
+        /// </summary>
+        private WebAPIResponse BuildFailedResponse<TResponse>(TResponse response)
+            where TResponse : class
+        {
+            var responseProp = typeof(TResponse).GetProperty("Response");
+            if (responseProp == null)
+                return null;
+
+            var validationResponse = responseProp.GetValue(response, null);
+            if (validationResponse == null)
+                return null;
+
+            var codeProp = validationResponse.GetType().GetProperty("Code");
+            var msgProp = validationResponse.GetType().GetProperty("ErrorMessage");
+
+            return new WebAPIResponse
+            {
+                ErrorCode = (int)codeProp.GetValue(validationResponse, null),
+                ErrorMessage = (string)msgProp.GetValue(validationResponse, null)
+            };
+        }
+
     }
 }
