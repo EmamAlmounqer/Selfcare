@@ -9,10 +9,19 @@ namespace LP.WSC.Core.SurveyLinkIntegration
     [DataContract]
     public class SecureLinksMetadata
     {
+        [DataMember(Name = "customerName")]
         public string CustomerName { get; set; }
+
+        [DataMember(Name = "civilId")]
         public string CivilId { get; set; }
+
+        [DataMember(Name = "totalAmount")]
         public decimal TotalAmount { get; set; }
+
+        [DataMember(Name = "billsCount")]
         public int BillsCount { get; set; }
+
+        [DataMember(Name = "purpose")]
         public string Purpose { get; set; }
     }
 
@@ -21,8 +30,11 @@ namespace LP.WSC.Core.SurveyLinkIntegration
     [DataContract]
     public class SecureLinksRequest
     {
+        [DataMember(Name = "linkType")]
         public string LinkType { get; set; }
+        [DataMember(Name = "metadata")]
         public SecureLinksMetadata Metadata { get; set; }
+        [DataMember(Name = "ttlSeconds")]
         public int TtlSeconds { get; set; }
     }
 
@@ -31,8 +43,11 @@ namespace LP.WSC.Core.SurveyLinkIntegration
     [DataContract]
     public class SecureLinksResponse
     {
+        [DataMember]
         public string SecureLinkId { get; set; }
+        [DataMember]
         public string LinkType { get; set; }
+        [DataMember]
         public string ExpiresAt { get; set; }
         /// Set by wrapper: true when HTTP 2xx and response deserialized successfully
         [JsonIgnore]

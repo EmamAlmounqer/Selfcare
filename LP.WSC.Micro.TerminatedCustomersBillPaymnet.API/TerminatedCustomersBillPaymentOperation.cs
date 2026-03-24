@@ -1,11 +1,15 @@
-﻿using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
+using LP.WSC.Core.NotificationIntegration;
+using LP.WSC.Core.SurveyLinkIntegration;
 using LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Net;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Web;
 
 namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
@@ -101,6 +105,58 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             }
 
 
+        }
+
+        /// <summary>
+        /// Validates civil ID: 10 digits, starts with 1 (KSA citizen) or 2 (iqama holder).
+        /// </summary>
+        public static bool IsValidCivilId(string civilId)
+        {
+            if (string.IsNullOrWhiteSpace(civilId)) return false;
+            return Regex.IsMatch(civilId.Trim(), @"^[12][0-9]{9}$");
+        }
+
+        /// <summary>
+        /// Process unpaid bills flow: CheckUnpaidBills -> GetUnpaidInvoice -> GetSecureLinks -> SendPendingBillsOnCivilIdNotification.
+        /// </summary>
+        public async Task<UnpaidBillsResponse> ProcessUnpaidBills(string civilId)
+        {
+            var response = new UnpaidBillsResponse { Success = false, HasUnpaidBills = false };
+
+            var checkResult = await CRMWrapper.CheckUnpaidBillsAsync(civilId).ConfigureAwait(false);
+            if (checkResult == null || !checkResult.HasUnpaidBills)
+                return response;
+
+            //var invoices = await CRMWrapper.GetUnpaidInvoiceAsync(civilId).ConfigureAwait(false);
+            //if (invoices == null || invoices.Count == 0)
+            //    return response;
+
+            var metadata = new SecureLinksMetadata
+            {
+                CustomerName = checkResult.CustomerName ?? string.Empty,
+                CivilId = civilId,
+                TotalAmount = checkResult.TotalUnpaidAmount,
+                BillsCount = checkResult.BillsCount,
+                Purpose = "terminated_customer_payment"
+            };
+
+            var secureLinksResponse = await SurveyWrapper.GetSecureLinks(new SecureLinksRequest
+            {
+                LinkType = "PAYMENT",
+                Metadata = metadata,
+                TtlSeconds = SurveyWrapper.DefaultTtlSeconds
+            }).ConfigureAwait(false);
+
+            if (!secureLinksResponse.Success || string.IsNullOrEmpty(secureLinksResponse.SecureLinkId))
+                return response;
+
+            var notificationSent = await NotificationWrapper.SendPendingBillsOnCivilIdNotification(civilId, secureLinksResponse.SecureLinkId).ConfigureAwait(false);
+            if (!notificationSent)
+                return response;
+
+            response.Success = true;
+            response.HasUnpaidBills = checkResult.HasUnpaidBills;
+            return response;
         }
 
         public static DateTime? ParseInvoiceBillDate(string invoice)

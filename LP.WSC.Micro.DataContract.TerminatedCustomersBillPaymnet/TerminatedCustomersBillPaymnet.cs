@@ -13,10 +13,12 @@ namespace LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet
 
     [Serializable]
     [DataContract]
-    public class UnpaidBillsResponse
+    public class UnpaidBillsResponse : ReturnResponse
     {
         [DataMember(Name = "success")]
         public bool Success { get; set; }
+        [DataMember(Name = "hasUnpaidBills")]
+        public bool HasUnpaidBills { get; set; }
     }
 
     [Serializable]

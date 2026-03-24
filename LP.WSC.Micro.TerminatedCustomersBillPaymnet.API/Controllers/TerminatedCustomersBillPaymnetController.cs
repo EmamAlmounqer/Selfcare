@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.General;
+using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet;
 using System;
 using System.Collections.Generic;
@@ -7,6 +7,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.ServiceModel;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 using VMSA.Common.AuditLog;
@@ -21,17 +22,91 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
         /// </summary>
         [Route("bills/unpaid")]
         [HttpPost]
-        public IHttpActionResult UnpaidBills([FromUri] string civilId)
+        public async Task<IHttpActionResult> UnpaidBills([FromUri] string civilId)
         {
-            try
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "civilId", civilId } };
+            UnpaidBillsResponse returnParam = new UnpaidBillsResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
             {
-                return Ok(new UnpaidBillsResponse { Success = true });
+                try
+                {
+                    if (string.IsNullOrWhiteSpace(civilId))
+                    {
+                        var civilIdRequired = (new ValidationMsg())[ResponseCode.UnpaidBillsCivilIdRequired].Result;
+                        faildresponse = new WebAPIResponse();
+                        faildresponse.ErrorCode = civilIdRequired.Code;
+                        faildresponse.ErrorMessage = civilIdRequired.ErrorMessage;
+                        SendResponse(faildresponse, HttpStatusCode.BadRequest);
+                    }
+                    if (!TerminatedCustomersBillPaymentOperation.IsValidCivilId(civilId))
+                    {
+                        var invalidCivilId = (new ValidationMsg())[ResponseCode.UnpaidBillsInvalidCivilId].Result;
+                        faildresponse = new WebAPIResponse();
+                        faildresponse.ErrorCode = invalidCivilId.Code;
+                        faildresponse.ErrorMessage = invalidCivilId.ErrorMessage;
+                        SendResponse(faildresponse, HttpStatusCode.BadRequest);
+                    }
+
+                    using (var operation = new TerminatedCustomersBillPaymentOperation())
+                    {
+                        returnParam = await operation.ProcessUnpaidBills(civilId.Trim());
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "UnpaidBills");
+                    }
+                    SendResponse(returnParam, HttpStatusCode.OK);
+                    return Ok(returnParam);
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var validationResult = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = validationResult.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    var validationResult = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = validationResult.Code;
+                    faildresponse.ErrorMessage = validationResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    var validationResult = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = validationResult.Code;
+                    faildresponse.ErrorMessage = validationResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.BadRequest);
+                }
+                catch (LoginIdExpireException)
+                {
+                    var validationResult = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = validationResult.Code;
+                    faildresponse.ErrorMessage = validationResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (HttpResponseException)
+                {
+                    throw;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    var validationResult = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = validationResult.Code;
+                    faildresponse.ErrorMessage = validationResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
             }
-            catch (Exception ex)
-            {
-                LP.WSC.Core.Logs.Logs.Error(ex, null);
-                return InternalServerError();
-            }
+            return InternalServerError();
         }
 
         /// <summary>

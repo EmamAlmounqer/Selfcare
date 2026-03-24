@@ -18,8 +18,8 @@ namespace LP.WSC.Core.SurveyLinkIntegration
         private static string _baseAddress = string.Empty;
         private static AuthenticationHeaderValue _basicAuthHeader = null;
 
-        private const string SecureLinksEndpoint = "/id/secure-links";
-        private const string SecureLinksRetrievePath = "/id/secure-links";
+        private const string SecureLinksEndpoint = "id/secure-links";
+        private const string SecureLinksRetrievePath = "id/secure-links";
 
         /// Default TTL: 30 days in seconds. Not sure if it plays any part in the API, but we set it just in case. Can be overridden by caller.
         public const int DefaultTtlSeconds = 2592000;
@@ -28,10 +28,8 @@ namespace LP.WSC.Core.SurveyLinkIntegration
         {
             _baseAddress = ConfigurationManager.AppSettings["SurveyBaseUrl"];
 
-            string surveyUserName = Environment.GetEnvironmentVariable("SURVEY_USERNAME")
-                ?? ConfigurationManager.AppSettings["SurveyUserName"];
-            string surveyPassword = Environment.GetEnvironmentVariable("SURVEY_PASSWORD")
-                ?? ConfigurationManager.AppSettings["SurveyPassword"];
+            string surveyUserName = ConfigurationManager.AppSettings["SurveyUserName"];
+            string surveyPassword = ConfigurationManager.AppSettings["SurveyPassword"];
 
             if (!string.IsNullOrEmpty(surveyUserName) && !string.IsNullOrEmpty(surveyPassword))
             {

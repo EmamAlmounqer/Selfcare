@@ -1508,6 +1508,66 @@ namespace LP.WSC.Core.CRMIntegration
             return result;
         }
 
+        public static async Task<CRMCheckUnpaidBillsResponse> CheckUnpaidBillsAsync(string civilId)
+        {
+            CRMCheckUnpaidBillsResponse result = null;
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/bills/check-unpaid");
+
+                var requestBody = JsonConvert.SerializeObject(new { civilId = civilId });
+                request.Content = new StringContent(requestBody, Encoding.UTF8, "application/json");
+
+                HttpResponseMessage response = await client.SendAsync(request).ConfigureAwait(false);
+                Log("CRM-CheckUnpaidBills", requestBody, response);
+                if (response.IsSuccessStatusCode)
+                {
+                    var responseContent = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                    result = JsonConvert.DeserializeObject<CRMCheckUnpaidBillsResponse>(responseContent);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_GetUnpaidInvoice, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CheckUnpaidBills", "ex: " + ex);
+            }
+            return result;
+        }
+
+        public static async Task<List<CRMPendingInvoiceResponse>> GetUnpaidInvoiceAsync(string civilId)
+        {
+            List<CRMPendingInvoiceResponse> oGetendingInvoice = new List<CRMPendingInvoiceResponse>();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/bills/unpaid");
+
+                var requestBody = JsonConvert.SerializeObject(new { civilId = civilId });
+                request.Content = new StringContent(requestBody, Encoding.UTF8, "application/json");
+
+                HttpResponseMessage response = await client.SendAsync(request).ConfigureAwait(false);
+                Log("CRM-GetUnpaidInvoice", requestBody, response);
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                    oGetendingInvoice = JsonConvert.DeserializeObject<List<CRMPendingInvoiceResponse>>(result);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_GetUnpaidInvoice, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("GetUnpaidInvoice", "ex: " + ex);
+            }
+            return oGetendingInvoice;
+        }
+
         private static async void Log(string _methodName,string Request, HttpResponseMessage response)
         {
             try
