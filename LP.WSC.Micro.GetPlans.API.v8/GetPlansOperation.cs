@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -217,6 +217,6 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                 .Select(s => { int v; return int.TryParse(s.Trim(), out v) ? v : (int?)null; })
                 .Where(v => v.HasValue).Select(v => v.Value);
             return ids.Any(id => dataIds.Contains(id));
-        }
+        }    
     }
 }

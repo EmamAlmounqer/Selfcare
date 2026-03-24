@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.ServiceModel;
@@ -518,7 +518,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     [DataContract]
     public class availablePacksResponse : ReturnResponse
     {
-
         [DataMember]
         public List<availablePacks> Packs { set; get; }
     }
@@ -599,6 +598,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     [DataContract]
     public class availablePacks : ReturnResponse
     {
+        /// <summary>Product code for this pack.</summary>
+        [DataMember(EmitDefaultValue = false)]
+        public int ProductCode { set; get; }
+
         [DataMember]
         public string ID { set; get; }
         [DataMember]

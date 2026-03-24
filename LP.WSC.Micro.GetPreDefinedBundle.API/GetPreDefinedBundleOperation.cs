@@ -140,17 +140,37 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
 
         private List<PlanFilter> GetPlanFiltersFromAvailablePacks(int productCode)
         {
-            // Same pattern as GetPlansOperation.AvailablePacks: first gather combo, data, and call in a single response, then compute filters from it
             var availablePacks = PlanFiltersFromSRE.GetAvailablePacksFromSRE(productCode);
             if (availablePacks == null)
                 return new List<PlanFilter>();
-            var bounds = PlanFiltersFromSRE.ComputeFilterBoundsFromAvailablePacks(availablePacks);
-            if (bounds == null)
-                return new List<PlanFilter>();
 
-            var planFilter = new PlanFilter
+            var result = new List<PlanFilter>();
+            var packTypes = new[]
+            {
+                new { Key = "combo", Packs = availablePacks.ComboPacks },
+                new { Key = "data", Packs = availablePacks.DataPacks },
+                new { Key = "minutes", Packs = availablePacks.CallPacks }
+            };
+
+            foreach (var pt in packTypes)
+            {
+                var packs = pt.Packs ?? new List<PackForFilter>();
+                var bounds = PlanFiltersFromSRE.ComputeFilterBoundsFromPacks(packs);
+                if (bounds == null)
+                    bounds = new FilterBoundsResult();
+
+                result.Add(BuildPlanFilterFromBounds(productCode, bounds, pt.Key));
+            }
+
+            return result;
+        }
+
+        private static PlanFilter BuildPlanFilterFromBounds(int productCode, FilterBoundsResult bounds, string packType)
+        {
+            return new PlanFilter
             {
                 ProductCode = productCode,
+                PackType = packType,
                 Validity = (bounds.ValidityDays ?? new List<double>()).Select(d => d.ToString()).ToList(),
                 CallingDestinations = bounds.Countries ?? new List<string>(),
                 RangeBars = new List<RangeBar>
@@ -181,7 +201,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
                     }
                 }
             };
-            return new List<PlanFilter> { planFilter };
         }
 
         private List<PlanFilter> GetPlanFiltersFromDb()
@@ -208,7 +227,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
                         RangeBars = string.IsNullOrEmpty(p.RangeBars)
                             ? new List<RangeBar>()
                             : JsonConvert.DeserializeObject<List<RangeBar>>(p.RangeBars),
-                        CallingDestinations = new List<string>()
+                        CallingDestinations = new List<string>(),
+                        PackType = null
                     };
                     result.Add(planFilter);
                 }

@@ -312,9 +312,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
         }
 
         /// <summary>
-        /// Compute min/max price, data, minutes, validity days, and calling destinations from the merged list of all packs (combo + data + call). Same logic as GetPlans.ComputeFilterBoundsFromPacks.
+        /// Compute min/max price, data, minutes, validity days, and calling destinations from a list of packs. Same logic as GetPlans.ComputeFilterBoundsFromPacks. Public so callers can compute bounds per pack type (combo, data, call).
         /// </summary>
-        private static FilterBoundsResult ComputeFilterBoundsFromPacks(List<PackForFilter> packs)
+        public static FilterBoundsResult ComputeFilterBoundsFromPacks(List<PackForFilter> packs)
         {
             var result = new FilterBoundsResult();
             if (packs == null || packs.Count == 0)

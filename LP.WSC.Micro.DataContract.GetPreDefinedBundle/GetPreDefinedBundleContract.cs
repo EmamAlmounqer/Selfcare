@@ -498,6 +498,9 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public List<RangeBar> RangeBars { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public List<string> CallingDestinations { get; set; }
+        /// <summary>Pack category: "combo", "data", or "minutes" (call packs).</summary>
+        [DataMember(EmitDefaultValue = false)]
+        public string PackType { get; set; }
     }
     [Serializable]
     [DataContract]

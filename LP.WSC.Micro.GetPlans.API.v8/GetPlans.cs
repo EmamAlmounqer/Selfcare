@@ -1480,6 +1480,7 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                                 pack.PausedRenewal = PredefinedPlan.ServiceList.Any(x => x.ChargingType == eServiceChargingType.NonRenewableBundle);
                             }
                            
+                            pack.ProductCode = productCodes;
                             pack.ID = PredefinedPlan.Id.ToString();
                             pack.Countries = PacksCountries.Distinct().ToList();
                             pack.PackageType = PredefinedPlan.PackageType;
@@ -1707,6 +1708,7 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                                         pack.AutoRenewDiscountPercentage = DiscountPromotion.FreePlan?.DiscountAmount ?? 0;
                                 }
                                
+                                pack.ProductCode = productCodes;
                                 pack.ID = availableService.Id.ToString();
                                 pack.Countries = PackCountries.Distinct().ToList();
                                 pack.Zones = PackZones.Distinct().ToList();
