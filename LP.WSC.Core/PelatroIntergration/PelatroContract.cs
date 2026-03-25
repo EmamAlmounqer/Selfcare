@@ -50,6 +50,7 @@ namespace LP.WSC.Core.PelatroIntergration
         public string remainingEffort { get; set; }
         public string categoryPriority { get; set; }
         public string categoryName { get; set; }
+        public string category { get; set; }
         public string planPriceDiscounted { get; set; }
         public string planPriceOriginal { get; set; }
         public string bonusAllowanceDataSocialData { get; set; }

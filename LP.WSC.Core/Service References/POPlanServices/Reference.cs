@@ -642,9 +642,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ExtendSuspension = 9,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ChangeProduct = 10,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1093,9 +1090,6 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPriceDiscount> DiscountsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.Dictionary<string, string> FeatureAttributesField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<bool> IsEnabledField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1227,19 +1221,6 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.DiscountsField, value) != true)) {
                     this.DiscountsField = value;
                     this.RaisePropertyChanged("Discounts");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.Dictionary<string, string> FeatureAttributes {
-            get {
-                return this.FeatureAttributesField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.FeatureAttributesField, value) != true)) {
-                    this.FeatureAttributesField = value;
-                    this.RaisePropertyChanged("FeatureAttributes");
                 }
             }
         }
@@ -3107,6 +3088,9 @@ namespace LP.WSC.Core.POPlanServices {
         NotEligibleRedumptionForThisDuration = 171,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
+        InavlidSelectedProduct = 178,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
         CustomerIsNotSubscribedToTheService = 172,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
@@ -3119,15 +3103,6 @@ namespace LP.WSC.Core.POPlanServices {
         RequestedServiceNotAllowedForActivationAfterSubscribe = 175,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        NotAllowedSwitchContentReachePromoLeftd = 176,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerMaxUsageCountInternatinalExceeded = 177,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InavlidSelectedProduct = 178,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
         NotAllowedToChangeNextPlan = 179,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
@@ -3137,9 +3112,6 @@ namespace LP.WSC.Core.POPlanServices {
         CustomerHasNoRenewableSubscriptions = 181,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        SelfCareCustomersOnly = 182,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
         CutomerReachedMaxNumberOfStandaloneSubscriptions = 183,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
@@ -3147,12 +3119,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         InvalidServiceType = 185,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CustomerProductDoesNotAllowToGetSharedPlan = 186,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidReceiverProductDataTransfer = 187,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -6371,9 +6337,6 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionRequest> PromotionsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eServiceCategory> ServiceCategoriesField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eServiceChargingType> ServiceChargingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6523,19 +6486,6 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eServiceCategory> ServiceCategories {
-            get {
-                return this.ServiceCategoriesField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ServiceCategoriesField, value) != true)) {
-                    this.ServiceCategoriesField = value;
-                    this.RaisePropertyChanged("ServiceCategories");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eServiceChargingType> ServiceChargingType {
             get {
                 return this.ServiceChargingTypeField;
@@ -6643,9 +6593,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int EventIdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.Dictionary<string, string> FeatureAttributesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string GLCodeField;
@@ -6970,19 +6917,6 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.EventIdField.Equals(value) != true)) {
                     this.EventIdField = value;
                     this.RaisePropertyChanged("EventId");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.Dictionary<string, string> FeatureAttributes {
-            get {
-                return this.FeatureAttributesField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.FeatureAttributesField, value) != true)) {
-                    this.FeatureAttributesField = value;
-                    this.RaisePropertyChanged("FeatureAttributes");
                 }
             }
         }
@@ -10912,67 +10846,6 @@ namespace LP.WSC.Core.POPlanServices {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EligibileContentServices", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
-    [System.SerializableAttribute()]
-    public partial class EligibileContentServices : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsSelectedField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefitField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool IsSelected {
-            get {
-                return this.IsSelectedField;
-            }
-            set {
-                if ((this.IsSelectedField.Equals(value) != true)) {
-                    this.IsSelectedField = value;
-                    this.RaisePropertyChanged("IsSelected");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefit {
-            get {
-                return this.PromotionBenefitField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.PromotionBenefitField, value) != true)) {
-                    this.PromotionBenefitField = value;
-                    this.RaisePropertyChanged("PromotionBenefit");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="RetryRenewSubscription", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     [System.SerializableAttribute()]
     public partial class RetryRenewSubscription : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -11082,21 +10955,18 @@ namespace LP.WSC.Core.POPlanServices {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ManageSubscriptionsRequest", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EligibileContentServices", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     [System.SerializableAttribute()]
-    public partial class ManageSubscriptionsRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class EligibileContentServices : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string MSISDNField;
+        private bool IsSelectedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.POPlanServices.eSubscriptionAction SubscriptionActionField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<int> SubscriptionsIDsField;
+        private LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefitField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -11109,40 +10979,27 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string MSISDN {
+        public bool IsSelected {
             get {
-                return this.MSISDNField;
+                return this.IsSelectedField;
             }
             set {
-                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
-                    this.MSISDNField = value;
-                    this.RaisePropertyChanged("MSISDN");
+                if ((this.IsSelectedField.Equals(value) != true)) {
+                    this.IsSelectedField = value;
+                    this.RaisePropertyChanged("IsSelected");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.POPlanServices.eSubscriptionAction SubscriptionAction {
+        public LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefit {
             get {
-                return this.SubscriptionActionField;
+                return this.PromotionBenefitField;
             }
             set {
-                if ((this.SubscriptionActionField.Equals(value) != true)) {
-                    this.SubscriptionActionField = value;
-                    this.RaisePropertyChanged("SubscriptionAction");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<int> SubscriptionsIDs {
-            get {
-                return this.SubscriptionsIDsField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.SubscriptionsIDsField, value) != true)) {
-                    this.SubscriptionsIDsField = value;
-                    this.RaisePropertyChanged("SubscriptionsIDs");
+                if ((object.ReferenceEquals(this.PromotionBenefitField, value) != true)) {
+                    this.PromotionBenefitField = value;
+                    this.RaisePropertyChanged("PromotionBenefit");
                 }
             }
         }
@@ -11204,6 +11061,192 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ReasonField.Equals(value) != true)) {
                     this.ReasonField = value;
                     this.RaisePropertyChanged("Reason");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CustomerPackageDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class CustomerPackageDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NotificationNamesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PackCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PackDurationInMonthsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal PackPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ServiceNamesField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string NotificationNames {
+            get {
+                return this.NotificationNamesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NotificationNamesField, value) != true)) {
+                    this.NotificationNamesField = value;
+                    this.RaisePropertyChanged("NotificationNames");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PackCode {
+            get {
+                return this.PackCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PackCodeField, value) != true)) {
+                    this.PackCodeField = value;
+                    this.RaisePropertyChanged("PackCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PackDurationInMonths {
+            get {
+                return this.PackDurationInMonthsField;
+            }
+            set {
+                if ((this.PackDurationInMonthsField.Equals(value) != true)) {
+                    this.PackDurationInMonthsField = value;
+                    this.RaisePropertyChanged("PackDurationInMonths");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal PackPrice {
+            get {
+                return this.PackPriceField;
+            }
+            set {
+                if ((this.PackPriceField.Equals(value) != true)) {
+                    this.PackPriceField = value;
+                    this.RaisePropertyChanged("PackPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ServiceNames {
+            get {
+                return this.ServiceNamesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceNamesField, value) != true)) {
+                    this.ServiceNamesField = value;
+                    this.RaisePropertyChanged("ServiceNames");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ManageSubscriptionsRequest", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class ManageSubscriptionsRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.eSubscriptionAction SubscriptionActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<int> SubscriptionsIDsField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.eSubscriptionAction SubscriptionAction {
+            get {
+                return this.SubscriptionActionField;
+            }
+            set {
+                if ((this.SubscriptionActionField.Equals(value) != true)) {
+                    this.SubscriptionActionField = value;
+                    this.RaisePropertyChanged("SubscriptionAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<int> SubscriptionsIDs {
+            get {
+                return this.SubscriptionsIDsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SubscriptionsIDsField, value) != true)) {
+                    this.SubscriptionsIDsField = value;
+                    this.RaisePropertyChanged("SubscriptionsIDs");
                 }
             }
         }
@@ -11555,6 +11598,13 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPromotionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPromotionDetailsResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PromotionDetails> GetPromotionDetailsAsync(int productCode, int promotionId, string pluginCode);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ClearCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/ClearCustomerPlanResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ClearCustomerPlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void ClearCustomerPlan(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ClearCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/ClearCustomerPlanResponse")]
+        System.Threading.Tasks.Task ClearCustomerPlanAsync(string msisdn);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanById", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
         LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanById(int productCode, int id);
@@ -11819,12 +11869,12 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerSurchargeStatus", ReplyAction="http://tempuri.org/IPlanService/GetCustomerSurchargeStatusResponse")]
         System.Threading.Tasks.Task<string> GetCustomerSurchargeStatusAsync(string MSISDN, int surchargeId);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct> GetPackagePriceListByProductCodes(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PlanSuspensionDetails GetPlanSuspensionDetails(string MSISDN);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct>> GetPackagePriceListByProductCodesAsync(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanSuspensionDetails> GetPlanSuspensionDetailsAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToChangePlan", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToChangePlanResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAbilityToChangePlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -11833,12 +11883,12 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToChangePlan", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToChangePlanResponse")]
         System.Threading.Tasks.Task<bool> CheckAbilityToChangePlanAsync(string MSISDN);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Core.POPlanServices.PlanSuspensionDetails GetPlanSuspensionDetails(string MSISDN);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct> GetPackagePriceListByProductCodes(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSuspensionDetails", ReplyAction="http://tempuri.org/IPlanService/GetPlanSuspensionDetailsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanSuspensionDetails> GetPlanSuspensionDetailsAsync(string MSISDN);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodes", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByProductCodesResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct>> GetPackagePriceListByProductCodesAsync(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SuspendCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/SuspendCustomerPlanResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/SuspendCustomerPlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -11868,19 +11918,12 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ResumeSuspendedSubscription", ReplyAction="http://tempuri.org/IPlanService/ResumeSuspendedSubscriptionResponse")]
         System.Threading.Tasks.Task<bool> ResumeSuspendedSubscriptionAsync(string MSISDN, int subscriptionId);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ClearCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/ClearCustomerPlanResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ClearCustomerPlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        void ClearCustomerPlan(string msisdn);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetryRenew", ReplyAction="http://tempuri.org/IPlanService/RetryRenewResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/RetryRenewResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription> RetryRenew(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ClearCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/ClearCustomerPlanResponse")]
-        System.Threading.Tasks.Task ClearCustomerPlanAsync(string msisdn);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCurrentPlanPrice", ReplyAction="http://tempuri.org/IPlanService/GetCurrentPlanPriceResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetCurrentPlanPriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Core.POPlanServices.PlanPrice GetCurrentPlanPrice(string MSISDN);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCurrentPlanPrice", ReplyAction="http://tempuri.org/IPlanService/GetCurrentPlanPriceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetCurrentPlanPriceAsync(string MSISDN);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetryRenew", ReplyAction="http://tempuri.org/IPlanService/RetryRenewResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription>> RetryRenewAsync(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SwitchContentService", ReplyAction="http://tempuri.org/IPlanService/SwitchContentServiceResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/SwitchContentServiceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -11920,20 +11963,6 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionService", ReplyAction="http://tempuri.org/IPlanService/ActivateInactiveSubscriptionServiceResponse")]
         System.Threading.Tasks.Task<bool> ActivateInactiveSubscriptionServiceAsync(string MSISDN, int subscriptionId, int serviceId);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetryRenew", ReplyAction="http://tempuri.org/IPlanService/RetryRenewResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/RetryRenewResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription> RetryRenew(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetryRenew", ReplyAction="http://tempuri.org/IPlanService/RetryRenewResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription>> RetryRenewAsync(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiryResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        void NotifyPromotionBeforeExpiry(string MSISDN, int subscriptionId);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyPromotionBeforeExpiryResponse")]
-        System.Threading.Tasks.Task NotifyPromotionBeforeExpiryAsync(string MSISDN, int subscriptionId);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePriceResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
         LP.WSC.Core.POPlanServices.PlanPrice GetLastSubscriptionPackagePrice(LP.WSC.Core.POPlanServices.SubscribeRequest request, bool includeOptionalPromotions);
@@ -11941,12 +11970,12 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetLastSubscriptionPackagePriceResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetLastSubscriptionPackagePriceAsync(LP.WSC.Core.POPlanServices.SubscribeRequest request, bool includeOptionalPromotions);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptions", ReplyAction="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        void ManageAllOrSpecificSubscriptions(LP.WSC.Core.POPlanServices.ManageSubscriptionsRequest manageSubscriptionsRequest);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnService", ReplyAction="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.AddOnEligibility IsEligibleToPurchaseAddOnService(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptions", ReplyAction="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResponse")]
-        System.Threading.Tasks.Task ManageAllOrSpecificSubscriptionsAsync(LP.WSC.Core.POPlanServices.ManageSubscriptionsRequest manageSubscriptionsRequest);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnService", ReplyAction="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.AddOnEligibility> IsEligibleToPurchaseAddOnServiceAsync(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CustomerHasAttribute", ReplyAction="http://tempuri.org/IPlanService/CustomerHasAttributeResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CustomerHasAttributeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -11955,26 +11984,34 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CustomerHasAttribute", ReplyAction="http://tempuri.org/IPlanService/CustomerHasAttributeResponse")]
         System.Threading.Tasks.Task<bool> CustomerHasAttributeAsync(string MSISDN, string Attribute);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYG", ReplyAction="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYGResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYGResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        bool HandleSubscriptionsToMovePAYG(string MSISDN, int subscriptionid);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerPackageDetails", ReplyAction="http://tempuri.org/IPlanService/GetCustomerPackageDetailsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetCustomerPackageDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.CustomerPackageDetails> GetCustomerPackageDetails(string MSISDN);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYG", ReplyAction="http://tempuri.org/IPlanService/HandleSubscriptionsToMovePAYGResponse")]
-        System.Threading.Tasks.Task<bool> HandleSubscriptionsToMovePAYGAsync(string MSISDN, int subscriptionid);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerPackageDetails", ReplyAction="http://tempuri.org/IPlanService/GetCustomerPackageDetailsResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.CustomerPackageDetails>> GetCustomerPackageDetailsAsync(string MSISDN);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomer", ReplyAction="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomerResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomerResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetAllPackagePriceListByCustomer(int ProductCode, bool includeOptionalPromotions, string MSISDN);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibility", ReplyAction="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibilityResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibilityResultCodeFa" +
+            "ult", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CheckSubscriptionThresholdEligibility(string msisdn, System.Collections.Generic.List<int> serviceids);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomer", ReplyAction="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomerResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetAllPackagePriceListByCustomerAsync(int ProductCode, bool includeOptionalPromotions, string MSISDN);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibility", ReplyAction="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibilityResponse")]
+        System.Threading.Tasks.Task<bool> CheckSubscriptionThresholdEligibilityAsync(string msisdn, System.Collections.Generic.List<int> serviceids);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/OptInCustomer", ReplyAction="http://tempuri.org/IPlanService/OptInCustomerResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/OptInCustomerResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        bool OptInCustomer(string MSISDN);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceById", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PlanPrice GetSubscriptionPackagePriceById(string msisdn, int subscriptionId, bool includeOptionalPromotions);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/OptInCustomer", ReplyAction="http://tempuri.org/IPlanService/OptInCustomerResponse")]
-        System.Threading.Tasks.Task<bool> OptInCustomerAsync(string MSISDN);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceById", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetSubscriptionPackagePriceByIdAsync(string msisdn, int subscriptionId, bool includeOptionalPromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtion", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CheckAutoRenewForLastSubscribtion(string msisdn, System.Collections.Generic.List<int> serviceids);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtion", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtionResponse")]
+        System.Threading.Tasks.Task<bool> CheckAutoRenewForLastSubscribtionAsync(string msisdn, System.Collections.Generic.List<int> serviceids);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscount", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewAndIsEligibleUpfrontDiscountRespons" +
             "e")]
@@ -11986,34 +12023,26 @@ namespace LP.WSC.Core.POPlanServices {
             "e")]
         System.Threading.Tasks.Task<bool> CheckAutoRenewAndIsEligibleUpfrontDiscountAsync(string msisdn, System.Collections.Generic.List<int> serviceids, bool isEligibleUpfrontDiscount);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtion", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtionResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        bool CheckAutoRenewForLastSubscribtion(string msisdn, System.Collections.Generic.List<int> serviceids);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/OptInCustomer", ReplyAction="http://tempuri.org/IPlanService/OptInCustomerResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/OptInCustomerResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool OptInCustomer(string MSISDN);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtion", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewForLastSubscribtionResponse")]
-        System.Threading.Tasks.Task<bool> CheckAutoRenewForLastSubscribtionAsync(string msisdn, System.Collections.Generic.List<int> serviceids);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/OptInCustomer", ReplyAction="http://tempuri.org/IPlanService/OptInCustomerResponse")]
+        System.Threading.Tasks.Task<bool> OptInCustomerAsync(string MSISDN);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceById", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Core.POPlanServices.PlanPrice GetSubscriptionPackagePriceById(string msisdn, int subscriptionId, bool includeOptionalPromotions);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomer", ReplyAction="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomerResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomerResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetAllPackagePriceListByCustomer(int ProductCode, bool includeOptionalPromotions, string MSISDN);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceById", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionPackagePriceByIdResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetSubscriptionPackagePriceByIdAsync(string msisdn, int subscriptionId, bool includeOptionalPromotions);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomer", ReplyAction="http://tempuri.org/IPlanService/GetAllPackagePriceListByCustomerResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetAllPackagePriceListByCustomerAsync(int ProductCode, bool includeOptionalPromotions, string MSISDN);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnService", ReplyAction="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Core.POPlanServices.AddOnEligibility IsEligibleToPurchaseAddOnService(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptions", ReplyAction="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void ManageAllOrSpecificSubscriptions(LP.WSC.Core.POPlanServices.ManageSubscriptionsRequest manageSubscriptionsRequest);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnService", ReplyAction="http://tempuri.org/IPlanService/IsEligibleToPurchaseAddOnServiceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.AddOnEligibility> IsEligibleToPurchaseAddOnServiceAsync(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibility", ReplyAction="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibilityResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibilityResultCodeFa" +
-            "ult", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        bool CheckSubscriptionThresholdEligibility(string msisdn, System.Collections.Generic.List<int> serviceids);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibility", ReplyAction="http://tempuri.org/IPlanService/CheckSubscriptionThresholdEligibilityResponse")]
-        System.Threading.Tasks.Task<bool> CheckSubscriptionThresholdEligibilityAsync(string msisdn, System.Collections.Generic.List<int> serviceids);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptions", ReplyAction="http://tempuri.org/IPlanService/ManageAllOrSpecificSubscriptionsResponse")]
+        System.Threading.Tasks.Task ManageAllOrSpecificSubscriptionsAsync(LP.WSC.Core.POPlanServices.ManageSubscriptionsRequest manageSubscriptionsRequest);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -12419,6 +12448,14 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.GetPromotionDetailsAsync(productCode, promotionId, pluginCode);
         }
         
+        public void ClearCustomerPlan(string msisdn) {
+            base.Channel.ClearCustomerPlan(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task ClearCustomerPlanAsync(string msisdn) {
+            return base.Channel.ClearCustomerPlanAsync(msisdn);
+        }
+        
         public LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanById(int productCode, int id) {
             return base.Channel.GetPredefinedPlanById(productCode, id);
         }
@@ -12715,12 +12752,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.GetCustomerSurchargeStatusAsync(MSISDN, surchargeId);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct> GetPackagePriceListByProductCodes(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions) {
-            return base.Channel.GetPackagePriceListByProductCodes(productCodes, includeOptionalPromotions);
+        public LP.WSC.Core.POPlanServices.PlanSuspensionDetails GetPlanSuspensionDetails(string MSISDN) {
+            return base.Channel.GetPlanSuspensionDetails(MSISDN);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct>> GetPackagePriceListByProductCodesAsync(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions) {
-            return base.Channel.GetPackagePriceListByProductCodesAsync(productCodes, includeOptionalPromotions);
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanSuspensionDetails> GetPlanSuspensionDetailsAsync(string MSISDN) {
+            return base.Channel.GetPlanSuspensionDetailsAsync(MSISDN);
         }
         
         public bool CheckAbilityToChangePlan(string MSISDN) {
@@ -12731,12 +12768,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.CheckAbilityToChangePlanAsync(MSISDN);
         }
         
-        public LP.WSC.Core.POPlanServices.PlanSuspensionDetails GetPlanSuspensionDetails(string MSISDN) {
-            return base.Channel.GetPlanSuspensionDetails(MSISDN);
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct> GetPackagePriceListByProductCodes(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceListByProductCodes(productCodes, includeOptionalPromotions);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanSuspensionDetails> GetPlanSuspensionDetailsAsync(string MSISDN) {
-            return base.Channel.GetPlanSuspensionDetailsAsync(MSISDN);
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPricePerProduct>> GetPackagePriceListByProductCodesAsync(System.Collections.Generic.List<int> productCodes, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceListByProductCodesAsync(productCodes, includeOptionalPromotions);
         }
         
         public bool SuspendCustomerPlan(string MSISDN, int SubscriptionId) {
@@ -12771,20 +12808,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.ResumeSuspendedSubscriptionAsync(MSISDN, subscriptionId);
         }
         
-        public void ClearCustomerPlan(string msisdn) {
-            base.Channel.ClearCustomerPlan(msisdn);
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription> RetryRenew(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds) {
+            return base.Channel.RetryRenew(MSISDN, SubscriptionIds);
         }
         
-        public System.Threading.Tasks.Task ClearCustomerPlanAsync(string msisdn) {
-            return base.Channel.ClearCustomerPlanAsync(msisdn);
-        }
-        
-        public LP.WSC.Core.POPlanServices.PlanPrice GetCurrentPlanPrice(string MSISDN) {
-            return base.Channel.GetCurrentPlanPrice(MSISDN);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetCurrentPlanPriceAsync(string MSISDN) {
-            return base.Channel.GetCurrentPlanPriceAsync(MSISDN);
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription>> RetryRenewAsync(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds) {
+            return base.Channel.RetryRenewAsync(MSISDN, SubscriptionIds);
         }
         
         public bool SwitchContentService(string MSISDN, int fromServiceId, int toServiceId, string pluginCode, int promotionId) {
@@ -12827,92 +12856,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.ActivateInactiveSubscriptionServiceAsync(MSISDN, subscriptionId, serviceId);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription> RetryRenew(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds) {
-            return base.Channel.RetryRenew(MSISDN, SubscriptionIds);
-        }
-        
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RetryRenewSubscription>> RetryRenewAsync(string MSISDN, System.Collections.Generic.List<int> SubscriptionIds) {
-            return base.Channel.RetryRenewAsync(MSISDN, SubscriptionIds);
-        }
-        
-        public void NotifyPromotionBeforeExpiry(string MSISDN, int subscriptionId) {
-            base.Channel.NotifyPromotionBeforeExpiry(MSISDN, subscriptionId);
-        }
-        
-        public System.Threading.Tasks.Task NotifyPromotionBeforeExpiryAsync(string MSISDN, int subscriptionId) {
-            return base.Channel.NotifyPromotionBeforeExpiryAsync(MSISDN, subscriptionId);
-        }
-        
         public LP.WSC.Core.POPlanServices.PlanPrice GetLastSubscriptionPackagePrice(LP.WSC.Core.POPlanServices.SubscribeRequest request, bool includeOptionalPromotions) {
             return base.Channel.GetLastSubscriptionPackagePrice(request, includeOptionalPromotions);
         }
         
         public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetLastSubscriptionPackagePriceAsync(LP.WSC.Core.POPlanServices.SubscribeRequest request, bool includeOptionalPromotions) {
             return base.Channel.GetLastSubscriptionPackagePriceAsync(request, includeOptionalPromotions);
-        }
-        
-        public void ManageAllOrSpecificSubscriptions(LP.WSC.Core.POPlanServices.ManageSubscriptionsRequest manageSubscriptionsRequest) {
-            base.Channel.ManageAllOrSpecificSubscriptions(manageSubscriptionsRequest);
-        }
-        
-        public System.Threading.Tasks.Task ManageAllOrSpecificSubscriptionsAsync(LP.WSC.Core.POPlanServices.ManageSubscriptionsRequest manageSubscriptionsRequest) {
-            return base.Channel.ManageAllOrSpecificSubscriptionsAsync(manageSubscriptionsRequest);
-        }
-        
-        public bool CustomerHasAttribute(string MSISDN, string Attribute) {
-            return base.Channel.CustomerHasAttribute(MSISDN, Attribute);
-        }
-        
-        public System.Threading.Tasks.Task<bool> CustomerHasAttributeAsync(string MSISDN, string Attribute) {
-            return base.Channel.CustomerHasAttributeAsync(MSISDN, Attribute);
-        }
-        
-        public bool HandleSubscriptionsToMovePAYG(string MSISDN, int subscriptionid) {
-            return base.Channel.HandleSubscriptionsToMovePAYG(MSISDN, subscriptionid);
-        }
-        
-        public System.Threading.Tasks.Task<bool> HandleSubscriptionsToMovePAYGAsync(string MSISDN, int subscriptionid) {
-            return base.Channel.HandleSubscriptionsToMovePAYGAsync(MSISDN, subscriptionid);
-        }
-        
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetAllPackagePriceListByCustomer(int ProductCode, bool includeOptionalPromotions, string MSISDN) {
-            return base.Channel.GetAllPackagePriceListByCustomer(ProductCode, includeOptionalPromotions, MSISDN);
-        }
-        
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetAllPackagePriceListByCustomerAsync(int ProductCode, bool includeOptionalPromotions, string MSISDN) {
-            return base.Channel.GetAllPackagePriceListByCustomerAsync(ProductCode, includeOptionalPromotions, MSISDN);
-        }
-        
-        public bool OptInCustomer(string MSISDN) {
-            return base.Channel.OptInCustomer(MSISDN);
-        }
-        
-        public System.Threading.Tasks.Task<bool> OptInCustomerAsync(string MSISDN) {
-            return base.Channel.OptInCustomerAsync(MSISDN);
-        }
-        
-        public bool CheckAutoRenewAndIsEligibleUpfrontDiscount(string msisdn, System.Collections.Generic.List<int> serviceids, bool isEligibleUpfrontDiscount) {
-            return base.Channel.CheckAutoRenewAndIsEligibleUpfrontDiscount(msisdn, serviceids, isEligibleUpfrontDiscount);
-        }
-        
-        public System.Threading.Tasks.Task<bool> CheckAutoRenewAndIsEligibleUpfrontDiscountAsync(string msisdn, System.Collections.Generic.List<int> serviceids, bool isEligibleUpfrontDiscount) {
-            return base.Channel.CheckAutoRenewAndIsEligibleUpfrontDiscountAsync(msisdn, serviceids, isEligibleUpfrontDiscount);
-        }
-        
-        public bool CheckAutoRenewForLastSubscribtion(string msisdn, System.Collections.Generic.List<int> serviceids) {
-            return base.Channel.CheckAutoRenewForLastSubscribtion(msisdn, serviceids);
-        }
-        
-        public System.Threading.Tasks.Task<bool> CheckAutoRenewForLastSubscribtionAsync(string msisdn, System.Collections.Generic.List<int> serviceids) {
-            return base.Channel.CheckAutoRenewForLastSubscribtionAsync(msisdn, serviceids);
-        }
-        
-        public LP.WSC.Core.POPlanServices.PlanPrice GetSubscriptionPackagePriceById(string msisdn, int subscriptionId, bool includeOptionalPromotions) {
-            return base.Channel.GetSubscriptionPackagePriceById(msisdn, subscriptionId, includeOptionalPromotions);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetSubscriptionPackagePriceByIdAsync(string msisdn, int subscriptionId, bool includeOptionalPromotions) {
-            return base.Channel.GetSubscriptionPackagePriceByIdAsync(msisdn, subscriptionId, includeOptionalPromotions);
         }
         
         public LP.WSC.Core.POPlanServices.AddOnEligibility IsEligibleToPurchaseAddOnService(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
@@ -12923,12 +12872,76 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.IsEligibleToPurchaseAddOnServiceAsync(msisdn, serviceType);
         }
         
+        public bool CustomerHasAttribute(string MSISDN, string Attribute) {
+            return base.Channel.CustomerHasAttribute(MSISDN, Attribute);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CustomerHasAttributeAsync(string MSISDN, string Attribute) {
+            return base.Channel.CustomerHasAttributeAsync(MSISDN, Attribute);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.CustomerPackageDetails> GetCustomerPackageDetails(string MSISDN) {
+            return base.Channel.GetCustomerPackageDetails(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.CustomerPackageDetails>> GetCustomerPackageDetailsAsync(string MSISDN) {
+            return base.Channel.GetCustomerPackageDetailsAsync(MSISDN);
+        }
+        
         public bool CheckSubscriptionThresholdEligibility(string msisdn, System.Collections.Generic.List<int> serviceids) {
             return base.Channel.CheckSubscriptionThresholdEligibility(msisdn, serviceids);
         }
         
         public System.Threading.Tasks.Task<bool> CheckSubscriptionThresholdEligibilityAsync(string msisdn, System.Collections.Generic.List<int> serviceids) {
             return base.Channel.CheckSubscriptionThresholdEligibilityAsync(msisdn, serviceids);
+        }
+        
+        public LP.WSC.Core.POPlanServices.PlanPrice GetSubscriptionPackagePriceById(string msisdn, int subscriptionId, bool includeOptionalPromotions) {
+            return base.Channel.GetSubscriptionPackagePriceById(msisdn, subscriptionId, includeOptionalPromotions);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetSubscriptionPackagePriceByIdAsync(string msisdn, int subscriptionId, bool includeOptionalPromotions) {
+            return base.Channel.GetSubscriptionPackagePriceByIdAsync(msisdn, subscriptionId, includeOptionalPromotions);
+        }
+        
+        public bool CheckAutoRenewForLastSubscribtion(string msisdn, System.Collections.Generic.List<int> serviceids) {
+            return base.Channel.CheckAutoRenewForLastSubscribtion(msisdn, serviceids);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CheckAutoRenewForLastSubscribtionAsync(string msisdn, System.Collections.Generic.List<int> serviceids) {
+            return base.Channel.CheckAutoRenewForLastSubscribtionAsync(msisdn, serviceids);
+        }
+        
+        public bool CheckAutoRenewAndIsEligibleUpfrontDiscount(string msisdn, System.Collections.Generic.List<int> serviceids, bool isEligibleUpfrontDiscount) {
+            return base.Channel.CheckAutoRenewAndIsEligibleUpfrontDiscount(msisdn, serviceids, isEligibleUpfrontDiscount);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CheckAutoRenewAndIsEligibleUpfrontDiscountAsync(string msisdn, System.Collections.Generic.List<int> serviceids, bool isEligibleUpfrontDiscount) {
+            return base.Channel.CheckAutoRenewAndIsEligibleUpfrontDiscountAsync(msisdn, serviceids, isEligibleUpfrontDiscount);
+        }
+        
+        public bool OptInCustomer(string MSISDN) {
+            return base.Channel.OptInCustomer(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<bool> OptInCustomerAsync(string MSISDN) {
+            return base.Channel.OptInCustomerAsync(MSISDN);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetAllPackagePriceListByCustomer(int ProductCode, bool includeOptionalPromotions, string MSISDN) {
+            return base.Channel.GetAllPackagePriceListByCustomer(ProductCode, includeOptionalPromotions, MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetAllPackagePriceListByCustomerAsync(int ProductCode, bool includeOptionalPromotions, string MSISDN) {
+            return base.Channel.GetAllPackagePriceListByCustomerAsync(ProductCode, includeOptionalPromotions, MSISDN);
+        }
+        
+        public void ManageAllOrSpecificSubscriptions(LP.WSC.Core.POPlanServices.ManageSubscriptionsRequest manageSubscriptionsRequest) {
+            base.Channel.ManageAllOrSpecificSubscriptions(manageSubscriptionsRequest);
+        }
+        
+        public System.Threading.Tasks.Task ManageAllOrSpecificSubscriptionsAsync(LP.WSC.Core.POPlanServices.ManageSubscriptionsRequest manageSubscriptionsRequest) {
+            return base.Channel.ManageAllOrSpecificSubscriptionsAsync(manageSubscriptionsRequest);
         }
     }
 }

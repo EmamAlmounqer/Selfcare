@@ -187,7 +187,7 @@ namespace LP.WSC.Micro.Ads.v2.API
 
                     foreach (PromotionalAds ad in ads)
                     {
-                        if (ad.PromoNature == "MVIVACVM")
+                        if (ad.PromoNature?.Trim() == "MVIVACVM")
                         {
                             int response = 0;
                             if (!IsEligibleForMviva)

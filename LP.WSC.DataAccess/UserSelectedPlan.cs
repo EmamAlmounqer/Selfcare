@@ -14,12 +14,6 @@ namespace LP.WSC.DataAccess
     
     public partial class UserSelectedPlan
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public UserSelectedPlan()
-        {
-            this.TygoOrders = new HashSet<TygoOrders>();
-        }
-    
         public int ID { get; set; }
         public string SubscriptionTypeIDs { get; set; }
         public int RegId { get; set; }
@@ -36,7 +30,5 @@ namespace LP.WSC.DataAccess
         public string PromotionIDs { get; set; }
     
         public virtual ServicePayment ServicePayment { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TygoOrders> TygoOrders { get; set; }
     }
 }

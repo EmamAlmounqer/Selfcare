@@ -12,6 +12,7 @@ using RestSharp.Serialization.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Globalization;
 using System.Linq;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
@@ -1555,6 +1556,8 @@ namespace LP.WSC.Micro.Offers.Api
             }
             int productCode;
             string ContentType;
+            var originalPrice = ParseDecimalValue(primaryMessage?.message?.planPriceOriginal);
+            var discountedPrice = ParseDecimalValue(primaryMessage?.message?.planPriceDiscounted);
             return new MappedOffer
             {
                 Id = sourceOffer.Id,
@@ -1585,8 +1588,8 @@ namespace LP.WSC.Micro.Offers.Api
                 bonusValidity = primaryMessage?.message?.bonusValidity ?? string.Empty,
                 planPriceDiscounted = primaryMessage?.message?.planPriceDiscounted ?? string.Empty,
                 planPriceOriginal = primaryMessage?.message?.planPriceOriginal ?? string.Empty,
-                planPriceOriginalVATIncl = !string.IsNullOrEmpty(primaryMessage?.message?.planPriceOriginal) ? (Convert.ToDecimal(primaryMessage?.message?.planPriceOriginal) + (Convert.ToDecimal(primaryMessage?.message?.planPriceOriginal) * _vATPercent)) : 0,
-                planPriceDiscountedVATIncl = !string.IsNullOrEmpty(primaryMessage?.message?.planPriceDiscounted) ? (Convert.ToDecimal(primaryMessage?.message?.planPriceDiscounted) + (Convert.ToDecimal(primaryMessage?.message?.planPriceDiscounted) * _vATPercent)) : 0,
+                planPriceOriginalVATIncl = originalPrice > 0 ? originalPrice + (originalPrice * _vATPercent) : 0,
+                planPriceDiscountedVATIncl = discountedPrice > 0 ? discountedPrice + (discountedPrice * _vATPercent) : 0,
                 planIdEventId = primaryMessage?.message?.planIdEventId ?? string.Empty,
                 blueStripIconsUrl1 = primaryMessage?.message?.blueStripIconsUrl1 ?? string.Empty,
                 blueStripIconsUrl2 = primaryMessage?.message?.blueStripIconsUrl2 ?? string.Empty,
@@ -1965,6 +1968,27 @@ namespace LP.WSC.Micro.Offers.Api
             {
                 LP.WSC.Core.Logs.Logs.IntegrationError("AddCVMBonuses", "Error: " + ex.Message);
             }
+        }
+        private decimal ParseDecimalValue(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return 0m;
+
+            var match = Regex.Match(value, @"\d+(\.\d+)?");
+
+            if (!match.Success)
+                return 0m;
+
+            decimal result; 
+
+            decimal.TryParse(
+                match.Value,
+                NumberStyles.AllowDecimalPoint,
+                CultureInfo.InvariantCulture,
+                out result
+            );
+
+            return result;
         }
     }
 }

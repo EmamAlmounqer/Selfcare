@@ -27,12 +27,9 @@ namespace LP.WSC.DataAccess
             this.CustomerAgeRange = new HashSet<CustomerAgeRange>();
             this.CustomerFlowStatusFlags = new HashSet<CustomerFlowStatusFlags>();
             this.CustomerIdUpdate = new HashSet<CustomerIdUpdate>();
-            this.CustomerMigrationDetails = new HashSet<CustomerMigrationDetails>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.MNPChangeNumberLog = new HashSet<MNPChangeNumberLog>();
             this.NPSLogs = new HashSet<NPSLogs>();
-            this.OnboardingCustomerAddress = new HashSet<OnboardingCustomerAddress>();
-            this.PACIRequests = new HashSet<PACIRequests>();
             this.PlanTransactionHistory = new HashSet<PlanTransactionHistory>();
             this.Recurrent = new HashSet<Recurrent>();
             this.UserDevices = new HashSet<UserDevices>();
@@ -42,14 +39,14 @@ namespace LP.WSC.DataAccess
             this.RegistrationUserProfile = new HashSet<RegistrationUserProfile>();
             this.SocialQueueHistory = new HashSet<SocialQueueHistory>();
             this.SubscribeBilling = new HashSet<SubscribeBilling>();
-            this.TygoOrders = new HashSet<TygoOrders>();
             this.UpdateEmailRequest = new HashSet<UpdateEmailRequest>();
-            this.UserIdentity = new HashSet<UserIdentity>();
             this.UserNotificationPermissions = new HashSet<UserNotificationPermissions>();
             this.UserSelectedAddOns = new HashSet<UserSelectedAddOns>();
             this.UserSignature = new HashSet<UserSignature>();
             this.Verification = new HashSet<Verification>();
             this.VerifyEmail = new HashSet<VerifyEmail>();
+            this.PACIRequests = new HashSet<PACIRequests>();
+            this.UserIdentity = new HashSet<UserIdentity>();
         }
     
         public int ID { get; set; }
@@ -61,6 +58,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> AcountStatus { get; set; }
         public Nullable<int> IDType { get; set; }
         public Nullable<int> AccountType { get; set; }
+        public string CustomerID { get; set; }
         public string AccountNumber { get; set; }
         public bool IsActive { get; set; }
         public string ChannelID { get; set; }
@@ -81,7 +79,6 @@ namespace LP.WSC.DataAccess
         public Nullable<int> CustomerEligibililtyID { get; set; }
         public bool IsEmailValidated { get; set; }
         public bool IsLoggedin { get; set; }
-        public string CustomerID { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }
@@ -105,17 +102,11 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerIdUpdate> CustomerIdUpdate { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CustomerMigrationDetails> CustomerMigrationDetails { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MNPChangeNumberLog> MNPChangeNumberLog { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<NPSLogs> NPSLogs { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<OnboardingCustomerAddress> OnboardingCustomerAddress { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<PACIRequests> PACIRequests { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PlanTransactionHistory> PlanTransactionHistory { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -135,11 +126,7 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<SubscribeBilling> SubscribeBilling { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TygoOrders> TygoOrders { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UpdateEmailRequest> UpdateEmailRequest { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<UserIdentity> UserIdentity { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserNotificationPermissions> UserNotificationPermissions { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -150,5 +137,9 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<Verification> Verification { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VerifyEmail> VerifyEmail { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<PACIRequests> PACIRequests { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<UserIdentity> UserIdentity { get; set; }
     }
 }

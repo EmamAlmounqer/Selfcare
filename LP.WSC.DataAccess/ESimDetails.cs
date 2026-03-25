@@ -14,12 +14,6 @@ namespace LP.WSC.DataAccess
     
     public partial class ESimDetails
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public ESimDetails()
-        {
-            this.TygoOrders = new HashSet<TygoOrders>();
-        }
-    
         public int ID { get; set; }
         public int RegID { get; set; }
         public string IMSI { get; set; }
@@ -27,9 +21,5 @@ namespace LP.WSC.DataAccess
         public Nullable<bool> IsESIM { get; set; }
         public Nullable<int> BookedNumberID { get; set; }
         public bool IsQSA { get; set; }
-        public string SMDP_URL { get; set; }
-    
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TygoOrders> TygoOrders { get; set; }
     }
 }

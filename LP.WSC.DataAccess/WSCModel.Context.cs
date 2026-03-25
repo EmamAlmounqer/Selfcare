@@ -12,8 +12,6 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
-    using System.Data.Entity.Core.Objects;
-    using System.Linq;
     
     public partial class WSCEntities : DbContext
     {
@@ -27,7 +25,12 @@ namespace LP.WSC.DataAccess
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<AbsherCategory> AbsherCategory { get; set; }
+        public virtual DbSet<ActivationModuleDependency> ActivationModuleDependency { get; set; }
+        public virtual DbSet<ModuleDialogues> ModuleDialogues { get; set; }
+        public virtual DbSet<VanityLevelsWithNoPromo> VanityLevelsWithNoPromo { get; set; }
+        public virtual DbSet<CVMPromo> CVMPromo { get; set; }
+        public virtual DbSet<SimReplacement> SimReplacement { get; set; }
+        public virtual DbSet<CustomerContactInfo> CustomerContactInfo { get; set; }
         public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
         public virtual DbSet<Access> Access { get; set; }
         public virtual DbSet<AccessOption> AccessOption { get; set; }
@@ -35,7 +38,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AccountStatementHistory> AccountStatementHistory { get; set; }
         public virtual DbSet<AccountStatementPDFValue> AccountStatementPDFValue { get; set; }
         public virtual DbSet<ActionParamsMap> ActionParamsMap { get; set; }
-        public virtual DbSet<ActivationModuleDependency> ActivationModuleDependency { get; set; }
         public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
         public virtual DbSet<ActivationModules> ActivationModules { get; set; }
         public virtual DbSet<AddOn> AddOn { get; set; }
@@ -45,12 +47,8 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AgeRangeLookup> AgeRangeLookup { get; set; }
         public virtual DbSet<AllowanceRequestTypes> AllowanceRequestTypes { get; set; }
         public virtual DbSet<AuditLog> AuditLog { get; set; }
-        public virtual DbSet<AvailableEventParams> AvailableEventParams { get; set; }
-        public virtual DbSet<AvailableEventsLookUps> AvailableEventsLookUps { get; set; }
-        public virtual DbSet<AvailableEventsLookUps_Preprod> AvailableEventsLookUps_Preprod { get; set; }
         public virtual DbSet<BlockingInfo> BlockingInfo { get; set; }
         public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
-        public virtual DbSet<BookedNumbersRawEvent> BookedNumbersRawEvent { get; set; }
         public virtual DbSet<BookingStatus> BookingStatus { get; set; }
         public virtual DbSet<BoostersHistory> BoostersHistory { get; set; }
         public virtual DbSet<BQDetails> BQDetails { get; set; }
@@ -65,9 +63,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ChangeSpendingLimitLog> ChangeSpendingLimitLog { get; set; }
         public virtual DbSet<City> City { get; set; }
         public virtual DbSet<ClosingReasons> ClosingReasons { get; set; }
-        public virtual DbSet<CNCounterOfRetry> CNCounterOfRetry { get; set; }
         public virtual DbSet<ConnectedUsers> ConnectedUsers { get; set; }
-        public virtual DbSet<ContactNumberValidation> ContactNumberValidation { get; set; }
         public virtual DbSet<Countries> Countries { get; set; }
         public virtual DbSet<Country> Country { get; set; }
         public virtual DbSet<Courier> Courier { get; set; }
@@ -77,14 +73,10 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CRM_LogTransaction> CRM_LogTransaction { get; set; }
         public virtual DbSet<CustomerAdsConsumption> CustomerAdsConsumption { get; set; }
         public virtual DbSet<CustomerAgeRange> CustomerAgeRange { get; set; }
-        public virtual DbSet<CustomerAgeRangeRawEvent> CustomerAgeRangeRawEvent { get; set; }
-        public virtual DbSet<CustomerContactInfo> CustomerContactInfo { get; set; }
         public virtual DbSet<CustomerDelivaryErrors> CustomerDelivaryErrors { get; set; }
         public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
-        public virtual DbSet<CustomerEligibililtyRawEvent> CustomerEligibililtyRawEvent { get; set; }
         public virtual DbSet<CustomerFlowStatusFlags> CustomerFlowStatusFlags { get; set; }
         public virtual DbSet<CustomerIdUpdate> CustomerIdUpdate { get; set; }
-        public virtual DbSet<CustomerMigrationDetails> CustomerMigrationDetails { get; set; }
         public virtual DbSet<CustomerPreferencesLogs> CustomerPreferencesLogs { get; set; }
         public virtual DbSet<CustomerPromoCodes> CustomerPromoCodes { get; set; }
         public virtual DbSet<CustomersAllowanceRequests> CustomersAllowanceRequests { get; set; }
@@ -92,12 +84,9 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomersOffers> CustomersOffers { get; set; }
         public virtual DbSet<CustomerSurvey> CustomerSurvey { get; set; }
         public virtual DbSet<CustomerVATDetails> CustomerVATDetails { get; set; }
-        public virtual DbSet<CVMPromo> CVMPromo { get; set; }
-        public virtual DbSet<DealerAppReservePromo> DealerAppReservePromo { get; set; }
         public virtual DbSet<DeepLinkingParams> DeepLinkingParams { get; set; }
         public virtual DbSet<DeliveryCancellationReason> DeliveryCancellationReason { get; set; }
         public virtual DbSet<DeliveryLookUPs> DeliveryLookUPs { get; set; }
-        public virtual DbSet<DeliveryMethods> DeliveryMethods { get; set; }
         public virtual DbSet<DeliveryRequest> DeliveryRequest { get; set; }
         public virtual DbSet<DeliveryRequestStatus> DeliveryRequestStatus { get; set; }
         public virtual DbSet<DeliveryRequestTracking> DeliveryRequestTracking { get; set; }
@@ -112,7 +101,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<DWHJobMoniter> DWHJobMoniter { get; set; }
         public virtual DbSet<ESimDetails> ESimDetails { get; set; }
         public virtual DbSet<ExchangePricePlan> ExchangePricePlan { get; set; }
-        public virtual DbSet<ExtraPromoCode> ExtraPromoCode { get; set; }
         public virtual DbSet<FlowStatusFlags> FlowStatusFlags { get; set; }
         public virtual DbSet<FulfillmentPreRequisites> FulfillmentPreRequisites { get; set; }
         public virtual DbSet<GovernorateAreas> GovernorateAreas { get; set; }
@@ -144,7 +132,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<MNPChangeNumberLog> MNPChangeNumberLog { get; set; }
         public virtual DbSet<MNPStaging> MNPStaging { get; set; }
         public virtual DbSet<MNPStatuses> MNPStatuses { get; set; }
-        public virtual DbSet<ModuleDialogues> ModuleDialogues { get; set; }
         public virtual DbSet<MonitoredProcess> MonitoredProcess { get; set; }
         public virtual DbSet<MonitoredProcessBlocking> MonitoredProcessBlocking { get; set; }
         public virtual DbSet<MonitoringType> MonitoringType { get; set; }
@@ -159,39 +146,30 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<NotificationTypesChannels> NotificationTypesChannels { get; set; }
         public virtual DbSet<NPSLogs> NPSLogs { get; set; }
         public virtual DbSet<OffersDetail> OffersDetail { get; set; }
-        public virtual DbSet<OffersDetail_preprod> OffersDetail_preprod { get; set; }
-        public virtual DbSet<OnboardingCustomerAddress> OnboardingCustomerAddress { get; set; }
         public virtual DbSet<OneTimeRechargeByCardLog> OneTimeRechargeByCardLog { get; set; }
         public virtual DbSet<OperationType> OperationType { get; set; }
-        public virtual DbSet<OTP> OTP { get; set; }
-        public virtual DbSet<OTPMonitoredProcess> OTPMonitoredProcess { get; set; }
-        public virtual DbSet<PACIRequests> PACIRequests { get; set; }
         public virtual DbSet<PaymentBatchTransactions> PaymentBatchTransactions { get; set; }
         public virtual DbSet<PaymentStatus> PaymentStatus { get; set; }
         public virtual DbSet<PaymentTransactions> PaymentTransactions { get; set; }
         public virtual DbSet<PaymentTransactionsHistory> PaymentTransactionsHistory { get; set; }
         public virtual DbSet<PaymentTypes> PaymentTypes { get; set; }
-        public virtual DbSet<PlanBannersConfiguration> PlanBannersConfiguration { get; set; }
-        public virtual DbSet<PlanFiltersConfiguration> PlanFiltersConfiguration { get; set; }
         public virtual DbSet<PlanTransactionHistory> PlanTransactionHistory { get; set; }
         public virtual DbSet<PlanType> PlanType { get; set; }
         public virtual DbSet<PopularPlans> PopularPlans { get; set; }
         public virtual DbSet<PostPaidBillPayments> PostPaidBillPayments { get; set; }
         public virtual DbSet<PostpaidPricePlans> PostpaidPricePlans { get; set; }
         public virtual DbSet<Preference> Preference { get; set; }
+        public virtual DbSet<Prepaid20150409> Prepaid20150409 { get; set; }
         public virtual DbSet<ProAdsParams> ProAdsParams { get; set; }
-        public virtual DbSet<ProAdsParams_Preprod> ProAdsParams_Preprod { get; set; }
         public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<ProductSelling> ProductSelling { get; set; }
         public virtual DbSet<ProductSellingException> ProductSellingException { get; set; }
-        public virtual DbSet<PromoCode> PromoCode { get; set; }
         public virtual DbSet<PromoDiscount> PromoDiscount { get; set; }
         public virtual DbSet<PromoDiscountType> PromoDiscountType { get; set; }
         public virtual DbSet<PromoEligibilityType> PromoEligibilityType { get; set; }
         public virtual DbSet<PromoForLater> PromoForLater { get; set; }
         public virtual DbSet<PromoStatus> PromoStatus { get; set; }
         public virtual DbSet<PromotionalAds> PromotionalAds { get; set; }
-        public virtual DbSet<PromotionalAds_Preprod> PromotionalAds_Preprod { get; set; }
         public virtual DbSet<PromotionDenominations> PromotionDenominations { get; set; }
         public virtual DbSet<PromotionHistory> PromotionHistory { get; set; }
         public virtual DbSet<PromotionType> PromotionType { get; set; }
@@ -208,9 +186,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
         public virtual DbSet<RegistrationLoginProvider> RegistrationLoginProvider { get; set; }
         public virtual DbSet<RegistrationLoginProviderDetails> RegistrationLoginProviderDetails { get; set; }
-        public virtual DbSet<RegistrationLoginProviderDetailsRawEvent> RegistrationLoginProviderDetailsRawEvent { get; set; }
-        public virtual DbSet<RegistrationLoginProviderRawEvent> RegistrationLoginProviderRawEvent { get; set; }
-        public virtual DbSet<RegistrationRawEvent> RegistrationRawEvent { get; set; }
         public virtual DbSet<RegistrationStatus> RegistrationStatus { get; set; }
         public virtual DbSet<RegistrationUserProfile> RegistrationUserProfile { get; set; }
         public virtual DbSet<ReportCoverage> ReportCoverage { get; set; }
@@ -227,14 +202,11 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ScUsersAccessInfo> ScUsersAccessInfo { get; set; }
         public virtual DbSet<ServiceDeliveredLog> ServiceDeliveredLog { get; set; }
         public virtual DbSet<ServicePayment> ServicePayment { get; set; }
-        public virtual DbSet<ServicePaymentRetryDetails> ServicePaymentRetryDetails { get; set; }
         public virtual DbSet<Services> Services { get; set; }
         public virtual DbSet<Settings> Settings { get; set; }
         public virtual DbSet<SettingsCategory> SettingsCategory { get; set; }
         public virtual DbSet<SevereErrorNotification> SevereErrorNotification { get; set; }
         public virtual DbSet<ShipmentDetails> ShipmentDetails { get; set; }
-        public virtual DbSet<SIMDeliveryOption> SIMDeliveryOption { get; set; }
-        public virtual DbSet<SimReplacement> SimReplacement { get; set; }
         public virtual DbSet<SMSLog> SMSLog { get; set; }
         public virtual DbSet<SocialQueueHistory> SocialQueueHistory { get; set; }
         public virtual DbSet<StarterPlan> StarterPlan { get; set; }
@@ -246,16 +218,11 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ThresholdTransaction> ThresholdTransaction { get; set; }
         public virtual DbSet<ThresholdType> ThresholdType { get; set; }
         public virtual DbSet<TransactionStatus> TransactionStatus { get; set; }
-        public virtual DbSet<TygoConfigurations> TygoConfigurations { get; set; }
-        public virtual DbSet<TygoOrders> TygoOrders { get; set; }
         public virtual DbSet<UniqueNumber> UniqueNumber { get; set; }
         public virtual DbSet<UpdateEmailRequest> UpdateEmailRequest { get; set; }
         public virtual DbSet<UserCreditCard> UserCreditCard { get; set; }
         public virtual DbSet<UserDevices> UserDevices { get; set; }
-        public virtual DbSet<UserIdentity> UserIdentity { get; set; }
         public virtual DbSet<UserNotificationPermissions> UserNotificationPermissions { get; set; }
-        public virtual DbSet<UsersAppRate> UsersAppRate { get; set; }
-        public virtual DbSet<UsersAppRatingTransactions> UsersAppRatingTransactions { get; set; }
         public virtual DbSet<UserSelectedAddOns> UserSelectedAddOns { get; set; }
         public virtual DbSet<UserSelectedAddOnsDetails> UserSelectedAddOnsDetails { get; set; }
         public virtual DbSet<UserSelectedBundle> UserSelectedBundle { get; set; }
@@ -263,7 +230,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<UserSignature> UserSignature { get; set; }
         public virtual DbSet<VanityLevelPromotions> VanityLevelPromotions { get; set; }
         public virtual DbSet<VanityLevels> VanityLevels { get; set; }
-        public virtual DbSet<VanityLevelsWithNoPromo> VanityLevelsWithNoPromo { get; set; }
         public virtual DbSet<Verification> Verification { get; set; }
         public virtual DbSet<VerificationDetails> VerificationDetails { get; set; }
         public virtual DbSet<VerificationOTP> VerificationOTP { get; set; }
@@ -279,291 +245,26 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ActivationNumbers_BK> ActivationNumbers_BK { get; set; }
         public virtual DbSet<AuditLogBackUp> AuditLogBackUp { get; set; }
         public virtual DbSet<connected> connected { get; set; }
-        public virtual DbSet<Genders> Genders { get; set; }
         public virtual DbSet<IdentityProviders> IdentityProviders { get; set; }
-        public virtual DbSet<MaritalStatuses> MaritalStatuses { get; set; }
         public virtual DbSet<NobillRechargeConfiguration> NobillRechargeConfiguration { get; set; }
         public virtual DbSet<NumberSwap> NumberSwap { get; set; }
         public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
         public virtual DbSet<Province_BackUp> Province_BackUp { get; set; }
+        public virtual DbSet<reg_bkp_today> reg_bkp_today { get; set; }
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
-        public virtual DbSet<SIMDeliveryOptionMapping> SIMDeliveryOptionMapping { get; set; }
-        public virtual DbSet<GetProductSellingTransaction> GetProductSellingTransaction { get; set; }
-        public virtual DbSet<ProductSellingTransaction> ProductSellingTransaction { get; set; }
-        public virtual DbSet<RefundableTransactions> RefundableTransactions { get; set; }
-    
-        public virtual int ConfirmPayment(Nullable<int> paymentTransactionId, ObjectParameter result)
-        {
-            var paymentTransactionIdParameter = paymentTransactionId.HasValue ?
-                new ObjectParameter("PaymentTransactionId", paymentTransactionId) :
-                new ObjectParameter("PaymentTransactionId", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("ConfirmPayment", paymentTransactionIdParameter, result);
-        }
-    
-        public virtual int GetInstantCommissionReport(string from, string to, string dealerCode)
-        {
-            var fromParameter = from != null ?
-                new ObjectParameter("From", from) :
-                new ObjectParameter("From", typeof(string));
-    
-            var toParameter = to != null ?
-                new ObjectParameter("To", to) :
-                new ObjectParameter("To", typeof(string));
-    
-            var dealerCodeParameter = dealerCode != null ?
-                new ObjectParameter("DealerCode", dealerCode) :
-                new ObjectParameter("DealerCode", typeof(string));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetInstantCommissionReport", fromParameter, toParameter, dealerCodeParameter);
-        }
-    
-        public virtual int GetPendingFPEs()
-        {
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetPendingFPEs");
-        }
-    
-        public virtual int sp_alterdiagram(string diagramname, Nullable<int> owner_id, Nullable<int> version, byte[] definition)
-        {
-            var diagramnameParameter = diagramname != null ?
-                new ObjectParameter("diagramname", diagramname) :
-                new ObjectParameter("diagramname", typeof(string));
-    
-            var owner_idParameter = owner_id.HasValue ?
-                new ObjectParameter("owner_id", owner_id) :
-                new ObjectParameter("owner_id", typeof(int));
-    
-            var versionParameter = version.HasValue ?
-                new ObjectParameter("version", version) :
-                new ObjectParameter("version", typeof(int));
-    
-            var definitionParameter = definition != null ?
-                new ObjectParameter("definition", definition) :
-                new ObjectParameter("definition", typeof(byte[]));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_alterdiagram", diagramnameParameter, owner_idParameter, versionParameter, definitionParameter);
-        }
-    
-        public virtual int sp_creatediagram(string diagramname, Nullable<int> owner_id, Nullable<int> version, byte[] definition)
-        {
-            var diagramnameParameter = diagramname != null ?
-                new ObjectParameter("diagramname", diagramname) :
-                new ObjectParameter("diagramname", typeof(string));
-    
-            var owner_idParameter = owner_id.HasValue ?
-                new ObjectParameter("owner_id", owner_id) :
-                new ObjectParameter("owner_id", typeof(int));
-    
-            var versionParameter = version.HasValue ?
-                new ObjectParameter("version", version) :
-                new ObjectParameter("version", typeof(int));
-    
-            var definitionParameter = definition != null ?
-                new ObjectParameter("definition", definition) :
-                new ObjectParameter("definition", typeof(byte[]));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_creatediagram", diagramnameParameter, owner_idParameter, versionParameter, definitionParameter);
-        }
-    
-        public virtual int sp_dropdiagram(string diagramname, Nullable<int> owner_id)
-        {
-            var diagramnameParameter = diagramname != null ?
-                new ObjectParameter("diagramname", diagramname) :
-                new ObjectParameter("diagramname", typeof(string));
-    
-            var owner_idParameter = owner_id.HasValue ?
-                new ObjectParameter("owner_id", owner_id) :
-                new ObjectParameter("owner_id", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_dropdiagram", diagramnameParameter, owner_idParameter);
-        }
-    
-        public virtual ObjectResult<sp_helpdiagramdefinition_Result> sp_helpdiagramdefinition(string diagramname, Nullable<int> owner_id)
-        {
-            var diagramnameParameter = diagramname != null ?
-                new ObjectParameter("diagramname", diagramname) :
-                new ObjectParameter("diagramname", typeof(string));
-    
-            var owner_idParameter = owner_id.HasValue ?
-                new ObjectParameter("owner_id", owner_id) :
-                new ObjectParameter("owner_id", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_helpdiagramdefinition_Result>("sp_helpdiagramdefinition", diagramnameParameter, owner_idParameter);
-        }
-    
-        public virtual ObjectResult<sp_helpdiagrams_Result> sp_helpdiagrams(string diagramname, Nullable<int> owner_id)
-        {
-            var diagramnameParameter = diagramname != null ?
-                new ObjectParameter("diagramname", diagramname) :
-                new ObjectParameter("diagramname", typeof(string));
-    
-            var owner_idParameter = owner_id.HasValue ?
-                new ObjectParameter("owner_id", owner_id) :
-                new ObjectParameter("owner_id", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_helpdiagrams_Result>("sp_helpdiagrams", diagramnameParameter, owner_idParameter);
-        }
-    
-        public virtual int SP_IsSendStatus(Nullable<int> iD, ObjectParameter result)
-        {
-            var iDParameter = iD.HasValue ?
-                new ObjectParameter("ID", iD) :
-                new ObjectParameter("ID", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_IsSendStatus", iDParameter, result);
-        }
-    
-        public virtual int sp_renamediagram(string diagramname, Nullable<int> owner_id, string new_diagramname)
-        {
-            var diagramnameParameter = diagramname != null ?
-                new ObjectParameter("diagramname", diagramname) :
-                new ObjectParameter("diagramname", typeof(string));
-    
-            var owner_idParameter = owner_id.HasValue ?
-                new ObjectParameter("owner_id", owner_id) :
-                new ObjectParameter("owner_id", typeof(int));
-    
-            var new_diagramnameParameter = new_diagramname != null ?
-                new ObjectParameter("new_diagramname", new_diagramname) :
-                new ObjectParameter("new_diagramname", typeof(string));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_renamediagram", diagramnameParameter, owner_idParameter, new_diagramnameParameter);
-        }
-    
-        public virtual int sp_upgraddiagrams()
-        {
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_upgraddiagrams");
-        }
-    
-        public virtual int SyncProducts()
-        {
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SyncProducts");
-        }
-    
-        public virtual int usp_Backfill_BookedNumbers(string pkColumn, Nullable<int> batchSize, Nullable<int> startID, Nullable<int> endID)
-        {
-            var pkColumnParameter = pkColumn != null ?
-                new ObjectParameter("PkColumn", pkColumn) :
-                new ObjectParameter("PkColumn", typeof(string));
-    
-            var batchSizeParameter = batchSize.HasValue ?
-                new ObjectParameter("BatchSize", batchSize) :
-                new ObjectParameter("BatchSize", typeof(int));
-    
-            var startIDParameter = startID.HasValue ?
-                new ObjectParameter("StartID", startID) :
-                new ObjectParameter("StartID", typeof(int));
-    
-            var endIDParameter = endID.HasValue ?
-                new ObjectParameter("EndID", endID) :
-                new ObjectParameter("EndID", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_Backfill_BookedNumbers", pkColumnParameter, batchSizeParameter, startIDParameter, endIDParameter);
-        }
-    
-        public virtual int usp_Backfill_CustomerAgeRange(string pkColumn, Nullable<int> batchSize, Nullable<int> startID, Nullable<int> endID)
-        {
-            var pkColumnParameter = pkColumn != null ?
-                new ObjectParameter("PkColumn", pkColumn) :
-                new ObjectParameter("PkColumn", typeof(string));
-    
-            var batchSizeParameter = batchSize.HasValue ?
-                new ObjectParameter("BatchSize", batchSize) :
-                new ObjectParameter("BatchSize", typeof(int));
-    
-            var startIDParameter = startID.HasValue ?
-                new ObjectParameter("StartID", startID) :
-                new ObjectParameter("StartID", typeof(int));
-    
-            var endIDParameter = endID.HasValue ?
-                new ObjectParameter("EndID", endID) :
-                new ObjectParameter("EndID", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_Backfill_CustomerAgeRange", pkColumnParameter, batchSizeParameter, startIDParameter, endIDParameter);
-        }
-    
-        public virtual int usp_Backfill_CustomerEligibililty(string pkColumn, Nullable<int> batchSize, Nullable<int> startID, Nullable<int> endID)
-        {
-            var pkColumnParameter = pkColumn != null ?
-                new ObjectParameter("PkColumn", pkColumn) :
-                new ObjectParameter("PkColumn", typeof(string));
-    
-            var batchSizeParameter = batchSize.HasValue ?
-                new ObjectParameter("BatchSize", batchSize) :
-                new ObjectParameter("BatchSize", typeof(int));
-    
-            var startIDParameter = startID.HasValue ?
-                new ObjectParameter("StartID", startID) :
-                new ObjectParameter("StartID", typeof(int));
-    
-            var endIDParameter = endID.HasValue ?
-                new ObjectParameter("EndID", endID) :
-                new ObjectParameter("EndID", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_Backfill_CustomerEligibililty", pkColumnParameter, batchSizeParameter, startIDParameter, endIDParameter);
-        }
-    
-        public virtual int usp_Backfill_Registration(string pkColumn, Nullable<int> batchSize, Nullable<int> startID, Nullable<int> endID)
-        {
-            var pkColumnParameter = pkColumn != null ?
-                new ObjectParameter("PkColumn", pkColumn) :
-                new ObjectParameter("PkColumn", typeof(string));
-    
-            var batchSizeParameter = batchSize.HasValue ?
-                new ObjectParameter("BatchSize", batchSize) :
-                new ObjectParameter("BatchSize", typeof(int));
-    
-            var startIDParameter = startID.HasValue ?
-                new ObjectParameter("StartID", startID) :
-                new ObjectParameter("StartID", typeof(int));
-    
-            var endIDParameter = endID.HasValue ?
-                new ObjectParameter("EndID", endID) :
-                new ObjectParameter("EndID", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_Backfill_Registration", pkColumnParameter, batchSizeParameter, startIDParameter, endIDParameter);
-        }
-    
-        public virtual int usp_Backfill_RegistrationLoginProvider(string pkColumn, Nullable<int> batchSize, Nullable<int> startID, Nullable<int> endID)
-        {
-            var pkColumnParameter = pkColumn != null ?
-                new ObjectParameter("PkColumn", pkColumn) :
-                new ObjectParameter("PkColumn", typeof(string));
-    
-            var batchSizeParameter = batchSize.HasValue ?
-                new ObjectParameter("BatchSize", batchSize) :
-                new ObjectParameter("BatchSize", typeof(int));
-    
-            var startIDParameter = startID.HasValue ?
-                new ObjectParameter("StartID", startID) :
-                new ObjectParameter("StartID", typeof(int));
-    
-            var endIDParameter = endID.HasValue ?
-                new ObjectParameter("EndID", endID) :
-                new ObjectParameter("EndID", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_Backfill_RegistrationLoginProvider", pkColumnParameter, batchSizeParameter, startIDParameter, endIDParameter);
-        }
-    
-        public virtual int usp_Backfill_RegistrationLoginProviderDetails(string pkColumn, Nullable<int> batchSize, Nullable<int> startID, Nullable<int> endID)
-        {
-            var pkColumnParameter = pkColumn != null ?
-                new ObjectParameter("PkColumn", pkColumn) :
-                new ObjectParameter("PkColumn", typeof(string));
-    
-            var batchSizeParameter = batchSize.HasValue ?
-                new ObjectParameter("BatchSize", batchSize) :
-                new ObjectParameter("BatchSize", typeof(int));
-    
-            var startIDParameter = startID.HasValue ?
-                new ObjectParameter("StartID", startID) :
-                new ObjectParameter("StartID", typeof(int));
-    
-            var endIDParameter = endID.HasValue ?
-                new ObjectParameter("EndID", endID) :
-                new ObjectParameter("EndID", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_Backfill_RegistrationLoginProviderDetails", pkColumnParameter, batchSizeParameter, startIDParameter, endIDParameter);
-        }
+        public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
+        public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
+        public virtual DbSet<AvailableEventsLookUps> AvailableEventsLookUps { get; set; }
+        public virtual DbSet<ExtraPromoCode> ExtraPromoCode { get; set; }
+        public virtual DbSet<PromoCode> PromoCode { get; set; }
+        public virtual DbSet<PromotionalAds_Preprod> PromotionalAds_Preprod { get; set; }
+        public virtual DbSet<DealerAppReservePromo> DealerAppReservePromo { get; set; }
+        public virtual DbSet<AvailableEventParams> AvailableEventParams { get; set; }
+        public virtual DbSet<UsersAppRate> UsersAppRate { get; set; }
+        public virtual DbSet<UsersAppRatingTransactions> UsersAppRatingTransactions { get; set; }
+        public virtual DbSet<OffersDetail_preprod> OffersDetail_preprod { get; set; }
+        public virtual DbSet<PACIRequests> PACIRequests { get; set; }
+        public virtual DbSet<UserIdentity> UserIdentity { get; set; }
+        public virtual DbSet<OTPMonitoredProcess> OTPMonitoredProcess { get; set; }
     }
 }
