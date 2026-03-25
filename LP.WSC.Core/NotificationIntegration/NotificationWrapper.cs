@@ -684,7 +684,7 @@ namespace LP.WSC.Core.NotificationIntegration
             catch (Exception ex)
             {
                 LP.WSC.Core.Logs.Logs.IntegrationError("Notification-PendingBillsOnCivilId", $"Exception: {ex.Message}", ex);
-                return false;
+                throw;
             }
         }
     }

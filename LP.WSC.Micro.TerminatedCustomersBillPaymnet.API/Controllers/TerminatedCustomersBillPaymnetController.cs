@@ -27,7 +27,7 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "civilId", civilId } };
             UnpaidBillsResponse returnParam = new UnpaidBillsResponse();
-            WebAPIResponse faildresponse;
+            WebAPIResponse faildresponse = null;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
@@ -38,7 +38,7 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
                         faildresponse = new WebAPIResponse();
                         faildresponse.ErrorCode = civilIdRequired.Code;
                         faildresponse.ErrorMessage = civilIdRequired.ErrorMessage;
-                        SendResponse(faildresponse, HttpStatusCode.BadRequest);
+                        return ErrorResponse(faildresponse, HttpStatusCode.BadRequest);
                     }
                     if (!TerminatedCustomersBillPaymentOperation.IsValidCivilId(civilId))
                     {
@@ -46,7 +46,7 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
                         faildresponse = new WebAPIResponse();
                         faildresponse.ErrorCode = invalidCivilId.Code;
                         faildresponse.ErrorMessage = invalidCivilId.ErrorMessage;
-                        SendResponse(faildresponse, HttpStatusCode.BadRequest);
+                        return ErrorResponse(faildresponse, HttpStatusCode.BadRequest);
                     }
 
                     using (var operation = new TerminatedCustomersBillPaymentOperation())
@@ -58,52 +58,9 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
                     SendResponse(returnParam, HttpStatusCode.OK);
                     return Ok(returnParam);
                 }
-                catch (FaultException ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    var validationResult = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = validationResult.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                }
-                catch (SessionTimeOutException stoe)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                    var validationResult = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = validationResult.Code;
-                    faildresponse.ErrorMessage = validationResult.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-                }
-                catch (UnAuthorizedException e)
-                {
-                    var validationResult = (new ValidationMsg())[e._ResponseCode].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = validationResult.Code;
-                    faildresponse.ErrorMessage = validationResult.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.BadRequest);
-                }
-                catch (LoginIdExpireException)
-                {
-                    var validationResult = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = validationResult.Code;
-                    faildresponse.ErrorMessage = validationResult.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-                }
-                catch (HttpResponseException)
-                {
-                    throw;
-                }
                 catch (Exception ex)
                 {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    var validationResult = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = validationResult.Code;
-                    faildresponse.ErrorMessage = validationResult.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    HandleException(ex, ref returnParam, ref faildresponse);
                 }
             }
             return InternalServerError();

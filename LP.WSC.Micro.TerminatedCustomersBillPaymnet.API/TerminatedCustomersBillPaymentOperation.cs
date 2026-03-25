@@ -147,6 +147,9 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
                 TtlSeconds = SurveyWrapper.DefaultTtlSeconds
             }).ConfigureAwait(false);
 
+            if (secureLinksResponse.ExceptionThrown)
+                throw new InvalidOperationException(secureLinksResponse.Message ?? "Secure links service request failed.");
+
             if (!secureLinksResponse.Success || string.IsNullOrEmpty(secureLinksResponse.SecureLinkId))
                 return response;
 

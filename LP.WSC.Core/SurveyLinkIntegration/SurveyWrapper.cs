@@ -82,7 +82,7 @@ namespace LP.WSC.Core.SurveyLinkIntegration
 
                 HttpRequestMessage httpRequest = new HttpRequestMessage(HttpMethod.Post, fullUrl);
                 string jsonRequest = JsonConvert.SerializeObject(request);
-                httpRequest.Content = new StringContent(jsonRequest, Encoding.UTF8, "application/json");
+               httpRequest.Content = new StringContent(jsonRequest, Encoding.UTF8, "application/json");
 
                 HttpResponseMessage httpResponse = await client.SendAsync(httpRequest).ConfigureAwait(false);
 
@@ -112,6 +112,7 @@ namespace LP.WSC.Core.SurveyLinkIntegration
             {
                 LP.WSC.Core.Logs.Logs.IntegrationError("Survey-SecureLinks", $"Exception: {ex.Message}", ex);
                 response.Success = false;
+                response.ExceptionThrown = true;
                 response.Message = $"Exception calling secure-links API: {ex.Message}";
             }
             finally

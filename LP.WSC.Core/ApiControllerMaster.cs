@@ -19,21 +19,51 @@ namespace LP.WSC.Core.General
     [CustomFilter]
     public class ApiControllerMaster : ApiController
     {
+        private static HttpResponseMessage CreateErrorHttpResponseMessage<T>(T response, HttpStatusCode statusCode)
+        {
+            var message = new HttpResponseMessage(statusCode)
+            {
+                Content = new StringContent(JsonConvert.SerializeObject(response), Encoding.UTF8, "application/json")
+            };
+
+            if (string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
+                HttpClientContext.Add("ResponseCode", ((WebAPIResponse)Convert.ChangeType(response, typeof(WebAPIResponse))).ErrorCode.ToString());
+
+            return message;
+        }
+
+        /// <summary>
+        /// Non-throwing counterpart to <see cref="SendResponse{T}"/> for error statuses; use with <c>return</c> inside <c>try</c> when <c>catch (Exception)</c> would swallow <see cref="HttpResponseException"/>.
+        /// </summary>
+        protected IHttpActionResult ErrorResponse<T>(T response, HttpStatusCode statusCode)
+        {
+            if (statusCode == HttpStatusCode.OK)
+            {
+                if (string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
+                    HttpClientContext.Add("ResponseCode", "8");
+                return Ok(response);
+            }
+
+            return ResponseMessage(CreateErrorHttpResponseMessage(response, statusCode));
+        }
 
         protected T SendResponse<T>(T response, HttpStatusCode statusCode = HttpStatusCode.OK)
         {
+            //500 and 200 is only handled
+            //if 200 with error code and errrormessage it does send that
+            // can only send error codes if the api status code is 200
             if (statusCode != HttpStatusCode.OK)
             {
-                var badResponse =
-                    new HttpResponseMessage(statusCode)
-                    {
-                        Content = new StringContent(JsonConvert.SerializeObject(response), Encoding.UTF8, "application/json")
-                    };
+                        var badResponse =
+                        new HttpResponseMessage(statusCode)
+                        {
+                            Content = new StringContent(JsonConvert.SerializeObject(response), Encoding.UTF8, "application/json")
+                        };
 
-                if (string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
-                    HttpClientContext.Add("ResponseCode", ((WebAPIResponse)Convert.ChangeType(response, typeof(WebAPIResponse))).ErrorCode.ToString());
+                        if (string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
+                            HttpClientContext.Add("ResponseCode", ((WebAPIResponse)Convert.ChangeType(response, typeof(WebAPIResponse))).ErrorCode.ToString());
 
-                throw new HttpResponseException(badResponse);
+                        throw new HttpResponseException(badResponse);
 
             }
 

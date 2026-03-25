@@ -55,6 +55,9 @@ namespace LP.WSC.Core.SurveyLinkIntegration
         /// Set by wrapper: error or status message when call fails
         [JsonIgnore]
         public string Message { get; set; }
+        /// Set by wrapper: true when the HTTP call failed due to a thrown exception (e.g. timeout, connection refused)
+        [JsonIgnore]
+        public bool ExceptionThrown { get; set; }
     }
 
     /// Metadata in the Retrieve Secure Link API response (GET id/secure-links/{id})
