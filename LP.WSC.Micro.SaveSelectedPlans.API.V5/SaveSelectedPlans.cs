@@ -63,6 +63,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
             bool promoWithSocialCheckResult = false;
             EvaluateCustomerResponse evaluateCustomerResponse = null;
 
+            string brand = (string)HttpClientContext.Get("Virgin-Brand");
+            if (brand != null && brand.ToLower() == "friendi") brand = "friendi";
 
             if (RegID != 0)
             {
@@ -72,7 +74,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
                     return saveSelectedPlanResponse;
                 }
 
-                if (NumberPlansCanBeSelectedFromUser != 0 && (selectedSubscriptionTypeIDs.Split(',').Count() != NumberPlansCanBeSelectedFromUser))
+                if (brand != "friendi" && NumberPlansCanBeSelectedFromUser != 0 && (selectedSubscriptionTypeIDs.Split(',').Count() != NumberPlansCanBeSelectedFromUser))
                 {
                     if (!(Is5G && selectedSubscriptionTypeIDs.Split(',').Count() < NumberPlansCanBeSelectedFromUser))
                     {
