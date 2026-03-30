@@ -32,7 +32,7 @@ namespace LP.WSC.DataAccess
         public int PromoTypeID { get; set; }
         public Nullable<bool> IsMGM { get; set; }
         public Nullable<int> BookedNumberId { get; set; }
-        public bool IsRemovable { get; set; }
+        public Nullable<bool> IsRemovable { get; set; }
         public string Deeplink { get; set; }
         public string Permission { get; set; }
     

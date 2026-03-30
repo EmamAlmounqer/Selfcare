@@ -96,15 +96,15 @@
   <ItemGroup>
     <Reference Include="aspsnippets.facebookapi, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\selfcare\External\DLLs\aspsnippets.facebookapi.dll</HintPath>
+      <HintPath>C:\Dlls\aspsnippets.facebookapi.dll</HintPath>
     </Reference>
     <Reference Include="ASPSnippets.GoogleAPI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\selfcare\External\DLLs\ASPSnippets.GoogleAPI.dll</HintPath>
+      <HintPath>C:\Dlls\ASPSnippets.GoogleAPI.dll</HintPath>
     </Reference>
     <Reference Include="BasicAuthenticationUsingWCF, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\selfcare\External\DLLs\BasicAuthenticationUsingWCF.dll</HintPath>
+      <HintPath>C:\Dlls\BasicAuthenticationUsingWCF.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
@@ -113,10 +113,10 @@
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Facebook">
-      <HintPath>..\..\selfcare\External\DLLs\Facebook.dll</HintPath>
+      <HintPath>C:\Dlls\Facebook.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Core">
-      <HintPath>..\..\selfcare\External\DLLs\Genesyslab.Core.dll</HintPath>
+      <HintPath>C:\Dlls\Genesyslab.Core.dll</HintPath>
     </Reference>
     <Reference Include="Gma.QrCodeNet.Encoding, Version=0.4.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\QrCode.Net.0.4.0.0\lib\net45\Gma.QrCodeNet.Encoding.dll</HintPath>
@@ -126,10 +126,10 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Practices.ServiceLocation">
-      <HintPath>..\..\selfcare\External\DLLs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+      <HintPath>C:\Dlls\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.ServiceModel.Web">
-      <HintPath>..\..\selfcare\External\DLLs\Microsoft.ServiceModel.Web.dll</HintPath>
+      <HintPath>C:\Dlls\Microsoft.ServiceModel.Web.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
@@ -142,7 +142,7 @@
       <HintPath>..\packages\RestSharp.106.6.10\lib\net452\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core">
-      <HintPath>..\..\selfcare\External\DLLs\Swashbuckle.Core.dll</HintPath>
+      <HintPath>C:\Dlls\Swashbuckle.Core.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Activities" />
@@ -152,7 +152,7 @@
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.IdentityModel.Tokens.Jwt">
-      <HintPath>..\..\selfcare\External\DLLs\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+      <HintPath>C:\Dlls\System.IdentityModel.Tokens.Jwt.dll</HintPath>
     </Reference>
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Net.Http.Formatting, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -172,10 +172,10 @@
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web.Http, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\selfcare\External\DLLs\System.Web.Http.dll</HintPath>
+      <HintPath>C:\Dlls\System.Web.Http.dll</HintPath>
     </Reference>
     <Reference Include="System.Web.Http.WebHost">
-      <HintPath>..\..\selfcare\External\DLLs\System.Web.Http.WebHost.dll</HintPath>
+      <HintPath>C:\Dlls\System.Web.Http.WebHost.dll</HintPath>
     </Reference>
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />

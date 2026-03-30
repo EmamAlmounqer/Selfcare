@@ -100,7 +100,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework">
-      <HintPath>..\..\..\..\Desktop\Dlls\Dlls\EntityFramework.dll</HintPath>
+      <HintPath>C:\Dlls\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -116,6 +116,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AbsherCategory.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="AbsherDetails.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -182,7 +185,13 @@
     <Compile Include="AvailableEventsLookUps.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="AvailableEventsLookUps_Preprod.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="BlockingInfo.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BookedNumbersRawEvent.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Booked_Numbers.cs">
@@ -260,10 +269,16 @@
     <Compile Include="ClosingReasons.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CNCounterOfRetry.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="connected.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ConnectedUsers.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ContactNumberValidation.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ContentManagementModel.Context.cs">
@@ -332,6 +347,9 @@
     <Compile Include="CustomerAgeRange.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CustomerAgeRangeRawEvent.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="CustomerContactInfo.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -341,10 +359,16 @@
     <Compile Include="CustomerEligibililty.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CustomerEligibililtyRawEvent.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="CustomerFlowStatusFlags.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CustomerIdUpdate.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CustomerMigrationDetails.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CustomerPreferencesLogs.cs">
@@ -396,6 +420,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="DeliveryLookUPs.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DeliveryMethods.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="DeliveryRequest.cs">
@@ -450,6 +477,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="FulfillmentPreRequisites.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Genders.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="GetAdjustmentDetails_Result.cs">
@@ -587,6 +617,9 @@
     <Compile Include="LostSIMsLogs.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="MaritalStatuses.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="MessagesTemplates.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -659,10 +692,16 @@
     <Compile Include="OffersDetail_preprod.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="OnboardingCustomerAddress.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="OneTimeRechargeByCardLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="OperationType.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OTP.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="OTPMonitoredProcess.cs">
@@ -710,6 +749,12 @@
     <Compile Include="PaymentTypes.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="PlanBannersConfiguration.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PlanFiltersConfiguration.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="PlanTransactionHistory.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -728,10 +773,10 @@
     <Compile Include="Preference.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="Prepaid20150409.cs">
+    <Compile Include="ProAdsParams.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="ProAdsParams.cs">
+    <Compile Include="ProAdsParams_Preprod.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ProcessFulfuilments.cs">
@@ -822,6 +867,15 @@
     <Compile Include="RegistrationLoginProviderDetails.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="RegistrationLoginProviderDetailsRawEvent.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RegistrationLoginProviderRawEvent.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RegistrationRawEvent.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="RegistrationStatus.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -829,9 +883,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="RegLogDetails.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="reg_bkp_today.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ReportCoverage.cs">
@@ -876,6 +927,9 @@
     <Compile Include="ServicePayment.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ServicePaymentRetryDetails.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Services.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -893,6 +947,12 @@
     </Compile>
     <Compile Include="simbox.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SIMDeliveryOption.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SIMDeliveryOptionMapping.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="SimReplacement.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -927,9 +987,6 @@
     <Compile Include="SystemLanguage.cs">
       <DependentUpon>ContentManagementModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="Temp_ActiveSIMCAS_BL.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="Threshold.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -940,6 +997,12 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="TransactionStatus.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TygoConfigurations.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TygoOrders.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="UniqueNumber.cs">
@@ -982,9 +1045,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="VanityLevelPromotions.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="VanityLevelPromotions_bkp_11_7.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="VanityLevels.cs">
@@ -1034,16 +1094,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="WSCModel.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>WSCModel.edmx</DependentUpon>
-    </Compile>
-    <Compile Include="WSCModel1.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="WSCModel1.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>WSCModel.edmx</DependentUpon>
@@ -1111,10 +1161,6 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>_DWHStagingData.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <EntityDeploy Include="WSCModel.edmx">
-      <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>WSCModel1.Designer.cs</LastGenOutput>
-    </EntityDeploy>
     <EntityDeploy Include="Payment.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>Payment.Designer.cs</LastGenOutput>
@@ -1122,6 +1168,10 @@
     <None Include="Payment.edmx.diagram">
       <DependentUpon>Payment.edmx</DependentUpon>
     </None>
+    <EntityDeploy Include="WSCModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>WSCModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
     <None Include="WSCModel.edmx.diagram">
       <DependentUpon>WSCModel.edmx</DependentUpon>
     </None>
@@ -1175,7 +1225,7 @@
     <Content Include="WSCModel.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>WSCModel.edmx</DependentUpon>
-      <LastGenOutput>WSCModel1.cs</LastGenOutput>
+      <LastGenOutput>WSCModel.cs</LastGenOutput>
     </Content>
     <Content Include="_DBChangesScripts\data.sql" />
     <Content Include="_DBChangesScripts\schema.sql" />

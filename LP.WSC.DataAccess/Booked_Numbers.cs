@@ -24,9 +24,10 @@ namespace LP.WSC.DataAccess
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.LostSIMsLogs = new HashSet<LostSIMsLogs>();
             this.MNPStaging = new HashSet<MNPStaging>();
+            this.PromoCode1 = new HashSet<PromoCode>();
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.Threshold = new HashSet<Threshold>();
-            this.PromoCode1 = new HashSet<PromoCode>();
+            this.TygoOrders = new HashSet<TygoOrders>();
         }
     
         public int ID { get; set; }
@@ -83,12 +84,16 @@ namespace LP.WSC.DataAccess
         public string Avatar { get; set; }
         public bool IsMainPlanShare { get; set; }
         public Nullable<int> MNPDetailsID { get; set; }
+        public Nullable<int> RetryActivationCount { get; set; }
+        public Nullable<bool> IsTygoReg { get; set; }
+        public string LANG { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }
         public virtual Booked_Numbers Booked_Numbers1 { get; set; }
         public virtual Booked_Numbers Booked_Numbers2 { get; set; }
         public virtual MNP_Details MNP_Details { get; set; }
+        public virtual PromoCode PromoCode { get; set; }
         public virtual Registration Registration { get; set; }
         public virtual ServicePayment ServicePayment { get; set; }
         public virtual SimReplacement SimReplacement { get; set; }
@@ -106,12 +111,12 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MNPStaging> MNPStaging { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<PromoCode> PromoCode1 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ShipmentDetails> ShipmentDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Threshold> Threshold { get; set; }
-        public virtual PromoCode PromoCode { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<PromoCode> PromoCode1 { get; set; }
-        public virtual Province Province1 { get; set; }
+        public virtual ICollection<TygoOrders> TygoOrders { get; set; }
     }
 }

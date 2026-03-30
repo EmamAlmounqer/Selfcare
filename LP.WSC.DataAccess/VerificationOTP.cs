@@ -21,5 +21,10 @@ namespace LP.WSC.DataAccess
         public Nullable<System.DateTime> ExpiryDate { get; set; }
         public Nullable<int> Status { get; set; }
         public Nullable<System.DateTime> UpdateTime { get; set; }
+        public Nullable<int> RetryCount { get; set; }
+        public Nullable<System.DateTime> LastRetryDatetime { get; set; }
+        public string Email { get; set; }
+        public Nullable<int> ValidationRetryCount { get; set; }
+        public Nullable<System.DateTime> LastValidationRetryDatetime { get; set; }
     }
 }

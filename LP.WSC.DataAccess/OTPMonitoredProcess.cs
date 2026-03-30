@@ -16,5 +16,6 @@ namespace LP.WSC.DataAccess
     {
         public int ID { get; set; }
         public string ProcessDescription { get; set; }
+        public bool ValidateSubscription { get; set; }
     }
 }
