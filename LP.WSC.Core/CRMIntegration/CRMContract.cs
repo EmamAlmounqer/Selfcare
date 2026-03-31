@@ -1093,7 +1093,8 @@ namespace LP.WSC.Core.CRMIntegration
    
     public class CRMPendingInvoiceResponse
     {
-       
+        public string CustomerName { get; set; }
+
         public string MSISDN { get; set; }
 
        
@@ -1108,7 +1109,7 @@ namespace LP.WSC.Core.CRMIntegration
        
         public string SuspensionDate { get; set; }
 
-       
+        /// <summary>CRM sends <c>recieptNumber</c> (typo). Mapped to <see cref="ReceiptNumber"/> for use as <c>receiptNumber</c> in API responses.</summary>
         [JsonProperty("recieptNumber")]
         public string ReceiptNumber { get; set; }
 

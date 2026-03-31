@@ -65,9 +65,19 @@ namespace LP.WSC.Core.SurveyLinkIntegration
     [DataContract]
     public class RetrieveSecureLinkMetadata
     {
+        [JsonProperty("customerName")]
+        public string CustomerName { get; set; }
+
+        [JsonProperty("civilId")]
         public string CivilId { get; set; }
+
+        [JsonProperty("totalAmount")]
         public decimal TotalAmount { get; set; }
+
+        [JsonProperty("billsCount")]
         public int BillsCount { get; set; }
+
+        [JsonProperty("purpose")]
         public string Purpose { get; set; }
     }
 
@@ -76,9 +86,16 @@ namespace LP.WSC.Core.SurveyLinkIntegration
     [DataContract]
     public class RetrieveSecureLinkResponse
     {
+        [JsonProperty("secureLinkId")]
         public string SecureLinkId { get; set; }
+
+        [JsonProperty("linkType")]
         public string LinkType { get; set; }
+
+        [JsonProperty("metadata")]
         public RetrieveSecureLinkMetadata Metadata { get; set; }
+
+        [JsonProperty("expiresAt")]
         public string ExpiresAt { get; set; }
     }
 

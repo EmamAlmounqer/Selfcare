@@ -67,26 +67,47 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
         }
 
         /// <summary>
-        /// Get bills associated with a secure link ID.
+        /// Get bills associated with a secure link ID: resolve link (metadata), then load unpaid bills from CRM.
         /// </summary>
-        [Route("secure-links")]
+        [Route("secure-links/{secureLinkId}")]
         [HttpGet]
-        public IHttpActionResult GetSecureLinkBills([FromUri] string secureLinkId)
+        public async Task<IHttpActionResult> GetSecureLinkBills(string secureLinkId)
         {
-            try
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "secureLinkId", secureLinkId } };
+            SecureLinkBillsListResponse returnParam = new SecureLinkBillsListResponse();
+            WebAPIResponse faildresponse = null;
+            using (Audit audit = new Audit(param, () => returnParam))
             {
-                var items = new List<SecureLinkBillItem>
+                try
                 {
-                    new SecureLinkBillItem { Msisdn = "9322", Amount = 500m, Status = "terminated", ReceiptNumber = "adfs34" },
-                    new SecureLinkBillItem { Msisdn = "9323", Amount = 250m, Status = "terminated", ReceiptNumber = "adfs35" }
-                };
-                return Ok(items);
+                    using (var operation = new TerminatedCustomersBillPaymentOperation())
+                    {
+                        var outcome = await operation.GetSecureLinkBillsAsync(secureLinkId);
+                        if (!outcome.Success)
+                        {
+                            var validationResult = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            faildresponse = new WebAPIResponse();
+                            faildresponse.ErrorCode = validationResult.Code;
+                            faildresponse.ErrorMessage = outcome.ErrorMessage ?? validationResult.ErrorMessage;
+                            return ErrorResponse(faildresponse, HttpStatusCode.BadRequest);
+                        }
+
+                        returnParam = outcome.Data;
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "GetSecureLinkBills");
+                    }
+
+                    SendResponse(returnParam, HttpStatusCode.OK);
+                    return Ok(returnParam.Bills ?? new List<SecureLinkBillPaymentItem>());
+                }
+                
+                catch (Exception ex)
+                {
+                    HandleException(ex, ref returnParam, ref faildresponse);
+                }
             }
-            catch (Exception ex)
-            {
-                LP.WSC.Core.Logs.Logs.Error(ex, null);
-                return InternalServerError();
-            }
+            return InternalServerError();
         }
 
         /// <summary>

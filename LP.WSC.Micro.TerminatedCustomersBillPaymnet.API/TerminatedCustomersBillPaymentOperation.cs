@@ -5,6 +5,7 @@ using LP.WSC.Core.SurveyLinkIntegration;
 using LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Globalization;
 using System.Linq;
 using System.Net;
@@ -160,6 +161,118 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             response.Success = true;
             response.HasUnpaidBills = checkResult.HasUnpaidBills;
             return response;
+        }
+
+        /// <summary>
+        /// Resolves secure link metadata via SurveyWrapper, then loads unpaid bills from CRM for <c>metadata.civilId</c>.
+        /// </summary>
+        public async Task<SecureLinkBillsGetResult> GetSecureLinkBillsAsync(string secureLinkId)
+        {
+            if (string.IsNullOrWhiteSpace(secureLinkId))
+            {
+                return new SecureLinkBillsGetResult
+                {
+                    Success = false,
+                    HttpStatusCode = (int)HttpStatusCode.BadRequest,
+                    ErrorMessage = "Secure link ID is required"
+                };
+            }
+
+            var retrieve = await SurveyWrapper.RetrieveSecureLink(secureLinkId.Trim()).ConfigureAwait(false);
+            if (!retrieve.Success)
+            {
+                int status = retrieve.HttpStatusCode != 0
+                    ? retrieve.HttpStatusCode
+                    : (int)HttpStatusCode.BadGateway;
+                return new SecureLinkBillsGetResult
+                {
+                    Success = false,
+                    HttpStatusCode = status,
+                    ErrorMessage = retrieve.Message ?? "Secure link could not be resolved",
+                    ErrorCode = retrieve.ErrorCode
+                };
+            }
+
+            var civilId = retrieve.Data?.Metadata?.CivilId;
+            if (string.IsNullOrWhiteSpace(civilId))
+            {
+                return new SecureLinkBillsGetResult
+                {
+                    Success = false,
+                    HttpStatusCode = (int)HttpStatusCode.BadGateway,
+                    ErrorMessage = "Secure link metadata did not include a civil ID"
+                };
+            }
+
+            civilId = civilId.Trim();
+
+            decimal nonTerminatedMaxSar = decimal.Parse(ConfigurationManager.AppSettings["SecureLinkBillNonTerminatedMaxAmountSar"], CultureInfo.InvariantCulture);
+
+            decimal minPercentOfDue = decimal.Parse( ConfigurationManager.AppSettings["SecureLinkBillMinPercentOfDue"], CultureInfo.InvariantCulture);
+
+
+            var invoices = await CRMWrapper.GetUnpaidInvoiceAsync(civilId).ConfigureAwait(false) ?? new List<CRMPendingInvoiceResponse>();
+
+            var paymentItems = invoices
+                .Select(inv => MapToSecureLinkPaymentItem(inv, minPercentOfDue, nonTerminatedMaxSar))
+                .ToList();
+
+            var data = new SecureLinkBillsListResponse
+            {
+                Bills = paymentItems
+            };
+            data.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            return new SecureLinkBillsGetResult
+            {
+                Success = true,
+                HttpStatusCode = (int)HttpStatusCode.OK,
+                Data = data
+            };
+        }
+
+        private static SecureLinkBillPaymentItem MapToSecureLinkPaymentItem(
+            CRMPendingInvoiceResponse invoice,
+            decimal minPercentOfDue,
+            decimal nonTerminatedMaxAmountSar)
+        {
+            decimal due = RoundMoney(invoice.Amount);
+            string status = invoice.Status ?? string.Empty;
+            decimal minAmount = RoundMoney(due * minPercentOfDue);
+            decimal maxAmount;
+            if (IsTerminatedOrSuspendedByAdministrator(status))
+                maxAmount = due;
+            else
+                maxAmount = RoundMoney(Math.Min(due, nonTerminatedMaxAmountSar));
+
+            return new SecureLinkBillPaymentItem
+            {
+                Msisdn = invoice.MSISDN,
+                Amount = due,
+                Status = status,
+                ReceiptNumber = invoice.ReceiptNumber,
+                MinAmount = minAmount,
+                MaxAmount = maxAmount,
+                DueDate = invoice.DueDate,
+                SuspensionDate = invoice.SuspensionDate
+            };
+        }
+
+        private static bool IsTerminatedOrSuspendedByAdministrator(string status)
+        {
+            if (string.IsNullOrWhiteSpace(status))
+                return false;
+            string t = status.Trim();
+            if (string.Equals(t, "terminated", StringComparison.OrdinalIgnoreCase))
+                return true;
+            if (string.Equals(t, "Suspended by administrator", StringComparison.OrdinalIgnoreCase))
+                return true;
+            return false;
+        }
+
+        private static decimal RoundMoney(decimal value)
+        {
+            return decimal.Round(value, 2, MidpointRounding.AwayFromZero);
         }
 
         public static DateTime? ParseInvoiceBillDate(string invoice)

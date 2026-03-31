@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core;
+using LP.WSC.Core;
 using LP.WSC.Core.General;
 using System;
 using System.Collections.Generic;
@@ -102,9 +102,12 @@ namespace LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet
         public string PaymentDate { get; set; }
     }
 
+    /// <summary>
+    /// One line returned by GET secure-links/{id}: bill due, status, receipt, pay range (min/max), and CRM due/suspension dates.
+    /// </summary>
     [Serializable]
     [DataContract]
-    public class SecureLinkBillItem
+    public class SecureLinkBillPaymentItem
     {
         [DataMember(Name = "msisdn")]
         public string Msisdn { get; set; }
@@ -117,6 +120,42 @@ namespace LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet
 
         [DataMember(Name = "receiptNumber")]
         public string ReceiptNumber { get; set; }
+
+        [DataMember(Name = "minAmount")]
+        public decimal MinAmount { get; set; }
+
+        [DataMember(Name = "maxAmount")]
+        public decimal MaxAmount { get; set; }
+
+        [DataMember(Name = "dueDate")]
+        public string DueDate { get; set; }
+
+        [DataMember(Name = "suspensionDate")]
+        public string SuspensionDate { get; set; }
+    }
+
+    /// <summary>
+    /// Wrapper for audit/logging (inherits <see cref="ReturnResponse"/>). HTTP body is only <see cref="Bills"/> JSON array.
+    /// </summary>
+    [Serializable]
+    [DataContract]
+    public class SecureLinkBillsListResponse : ReturnResponse
+    {
+        [DataMember(Name = "bills")]
+        public List<SecureLinkBillPaymentItem> Bills { get; set; }
+    }
+
+    /// <summary>
+    /// Outcome of resolving a secure link and loading CRM unpaid bills (for controller mapping).
+    /// </summary>
+    [Serializable]
+    public class SecureLinkBillsGetResult
+    {
+        public bool Success { get; set; }
+        public SecureLinkBillsListResponse Data { get; set; }
+        public int HttpStatusCode { get; set; }
+        public string ErrorMessage { get; set; }
+        public string ErrorCode { get; set; }
     }
 
     [Serializable]

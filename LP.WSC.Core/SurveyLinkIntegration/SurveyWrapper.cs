@@ -173,7 +173,8 @@ namespace LP.WSC.Core.SurveyLinkIntegration
             try
             {
                 Uri baseUri = new Uri(_baseAddress);
-                string fullUrl = baseUri + SecureLinksRetrievePath;
+                //string fullUrl = baseUri + SecureLinksRetrievePath;
+                string fullUrl = $"{baseUri}{SecureLinksRetrievePath}/{secureLinkId}";
 
                 client.DefaultRequestHeaders.Accept.Clear();
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
