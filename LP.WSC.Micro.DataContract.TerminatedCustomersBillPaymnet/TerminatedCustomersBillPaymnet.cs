@@ -103,7 +103,7 @@ namespace LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet
     }
 
     /// <summary>
-    /// One line returned by GET secure-links/{id}: bill due, status, receipt, pay range (min/max), and CRM due/suspension dates.
+    /// One line returned by GET secure-links/{id}: bill amount, status, receipt, pay range (min/max), and status date (former due date from CRM).
     /// </summary>
     [Serializable]
     [DataContract]
@@ -127,11 +127,8 @@ namespace LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet
         [DataMember(Name = "maxAmount")]
         public decimal MaxAmount { get; set; }
 
-        [DataMember(Name = "dueDate")]
-        public string DueDate { get; set; }
-
-        [DataMember(Name = "suspensionDate")]
-        public string SuspensionDate { get; set; }
+        [DataMember(Name = "statusDate")]
+        public string StatusDate { get; set; }
     }
 
     /// <summary>

@@ -211,7 +211,9 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             decimal minPercentOfDue = decimal.Parse( ConfigurationManager.AppSettings["SecureLinkBillMinPercentOfDue"], CultureInfo.InvariantCulture);
 
 
-            var invoices = await CRMWrapper.GetUnpaidInvoiceAsync(civilId).ConfigureAwait(false) ?? new List<CRMPendingInvoiceResponse>();
+            var invoices = (await CRMWrapper.GetUnpaidInvoiceAsync(civilId).ConfigureAwait(false) ?? new List<CRMPendingInvoiceResponse>())
+                .Where(inv => RoundMoney(inv.Amount) > 0)
+                .ToList();
 
             var paymentItems = invoices
                 .Select(inv => MapToSecureLinkPaymentItem(inv, minPercentOfDue, nonTerminatedMaxSar))
@@ -253,8 +255,7 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
                 ReceiptNumber = invoice.ReceiptNumber,
                 MinAmount = minAmount,
                 MaxAmount = maxAmount,
-                DueDate = invoice.DueDate,
-                SuspensionDate = invoice.SuspensionDate
+                StatusDate = invoice.DueDate
             };
         }
 
