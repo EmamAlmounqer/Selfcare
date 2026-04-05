@@ -5816,6 +5816,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         LineValidity = 37,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        KIDZONET = 38,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

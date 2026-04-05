@@ -19,5 +19,6 @@ namespace StoreFront.DataAccess
         public int BundleId { get; set; }
         public string PlanCode { get; set; }
         public string PackTag { get; set; }
+        public string SmartTags { get; set; }
     }
 }

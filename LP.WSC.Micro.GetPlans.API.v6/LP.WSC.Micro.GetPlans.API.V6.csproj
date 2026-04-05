@@ -214,7 +214,7 @@
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
-      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
       <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.GetPlans\LP.WSC.Micro.DataContract.GetPlans.csproj">

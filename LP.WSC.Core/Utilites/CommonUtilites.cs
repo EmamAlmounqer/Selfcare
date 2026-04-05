@@ -4846,7 +4846,8 @@ namespace LP.WSC.Core.Utilites
         BluTV = 28,
         VOICE_FLEXI=29,
         STC = 35,
-
+        Line_Validity=37,
+        Kidzonet=38
     }
 
     [Serializable]

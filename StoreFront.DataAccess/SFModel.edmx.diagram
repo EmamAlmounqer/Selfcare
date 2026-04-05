@@ -5,7 +5,6 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="a561993deef443d1a19caf6befaa3862" Name="Diagram1" ZoomLevel="74">
-        <EntityTypeShape EntityType="SFModel.BannerDetails" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.Banners" Width="1.5" PointX="0.75" PointY="1.75" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.Brands" Width="1.5" PointX="0.75" PointY="23.625" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.BrowsePlans" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
@@ -27,7 +26,6 @@
         <EntityTypeShape EntityType="SFModel.MainCategories" Width="1.5" PointX="3" PointY="36.25" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.MainCategoryVisibilityByType" Width="1.5" PointX="5.25" PointY="37" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.OffersForCards" Width="1.5" PointX="9.75" PointY="33.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="SFModel.PopularPlans" Width="1.5" PointX="5.75" PointY="3.75" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.PopularPlansDetails" Width="1.5" PointX="4.75" PointY="6.75" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.ShapeTypeAssociation" Width="1.5" PointX="5.25" PointY="28.375" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.SubCategories" Width="1.5" PointX="8" PointY="18" IsExpanded="true" />
@@ -38,7 +36,6 @@
         <EntityTypeShape EntityType="SFModel.VisibilityTypesForCards" Width="1.5" PointX="8.25" PointY="15.375" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.CardVisibilityByType" Width="1.5" PointX="10.5" PointY="27.125" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.VanityDetails" Width="1.5" PointX="7.75" PointY="3.75" IsExpanded="true" />
-        <AssociationConnector Association="SFModel.FK__BannerDetail__BannerId" ManuallyRouted="false" />
         <AssociationConnector Association="SFModel.FK__Cards__BrandId__267ABA7A" ManuallyRouted="false" />
         <AssociationConnector Association="SFModel.FK__CardShape__Brand__22AA2996" ManuallyRouted="false" />
         <AssociationConnector Association="SFModel.FK__CardTypes__Brand__25869641" ManuallyRouted="false" />
@@ -73,6 +70,9 @@
         <AssociationConnector Association="SFModel.FK_MainCategoryVisibilityByType_Types" ManuallyRouted="false" />
         <AssociationConnector Association="SFModel.FK__SubCatego__SubCa__1B0907CE" ManuallyRouted="false" />
         <AssociationConnector Association="SFModel.FK_CardVisibilityByType_Types" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="SFModel.PopularPlans" Width="1.5" PointX="7.375" PointY="6.75" />
+        <EntityTypeShape EntityType="SFModel.BannerDetails" Width="1.5" PointX="3" PointY="0.75" />
+        <AssociationConnector Association="SFModel.FK__BannerDetail__BannerId" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

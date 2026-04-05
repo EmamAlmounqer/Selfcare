@@ -845,7 +845,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             MVIVAnavigationId5 = mVIVAblueStrips.MVIVAnavigationId5,
                             MVIVAofferEndDate = mVIVAblueStrips.MVIVAofferEndDate,
                             MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate,
-                            FeatureAttributes = LP.WSC.Core.General.TransformFeatures.TransformFeatureAttributes(service.PlanPrice.FeatureAttributes)
+                            FeatureAttributes = LP.WSC.Core.General.TransformFeatures.ParseFeatureAttribute(service.PlanPrice.FeatureAttributes)
                         });
                     }
 

@@ -9,44 +9,44 @@ namespace LP.WSC.Core.General
 {
     public static class TransformFeatures
     {
-        private static string _excludedKeys = string.Empty;
-
-        static TransformFeatures()
+        public class FeatureAttribute
         {
-            _excludedKeys = ConfigurationManager.AppSettings["ExcludedFeatures"]?? string.Empty;
+            public string Type { get; set; }
+            public List<FeatureValue> List { get; set; }
         }
 
-        public static Dictionary<string, object> TransformFeatureAttributes(Dictionary<string, string> attributes)
+        public class FeatureValue
         {
-            if (attributes == null || attributes.Count() == 0) return null;
-            var result = new Dictionary<string, object>();
+            public string Value { get; set; }
+        }
 
-            foreach (var attr in attributes)
+        public static List<FeatureAttribute> ParseFeatureAttribute(Dictionary<string, string> featureDict)
+        {
+            if (featureDict == null || !featureDict.Any()) return null;
+
+            var result = new List<FeatureAttribute>();
+
+            foreach (var kvp in featureDict)
             {
-                var formattedKey = attr.Key;
+                var type = kvp.Key;
+                var valuesCsv = kvp.Value;
 
-                // If the key should remain as is
-                if (_excludedKeys.Contains(formattedKey))
-                {
-                    result[formattedKey] = attr.Value;
+                if (string.IsNullOrEmpty(valuesCsv))
                     continue;
-                }
 
-                // Split comma-separated values and convert to CodeItem
-                var values = attr.Value?
-                    .Split(',', (char)StringSplitOptions.RemoveEmptyEntries)
-                    .Select(v => new CodeItem { Code = v.Trim() })
-                    .ToList() ?? new List<CodeItem>();
+                var values = valuesCsv
+                    .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                    .Select(v => new FeatureValue { Value = v.Trim() })
+                    .ToList();
 
-                result[formattedKey] = values;
+                result.Add(new FeatureAttribute
+                {
+                    Type = type,
+                    List = values
+                });
             }
 
             return result;
-        }
-
-        public class CodeItem
-        {
-            public string Code { get; set; }
         }
     }
 }

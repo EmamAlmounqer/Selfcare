@@ -14,7 +14,7 @@
     <RootNamespace>LP.WSC.Micro.GetPreDefinedBundle.V6.API</RootNamespace>
     <AssemblyName>LP.WSC.Micro.GetPreDefinedBundle.V6.API</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <Use64BitIISExpress />
     <IISExpressSSLPort>44311</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication />
@@ -54,7 +54,7 @@
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Web.Infrastructure">
-      <HintPath>C:\Dlls\Dlls\Microsoft.Web.Infrastructure.dll</HintPath>
+      <HintPath>C:\Dlls\store\Microsoft.Web.Infrastructure.dll</HintPath>
     </Reference>
     <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75">
       <HintPath>C:\Dlls\RestSharp.dll</HintPath>
@@ -81,10 +81,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Dlls\System.Web.Http.WebHost.dll</HintPath>
     </Reference>
-    <Reference Include="System.Web.Mvc, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Dlls\Dlls\System.Web.Mvc.dll</HintPath>
-    </Reference>
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Web" />
@@ -108,78 +104,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.AddResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.booleanResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.DeleteMainCategoriesResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.DeleteSubCategoryResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.EligibleProductCodesResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetAttachedListByIdResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetBannersResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetBrowsePlansResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetCardShapesResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetCardsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetChangePlanCardsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetChannelConfigurationsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetChannelsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetLastMainIdResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetMainCategoriesResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetPopularPlansResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetPostpaidPlanCardsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetPrepaidPlanCardsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetSubCategoriesResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetSubCategoryByIdResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetVanityDetailsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetWebHomePageCardsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.LookupsReponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.StoreFrontTreeResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <None Include="Connected Services\StoreFrontService\StoreFront.disco" />
     <None Include="Connected Services\StoreFrontService\configuration91.svcinfo" />
     <None Include="Connected Services\StoreFrontService\configuration.svcinfo" />
@@ -286,9 +210,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>65205</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.GetPreDefinedBundle.V6.API</IISUrl>
-          <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
-          <IISAppRootUrl>http://localhost/LP.WSC.Micro.GetPreDefinedBundle.V6.API</IISAppRootUrl>
+          <IISUrl>http://localhost:65306/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

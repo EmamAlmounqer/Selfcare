@@ -116,7 +116,7 @@ namespace LP.Storefront.Core
                     DeletionDate = x.DeletionDate.Value,
                     DeeplLink = x.DeepLink,
                     DisplayInChangePlan = x.DisplayInChangePlan,
-                    DisplayOnlyToNonLoggedInUsers = x.DisplayForNONLoggedInUsers ?? false
+                    DisplayOnlyToNonLoggedInUsers = x.DisplayForNONLoggedInUsers
                 }).ToList();
 
                 response.List.ForEach(x => x.NameKey = string.Format(_mainNameKey, x.Id));
@@ -2389,6 +2389,7 @@ namespace LP.Storefront.Core
                         BundleId = x.BundleId,
                         PlanCode = x.PlanCode,
                         PackTag = x.PackTag,
+                        SmartTags = x.SmartTags,
                         Plans = db.PopularPlansDetails
                           .Where(p => p.BundleId == x.BundleId)
                           .Select(p => new PopularPlansDetailsDTO

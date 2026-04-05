@@ -1,11 +1,13 @@
+﻿using LP.WSC.Core.General;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Serialization;
 using System.ServiceModel;
 using System.Text;
 using System.Threading.Tasks;
-using System.Runtime.Serialization;
-using LP.WSC.Core.General;
+using static LP.WSC.Core.General.TransformFeatures;
 
 namespace LP.WSC.Micro.DataContract.GetPlans
 {
@@ -52,6 +54,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public List<string> Countries { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public List<FeatureAttribute> FeatureAttributes { get; set; }
         [DataMember]
         public string TimeSegment { get; set; }
         public SubscribedPlan()
@@ -136,7 +141,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<string> Countries { get; set; }
         [DataMember]
         public bool IsCVMPromotion { get; set; }
-        
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public List<FeatureAttribute> FeatureAttributes { get; set; }
+
     }      
 
     [Serializable]
@@ -290,6 +298,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string FetchTime { get; set; }
         [DataMember]
         public string PackName { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public List<FeatureAttribute> FeatureAttributes { get; set; }
         [DataMember]
         public string PromotionCode { get; set; }
         [DataMember]
@@ -967,6 +978,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal PlanPrice { get; set; }
         [DataMember]
         public decimal DiscountedPrice { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public List<FeatureAttribute> FeatureAttributes { get; set; }
     }
 
 

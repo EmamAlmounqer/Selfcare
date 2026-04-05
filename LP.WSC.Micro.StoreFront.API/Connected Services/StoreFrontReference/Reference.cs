@@ -5194,6 +5194,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ProductCodeField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SmartTagsField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -5278,6 +5281,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((object.ReferenceEquals(this.ProductCodeField, value) != true)) {
                     this.ProductCodeField = value;
                     this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string SmartTags {
+            get {
+                return this.SmartTagsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SmartTagsField, value) != true)) {
+                    this.SmartTagsField = value;
+                    this.RaisePropertyChanged("SmartTags");
                 }
             }
         }

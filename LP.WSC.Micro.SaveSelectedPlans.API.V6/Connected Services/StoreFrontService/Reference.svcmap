@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="92667156-8791-4169-b156-4bde98034e06" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.4.25.39/StoreFront.Core/StoreFront.svc?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="StoreFront.xsd" MetadataType="Schema" ID="48496c85-0d25-462a-acb8-c7be65700d8a" SourceId="1" SourceUrl="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd3" />
+    <MetadataFile FileName="StoreFront1.xsd" MetadataType="Schema" ID="339f3c39-24f4-4975-9773-a7dc379df3b2" SourceId="1" SourceUrl="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd4" />
+    <MetadataFile FileName="StoreFront2.xsd" MetadataType="Schema" ID="26fa3e2a-ebbe-485b-91c8-5f8cedb035a4" SourceId="1" SourceUrl="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd1" />
+    <MetadataFile FileName="StoreFront3.xsd" MetadataType="Schema" ID="db9a92d6-d463-4f50-bf93-db5b50c29a6e" SourceId="1" SourceUrl="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd0" />
+    <MetadataFile FileName="StoreFrontServices.wsdl" MetadataType="Wsdl" ID="dd496cbe-69ff-4ed7-8eca-c08f475a7b2e" SourceId="1" SourceUrl="http://10.4.25.39/StoreFront.Core/StoreFront.svc?wsdl" />
+    <MetadataFile FileName="StoreFront4.xsd" MetadataType="Schema" ID="a289b770-143d-470f-a7b2-34f71e294eba" SourceId="1" SourceUrl="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

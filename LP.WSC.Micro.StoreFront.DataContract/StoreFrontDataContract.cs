@@ -8,6 +8,7 @@ using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 using static LP.WSC.Core.General.TransformFeatures;
+using static LP.WSC.Core.General.TransformToGenericItems;
 
 namespace LP.WSC.Micro.StoreFront.DataContract
 {
@@ -99,7 +100,7 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public decimal OriginalPriceVATIncl { get; set; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]
-        public Dictionary<string,object> FeatureAttributes { get; set; }
+        public List<FeatureAttribute> FeatureAttributes { get; set; }
 
     }
 
@@ -914,10 +915,13 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public int ProductCode { set; get; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]
-        public Dictionary<string, object> FeatureAttributes { get; set; }
+        public List<FeatureAttribute> FeatureAttributes { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public List<Item> SmartTags { get; set; }
 
     }
-
+   
     #region Enums
     public enum Brands
     {

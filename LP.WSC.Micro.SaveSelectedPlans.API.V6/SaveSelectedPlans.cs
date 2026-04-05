@@ -6,6 +6,7 @@ using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.NBO.ReserveNumbers;
 using LP.WSC.Micro.DataContract.GetPlans;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
+using LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -14,6 +15,8 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.ServiceModel;
+using System.ServiceModel.Channels;
 using System.Text.RegularExpressions;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
@@ -37,10 +40,26 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
         private int pageIndex = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["pageIndex"]);
         private List<string> productcategoryfor5G = System.Configuration.ConfigurationManager.AppSettings["productcategoryfor5G"].ToStringList();
         private decimal vatMultipler = decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
+        private static readonly string systemName = string.IsNullOrEmpty(ConfigurationManager.AppSettings.Get("System.Name")) ? "SelfCare" : ConfigurationManager.AppSettings.Get("System.Name");
 
 
 
-
+        private GetPopularPlansResponse GetPopularPlansConfig()
+        {
+            GetPopularPlansResponse configResponse = new GetPopularPlansResponse();
+            string channel = HttpClientContext.Get("ChannelID");
+            // calling StoreFront to get tree
+            using (var client = new StoreFrontServicesClient())
+            {
+                using (new OperationContextScope(client.InnerChannel))
+                {
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
+                    configResponse = client.GetPopularPlansList();
+                }
+            }
+            return configResponse;
+        }
         /// Save User Selected Plans
         /// </summary>
         /// <param name="RegID"></param>
@@ -487,6 +506,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 if (registration != null && !string.IsNullOrEmpty(registration.ProductCode))
                     savedPlan.ProductCode = registration.ProductCode;
 
+                GetPopularPlansResponse configResponse = GetPopularPlansConfig();
+
                 bool isCustomerHasActiveNumber =
                     db.Booked_Numbers
                         .Where(x => x.RegId == RegID &&
@@ -661,7 +682,15 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 savedPlan.PlanCode = planCode;
                             }
                             if (planprice != null)
-                                savedPlan.FeatureAttributes = LP.WSC.Core.General.TransformFeatures.TransformFeatureAttributes(planprice.FeatureAttributes);
+                                savedPlan.FeatureAttributes = LP.WSC.Core.General.TransformFeatures.ParseFeatureAttribute(planprice.FeatureAttributes);
+
+                            var matchedPlan = configResponse.PopularPlanList.FirstOrDefault(configured =>
+                      Convert.ToInt16(savedPlan.ProductCode) == int.Parse(configured.ProductCode) &&
+                      savedPlan.PlanCode == configured.PlanCode
+                  );
+
+                            savedPlan.PackTag = matchedPlan?.PackTag;
+                            savedPlan.SmartTags = LP.WSC.Core.General.TransformToGenericItems.ToGenericItems(matchedPlan?.SmartTags);
                             savedPlan.PlanPromotions = new List<Promotions>();
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)
                             {
@@ -897,6 +926,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         SubscriptionTypeobj.Validity = "N/A";
                         SubscriptionTypeobj.Price = AvailablePlans.Price;
                         SubscriptionTypeobj.ID = AvailablePlans.ID;
+
+
+
+
+
                         savedPlan.Plans.Add(SubscriptionTypeobj);
                     }
                     savedPlan.OriginalPrice = float.Parse(selectedBundle.OriginalPrice.ToString());

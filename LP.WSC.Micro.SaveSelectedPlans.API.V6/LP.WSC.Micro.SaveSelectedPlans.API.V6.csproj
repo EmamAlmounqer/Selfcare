@@ -135,6 +135,84 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\StoreFrontService\configuration91.svcinfo" />
+    <None Include="Connected Services\StoreFrontService\configuration.svcinfo" />
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.AddResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.booleanResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.DeleteMainCategoriesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.DeleteSubCategoryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.EligibleProductCodesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetAttachedListByIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetBannersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetBrowsePlansResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetCardShapesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetChangePlanCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetChannelConfigurationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetChannelsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetLastMainIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetMainCategoriesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetPopularPlansResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetPostpaidPlanCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetPrepaidPlanCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetSubCategoriesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetSubCategoryByIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetVanityDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetWebHomePageCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.LookupsReponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.StoreFrontTreeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\StoreFrontService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Content\Site.css" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
@@ -142,6 +220,11 @@
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Connected Services\PromotionService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\StoreFrontService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -172,6 +255,22 @@
       <SubType>Designer</SubType>
     </None>
     <Content Include="libman.json" />
+    <None Include="Connected Services\StoreFrontService\StoreFront.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontService\StoreFront1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontService\StoreFront2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontService\StoreFront3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontService\StoreFront4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontService\StoreFrontServices.wsdl" />
     <None Include="packages.config" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -223,6 +322,7 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Connected Services\PromotionService\" />
+    <WCFMetadataStorage Include="Connected Services\StoreFrontService\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
@@ -239,7 +339,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>55029</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55028/</IISUrl>
+          <IISUrl>http://localhost:55148/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

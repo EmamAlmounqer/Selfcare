@@ -1,8 +1,11 @@
+using LP.WSC.Core.ExternalProductAPIs;
 using LP.WSC.Core.General;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
+using static LP.WSC.Core.General.TransformFeatures;
+using static LP.WSC.Core.General.TransformToGenericItems;
 
 
 namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
@@ -156,7 +159,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public decimal OriginalPriceVATIncl { get; set; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]
-        public Dictionary<string, object> FeatureAttributes { get; set; }
+        public List<FeatureAttribute> FeatureAttributes { get; set; }
     }
 
     [Serializable]
@@ -452,13 +455,16 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public string HighlightService { get; set; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]
-        public Dictionary<string, object> FeatureAttributes { get; set; }
-
+        public List<FeatureAttribute> FeatureAttributes { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public List<Item> SmartTags { get; set; }
     }
     public class CodeItem
     {
         public string Code { get; set; }
     }
+
 
 
     public class PlanSearchFilters

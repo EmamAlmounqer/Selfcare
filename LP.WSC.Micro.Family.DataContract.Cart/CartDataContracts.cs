@@ -1,8 +1,10 @@
-﻿using LP.WSC.Core.General;
+﻿using LP.WSC.Core.ExternalProductAPIs;
+using LP.WSC.Core.General;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
+using static LP.WSC.Core.General.TransformFeatures;
 
 namespace LP.WSC.Micro.DataContract.Cart
 {
@@ -312,7 +314,7 @@ namespace LP.WSC.Micro.DataContract.Cart
         public string PlanCode { set; get; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]
-        public Dictionary<string, object> FeatureAttributes { get; set; }
+        public List<FeatureAttribute> FeatureAttributes { get; set; }
     }
 
     [Serializable]

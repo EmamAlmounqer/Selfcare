@@ -523,7 +523,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 {
                                     planCode = PredefinedPlanService.Select(x => x.PredefinedPlanNameEn).FirstOrDefault();
                                 }
-                                result.FeatureAttributes = LP.WSC.Core.General.TransformFeatures.TransformFeatureAttributes(PredefinedPlanService.Select(x => x.PlanPrice).FirstOrDefault().FeatureAttributes);
+                                result.FeatureAttributes = LP.WSC.Core.General.TransformFeatures.ParseFeatureAttribute(PredefinedPlanService.Select(x => x.PlanPrice).FirstOrDefault().FeatureAttributes);
                             }
                             catch
                             {

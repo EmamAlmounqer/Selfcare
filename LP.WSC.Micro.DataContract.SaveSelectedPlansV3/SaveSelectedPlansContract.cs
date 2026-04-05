@@ -10,6 +10,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 using static LP.WSC.Core.General.TransformFeatures;
+using static LP.WSC.Core.General.TransformToGenericItems;
 
 namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 {
@@ -76,7 +77,10 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public string PackTag { get; set; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]
-        public Dictionary<string, object> FeatureAttributes { get; set; }
+        public List<FeatureAttribute> FeatureAttributes { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public List<Item> SmartTags { get; set; }
     }
 
 
