@@ -1799,7 +1799,51 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
         }
         #endregion DebitCard
 
-       public ResponseCode ErrorMapping(int Response_Code)
+        public PaymentClientResponse RefundPayment(int paymentTransActionId, decimal amount, string reason, string userName, string MSISDN)
+        {
+            string Brand = null;
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Brand")))
+                Brand = HttpClientContext.Get("Virgin-Brand");
+            else
+            {
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Brand")))
+                    Brand = HttpClientContext.Get("Brand");
+            }
+            if (Brand != null && !string.IsNullOrWhiteSpace(Brand)) Brand = Brand.ToLower();
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    //TODO:Adham to send the right values for skipcreditcard as callbackdata
+
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        //OperationContext.Current.RequestContext.RequestMessage.Headers.Add(MessageHeader.CreateHeader("Brand", "http://tempuri.org", Brand));
+                        var response = client.RefundPayment(paymentTransActionId, amount, reason, userName);
+                        if (response == null)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RefundPayment", "msisdn=" + MSISDN + "amount=" + amount + "amount=" + reason);
+                        }
+                        return response;
+                        //  if (response.STATUS != "9" && response.STATUS != "2")
+                        //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RefundByCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+        public ResponseCode ErrorMapping(int Response_Code)
         {
             
                 PaymentResponseCode code = (PaymentResponseCode)Enum.ToObject(typeof(PaymentResponseCode), Response_Code);

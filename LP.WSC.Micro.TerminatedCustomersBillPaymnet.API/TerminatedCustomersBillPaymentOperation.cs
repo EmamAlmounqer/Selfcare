@@ -470,10 +470,11 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             int responseCode;
             TerminatedCustomersBillPayment OnlineBillsPaymentobj = new TerminatedCustomersBillPayment();
             List<NumberList> _NumberList = new List<NumberList>();
+            bool Oconfirm = false;
 
-            OnlineBillsPaymentobj.OnlineConfirmBillsPayment(Orderid, Statusid, out responseCode, out _NumberList);
+            Oconfirm = OnlineBillsPaymentobj.OnlineConfirmBillsPayment(Orderid, Statusid, out responseCode, out _NumberList);
 
-            if (responseCode == 0)
+            if (responseCode == 0 && Oconfirm == true)
             {
                 List<NumberList> results = new List<NumberList>();
 
