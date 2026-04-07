@@ -53,7 +53,8 @@ namespace LP.WSC.Micro.GetPlans.API.V8
         private string SmartBundlePluginCode = ConfigurationManager.AppSettings["SmartBundlePluginCode"];
         private static List<string> GCCzones = ConfigurationManager.AppSettings["GCCzones"]?.Split(',').ToList();
         private string LineValidityStatus = ConfigurationManager.AppSettings["LineValidityStatus"];
-        private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
+        /// <summary>Whole-number VAT percent from appSettings (e.g. 15 for 15%). Used for AvailablePacks PriceVATIncl.</summary>
+        private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"] ?? "0", System.Globalization.CultureInfo.InvariantCulture);
         private List<int> _excludedCodesFromVAT = System.Configuration.ConfigurationManager.AppSettings["ExcludedCodesFromVAT"].ToIntegerList();
         private bool DisableAllowChangePlan = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("DisableAllowChangePlan") ?? "false");
         private bool _enableNonRenewableBundle = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableNonRenewableBundle") ?? "false");
@@ -1485,6 +1486,7 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                             pack.Countries = PacksCountries.Distinct().ToList();
                             pack.PackageType = PredefinedPlan.PackageType;
                             pack.Price = PredefinedPlan.PlanPrice.NetCost;
+                            ApplyPriceVatInclusive(pack);
                             pack.OriginalPrice = PredefinedPlan.PlanPrice.MonthlyNetCost;
                             pack.DiscountAmount = PredefinedPlan.PlanPrice.PromotionDiscountAmount;
                             pack.EligibleToAutoRenew = (PredefinedPlan.PlanPrice != null && PredefinedPlan.PlanPrice.IsSmartBundle);
@@ -1714,6 +1716,7 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                                 pack.Zones = PackZones.Distinct().ToList();
                                 pack.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;
                                 pack.Price = freePlan != null ? freePlan.NetCost : availableService.Cost;
+                                ApplyPriceVatInclusive(pack);
                                 pack.OriginalPrice = freePlan != null ? freePlan.MonthlyNetCost : availableService.Cost;
                                 pack.DiscountAmount = freePlan != null ? freePlan.PromotionDiscountAmount : 0;
                                 pack.EligibleToAutoRenew = (SmartBundle != null && SmartBundle.IsSmartBundle);
@@ -1818,6 +1821,14 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                 responseCode = "000";
                 return AvailablePacks;
             }
+        }
+
+        /// <summary>Sets <see cref="availablePacks.PriceVATIncl"/> from <see cref="availablePacks.Price"/> using <see cref="_vATPercent"/> (whole %); if unset or zero, uses 15%.</summary>
+        private void ApplyPriceVatInclusive(availablePacks pack)
+        {
+            if (pack == null) return;
+            decimal pct = _vATPercent > 0 ? _vATPercent : 15m;
+            pack.PriceVATIncl = Math.Round(pack.Price * (1 + pct / 100m), 2, MidpointRounding.AwayFromZero);
         }
 
         public List<availablePacks> ApplyFilters(List<availablePacks> packs, AvailablePacksRequest request)
