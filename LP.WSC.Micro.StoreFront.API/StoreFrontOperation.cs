@@ -1963,7 +1963,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 {
                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
-                    configResponse = client.GetPopularPlansList();
+                    configResponse = client.GetPopularPlansList((int)Screens.StoreFront);
                 }
             }
             return configResponse;

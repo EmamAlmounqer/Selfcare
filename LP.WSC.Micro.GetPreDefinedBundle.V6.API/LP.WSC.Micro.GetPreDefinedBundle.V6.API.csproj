@@ -104,28 +104,87 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Connected Services\StoreFrontService\StoreFront.disco" />
     <None Include="Connected Services\StoreFrontService\configuration91.svcinfo" />
     <None Include="Connected Services\StoreFrontService\configuration.svcinfo" />
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.AddResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.booleanResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.DeleteMainCategoriesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.DeleteSubCategoryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.EligibleProductCodesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetAttachedListByIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetBannersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetBrowsePlansResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetCardShapesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetChangePlanCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetChannelConfigurationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetChannelsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetLastMainIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetMainCategoriesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetPopularPlansResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetPostpaidPlanCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetPrepaidPlanCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetSubCategoriesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetSubCategoryByIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetVanityDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetWebHomePageCardsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.LookupsReponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\StoreFrontService\LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.StoreFrontTreeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\StoreFrontService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\StoreFrontService\StoreFront1.disco" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
-    <None Include="Connected Services\StoreFrontService\StoreFront1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\StoreFrontService\StoreFront2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\StoreFrontService\StoreFront3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\StoreFrontService\StoreFront4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\StoreFrontService\StoreFrontServices.wsdl" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
@@ -144,9 +203,22 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="LoggingConfiguration.config" />
-    <None Include="Connected Services\StoreFrontService\StoreFront.xsd">
+    <None Include="Connected Services\StoreFrontService\StoreFront5.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Connected Services\StoreFrontService\StoreFront51.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontService\StoreFront52.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontService\StoreFront53.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontService\StoreFront54.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\StoreFrontService\StoreFrontServices1.wsdl" />
     <None Include="packages.config" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

@@ -1,4 +1,4 @@
-using LP.WSC.Core.General;
+﻿using LP.WSC.Core.General;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -625,9 +625,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string Validity { set; get; }
         [DataMember]
         public decimal Price { set; get; }
-        /// <summary>Pack list price including VAT (rate from GetPlans API <c>VATPercent</c> appSetting, whole-number percent).</summary>
-        [DataMember]
-        public decimal PriceVATIncl { set; get; }
         [DataMember]
         public string ExpiryDate { set; get; }
         [DataMember]

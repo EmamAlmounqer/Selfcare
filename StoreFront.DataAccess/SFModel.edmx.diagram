@@ -26,7 +26,6 @@
         <EntityTypeShape EntityType="SFModel.MainCategories" Width="1.5" PointX="3" PointY="36.25" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.MainCategoryVisibilityByType" Width="1.5" PointX="5.25" PointY="37" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.OffersForCards" Width="1.5" PointX="9.75" PointY="33.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="SFModel.PopularPlansDetails" Width="1.5" PointX="4.75" PointY="6.75" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.ShapeTypeAssociation" Width="1.5" PointX="5.25" PointY="28.375" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.SubCategories" Width="1.5" PointX="8" PointY="18" IsExpanded="true" />
         <EntityTypeShape EntityType="SFModel.SubCategoryOrdering" Width="1.5" PointX="8.25" PointY="36.75" IsExpanded="true" />
@@ -70,10 +69,15 @@
         <AssociationConnector Association="SFModel.FK_MainCategoryVisibilityByType_Types" ManuallyRouted="false" />
         <AssociationConnector Association="SFModel.FK__SubCatego__SubCa__1B0907CE" ManuallyRouted="false" />
         <AssociationConnector Association="SFModel.FK_CardVisibilityByType_Types" ManuallyRouted="false" />
-        <EntityTypeShape EntityType="SFModel.PopularPlans" Width="1.5" PointX="7.375" PointY="6.75" />
         <EntityTypeShape EntityType="SFModel.BannerDetails" Width="1.5" PointX="3" PointY="0.75" />
         <AssociationConnector Association="SFModel.FK__BannerDetail__BannerId" />
-      </Diagram>
+        <EntityTypeShape EntityType="SFModel.PopularPlans" Width="1.5" PointX="5.75" PointY="7" />
+        <EntityTypeShape EntityType="SFModel.PopularPlansDetails" Width="1.5" PointX="0.75" PointY="9.75" />
+        <EntityTypeShape EntityType="SFModel.PopularPlansOrdering" Width="1.5" PointX="8" PointY="7" />
+        <EntityTypeShape EntityType="SFModel.Screens" Width="1.5" PointX="5.75" PointY="4.375" />
+        <AssociationConnector Association="SFModel.FK_PopularPlansOrdering_PopularPlans" />
+        <AssociationConnector Association="SFModel.FK_PopularPlansOrdering_Screens" />
+        </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
 </edmx:Edmx>

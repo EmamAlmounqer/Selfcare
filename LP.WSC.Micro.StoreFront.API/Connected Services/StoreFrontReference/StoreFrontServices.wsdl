@@ -27,11 +27,11 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" />
-      <xsd:import schemaLocation="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
-      <xsd:import schemaLocation="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.StoreFront.Core.DataContract" />
+      <xsd:import schemaLocation="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+      <xsd:import schemaLocation="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IStoreFrontServices_GetMainCategories_InputMessage">
@@ -1277,10 +1277,10 @@
   </wsdl:binding>
   <wsdl:service name="StoreFrontServices">
     <wsdl:port name="BasicHttpBinding_IStoreFrontServices" binding="tns:BasicHttpBinding_IStoreFrontServices">
-      <soap:address location="http://10.4.25.39/StoreFront.Core/StoreFront.svc" />
+      <soap:address location="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc" />
     </wsdl:port>
     <wsdl:port name="BasicHttpsBinding_IStoreFrontServices" binding="tns:BasicHttpsBinding_IStoreFrontServices">
-      <soap:address location="https://uat-scapi.friendisaudi.internal/StoreFront.Core/StoreFront.svc" />
+      <soap:address location="https://wsc-pp.friendisaudi.internal/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

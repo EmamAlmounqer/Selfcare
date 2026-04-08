@@ -100,6 +100,6 @@ namespace LP.StoreFront.Core.DataContract
         [OperationContract]
         GetBrowsePlansResponse GetBrowsePlansList();
         [OperationContract]
-        GetPopularPlansResponse GetPopularPlansList();
+        GetPopularPlansResponse GetPopularPlansList(int screenId);
     }
 }

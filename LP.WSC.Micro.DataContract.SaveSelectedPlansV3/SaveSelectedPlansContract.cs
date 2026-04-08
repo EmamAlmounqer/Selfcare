@@ -756,10 +756,16 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public decimal Value { get; set; }
     }
 
-    
 
 
+    public enum Screens
+    {
 
-   
+        StoreFront = 1,
+        Plans = 2
+
+    }
+
+
 
 }

@@ -6087,10 +6087,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService {
         System.Threading.Tasks.Task<LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetBrowsePlansResponse> GetBrowsePlansListAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetPopularPlansList", ReplyAction="http://tempuri.org/IStoreFrontServices/GetPopularPlansListResponse")]
-        LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetPopularPlansResponse GetPopularPlansList();
+        LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetPopularPlansResponse GetPopularPlansList(int screenId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetPopularPlansList", ReplyAction="http://tempuri.org/IStoreFrontServices/GetPopularPlansListResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetPopularPlansResponse> GetPopularPlansListAsync();
+        System.Threading.Tasks.Task<LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetPopularPlansResponse> GetPopularPlansListAsync(int screenId);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -6464,12 +6464,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService {
             return base.Channel.GetBrowsePlansListAsync();
         }
         
-        public LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetPopularPlansResponse GetPopularPlansList() {
-            return base.Channel.GetPopularPlansList();
+        public LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetPopularPlansResponse GetPopularPlansList(int screenId) {
+            return base.Channel.GetPopularPlansList(screenId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetPopularPlansResponse> GetPopularPlansListAsync() {
-            return base.Channel.GetPopularPlansListAsync();
+        public System.Threading.Tasks.Task<LP.WSC.Micro.SaveSelectedPlans.API.V6.StoreFrontService.GetPopularPlansResponse> GetPopularPlansListAsync(int screenId) {
+            return base.Channel.GetPopularPlansListAsync(screenId);
         }
     }
 }

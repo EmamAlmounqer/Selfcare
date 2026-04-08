@@ -21,16 +21,16 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="PlanService.xsd" MetadataType="Schema" ID="952e06ee-4402-416e-bcf5-5fb682636e0d" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd3" />
-    <MetadataFile FileName="PlanService.disco" MetadataType="Disco" ID="0298c6c6-7bf7-4941-ab3e-3e33ea015fca" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?disco" />
-    <MetadataFile FileName="PlanService1.xsd" MetadataType="Schema" ID="e530bb5a-8b47-4491-81b6-5a85381e79d6" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd2" />
-    <MetadataFile FileName="PlanService2.xsd" MetadataType="Schema" ID="41f24ac6-743c-49bd-aa3d-b0c5f4d09b2d" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd4" />
-    <MetadataFile FileName="PlanService3.xsd" MetadataType="Schema" ID="4c7e39ed-1202-4d91-a465-4252b560c931" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd1" />
-    <MetadataFile FileName="PlanService4.xsd" MetadataType="Schema" ID="2c04e835-babb-4a71-8020-7775a6efce16" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd0" />
-    <MetadataFile FileName="PlanService.wsdl" MetadataType="Wsdl" ID="c6128e45-b5de-41dd-bc04-0b7aa90ffb8f" SourceId="1" SourceUrl="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?wsdl" />
+    <MetadataFile FileName="PlanService5.xsd" MetadataType="Schema" ID="33c4f3ad-aead-406d-9e40-60056c1f41db" SourceId="1" SourceUrl="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc?xsd=xsd3" />
+    <MetadataFile FileName="PlanService1.wsdl" MetadataType="Wsdl" ID="316a7a41-15d0-4c1c-8350-8a860f89d77f" SourceId="1" SourceUrl="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc?wsdl" />
+    <MetadataFile FileName="PlanService51.xsd" MetadataType="Schema" ID="41693567-bab1-4f59-8d20-3ddc0950b0f1" SourceId="1" SourceUrl="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc?xsd=xsd4" />
+    <MetadataFile FileName="PlanService1.disco" MetadataType="Disco" ID="fd9d363c-cc65-4a45-8fc5-9da8c0413a96" SourceId="1" SourceUrl="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc?disco" />
+    <MetadataFile FileName="PlanService52.xsd" MetadataType="Schema" ID="4a180d74-fd65-4514-ab21-8ff3db816668" SourceId="1" SourceUrl="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc?xsd=xsd1" />
+    <MetadataFile FileName="PlanService53.xsd" MetadataType="Schema" ID="71c1eabb-6dad-466b-9df7-eeae36da6d3d" SourceId="1" SourceUrl="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc?xsd=xsd0" />
+    <MetadataFile FileName="PlanService54.xsd" MetadataType="Schema" ID="3276adf3-4f1a-459f-b1a0-142fc16a446d" SourceId="1" SourceUrl="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc?xsd=xsd2" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

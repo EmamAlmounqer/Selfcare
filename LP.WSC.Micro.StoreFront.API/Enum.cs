@@ -24,4 +24,12 @@ namespace LP.WSC.Micro.StoreFront.API
         LoggedInUsers = 3
 
     }
+
+    public enum Screens
+    {
+
+        StoreFront = 1,
+        Plans = 2
+
+    }
 }

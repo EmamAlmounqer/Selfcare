@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-  <xs:import schemaLocation="http://10.4.25.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+  <xs:import schemaLocation="https://uat-proxy.friendisaudi.internal/Virgin.SRE.Services/PlanService.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:element name="Subscribe">
     <xs:complexType>
       <xs:sequence>
@@ -1646,110 +1646,6 @@
       <xs:sequence>
         <xs:element minOccurs="0" name="CheckSubscriptionThresholdEligibilityResult" type="xs:boolean" />
       </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="CheckSubscriptionThresholdEligibility">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element xmlns:q117="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceids" nillable="true" type="q117:ArrayOfint" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="CheckSubscriptionThresholdEligibilityResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="CheckSubscriptionThresholdEligibilityResult" type="xs:boolean" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetSubscriptionPackagePriceById">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="subscriptionId" type="xs:int" />
-        <xs:element minOccurs="0" name="includeOptionalPromotions" type="xs:boolean" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetSubscriptionPackagePriceByIdResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q118="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetSubscriptionPackagePriceByIdResult" nillable="true" type="q118:PlanPrice" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="CheckAutoRenewForLastSubscribtion">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element xmlns:q119="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceids" nillable="true" type="q119:ArrayOfint" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="CheckAutoRenewForLastSubscribtionResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="CheckAutoRenewForLastSubscribtionResult" type="xs:boolean" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="CheckAutoRenewAndIsEligibleUpfrontDiscount">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element xmlns:q120="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceids" nillable="true" type="q120:ArrayOfint" />
-        <xs:element minOccurs="0" name="isEligibleUpfrontDiscount" type="xs:boolean" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="CheckAutoRenewAndIsEligibleUpfrontDiscountResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="CheckAutoRenewAndIsEligibleUpfrontDiscountResult" type="xs:boolean" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="OptInCustomer">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="OptInCustomerResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="OptInCustomerResult" type="xs:boolean" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetAllPackagePriceListByCustomer">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
-        <xs:element minOccurs="0" name="includeOptionalPromotions" type="xs:boolean" />
-        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetAllPackagePriceListByCustomerResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q121="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetAllPackagePriceListByCustomerResult" nillable="true" type="q121:ArrayOfPlanPrice" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="ManageAllOrSpecificSubscriptions">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q122="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="manageSubscriptionsRequest" nillable="true" type="q122:ManageSubscriptionsRequest" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="ManageAllOrSpecificSubscriptionsResponse">
-    <xs:complexType>
-      <xs:sequence />
     </xs:complexType>
   </xs:element>
 </xs:schema>

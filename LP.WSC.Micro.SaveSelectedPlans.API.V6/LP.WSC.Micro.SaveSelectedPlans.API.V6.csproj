@@ -213,6 +213,7 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\StoreFrontService\StoreFront.disco" />
     <Content Include="Content\Site.css" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
@@ -255,22 +256,22 @@
       <SubType>Designer</SubType>
     </None>
     <Content Include="libman.json" />
-    <None Include="Connected Services\StoreFrontService\StoreFront.xsd">
+    <None Include="Connected Services\StoreFrontService\StoreFront5.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontService\StoreFront1.xsd">
+    <None Include="Connected Services\StoreFrontService\StoreFront51.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontService\StoreFront2.xsd">
+    <None Include="Connected Services\StoreFrontService\StoreFront52.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontService\StoreFront3.xsd">
+    <None Include="Connected Services\StoreFrontService\StoreFront53.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontService\StoreFront4.xsd">
+    <None Include="Connected Services\StoreFrontService\StoreFront54.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontService\StoreFrontServices.wsdl" />
+    <None Include="Connected Services\StoreFrontService\StoreFrontServices1.wsdl" />
     <None Include="packages.config" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

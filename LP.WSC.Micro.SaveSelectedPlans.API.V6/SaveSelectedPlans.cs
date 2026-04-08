@@ -44,22 +44,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
 
 
-        private GetPopularPlansResponse GetPopularPlansConfig()
-        {
-            GetPopularPlansResponse configResponse = new GetPopularPlansResponse();
-            string channel = HttpClientContext.Get("ChannelID");
-            // calling StoreFront to get tree
-            using (var client = new StoreFrontServicesClient())
-            {
-                using (new OperationContextScope(client.InnerChannel))
-                {
-                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
-                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
-                    configResponse = client.GetPopularPlansList();
-                }
-            }
-            return configResponse;
-        }
+
         /// Save User Selected Plans
         /// </summary>
         /// <param name="RegID"></param>

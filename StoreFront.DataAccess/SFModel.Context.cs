@@ -48,7 +48,6 @@ namespace StoreFront.DataAccess
         public virtual DbSet<MainCategories> MainCategories { get; set; }
         public virtual DbSet<MainCategoryVisibilityByType> MainCategoryVisibilityByType { get; set; }
         public virtual DbSet<OffersForCards> OffersForCards { get; set; }
-        public virtual DbSet<PopularPlansDetails> PopularPlansDetails { get; set; }
         public virtual DbSet<ShapeTypeAssociation> ShapeTypeAssociation { get; set; }
         public virtual DbSet<SubCategories> SubCategories { get; set; }
         public virtual DbSet<SubCategoryOrdering> SubCategoryOrdering { get; set; }
@@ -58,8 +57,11 @@ namespace StoreFront.DataAccess
         public virtual DbSet<VisibilityTypesForCards> VisibilityTypesForCards { get; set; }
         public virtual DbSet<CardVisibilityByType> CardVisibilityByType { get; set; }
         public virtual DbSet<VanityDetails> VanityDetails { get; set; }
-        public virtual DbSet<PopularPlans> PopularPlans { get; set; }
         public virtual DbSet<BannerDetails> BannerDetails { get; set; }
+        public virtual DbSet<PopularPlans> PopularPlans { get; set; }
+        public virtual DbSet<PopularPlansDetails> PopularPlansDetails { get; set; }
+        public virtual DbSet<PopularPlansOrdering> PopularPlansOrdering { get; set; }
+        public virtual DbSet<Screens> Screens { get; set; }
     
         [DbFunction("SFEntities", "SplitString")]
         public virtual IQueryable<SplitString_Result> SplitString(string @string, string delimiter)

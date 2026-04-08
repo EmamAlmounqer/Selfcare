@@ -569,4 +569,11 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         Virgin = 1,
         Friendi = 2,
     }
+    public enum Screens
+    {
+
+        StoreFront = 1,
+        Plans = 2
+
+    }
 }

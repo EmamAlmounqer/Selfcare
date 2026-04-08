@@ -116,7 +116,7 @@ namespace LP.Storefront.Core
                     DeletionDate = x.DeletionDate.Value,
                     DeeplLink = x.DeepLink,
                     DisplayInChangePlan = x.DisplayInChangePlan,
-                    DisplayOnlyToNonLoggedInUsers = x.DisplayForNONLoggedInUsers
+                    DisplayOnlyToNonLoggedInUsers = x.DisplayForNONLoggedInUsers.Value
                 }).ToList();
 
                 response.List.ForEach(x => x.NameKey = string.Format(_mainNameKey, x.Id));
@@ -2374,32 +2374,38 @@ namespace LP.Storefront.Core
             return response;
         }
 
-        public static GetPopularPlansResponse GetPopularPlansList()
+        public static GetPopularPlansResponse GetPopularPlansList(int screenId)
         {
             GetPopularPlansResponse response = new GetPopularPlansResponse();
             List<PopularPlansDTO> list = new List<PopularPlansDTO>();
             using (SFEntities db = new SFEntities())
             {
-
-                list = db.PopularPlans
-                    .Select(x => new PopularPlansDTO()
+                list = (
+                    from p in db.PopularPlans
+                    join o in db.PopularPlansOrdering
+                        on p.Id equals o.PlanId   // FK here
+                    where o.ScreenId == screenId
+                    orderby o.Order ascending
+                    select new PopularPlansDTO()
                     {
-                        Id = x.Id,
-                        ProductCode = x.ProductCode,
-                        BundleId = x.BundleId,
-                        PlanCode = x.PlanCode,
-                        PackTag = x.PackTag,
-                        SmartTags = x.SmartTags,
+                        Id = p.Id,
+                        ProductCode = p.ProductCode,
+                        BundleId = p.BundleId,
+                        PlanCode = p.PlanCode,
+                        PackTag = p.PackTag,
+                        SmartTags = p.SmartTags,
+
                         Plans = db.PopularPlansDetails
-                          .Where(p => p.BundleId == x.BundleId)
-                          .Select(p => new PopularPlansDetailsDTO
-                          {
-                              Id = p.Id,
-                              BundleId = p.BundleId,
-                              PlanID = p.PlanID
-                          }).ToList()
-                    }).ToList();
-            
+                            .Where(d => d.BundleId == p.BundleId)
+                            .Select(d => new PopularPlansDetailsDTO
+                            {
+                                Id = d.Id,
+                                BundleId = d.BundleId,
+                                PlanID = d.PlanID
+                            }).ToList()
+                    }
+                ).ToList();
+
                 response.PopularPlanList = list;
             }
 

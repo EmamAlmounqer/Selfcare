@@ -1042,20 +1042,20 @@
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.TransferDenominiationHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\POPlanServices\PlanService.wsdl" />
-    <None Include="Service References\POPlanServices\PlanService.xsd">
+    <None Include="Service References\POPlanServices\PlanService1.wsdl" />
+    <None Include="Service References\POPlanServices\PlanService5.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService1.xsd">
+    <None Include="Service References\POPlanServices\PlanService51.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService2.xsd">
+    <None Include="Service References\POPlanServices\PlanService52.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService3.xsd">
+    <None Include="Service References\POPlanServices\PlanService53.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService4.xsd">
+    <None Include="Service References\POPlanServices\PlanService54.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.EventPaymentDetails.datasource">
@@ -1086,26 +1086,116 @@
     <None Include="Service References\PricingServices\PricingServices4.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.AddOnEligibility.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.ContentSubscriptionStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.CustomerRoamingSubscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.CustomerSubscriptionInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.EligibileContentServices.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.EventCharging.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.LowBalanceService.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.MGMConfigurations.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.MGMDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.NextRenewalDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.PaymentHistory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.PlanPrice.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.PlanPricePerProduct.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.PlanRefund.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.PlanShareSetting.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.PlanSharingEligibilityDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.PlanSharingStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.PlanSharingSummaryDetailsWithEligibility.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.PlanSharingSummaryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.PlanSuspensionDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.PredefinedPlan.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.PromotionBenefit.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.PromotionDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PromotionService\PromotionService.wsdl" />
-    <None Include="Service References\PromotionService\PromotionService.xsd">
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.RetryRenewSubscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.Service.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.SharedPlanDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.SharerStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.SRECustomerInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.SubscriptionActionHistory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.SubscriptionRecommendedPlans.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.TransferDenominiation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\LP.WSC.Core.PromotionService.TransferDenominiationHistory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PromotionService\PlanService.wsdl" />
+    <None Include="Service References\PromotionService\PlanService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PromotionService\PromotionService1.xsd">
+    <None Include="Service References\PromotionService\PlanService1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PromotionService\PromotionService2.xsd">
+    <None Include="Service References\PromotionService\PlanService2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PromotionService\PromotionService3.xsd">
+    <None Include="Service References\PromotionService\PlanService3.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PromotionService\PromotionService4.xsd">
+    <None Include="Service References\PromotionService\PlanService4.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SaveSelectedPlans\LP.WSC.Core.SaveSelectedPlans.SavedPlanResponse.datasource">
@@ -1264,7 +1354,8 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
-    <None Include="Service References\POPlanServices\PlanService.disco" />
+    <None Include="Service References\POPlanServices\PlanService1.disco" />
+    <None Include="Service References\PromotionService\PlanService.disco" />
     <None Include="Service References\POPlanServices\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -1279,7 +1370,6 @@
     </None>
     <None Include="Service References\PromotionService\configuration.svcinfo" />
     <None Include="Service References\PromotionService\configuration91.svcinfo" />
-    <None Include="Service References\PromotionService\PromotionService.disco" />
     <None Include="Service References\PlanServices\PlanService.disco" />
     <None Include="Service References\ActvationService\ActivationService.disco" />
     <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError1.disco" />
