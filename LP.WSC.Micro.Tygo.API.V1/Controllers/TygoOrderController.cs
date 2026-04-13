@@ -79,8 +79,10 @@ namespace LP.WSC.Micro.Tygo.API.V1.Controllers
                         return Content(HttpStatusCode.BadRequest, errorResponse);
                     }
 
-                    // Validate KSA nationality requirement for Tygo
-                    if (checkEligibilityRequest.NationalityID != "113") // 113 is KSA nationality code
+                    // Tygo: allow KSA nationals (113) or Iqama holders (IDType "2" per TygoIdTypeCode). CAS performs final eligibility.
+                    bool isKsaNational = string.Equals(checkEligibilityRequest.NationalityID, "113", StringComparison.Ordinal);
+                    bool isIqamaHolder = string.Equals(checkEligibilityRequest.IDType, "2", StringComparison.Ordinal);
+                    if (!isKsaNational && !isIqamaHolder)
                     {
                         returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                         var errorResponse = StandardApiResponse<CheckEligibilityStandardResponse>.Error(
