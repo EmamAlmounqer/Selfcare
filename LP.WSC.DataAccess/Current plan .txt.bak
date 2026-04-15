@@ -1,0 +1,68 @@
+{
+"Local":{
+"SubscriptionPlans":[
+{
+"CurrentPlans":[{"Remaining": 12000000.0, "Used": 0.0, "RemainingUnit": "milliseconds", "ExpiryDate": "2022-11-03T20:28:40Z",…],
+"NextRenew":[{"Price": 22.0, "Validity": "2022-11-03T20:28:40Z", "ID": 508, "SubscriptionID": 0,…],
+"ServiceType": "VOICE-LCL",
+"SocialChannels": null,
+"IsNextRenewalPlanSameToCurrent": true
+},
+{
+"CurrentPlans":[{"Remaining": 3214467072.0, "Used": 6758400.0, "RemainingUnit": "bytes", "ExpiryDate": "2022-11-03T20:28:40Z",…],
+"NextRenew":[{"Price": 51.0, "Validity": "2022-11-03T20:28:40Z", "ID": 499, "SubscriptionID": 0,…],
+"ServiceType": "DATA",
+"SocialChannels": null,
+"IsNextRenewalPlanSameToCurrent": true
+},
+{
+"CurrentPlans":[{"Remaining": 720000.0, "Used": 0.0, "RemainingUnit": "milliseconds", "ExpiryDate": "2022-10-06T06:44:20Z",…],
+"NextRenew":[],
+"ServiceType": "VOICE-INT",
+"SocialChannels": null,
+"IsNextRenewalPlanSameToCurrent": false
+}
+],
+"PackagePrice": 45.000,
+"NextRenewalPackagePrice": 45.000,
+"IsPlanPaused": false,
+"LimitedSpeedBalance": 0,
+"IsLimitedSpeed": false,
+"AutoResumePlanDate": null,
+"PlanPauseStartDate": null,
+"PlanVanity": 0,
+"ProductCode": 1,
+"RenewalStatus": 2,
+"planReset": null,
+"expieryDates": null,
+"canBoost": true,
+"FetchTime": "2022-10-05T08:09:44Z",
+"PackName": "Super45",
+"PromotionCode": null,
+"NextPlansRenewalDetails":{"RenewalDate": "2022-11-03T20:28:40Z", "PaymentDate": "2022-11-03T20:28:40Z", "PackagePrice": 45.000, "IsPlanPaused": false,…},
+"HasBasePlan": true,
+"PlanSuspension":{"StartDate": "", "ExpiryDate": "", "RemaningSuspenssionsCount": 3, "Status": "NotActive",…},
+"PlanPrice": 45.000,
+"DiscountedPrice": 45.000
+},
+"international":{
+"SubscripedPack":[
+{
+"Code": "Egypt12",
+"Services":[{"Price": 5.99, "Validity": "2022-10-06T06:44:20Z", "ID": 234, "PriceVATExc": 5.99,…],
+"Validity": "2022-10-06T06:44:20Z",
+"ZonesIDs":[15],
+"Countries":["EGY"],
+"Price": 5.990,
+"ExpiryDate": "2022-10-06T06:44:20Z",
+"packagestatus": 2,
+"PriceDetails": null,
+"ServiceStatus": "Active"
+}
+]
+},
+"roaming":{
+"SubscripedPack":[]
+},
+"ContentServices":[]
+}

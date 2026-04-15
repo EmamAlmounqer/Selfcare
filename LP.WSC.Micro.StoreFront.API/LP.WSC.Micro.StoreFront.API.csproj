@@ -17,7 +17,7 @@
     <AssemblyName>LP.WSC.Micro.StoreFront.API</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <Use64BitIISExpress />
     <IISExpressSSLPort>44394</IISExpressSSLPort>
     <IISExpressAnonymousAuthentication />
@@ -82,9 +82,9 @@
     <Reference Include="Microsoft.Practices.Unity.Interception.Configuration, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Unity.Interception.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.Interception.Configuration.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Dlls\Microsoft.Web.Infrastructure.dll</HintPath>
+      <HintPath>C:\Dlls\store\Microsoft.Web.Infrastructure.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -149,7 +149,7 @@
     </Reference>
     <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Dlls\System.Net.Http.Formatting.dll</HintPath>
+      <HintPath>C:\Dlls\store\System.Net.Http.Formatting.dll</HintPath>
     </Reference>
     <Reference Include="System.Net.NameResolution, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Net.NameResolution.4.3.0\lib\net46\System.Net.NameResolution.dll</HintPath>
@@ -213,14 +213,15 @@
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Web.Http, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Dlls\System.Web.Http.dll</HintPath>
+      <HintPath>C:\Dlls\store\System.Web.Http.dll</HintPath>
     </Reference>
-    <Reference Include="System.Web.Http.WebHost">
-      <HintPath>C:\Dlls\System.Web.Http.WebHost.dll</HintPath>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Dlls\store\System.Web.Http.WebHost.dll</HintPath>
     </Reference>
     <Reference Include="System.Web.Mvc, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Dlls\System.Web.Mvc.dll</HintPath>
+      <HintPath>C:\Dlls\store\System.Web.Mvc.dll</HintPath>
     </Reference>
     <Reference Include="System.Web.Services" />
     <Reference Include="System.Xml.Linq" />
@@ -326,6 +327,8 @@
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Connected Services\PromotionService\PromotionService1.disco" />
+    <None Include="Connected Services\StoreFrontReference\configuration91.svcinfo" />
+    <None Include="Connected Services\StoreFrontReference\configuration.svcinfo" />
     <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.AddResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -398,13 +401,10 @@
     <Content Include="Connected Services\StoreFrontReference\LP.WSC.Micro.StoreFront.API.StoreFrontReference.StoreFrontTreeResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Connected Services\StoreFrontReference\configuration91.svcinfo" />
-    <None Include="Connected Services\StoreFrontReference\configuration.svcinfo" />
     <None Include="Connected Services\StoreFrontReference\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront1.disco" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -435,22 +435,22 @@
     <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.GetWebHomePageCardsResponse.datasource" />
     <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.LookupsReponse.datasource" />
     <Content Include="Properties\DataSources\LP.StoreFront.Core.DataContract.StoreFrontTreeResponse.datasource" />
-    <None Include="Connected Services\StoreFrontReference\StoreFront5.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront51.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront52.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront53.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront3.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFront54.xsd">
+    <None Include="Connected Services\StoreFrontReference\StoreFront4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\StoreFrontReference\StoreFrontServices1.wsdl" />
+    <None Include="Connected Services\StoreFrontReference\StoreFrontServices.wsdl" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

@@ -1418,33 +1418,33 @@ namespace LP.WSC.Core.POPlanServices
             return false;
         }
 
-        public bool ManageAllOrSpecificSubscriptions(ManageSubscriptionsRequest request, out ResultCode resultCode)
-        {
-            resultCode = _resultCode;
-            try
-            {
-                using (PlanServiceClient client = new PlanServiceClient())
-                {
-                    using (new OperationContextScope(client.InnerChannel))
-                    {
-                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        client.ManageAllOrSpecificSubscriptions(request);
-                    }
-                }
-            }
-            catch (FaultException<ResultCode> ex)
-            {
-                resultCode = ex.Detail;
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ManageSubscription", "", ex);
-            }
-            catch (Exception ex)
-            {
-                resultCode.ErrorCode = "-999";
-                resultCode.MessageDetails = "Renewal-GeneralError";
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ManageSubscription", "", ex);
-            }
-            return false;
-        }
+        //public bool ManageAllOrSpecificSubscriptions(ManageSubscriptionsRequest request, out ResultCode resultCode)
+        //{
+        //    resultCode = _resultCode;
+        //    try
+        //    {
+        //        using (PlanServiceClient client = new PlanServiceClient())
+        //        {
+        //            using (new OperationContextScope(client.InnerChannel))
+        //            {
+        //                OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+        //                client.ManageAllOrSpecificSubscriptions(request);
+        //            }
+        //        }
+        //    }
+        //    catch (FaultException<ResultCode> ex)
+        //    {
+        //        resultCode = ex.Detail;
+        //        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ManageSubscription", "", ex);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        resultCode.ErrorCode = "-999";
+        //        resultCode.MessageDetails = "Renewal-GeneralError";
+        //        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ManageSubscription", "", ex);
+        //    }
+        //    return false;
+        //}
 
 
         public PromotionBenefit EvalutePromotion(int ProductCode, int PromotionId, string pluginCode, string MSISDN, List<int> ServiceIds, out ResultCode resultCode)
@@ -2941,7 +2941,7 @@ namespace LP.WSC.Core.POPlanServices
         }
 
 
-        //public bool CheckAbilityToChangePlan(string MSISDN,  out ResultCode resultCode)
+        //public bool CheckAbilityToChangePlan(string MSISDN, out ResultCode resultCode)
         //{
         //    resultCode = _resultCode;
         //    bool IsSuccess = false;

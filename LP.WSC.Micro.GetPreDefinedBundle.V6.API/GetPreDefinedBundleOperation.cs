@@ -102,7 +102,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                 {
                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
-                    configResponse = client.GetPopularPlansList();
+                    configResponse = client.GetPopularPlansList((int)Screens.Plans);
                 }
             }
             return configResponse;
@@ -232,7 +232,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                         MVIVAblueStripIconsUrl3 = bundle.MVIVAblueStripIconsUrl3,
                         MVIVAnavigationId5 = bundle.MVIVAnavigationId5,
                         MVIVAofferEndDate = bundle.MVIVAofferEndDate,
-                        MVIVAofferStartDate = bundle.MVIVAofferStartDate
+                        MVIVAofferStartDate = bundle.MVIVAofferStartDate,
+                        FeatureAttributes = bundle.FeatureAttributes,
+                        SmartTags = LP.WSC.Core.General.TransformToGenericItems.ToGenericItems(matchedPlan?.SmartTags),
                     });
                 }
 
@@ -491,7 +493,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
 
                             foreach (int Zones in plan.ZoneIds)
                             {
-                                string _CountryCodeISO3 = countriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                var countryWithOperator = countriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones));
+                                if (countryWithOperator == null) continue;
+                                string _CountryCodeISO3 = countryWithOperator.CountryCodeISO3;
                                 _countries.Add(_CountryCodeISO3);
                             }
                         }
@@ -637,7 +641,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                         MVIVAblueStripIconsUrl3 = mVIVAblueStrips.MVIVAblueStripIconsUrl3,
                         MVIVAnavigationId5 = mVIVAblueStrips.MVIVAnavigationId5,
                         MVIVAofferEndDate = mVIVAblueStrips.MVIVAofferEndDate,
-                        MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate
+                        MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate,
+                        FeatureAttributes = LP.WSC.Core.General.TransformFeatures.ParseFeatureAttribute(service.PlanPrice.FeatureAttributes)
                     };
                     predefinedBundle.HighlightService = PredefinedBundleUtil.GetHighlightService(predefinedBundle);
                     getPreDefinedBundlesResponse.Add(predefinedBundle);

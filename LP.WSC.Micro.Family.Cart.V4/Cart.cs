@@ -523,6 +523,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 {
                                     planCode = PredefinedPlanService.Select(x => x.PredefinedPlanNameEn).FirstOrDefault();
                                 }
+                                result.FeatureAttributes = LP.WSC.Core.General.TransformFeatures.ParseFeatureAttribute(PredefinedPlanService.Select(x => x.PlanPrice).FirstOrDefault().FeatureAttributes);
                             }
                             catch
                             {
@@ -843,7 +844,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 IsChangeBase = false,
                                 SubscriptionID = 0,
                                 PlanValidity = item.planValidity,
-                                Countries=item.Countries
+                                Countries = item.Countries
                             });
                         }
 

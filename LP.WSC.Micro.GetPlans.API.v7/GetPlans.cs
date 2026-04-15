@@ -1,4 +1,5 @@
 ﻿using LP.Utilities;
+using LP.WSC.Core.ActvationService;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
 using LP.WSC.Core.PelatroIntergration;
@@ -26,6 +27,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http.Filters;
+using static LP.WSC.Core.General.TransformFeatures;
 
 
 namespace LP.WSC.Micro.GetPlans.API.V7
@@ -94,7 +96,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
         /// <param name="responseCode"></param>
         /// <returns></returns>
 
-
+      
         /// <summary>
         /// Get Activated Number
         /// </summary>
@@ -1478,7 +1480,6 @@ namespace LP.WSC.Micro.GetPlans.API.V7
             Core.POPlanServices.PlanPrice nextRenewalPrice = null;
             string _simType = "both";
             List<PromotionBenefit> scheduledPromotions = new List<PromotionBenefit>();
-
             List<LP.WSC.Core.POPlanServices.PredefinedPlan> PredefinedPlanService = null;
             string value;
             string ProductCode = "1";
@@ -1583,7 +1584,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
                             CurrentPlansResponseobj.Local.PlanVanity = (int)bookedNumber.VanityLevels.VanityID;
 
-                            plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL/*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/ || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_FLEXI).ToList();
+                            plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL/*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/ || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_FLEXI || x.ID == (int)LP.WSC.Core.Utilites.PlanType.Line_Validity || x.ID == (int)LP.WSC.Core.Utilites.PlanType.Kidzonet).ToList();
                             IsPlanPaused = currents.IsHibernateRequested ? currents.IsHibernateRequested : currents.NextRenewalDetails.IsPaused;
                             if (currents.FUPDetails != null)
                             {
@@ -1602,6 +1603,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             CurrentPlansResponseobj.Local.NextPlansRenewalDetails.RenewalDate = currents.NextRenewalDetails.NextRenewalDate.ToWSCFormat();
                             CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PaymentDate = currents.NextRenewalDetails.NextPaymentDate.ToWSCFormat();
                             CurrentPlansResponseobj.Local.PackName = currents.CustomerServices.Where(y => y.ServiceChargingType == eServiceChargingType.RenewableBundle).Select(x => x.PackCode).FirstOrDefault();
+
                             CurrentPlansResponseobj.Local.AllowChangePlan = currents.NextRenewalDetails.AllowChangePlan;
                             CurrentPlansResponseobj.Local.AllowChangePlan = DisableAllowChangePlan == true ? true : currents.NextRenewalDetails.AllowChangePlan;
 
@@ -1717,7 +1719,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                         SubscriptionID = subscription.SubscriptionId,
                                         canBoost = planType.Name == "VOICE-FLEXI" ? false : IfCanBoost,
                                         Countries = _countries,
-                                        TimeSegment = subscription.TimeSegment.ToString()
+                                        TimeSegment = subscription.TimeSegment.ToString(),
 
                                     }
 
@@ -1754,7 +1756,6 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                             subscriptionPlan.NextRenew = new List<PurchasablePlan>();
                                             PurchasablePlan ObjPurchasablePlan = new PurchasablePlan();
                                             ObjPurchasablePlan.SubscriptionID = subscription.Id;
-
                                             if (subscription.CurrentServiceID != subscription.FutureServiceID)
                                             {
                                                 ObjPurchasablePlan.ID = subscription.FutureServiceID;
@@ -1858,6 +1859,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                             ObjPurchasablePlan.Countries = _countries;
 
                                                         }
+
                                                         subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
 
                                                     }
@@ -1879,6 +1881,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                         ObjPurchasablePlan.ZoneID = AvailablePlans.ZoneID;
                                                         ObjPurchasablePlan.simType = AvailablePlans.simType;
                                                         ObjPurchasablePlan.PlanValidity = Convert.ToInt16(AvailablePlans?.Validity ?? "0");
+
 
 
 
@@ -1933,7 +1936,6 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                                                     ObjPurchasablePlan.Countries = _countries;
 
                                                 }
-
 
                                                 NextPlansList.Add(subscription.CurrentServiceID);
                                                 subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
@@ -2040,6 +2042,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             CurrentPlansResponseobj.Local.PackagePrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
                             CurrentPlansResponseobj.Local.DiscountedPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
                             CurrentPlansResponseobj.Local.PlanPrice = planPrice.MonthlyNetCost - planPrice.PromotionDiscountAmount;
+                            CurrentPlansResponseobj.Local.FeatureAttributes = LP.WSC.Core.General.TransformFeatures.ParseFeatureAttribute(planPrice.FeatureAttributes);
 
 
                         }
@@ -2056,6 +2059,8 @@ namespace LP.WSC.Micro.GetPlans.API.V7
 
 
                             //}
+                            CurrentPlansResponseobj.Local.NextPlansRenewalDetails.FeatureAttributes = LP.WSC.Core.General.TransformFeatures.ParseFeatureAttribute(nextRenewalPrice.FeatureAttributes);
+
 
                         }
                         else
@@ -2064,6 +2069,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             CurrentPlansResponseobj.Local.NextPlansRenewalDetails.PackagePrice = CurrentPlansResponseobj.Local.PackagePrice;
                             CurrentPlansResponseobj.Local.NextPlansRenewalDetails.DiscountedPrice = CurrentPlansResponseobj.Local.DiscountedPrice;
                             CurrentPlansResponseobj.Local.NextRenewalPackagePrice = CurrentPlansResponseobj.Local.PackagePrice;
+
 
 
                         }
@@ -2955,6 +2961,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                             purchasablePlan.Unit = "milliseconds";
                         }
                         purchasablePlan.simType = _simType;
+
                         plans.Add(purchasablePlan);
                     }
                 }

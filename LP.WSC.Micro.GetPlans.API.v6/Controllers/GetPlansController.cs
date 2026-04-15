@@ -98,7 +98,7 @@ namespace LP.WSC.Micro.GetPlans.API.V6.Controllers
                     return returnParam;
                 }
             }
-        }        
+        }
 
         #region API Validation MSG
         [APIResponse(-206, "Invalid serviceTypes Format , please enter the serviceTypes separated by comma(,).")]
@@ -119,7 +119,7 @@ namespace LP.WSC.Micro.GetPlans.API.V6.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan, MSISDN, isIncludePromotion ?? false, true);
+                        returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan, MSISDN, isIncludePromotion ?? false, (bool)IsEligibleForMviva);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetAvailablePlansByProductCodev4");
                         // return returnParam;
@@ -177,7 +177,7 @@ namespace LP.WSC.Micro.GetPlans.API.V6.Controllers
                     return returnParam;
                 }
             }
-        }        
+        }
 
         #region API Validation MSG
         [APIResponse(-8002, "Invalid MSISDN.")]
@@ -1003,6 +1003,60 @@ namespace LP.WSC.Micro.GetPlans.API.V6.Controllers
                     faildresponse.ErrorCode = returnParam.Response.Code;
                     faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+        [Route("CheckLineValidityEligibility")]
+        [HttpGet]
+        public EvaluateContentServicesResponse CheckLineValidityEligibility(string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+            EvaluateContentServicesResponse returnParam = new EvaluateContentServicesResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (GetPlansOperation opration = new GetPlansOperation())
+                    {
+                        returnParam = opration.IsEligibleForLineValidity(MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "CheckLineValidityEligibility");
+                    }
                 }
                 catch (UnAuthorizedException e)
                 {

@@ -1,13 +1,16 @@
-﻿using System;
+﻿using LP.WSC.Core.ExternalProductAPIs;
+using LP.WSC.Core.General;
+using LP.WSC.Micro.DataContract.Extras;
+using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Serialization;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
-using LP.WSC.Core.General;
-using System.Runtime.Serialization;
-using LP.WSC.Micro.DataContract.Extras;
-using System.Security.Cryptography.X509Certificates;
-using LP.WSC.Core.ExternalProductAPIs;
+using static LP.WSC.Core.General.TransformFeatures;
+using static LP.WSC.Core.General.TransformToGenericItems;
 
 namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 {
@@ -72,7 +75,12 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
         [DataMember]
         public string PackTag { get; set; }
-
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public List<FeatureAttribute> FeatureAttributes { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public List<Item> SmartTags { get; set; }
     }
 
 
@@ -409,6 +417,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
         [DataMember]
         public bool EnablePayLater { set; get; }
+       
+
     }
 
 
@@ -746,10 +756,16 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public decimal Value { get; set; }
     }
 
-    
 
 
+    public enum Screens
+    {
 
-   
+        StoreFront = 1,
+        Plans = 2
+
+    }
+
+
 
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -25,6 +25,7 @@ namespace LP.WSC.Core.PelatroIntergration
         public string offerStartDate { get; set; }
         public string offerEndDate { get; set; }
         public string offerCategory { get; set; }
+        public string offerSubCategory { get; set; }
         public int campaignId { get; set; }
         public long priority { get; set; }
         public string Id { get; set; }
@@ -49,6 +50,7 @@ namespace LP.WSC.Core.PelatroIntergration
         public string remainingEffort { get; set; }
         public string categoryPriority { get; set; }
         public string categoryName { get; set; }
+        public string category { get; set; }
         public string planPriceDiscounted { get; set; }
         public string planPriceOriginal { get; set; }
         public string bonusAllowanceDataSocialData { get; set; }
@@ -60,6 +62,7 @@ namespace LP.WSC.Core.PelatroIntergration
         public string blueStripIconsUrl1 { get; set; }
         public string blueStripIconsUrl2 { get; set; }
         public string blueStripIconsUrl3 { get; set; }
+        public string navigationId1 { get; set; }
         public string navigationId5 { get; set; }
         public string bannerFlag { get; set; }
         // Other properties as needed...

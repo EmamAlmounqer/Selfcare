@@ -5194,6 +5194,9 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ProductCodeField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SmartTagsField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -5278,6 +5281,19 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
                 if ((object.ReferenceEquals(this.ProductCodeField, value) != true)) {
                     this.ProductCodeField = value;
                     this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string SmartTags {
+            get {
+                return this.SmartTagsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SmartTagsField, value) != true)) {
+                    this.SmartTagsField = value;
+                    this.RaisePropertyChanged("SmartTags");
                 }
             }
         }
@@ -6071,10 +6087,10 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
         System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetBrowsePlansResponse> GetBrowsePlansListAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetPopularPlansList", ReplyAction="http://tempuri.org/IStoreFrontServices/GetPopularPlansListResponse")]
-        LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPopularPlansResponse GetPopularPlansList();
+        LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPopularPlansResponse GetPopularPlansList(int screenId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetPopularPlansList", ReplyAction="http://tempuri.org/IStoreFrontServices/GetPopularPlansListResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPopularPlansResponse> GetPopularPlansListAsync();
+        System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPopularPlansResponse> GetPopularPlansListAsync(int screenId);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -6448,12 +6464,12 @@ namespace LP.WSC.Micro.StoreFront.API.StoreFrontReference {
             return base.Channel.GetBrowsePlansListAsync();
         }
         
-        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPopularPlansResponse GetPopularPlansList() {
-            return base.Channel.GetPopularPlansList();
+        public LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPopularPlansResponse GetPopularPlansList(int screenId) {
+            return base.Channel.GetPopularPlansList(screenId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPopularPlansResponse> GetPopularPlansListAsync() {
-            return base.Channel.GetPopularPlansListAsync();
+        public System.Threading.Tasks.Task<LP.WSC.Micro.StoreFront.API.StoreFrontReference.GetPopularPlansResponse> GetPopularPlansListAsync(int screenId) {
+            return base.Channel.GetPopularPlansListAsync(screenId);
         }
     }
 }

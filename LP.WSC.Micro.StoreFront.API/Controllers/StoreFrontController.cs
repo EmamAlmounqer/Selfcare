@@ -35,7 +35,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
                 {
                     using (StoreFrontOperation frontOperation = new StoreFrontOperation())
                     {
-                        CategoryListResponse result = frontOperation.CategoryList(msisdn, (bool)IsEligibleForMviva);
+                        CategoryListResponse result = frontOperation.CategoryList(msisdn, IsEligibleForMviva ?? false);
                         returnParam = result;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CategoryList");
@@ -624,7 +624,7 @@ namespace LP.WSC.Micro.StoreFront.API.Controllers
         [APIResponse(-180, "FAILED.")]
         [Route("PopularPlans")]
         [HttpGet]
-        public PopularPlansResponse GetPopularPlans(string MSISDN)
+        public PopularPlansResponse GetPopularPlans(string MSISDN=null)
         {
             var param = new Dictionary<string, object>();
 

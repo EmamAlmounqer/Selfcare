@@ -11,8 +11,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API.Utils
     {
         private static readonly Dictionary<string, int> PackTagOrder = new Dictionary<string, int>()
         {
-            { "mostpopular", 1 },
-            { "recommended", 2 }
+            { "indemand", 1 },
+            { "mostpopular", 2 },
+            { "recommended", 3 }
         };
 
         private static readonly Dictionary<string, int> PrepaidServicesOrder = new Dictionary<string, int>()
@@ -23,7 +24,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API.Utils
             { eServiceType.DATA_SOCIAL.ToString().Replace("_", "-"), 4 }
         };
 
-            private static readonly Dictionary<string, int> PostpaidServicesOrder = new Dictionary<string, int>()
+        private static readonly Dictionary<string, int> PostpaidServicesOrder = new Dictionary<string, int>()
         {
             { eServiceType.DATA.ToString(), 1 },
             { eServiceType.DATA_SOCIAL.ToString().Replace("_", "-"), 2 },

@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.ActvationService;
+using LP.WSC.Core.ActvationService;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -1093,7 +1093,8 @@ namespace LP.WSC.Core.CRMIntegration
    
     public class CRMPendingInvoiceResponse
     {
-       
+        public string CustomerName { get; set; }
+
         public string MSISDN { get; set; }
 
        
@@ -1108,7 +1109,8 @@ namespace LP.WSC.Core.CRMIntegration
        
         public string SuspensionDate { get; set; }
 
-       
+        /// <summary>CRM sends <c>recieptNumber</c> (typo). Mapped to <see cref="ReceiptNumber"/> for use as <c>receiptNumber</c> in API responses.</summary>
+        [JsonProperty("recieptNumber")]
         public string ReceiptNumber { get; set; }
 
        
@@ -1116,6 +1118,15 @@ namespace LP.WSC.Core.CRMIntegration
 
         
         public string Email { get; set; }
+    }
+
+    public class CRMCheckUnpaidBillsResponse
+    {
+        public string CustomerName { get; set; }
+        public bool HasUnpaidBills { get; set; }
+        public decimal TotalUnpaidAmount { get; set; }
+        public string Currency { get; set; }
+        public int BillsCount { get; set; }
     }
 
 }

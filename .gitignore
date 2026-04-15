@@ -214,3 +214,4 @@ FakesAssemblies/
 /LP.WSC.DataAccess/DWHStagingDataEntities.Designer.cs
 /LP.WSC.DataAccess/DWHStagingDataEntities.edmx
 /LP.WSC.DataAccess/DWHStagingDataEntities.edmx.diagram
+.idea/workspace.xml

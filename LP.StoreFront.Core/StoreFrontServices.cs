@@ -2140,7 +2140,7 @@ namespace LP.Storefront.Core
             }
         }
        
-        GetPopularPlansResponse IStoreFrontServices.GetPopularPlansList()
+        GetPopularPlansResponse IStoreFrontServices.GetPopularPlansList(int screenId)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -2150,7 +2150,7 @@ namespace LP.Storefront.Core
             {
                 try
                 {
-                    returnParam = StoreFrontOperations.GetPopularPlansList();
+                    returnParam = StoreFrontOperations.GetPopularPlansList(screenId);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetPopularPlansList");
                     return returnParam;

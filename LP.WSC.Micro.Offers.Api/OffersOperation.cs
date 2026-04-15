@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.General;
+using LP.WSC.Core.General;
 using LP.WSC.Core.PelatroIntergration;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
@@ -12,6 +12,7 @@ using RestSharp.Serialization.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Globalization;
 using System.Linq;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
@@ -1555,6 +1556,8 @@ namespace LP.WSC.Micro.Offers.Api
             }
             int productCode;
             string ContentType;
+            var originalPrice = ParseDecimalValue(primaryMessage?.message?.planPriceOriginal);
+            var discountedPrice = ParseDecimalValue(primaryMessage?.message?.planPriceDiscounted);
             return new MappedOffer
             {
                 Id = sourceOffer.Id,
@@ -1566,6 +1569,7 @@ namespace LP.WSC.Micro.Offers.Api
                 offerEndDate = sourceOffer.offerEndDate,
                 priority = sourceOffer.priority,
                 cardStyle = primaryMessage?.message?.cardStyle ?? string.Empty,
+                onlyBanner = string.Equals(primaryMessage?.message?.cardStyle, "bannerOnly", StringComparison.OrdinalIgnoreCase),
                 imageIdUrl = primaryMessage?.message?.imageIdUrl ?? string.Empty,
                 header = primaryMessage?.message?.header ?? string.Empty,
                 text = primaryMessage?.message?.text ?? string.Empty,
@@ -1584,12 +1588,14 @@ namespace LP.WSC.Micro.Offers.Api
                 bonusValidity = primaryMessage?.message?.bonusValidity ?? string.Empty,
                 planPriceDiscounted = primaryMessage?.message?.planPriceDiscounted ?? string.Empty,
                 planPriceOriginal = primaryMessage?.message?.planPriceOriginal ?? string.Empty,
-                planPriceOriginalVATIncl = !string.IsNullOrEmpty(primaryMessage?.message?.planPriceOriginal) ? (Convert.ToDecimal(primaryMessage?.message?.planPriceOriginal) + (Convert.ToDecimal(primaryMessage?.message?.planPriceOriginal) * _vATPercent)) : 0,
-                planPriceDiscountedVATIncl = !string.IsNullOrEmpty(primaryMessage?.message?.planPriceDiscounted) ? (Convert.ToDecimal(primaryMessage?.message?.planPriceDiscounted) + (Convert.ToDecimal(primaryMessage?.message?.planPriceDiscounted) * _vATPercent)) : 0,
+                planPriceOriginalVATIncl = originalPrice > 0 ? originalPrice + (originalPrice * _vATPercent) : 0,
+                planPriceDiscountedVATIncl = discountedPrice > 0 ? discountedPrice + (discountedPrice * _vATPercent) : 0,
                 planIdEventId = primaryMessage?.message?.planIdEventId ?? string.Empty,
                 blueStripIconsUrl1 = primaryMessage?.message?.blueStripIconsUrl1 ?? string.Empty,
                 blueStripIconsUrl2 = primaryMessage?.message?.blueStripIconsUrl2 ?? string.Empty,
                 blueStripIconsUrl3 = primaryMessage?.message?.blueStripIconsUrl3 ?? string.Empty,
+                navigationId1 = primaryMessage?.message?.navigationId1 ?? string.Empty,
+                deepLink = primaryMessage?.message?.navigationId1 ?? string.Empty,
                 navigationId5 = primaryMessage?.message?.navigationId5 ?? string.Empty,
                 bannerFlag = primaryMessage?.message?.bannerFlag ?? string.Empty,
                 PreDefinedBundle = GetPlans(primaryMessage?.message?.planIdEventId ?? string.Empty, primaryMessage?.message ?? null, MSISDN, out productCode, out ContentType),
@@ -1962,6 +1968,27 @@ namespace LP.WSC.Micro.Offers.Api
             {
                 LP.WSC.Core.Logs.Logs.IntegrationError("AddCVMBonuses", "Error: " + ex.Message);
             }
+        }
+        private decimal ParseDecimalValue(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return 0m;
+
+            var match = Regex.Match(value, @"\d+(\.\d+)?");
+
+            if (!match.Success)
+                return 0m;
+
+            decimal result; 
+
+            decimal.TryParse(
+                match.Value,
+                NumberStyles.AllowDecimalPoint,
+                CultureInfo.InvariantCulture,
+                out result
+            );
+
+            return result;
         }
     }
 }

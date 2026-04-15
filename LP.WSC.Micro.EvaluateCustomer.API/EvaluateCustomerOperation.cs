@@ -43,18 +43,27 @@ namespace LP.WSC.Micro.EvaluateCustomer.API
             {
                 Customer = db.Customer_Rating.Where(x => x.CustIDNo == CustomerID).OrderByDescending(x => x.Timestamp).FirstOrDefault();
 
-                if (Customer != null && Customer.ValidUntill >= DateTime.UtcNow)
+                if (Customer != null && Customer.ValidUntill >= DateTime.Now)
                 {
 
-                    ScoreSource scoreSource = db.ScoreSources.FirstOrDefault(x => x.Id == Customer.SourceId);
+                    //ScoreSource scoreSource = db.ScoreSources.FirstOrDefault(x => x.Id == Customer.SourceId);
                     scoringResponse.Scoring = new Scoring();
                     scoringResponse.Scoring.score = Customer.MappedValue;
                     scoringResponse.Scoring.SimaScore = Customer.SourceScoreValue;
-                    scoringResponse.Scoring.source = scoreSource.Id != 1 ? "DWH" : scoreSource.Name;
+                    //scoringResponse.Scoring.source = scoreSource.Id != 1 ? "DWH" : scoreSource.Name;
+                    scoringResponse.Scoring.source = "DWH";
                     return scoringResponse;
 
                 }
-                
+                else
+                {
+                    scoringResponse.Scoring = new Scoring();
+                    scoringResponse.Scoring.score = 5;
+                    scoringResponse.Scoring.SimaScore = 0;
+                    scoringResponse.Scoring.source = "DWH";
+                    return scoringResponse;
+                }
+
                 var DwhScore = 0;
                 #region DWH
                 VerticaConnection DWHConnection = new VerticaConnection();

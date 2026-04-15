@@ -131,6 +131,9 @@
     <Compile Include="PopularPlansDetails.cs">
       <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="PopularPlansOrdering.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SCModel.Context.cs">
       <AutoGen>True</AutoGen>
@@ -146,6 +149,9 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>SCModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Screens.cs">
+      <DependentUpon>SFModel.tt</DependentUpon>
     </Compile>
     <Compile Include="SFModel.Context.cs">
       <AutoGen>True</AutoGen>

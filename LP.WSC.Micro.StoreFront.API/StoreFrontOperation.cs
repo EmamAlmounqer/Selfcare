@@ -551,7 +551,7 @@ namespace LP.WSC.Micro.StoreFront.API
                                 foreach (int Zones in plan.ZoneIds)
                                 {
 
-                                    string _CountryCodeISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Zones)).CountryCodeISO3;
+                                    string _CountryCodeISO3 = CountriesWithOperators.Where(x => x.ZoneIds.Contains(Zones)).FirstOrDefault()?.CountryCodeISO3;
                                     _countries.Add(_CountryCodeISO3);
                                 }
                             }
@@ -563,7 +563,8 @@ namespace LP.WSC.Micro.StoreFront.API
                                 Value = ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.SMS_INT || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_IN_ROM || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_FLEXI) ? plan.InitialValue : string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
                                 PlanID = (int)plan.Id,
                                 ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType),
-                                Validity = plan.DurationInDays
+                                Validity = plan.DurationInDays,
+                              //  SocialChannels=plan.sele
 
                             });
 
@@ -663,9 +664,8 @@ namespace LP.WSC.Micro.StoreFront.API
                             MVIVAblueStripIconsUrl3 = mVIVAblueStrips.MVIVAblueStripIconsUrl3,
                             MVIVAnavigationId5 = mVIVAblueStrips.MVIVAnavigationId5,
                             MVIVAofferEndDate = mVIVAblueStrips.MVIVAofferEndDate,
-                            MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate
-
-
+                            MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate,
+                            FeatureAttributes = LP.WSC.Core.General.TransformFeatures.ParseFeatureAttribute(service.PlanPrice.FeatureAttributes)
                         });
                     }
                     getPreDefinedBundlesResponse.ProductCode = productCode;
@@ -1085,7 +1085,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 //Registration customerRegistration = db.Registration.Where(x => x.ID == regId && !string.IsNullOrEmpty(x.Email) && !string.IsNullOrEmpty(x.Password)).FirstOrDefault();
                 //if (customerRegistration != null)
                 //    result = true;
-                Booked_Numbers booked_Number = db.Booked_Numbers.Where(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == 3).FirstNonDefault();
+                Booked_Numbers booked_Number = db.Booked_Numbers.Where(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == 3).FirstOrDefault();
                 if (booked_Number != null)
                     result = true;
             }
@@ -1123,10 +1123,12 @@ namespace LP.WSC.Micro.StoreFront.API
             CategoryListResponse response = new CategoryListResponse();
 
             int RegId = -1;
+
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
                 RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
+
             // check brand
             string brand = HttpClientContext.Get("Virgin-Brand");
             string channel = HttpClientContext.Get("ChannelID");
@@ -1165,7 +1167,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 // check if the current user has an account in SelfCare
                 bool isCustomerHasActiveAccount = CheckCustomerActiveAccountInSelfCare(RegId);
 
-                var customerEligibilityId = db.Registration.Where(x => x.ID == RegId).FirstOrDefault().CustomerEligibililtyID;
+                var customerEligibilityId = db.Registration.Where(x => x.ID == RegId).FirstOrDefault()?.CustomerEligibililtyID;
                 var customerEligibility = db.CustomerEligibililty.Where(x => x.ID == customerEligibilityId).FirstOrDefault();
 
                 customerIDType = isCustomerHasActiveAccount ? customerEligibility?.IDType : "";
@@ -1961,7 +1963,7 @@ namespace LP.WSC.Micro.StoreFront.API
                 {
                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
-                    configResponse = client.GetPopularPlansList();
+                    configResponse = client.GetPopularPlansList((int)Screens.StoreFront);
                 }
             }
             return configResponse;
@@ -2064,7 +2066,10 @@ namespace LP.WSC.Micro.StoreFront.API
                         ProductCode = b.ProductCode,
                         Promotions = b.Promotions,
                         simType = b.simType,
-                        VATPercentage = b.VATPercentage
+                        VATPercentage = b.VATPercentage,
+                        FeatureAttributes = b.FeatureAttributes,
+                        SmartTags = LP.WSC.Core.General.TransformToGenericItems.ToGenericItems(configuredPopularPlan?.SmartTags),
+
                     })
                     .ToList();
 
@@ -2548,7 +2553,9 @@ namespace LP.WSC.Micro.StoreFront.API
                             DiscountedPriceVATIncl = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             PlanCardDiscountedPrice = service.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * service.PlanPrice.NetCost)),
                             PlanCardPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
-                            OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount)))
+                            OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
+                            FeatureAttributes = LP.WSC.Core.General.TransformFeatures.ParseFeatureAttribute(service.PlanPrice.FeatureAttributes)
+
                         });
                     }
                 }

@@ -3143,65 +3143,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="APIValue" Type="nvarchar" MaxLength="500" />
           <Property Name="SessionID" Type="int" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.GetProductSellingTransaction' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="GetProductSellingTransaction">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="MSISDN" />
-            <PropertyRef Name="ProductID" />
-            <PropertyRef Name="DealerCode" />
-            <PropertyRef Name="Brand" />
-            <PropertyRef Name="AccountNo" />
-            <PropertyRef Name="DateTime" />
-            <PropertyRef Name="Price" />
-          </Key>
-          <Property Name="ID" Type="bigint" Nullable="false" />
-          <Property Name="MSISDN" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="ProductID" Type="int" Nullable="false" />
-          <Property Name="ProductName" Type="varchar" MaxLength="150" />
-          <Property Name="DealerCode" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="Brand" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="AccountNo" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="DateTime" Type="datetime" Nullable="false" />
-          <Property Name="Price" Type="numeric" Precision="18" Scale="2" Nullable="false" />
-          <Property Name="ReferenceID" Type="uniqueidentifier" />
-        </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.ProductSellingTransaction' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="ProductSellingTransaction">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="MSISDN" />
-            <PropertyRef Name="ProductID" />
-            <PropertyRef Name="DealerCode" />
-            <PropertyRef Name="Brand" />
-            <PropertyRef Name="AccountNo" />
-            <PropertyRef Name="DateTime" />
-            <PropertyRef Name="Price" />
-          </Key>
-          <Property Name="ID" Type="bigint" Nullable="false" />
-          <Property Name="MSISDN" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="ProductID" Type="int" Nullable="false" />
-          <Property Name="ProductName" Type="varchar" MaxLength="150" />
-          <Property Name="DealerCode" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="Brand" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="AccountNo" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="DateTime" Type="datetime" Nullable="false" />
-          <Property Name="Price" Type="numeric" Precision="18" Scale="2" Nullable="false" />
-          <Property Name="ReferenceID" Type="uniqueidentifier" />
-        </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="RefundableTransactions">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="Email" />
-          </Key>
-          <Property Name="ID" Type="int" Nullable="false" />
-          <Property Name="Email" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
-        </EntityType>
         <Association Name="FK_AbsherDetails_AbsherCategory">
           <End Role="AbsherCategory" Type="Self.AbsherCategory" Multiplicity="0..1" />
           <End Role="AbsherDetails" Type="Self.AbsherDetails" Multiplicity="*" />
@@ -5004,88 +4945,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Function Name="ConfirmPayment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="PaymentTransactionId" Type="int" Mode="In" />
-          <Parameter Name="Result" Type="bit" Mode="InOut" />
-        </Function>
-        <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
-        <Function Name="GetInstantCommissionReport" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="From" Type="varchar" Mode="In" />
-          <Parameter Name="To" Type="varchar" Mode="In" />
-          <Parameter Name="DealerCode" Type="varchar" Mode="In" />
-        </Function>
-        <Function Name="GetPendingFPEs" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
-        <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
-          <Parameter Name="owner_id" Type="int" Mode="In" />
-          <Parameter Name="version" Type="int" Mode="In" />
-          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
-        </Function>
-        <Function Name="sp_creatediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
-          <Parameter Name="owner_id" Type="int" Mode="In" />
-          <Parameter Name="version" Type="int" Mode="In" />
-          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
-        </Function>
-        <Function Name="sp_dropdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
-          <Parameter Name="owner_id" Type="int" Mode="In" />
-        </Function>
-        <Function Name="sp_helpdiagramdefinition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
-          <Parameter Name="owner_id" Type="int" Mode="In" />
-        </Function>
-        <Function Name="sp_helpdiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
-          <Parameter Name="owner_id" Type="int" Mode="In" />
-        </Function>
-        <Function Name="SP_IsSendStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="ID" Type="int" Mode="In" />
-          <Parameter Name="Result" Type="bit" Mode="InOut" />
-        </Function>
-        <Function Name="sp_renamediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
-          <Parameter Name="owner_id" Type="int" Mode="In" />
-          <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
-        </Function>
-        <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
-        <Function Name="SyncProducts" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
-        <Function Name="usp_Backfill_BookedNumbers" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="PkColumn" Type="nvarchar" Mode="In" />
-          <Parameter Name="BatchSize" Type="int" Mode="In" />
-          <Parameter Name="StartID" Type="int" Mode="In" />
-          <Parameter Name="EndID" Type="int" Mode="In" />
-        </Function>
-        <Function Name="usp_Backfill_CustomerAgeRange" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="PkColumn" Type="nvarchar" Mode="In" />
-          <Parameter Name="BatchSize" Type="int" Mode="In" />
-          <Parameter Name="StartID" Type="int" Mode="In" />
-          <Parameter Name="EndID" Type="int" Mode="In" />
-        </Function>
-        <Function Name="usp_Backfill_CustomerEligibililty" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="PkColumn" Type="nvarchar" Mode="In" />
-          <Parameter Name="BatchSize" Type="int" Mode="In" />
-          <Parameter Name="StartID" Type="int" Mode="In" />
-          <Parameter Name="EndID" Type="int" Mode="In" />
-        </Function>
-        <Function Name="usp_Backfill_Registration" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="PkColumn" Type="nvarchar" Mode="In" />
-          <Parameter Name="BatchSize" Type="int" Mode="In" />
-          <Parameter Name="StartID" Type="int" Mode="In" />
-          <Parameter Name="EndID" Type="int" Mode="In" />
-        </Function>
-        <Function Name="usp_Backfill_RegistrationLoginProvider" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="PkColumn" Type="nvarchar" Mode="In" />
-          <Parameter Name="BatchSize" Type="int" Mode="In" />
-          <Parameter Name="StartID" Type="int" Mode="In" />
-          <Parameter Name="EndID" Type="int" Mode="In" />
-        </Function>
-        <Function Name="usp_Backfill_RegistrationLoginProviderDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="PkColumn" Type="nvarchar" Mode="In" />
-          <Parameter Name="BatchSize" Type="int" Mode="In" />
-          <Parameter Name="StartID" Type="int" Mode="In" />
-          <Parameter Name="EndID" Type="int" Mode="In" />
-        </Function>
         <EntityContainer Name="WSCModelStoreContainer">
           <EntitySet Name="AbsherCategory" EntityType="Self.AbsherCategory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AbsherDetails" EntityType="Self.AbsherDetails" Schema="dbo" store:Type="Tables" />
@@ -5461,41 +5320,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
     [SIMDeliveryOptionMapping].[IDType] AS [IDType], 
     [SIMDeliveryOptionMapping].[SIMDeliveryOptionId] AS [SIMDeliveryOptionId]
     FROM [dbo].[SIMDeliveryOptionMapping] AS [SIMDeliveryOptionMapping]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="GetProductSellingTransaction" EntityType="Self.GetProductSellingTransaction" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [GetProductSellingTransaction].[ID] AS [ID], 
-    [GetProductSellingTransaction].[MSISDN] AS [MSISDN], 
-    [GetProductSellingTransaction].[ProductID] AS [ProductID], 
-    [GetProductSellingTransaction].[ProductName] AS [ProductName], 
-    [GetProductSellingTransaction].[DealerCode] AS [DealerCode], 
-    [GetProductSellingTransaction].[Brand] AS [Brand], 
-    [GetProductSellingTransaction].[AccountNo] AS [AccountNo], 
-    [GetProductSellingTransaction].[DateTime] AS [DateTime], 
-    [GetProductSellingTransaction].[Price] AS [Price], 
-    [GetProductSellingTransaction].[ReferenceID] AS [ReferenceID]
-    FROM [dbo].[GetProductSellingTransaction] AS [GetProductSellingTransaction]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="ProductSellingTransaction" EntityType="Self.ProductSellingTransaction" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [ProductSellingTransaction].[ID] AS [ID], 
-    [ProductSellingTransaction].[MSISDN] AS [MSISDN], 
-    [ProductSellingTransaction].[ProductID] AS [ProductID], 
-    [ProductSellingTransaction].[ProductName] AS [ProductName], 
-    [ProductSellingTransaction].[DealerCode] AS [DealerCode], 
-    [ProductSellingTransaction].[Brand] AS [Brand], 
-    [ProductSellingTransaction].[AccountNo] AS [AccountNo], 
-    [ProductSellingTransaction].[DateTime] AS [DateTime], 
-    [ProductSellingTransaction].[Price] AS [Price], 
-    [ProductSellingTransaction].[ReferenceID] AS [ReferenceID]
-    FROM [dbo].[ProductSellingTransaction] AS [ProductSellingTransaction]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="RefundableTransactions" EntityType="Self.RefundableTransactions" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [RefundableTransactions].[ID] AS [ID], 
-    [RefundableTransactions].[Email] AS [Email], 
-    [RefundableTransactions].[Amount] AS [Amount]
-    FROM [dbo].[RefundableTransactions] AS [RefundableTransactions]</DefiningQuery>
           </EntitySet>
           <AssociationSet Name="FK_AbsherDetails_AbsherCategory" Association="Self.FK_AbsherDetails_AbsherCategory">
             <End Role="AbsherCategory" EntitySet="AbsherCategory" />
@@ -8885,6 +8709,48 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="Key" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Value" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
         </EntityType>
+        <EntityType Name="TygoOrders">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VirginOrderId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="VirginCheckoutId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TygoOrderId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TygoCheckoutId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TygoTransactionId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="BookedNumberID" Type="Int32" Nullable="false" />
+          <Property Name="ServicePaymentID" Type="Int32" />
+          <Property Name="ESimDetailsID" Type="Int32" />
+          <Property Name="OtpID" Type="Int32" />
+          <Property Name="OrderStatus" Type="Int32" Nullable="false" />
+          <Property Name="PlanID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SimTypeId" Type="Int32" Nullable="false" />
+          <Property Name="ExpiresAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FeesJson" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="PaymentEntityType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PaymentDate" Type="DateTime" Precision="3" />
+          <Property Name="NafathTransactionStatus" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ActivationStatus" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="RowVersion" Type="Binary" MaxLength="8" FixedLength="true" Nullable="false" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="IsOtpVerified" Type="Boolean" />
+          <Property Name="UserSelectedPlanID" Type="Int32" />
+          <Property Name="IDType" Type="Int32" />
+          <Property Name="Nationality" Type="Int32" />
+          <Property Name="OtpReferenceNo" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="OtpResendCount" Type="Int32" Nullable="false" />
+          <Property Name="OtpValidationAttempts" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="Self.FK_TygoOrders_BookedNumbers" FromRole="TygoOrders" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="ESimDetails" Relationship="Self.FK_TygoOrders_ESimDetails" FromRole="TygoOrders" ToRole="ESimDetails" />
+          <NavigationProperty Name="OTP" Relationship="Self.FK_TygoOrders_OTP" FromRole="TygoOrders" ToRole="OTP" />
+          <NavigationProperty Name="Registration" Relationship="Self.FK_TygoOrders_Registration" FromRole="TygoOrders" ToRole="Registration" />
+          <NavigationProperty Name="ServicePayment" Relationship="Self.FK_TygoOrders_ServicePayment" FromRole="TygoOrders" ToRole="ServicePayment" />
+          <NavigationProperty Name="UserSelectedPlan" Relationship="Self.FK_TygoOrders_UserSelectedPlan" FromRole="TygoOrders" ToRole="UserSelectedPlan" />
+        </EntityType>
         <EntityType Name="UniqueNumber">
           <Key>
             <PropertyRef Name="Id" />
@@ -9441,59 +9307,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <Property Name="IDType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="SIMDeliveryOptionId" Type="Int32" Nullable="false" />
           <NavigationProperty Name="SIMDeliveryOption" Relationship="Self.FK_SIMDeliveryOptionMapping_SIMDeliveryOption" FromRole="SIMDeliveryOptionMapping" ToRole="SIMDeliveryOption" />
-        </EntityType>
-        <EntityType Name="GetProductSellingTransaction">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="MSISDN" />
-            <PropertyRef Name="ProductID" />
-            <PropertyRef Name="DealerCode" />
-            <PropertyRef Name="Brand" />
-            <PropertyRef Name="AccountNo" />
-            <PropertyRef Name="DateTime" />
-            <PropertyRef Name="Price" />
-          </Key>
-          <Property Name="ID" Type="Int64" Nullable="false" />
-          <Property Name="MSISDN" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="ProductID" Type="Int32" Nullable="false" />
-          <Property Name="ProductName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="DealerCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="AccountNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="DateTime" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="Price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
-          <Property Name="ReferenceID" Type="Guid" />
-        </EntityType>
-        <EntityType Name="ProductSellingTransaction">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="MSISDN" />
-            <PropertyRef Name="ProductID" />
-            <PropertyRef Name="DealerCode" />
-            <PropertyRef Name="Brand" />
-            <PropertyRef Name="AccountNo" />
-            <PropertyRef Name="DateTime" />
-            <PropertyRef Name="Price" />
-          </Key>
-          <Property Name="ID" Type="Int64" Nullable="false" />
-          <Property Name="MSISDN" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="ProductID" Type="Int32" Nullable="false" />
-          <Property Name="ProductName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="DealerCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="Brand" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="AccountNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="DateTime" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="Price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
-          <Property Name="ReferenceID" Type="Guid" />
-        </EntityType>
-        <EntityType Name="RefundableTransactions">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="Email" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" />
-          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
         </EntityType>
         <Association Name="FK_AbsherDetails_AbsherCategory">
           <End Role="AbsherCategory" Type="Self.AbsherCategory" Multiplicity="0..1" />
@@ -11519,9 +11332,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
           <EntitySet Name="Province_BackUp" EntityType="Self.Province_BackUp" />
           <EntitySet Name="RegLogDetails" EntityType="Self.RegLogDetails" />
           <EntitySet Name="SIMDeliveryOptionMapping" EntityType="Self.SIMDeliveryOptionMapping" />
-          <EntitySet Name="GetProductSellingTransaction" EntityType="Self.GetProductSellingTransaction" />
-          <EntitySet Name="ProductSellingTransaction" EntityType="Self.ProductSellingTransaction" />
-          <EntitySet Name="RefundableTransactions" EntityType="Self.RefundableTransactions" />
           <AssociationSet Name="FK_AbsherDetails_AbsherCategory" Association="Self.FK_AbsherDetails_AbsherCategory">
             <End Role="AbsherCategory" EntitySet="AbsherCategory" />
             <End Role="AbsherDetails" EntitySet="AbsherDetails" />
@@ -12114,99 +11924,7 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
             <End Role="AccessOption" EntitySet="AccessOption" />
             <End Role="AccessType" EntitySet="AccessType" />
           </AssociationSet>
-          <FunctionImport Name="ConfirmPayment">
-            <Parameter Name="PaymentTransactionId" Mode="In" Type="Int32" />
-            <Parameter Name="Result" Mode="InOut" Type="Boolean" />
-          </FunctionImport>
-          <FunctionImport Name="GetInstantCommissionReport">
-            <Parameter Name="From" Mode="In" Type="String" />
-            <Parameter Name="To" Mode="In" Type="String" />
-            <Parameter Name="DealerCode" Mode="In" Type="String" />
-          </FunctionImport>
-          <FunctionImport Name="GetPendingFPEs" />
-          <FunctionImport Name="sp_alterdiagram">
-            <Parameter Name="diagramname" Mode="In" Type="String" />
-            <Parameter Name="owner_id" Mode="In" Type="Int32" />
-            <Parameter Name="version" Mode="In" Type="Int32" />
-            <Parameter Name="definition" Mode="In" Type="Binary" />
-          </FunctionImport>
-          <FunctionImport Name="sp_creatediagram">
-            <Parameter Name="diagramname" Mode="In" Type="String" />
-            <Parameter Name="owner_id" Mode="In" Type="Int32" />
-            <Parameter Name="version" Mode="In" Type="Int32" />
-            <Parameter Name="definition" Mode="In" Type="Binary" />
-          </FunctionImport>
-          <FunctionImport Name="sp_dropdiagram">
-            <Parameter Name="diagramname" Mode="In" Type="String" />
-            <Parameter Name="owner_id" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(WSCModel.sp_helpdiagramdefinition_Result)">
-            <Parameter Name="diagramname" Mode="In" Type="String" />
-            <Parameter Name="owner_id" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(WSCModel.sp_helpdiagrams_Result)">
-            <Parameter Name="diagramname" Mode="In" Type="String" />
-            <Parameter Name="owner_id" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="SP_IsSendStatus">
-            <Parameter Name="ID" Mode="In" Type="Int32" />
-            <Parameter Name="Result" Mode="InOut" Type="Boolean" />
-          </FunctionImport>
-          <FunctionImport Name="sp_renamediagram">
-            <Parameter Name="diagramname" Mode="In" Type="String" />
-            <Parameter Name="owner_id" Mode="In" Type="Int32" />
-            <Parameter Name="new_diagramname" Mode="In" Type="String" />
-          </FunctionImport>
-          <FunctionImport Name="sp_upgraddiagrams" />
-          <FunctionImport Name="SyncProducts" />
-          <FunctionImport Name="usp_Backfill_BookedNumbers">
-            <Parameter Name="PkColumn" Mode="In" Type="String" />
-            <Parameter Name="BatchSize" Mode="In" Type="Int32" />
-            <Parameter Name="StartID" Mode="In" Type="Int32" />
-            <Parameter Name="EndID" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="usp_Backfill_CustomerAgeRange">
-            <Parameter Name="PkColumn" Mode="In" Type="String" />
-            <Parameter Name="BatchSize" Mode="In" Type="Int32" />
-            <Parameter Name="StartID" Mode="In" Type="Int32" />
-            <Parameter Name="EndID" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="usp_Backfill_CustomerEligibililty">
-            <Parameter Name="PkColumn" Mode="In" Type="String" />
-            <Parameter Name="BatchSize" Mode="In" Type="Int32" />
-            <Parameter Name="StartID" Mode="In" Type="Int32" />
-            <Parameter Name="EndID" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="usp_Backfill_Registration">
-            <Parameter Name="PkColumn" Mode="In" Type="String" />
-            <Parameter Name="BatchSize" Mode="In" Type="Int32" />
-            <Parameter Name="StartID" Mode="In" Type="Int32" />
-            <Parameter Name="EndID" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="usp_Backfill_RegistrationLoginProvider">
-            <Parameter Name="PkColumn" Mode="In" Type="String" />
-            <Parameter Name="BatchSize" Mode="In" Type="Int32" />
-            <Parameter Name="StartID" Mode="In" Type="Int32" />
-            <Parameter Name="EndID" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="usp_Backfill_RegistrationLoginProviderDetails">
-            <Parameter Name="PkColumn" Mode="In" Type="String" />
-            <Parameter Name="BatchSize" Mode="In" Type="Int32" />
-            <Parameter Name="StartID" Mode="In" Type="Int32" />
-            <Parameter Name="EndID" Mode="In" Type="Int32" />
-          </FunctionImport>
         </EntityContainer>
-        <ComplexType Name="sp_helpdiagramdefinition_Result">
-          <Property Type="Int32" Name="version" Nullable="true" />
-          <Property Type="Binary" Name="definition" Nullable="true" />
-        </ComplexType>
-        <ComplexType Name="sp_helpdiagrams_Result">
-          <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
-          <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
-          <Property Type="Int32" Name="ID" Nullable="false" />
-          <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
-          <Property Type="Int32" Name="OwnerID" Nullable="false" />
-        </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -15528,47 +15246,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="GetProductSellingTransaction">
-            <EntityTypeMapping TypeName="WSCModel.GetProductSellingTransaction">
-              <MappingFragment StoreEntitySet="GetProductSellingTransaction">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
-                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
-                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
-                <ScalarProperty Name="DealerCode" ColumnName="DealerCode" />
-                <ScalarProperty Name="Brand" ColumnName="Brand" />
-                <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
-                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
-                <ScalarProperty Name="Price" ColumnName="Price" />
-                <ScalarProperty Name="ReferenceID" ColumnName="ReferenceID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="ProductSellingTransaction">
-            <EntityTypeMapping TypeName="WSCModel.ProductSellingTransaction">
-              <MappingFragment StoreEntitySet="ProductSellingTransaction">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
-                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
-                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
-                <ScalarProperty Name="DealerCode" ColumnName="DealerCode" />
-                <ScalarProperty Name="Brand" ColumnName="Brand" />
-                <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
-                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
-                <ScalarProperty Name="Price" ColumnName="Price" />
-                <ScalarProperty Name="ReferenceID" ColumnName="ReferenceID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="RefundableTransactions">
-            <EntityTypeMapping TypeName="WSCModel.RefundableTransactions">
-              <MappingFragment StoreEntitySet="RefundableTransactions">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="Email" ColumnName="Email" />
-                <ScalarProperty Name="Amount" ColumnName="Amount" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <AssociationSetMapping Name="CourierProvince" TypeName="WSCModel.CourierProvince" StoreEntitySet="CourierProvince">
             <EndProperty Name="Courier">
               <ScalarProperty Name="ID" ColumnName="CourierID" />
@@ -15585,41 +15262,6 @@ warning 6002: The table/view 'VMWSC.dbo.RefundableTransactions' does not have a 
               <ScalarProperty Name="ID" ColumnName="AccessTypeID" />
             </EndProperty>
           </AssociationSetMapping>
-          <FunctionImportMapping FunctionImportName="ConfirmPayment" FunctionName="WSCModel.Store.ConfirmPayment" />
-          <FunctionImportMapping FunctionImportName="GetInstantCommissionReport" FunctionName="WSCModel.Store.GetInstantCommissionReport" />
-          <FunctionImportMapping FunctionImportName="GetPendingFPEs" FunctionName="WSCModel.Store.GetPendingFPEs" />
-          <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="WSCModel.Store.sp_alterdiagram" />
-          <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="WSCModel.Store.sp_creatediagram" />
-          <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="WSCModel.Store.sp_dropdiagram" />
-          <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="WSCModel.Store.sp_helpdiagramdefinition">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="WSCModel.sp_helpdiagramdefinition_Result">
-                <ScalarProperty Name="version" ColumnName="version" />
-                <ScalarProperty Name="definition" ColumnName="definition" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="WSCModel.Store.sp_helpdiagrams">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="WSCModel.sp_helpdiagrams_Result">
-                <ScalarProperty Name="Database" ColumnName="Database" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="Owner" ColumnName="Owner" />
-                <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="SP_IsSendStatus" FunctionName="WSCModel.Store.SP_IsSendStatus" />
-          <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="WSCModel.Store.sp_renamediagram" />
-          <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="WSCModel.Store.sp_upgraddiagrams" />
-          <FunctionImportMapping FunctionImportName="SyncProducts" FunctionName="WSCModel.Store.SyncProducts" />
-          <FunctionImportMapping FunctionImportName="usp_Backfill_BookedNumbers" FunctionName="WSCModel.Store.usp_Backfill_BookedNumbers" />
-          <FunctionImportMapping FunctionImportName="usp_Backfill_CustomerAgeRange" FunctionName="WSCModel.Store.usp_Backfill_CustomerAgeRange" />
-          <FunctionImportMapping FunctionImportName="usp_Backfill_CustomerEligibililty" FunctionName="WSCModel.Store.usp_Backfill_CustomerEligibililty" />
-          <FunctionImportMapping FunctionImportName="usp_Backfill_Registration" FunctionName="WSCModel.Store.usp_Backfill_Registration" />
-          <FunctionImportMapping FunctionImportName="usp_Backfill_RegistrationLoginProvider" FunctionName="WSCModel.Store.usp_Backfill_RegistrationLoginProvider" />
-          <FunctionImportMapping FunctionImportName="usp_Backfill_RegistrationLoginProviderDetails" FunctionName="WSCModel.Store.usp_Backfill_RegistrationLoginProviderDetails" />
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

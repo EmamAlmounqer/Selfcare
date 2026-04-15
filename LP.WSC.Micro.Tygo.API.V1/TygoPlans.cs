@@ -104,13 +104,19 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         double originalSize = 0;
                         string originalUnit = string.Empty;
 
-                        // Check for Voice/Minutes
-                        // add switch and case statements to convert any measurement to minutes
-                        if (plan.ServiceType == eServiceType.VOICE_LCL &&
+                        // Check for Voice/Minutes - VOICE_LCL and VOICE_FLEXI both use MilliSeconds
+                        if ((plan.ServiceType == eServiceType.VOICE_LCL || plan.ServiceType == eServiceType.VOICE_FLEXI) &&
                             plan.Unit == eMeasurementUnit.MilliSeconds)
                         {
-                            originalSize = (int)plan.InitialValue / 60000;
-                            originalUnit = "Minutes";                            
+                            if (plan.InitialValue != -1)
+                            {
+                                originalSize = (int)plan.InitialValue / 60000;
+                            }
+                            else
+                            {
+                                originalSize = plan.InitialValue;  // -1 = unlimited
+                            }
+                            originalUnit = "Minutes";
                         }
 
                         // Check for SMS

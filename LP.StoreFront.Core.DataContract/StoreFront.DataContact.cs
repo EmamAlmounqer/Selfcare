@@ -897,6 +897,8 @@ namespace LP.StoreFront.Core.DataContract
         [DataMember(EmitDefaultValue = false)]
         public string PackTag { get; set; }
         [DataMember(EmitDefaultValue = false)]
+        public string SmartTags { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public List<PopularPlansDetailsDTO> Plans { get; set; }
     }
 

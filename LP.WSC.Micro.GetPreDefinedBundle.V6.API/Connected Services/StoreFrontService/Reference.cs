@@ -4926,6 +4926,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService {
         private System.Nullable<int> LimitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PlanIdsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ProductCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ReferralBonusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5008,6 +5014,32 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService {
                 if ((this.LimitField.Equals(value) != true)) {
                     this.LimitField = value;
                     this.RaisePropertyChanged("Limit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string PlanIds {
+            get {
+                return this.PlanIdsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlanIdsField, value) != true)) {
+                    this.PlanIdsField = value;
+                    this.RaisePropertyChanged("PlanIds");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public System.Nullable<int> ProductCode {
+            get {
+                return this.ProductCodeField;
+            }
+            set {
+                if ((this.ProductCodeField.Equals(value) != true)) {
+                    this.ProductCodeField = value;
+                    this.RaisePropertyChanged("ProductCode");
                 }
             }
         }
@@ -5162,6 +5194,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ProductCodeField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SmartTagsField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -5246,6 +5281,19 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService {
                 if ((object.ReferenceEquals(this.ProductCodeField, value) != true)) {
                     this.ProductCodeField = value;
                     this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string SmartTags {
+            get {
+                return this.SmartTagsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SmartTagsField, value) != true)) {
+                    this.SmartTagsField = value;
+                    this.RaisePropertyChanged("SmartTags");
                 }
             }
         }
@@ -6039,10 +6087,10 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService {
         System.Threading.Tasks.Task<LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetBrowsePlansResponse> GetBrowsePlansListAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetPopularPlansList", ReplyAction="http://tempuri.org/IStoreFrontServices/GetPopularPlansListResponse")]
-        LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetPopularPlansResponse GetPopularPlansList();
+        LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetPopularPlansResponse GetPopularPlansList(int screenId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreFrontServices/GetPopularPlansList", ReplyAction="http://tempuri.org/IStoreFrontServices/GetPopularPlansListResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetPopularPlansResponse> GetPopularPlansListAsync();
+        System.Threading.Tasks.Task<LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetPopularPlansResponse> GetPopularPlansListAsync(int screenId);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -6416,12 +6464,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService {
             return base.Channel.GetBrowsePlansListAsync();
         }
         
-        public LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetPopularPlansResponse GetPopularPlansList() {
-            return base.Channel.GetPopularPlansList();
+        public LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetPopularPlansResponse GetPopularPlansList(int screenId) {
+            return base.Channel.GetPopularPlansList(screenId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetPopularPlansResponse> GetPopularPlansListAsync() {
-            return base.Channel.GetPopularPlansListAsync();
+        public System.Threading.Tasks.Task<LP.WSC.Micro.GetPreDefinedBundle.V6.API.StoreFrontService.GetPopularPlansResponse> GetPopularPlansListAsync(int screenId) {
+            return base.Channel.GetPopularPlansListAsync(screenId);
         }
     }
 }

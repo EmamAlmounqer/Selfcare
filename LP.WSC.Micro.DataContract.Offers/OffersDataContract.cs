@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.ServiceModel;
@@ -155,6 +155,8 @@ namespace LP.WSC.Micro.DataContract.Offers
         [DataMember]
         public string cardStyle { get; set; }
         [DataMember]
+        public bool onlyBanner { get; set; }
+        [DataMember]
         public string imageIdUrl { get; set; }
         [DataMember]
         public string header { get; set; }
@@ -215,6 +217,11 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string blueStripIconsUrl2 { get; set; }
         [DataMember]
         public string blueStripIconsUrl3 { get; set; }
+        [DataMember]
+        public string navigationId1 { get; set; }
+
+        [DataMember]
+        public string deepLink { get; set; }
         [DataMember]
         public string navigationId5 { get; set; }
         [DataMember]
@@ -293,6 +300,7 @@ namespace LP.WSC.Micro.DataContract.Offers
         public string blueStripIconsUrl1 { get; set; }
         public string blueStripIconsUrl2 { get; set; }
         public string blueStripIconsUrl3 { get; set; }
+        public string navigationId1 { get; set; }
         public string navigationId5 { get; set; }
         public string bannerFlag { get; set; }
         // Other properties as needed...

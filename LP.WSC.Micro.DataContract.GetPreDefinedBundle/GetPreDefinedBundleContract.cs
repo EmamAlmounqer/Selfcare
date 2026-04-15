@@ -1,7 +1,11 @@
-﻿using LP.WSC.Core.General;
+using LP.WSC.Core.ExternalProductAPIs;
+using LP.WSC.Core.General;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
+using static LP.WSC.Core.General.TransformFeatures;
+using static LP.WSC.Core.General.TransformToGenericItems;
 
 
 namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
@@ -153,6 +157,9 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
 
         [DataMember]
         public decimal OriginalPriceVATIncl { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public List<FeatureAttribute> FeatureAttributes { get; set; }
     }
 
     [Serializable]
@@ -446,7 +453,19 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public int ProductCode { set; get; }
         [DataMember]
         public string HighlightService { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public List<FeatureAttribute> FeatureAttributes { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public List<Item> SmartTags { get; set; }
     }
+    public class CodeItem
+    {
+        public string Code { get; set; }
+    }
+
+
 
     public class PlanSearchFilters
     {
@@ -482,7 +501,12 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember]
         public List<string> Validity { get; set; }
         [DataMember]
-        public List<RangeBar> RangeBars { get; set; }        
+        public List<RangeBar> RangeBars { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public List<string> CallingDestinations { get; set; }
+        /// <summary>Pack category: "combo", "data", or "minutes" (call packs).</summary>
+        [DataMember(EmitDefaultValue = false)]
+        public string PackType { get; set; }
     }
     [Serializable]
     [DataContract]
@@ -496,6 +520,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public int MinValue { get; set; }
         [DataMember]
         public int MaxValue { get; set; }
+        
         [DataMember]
         public bool IsUnlimited { get; set; }
     }    
@@ -543,5 +568,12 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
     {
         Virgin = 1,
         Friendi = 2,
+    }
+    public enum Screens
+    {
+
+        StoreFront = 1,
+        Plans = 2
+
     }
 }

@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         private string VirginFreeDataCS = System.Configuration.ConfigurationManager.AppSettings["VirginFreeDataCS"] ?? "CS_VM_0_Data_Bonus_3DSecure_10MB";
         private bool IsOman = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOman"]);
         private decimal MaxRechargeAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MaxRechargeAmount"]);
-
+        private bool CallModifyCustomerStatus = bool.Parse(System.Configuration.ConfigurationManager.AppSettings["CallModifyCustomerStatus"] ?? "false");
         /// <summary>
         /// One Time Recharge By Card In the wallet
         /// </summary>
@@ -3355,6 +3355,10 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
         public bool ModifyCustomerStatus(string MSISDN)
         {
+            if (!CallModifyCustomerStatus)
+            {
+                return true;
+            }
             #region Check nobill status
             IRestResponse response = null;
             RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseModifyStatusURL"]);

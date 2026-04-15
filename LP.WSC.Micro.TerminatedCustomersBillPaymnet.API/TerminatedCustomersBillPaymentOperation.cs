@@ -1,11 +1,16 @@
-﻿using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
+using LP.WSC.Core.NotificationIntegration;
+using LP.WSC.Core.SurveyLinkIntegration;
 using LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Globalization;
 using System.Linq;
 using System.Net;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Web;
 
 namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
@@ -101,6 +106,174 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             }
 
 
+        }
+
+        /// <summary>
+        /// Validates civil ID: 10 digits, starts with 1 (KSA citizen) or 2 (iqama holder).
+        /// </summary>
+        public static bool IsValidCivilId(string civilId)
+        {
+            if (string.IsNullOrWhiteSpace(civilId)) return false;
+            return Regex.IsMatch(civilId.Trim(), @"^[12][0-9]{9}$");
+        }
+
+        /// <summary>
+        /// Process unpaid bills flow: CheckUnpaidBills -> GetUnpaidInvoice -> GetSecureLinks -> SendPendingBillsOnCivilIdNotification.
+        /// </summary>
+        public async Task<UnpaidBillsResponse> ProcessUnpaidBills(string civilId)
+        {
+            var response = new UnpaidBillsResponse { Success = false, HasUnpaidBills = false };
+
+            var checkResult = await CRMWrapper.CheckUnpaidBillsAsync(civilId).ConfigureAwait(false);
+            if (checkResult == null || !checkResult.HasUnpaidBills)
+                return response;
+
+            //var invoices = await CRMWrapper.GetUnpaidInvoiceAsync(civilId).ConfigureAwait(false);
+            //if (invoices == null || invoices.Count == 0)
+            //    return response;
+
+            var metadata = new SecureLinksMetadata
+            {
+                CustomerName = checkResult.CustomerName ?? string.Empty,
+                CivilId = civilId,
+                TotalAmount = checkResult.TotalUnpaidAmount,
+                BillsCount = checkResult.BillsCount,
+                Purpose = "terminated_customer_payment"
+            };
+
+            var secureLinksResponse = await SurveyWrapper.GetSecureLinks(new SecureLinksRequest
+            {
+                LinkType = "PAYMENT",
+                Metadata = metadata,
+                TtlSeconds = SurveyWrapper.DefaultTtlSeconds
+            }).ConfigureAwait(false);
+
+            if (secureLinksResponse.ExceptionThrown)
+                throw new InvalidOperationException(secureLinksResponse.Message ?? "Secure links service request failed.");
+
+            if (!secureLinksResponse.Success || string.IsNullOrEmpty(secureLinksResponse.SecureLinkId))
+                return response;
+
+            var notificationSent = await NotificationWrapper.SendPendingBillsOnCivilIdNotification(civilId, secureLinksResponse.SecureLinkId).ConfigureAwait(false);
+            if (!notificationSent)
+                return response;
+
+            response.Success = true;
+            response.HasUnpaidBills = checkResult.HasUnpaidBills;
+            return response;
+        }
+
+        /// <summary>
+        /// Resolves secure link metadata via SurveyWrapper, then loads unpaid bills from CRM for <c>metadata.civilId</c>.
+        /// </summary>
+        public async Task<SecureLinkBillsGetResult> GetSecureLinkBillsAsync(string secureLinkId)
+        {
+            if (string.IsNullOrWhiteSpace(secureLinkId))
+            {
+                return new SecureLinkBillsGetResult
+                {
+                    Success = false,
+                    HttpStatusCode = (int)HttpStatusCode.BadRequest,
+                    ErrorMessage = "Secure link ID is required"
+                };
+            }
+
+            var retrieve = await SurveyWrapper.RetrieveSecureLink(secureLinkId.Trim()).ConfigureAwait(false);
+            if (!retrieve.Success)
+            {
+                int status = retrieve.HttpStatusCode != 0
+                    ? retrieve.HttpStatusCode
+                    : (int)HttpStatusCode.BadGateway;
+                return new SecureLinkBillsGetResult
+                {
+                    Success = false,
+                    HttpStatusCode = status,
+                    ErrorMessage = retrieve.Message ?? "Secure link could not be resolved",
+                    ErrorCode = retrieve.ErrorCode
+                };
+            }
+
+            var civilId = retrieve.Data?.Metadata?.CivilId;
+            if (string.IsNullOrWhiteSpace(civilId))
+            {
+                return new SecureLinkBillsGetResult
+                {
+                    Success = false,
+                    HttpStatusCode = (int)HttpStatusCode.BadGateway,
+                    ErrorMessage = "Secure link metadata did not include a civil ID"
+                };
+            }
+
+            civilId = civilId.Trim();
+
+            decimal nonTerminatedMaxSar = decimal.Parse(ConfigurationManager.AppSettings["SecureLinkBillNonTerminatedMaxAmountSar"], CultureInfo.InvariantCulture);
+
+            decimal minPercentOfDue = decimal.Parse( ConfigurationManager.AppSettings["SecureLinkBillMinPercentOfDue"], CultureInfo.InvariantCulture);
+
+
+            var invoices = (await CRMWrapper.GetUnpaidInvoiceAsync(civilId).ConfigureAwait(false) ?? new List<CRMPendingInvoiceResponse>())
+                .Where(inv => RoundMoney(inv.Amount) > 0)
+                .ToList();
+
+            var paymentItems = invoices
+                .Select(inv => MapToSecureLinkPaymentItem(inv, minPercentOfDue, nonTerminatedMaxSar))
+                .ToList();
+
+            var data = new SecureLinkBillsListResponse
+            {
+                Bills = paymentItems
+            };
+            data.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            return new SecureLinkBillsGetResult
+            {
+                Success = true,
+                HttpStatusCode = (int)HttpStatusCode.OK,
+                Data = data
+            };
+        }
+
+        private static SecureLinkBillPaymentItem MapToSecureLinkPaymentItem(
+            CRMPendingInvoiceResponse invoice,
+            decimal minPercentOfDue,
+            decimal nonTerminatedMaxAmountSar)
+        {
+            decimal due = RoundMoney(invoice.Amount);
+            string status = invoice.Status ?? string.Empty;
+            decimal minAmount = RoundMoney(due * minPercentOfDue);
+            decimal maxAmount;
+            if (IsTerminatedOrSuspendedByAdministrator(status))
+                maxAmount = due;
+            else
+                maxAmount = RoundMoney(Math.Min(due, nonTerminatedMaxAmountSar));
+
+            return new SecureLinkBillPaymentItem
+            {
+                Msisdn = invoice.MSISDN,
+                Amount = due,
+                Status = status,
+                ReceiptNumber = invoice.ReceiptNumber,
+                MinAmount = minAmount,
+                MaxAmount = maxAmount,
+                StatusDate = invoice.DueDate
+            };
+        }
+
+        private static bool IsTerminatedOrSuspendedByAdministrator(string status)
+        {
+            if (string.IsNullOrWhiteSpace(status))
+                return false;
+            string t = status.Trim();
+            if (string.Equals(t, "terminated", StringComparison.OrdinalIgnoreCase))
+                return true;
+            if (string.Equals(t, "Suspended by administrator", StringComparison.OrdinalIgnoreCase))
+                return true;
+            return false;
+        }
+
+        private static decimal RoundMoney(decimal value)
+        {
+            return decimal.Round(value, 2, MidpointRounding.AwayFromZero);
         }
 
         public static DateTime? ParseInvoiceBillDate(string invoice)
@@ -297,10 +470,11 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             int responseCode;
             TerminatedCustomersBillPayment OnlineBillsPaymentobj = new TerminatedCustomersBillPayment();
             List<NumberList> _NumberList = new List<NumberList>();
+            bool Oconfirm = false;
 
-            result = OnlineBillsPaymentobj.OnlineConfirmBillsPayment(Orderid, Statusid, out responseCode, out _NumberList);
+            Oconfirm = OnlineBillsPaymentobj.OnlineConfirmBillsPayment(Orderid, Statusid, out responseCode, out _NumberList);
 
-            if (responseCode == 0)
+            if (responseCode == 0 && Oconfirm == true)
             {
                 List<NumberList> results = new List<NumberList>();
 

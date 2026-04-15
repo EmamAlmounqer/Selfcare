@@ -1,18 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 using System.Configuration;
-using RestSharp;
-using LP.WSC.Micro.DataContract.Extras;
-using LP.WSC.Core.POPlanServices;
 using LP.WSC.DataAccess;
-using LP.WSC.Core.Utilites;
-using LP.WSC.NobillCommunicator.VMNobillAPIs;
-using LP.WSC.NobillCommunicator;
 using booleanResult = LP.WSC.Micro.DataContract.SaveSelectedPlansV3.booleanResult;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
@@ -31,7 +23,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V5
                 RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
 
-
+          
             SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
             int responseCode = -1;
             Response = SaveSelectedPlansObj.SaveUserSelectedPlans(RegID, selectedSubscriptionTypeIDs, PromotionCodes, productCode, Is5G, out responseCode);

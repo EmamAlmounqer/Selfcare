@@ -1,22 +1,23 @@
-﻿using System;
+﻿using LP.WSC.Core.General;
+using LP.WSC.Core.NotificationContract;
+using LP.WSC.Core.NotificationIntegration;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.DataAccess;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
 using System.Diagnostics;
+using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Runtime.Remoting.Messaging;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web;
 using System.Web.Http.Filters;
 using System.Web.Routing;
-using System.Runtime.Remoting.Messaging;
-using LP.WSC.Core.SessionsManagement;
-using System.Linq;
-using LP.WSC.Core.General;
-using System.Net.Http;
-using System.Web;
-using LP.WSC.Core.NotificationContract;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using LP.WSC.DataAccess;
 using System.Web.Script.Serialization;
-using System.Net.Http.Headers;
-using LP.WSC.Core.NotificationIntegration;
-using System.Text;
-using System.Configuration;
+using static LP.WSC.Core.General.ApiConstants;
 
 namespace LP.WSC.Core.SessionsManagement
 {
@@ -87,7 +88,7 @@ namespace LP.WSC.Core.SessionsManagement
             if (MethodName.ToLower() == "help")
                 return;
 
-            if (MethodName.ToLower() != "StartNewSession" && filterContext.Request.Headers.Contains("Sessionid"))
+            if (MethodName.ToLower() != "StartNewSession" && filterContext.Request.Headers.Contains(ApiConstants.Headers.SessionId))
             {
                 if (!string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                 {
@@ -100,7 +101,9 @@ namespace LP.WSC.Core.SessionsManagement
                 {
                     if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                     {
-                        if (string.IsNullOrWhiteSpace(filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Sessionid").Value.FirstOrDefault()?.ToString()))
+                        if (string.IsNullOrWhiteSpace(filterContext.Request.Headers
+                            .FirstOrDefault(z => z.Key == ApiConstants.Headers.SessionId).Value
+                            .FirstOrDefault()?.ToString()))
                         {
                             HttpClientContext.Add("APISessionId", Guid.NewGuid().ToString());
                         }
@@ -132,7 +135,9 @@ namespace LP.WSC.Core.SessionsManagement
                 string userAgentInfo = string.Empty;
                 try
                 {
-                    userAgentInfo = filterContext.Request.Headers.FirstOrDefault(z => z.Key == "User-Agent").Value.FirstOrDefault()?.ToString();
+                    userAgentInfo = filterContext.Request.Headers
+                        .FirstOrDefault(z => z.Key == ApiConstants.Headers.UserAgent).Value
+                        .FirstOrDefault()?.ToString();
                 }
                 catch
                 {
@@ -206,7 +211,7 @@ namespace LP.WSC.Core.SessionsManagement
 
             HttpClientContext.Add("SCModule", filterContext.Request.RequestUri.Segments[1].Split('/')[0]);
 
-            if (!filterContext.Request.Headers.Contains("Sectokn"))
+            if (!filterContext.Request.Headers.Contains(ApiConstants.Headers.SecToken))
             {
 
                 HttpClientContext.Add("APISessionId", "Unauthorized");
@@ -216,17 +221,17 @@ namespace LP.WSC.Core.SessionsManagement
             }
             else
             {
-                HttpClientContext.Add("SecTokn", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Sectokn").Value.FirstOrDefault());
+                HttpClientContext.Add(ApiConstants.Headers.SecToken, filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Sectokn").Value.FirstOrDefault());
             }
 
-            if (filterContext.Request.Headers.Contains("Virgin-Device-Id"))
+            if (filterContext.Request.Headers.Contains(ApiConstants.Headers.VirginDeviceId))
             {
                 HttpClientContext.Add("Virgin-Device-Id", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Device-Id").Value.FirstOrDefault());
             }
 
 
 
-            if (filterContext.Request.Headers.Contains("Lang"))
+            if (filterContext.Request.Headers.Contains(ApiConstants.Headers.Language))
             {
                 HttpClientContext.Add("Lang", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Lang").Value.FirstOrDefault());
             }
@@ -250,9 +255,9 @@ namespace LP.WSC.Core.SessionsManagement
 
 
 
-            string channel = filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Channelid").Value?.FirstOrDefault();
+            string channel = filterContext.Request.Headers.FirstOrDefault(z => z.Key == ApiConstants.Headers.ChannelId).Value?.FirstOrDefault();
 
-            if (!filterContext.Request.Headers.Contains("Channelid") || !(channel.Trim().ToLower() == "ios" || channel.Trim().ToLower() == "android" || channel.Trim().ToLower() == "web"))
+            if (!filterContext.Request.Headers.Contains(ApiConstants.Headers.ChannelId) || !(channel.Trim().ToLower() == "ios" || channel.Trim().ToLower() == "android" || channel.Trim().ToLower() == "web"))
             {
                 HttpClientContext.Add("ChannelID", "Web");
                 //ClientContext.InvokedMethodName(operationName);
@@ -292,14 +297,14 @@ namespace LP.WSC.Core.SessionsManagement
             }
 
 
-            if (filterContext.Request.Headers.Contains("Appversion"))
+            if (filterContext.Request.Headers.Contains(ApiConstants.Headers.AppVersion))
             {
                 HttpClientContext.Add("AppVersion", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Appversion").Value.FirstOrDefault());
             }
 
 
 
-            if (!filterContext.Request.Headers.Contains("Loginid"))
+            if (!filterContext.Request.Headers.Contains(ApiConstants.Headers.LoginId))
             {
                 if (MethodName.ToLower() != "getplansandpricingtable" && MethodName.ToLower() != "senddirectlink" && MethodName.ToLower() != "automaticrechargefromcard" && MethodName.ToLower() != "rechargefromothercard" && MethodName.ToLower() != "automaticrechargefromcardforfailedrenewal")
                     HttpClientContext.Add("APISessionId", "Unauthorized");
@@ -340,7 +345,8 @@ namespace LP.WSC.Core.SessionsManagement
                 }
             }
 
-            if (filterContext.Request.Headers.Contains("Sessionid") && MethodName.ToLower() != "login")
+            
+            if (filterContext.Request.Headers.Contains(ApiConstants.Headers.SessionId) && MethodName.ToLower() != "login")
             {
                 HttpClientContext.Add("APISessionId", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Sessionid").Value.FirstOrDefault());
 

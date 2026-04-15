@@ -13,22 +13,22 @@
     <GenerateSerializableTypes>true</GenerateSerializableTypes>
     <Serializer>Auto</Serializer>
     <UseSerializerForFaults>true</UseSerializerForFaults>
-    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferenceAllAssemblies>false</ReferenceAllAssemblies>
     <ReferencedAssemblies />
     <ReferencedDataContractTypes />
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.4.25.39/StoreFront.Core/StoreFront.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.4.1.27/SCAPI.digital/storefront.core/v1/storefront.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="StoreFront.xsd" MetadataType="Schema" ID="be7cb9cc-ed70-4212-a49b-33f6ac7a7f52" SourceId="1" SourceUrl="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd3" />
-    <MetadataFile FileName="StoreFront.disco" MetadataType="Disco" ID="3c3bb7ef-56f8-4e5d-a42d-c2bc1dd6207d" SourceId="1" SourceUrl="http://10.4.25.39/StoreFront.Core/StoreFront.svc?disco" />
-    <MetadataFile FileName="StoreFront1.xsd" MetadataType="Schema" ID="358c283a-c728-415c-bb60-d55afe83800d" SourceId="1" SourceUrl="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd4" />
-    <MetadataFile FileName="StoreFront2.xsd" MetadataType="Schema" ID="632d76e7-b3f0-43e3-9f6b-47256f2a8534" SourceId="1" SourceUrl="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd1" />
-    <MetadataFile FileName="StoreFront3.xsd" MetadataType="Schema" ID="f4e99fca-dadc-403c-9178-57ddfe832cd4" SourceId="1" SourceUrl="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd0" />
-    <MetadataFile FileName="StoreFrontServices.wsdl" MetadataType="Wsdl" ID="8de12a5f-5362-431e-900b-30e81a14f051" SourceId="1" SourceUrl="http://10.4.25.39/StoreFront.Core/StoreFront.svc?wsdl" />
-    <MetadataFile FileName="StoreFront4.xsd" MetadataType="Schema" ID="45cb9afa-21cc-4f25-86d2-1e767e34df4e" SourceId="1" SourceUrl="http://10.4.25.39/StoreFront.Core/StoreFront.svc?xsd=xsd2" />
+    <MetadataFile FileName="StoreFront5.xsd" MetadataType="Schema" ID="a8eff2bc-ee44-4d2d-a8fe-818acb2d8fd1" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc?xsd=xsd3" />
+    <MetadataFile FileName="StoreFront51.xsd" MetadataType="Schema" ID="baf5c381-9151-4c19-998d-614261b31e3c" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc?xsd=xsd2" />
+    <MetadataFile FileName="StoreFront52.xsd" MetadataType="Schema" ID="62299e35-6d41-468f-83ef-32b97ce49448" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc?xsd=xsd1" />
+    <MetadataFile FileName="StoreFront1.disco" MetadataType="Disco" ID="293949c1-c551-4b12-9373-9f69a6d661cc" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc?disco" />
+    <MetadataFile FileName="StoreFront53.xsd" MetadataType="Schema" ID="4980e1e1-0759-4882-bdbb-8244da6cd349" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc?xsd=xsd4" />
+    <MetadataFile FileName="StoreFrontServices1.wsdl" MetadataType="Wsdl" ID="11bd310e-62a0-41e3-9ddc-ac6cc7048563" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc?wsdl" />
+    <MetadataFile FileName="StoreFront54.xsd" MetadataType="Schema" ID="38a8c6cb-1b53-49a5-8b9b-59f1e1c7fbc1" SourceId="1" SourceUrl="http://10.4.1.27/SCAPI.Digital/StoreFront.Core/V1/StoreFront.svc?xsd=xsd0" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

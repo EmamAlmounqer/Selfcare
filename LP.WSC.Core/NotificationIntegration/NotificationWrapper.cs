@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -598,6 +598,93 @@ namespace LP.WSC.Core.NotificationIntegration
                     log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
                     return false;
                 }
+            }
+        }
+
+        /// <summary>
+        /// Sends the pendingBillsOnCivilId notification (trigger: pendingBillsOnCivilId_1_8).
+        /// Calls sendNotificationByApiName with EventParam: civilId, paymentLink.
+        /// </summary>
+        /// <param name="civilId">Customer civil ID</param>
+        /// <param name="secureLinkId">Secure link ID for the payment URL</param>
+        /// <returns>True if notification sent successfully, false otherwise</returns>
+        public static async Task<bool> SendPendingBillsOnCivilIdNotification(string civilId, string secureLinkId)
+        {
+            if (string.IsNullOrWhiteSpace(civilId) || string.IsNullOrWhiteSpace(secureLinkId))
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Notification-PendingBillsOnCivilId", "civilId and secureLinkId are required");
+                return false;
+            }
+
+            string paymentLinkBaseUrl = ConfigurationManager.AppSettings["PaymentLinkBaseUrl"];
+            if (string.IsNullOrWhiteSpace(paymentLinkBaseUrl))
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Notification-PendingBillsOnCivilId", "PaymentLinkBaseUrl is not configured");
+                return false;
+            }
+
+            string paymentLink = $"{paymentLinkBaseUrl.TrimEnd('/')}/ar/postpaid-bills?id={Uri.EscapeDataString(secureLinkId.Trim())}";
+
+            var postEventData = new PostEventData
+            {
+                EventParam = new List<EventParam>
+                {
+                    new EventParam { Name = "civilId", Value = civilId.Trim() },
+                    new EventParam { Name = "paymentLink", Value = paymentLink }
+                }
+            };
+
+            string notificationUrl = ConfigurationManager.AppSettings["NotificationURL"] ?? "http://notification-application-interface-seta.apps-preprod.friendisaudi.internal/";
+            string sendNotificationUrl = ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"] ?? "api/v1/nobill-service/sendNotificationByApiName";
+            string notificationUser = ConfigurationManager.AppSettings["NotificationUser"];
+            string notificationPassword = ConfigurationManager.AppSettings["NotificationPassword"];
+            string brand = ConfigurationManager.AppSettings["NotificationBrandVirgin"] ?? "virgin";
+            string system = ConfigurationManager.AppSettings["NotificationSystem"] ?? "selfcare";
+
+            const string apiName = "pendingBillsOnCivilId";
+            const int systemCallerId = 1;
+            const string responseStatusCode = "8";
+            const string uniqueDeviceId = "";
+
+            string requestUrl = $"{sendNotificationUrl}?apiName={Uri.EscapeDataString(apiName)}&systemCallerId={systemCallerId}&responseStatusCode={responseStatusCode}&uniqueDeviceId={Uri.EscapeDataString(uniqueDeviceId)}";
+
+            try
+            {
+                using (var client = new HttpClient())
+                {
+                    client.BaseAddress = new Uri(notificationUrl);
+                    client.Timeout = TimeSpan.FromSeconds(30);
+                    client.DefaultRequestHeaders.Accept.Clear();
+                    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                    client.DefaultRequestHeaders.Add("system", system);
+                    client.DefaultRequestHeaders.Add("tenant", brand);
+
+                    if (!string.IsNullOrWhiteSpace(notificationUser) && !string.IsNullOrWhiteSpace(notificationPassword))
+                    {
+                        string credentials = Convert.ToBase64String(Encoding.ASCII.GetBytes($"{notificationUser}:{notificationPassword}"));
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", credentials);
+                    }
+
+                    var response = await client.PostAsJsonAsync(requestUrl, postEventData).ConfigureAwait(false);
+
+                    if (response.IsSuccessStatusCode)
+                    {
+                        LP.WSC.Core.Logs.Logs.Information($"Notification-PendingBillsOnCivilId - Success, civilId={civilId}, secureLinkId={secureLinkId}", "Notification-PendingBillsOnCivilId", null);
+                        return true;
+                    }
+
+                    string errorContent = response.Content != null
+                        ? await response.Content.ReadAsStringAsync().ConfigureAwait(false)
+                        : string.Empty;
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Notification-PendingBillsOnCivilId",
+                        $"StatusCode: {response.StatusCode}, civilId={civilId}, Content: {errorContent}");
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Notification-PendingBillsOnCivilId", $"Exception: {ex.Message}", ex);
+                throw;
             }
         }
     }

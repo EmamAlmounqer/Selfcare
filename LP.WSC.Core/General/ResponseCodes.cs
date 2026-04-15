@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.Utilites;
+using LP.WSC.Core.Utilites;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -3671,6 +3671,14 @@ namespace LP.WSC.Core.General
         [Description("EmailAndPasswordMatchOTPSent")]
         [WSCEnumAttribute("-7903")]
         EmailAndPasswordMatchOTPSent,
+
+        [Description("Civil ID is required.")]
+        [WSCEnumAttribute("-7904")]
+        UnpaidBillsCivilIdRequired,
+
+        [Description("Invalid civil ID. Must be 10 digits and start with 1 (KSA citizen) or 2 (iqama holder).")]
+        [WSCEnumAttribute("-7905")]
+        UnpaidBillsInvalidCivilId,
 
         
 

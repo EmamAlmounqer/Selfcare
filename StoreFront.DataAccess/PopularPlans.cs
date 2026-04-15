@@ -14,10 +14,20 @@ namespace StoreFront.DataAccess
     
     public partial class PopularPlans
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public PopularPlans()
+        {
+            this.PopularPlansOrdering = new HashSet<PopularPlansOrdering>();
+        }
+    
         public int Id { get; set; }
         public string ProductCode { get; set; }
         public int BundleId { get; set; }
         public string PlanCode { get; set; }
         public string PackTag { get; set; }
+        public string SmartTags { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<PopularPlansOrdering> PopularPlansOrdering { get; set; }
     }
 }

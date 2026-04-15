@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.General;
+using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
@@ -53,7 +53,8 @@ namespace LP.WSC.Micro.GetPlans.API.V8
         private string SmartBundlePluginCode = ConfigurationManager.AppSettings["SmartBundlePluginCode"];
         private static List<string> GCCzones = ConfigurationManager.AppSettings["GCCzones"]?.Split(',').ToList();
         private string LineValidityStatus = ConfigurationManager.AppSettings["LineValidityStatus"];
-        private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
+        /// <summary>Whole-number VAT percent from appSettings (e.g. 15 for 15%). Used for AvailablePacks PriceVATIncl.</summary>
+        private decimal _vATPercent = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"] ?? "0", System.Globalization.CultureInfo.InvariantCulture);
         private List<int> _excludedCodesFromVAT = System.Configuration.ConfigurationManager.AppSettings["ExcludedCodesFromVAT"].ToIntegerList();
         private bool DisableAllowChangePlan = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("DisableAllowChangePlan") ?? "false");
         private bool _enableNonRenewableBundle = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("EnableNonRenewableBundle") ?? "false");
@@ -1480,10 +1481,12 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                                 pack.PausedRenewal = PredefinedPlan.ServiceList.Any(x => x.ChargingType == eServiceChargingType.NonRenewableBundle);
                             }
                            
+                            pack.ProductCode = productCodes;
                             pack.ID = PredefinedPlan.Id.ToString();
                             pack.Countries = PacksCountries.Distinct().ToList();
                             pack.PackageType = PredefinedPlan.PackageType;
                             pack.Price = PredefinedPlan.PlanPrice.NetCost;
+                            ApplyPriceVatInclusive(pack);
                             pack.OriginalPrice = PredefinedPlan.PlanPrice.MonthlyNetCost;
                             pack.DiscountAmount = PredefinedPlan.PlanPrice.PromotionDiscountAmount;
                             pack.EligibleToAutoRenew = (PredefinedPlan.PlanPrice != null && PredefinedPlan.PlanPrice.IsSmartBundle);
@@ -1707,11 +1710,13 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                                         pack.AutoRenewDiscountPercentage = DiscountPromotion.FreePlan?.DiscountAmount ?? 0;
                                 }
                                
+                                pack.ProductCode = productCodes;
                                 pack.ID = availableService.Id.ToString();
                                 pack.Countries = PackCountries.Distinct().ToList();
                                 pack.Zones = PackZones.Distinct().ToList();
                                 pack.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;
                                 pack.Price = freePlan != null ? freePlan.NetCost : availableService.Cost;
+                                ApplyPriceVatInclusive(pack);
                                 pack.OriginalPrice = freePlan != null ? freePlan.MonthlyNetCost : availableService.Cost;
                                 pack.DiscountAmount = freePlan != null ? freePlan.PromotionDiscountAmount : 0;
                                 pack.EligibleToAutoRenew = (SmartBundle != null && SmartBundle.IsSmartBundle);
@@ -1818,6 +1823,14 @@ namespace LP.WSC.Micro.GetPlans.API.V8
             }
         }
 
+        /// <summary>Sets <see cref="availablePacks.PriceVATIncl"/> from <see cref="availablePacks.Price"/> using <see cref="_vATPercent"/> (whole %); if unset or zero, uses 15%.</summary>
+        private void ApplyPriceVatInclusive(availablePacks pack)
+        {
+            if (pack == null) return;
+            decimal pct = _vATPercent > 0 ? _vATPercent : 15m;
+            pack.PriceVATIncl = Math.Round(pack.Price * (1 + pct / 100m), 2, MidpointRounding.AwayFromZero);
+        }
+
         public List<availablePacks> ApplyFilters(List<availablePacks> packs, AvailablePacksRequest request)
         {
             if (packs == null) return new List<availablePacks>();
@@ -1849,7 +1862,11 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                 filtered = filtered.Where(pack =>
                 {
                     decimal totalDataGB = GetTotalDataInGB(pack);
-                    if (totalDataGB < 0) return true;
+                    if (totalDataGB < 0)
+                    {
+                        if (maxData.HasValue && maxData.Value >= 0) return false;
+                        return true;
+                    }
                     if (minData.HasValue && totalDataGB < (decimal)minData.Value) return false;
                     if (maxData.HasValue && maxData.Value >= 0 && totalDataGB > (decimal)maxData.Value) return false;
                     return true;
@@ -1861,7 +1878,11 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                 filtered = filtered.Where(pack =>
                 {
                     decimal totalMinutes = GetTotalCallMinutes(pack);
-                    if (totalMinutes < 0) return true;
+                    if (totalMinutes < 0)
+                    {
+                        if (maxCallMin.HasValue && maxCallMin.Value >= 0) return false;
+                        return true;
+                    }
                     if (minCallMin.HasValue && totalMinutes < minCallMin.Value) return false;
                     if (maxCallMin.HasValue && maxCallMin.Value >= 0 && totalMinutes > maxCallMin.Value) return false;
                     return true;
@@ -1952,6 +1973,68 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                     totalMs += s.Value;
             }
             return totalMs / 60000m;
+        }
+
+        /// <summary>
+        /// Computes filter bounds (price, data, minutes, validity, countries) from a list of packs.
+        /// Used by Predefined/PlanFilters API for Friendi in-memory filter derivation.
+        /// </summary>
+        public static FilterBoundsFromPacksResult ComputeFilterBoundsFromPacks(List<availablePacks> packs)
+        {
+            var result = new FilterBoundsFromPacksResult();
+            if (packs == null || packs.Count == 0)
+                return result;
+
+            var prices = new List<decimal>();
+            var dataGbList = new List<decimal>();
+            var minutesList = new List<decimal>();
+            var validityDaysSet = new HashSet<double>();
+            var countriesSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            bool hasUnlimitedData = false;
+            bool hasUnlimitedMinutes = false;
+
+            foreach (var pack in packs)
+            {
+                if (pack == null) continue;
+                if (pack.Price > 0)
+                    prices.Add(pack.Price);
+                if (pack.ValidityInDays > 0)
+                    validityDaysSet.Add(pack.ValidityInDays);
+                if (pack.Countries != null)
+                    foreach (var c in pack.Countries)
+                        if (!string.IsNullOrWhiteSpace(c))
+                            countriesSet.Add(c.Trim());
+                if (pack.Services != null)
+                {
+                    foreach (var s in pack.Services)
+                        if (s?.Countries != null)
+                            foreach (var c in s.Countries)
+                                if (!string.IsNullOrWhiteSpace(c))
+                                    countriesSet.Add(c.Trim());
+                }
+                decimal dataGb = GetTotalDataInGB(pack);
+                if (dataGb < 0)
+                    hasUnlimitedData = true;
+                else if (dataGb > 0)
+                    dataGbList.Add(dataGb);
+                decimal minutes = GetTotalCallMinutes(pack);
+                if (minutes < 0)
+                    hasUnlimitedMinutes = true;
+                else if (minutes > 0)
+                    minutesList.Add(minutes);
+            }
+
+            result.MinPrice = prices.Count > 0 ? (int)prices.Min() : 0;
+            result.MaxPrice = prices.Count > 0 ? (int)Math.Ceiling(prices.Max()) : 0;
+            result.MinDataGB = dataGbList.Count > 0 ? (int)dataGbList.Min() : 0;
+            result.MaxDataGB = dataGbList.Count > 0 ? (int)Math.Ceiling(dataGbList.Max()) : 0;
+            result.HasUnlimitedData = hasUnlimitedData;
+            result.MinMinutes = minutesList.Count > 0 ? (int)minutesList.Min() : 0;
+            result.MaxMinutes = minutesList.Count > 0 ? (int)Math.Ceiling(minutesList.Max()) : 0;
+            result.HasUnlimitedMinutes = hasUnlimitedMinutes;
+            result.ValidityDays = validityDaysSet.OrderBy(x => x).ToList();
+            result.Countries = countriesSet.OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList();
+            return result;
         }
 
         public string FilterMVIVAOffers(string MvivaInAppOffers, string SeviceIds)
@@ -2155,6 +2238,23 @@ namespace LP.WSC.Micro.GetPlans.API.V8
                     return "English";
             }
         }
+    }
+
+    /// <summary>
+    /// Result of computing filter bounds from a list of packs. Used by Predefined/PlanFilters for Friendi.
+    /// </summary>
+    public class FilterBoundsFromPacksResult
+    {
+        public int MinPrice { get; set; }
+        public int MaxPrice { get; set; }
+        public int MinDataGB { get; set; }
+        public int MaxDataGB { get; set; }
+        public bool HasUnlimitedData { get; set; }
+        public int MinMinutes { get; set; }
+        public int MaxMinutes { get; set; }
+        public bool HasUnlimitedMinutes { get; set; }
+        public List<double> ValidityDays { get; set; }
+        public List<string> Countries { get; set; }
     }
 }
 

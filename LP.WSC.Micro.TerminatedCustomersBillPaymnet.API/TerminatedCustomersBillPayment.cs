@@ -9,6 +9,7 @@ using LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.ServiceModel.Security;
 using System.Web;
 
 namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
@@ -162,6 +163,7 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             int reCode = 0;
             List<NumberList> oNumberList = new List<NumberList>();
             string emailAddresss = string.Empty;
+            int ConfirmresponseCode;
 
             PaymentClientResponse paymentresponse;
             PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
@@ -259,13 +261,25 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
                 }
                 db.SaveChanges();
 
-                OnlineConfirmBillsPayment(paymentresponse.OrderId, paymentresponse.Status, out responseCode, out _NumberList);
+                bool confirm = OnlineConfirmBillsPayment(paymentresponse.OrderId, paymentresponse.Status, out ConfirmresponseCode, out _NumberList);
+
+                if (confirm == true)
+                {
+                    responseCode = 0;
+                    _NumberList = oNumberList;
+                    return paymentonetimeresults;
+                }
+                else
+                {
+
+                    responseCode = ConfirmresponseCode;
+                    _NumberList = oNumberList;
+                    return paymentonetimeresults;
+                }
 
             }
 
-            responseCode = 0;
-            _NumberList = oNumberList;
-            return paymentonetimeresults;
+
 
 
 
@@ -277,6 +291,10 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
 
             PaymentAPIResponse paymentAPIResponse = new PaymentAPIResponse();
+
+            PaymentClientResponse paymentresponse;
+
+
 
             _NumberList = new List<NumberList>();
 
@@ -315,20 +333,71 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
 
 
                                 }
+                                //--retry
                                 else
                                 {
-                                    NumberList numberDetails = new NumberList();
-                                    item.UpdateStatusDate = DateTime.Now;
-                                    item.Status = (int)ePaymentStatus.COMPLETED;
-                                    item.IsConfirmed = true;
-                                    item.IsServiceDelivered = false;
-                                    db.SaveChanges();
+                                    paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = item.MSISDN, Amount = Convert.ToDecimal(item.Amount), ContactNo = null, Notes = null, PaymentMethod = 3, ReceiptNumber = item.PaymentTransactionId.ToString() });
+                                    if (paymentAPIResponse.ErrorCode == "0")
+                                    {
+                                        NumberList numberDetails = new NumberList();
+                                        item.UpdateStatusDate = DateTime.Now;
+                                        item.Status = (int)ePaymentStatus.COMPLETED;
+                                        item.IsConfirmed = true;
+                                        item.IsServiceDelivered = true;
+                                        item.PaymentStatus = 4;
 
-                                    numberDetails.Number = item.MSISDN;
-                                    numberDetails.Amount = Convert.ToDouble(item.Amount);
-                                    numberDetails.Status = "Faild";
+                                        db.SaveChanges();
 
-                                    _NumberList.Add(numberDetails);
+                                        numberDetails.Number = item.MSISDN;
+                                        numberDetails.Amount = Convert.ToDouble(item.Amount);
+                                        numberDetails.Status = "Succses";
+
+                                        _NumberList.Add(numberDetails);
+
+
+
+
+                                    }
+                                    //--refund
+                                    else
+                                    {
+                                        if (item.PaymentTypeId != 0)
+                                        {
+                                            paymentGateWayAPIs.RefundPayment(item.PaymentTypeId ?? 0, Convert.ToDecimal(item.Amount), "BillPaymentFaild", "SC", item.MSISDN);
+
+                                            NumberList numberDetails = new NumberList();
+                                            item.UpdateStatusDate = DateTime.Now;
+                                            item.Status = (int)ePaymentStatus.COMPLETED;
+                                            item.IsConfirmed = true;
+                                            item.IsServiceDelivered = true;
+                                            item.PaymentStatus = 7;
+
+                                            db.SaveChanges();
+
+                                            numberDetails.Number = item.MSISDN;
+                                            numberDetails.Amount = Convert.ToDouble(item.Amount);
+                                            numberDetails.Status = "refunded";
+                                            _NumberList.Add(numberDetails);
+                                        }
+                                        else
+                                        {
+                                            NumberList numberDetails = new NumberList();
+                                            item.UpdateStatusDate = DateTime.Now;
+                                            item.Status = (int)ePaymentStatus.COMPLETED;
+                                            item.IsConfirmed = true;
+                                            item.IsServiceDelivered = true;
+                                            item.PaymentStatus = 3;
+
+                                            db.SaveChanges();
+
+                                            numberDetails.Number = item.MSISDN;
+                                            numberDetails.Amount = Convert.ToDouble(item.Amount);
+                                            numberDetails.Status = "faild";
+                                            _NumberList.Add(numberDetails);
+                                        }
+
+
+                                    }
                                 }
 
                             }

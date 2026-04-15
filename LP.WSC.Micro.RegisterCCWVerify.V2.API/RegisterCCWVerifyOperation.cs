@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
     public class RegisterCCWVerifyOperation : OperationBase
     {
 
-
+        private static List<string> _PostPaidProductCode = ConfigurationManager.AppSettings["PostPaidProductCode"].ToStringList();
         public PaymentMethodsResponse UserPaymentMethods(string MSISDN)
         {
             int RegId = 0;
@@ -353,14 +353,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                 return result;
             }
 
-            string bookedNumber;
+            Booked_Numbers bookedNumber;
             
             using (WSCEntities db = new WSCEntities())
             {
                 bookedNumber = db.Booked_Numbers.Where(bn => bn.RegId == regId
                     && (bn.ReservationStatus == (int)ReservationType.initial
                         || bn.ReservationStatus == (int)ReservationType.commit))
-                    .FirstOrDefault()?.BookedNumber;
+                    .FirstOrDefault();
 
                 if (bookedNumber == null) {
                     result.Response = new ValidationMsg()[ResponseCode.PaymentOrderIdNotExist].Result;
@@ -372,20 +372,29 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         (sp.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboarding
                             || sp.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard)
                         && sp.RegId == regId
-                        && sp.MSISDN == bookedNumber
+                        && sp.MSISDN == bookedNumber.BookedNumber
                         && sp.IsConfirmed == true)
                     .FirstOrDefault();
-
-                if (servicePayment == null)
+                if (servicePayment != null)
+                {
+                    result.ReferenceNumber = servicePayment.OrderID;
+                    result.DateTime = servicePayment.CreationDate;
+                    result.PaymentMethod = (int)servicePayment.PaymentTypeId;
+                    result.Amount = Math.Round(servicePayment.Amount.GetValueOrDefault(), 2);
+                }
+                else if(servicePayment == null && _PostPaidProductCode.Contains(bookedNumber.ProductCode))
+                {
+                    result.ReferenceNumber = "";
+                    result.DateTime = DateTime.Now;
+                    result.PaymentMethod = 0;
+                    result.Amount = 0;
+                }
+                else
                 {
                     result.Response = new ValidationMsg()[ResponseCode.PaymentOrderIdNotExist].Result;
                     return result;
                 }
 
-                result.ReferenceNumber = servicePayment.OrderID;
-                result.DateTime = (DateTime)servicePayment.UpdateStatusDate;
-                result.PaymentMethod = (int)servicePayment.PaymentTypeId;
-                result.Amount = Math.Round(servicePayment.Amount.Value, 2);
             }
 
             result.Response = new ValidationMsg()[ResponseCode.Success].Result;

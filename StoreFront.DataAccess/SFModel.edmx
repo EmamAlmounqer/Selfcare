@@ -274,6 +274,7 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.CardVisibilityByType' does
           <Property Name="BundleId" Type="int" Nullable="false" />
           <Property Name="PlanCode" Type="nvarchar" MaxLength="200" Nullable="false" />
           <Property Name="PackTag" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="SmartTags" Type="nvarchar" MaxLength="500" />
         </EntityType>
         <EntityType Name="PopularPlansDetails">
           <Key>
@@ -282,6 +283,22 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.CardVisibilityByType' does
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="BundleId" Type="int" Nullable="false" />
           <Property Name="PlanID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PopularPlansOrdering">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ScreenId" Type="int" Nullable="false" />
+          <Property Name="PlanId" Type="int" Nullable="false" />
+          <Property Name="Order" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Screens">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Screen" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="ShapeTypeAssociation">
           <Key>
@@ -773,6 +790,30 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.VanityDetails' does not ha
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_PopularPlansOrdering_PopularPlans">
+          <End Role="PopularPlans" Type="Self.PopularPlans" Multiplicity="1" />
+          <End Role="PopularPlansOrdering" Type="Self.PopularPlansOrdering" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PopularPlans">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="PopularPlansOrdering">
+              <PropertyRef Name="PlanId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PopularPlansOrdering_Screens">
+          <End Role="Screens" Type="Self.Screens" Multiplicity="1" />
+          <End Role="PopularPlansOrdering" Type="Self.PopularPlansOrdering" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Screens">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="PopularPlansOrdering">
+              <PropertyRef Name="ScreenId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="fk_VisibilityTypes">
           <End Role="VisibilityTypesForCards" Type="Self.VisibilityTypesForCards" Multiplicity="1" />
           <End Role="CardVisibility" Type="Self.CardVisibility" Multiplicity="*" />
@@ -830,6 +871,8 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.VanityDetails' does not ha
           <EntitySet Name="OffersForCards" EntityType="Self.OffersForCards" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PopularPlans" EntityType="Self.PopularPlans" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PopularPlansDetails" EntityType="Self.PopularPlansDetails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PopularPlansOrdering" EntityType="Self.PopularPlansOrdering" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Screens" EntityType="Self.Screens" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ShapeTypeAssociation" EntityType="Self.ShapeTypeAssociation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubCategories" EntityType="Self.SubCategories" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubCategoryOrdering" EntityType="Self.SubCategoryOrdering" Schema="dbo" store:Type="Tables" />
@@ -989,6 +1032,14 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.VanityDetails' does not ha
             <End Role="CardDetails" EntitySet="CardDetails" />
             <End Role="OffersForCards" EntitySet="OffersForCards" />
           </AssociationSet>
+          <AssociationSet Name="FK_PopularPlansOrdering_PopularPlans" Association="Self.FK_PopularPlansOrdering_PopularPlans">
+            <End Role="PopularPlans" EntitySet="PopularPlans" />
+            <End Role="PopularPlansOrdering" EntitySet="PopularPlansOrdering" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PopularPlansOrdering_Screens" Association="Self.FK_PopularPlansOrdering_Screens">
+            <End Role="Screens" EntitySet="Screens" />
+            <End Role="PopularPlansOrdering" EntitySet="PopularPlansOrdering" />
+          </AssociationSet>
           <AssociationSet Name="fk_VisibilityTypes" Association="Self.fk_VisibilityTypes">
             <End Role="VisibilityTypesForCards" EntitySet="VisibilityTypesForCards" />
             <End Role="CardVisibility" EntitySet="CardVisibility" />
@@ -1001,25 +1052,6 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.VanityDetails' does not ha
         <ComplexType Name="SplitString_Result">
           <Property Name="Part" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </ComplexType>
-        <EntityType Name="BannerDetails">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="BannerId" Type="Int32" Nullable="false" />
-          <Property Name="ValidTill" Type="DateTime" Precision="3" />
-          <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="HighlightColor" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="ReferralBonus" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="Limit" Type="Int32" />
-          <Property Name="TermsUrl" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
-          <Property Name="Category" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="Tag" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="AvailableFrom" Type="DateTime" Precision="3" />
-          <NavigationProperty Name="Banners" Relationship="Self.FK__BannerDetail__BannerId" FromRole="BannerDetails" ToRole="Banners" />
-          <Property Name="PlanIds" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="ProductCode" Type="Int32" />
-        </EntityType>
         <EntityType Name="Banners">
           <Key>
             <PropertyRef Name="Id" />
@@ -1027,7 +1059,7 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.VanityDetails' does not ha
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="UId" Type="Int32" />
           <Property Name="CTA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="BannerDetails" Relationship="Self.FK__BannerDetail__BannerId" FromRole="Banners" ToRole="BannerDetails" />
+          <NavigationProperty Name="BannerDetails" Relationship="SFModel.FK__BannerDetail__BannerId" FromRole="Banners" ToRole="BannerDetails" />
         </EntityType>
         <EntityType Name="Brands">
           <Key>
@@ -1303,24 +1335,6 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.VanityDetails' does not ha
           <Property Name="OfferDetail" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="CardDetails" Relationship="Self.FK_OffersForCards_CardDetails" FromRole="OffersForCards" ToRole="CardDetails" />
         </EntityType>
-        <EntityType Name="PopularPlans">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="ProductCode" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="BundleId" Type="Int32" Nullable="false" />
-          <Property Name="PlanCode" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="PackTag" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
-        </EntityType>
-        <EntityType Name="PopularPlansDetails">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="BundleId" Type="Int32" Nullable="false" />
-          <Property Name="PlanID" Type="Int32" Nullable="false" />
-        </EntityType>
         <EntityType Name="ShapeTypeAssociation">
           <Key>
             <PropertyRef Name="Id" />
@@ -1427,18 +1441,6 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.VanityDetails' does not ha
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Price" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
         </EntityType>
-        <Association Name="FK__BannerDetail__BannerId">
-          <End Role="Banners" Type="Self.Banners" Multiplicity="1" />
-          <End Role="BannerDetails" Type="Self.BannerDetails" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Banners">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="BannerDetails">
-              <PropertyRef Name="BannerId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK__Cards__BrandId__267ABA7A">
           <End Role="Brands" Type="Self.Brands" Multiplicity="1" />
           <End Role="Cards" Type="Self.Cards" Multiplicity="*" />
@@ -1848,7 +1850,6 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.VanityDetails' does not ha
           </ReferentialConstraint>
         </Association>
         <EntityContainer Name="SFEntities" annotation:LazyLoadingEnabled="true">
-          <EntitySet Name="BannerDetails" EntityType="Self.BannerDetails" />
           <EntitySet Name="Banners" EntityType="Self.Banners" />
           <EntitySet Name="Brands" EntityType="Self.Brands" />
           <EntitySet Name="BrowsePlans" EntityType="Self.BrowsePlans" />
@@ -1870,8 +1871,6 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.VanityDetails' does not ha
           <EntitySet Name="MainCategories" EntityType="Self.MainCategories" />
           <EntitySet Name="MainCategoryVisibilityByType" EntityType="Self.MainCategoryVisibilityByType" />
           <EntitySet Name="OffersForCards" EntityType="Self.OffersForCards" />
-          <EntitySet Name="PopularPlans" EntityType="Self.PopularPlans" />
-          <EntitySet Name="PopularPlansDetails" EntityType="Self.PopularPlansDetails" />
           <EntitySet Name="ShapeTypeAssociation" EntityType="Self.ShapeTypeAssociation" />
           <EntitySet Name="SubCategories" EntityType="Self.SubCategories" />
           <EntitySet Name="SubCategoryOrdering" EntityType="Self.SubCategoryOrdering" />
@@ -1881,10 +1880,6 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.VanityDetails' does not ha
           <EntitySet Name="VisibilityTypesForCards" EntityType="Self.VisibilityTypesForCards" />
           <EntitySet Name="CardVisibilityByType" EntityType="Self.CardVisibilityByType" />
           <EntitySet Name="VanityDetails" EntityType="Self.VanityDetails" />
-          <AssociationSet Name="FK__BannerDetail__BannerId" Association="Self.FK__BannerDetail__BannerId">
-            <End Role="Banners" EntitySet="Banners" />
-            <End Role="BannerDetails" EntitySet="BannerDetails" />
-          </AssociationSet>
           <AssociationSet Name="FK__Cards__BrandId__267ABA7A" Association="Self.FK__Cards__BrandId__267ABA7A">
             <End Role="Brands" EntitySet="Brands" />
             <End Role="Cards" EntitySet="Cards" />
@@ -2064,7 +2059,24 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.VanityDetails' does not ha
             <Parameter Name="VisibilityTypeForCard" Mode="In" Type="Int32" />
             <Parameter Name="TypeCode" Mode="In" Type="String" />
           </FunctionImport>
-        </EntityContainer>
+          <EntitySet Name="BannerDetails" EntityType="SFModel.BannerDetails" />
+          <AssociationSet Name="FK__BannerDetail__BannerId" Association="SFModel.FK__BannerDetail__BannerId">
+            <End Role="Banners" EntitySet="Banners" />
+            <End Role="BannerDetails" EntitySet="BannerDetails" />
+          </AssociationSet>
+          <EntitySet Name="PopularPlans" EntityType="SFModel.PopularPlans" />
+          <EntitySet Name="PopularPlansDetails" EntityType="SFModel.PopularPlansDetails" />
+          <EntitySet Name="PopularPlansOrdering" EntityType="SFModel.PopularPlansOrdering" />
+          <EntitySet Name="Screens" EntityType="SFModel.Screens" />
+          <AssociationSet Name="FK_PopularPlansOrdering_PopularPlans" Association="SFModel.FK_PopularPlansOrdering_PopularPlans">
+            <End Role="PopularPlans" EntitySet="PopularPlans" />
+            <End Role="PopularPlansOrdering" EntitySet="PopularPlansOrdering" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PopularPlansOrdering_Screens" Association="SFModel.FK_PopularPlansOrdering_Screens">
+            <End Role="Screens" EntitySet="Screens" />
+            <End Role="PopularPlansOrdering" EntitySet="PopularPlansOrdering" />
+          </AssociationSet>
+          </EntityContainer>
         <ComplexType Name="sp_helpdiagramdefinition_Result">
           <Property Type="Int32" Name="version" Nullable="true" />
           <Property Type="Binary" Name="definition" Nullable="true" />
@@ -2162,31 +2174,106 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.VanityDetails' does not ha
           <Property Type="Int32" Name="Offer_CardDetailId" Nullable="true" />
           <Property Type="String" Name="Offer" Nullable="true" MaxLength="500" />
         </ComplexType>
-      </Schema>
+        <EntityType Name="BannerDetails">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BannerId" Type="Int32" Nullable="false" />
+          <Property Name="ValidTill" Type="DateTime" Precision="3" />
+          <Property Name="CampaignId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="HighlightColor" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ReferralBonus" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Limit" Type="Int32" />
+          <Property Name="TermsUrl" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="Category" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Tag" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="AvailableFrom" Type="DateTime" Precision="3" />
+          <Property Name="PlanIds" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ProductCode" Type="Int32" />
+          <NavigationProperty Name="Banners" Relationship="SFModel.FK__BannerDetail__BannerId" FromRole="BannerDetails" ToRole="Banners" />
+        </EntityType>
+        <Association Name="FK__BannerDetail__BannerId">
+          <End Type="SFModel.Banners" Role="Banners" Multiplicity="1" />
+          <End Type="SFModel.BannerDetails" Role="BannerDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Banners">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="BannerDetails">
+              <PropertyRef Name="BannerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PopularPlans">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="BundleId" Type="Int32" Nullable="false" />
+          <Property Name="PlanCode" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="PackTag" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="SmartTags" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="PopularPlansOrdering" Relationship="SFModel.FK_PopularPlansOrdering_PopularPlans" FromRole="PopularPlans" ToRole="PopularPlansOrdering" />
+        </EntityType>
+        <EntityType Name="PopularPlansDetails">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BundleId" Type="Int32" Nullable="false" />
+          <Property Name="PlanID" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PopularPlansOrdering">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ScreenId" Type="Int32" Nullable="false" />
+          <Property Name="PlanId" Type="Int32" Nullable="false" />
+          <Property Name="Order" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="PopularPlans" Relationship="SFModel.FK_PopularPlansOrdering_PopularPlans" FromRole="PopularPlansOrdering" ToRole="PopularPlans" />
+          <NavigationProperty Name="Screens" Relationship="SFModel.FK_PopularPlansOrdering_Screens" FromRole="PopularPlansOrdering" ToRole="Screens" />
+        </EntityType>
+        <EntityType Name="Screens">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Screen" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="PopularPlansOrdering" Relationship="SFModel.FK_PopularPlansOrdering_Screens" FromRole="Screens" ToRole="PopularPlansOrdering" />
+        </EntityType>
+        <Association Name="FK_PopularPlansOrdering_PopularPlans">
+          <End Type="SFModel.PopularPlans" Role="PopularPlans" Multiplicity="1" />
+          <End Type="SFModel.PopularPlansOrdering" Role="PopularPlansOrdering" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PopularPlans">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="PopularPlansOrdering">
+              <PropertyRef Name="PlanId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PopularPlansOrdering_Screens">
+          <End Type="SFModel.Screens" Role="Screens" Multiplicity="1" />
+          <End Type="SFModel.PopularPlansOrdering" Role="PopularPlansOrdering" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Screens">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="PopularPlansOrdering">
+              <PropertyRef Name="ScreenId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
         <EntityContainerMapping StorageEntityContainer="SFModelStoreContainer" CdmEntityContainer="SFEntities">
-          <EntitySetMapping Name="BannerDetails">
-            <EntityTypeMapping TypeName="SFModel.BannerDetails">
-              <MappingFragment StoreEntitySet="BannerDetails">
-                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
-                <ScalarProperty Name="PlanIds" ColumnName="PlanIds" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-                <ScalarProperty Name="BannerId" ColumnName="BannerId" />
-                <ScalarProperty Name="ValidTill" ColumnName="ValidTill" />
-                <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
-                <ScalarProperty Name="HighlightColor" ColumnName="HighlightColor" />
-                <ScalarProperty Name="ReferralBonus" ColumnName="ReferralBonus" />
-                <ScalarProperty Name="Limit" ColumnName="Limit" />
-                <ScalarProperty Name="TermsUrl" ColumnName="TermsUrl" />
-                <ScalarProperty Name="Category" ColumnName="Category" />
-                <ScalarProperty Name="Tag" ColumnName="Tag" />
-                <ScalarProperty Name="AvailableFrom" ColumnName="AvailableFrom" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="Banners">
             <EntityTypeMapping TypeName="SFModel.Banners">
               <MappingFragment StoreEntitySet="Banners">
@@ -2436,26 +2523,6 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.VanityDetails' does not ha
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="PopularPlans">
-            <EntityTypeMapping TypeName="SFModel.PopularPlans">
-              <MappingFragment StoreEntitySet="PopularPlans">
-                <ScalarProperty Name="Id" ColumnName="Id" />
-                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
-                <ScalarProperty Name="BundleId" ColumnName="BundleId" />
-                <ScalarProperty Name="PlanCode" ColumnName="PlanCode" />
-                <ScalarProperty Name="PackTag" ColumnName="PackTag" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="PopularPlansDetails">
-            <EntityTypeMapping TypeName="SFModel.PopularPlansDetails">
-              <MappingFragment StoreEntitySet="PopularPlansDetails">
-                <ScalarProperty Name="Id" ColumnName="Id" />
-                <ScalarProperty Name="BundleId" ColumnName="BundleId" />
-                <ScalarProperty Name="PlanID" ColumnName="PlanID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="ShapeTypeAssociation">
             <EntityTypeMapping TypeName="SFModel.ShapeTypeAssociation">
               <MappingFragment StoreEntitySet="ShapeTypeAssociation">
@@ -2649,7 +2716,65 @@ warning 6002: The table/view 'StoreFront_pre_live.dbo.VanityDetails' does not ha
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
-        </EntityContainerMapping>
+          <EntitySetMapping Name="BannerDetails">
+            <EntityTypeMapping TypeName="SFModel.BannerDetails">
+              <MappingFragment StoreEntitySet="BannerDetails">
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="PlanIds" ColumnName="PlanIds" />
+                <ScalarProperty Name="AvailableFrom" ColumnName="AvailableFrom" />
+                <ScalarProperty Name="Tag" ColumnName="Tag" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="TermsUrl" ColumnName="TermsUrl" />
+                <ScalarProperty Name="Limit" ColumnName="Limit" />
+                <ScalarProperty Name="ReferralBonus" ColumnName="ReferralBonus" />
+                <ScalarProperty Name="HighlightColor" ColumnName="HighlightColor" />
+                <ScalarProperty Name="CampaignId" ColumnName="CampaignId" />
+                <ScalarProperty Name="ValidTill" ColumnName="ValidTill" />
+                <ScalarProperty Name="BannerId" ColumnName="BannerId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PopularPlans">
+            <EntityTypeMapping TypeName="SFModel.PopularPlans">
+              <MappingFragment StoreEntitySet="PopularPlans">
+                <ScalarProperty Name="SmartTags" ColumnName="SmartTags" />
+                <ScalarProperty Name="PackTag" ColumnName="PackTag" />
+                <ScalarProperty Name="PlanCode" ColumnName="PlanCode" />
+                <ScalarProperty Name="BundleId" ColumnName="BundleId" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PopularPlansDetails">
+            <EntityTypeMapping TypeName="SFModel.PopularPlansDetails">
+              <MappingFragment StoreEntitySet="PopularPlansDetails">
+                <ScalarProperty Name="PlanID" ColumnName="PlanID" />
+                <ScalarProperty Name="BundleId" ColumnName="BundleId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PopularPlansOrdering">
+            <EntityTypeMapping TypeName="SFModel.PopularPlansOrdering">
+              <MappingFragment StoreEntitySet="PopularPlansOrdering">
+                <ScalarProperty Name="Order" ColumnName="Order" />
+                <ScalarProperty Name="PlanId" ColumnName="PlanId" />
+                <ScalarProperty Name="ScreenId" ColumnName="ScreenId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Screens">
+            <EntityTypeMapping TypeName="SFModel.Screens">
+              <MappingFragment StoreEntitySet="Screens">
+                <ScalarProperty Name="Screen" ColumnName="Screen" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
   </edmx:Runtime>

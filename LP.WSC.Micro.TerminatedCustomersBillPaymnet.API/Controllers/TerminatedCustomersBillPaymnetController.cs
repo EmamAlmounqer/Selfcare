@@ -1,21 +1,145 @@
-﻿using System;
+using LP.WSC.Core.General;
+using LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet;
+using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
-using System.Web.Http;
 using System.ServiceModel;
+using System.Threading.Tasks;
 using System.Web;
-using LP.WSC.Core.General;
-
+using System.Web.Http;
 using VMSA.Common.AuditLog;
-using LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet;
 
 namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
 {
     [RoutePrefix("")]
     public class TerminatedCustomersBillPaymentController : ApiControllerMaster
     {
+        /// <summary>
+        /// Check unpaid bills for a civil ID (notification service). Returns success status.
+        /// </summary>
+        [Route("bills/unpaid")]
+        [HttpPost]
+        public async Task<IHttpActionResult> UnpaidBills([FromUri] string civilId)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "civilId", civilId } };
+            UnpaidBillsResponse returnParam = new UnpaidBillsResponse();
+            WebAPIResponse faildresponse = null;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    if (string.IsNullOrWhiteSpace(civilId))
+                    {
+                        var civilIdRequired = (new ValidationMsg())[ResponseCode.UnpaidBillsCivilIdRequired].Result;
+                        faildresponse = new WebAPIResponse();
+                        faildresponse.ErrorCode = civilIdRequired.Code;
+                        faildresponse.ErrorMessage = civilIdRequired.ErrorMessage;
+                        return ErrorResponse(faildresponse, HttpStatusCode.BadRequest);
+                    }
+                    if (!TerminatedCustomersBillPaymentOperation.IsValidCivilId(civilId))
+                    {
+                        var invalidCivilId = (new ValidationMsg())[ResponseCode.UnpaidBillsInvalidCivilId].Result;
+                        faildresponse = new WebAPIResponse();
+                        faildresponse.ErrorCode = invalidCivilId.Code;
+                        faildresponse.ErrorMessage = invalidCivilId.ErrorMessage;
+                        return ErrorResponse(faildresponse, HttpStatusCode.BadRequest);
+                    }
+
+                    using (var operation = new TerminatedCustomersBillPaymentOperation())
+                    {
+                        returnParam = await operation.ProcessUnpaidBills(civilId.Trim());
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "UnpaidBills");
+                    }
+                    SendResponse(returnParam, HttpStatusCode.OK);
+                    return Ok(returnParam);
+                }
+                catch (Exception ex)
+                {
+                    HandleException(ex, ref returnParam, ref faildresponse);
+                }
+            }
+            return InternalServerError();
+        }
+
+        /// <summary>
+        /// Get bills associated with a secure link ID: resolve link (metadata), then load unpaid bills from CRM.
+        /// </summary>
+        [Route("secure-links/{secureLinkId}")]
+        [HttpGet]
+        public async Task<IHttpActionResult> GetSecureLinkBills(string secureLinkId)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "secureLinkId", secureLinkId } };
+            SecureLinkBillsListResponse returnParam = new SecureLinkBillsListResponse();
+            WebAPIResponse faildresponse = null;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (var operation = new TerminatedCustomersBillPaymentOperation())
+                    {
+                        var outcome = await operation.GetSecureLinkBillsAsync(secureLinkId);
+                        if (!outcome.Success)
+                        {
+                            var validationResult = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            faildresponse = new WebAPIResponse();
+                            faildresponse.ErrorCode = validationResult.Code;
+                            faildresponse.ErrorMessage = outcome.ErrorMessage ?? validationResult.ErrorMessage;
+                            return ErrorResponse(faildresponse, HttpStatusCode.BadRequest);
+                        }
+
+                        returnParam = outcome.Data;
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "GetSecureLinkBills");
+                    }
+
+                    SendResponse(returnParam, HttpStatusCode.OK);
+                    return Ok(returnParam.Bills ?? new List<SecureLinkBillPaymentItem>());
+                }
+                
+                catch (Exception ex)
+                {
+                    HandleException(ex, ref returnParam, ref faildresponse);
+                }
+            }
+            return InternalServerError();
+        }
+
+        /// <summary>
+        /// Process terminated customer payment.
+        /// </summary>
+        [Route("payment/terminated")]
+        [HttpPost]
+        public IHttpActionResult TerminatedPayment([FromBody] TerminatedPaymentRequest request)
+        {
+            try
+            {
+                var response = new TerminatedPaymentResponse
+                {
+                    TransactionId = "TXN123456789",
+                    Status = "SUCCESS",
+                    PaidBills = new List<PaidBillItem>
+                    {
+                        new PaidBillItem { Msisdn = "9322", ReceiptNumber = "adfs34", Amount = 500m, PaymentStatus = "PAID" },
+                        new PaidBillItem { Msisdn = "9323", ReceiptNumber = "adfs35", Amount = 250m, PaymentStatus = "PAID" }
+                    },
+                    TotalPaid = 750m,
+                    PaymentDate = DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture)
+                };
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                return InternalServerError();
+            }
+        }
+
         [Route("PendingBillsPayment")]
         [HttpGet]
         public PendingBillsPaymentResponse PendingBillsPayment(string CivilID)

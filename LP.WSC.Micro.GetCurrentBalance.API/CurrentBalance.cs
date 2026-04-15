@@ -180,6 +180,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                             LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetAccountData", "MSISDN=" + MSISDN + ",responseCode=" + responseCode);
                         }
                     }
+                    result.TotalBalance = result.RemainingBalanceValue + result.BounsWallet;
                     //AdvanceCredit  check 
                     int ErrorCode;
                     string EligibilityAmount = "0";
