@@ -103,7 +103,7 @@ namespace LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet
     }
 
     /// <summary>
-    /// One line returned by GET secure-links/{id}: bill amount, status, receipt, pay range (min/max), and status date (former due date from CRM).
+    /// One line returned by GET secure-links/{id}: bill amount, status, receipt, number type, pay range (min/max), and status date (former due date from CRM).
     /// </summary>
     [Serializable]
     [DataContract]
@@ -120,6 +120,9 @@ namespace LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet
 
         [DataMember(Name = "receiptNumber")]
         public string ReceiptNumber { get; set; }
+
+        [DataMember(Name = "numberType")]
+        public string NumberType { get; set; }
 
         [DataMember(Name = "minAmount")]
         public decimal MinAmount { get; set; }
