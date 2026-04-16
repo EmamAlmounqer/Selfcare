@@ -2412,7 +2412,11 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.AbsherNeeded:
-
+                                if (SimActivated == true)
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                    break;
+                                }
                                 if (!db.AbsherDetails.Any(p => p.RegID == RegId && p.IsValid == true && (p.Token != null && p.AbsherToken != null) && p.ExpiryTime > DateTime.Now) && (user.CustomerEligibililtyID != null && user.CustomerEligibililtyID != 0 && user.CustomerEligibililty.IsEligibleForAbsher == true))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
