@@ -1568,7 +1568,7 @@ namespace LP.WSC.Core.CRMIntegration
             return oGetendingInvoice;
         }
 
-        private static async void Log(string _methodName,string Request, HttpResponseMessage response)
+        private static void Log(string _methodName, string Request, HttpResponseMessage response)
         {
             try
             {
@@ -1595,26 +1595,38 @@ namespace LP.WSC.Core.CRMIntegration
 
                     message = JsonConvert.SerializeObject(responseMessage);
                 }
-                using (LogsEntities db = new LogsEntities())
+
+                var LogObj = new Log
                 {
-                    Log LogObj = new Log();
-                    LogObj.Channel = (string)HttpClientContext.Get("ChannelID") ?? "";
-                    LogObj.DateTime = DateTime.Now;
-                    LogObj.Server = System.Environment.MachineName;
-                    LogObj.SessionID = (string)HttpClientContext.Get("SessionId") ?? "";
-                    LogObj.RegID = Utilites.CommonUtilites.getRegId();
-                    LogObj.Source = _methodName;
-                    LogObj.Message = "";
-                    LogObj.Details = Request;
-                    LogObj.Type = LogsType.Information.ToString();
-                    LogObj.Data = !string.IsNullOrEmpty(message) ? message : "";
-                    db.Log.Add(LogObj);
-                    db.SaveChanges();
-                }
+                    Channel = (string)HttpClientContext.Get("ChannelID") ?? "",
+                    DateTime = DateTime.Now,
+                    Server = System.Environment.MachineName,
+                    SessionID = (string)HttpClientContext.Get("SessionId") ?? "",
+                    RegID = Utilites.CommonUtilites.getRegId(),
+                    Source = _methodName,
+                    Message = "",
+                    Details = Request,
+                    Type = LogsType.Information.ToString(),
+                    Data = !string.IsNullOrEmpty(message) ? message : ""
+                };
+
+                Task.Run(() =>
+                {
+                    try
+                    {
+                        using (LogsEntities db = new LogsEntities())
+                        {
+                            db.Log.Add(LogObj);
+                            db.SaveChanges();
+                        }
+                    }
+                    catch
+                    {
+                    }
+                });
             }
             catch
             {
-
             }
         }
     }

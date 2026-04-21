@@ -2349,12 +2349,6 @@ namespace LP.WSC.Micro.Tygo.API.V1
                                     !string.IsNullOrEmpty(readCustomerResponse.Data.nobillcontactid))
                                 {
                                     parentNobillCustomerNo = readCustomerResponse.Data.nobillcontactid;
-                                    LP.WSC.Core.Logs.Logs.Information(
-                                        $"CheckoutActivation - parentNobillCustomerNo retrieved from CRM (family onboarding): " +
-                                        $"VirginOrderID={request.VirginOrderID}, " +
-                                        $"CustomerID={registration.CustomerID}, " +
-                                        $"nobillcontactid={parentNobillCustomerNo}",
-                                        "CheckoutActivation", null);
                                 }
                                 else
                                 {
@@ -2440,27 +2434,8 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         casRequest.simPrice = 0;
                     }
 
-                    // Log CAS activation request for debugging
-                    string casRequestJson = JsonConvert.SerializeObject(casRequest, Formatting.Indented);
-                    string debugInfo = $"CAS Activation Request Details:\n" +
-                        $"Original Request - tygoOrderID: {request.tygoOrderID}, VirginOrderID: {request.VirginOrderID}, ICCID: {request.iccid}\n" +
-                        $"CAS Request Model:\n{casRequestJson}";
-                    LP.WSC.Core.Logs.Logs.Information(debugInfo, "CheckoutActivation", null);
-
                     // 8. Call CAS activation
                     CasActivationResponse casResponse = CASWrapper.CallCasActivation(casRequest);
-
-                    // Log CAS response summary for CheckoutActivation context
-                    bool casSuccess = casResponse.isSuccess ?? false;
-                    string casResponseSummary = $"CheckoutActivation - CAS Response Summary: " +
-                        $"Success={casSuccess}, " +
-                        $"ResponseCode={casResponse.responseCode?.ToString() ?? "null"}, " +
-                        $"ResponseMessage={casResponse.responseMessage ?? "null"}, " +
-                        $"IMSI={casResponse.imsi ?? "null"}, " +
-                        $"SMDPUrl={casResponse.smdpUrl ?? "null"}, " +
-                        $"VirginOrderID={tygoOrder.VirginOrderId}, " +
-                        $"TygoOrderID={tygoOrder.TygoOrderId}";
-                    LP.WSC.Core.Logs.Logs.Information(casResponseSummary, "CheckoutActivation", null);
 
                     // 9. Map CAS response to Tygo response format
                     bool isSuccess = casResponse.isSuccess ?? false;
