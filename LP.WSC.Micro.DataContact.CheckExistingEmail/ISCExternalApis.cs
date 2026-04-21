@@ -263,6 +263,11 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         GetReservedNumberByCivilIDResponse GetReservedNumbersByCivilID(string CivilID);
 
-       
+        [OperationContract]
+        booleanResult CancelOnboarding(string Email, string MSISDN);
+
+
+
+
     }
 }

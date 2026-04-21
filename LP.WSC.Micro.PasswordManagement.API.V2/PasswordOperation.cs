@@ -729,7 +729,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     ResponseResult Response = new ResponseResult();
 
 
-                    var user = db.Registration.FirstOrDefault(y => y.Email == _MSISDNOrEmail);
+                    var user = db.Registration.FirstOrDefault(y => y.Email == _MSISDNOrEmail && y.IsActive==true && y.ID==MSISDNEmail.RegId);
                     //// Extra Check 
                     //if (user == null && MSISDNEmail != null && !string.IsNullOrEmpty(MSISDNEmail.Email))
                     //{
