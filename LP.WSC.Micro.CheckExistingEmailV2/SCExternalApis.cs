@@ -4807,7 +4807,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     ExternalApisOperation opration = new ExternalApisOperation();
                     outParam.Add("returnParam", returnParam);
                     returnParam = opration.CancelOnboarding(Email, MSISDN);
-                    audit.NotifyOutputParameters(outParam, "", "GetDenominations");
+                    audit.NotifyOutputParameters(outParam, "", "CancelOnboarding");
                     return returnParam;
                 }
                 catch (FaultException ex)

@@ -2696,6 +2696,136 @@ namespace LP.WSC.Micro.ExternalApis
             return response;
         }
 
+
+        public booleanResult CancelOnboarding(string Email, string MSISDN)
+        {
+
+            string deviceId = string.Empty;
+            string Url = string.Empty;
+            string userIp = (string)HttpClientContext.Get("UserIP");
+            string ChannelID = (string)HttpClientContext.Get("ChannelID") ?? "Web";
+            string PlanVanityIDs = string.Empty;
+            POPlanServices planServices = new POPlanServices();
+            booleanResult result = new booleanResult();
+            var lstpayment = new List<PaymentItem>();
+            string plansList = string.Empty;
+            result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    Booked_Numbers UserCommitNumber = new Booked_Numbers();
+                    if (!string.IsNullOrEmpty(Email))
+                    {
+                        UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email &&
+                       (x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus==(int)ReservationType.initial) &&
+                       x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
+                    }
+                    else
+                    {
+                        UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN &&
+                       (x.ReservationStatus == 3 || x.ReservationStatus == (int)ReservationType.commitToChangeNumber|| x.ReservationStatus == (int)ReservationType.initial) &&
+                       x.BookingStatus == 0 && x.BookingExpiryDate >= DateTime.Now);
+                    }
+                    if (UserCommitNumber != null)
+                    {
+                        NumberBookingAPIs.UnReserveNumber(UserCommitNumber.BookedNumber);
+                        var AuthPayment = db.ServicePayment.Where(x => x.MSISDN == UserCommitNumber.BookedNumber && (x.PaymentStatus == null || x.PaymentStatus != (int)Core.wsPaymentGateWay.PaymentStatus.Void) && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForOnboarding || x.ServiceId == (int)Core.Utilites.Services.AuthorizeForOnboardingWithSaveCard || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(x => x.ID).FirstOrDefault();
+                        if (AuthPayment == null)
+                        {
+                            var childNumber = db.CustomerAgeRange.FirstOrDefault(x => x.SubRegId == UserCommitNumber.RegId);
+                            if (childNumber != null)
+                            {
+                                AuthPayment = db.ServicePayment.Where(x => x.RegId == childNumber.MainRegId && (x.PaymentStatus == null || x.PaymentStatus != (int)Core.wsPaymentGateWay.PaymentStatus.Void) && (x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPayment || x.ServiceId == (int)LP.WSC.Core.Utilites.Services.AuthorizeForFamilyPaymentWithSaveCard)).OrderByDescending(x => x.ID).FirstOrDefault();
+                            }
+                        }
+                        try
+                        {
+                            if (AuthPayment != null)
+                            {
+                                var userServicePaymentId = AuthPayment.ID;
+                                PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+                                UpdateAuthorizeTransactionsRequest UpdateAuthorizeRequest = new UpdateAuthorizeTransactionsRequest();
+
+                                UpdateAuthorizeTransactionsResponse UpdateAuthorizeResponse = new UpdateAuthorizeTransactionsResponse();
+                                UpdateAuthorizeRequest.AuthID = AuthPayment.PAYID;
+                                UpdateAuthorizeRequest.Subscribername = null;
+                                UpdateAuthorizeRequest.UserIp = "10.10.10.10";
+                                UpdateAuthorizeRequest.Channel = null;
+                                UpdateAuthorizeRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + UserCommitNumber.BookedNumber + "_Void";
+                                UpdateAuthorizeRequest.Ownertelno = null;
+                                UpdateAuthorizeRequest.Ownertown = null;
+                                UpdateAuthorizeRequest.Device = null;
+                                UpdateAuthorizeRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                UpdateAuthorizeRequest.IsSuccess = false;
+                                UpdateAuthorizeResponse = paymentgateway.UpdateAuthorizeTransactions(UpdateAuthorizeRequest);
+                                AuthPayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.Void;
+                            }
+                        }
+                        catch
+                        {
+
+                        }
+                        var IsThereActiveNumber = db.Booked_Numbers.Any(x => x.RegId == UserCommitNumber.RegId && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                        Registration UserRegistrationDetails = db.Registration.FirstOrDefault(p => p.ID == UserCommitNumber.RegId && p.IsActive);
+                        UserCommitNumber.ReservationStatus = (int)ReservationType.cancel;
+                        UserCommitNumber.CancelReservationTime = DateTime.Now;
+                        UserCommitNumber.ServicePaymentId = null;
+                        var regId = UserRegistrationDetails.ID;
+                        if (UserCommitNumber.IsMNP)
+                        {
+                            UserCommitNumber.MNPStatusID = (int)eMNPStatus.Cancel;
+                            UserCommitNumber.IsHidden = true;
+                        }
+                        if (!IsThereActiveNumber)
+                        {
+                            UserRegistrationDetails.Email = "";
+
+                            if (UserRegistrationDetails.CustomerEligibililtyID != null)
+                            {
+                                db.CustomerEligibililty.RemoveRange(db.CustomerEligibililty.Where(x => x.ID == UserRegistrationDetails.CustomerEligibililtyID).AsEnumerable());
+                                UserRegistrationDetails.CustomerEligibililtyID = null;
+                            }
+                            db.CustomerContactInfo.RemoveRange(db.CustomerContactInfo.Where(x => x.RegId == regId).AsEnumerable());
+                            var cardTRemove = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive).ToList();
+                            if (cardTRemove.Count > 0)
+                                db.UserCreditCard.RemoveRange(cardTRemove);
+                            var sessionID = db.WSCSessionData.FirstOrDefault(x => x.APIKey == "Email" && x.APIValue == UserCommitNumber.Email)?.SessionID;
+                            if (sessionID != null)
+                            {
+                                db.WSCSessionData.RemoveRange(db.WSCSessionData.Where(x => x.SessionID == sessionID).AsEnumerable());
+                                db.WSCSession.Remove(db.WSCSession.FirstOrDefault(x => x.ID == sessionID));
+                            }
+                        }
+                        db.UserSelectedPlan.RemoveRange(db.UserSelectedPlan.Where(x => x.RegId == regId && x.BookedNumberId == UserCommitNumber.ID).AsEnumerable());
+                        db.ESimDetails.RemoveRange(db.ESimDetails.Where(x => x.RegID == regId && x.BookedNumberID == UserCommitNumber.ID).AsEnumerable());
+
+
+                        db.CustomerFlowStatusFlags.RemoveRange(db.CustomerFlowStatusFlags.Where(x => x.RegId == regId).AsEnumerable());
+                        var absherDetails = db.AbsherDetails.Where(x => x.RegID == regId && x.IsValid == true).ToList();
+                        foreach (var item in absherDetails)
+                        {
+                            item.IsValid = false;
+                        }
+
+                        db.SaveChanges();
+                    }
+                    else
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.BookingCancelled].Result;
+                        return result;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    return result;
+                }
+
+            }
+            return result;
+        }
+
     }
 }
 

@@ -384,7 +384,12 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                         ispostpaid = true;
 
 
-                    string userid = getUserIdNumber(MSISDN, true, lang);
+                    string userid = null;
+                    if (ispostpaid)
+                        userid = getUserIdNumber(MSISDN, true, lang, "UpgradePlan");
+                    else
+                        userid = getUserIdNumber(MSISDN, true, lang, "Migration");
+
                     if (userid != null)
                     {
                         bool AllowedAction = false;
@@ -3348,7 +3353,7 @@ namespace LP.WSC.Micro.PostPaidPlan.API
         //    return Result;
         //}
 
-        public string getUserIdNumber(string MSISDN, bool ispostpaid, string lang)
+        public string getUserIdNumber(string MSISDN, bool ispostpaid, string lang,string process)
         {
             ActivationService.EngineLanguage language;
             SubscribtionData subscribtionDetails = null;
@@ -3387,7 +3392,12 @@ namespace LP.WSC.Micro.PostPaidPlan.API
                         if (CheckEligibilityResponse != null && CheckEligibilityResponse.IsEligible)
                             return CheckEligibilityResponse.IDNumber;
                         else
-                            return null;
+                        {
+                            if (process == "UpgradePlan")
+                                return CheckEligibilityResponse.IDNumber;
+                            else
+                                return null;
+                        }
 
                     }
                     catch (Exception ex)

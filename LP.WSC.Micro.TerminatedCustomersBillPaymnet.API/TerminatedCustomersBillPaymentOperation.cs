@@ -253,6 +253,7 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
                 Amount = due,
                 Status = status,
                 ReceiptNumber = invoice.ReceiptNumber,
+                NumberType = invoice.NumberType,
                 MinAmount = minAmount,
                 MaxAmount = maxAmount,
                 StatusDate = invoice.DueDate
