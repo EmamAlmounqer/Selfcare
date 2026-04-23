@@ -442,7 +442,11 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
                     using (TerminatedCustomersBillPaymentOperation opration = new TerminatedCustomersBillPaymentOperation())
                     {
 
-                       // returnParam = opration.OnlineOneOffApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, RechargeData);
+                        var wrappedData = new LBillPaymnetData { BillPaymnetData = new[] { BillPaymentData } };
+                        returnParam = opration.OnlineBillsPaymentApplePay(
+                            apple_data, apple_signature, apple_transactionId,
+                            apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName,
+                            apple_network, apple_type, Apple_ApplicationData, wrappedData);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "OnlineillsPaymentApplePay");
 

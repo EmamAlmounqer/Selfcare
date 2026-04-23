@@ -6,6 +6,8 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet;
+using LP.WSC.NobillCommunicator;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -36,6 +38,20 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             var lstpayment = new List<PaymentItem>();
 
             string uid = string.Empty;
+            var firstMsisdn = BillPaymentData.BillPaymnetData.FirstOrDefault()?.Number;
+            if (!string.IsNullOrEmpty(firstMsisdn))
+            {
+                NobillCommunicator.VMNobillAPIs.AccountData accountDetails = null;
+                int code = CreditManagementAPIs.GetAccountData(firstMsisdn, out accountDetails);
+                if (code == CreditManagementAPIs.NobillSuccessCode && accountDetails != null)
+                {
+                    var crmresponse = CRMWrapper.GetActivationDetails(accountDetails.AccountNum);
+                    if (crmresponse != null && !string.IsNullOrWhiteSpace(crmresponse.AccountNo))
+                        uid = crmresponse.AccountNo;
+                    else
+                        uid = accountDetails.AccountNum;
+                }
+            }
 
             string brand = HttpClientContext.Get("Virgin-Brand");
             foreach (var _data in BillPaymentData.BillPaymnetData)
@@ -61,7 +77,7 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
             paymentRequest.PaymentTransActionId = -1;
             paymentRequest.Items = lstpayment.ToArray();
-            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE.ToString();
+            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString();
             paymentresponse = paymentgateway.Pay(paymentRequest, null);
 
             if (Convert.ToInt32(paymentresponse.Status) == -100)
@@ -184,6 +200,20 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             }
 
             string uid = string.Empty;
+            var firstMsisdn = BillPaymentData.BillPaymnetData.FirstOrDefault()?.Number;
+            if (!string.IsNullOrEmpty(firstMsisdn))
+            {
+                NobillCommunicator.VMNobillAPIs.AccountData accountDetails = null;
+                int code = CreditManagementAPIs.GetAccountData(firstMsisdn, out accountDetails);
+                if (code == CreditManagementAPIs.NobillSuccessCode && accountDetails != null)
+                {
+                    var crmresponse = CRMWrapper.GetActivationDetails(accountDetails.AccountNum);
+                    if (crmresponse != null && !string.IsNullOrWhiteSpace(crmresponse.AccountNo))
+                        uid = crmresponse.AccountNo;
+                    else
+                        uid = accountDetails.AccountNum;
+                }
+            }
 
             PaymentRequest paymentRequest = new PaymentRequest();
             paymentRequest.Apple_Header = new AppleHeader();
