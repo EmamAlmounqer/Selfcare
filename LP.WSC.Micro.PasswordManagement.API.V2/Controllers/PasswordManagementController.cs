@@ -24,10 +24,10 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2.Controllers
         #endregion
         [Route("Set")]
         [HttpPost]
-        public booleanResult Set (string MSISDNOrEmail, string code, string newPassword, string lang)
+        public booleanResult Set(string MSISDNOrEmail, string code, string newPassword, string lang)
         {
             var param = new Dictionary<string, object>();
-         
+
             param.Add("MSISDNOrEmail", MSISDNOrEmail);
             param.Add("code", code);
             param.Add("newPassword", newPassword);

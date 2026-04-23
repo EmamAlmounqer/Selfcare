@@ -3680,8 +3680,11 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7905")]
         UnpaidBillsInvalidCivilId,
 
-        
 
+        [Description("please complete your onboarding process first.")]
+        [WSCEnumAttribute("-7905")]
+        CompleteYourOnboarding,
+       
 
 
 

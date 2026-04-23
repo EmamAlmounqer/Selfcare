@@ -715,7 +715,15 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                         MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && ((x.BookingStatus == 1 && x.ReservationStatus == 3) || (x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber)));
                         if (MSISDNEmail == null)
                         {
-                            return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                            MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && ((x.BookingStatus == 0 && x.ReservationStatus == 3) || x.ReservationStatus == (int)ReservationType.initial));
+                            if (MSISDNEmail != null)
+                                return (new ValidationMsg())[ResponseCode.CompleteYourOnboarding].Result;
+                            else
+                                return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        }
+                        if (MSISDNEmail.Email == null && MSISDNEmail.ReservationStatus == 3)
+                        {
+                            return (new ValidationMsg())[ResponseCode.CompleteYourOnboarding].Result;
                         }
                         _MSISDNOrEmail = MSISDNEmail.Email;
                     }
@@ -729,20 +737,11 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     ResponseResult Response = new ResponseResult();
 
 
-                    var user = db.Registration.FirstOrDefault(y => y.Email == _MSISDNOrEmail && y.IsActive==true && y.ID==MSISDNEmail.RegId);
-                    //// Extra Check 
-                    //if (user == null && MSISDNEmail != null && !string.IsNullOrEmpty(MSISDNEmail.Email))
-                    //{
-                    //    user = db.Registration.FirstOrDefault(y => y.ID == MSISDNEmail.RegId);
-                    //    if (user != null && string.IsNullOrEmpty(user.Email))
-                    //    {
-                    //        user.Email = MSISDNEmail.Email;
-                    //        db.SaveChanges();
-                    //    }
-                    //}
+                    var user = db.Registration.FirstOrDefault(y => y.Email == _MSISDNOrEmail && y.IsActive == true && y.ID == MSISDNEmail.RegId);
+
                     Booked_Numbers PrimaryNumber = null;
                     if (user != null) PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == _MSISDNOrEmail && x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
-                    if (PrimaryNumber == null && !db.Booked_Numbers.Any(x => x.Email == _MSISDNOrEmail && (x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber)))
+                    if (PrimaryNumber == null && !db.Booked_Numbers.Any(x => x.Email == _MSISDNOrEmail && ((x.ReservationStatus == 3 && x.BookingStatus == 1) || x.ReservationStatus == (int)ReservationType.commitToChangeNumber || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber)))
                     {
                         return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                     }

@@ -123,7 +123,7 @@ namespace LP.WSC.Micro.DataContract.Activations
     [DataContract]
     public class ManualRetryResponse : ReturnResponse
     {
-       
+
     }
 
     [Serializable]
@@ -260,7 +260,7 @@ namespace LP.WSC.Micro.DataContract.Activations
         NumberRecovery = 2
     }
 
-   
+
     public enum ereplacementOperation
     {
 
@@ -333,7 +333,7 @@ namespace LP.WSC.Micro.DataContract.Activations
         public string TransactionId { get; set; }
         [DataMember]
         public string AbsherIndividualAppDeepLink { get; set; }
-        
+
     }
 
     [Serializable]
@@ -343,4 +343,30 @@ namespace LP.WSC.Micro.DataContract.Activations
         [DataMember]
         public string Status { get; set; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class PromissoryNoteResponse : ReturnResponse
+    {
+        [DataMember]
+        public int id { get; set; }
+        [DataMember]
+        public string status { get; set; }
+
+        [DataMember]
+        public string createdAt { get; set; }
+
+        [DataMember]
+        public string updatedAt { get; set; }
+    }
+
+
+
+    [Serializable]
+    [DataContract]
+    public class PromissoryNoteStatusResponse : ReturnResponse
+    {
+
+    }
+
 }
