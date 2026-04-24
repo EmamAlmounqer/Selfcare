@@ -6,8 +6,6 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet;
-using LP.WSC.NobillCommunicator;
-using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -38,20 +36,6 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             var lstpayment = new List<PaymentItem>();
 
             string uid = string.Empty;
-            var firstMsisdn = BillPaymentData.BillPaymnetData.FirstOrDefault()?.Number;
-            if (!string.IsNullOrEmpty(firstMsisdn))
-            {
-                NobillCommunicator.VMNobillAPIs.AccountData accountDetails = null;
-                int code = CreditManagementAPIs.GetAccountData(firstMsisdn, out accountDetails);
-                if (code == CreditManagementAPIs.NobillSuccessCode && accountDetails != null)
-                {
-                    var crmresponse = CRMWrapper.GetActivationDetails(accountDetails.AccountNum);
-                    if (crmresponse != null && !string.IsNullOrWhiteSpace(crmresponse.AccountNo))
-                        uid = crmresponse.AccountNo;
-                    else
-                        uid = accountDetails.AccountNum;
-                }
-            }
 
             string brand = HttpClientContext.Get("Virgin-Brand");
             foreach (var _data in BillPaymentData.BillPaymnetData)
@@ -77,7 +61,7 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
             paymentRequest.PaymentTransActionId = -1;
             paymentRequest.Items = lstpayment.ToArray();
-            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.PAY_BILL.ToString();
+            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE.ToString();
             paymentresponse = paymentgateway.Pay(paymentRequest, null);
 
             if (Convert.ToInt32(paymentresponse.Status) == -100)
@@ -200,20 +184,6 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             }
 
             string uid = string.Empty;
-            var firstMsisdn = BillPaymentData.BillPaymnetData.FirstOrDefault()?.Number;
-            if (!string.IsNullOrEmpty(firstMsisdn))
-            {
-                NobillCommunicator.VMNobillAPIs.AccountData accountDetails = null;
-                int code = CreditManagementAPIs.GetAccountData(firstMsisdn, out accountDetails);
-                if (code == CreditManagementAPIs.NobillSuccessCode && accountDetails != null)
-                {
-                    var crmresponse = CRMWrapper.GetActivationDetails(accountDetails.AccountNum);
-                    if (crmresponse != null && !string.IsNullOrWhiteSpace(crmresponse.AccountNo))
-                        uid = crmresponse.AccountNo;
-                    else
-                        uid = accountDetails.AccountNum;
-                }
-            }
 
             PaymentRequest paymentRequest = new PaymentRequest();
             paymentRequest.Apple_Header = new AppleHeader();
@@ -319,10 +289,7 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
         public bool OnlineConfirmBillsPayment(string orderId, string status, out int responseCode, out List<NumberList> _NumberList)
         {
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
-
-            PaymentAPIResponse paymentAPIResponse = new PaymentAPIResponse();
-
-            PaymentClientResponse paymentresponse;
+            bool SuccessResponse = false;
 
 
 
@@ -339,105 +306,55 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
                     {
                         foreach (ServicePayment item in servicepayment)
                         {
-                            if (!item.IsServiceDelivered)
+                            if (item.IsServiceDelivered)
+                                continue;
+
+                            // Two CRM payment attempts; on third step (all failed) trigger refund or recorded failure.
+                            const int maxCrmPaymentAttempts = 2;
+                            bool crmPaymentSucceeded = false;
+                            for (int attempt = 0; attempt < maxCrmPaymentAttempts; attempt++)
                             {
-                                paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = item.MSISDN, Amount = Convert.ToDecimal(item.Amount), ContactNo = null, Notes = null, PaymentMethod = 3, ReceiptNumber = item.PaymentTransactionId.ToString() });
-                                if (paymentAPIResponse.ErrorCode == "0")
+                                PaymentAPIResponse crmResponse = null;
+                                try
                                 {
-                                    NumberList numberDetails = new NumberList();
-                                    item.UpdateStatusDate = DateTime.Now;
-                                    item.Status = (int)ePaymentStatus.COMPLETED;
-                                    item.IsConfirmed = true;
-                                    item.IsServiceDelivered = true;
-                                    item.PaymentStatus = 4;
-
-                                    db.SaveChanges();
-
-                                    numberDetails.Number = item.MSISDN;
-                                    numberDetails.Amount = Convert.ToDouble(item.Amount);
-                                    numberDetails.Status = "Succses";
-
-                                    _NumberList.Add(numberDetails);
-
-
-
-
+                                    crmResponse = CRMWrapper.PaymentAPI(CreateCrmPaymentApiRequest(item));
                                 }
-                                //--retry
-                                else
+                                catch (Exception)
                                 {
-                                    paymentAPIResponse = CRMWrapper.PaymentAPI(new PaymentAPIRequest() { MSISDN = item.MSISDN, Amount = Convert.ToDecimal(item.Amount), ContactNo = null, Notes = null, PaymentMethod = 3, ReceiptNumber = item.PaymentTransactionId.ToString() });
-                                    if (paymentAPIResponse.ErrorCode == "0")
-                                    {
-                                        NumberList numberDetails = new NumberList();
-                                        item.UpdateStatusDate = DateTime.Now;
-                                        item.Status = (int)ePaymentStatus.COMPLETED;
-                                        item.IsConfirmed = true;
-                                        item.IsServiceDelivered = true;
-                                        item.PaymentStatus = 4;
-
-                                        db.SaveChanges();
-
-                                        numberDetails.Number = item.MSISDN;
-                                        numberDetails.Amount = Convert.ToDouble(item.Amount);
-                                        numberDetails.Status = "Succses";
-
-                                        _NumberList.Add(numberDetails);
-
-
-
-
-                                    }
-                                    //--refund
-                                    else
-                                    {
-                                        if (item.PaymentTypeId != 0)
-                                        {
-                                            paymentGateWayAPIs.RefundPayment(item.PaymentTypeId ?? 0, Convert.ToDecimal(item.Amount), "BillPaymentFaild", "SC", item.MSISDN);
-
-                                            NumberList numberDetails = new NumberList();
-                                            item.UpdateStatusDate = DateTime.Now;
-                                            item.Status = (int)ePaymentStatus.COMPLETED;
-                                            item.IsConfirmed = true;
-                                            item.IsServiceDelivered = true;
-                                            item.PaymentStatus = 7;
-
-                                            db.SaveChanges();
-
-                                            numberDetails.Number = item.MSISDN;
-                                            numberDetails.Amount = Convert.ToDouble(item.Amount);
-                                            numberDetails.Status = "refunded";
-                                            _NumberList.Add(numberDetails);
-                                        }
-                                        else
-                                        {
-                                            NumberList numberDetails = new NumberList();
-                                            item.UpdateStatusDate = DateTime.Now;
-                                            item.Status = (int)ePaymentStatus.COMPLETED;
-                                            item.IsConfirmed = true;
-                                            item.IsServiceDelivered = true;
-                                            item.PaymentStatus = 3;
-
-                                            db.SaveChanges();
-
-                                            numberDetails.Number = item.MSISDN;
-                                            numberDetails.Amount = Convert.ToDouble(item.Amount);
-                                            numberDetails.Status = "faild";
-                                            _NumberList.Add(numberDetails);
-                                        }
-
-
-                                    }
+                                    //Plz remove this once the testing is complete or wrap it inside env var check
+                                    if (attempt < maxCrmPaymentAttempts - 1)
+                                        continue;
                                 }
 
+                                if (crmResponse != null && crmResponse.ErrorCode == "0")
+                                {
+                                    UpdateServicePaymentAfterCrmResult(item, db, paymentStatus: 4, numberListStatus: "Success", _NumberList);
+                                    SuccessResponse = true;
+                                    crmPaymentSucceeded = true;
+                                    break;
+                                }
                             }
 
+                            if (crmPaymentSucceeded)
+                                continue;
+
+                            if (item.PaymentTypeId != 0)
+                            {
+                                paymentGateWayAPIs.RefundPayment(item.PaymentTypeId ?? 0, Convert.ToDecimal(item.Amount), "BillPaymentFaild", "SC", item.MSISDN);
+                                UpdateServicePaymentAfterCrmResult(item, db, paymentStatus: 7, numberListStatus: "refunded", _NumberList);
+                                SuccessResponse = true;
+                            }
+                            else
+                            {
+                                UpdateServicePaymentAfterCrmResult(item, db, paymentStatus: 3, numberListStatus: "failed", _NumberList);
+                                SuccessResponse = true;
+                            }
                         }
                         responseCode = 0;
-                        return true;
+                        return SuccessResponse;
                     }
                     responseCode = 0;
-                    return true;
+                    return SuccessResponse;
 
                 }
 
@@ -471,6 +388,42 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
                 }
 
             }
+        }
+
+        private static PaymentAPIRequest CreateCrmPaymentApiRequest(ServicePayment item)
+        {
+            return new PaymentAPIRequest
+            {
+                MSISDN = item.MSISDN,
+                Amount = Convert.ToDecimal(item.Amount),
+                ContactNo = null,
+                Notes = null,
+                PaymentMethod = 3,
+                ReceiptNumber = item.PaymentTransactionId.ToString()
+            };
+        }
+
+        private static void UpdateServicePaymentAfterCrmResult(
+            ServicePayment item,
+            WSCEntities db,
+            int paymentStatus,
+            string numberListStatus,
+            List<NumberList> numberList)
+        {
+            var numberDetails = new NumberList
+            {
+                Number = item.MSISDN,
+                Amount = Convert.ToDouble(item.Amount),
+                Status = numberListStatus
+            };
+
+            item.UpdateStatusDate = DateTime.Now;
+            item.Status = (int)ePaymentStatus.COMPLETED;
+            item.IsConfirmed = true;
+            item.IsServiceDelivered = true;
+            item.PaymentStatus = paymentStatus;
+            db.SaveChanges();
+            numberList.Add(numberDetails);
         }
 
     }

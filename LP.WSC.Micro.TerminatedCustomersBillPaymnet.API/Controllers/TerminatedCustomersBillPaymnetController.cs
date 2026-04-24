@@ -81,6 +81,16 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
             {
                 try
                 {
+                    if (string.Equals(Environment.GetEnvironmentVariable("DeploymentEnvironment"), "testing", StringComparison.OrdinalIgnoreCase))
+                    {
+                        returnParam.Bills = CreateTestingSecureLinkBills();
+                        returnParam.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "GetSecureLinkBills");
+                        SendResponse(returnParam, HttpStatusCode.OK);
+                        return Ok(returnParam.Bills ?? new List<SecureLinkBillPaymentItem>());
+                    }
+
                     using (var operation = new TerminatedCustomersBillPaymentOperation())
                     {
                         var outcome = await operation.GetSecureLinkBillsAsync(secureLinkId);
@@ -594,6 +604,46 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
                     return returnParam;
                 }
             }
+        }
+
+        private static List<SecureLinkBillPaymentItem> CreateTestingSecureLinkBills()
+        {
+            return new List<SecureLinkBillPaymentItem>
+            {
+                new SecureLinkBillPaymentItem
+                {
+                    Msisdn = "966512345601",
+                    Amount = 100m,
+                    Status = "terminated",
+                    ReceiptNumber = "DUMMY-RCPT-001",
+                    NumberType = "Mobile",
+                    MinAmount = 100m,
+                    MaxAmount = 100m,
+                    StatusDate = "15/01/2026"
+                },
+                new SecureLinkBillPaymentItem
+                {
+                    Msisdn = "966512345602",
+                    Amount = 100m,
+                    Status = "terminated",
+                    ReceiptNumber = "DUMMY-RCPT-002",
+                    NumberType = "HBB",
+                    MinAmount = 100m,
+                    MaxAmount = 100m,
+                    StatusDate = "20/01/2026"
+                },
+                new SecureLinkBillPaymentItem
+                {
+                    Msisdn = "966598765430",
+                    Amount = 100m,
+                    Status = "terminated",
+                    ReceiptNumber = "DUMMY-RCPT-003",
+                    NumberType = "Mobile",
+                    MinAmount = 100m,
+                    MaxAmount = 100m,
+                    StatusDate = "25/01/2026"
+                }
+            };
         }
     }
 }
