@@ -47,6 +47,11 @@ namespace LP.WSC.Micro.Activation.API.v3
         private static string AbsherAuthorizeService_VirginActivation = ConfigurationManager.AppSettings["AbsherAuthorizeService_VirginActivation"];
         private static string AbsherAuthorizeService_ReplaceSIM = ConfigurationManager.AppSettings["AbsherAuthorizeService_ReplaceSIM"];
 
+        private static string promissoryBaseUrl = ConfigurationManager.AppSettings["promissoryBaseUrl"];
+        private static string promissoryUrl = ConfigurationManager.AppSettings["promissoryUrl"];
+        private static string promissoryStatusupdateUrl = ConfigurationManager.AppSettings["promissoryStatusupdateUrl"];
+
+
 
 
 
@@ -326,17 +331,20 @@ namespace LP.WSC.Micro.Activation.API.v3
                                     {
                                         mandatoryCounter = +1;
                                         isfulfilledForSim = _modules.IsFulfilled;
-                                    };
+                                    }
+                                    ;
                                     if (_fulfuilments.Mandatory)
                                     {
                                         mandatoryCounter = +1;
                                         isPlansPaid = _modules.IsFulfilled;
-                                    };
+                                    }
+                                    ;
                                     if (_fulfuilments.Mandatory)
                                     {
                                         mandatoryCounter = +1;
                                         isfulfilledForAbsher = _modules.IsFulfilled;
-                                    };
+                                    }
+                                    ;
                                 }
 
                                 listOfFulfuilments.Add(_fulfuilments);
@@ -608,7 +616,8 @@ namespace LP.WSC.Micro.Activation.API.v3
                                         isfulfilledForSim = _modules.IsFulfilled;
                                         isPlansPaid = _modules.IsFulfilled;
                                         isfulfilledForAbsher = _modules.IsFulfilled;
-                                    };
+                                    }
+                                    ;
                                 }
                                 listOfFulfuilments.Add(_fulfuilments);
                             }
@@ -951,7 +960,7 @@ namespace LP.WSC.Micro.Activation.API.v3
                     AbsherDetails AbsherDetail = (new AbsherDetails
                     {
                         RegID = regId,
-                        Token = Token ,
+                        Token = Token,
                         ExpiryTime = ExpiryDate,
                         IsValid = true,
                         Category = Category
@@ -984,7 +993,7 @@ namespace LP.WSC.Micro.Activation.API.v3
                     var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid && x.Category == Category);
                     if (AbsherDetails != null)
                     {
-                        GettokenResult.Token = string.IsNullOrEmpty(AbsherDetails.Token) ?AbsherDetails.AbsherToken : AbsherDetails.Token;
+                        GettokenResult.Token = string.IsNullOrEmpty(AbsherDetails.Token) ? AbsherDetails.AbsherToken : AbsherDetails.Token;
                         GettokenResult.ExpiryDate = AbsherDetails.ExpiryTime.ToWSCFormat();
 
                         GettokenResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1176,7 +1185,7 @@ namespace LP.WSC.Micro.Activation.API.v3
 
                             Response.Status = "PENDING";
                             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                           
+
                         }
 
                         else if (GetStatusResonse.requestStatus == "FAILED")
@@ -1200,7 +1209,7 @@ namespace LP.WSC.Micro.Activation.API.v3
                             return Response;
 
                         }
-                        else 
+                        else
                         {
 
                             Response.Response = (new ValidationMsg())[ResponseCode.AbsherRequestFaild].Result;
@@ -1225,8 +1234,129 @@ namespace LP.WSC.Micro.Activation.API.v3
             }
         }
 
+        public PromissoryNoteResponse PromissoryNote()
+        {
+            PromissoryNoteResponse Response = new PromissoryNoteResponse();
+
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
+            if (regId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var RegistrationDetails = db.Registration
+                        .FirstOrDefault(x => x.ID == regId && x.IsActive == true);
+
+                    var customerInfo = db.CustomerContactInfo
+                        .FirstOrDefault(x => x.RegId == regId);
+
+                    var Plans = db.UserSelectedPlan
+                        .FirstOrDefault(x => x.RegId == regId);
+
+                    var paymentDetails = db.ServicePayment.FirstOrDefault(x =>
+                        x.RegId == regId &&
+                        x.IsServiceDelivered == true &&
+                        x.IsConfirmed == true &&
+                        (x.ServiceId == 29 || x.ServiceId == 31));
+
+                    if (RegistrationDetails != null &&
+                        RegistrationDetails.CustomerEligibililtyID != null &&
+                        paymentDetails != null && Plans != null)
+                    {
+                        var client = new RestClient(promissoryBaseUrl);
+
+                        var request = new RestRequest(promissoryUrl, Method.POST);
+
+                        request.AddHeader("Content-Type", "application/json");
+
+                        var body = new
+                        {
+                            customerNationalId = RegistrationDetails.CustomerEligibililty.ID,
+                            customerPhoneNumber = customerInfo?.ContactNumber,
+                            cityOfIssuance = RegistrationDetails.CustomerEligibililty.CityID,
+                            planId = Plans?.SubscriptionTypeIDs,
+                            transactionId = paymentDetails.PaymentTransactionId
+                        };
+
+                        request.AddJsonBody(body);
 
 
+                        var apiResponse = client.Execute<PromissoryNoteResponse>(request);
+
+                        if (apiResponse.IsSuccessful && apiResponse.Data != null)
+                        {
+
+                            Response = apiResponse.Data;
+
+
+                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                            return Response;
+                        }
+                        else
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.Failed].Result;
+                            return Response;
+                        }
+                    }
+                    else
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.PaymentIsNotCompleted].Result;
+                        return Response;
+                    }
+                }
+            }
+
+
+            Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            return Response;
+        }
+
+        public PromissoryNoteStatusResponse PromissoryNoteStatus(int id, string status, string updatedAt)
+        {
+
+            var response = new PromissoryNoteStatusResponse();
+
+            var client = new RestClient(promissoryBaseUrl);
+
+            var request = new RestRequest(promissoryStatusupdateUrl, Method.POST);
+            request.AddHeader("Content-Type", "application/json");
+
+            // Convert string → DateTime (important)
+            DateTime parsedDate;
+            DateTime.TryParse(updatedAt, out parsedDate);
+
+            var body = new
+            {
+                id = id.ToString(),
+                referenceId = (string)null,
+                status = status,
+                updatedAt = parsedDate
+            };
+
+            request.AddJsonBody(body);
+
+            RestResponse apiResponse = (RestResponse)client.Execute(request);
+
+            if (apiResponse.IsSuccessful)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+
+
+
+
+            return response;
+
+
+        }
     }
+
 }
+
+
 
