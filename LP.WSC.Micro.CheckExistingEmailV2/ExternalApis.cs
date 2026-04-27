@@ -2706,7 +2706,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             //    Value = dataRoam.Size,
             //    Amount = GetDWHData.RoamData.Sum(p => p.amount).Value
             //});
-            List < UsageHistory > usageHistory = new List<UsageHistory>();
+            List<UsageHistory> usageHistory = new List<UsageHistory>();
             return usageHistory;
         }
 
@@ -4326,7 +4326,8 @@ namespace LP.WSC.Micro.ExternalApisV2
                         responseCode = 0;
                         return FatherAccountIdResponseobj;
                     }
-                    else if (bookingnumber != null && !bookingnumber.Any(x => x.IsPrimary)) {
+                    else if (bookingnumber != null && !bookingnumber.Any(x => x.IsPrimary))
+                    {
                         var fatherRegId = db.CustomerAgeRange.Where(x => x.SubRegId == bookingnumber.FirstOrDefault().RegId).FirstOrDefault();
                         var fatherInfo = db.Booked_Numbers.Where(x => x.RegId == fatherRegId.MainRegId).FirstOrDefault();
                         bookingnumber = db.Booked_Numbers.Where(x => x.Email == fatherInfo.Email && x.ReservationStatus == 3 && x.BookingStatus == 0).ToList();
@@ -4359,7 +4360,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
 
 
-        } 
+        }
 
         public booleanResult ValidateAndRegisterFamily(ValidateAndRegisterFMRequest request, out int responseCode)
         {
@@ -5050,7 +5051,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                                 number.ReservationStatus = (int)ReservationType.cancel;
                                 number.CancelReservationTime = DateTime.Now;
                                 ValidateVanityNumberWithPlans.CancelUserSelectedPlan(user.ID);
-                                if (number.IsMNP )
+                                if (number.IsMNP)
                                 {
                                     number.MNPStatusID = (int)eMNPStatus.Cancel;
                                 }
@@ -6078,7 +6079,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     CustomerDetailsResponseobj.IsAccountRecovery = UserReg.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || UserReg.AccountStatus == (int)AccountStatus.AccountRecovery ? true : false;
                     CustomerDetailsResponseobj.ChannelId = GetCustomerChannel(Email);
                     CustomerDetailsResponseobj.CustomerHasSIM = IsCustomerHasSIM(UserReg);
-                    CustomerDetailsResponseobj.IsActive = userbookingNumber?.BookingStatus==1? true : false;
+                    CustomerDetailsResponseobj.IsActive = userbookingNumber?.BookingStatus == 1 ? true : false;
                     CustomerDetailsResponseobj.TerminationDate = UserReg.TerminationDate.ToString();
                     CustomerDetailsResponseobj.Relatives = new List<Relative>();
                     int result = 0;
@@ -6319,8 +6320,39 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
         }
 
+        public booleanResult UpdateOwnershipSC(string msisdn, string customerId, out int responseCode)
+        {
+            booleanResult response = new booleanResult();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var bookedNumber = db.Booked_Numbers.FirstOrDefault(bn =>
+                    bn.BookedNumber == msisdn
+                    && bn.ReservationStatus == (int)ReservationType.commit
+                    && bn.BookingStatus == 1);
+
+                if (bookedNumber == null)
+                {
+                    response.Response = new ValidationMsg()[ResponseCode.PhoneNumberNotFound].Result;
+                    responseCode = -3;
+                    return response;
+                }
+
+                var registration = db.Registration.FirstOrDefault(r => r.ID == bookedNumber.RegId);
+                if (registration == null)
+                {
+                    response.Response = new ValidationMsg()[ResponseCode.CustomerNotFound].Result;
+                    responseCode = -3;
+                    return response;
+                }
+                registration.CustomerID = customerId;
+                db.SaveChanges();
+
+                responseCode = 0;
+                response.Response = new ValidationMsg()[ResponseCode.Success].Result;
+
+                return response;
+            }
+        }
     }
 }
-
-
-
