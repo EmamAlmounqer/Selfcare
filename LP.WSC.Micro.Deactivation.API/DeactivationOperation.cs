@@ -152,214 +152,190 @@ namespace LP.WSC.Micro.Deactivation.API
         public ConfirmResponse Confirm(string MSISDN, string OTP, string ReasonId)
         {
             ConfirmResponse oConfirmResponse = new ConfirmResponse();
-            string channelId = (string)HttpClientContext.Get("ChannelID") ?? "Web";
-            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+
+            using (WSCEntities db = new WSCEntities())
             {
-                int nRegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
-
-                using (WSCEntities db = new WSCEntities())
+                if (!string.IsNullOrEmpty(MSISDN))
                 {
-                    if (!string.IsNullOrEmpty(MSISDN))
+                    if (!MSISDN.StartsWith(COUNTRY_CODE) && !MSISDN.StartsWith("+") && !MSISDN.StartsWith("00"))
+                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+
+                    if (MSISDN.StartsWith("+"))
                     {
-                        if (!MSISDN.StartsWith(COUNTRY_CODE) && !MSISDN.StartsWith("+") && !MSISDN.StartsWith("00"))
-                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                        // Remove the "+" by taking a substring starting from the 1st index
+                        MSISDN = MSISDN.Substring(1);
+                    }
+                    else if (MSISDN.StartsWith("00"))
+                    {
+                        // Remove the "00" by taking a substring starting from the 2nd index
+                        MSISDN = MSISDN.Substring(2);
+                    }
 
-                        if (MSISDN.StartsWith("+"))
-                        {
-                            // Remove the "+" by taking a substring starting from the 1st index
-                            MSISDN = MSISDN.Substring(1);
-                        }
-                        else if (MSISDN.StartsWith("00"))
-                        {
-                            // Remove the "00" by taking a substring starting from the 2nd index
-                            MSISDN = MSISDN.Substring(2);
-                        }
+                    if (MSISDN.StartsWith("9660"))
+                    {
+                        MSISDN = MSISDN.Substring(4);
+                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    }
 
-                        if (MSISDN.StartsWith("9660"))
+                    MSISDN = Regex.Replace(MSISDN, @"\s+", "");
+                    string value;
+                    string subscriptionType = "";
+                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+                    if (!string.IsNullOrEmpty(subscriptionType))
+                    {
+                        int PropertyValue = NobillCustomerDetails.GetPropertyValue(MSISDN, "ProductCode", out value);
+                        if (value != null)
                         {
-                            MSISDN = MSISDN.Substring(4);
-                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-                        }
-
-                        MSISDN = Regex.Replace(MSISDN, @"\s+", "");
-                        string value;
-                        string subscriptionType = "";
-                        string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
-                        if (!string.IsNullOrEmpty(subscriptionType))
-                        {
-                            int PropertyValue = NobillCustomerDetails.GetPropertyValue(MSISDN, "ProductCode", out value);
-                            if (value != null)
+                            int IntValue = 0;
+                            if (int.TryParse(value, out IntValue) && postpaidproducts.Contains(IntValue))
                             {
-                                int IntValue = 0;
-                                if (int.TryParse(value, out IntValue) && postpaidproducts.Contains(IntValue))
+                                VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.Code== OTP);
+                                if (ExistVerification != null)
                                 {
-                                    VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.Code== OTP);
-                                    if (ExistVerification != null)
+                                    if(ExistVerification.ExpiryDate > DateTime.Now && ExistVerification.Status == 1)
                                     {
-                                        if(ExistVerification.ExpiryDate > DateTime.Now && ExistVerification.Status == 1)
-                                        {
-                                            db.VerificationOTP.FirstOrDefault(x => x.ID == ExistVerification.ID).Status = 0;
-                                            db.SaveChanges();
-                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            return oConfirmResponse;
-
-                                        }
-                                        else
-                                        {
-                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
-                                            return oConfirmResponse;
-                                        }
-
-                                    }
-                                    else if(allowotptest && otpTest == OTP)
-                                    {
+                                        db.VerificationOTP.FirstOrDefault(x => x.ID == ExistVerification.ID).Status = 0;
+                                        db.SaveChanges();
                                         oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         return oConfirmResponse;
+
                                     }
                                     else
                                     {
-                                        oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                                        oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
                                         return oConfirmResponse;
                                     }
+
+                                }
+                                else if(allowotptest && otpTest == OTP)
+                                {
+                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return oConfirmResponse;
                                 }
                                 else
                                 {
-                                    var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
-                                    if (oBooked_Numbers != null)
-                                    {
-                                        try
-                                        {
-                                            if (channelId.ToLower() != "web" && oBooked_Numbers.RegId != nRegID)
-                                            {
-                                                if (!db.Access.Any(e => e.BookedNumberID == oBooked_Numbers.ID && e.RegID == nRegID))
-                                                {
-                                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                                                    return oConfirmResponse;
-                                                }
-                                            }
-                                            using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
-                                            {
-                                                ActivationService.SelfCareTerminationRequest oTerminationRequest = new ActivationService.SelfCareTerminationRequest();
-                                                oTerminationRequest.MSISDN = MSISDN;
-                                                oTerminationRequest.Email = oBooked_Numbers.Email;
-                                                oTerminationRequest.TerminationReasonId = Convert.ToInt32(ReasonId);
-                                                oTerminationRequest.OTP = OTP;
-                                                var oRequest = client.SelfCareSIMTermination(oTerminationRequest);
-                                                if (oRequest.IsSuccess)
-                                                {
-                                                    NotificationEngine notification = new NotificationEngine();
-                                                    List<EventParam> parameterList = new List<EventParam>();
-                                                    parameterList = new List<EventParam>();
-                                                    notification.CallNotification("Deactivation/Confirm", oBooked_Numbers.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
-
-                                                    if (!(db.Booked_Numbers.Any(x => x.RegId == oBooked_Numbers.RegId && x.BookedNumber != MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) || db.Access.Any(e => e.RegID == oBooked_Numbers.RegId)))
-                                                    {
-                                                        if ((string)HttpClientContext.Get("APISessionId") != null)
-                                                        {
-                                                            CommonSession.ClearSessionsDB((string)HttpClientContext.Get("APISessionId"));
-                                                        }
-                                                    }
-                                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                                    return oConfirmResponse;
-                                                }
-                                                else if (oRequest.ResponseCode == 400)
-                                                {
-                                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.Invalidinput_value].Result;
-                                                    return oConfirmResponse;
-                                                }
-                                                else if (oRequest.ResponseCode == 401)
-                                                {
-                                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
-                                                    return oConfirmResponse;
-                                                }
-                                                else if (oRequest.ResponseCode == 244)
-                                                {
-                                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
-                                                    return oConfirmResponse;
-                                                }
-                                                else if (oRequest.ResponseCode == 245)
-                                                {
-                                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
-                                                    return oConfirmResponse;
-                                                }
-                                                else if (oRequest.ResponseCode == 246)
-                                                {
-                                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                                                    return oConfirmResponse;
-                                                }
-                                                else if (oRequest.ResponseCode == 275)
-                                                {
-                                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.PortInProcessNotCompleted].Result;
-                                                    return oConfirmResponse;
-                                                }
-                                                else if (oRequest.ResponseCode == 250)
-                                                {
-                                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.NotValidSubscriptionTypeForTermination].Result;
-                                                    return oConfirmResponse;
-                                                }
-                                                else if (oRequest.ResponseCode == 1)
-                                                {
-                                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                                                    return oConfirmResponse;
-                                                }
-                                                else if (oRequest.ResponseCode == 9)
-                                                {
-                                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.NotValidInNobill].Result;
-                                                    return oConfirmResponse;
-                                                }
-                                                else if (oRequest.ResponseCode == 14)
-                                                {
-                                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.NotValidInNobill].Result;
-                                                    return oConfirmResponse;
-                                                }
-                                                else
-                                                {
-                                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                                                    return oConfirmResponse;
-                                                }
-                                            }
-                                        }
-                                        catch (Exception ex)
-                                        {
-                                            LP.WSC.Core.Logs.Logs.IntegrationError("Deactivation-Confirm", "ErrorMessage=" + ex.Message, null);
-                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                                            return oConfirmResponse;
-                                        }
-
-                                    }
-                                    else
-                                    {
-                                        oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                                        return oConfirmResponse;
-                                    }
+                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                                    return oConfirmResponse;
                                 }
                             }
                             else
                             {
-                                oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                                return oConfirmResponse;
+                                var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                                string userEmail = oBooked_Numbers == null ? "" : oBooked_Numbers.Email;
+                                try
+                                {
+                                    using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                                    {
+                                        ActivationService.SelfCareTerminationRequest oTerminationRequest = new ActivationService.SelfCareTerminationRequest();
+                                        oTerminationRequest.MSISDN = MSISDN;
+                                        oTerminationRequest.Email = userEmail;
+                                        oTerminationRequest.TerminationReasonId = Convert.ToInt32(ReasonId);
+                                        oTerminationRequest.OTP = OTP;
+                                        var oRequest = client.SelfCareSIMTermination(oTerminationRequest);
+                                        if (oRequest.IsSuccess)
+                                        {
+                                            NotificationEngine notification = new NotificationEngine();
+                                            List<EventParam> parameterList = new List<EventParam>();
+                                            parameterList = new List<EventParam>();
+                                            notification.CallNotification("Deactivation/Confirm", userEmail, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+
+                                            if (oBooked_Numbers != null)
+                                            {
+                                                if (!(db.Booked_Numbers.Any(x => x.RegId == oBooked_Numbers.RegId && x.BookedNumber != MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) || db.Access.Any(e => e.RegID == oBooked_Numbers.RegId)))
+                                                {
+                                                    if ((string)HttpClientContext.Get("APISessionId") != null)
+                                                    {
+                                                        CommonSession.ClearSessionsDB((string)HttpClientContext.Get("APISessionId"));
+                                                    }
+                                                }
+                                            }
+                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            return oConfirmResponse;
+                                        }
+                                        else if (oRequest.ResponseCode == 400)
+                                        {
+                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.Invalidinput_value].Result;
+                                            return oConfirmResponse;
+                                        }
+                                        else if (oRequest.ResponseCode == 401)
+                                        {
+                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                                            return oConfirmResponse;
+                                        }
+                                        else if (oRequest.ResponseCode == 244)
+                                        {
+                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                                            return oConfirmResponse;
+                                        }
+                                        else if (oRequest.ResponseCode == 245)
+                                        {
+                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
+                                            return oConfirmResponse;
+                                        }
+                                        else if (oRequest.ResponseCode == 246)
+                                        {
+                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                                            return oConfirmResponse;
+                                        }
+                                        else if (oRequest.ResponseCode == 275)
+                                        {
+                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.PortInProcessNotCompleted].Result;
+                                            return oConfirmResponse;
+                                        }
+                                        else if (oRequest.ResponseCode == 250)
+                                        {
+                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.NotValidSubscriptionTypeForTermination].Result;
+                                            return oConfirmResponse;
+                                        }
+                                        else if (oRequest.ResponseCode == 1)
+                                        {
+                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                            return oConfirmResponse;
+                                        }
+                                        else if (oRequest.ResponseCode == 9)
+                                        {
+                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.NotValidInNobill].Result;
+                                            return oConfirmResponse;
+                                        }
+                                        else if (oRequest.ResponseCode == 14)
+                                        {
+                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.NotValidInNobill].Result;
+                                            return oConfirmResponse;
+                                        }
+                                        else
+                                        {
+                                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                            return oConfirmResponse;
+                                        }
+                                    }
+                                }
+                                catch (Exception ex)
+                                {
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("Deactivation-Confirm", "ErrorMessage=" + ex.Message, null);
+                                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                    return oConfirmResponse;
+                                }
                             }
                         }
-
                         else
                         {
-                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotDigital].Result;
+                            oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                             return oConfirmResponse;
                         }
                     }
+
                     else
                     {
-                        oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotDigital].Result;
                         return oConfirmResponse;
                     }
                 }
+                else
+                {
+                    oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return oConfirmResponse;
+                }
             }
-            else
-            {
-                oConfirmResponse.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return oConfirmResponse;
-            }
-
         }
 
         public RequestOTPResponse RequestOTPForWeb(string MSISDN, string ReasonId, string IDNumber, string IDType)
@@ -432,54 +408,37 @@ namespace LP.WSC.Micro.Deactivation.API
                             }
                             else
                             {
-
-
                                 var oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
-                                if (oBooked_Numbers != null)
+                                try
                                 {
-                                    try
+                                    using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                                     {
-                                        //if (oBooked_Numbers.RegId != nRegID)
-                                        //{
-                                        //    if (!db.Access.Any(e => e.BookedNumberID == oBooked_Numbers.ID && e.RegID == nRegID))
-                                        //    {
-                                        //        oRequestOTPResponse.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                                        //        return oRequestOTPResponse;
-                                        //    }
-                                        //}
-                                        using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                                        string userEmail = oBooked_Numbers == null ? "" : oBooked_Numbers.Email;
+                                        ActivationService.OTPRequest oOTPRequest = new ActivationService.OTPRequest();
+                                        oOTPRequest.MSISDN = MSISDN;
+                                        oOTPRequest.UserEmail = userEmail;
+                                        oOTPRequest.CallerName = ActivationCallerName;
+                                        oOTPRequest.OTPType = Convert.ToInt32(ActivationOTPType);
+                                        oOTPRequest.Channel = "Web";
+                                        oOTPRequest.TerminationRequest = new ActivationService.TerminationRequest() { MSISDN = MSISDN, Email = userEmail, TerminationReasonId = ReasonId, IdNumber = IDNumber, IdType = IDType };
+                                        var oRequest = client.SendOTP(oOTPRequest);
+                                        if (oRequest.isValid && !string.IsNullOrEmpty(oRequest.ReferenceNo))
                                         {
-                                            ActivationService.OTPRequest oOTPRequest = new ActivationService.OTPRequest();
-                                            oOTPRequest.MSISDN = MSISDN;
-                                            oOTPRequest.UserEmail = oBooked_Numbers.Email;
-                                            oOTPRequest.CallerName = ActivationCallerName;
-                                            oOTPRequest.OTPType = Convert.ToInt32(ActivationOTPType);
-                                            oOTPRequest.Channel = "Web";
-                                            oOTPRequest.TerminationRequest = new ActivationService.TerminationRequest() { MSISDN = MSISDN, Email = oBooked_Numbers.Email, TerminationReasonId = ReasonId, IdNumber = IDNumber, IdType = IDType };
-                                            var oRequest = client.SendOTP(oOTPRequest);
-                                            if (oRequest.isValid && !string.IsNullOrEmpty(oRequest.ReferenceNo))
-                                            {
-                                                oRequestOTPResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                                return oRequestOTPResponse;
-                                            }
-                                            else
-                                            {
+                                            oRequestOTPResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            return oRequestOTPResponse;
+                                        }
+                                        else
+                                        {
 
-                                                oRequestOTPResponse.Response = (new ValidationMsg())[ResponseCode.InvalidIdentity].Result;
-                                                return oRequestOTPResponse;
-                                            }
+                                            oRequestOTPResponse.Response = (new ValidationMsg())[ResponseCode.InvalidIdentity].Result;
+                                            return oRequestOTPResponse;
                                         }
                                     }
-                                    catch (Exception ex)
-                                    {
-                                        LP.WSC.Core.Logs.Logs.IntegrationError("Deactivation-RequestOTP", "ErrorMessage=" + ex.Message, null);
-                                        oRequestOTPResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                                        return oRequestOTPResponse;
-                                    }
                                 }
-                                else
+                                catch (Exception ex)
                                 {
-                                    oRequestOTPResponse.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("Deactivation-RequestOTP", "ErrorMessage=" + ex.Message, null);
+                                    oRequestOTPResponse.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                                     return oRequestOTPResponse;
                                 }
                             }
