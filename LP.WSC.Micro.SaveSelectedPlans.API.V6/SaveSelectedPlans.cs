@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.General;
+using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
@@ -1086,7 +1086,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
                         purchasablePlan.PlanValidity = service.DurationInDays;
                         purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType);
-                        if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                        if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL
+                            || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT
+                            || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_FLEXI)
                         {
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                             purchasablePlan.Unit = "milliseconds";
@@ -1191,6 +1193,14 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
             else if (unit == eMeasurementUnit.BYTES)
             {
                 return "bytes";
+            }
+            else if (unit == eMeasurementUnit.Seconds)
+            {
+                return "seconds";
+            }
+            else if (unit == eMeasurementUnit.Minutes)
+            {
+                return "minutes";
             }
             return string.Empty;
         }
