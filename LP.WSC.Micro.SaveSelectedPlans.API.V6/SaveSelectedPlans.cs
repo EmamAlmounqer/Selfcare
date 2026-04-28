@@ -544,11 +544,18 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                 //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
                 if (userSelectedPlan != null /*&& userSelectedPlan.IsPlanPaid==false*/)
                 {
+                    List<int> categoryServiceIds = userSelectedPlan.SubscriptionTypeIDs.ToIntegerList();
+                    bool hasPredefinedMultiService = false;
+                    List<Service> categoryServices = null;
+
                     savedPlan.Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID, savedPlan.ProductCode);
                     string IsSelected = "true";
                     using (POPlanServices client = new POPlanServices())
                     {
                         var productCode = client.GetProductCode(RegID);
+                        ResultCode categorySvcResult;
+                        // Match GetAvailablePlans: ServiceIds only — including ProductCode can return no services from SRE for PackageType resolution
+                        categoryServices = client.GetServices(new ServiceRequest { ServiceIds = categoryServiceIds }, out categorySvcResult);
                         DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
                         ResultCode priceResultCode;
                         //planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, isIncludePromotion, out priceResultCode);
@@ -640,6 +647,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 }, out resultCode);
                                 if (PredefinedPlanService != null && PredefinedPlanService.Count > 0)
                                 {
+                                    var firstPlan = PredefinedPlanService[0];
+                                    if (firstPlan.ServiceList != null && firstPlan.ServiceList.Count > 1)
+                                        hasPredefinedMultiService = true;
                                     planCode = PredefinedPlanService.Select(x => x.PredefinedPlanNameEn).FirstOrDefault();
                                     bundleId = PredefinedPlanService.Select(x => x.Id).FirstOrDefault();
 
@@ -896,6 +906,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     savedPlan.ID = "0";
                     savedPlan.IsBundle = false;
                     savedPlan.BundleId = bundleId;
+                    savedPlan.PackageType = PackageTypeResolver.Resolve(
+                        savedPlan.IsBundle,
+                        hasPredefinedMultiService,
+                        categoryServices,
+                        savedPlan.Plans?.Select(p => p.Type));
 
                     List<Promotions> contentServices = GetContentServicesForProduct(int.Parse(savedPlan.ProductCode), savedPlan.Plans.Select(p => p.ID).ToList());
                     if (contentServices != null && contentServices.Count > 0)
@@ -940,6 +955,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                     savedPlan.DiscountedPrice = float.Parse(selectedBundle.DiscountedPrice.ToString());
                     savedPlan.ID = selectedBundle.ID.ToString();
                     savedPlan.IsBundle = true;
+                    savedPlan.PackageType = PackageTypeResolver.Mix;
                     //if (bookednumber != null && bookednumber.PromotionID != null)
                     //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
                     SavedPlans.Add(savedPlan);
@@ -967,6 +983,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
                     //Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = registration.CustomerID, description = CRMFlowStatusSavePlan(RegID), customerjourneystatus = "Selected Plan", customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
                     responseCode = 0;
+                    savedPlan.PackageType = string.Empty;
                     SavedPlans.Add(savedPlan);
                     return SavedPlans;
                 }
