@@ -1067,7 +1067,7 @@ namespace LP.WSC.Micro.Login.API
             logindata.Profile.isoCode = logindata.ValidationResponse.isoCode;
             logindata.Profile.TypeId = logindata.ValidationResponse.TypeId;
             if (string.IsNullOrEmpty(Password))
-                CommonSession.ClearSessionsDBExceptSessionID(Email, OldSessionId);
+                CommonSession.ClearSessionsDBExceptSessionID(Email, logindata.ValidationResponse.SessionID);
 
             string channelId = (string)HttpClientContext.Get("ChannelID") ?? "Web";
             if (logindata.ValidationResponse.loginStatus == LoginStatus.EmailAddressNotVerfied)
