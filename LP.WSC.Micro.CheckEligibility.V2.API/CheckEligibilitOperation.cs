@@ -167,7 +167,7 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                     int registrationId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                     booked = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registrationId);
                 }
-                
+
                 if (booked != null) customerCode = Convert.ToInt16(booked.ProductCode);
 
                 using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
@@ -394,7 +394,6 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                                 tahaqoqRequest.mobileNumber = ContactNumber;
                                                 tahaqoqRequest.personId = IDNumber;
                                                 tahaqoqRequest.personIdType = IDType.ToUpper();
-
                                                 if (Tahaqoq(tahaqoqRequest))
                                                 {
                                                     ContactNumberValidation _contactNumberDetails = new ContactNumberValidation();
@@ -435,9 +434,6 @@ namespace LP.WSC.Micro.CheckEligibility.V2.API
                                                     Result.Response = (new ValidationMsg())[ResponseCode.TahaqaqValidationFailed].Result;
                                                     return Result;
                                                 }
-
-
-
 
                                             }
                                             else
