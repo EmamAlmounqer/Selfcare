@@ -1,5 +1,7 @@
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet;
+using LP.WSC.Micro.TerminatedCustomersBillPayment.API.Models;
+using static LP.WSC.Micro.TerminatedCustomersBillPayment.API.TerminatedCustomersBillPaymentOperation;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -269,12 +271,16 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
         }
 
 
+        /// <summary>
+        /// Card payment for terminated bills. JSON body: <c>alias</c> (PSP token) and <c>BillPaymentData</c> array (see route <c>terminated_customer/online_bills_payment</c>).
+        /// </summary>
         [Route("OnlineBillsPayment")]
+        [Route("terminated_customer/online_bills_payment")]
         [HttpPost]
-        public OnlineBillsPaymentResults OnlineBillsPayment(string alias, LBillPaymnetData BillPaymentData)
+        public OnlineBillsPaymentResults OnlineBillsPayment([FromBody] OnlineBillsPaymentRequestBody body)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "alias", alias }, { "BillPaymentData", BillPaymentData } };
+            var param = new Dictionary<string, object> { { "alias", body?.Alias }, { "BillPaymentData", body?.BillPaymentData } };
 
             OnlineBillsPaymentResults returnParam = new OnlineBillsPaymentResults();
             WebAPIResponse faildresponse;
@@ -282,13 +288,37 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
             {
                 try
                 {
-                    using (TerminatedCustomersBillPaymentOperation opration = new TerminatedCustomersBillPaymentOperation())
+                    bool skipOperation = false;
+                    if (body == null || string.IsNullOrWhiteSpace(body.Alias))
                     {
+                        returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                        skipOperation = true;
+                    }
 
-                        returnParam = opration.OnlineBillsPayment(alias, BillPaymentData);
-                        outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "OnlineBillsPayment");
-                        
+                    LBillPaymentData billPaymentData = null;
+                    if (!skipOperation)
+                    {
+                        if (body.BillPaymentData == null || body.BillPaymentData.Length == 0)
+                        {
+                            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                            skipOperation = true;
+                        }
+                        else
+                        {
+                            billPaymentData = new LBillPaymentData { BillPaymentData = body.BillPaymentData };
+                        }
+                    }
+
+                    if (!skipOperation)
+                    {
+                        using (TerminatedCustomersBillPaymentOperation opration = new TerminatedCustomersBillPaymentOperation())
+                        {
+
+                            returnParam = opration.OnlineBillsPayment(body.Alias, billPaymentData);
+                            outParam.Add("returnParam", returnParam);
+                            audit.NotifyOutputParameters(outParam, "", "OnlineBillsPayment");
+
+                        }
                     }
                 }
                 catch (FaultException ex)
@@ -363,10 +393,20 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
             {
                 try
                 {
+                    LP.WSC.Core.Logs.Logs.Information(
+                        string.Format("OnlineConfirmBillsPayment HTTP POST entry: Orderid={0}, Statusid={1}", Orderid ?? "(null)", Statusid ?? "(null)"),
+                        "TerminatedCustomersBillPaymentController.OnlineConfirmBillsPayment");
                     using (TerminatedCustomersBillPaymentOperation opration = new TerminatedCustomersBillPaymentOperation())
                     {
 
                         returnParam = opration.OnlineConfirmBillsPayment(Orderid, Statusid);
+                        if (returnParam?.Response != null)
+                        {
+                            LP.WSC.Core.Logs.Logs.Information(
+                                string.Format("OnlineConfirmBillsPayment HTTP response: IsSuccess={0}, Code={1}, ErrorMessage={2}",
+                                    returnParam.Response.IsSuccess, returnParam.Response.Code, returnParam.Response.ErrorMessage ?? ""),
+                                "TerminatedCustomersBillPaymentController.OnlineConfirmBillsPayment");
+                        }
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "OnlineConfirmBillsPayment");
                         //returnParam.Status = "2";
@@ -452,7 +492,7 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API.Controllers
                     using (TerminatedCustomersBillPaymentOperation opration = new TerminatedCustomersBillPaymentOperation())
                     {
 
-                        var wrappedData = new LBillPaymnetData { BillPaymnetData = new[] { BillPaymentData } };
+                        var wrappedData = new LBillPaymentData { BillPaymentData = new[] { BillPaymentData } };
                         returnParam = opration.OnlineBillsPaymentApplePay(
                             apple_data, apple_signature, apple_transactionId,
                             apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName,

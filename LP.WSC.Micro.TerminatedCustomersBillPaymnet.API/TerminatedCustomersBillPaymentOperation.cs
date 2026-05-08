@@ -316,7 +316,7 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
         }
 
 
-        public OnlineBillsPaymentResults OnlineBillsPayment(string alias, LBillPaymnetData BillPaymentData)
+        public OnlineBillsPaymentResults OnlineBillsPayment(string alias, LBillPaymentData BillPaymentData)
         {
             OnlineBillsPaymentResults result = new OnlineBillsPaymentResults();
             int responseCode;
@@ -324,7 +324,7 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
 
 
 
-            foreach (var data in BillPaymentData.BillPaymnetData)
+            foreach (var data in BillPaymentData.BillPaymentData)
             {
                 if (data.Number.StartsWith("0"))
                 {
@@ -378,14 +378,14 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
         }
 
 
-        public ConfirmBillPaymentResponse OnlineBillsPaymentApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, LBillPaymnetData BillPaymentData)
+        public ConfirmBillPaymentResponse OnlineBillsPaymentApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, LBillPaymentData BillPaymentData)
         {
             ConfirmBillPaymentResponse result = new ConfirmBillPaymentResponse();
             int responseCode;
             TerminatedCustomersBillPayment OnlineBillsPaymentobj = new TerminatedCustomersBillPayment();
             List<NumberList> _NumberList = new List<NumberList>();
 
-            foreach (var data in BillPaymentData.BillPaymnetData)
+            foreach (var data in BillPaymentData.BillPaymentData)
             {
                 if (data.Number.StartsWith("0"))
                 {
@@ -535,6 +535,17 @@ namespace LP.WSC.Micro.TerminatedCustomersBillPayment.API
             //    result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
             //    return result;
             //}
+            LP.WSC.Core.Logs.Logs.Information(
+                string.Format(
+                    "OnlineConfirmBillsPayment operation outcome: Orderid={0}, inner responseCode={1}, Oconfirm={2}, apiResponseCode={3}, IsSuccess={4}, ErrorMessage={5}, NumberListCount={6}",
+                    Orderid ?? "(null)",
+                    responseCode,
+                    Oconfirm,
+                    result.Response != null ? result.Response.Code : 0,
+                    result.Response != null && result.Response.IsSuccess,
+                    result.Response != null ? (result.Response.ErrorMessage ?? "") : "",
+                    result.NumberList != null ? result.NumberList.Count : 0),
+                "TerminatedCustomersBillPaymentOperation.OnlineConfirmBillsPayment");
             return result;
         }
 
