@@ -97,11 +97,53 @@ namespace LP.WSC.Core.CASIntegration
         [DataMember]
         public bool IsFamilyMember { get; set; }
 
+        [DataMember]
+        public CasSavedPlan SavedPlan { get; set; }
+
         /// <summary>
         /// Nobill Customer No (nobillcontactid) from CRM ReadCustomer response - used for family activation
         /// </summary>
         [DataMember]
         public string ParentNobillCustomerNo { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CasSavedPlan
+    {
+        [DataMember]
+        public CasSavedPlanPlan Plan { get; set; }
+
+        [DataMember]
+        public int ProductCode { get; set; }
+
+        [DataMember]
+        public int PaymentTransactionId { get; set; }
+
+        [DataMember]
+        public decimal AdvancePayment { get; set; }
+
+        [DataMember]
+        public CasExtrasSummary ExtrasSummary { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CasSavedPlanPlan
+    {
+        [DataMember]
+        public string Ids { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CasExtrasSummary
+    {
+        [DataMember]
+        public decimal TotalCost { get; set; }
+
+        [DataMember]
+        public decimal CostVATex { get; set; }
     }
 
     /// <summary>

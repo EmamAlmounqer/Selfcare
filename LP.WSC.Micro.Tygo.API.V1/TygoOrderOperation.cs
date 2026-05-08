@@ -2271,8 +2271,19 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         return response;
                     }
 
-                    // 6. Get UserSelectedPlan for RatePlan and scProductCode
-                    UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
+                    // 6. Get UserSelectedPlan for RatePlan/scProductCode and SavedPlan mapping
+                    UserSelectedPlan userSelectedPlan = null;
+                    if (tygoOrder.UserSelectedPlanID.HasValue)
+                    {
+                        int userSelectedPlanId = tygoOrder.UserSelectedPlanID.Value;
+                        userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.ID == userSelectedPlanId);
+                    }
+
+                    if (userSelectedPlan == null)
+                    {
+                        userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
+                    }
+
                     string ratePlan = "Prepaid"; // Tygo is always prepaid
                     string scProductCode = userSelectedPlan?.ProductCode ?? tygoOrder.PlanID ?? "1";
 
@@ -2381,7 +2392,37 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         }
                     }
 
-                    // 7. Build CAS activation request
+                    // 7. Build SavedPlan fields for CAS activation request
+                    string savedPlanIds = userSelectedPlan?.SubscriptionTypeIDs ?? string.Empty;
+                    int savedPlanProductCode = 0;
+                    int.TryParse(scProductCode, out savedPlanProductCode);
+                    string savedPlanPaymentTransactionId = tygoOrder.TygoTransactionId ?? string.Empty;
+
+                    decimal extrasTotalCost = tygoOrder.TotalAmount ?? 0m;
+                    decimal extrasCostVATex = extrasTotalCost;
+                    if (!string.IsNullOrEmpty(tygoOrder.FeesJson))
+                    {
+                        try
+                        {
+                            List<TygoFee> fees = JsonConvert.DeserializeObject<List<TygoFee>>(tygoOrder.FeesJson) ?? new List<TygoFee>();
+                            TygoFee totalFee = fees.FirstOrDefault(x => x.Id == 5) ??
+                                               fees.FirstOrDefault(x => string.Equals(x.NameEn, "Total Amount", StringComparison.OrdinalIgnoreCase));
+                            TygoFee vatFee = fees.FirstOrDefault(x => x.Id == 4) ??
+                                             fees.FirstOrDefault(x => string.Equals(x.NameEn, "VAT", StringComparison.OrdinalIgnoreCase));
+
+                            extrasTotalCost = totalFee?.Value ?? (tygoOrder.TotalAmount ?? 0m);
+                            extrasCostVATex = extrasTotalCost - (vatFee?.Value ?? 0m);
+                        }
+                        catch (Exception feesEx)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(feesEx,
+                                $"CheckoutActivation - Failed to parse FeesJson for TygoOrderId={tygoOrder.TygoOrderId}");
+                            extrasTotalCost = tygoOrder.TotalAmount ?? 0m;
+                            extrasCostVATex = extrasTotalCost;
+                        }
+                    }
+
+                    // 8. Build CAS activation request
                     CasActivationRequest casRequest = new CasActivationRequest
                     {
                         AbsherToken = string.Empty, // May need to retrieve from context if available
@@ -2440,6 +2481,24 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         casRequest.simPrice = 0;
                     }
 
+                    casRequest.SavedPlan = new CasSavedPlan
+                    {
+                        Plan = new CasSavedPlanPlan
+                        {
+                            Ids = savedPlanIds
+                        },
+                        ProductCode = savedPlanProductCode,
+                        //Treating Payments as cash payment and hence sending 0 as PaymentTransactionId to CAS. This is because Tygo doesn't capture/store payment transaction ID for the order (even for successful payments) since payment is handled externally by Virgin. CAS team agreed to treat null/empty/zero PaymentTransactionId as cash payment and not fail the activation as long as AdvancePaymentAmount is provided.
+                        //PaymentTransactionId = savedPlanPaymentTransactionId,
+                        PaymentTransactionId = 0,
+                        AdvancePayment = casRequest.AdvancedPaymentAmount,
+                        ExtrasSummary = new CasExtrasSummary
+                        {
+                            TotalCost = extrasTotalCost,
+                            CostVATex = extrasCostVATex
+                        }
+                    };
+
                     // Log CAS activation request for debugging
                     string casRequestJson = JsonConvert.SerializeObject(casRequest, Formatting.Indented);
                     string debugInfo = $"CAS Activation Request Details:\n" +
@@ -2447,7 +2506,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         $"CAS Request Model:\n{casRequestJson}";
                     LP.WSC.Core.Logs.Logs.Information(debugInfo, "CheckoutActivation", null);
 
-                    // 8. Call CAS activation
+                    // 9. Call CAS activation
                     CasActivationResponse casResponse = CASWrapper.CallCasActivation(casRequest);
 
                     // Log CAS response summary for CheckoutActivation context
@@ -2462,7 +2521,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         $"TygoOrderID={tygoOrder.TygoOrderId}";
                     LP.WSC.Core.Logs.Logs.Information(casResponseSummary, "CheckoutActivation", null);
 
-                    // 9. Map CAS response to Tygo response format
+                    // 10. Map CAS response to Tygo response format
                     bool isSuccess = casResponse.isSuccess ?? false;
                     response.isSucceeded = isSuccess;
                     
@@ -2488,7 +2547,7 @@ namespace LP.WSC.Micro.Tygo.API.V1
                         qr_code_url = casResponse.smdpUrl ?? string.Empty
                     };
 
-                    // 10. Update database if activation was successful
+                    // 11. Update database if activation was successful
                     if (isSuccess)
                     {
                         // Update ESimDetails
