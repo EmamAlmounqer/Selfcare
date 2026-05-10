@@ -2639,14 +2639,18 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
 
-                            //case (int)FlowStatusFlags.Tahaqoq_Reached_max_number_of_retries:
-                            //    if (SimActivated == true && IsKSA==true)
-                            //        break;
-                            //    else if (db.ContactNumberValidation.FirstOrDefault(x=>x.RegId == RegId)!=null && db.ContactNumberValidation.FirstOrDefault(x => x.RegId == RegId).CNCounterOfRetry.CountOfRetry >= NumberOfRetries)
-                            //        flowStatusFlags.Add(item.FlagsName, true);
-                            //    else
-                            //        flowStatusFlags.Add(item.FlagsName, false);
-                            //    break;
+                            case (int)FlowStatusFlags.Tahaqoq_Reached_max_number_of_retries:
+                                var UserRetryCount = db.ContactNumberValidation.FirstOrDefault(x => x.RegId == RegId).CNCounterOfRetry;
+                                if (SimActivated == true && IsKSA == true)
+                                    break;
+                                else if (db.ContactNumberValidation.FirstOrDefault(x => x.RegId == RegId) != null && db.ContactNumberValidation.FirstOrDefault(x => x.RegId == RegId).CNCounterOfRetry.CountOfRetry >= NumberOfRetries)
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else if (UserRetryCount.RetryDate != null && UserRetryCount.RetryDate >= DateTime.Today)
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
                             case (int)FlowStatusFlags.ShowCustomAccountCreationMessage:
                                 if ((_MBBproductCodes.Any(value => value == Convert.ToInt32(db.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == (int)ReservationType.initial).FirstOrDefault().ProductCode))) && _eligibileTypesForCustomCreatonMeassage.Any(value => value == IdType))
                                     flowStatusFlags.Add(item.FlagsName, true);

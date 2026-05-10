@@ -1,4 +1,4 @@
-﻿using LP.WSC.Core.ExternalProductAPIs;
+using LP.WSC.Core.ExternalProductAPIs;
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.Extras;
 using Newtonsoft.Json;
@@ -81,6 +81,10 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]
         public List<Item> SmartTags { get; set; }
+
+        /// <summary>FE package token(s): DATA, Mix, VOICE-LCL, comma-separated when multiple; maps PO <c>eServiceType</c>.</summary>
+        [DataMember]
+        public string PackageType { get; set; }
     }
 
 

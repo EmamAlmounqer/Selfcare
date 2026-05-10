@@ -334,10 +334,6 @@ namespace LP.WSC.Micro.ExternalApis
 
         public GetEmailByMsisdinResponse GetEmailByMsisdin(string MSISDN)
         {
-
-            int.Parse($"2727{"-1"}");
-
-
             GetEmailByMsisdinResponse booleanResultobj = new GetEmailByMsisdinResponse();
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;

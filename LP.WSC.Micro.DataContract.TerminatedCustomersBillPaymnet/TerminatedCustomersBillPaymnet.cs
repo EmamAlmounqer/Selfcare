@@ -185,10 +185,10 @@ namespace LP.WSC.Micro.DataContract.TerminatedCustomersBillPaymnet
         public List<NumberList> NumberList { get; set; }
     }
 
-    public class LBillPaymnetData
+    public class LBillPaymentData
     {
         [DataMember]
-        public BillPaymentData[] BillPaymnetData { get; set; }
+        public BillPaymentData[] BillPaymentData { get; set; }
     }
 
     [Serializable]

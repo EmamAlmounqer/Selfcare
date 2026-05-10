@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -2290,6 +2290,36 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
             }
             return true;
         }
+
+        private static string GetVirginBrandHeaderValue()
+        {
+            var fromContext = HttpClientContext.Get("Virgin-Brand");
+            if (!string.IsNullOrWhiteSpace(fromContext))
+                return fromContext.Trim();
+
+            if (HttpContext.Current?.Request?.Headers == null)
+                return null;
+
+            foreach (var key in HttpContext.Current.Request.Headers.AllKeys)
+            {
+                if (string.IsNullOrEmpty(key))
+                    continue;
+                if (!key.Equals("Virgin-Brand", StringComparison.OrdinalIgnoreCase))
+                    continue;
+                var value = HttpContext.Current.Request.Headers[key];
+                return string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+            }
+            return null;
+        }
+
+        private bool IsFriendiKsaMarket()
+        {
+            var brand = GetVirginBrandHeaderValue();
+            if (string.IsNullOrEmpty(COUNTRY_CODE) || COUNTRY_CODE != "966")
+                return false;
+            return !string.IsNullOrEmpty(brand) && brand.Equals("friendi", StringComparison.OrdinalIgnoreCase);
+        }
+
         public CommitResult commitReservation(string bookingCode, out int responseCode)
         {
             #region ----------- members ----------
@@ -2345,7 +2375,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                     if (booked_numbers != null)
                     {
                         bool isSocialLogin = Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]);
-                        if (registrationTbl.Password == null && !isSocialLogin)
+                        if (registrationTbl.Password == null && !isSocialLogin && !IsFriendiKsaMarket())
                         {
                             responseCode = 14;//NOT VERFIED USER
                             return commitResult;

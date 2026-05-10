@@ -2391,7 +2391,7 @@ namespace LP.WSC.Micro.GetPlans.API.V7
                         double DataUsed = 0;
                         if (PostPaidCurrent != null)
                         {
-                            using (WSCEntities db = new WSCEntities())
+                            using (WSCEntities db = new WSCEntities()) 
                             {
                                 plantypes = db.PlanType.ToList();
                                 CurrentPlansResponseobj.Local = new CurrentPlansResponseV3();
