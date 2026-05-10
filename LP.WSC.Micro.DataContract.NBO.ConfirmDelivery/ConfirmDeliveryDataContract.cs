@@ -51,4 +51,22 @@ namespace LP.WSC.Micro.DataContract.NBO.ConfirmDelivery
     public class SaveDeliveryInfoResponse : ReturnResponse
     {
     }
+
+    [Serializable]
+    [DataContract]
+    public class HBBDeliveryResponse : ReturnResponse
+    {
+
+        [DataMember]
+        public int orderId { set; get; }
+
+        [DataMember]
+        public string status { get; set; }
+
+        [DataMember]
+        public string message { get; set; }
+
+        [DataMember]
+        public bool hasChanges { get; set; }
+    }
 }

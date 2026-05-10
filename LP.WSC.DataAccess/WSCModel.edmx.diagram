@@ -58,7 +58,6 @@
         <EntityTypeShape EntityType="WSCModel.CustomerAgeRangeRawEvent" Width="1.5" PointX="8.75" PointY="22.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.CustomerContactInfo" Width="1.5" PointX="22.75" PointY="10.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.CustomerDelivaryErrors" Width="1.5" PointX="14.75" PointY="22.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="WSCModel.CustomerEligibililty" Width="1.5" PointX="1.5" PointY="63.25" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.CustomerEligibililtyRawEvent" Width="1.5" PointX="22.75" PointY="13.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.CustomerFlowStatusFlags" Width="1.5" PointX="3" PointY="75.5" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.CustomerIdUpdate" Width="1.5" PointX="3" PointY="78.375" IsExpanded="true" />
@@ -312,8 +311,6 @@
         <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Registration" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Registration_CustomerEligibililty" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_CustomerFlowStatusFlags_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_CustomerIdUpdate_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_CustomerMigrationDetails_Registration" ManuallyRouted="false" />
@@ -414,6 +411,9 @@
         <AssociationConnector Association="WSCModel.FK_WSCSessionData_WSCSessionData2" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.CourierProvince" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.AccessTypeOptions" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="WSCModel.CustomerEligibililty" Width="1.5" PointX="17.375" PointY="37" />
+        <AssociationConnector Association="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" />
+        <AssociationConnector Association="WSCModel.FK_Registration_CustomerEligibililty" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

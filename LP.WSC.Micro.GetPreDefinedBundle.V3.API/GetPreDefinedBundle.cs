@@ -1122,7 +1122,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                         Plan = plans,
                         Promotions = Promotion,
                         PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
-                        PlanCode = PredefinedPlanService.PredefinedPlanNameEn
+                        PlanCode = PredefinedPlanService.PredefinedPlanNameEn,
+                        PlanCardDiscountedPrice = PredefinedPlanService.PlanPrice.NetCost + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * PredefinedPlanService.PlanPrice.NetCost)),
+                        
+                        PlanCardPrice = (PredefinedPlanService.PlanPrice.TotalCost - PredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (PredefinedPlanService.PlanPrice.TotalCost - PredefinedPlanService.PlanPrice.DiscountAmount))),
+                        OriginalPriceVATIncl = (PredefinedPlanService.PlanPrice.TotalCost - PredefinedPlanService.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (PredefinedPlanService.PlanPrice.TotalCost - PredefinedPlanService.PlanPrice.DiscountAmount))),
+                      
                     };
 
                 }

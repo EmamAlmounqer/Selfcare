@@ -481,11 +481,6 @@ namespace LP.WSC.Micro.Activation.API.v3.Controllers
 
         }
 
-
-
-
-
-
         [APIResponse(-7179, "Plans For This User is Not Paid.")]
         [APIResponse(-7178, "There Is No Active IMSI.")]
         [APIResponse(-7127, "The Number For This Account Is Not Paid.")]
@@ -670,12 +665,12 @@ namespace LP.WSC.Micro.Activation.API.v3.Controllers
                 {
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        //returnParam = activationOperation.AbsherCheckStatus(Category);
-                        returnParam.id = 123;
-                        returnParam.status = "PENDING";
-                        returnParam.createdAt = "2025-11-12T10:00:00";
-                        returnParam.updatedAt = "2025-11-14T17:36:00";
-                        returnParam.Response.Code = 8;
+                        returnParam = activationOperation.PromissoryNote();
+                        //returnParam.id = 123;
+                        //returnParam.status = "PENDING";
+                        //returnParam.createdAt = "2025-11-12T10:00:00";
+                        //returnParam.updatedAt = "2025-11-14T17:36:00";
+                        //returnParam.Response.Code = 8;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PromissoryNote");
 
@@ -738,12 +733,11 @@ namespace LP.WSC.Micro.Activation.API.v3.Controllers
         }
 
 
-
         [APIResponse(-180, "FAILED.")]
         [APIResponse(-27, "Please call login first.")]
         [HttpPost]
         [Route("PromissoryNoteStatus")]
-        public PromissoryNoteStatusResponse PromissoryNoteStatus(int id, string status , string updatedAt)
+        public PromissoryNoteStatusResponse PromissoryNoteStatus(int id, string status, string updatedAt)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -756,9 +750,9 @@ namespace LP.WSC.Micro.Activation.API.v3.Controllers
                 {
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        //returnParam = activationOperation.AbsherCheckStatus(Category);
-                      
-                        returnParam.Response.Code = 8;
+                        returnParam = activationOperation.PromissoryNoteStatus(id, status, updatedAt);
+
+                        //returnParam.Response.Code = 8;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PromissoryNoteStatus");
 

@@ -20,6 +20,8 @@ namespace LP.WSC.Micro.Customer.API
     {
         //private static Customer _customerObj;
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private bool UpdateNobilLang = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UpdateNobilLang"]);
+        
         //static CustomerOperation()
         //{
         //    _customerObj = new Customer();
@@ -231,10 +233,11 @@ namespace LP.WSC.Micro.Customer.API
                         }
                         Booked_Numbers primaryNumber = new Booked_Numbers();
                         if (!string.IsNullOrEmpty(MSISDN))
-                            primaryNumber = db.Booked_Numbers.FirstOrDefault(y => y.BookedNumber == MSISDN && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1);
+                            primaryNumber = db.Booked_Numbers.FirstOrDefault(y => y.BookedNumber == MSISDN && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1 && y.RegId== regId);
                         else
                             primaryNumber = db.Booked_Numbers.OrderBy(x => x.ReservationTime).FirstOrDefault(y => y.RegId == regId && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1 && y.IsPrimary == true);
 
+                        
                         primaryNumber.Language = Lang.ToLower();
                         db.SaveChanges();
 
@@ -307,18 +310,18 @@ namespace LP.WSC.Micro.Customer.API
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 using (WSCEntities db = new WSCEntities())
                 {
-                    //CustomerMigrationDetails details = db.CustomerMigrationDetails.Where(y => y.RegId == regId).OrderByDescending(x => x.ID).FirstOrDefault();
-                    //if (details != null)
-                    //{
-                    //    response.PreviousProductCode = details.PreviousProductCode;
-                    //    response.NewProductCode = details.NewProductCode;
-                    //}
-                    //else
-                    //{
-                    //    Booked_Numbers number = db.Booked_Numbers.Where(x => x.RegId == regId && x.BookedNumber == MSISDN).FirstOrDefault();
-                    //    response.PreviousProductCode = number?.ProductCode;
-                    //    response.NewProductCode = number?.ProductCode;
-                    //}
+                    CustomerMigrationDetails details = db.CustomerMigrationDetails.Where(y => y.RegId == regId).OrderByDescending(x => x.ID).FirstOrDefault();
+                    if (details != null)
+                    {
+                        response.PreviousProductCode = details.PreviousProductCode;
+                        response.NewProductCode = details.NewProductCode;
+                    }
+                    else
+                    {
+                        Booked_Numbers number = db.Booked_Numbers.Where(x => x.RegId == regId && x.BookedNumber == MSISDN).FirstOrDefault();
+                        response.PreviousProductCode = number?.ProductCode;
+                        response.NewProductCode = number?.ProductCode;
+                    }
                 }
             }
             else

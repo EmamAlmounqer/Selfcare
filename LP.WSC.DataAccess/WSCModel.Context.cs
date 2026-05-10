@@ -78,7 +78,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomerAgeRangeRawEvent> CustomerAgeRangeRawEvent { get; set; }
         public virtual DbSet<CustomerContactInfo> CustomerContactInfo { get; set; }
         public virtual DbSet<CustomerDelivaryErrors> CustomerDelivaryErrors { get; set; }
-        public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
         public virtual DbSet<CustomerEligibililtyRawEvent> CustomerEligibililtyRawEvent { get; set; }
         public virtual DbSet<CustomerFlowStatusFlags> CustomerFlowStatusFlags { get; set; }
         public virtual DbSet<CustomerIdUpdate> CustomerIdUpdate { get; set; }
@@ -286,5 +285,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Province_BackUp> Province_BackUp { get; set; }
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<SIMDeliveryOptionMapping> SIMDeliveryOptionMapping { get; set; }
+        public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
     }
 }

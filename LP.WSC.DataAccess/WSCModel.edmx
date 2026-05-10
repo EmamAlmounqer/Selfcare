@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="WSCModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="WSCModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="AbsherCategory">
           <Key>
             <PropertyRef Name="ID" />
@@ -690,6 +690,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Gender" Type="int" />
           <Property Name="PassportID" Type="nvarchar" MaxLength="100" />
           <Property Name="isoCode3" Type="nvarchar" MaxLength="50" />
+          <Property Name="PromissoryNoteID" Type="int" />
         </EntityType>
         <EntityType Name="CustomerEligibililtyRawEvent">
           <Key>
@@ -1556,11 +1557,6 @@ warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not ha
           <Property Name="Adjustment Type" Type="nvarchar" MaxLength="250" />
           <Property Name="Process" Type="nvarchar" MaxLength="250" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.NobillReservationExport' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="NobillReservationExport">
-          <Property Name="MSISDN" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="NotificationChannels">
           <Key>
             <PropertyRef Name="ID" />
@@ -1717,12 +1713,6 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="OperationTypeDelivery">
-          <Property Name="id" Type="int" />
-          <Property Name="Operation" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="OTP">
           <Key>
             <PropertyRef Name="Id" />
@@ -5922,8 +5912,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="WSCSessionData" EntitySet="WSCSessionData" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="WSCModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -6593,25 +6582,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="Message" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
           <Property Name="Data" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="Server" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
-        </EntityType>
-        <EntityType Name="CustomerEligibililty">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="IDNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="IDType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="NationalityID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="CityID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="IsEligibile" Type="Boolean" />
-          <Property Name="IsEligibleForAbsher" Type="Boolean" />
-          <Property Name="MaritalStatus" Type="Int32" />
-          <Property Name="Gender" Type="Int32" />
-          <Property Name="PassportID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="isoCode3" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="CustomerEligibililty1" Relationship="Self.FK_CustomerEligibililty_CustomerEligibililty" FromRole="CustomerEligibililty" ToRole="CustomerEligibililty1" />
-          <NavigationProperty Name="CustomerEligibililty2" Relationship="Self.FK_CustomerEligibililty_CustomerEligibililty" FromRole="CustomerEligibililty1" ToRole="CustomerEligibililty" />
-          <NavigationProperty Name="Registration" Relationship="Self.FK_Registration_CustomerEligibililty" FromRole="CustomerEligibililty" ToRole="Registration" />
         </EntityType>
         <EntityType Name="CustomerEligibililtyRawEvent">
           <Key>
@@ -8167,7 +8137,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <NavigationProperty Name="CreditCardRegistration" Relationship="Self.FK_CreditCardRegistration_Registration" FromRole="Registration" ToRole="CreditCardRegistration" />
           <NavigationProperty Name="CustomerAdsConsumption" Relationship="Self.FK_CustomerAdsConsumption_Registration" FromRole="Registration" ToRole="CustomerAdsConsumption" />
           <NavigationProperty Name="CustomerAgeRange" Relationship="Self.FK_CustomerAgeRange_Registration" FromRole="Registration" ToRole="CustomerAgeRange" />
-          <NavigationProperty Name="CustomerEligibililty" Relationship="Self.FK_Registration_CustomerEligibililty" FromRole="Registration" ToRole="CustomerEligibililty" />
           <NavigationProperty Name="CustomerFlowStatusFlags" Relationship="Self.FK_CustomerFlowStatusFlags_Registration" FromRole="Registration" ToRole="CustomerFlowStatusFlags" />
           <NavigationProperty Name="CustomerIdUpdate" Relationship="Self.FK_CustomerIdUpdate_Registration" FromRole="Registration" ToRole="CustomerIdUpdate" />
           <NavigationProperty Name="CustomerMigrationDetails" Relationship="Self.FK_CustomerMigrationDetails_Registration" FromRole="Registration" ToRole="CustomerMigrationDetails" />
@@ -8193,6 +8162,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <NavigationProperty Name="UserSignature" Relationship="Self.FK_UserSignature_Registration" FromRole="Registration" ToRole="UserSignature" />
           <NavigationProperty Name="Verification" Relationship="Self.FK_Verification_Registration" FromRole="Registration" ToRole="Verification" />
           <NavigationProperty Name="VerifyEmail" Relationship="Self.FK_VerifyEmail_Registration" FromRole="Registration" ToRole="VerifyEmail" />
+          <NavigationProperty Name="CustomerEligibililty" Relationship="WSCModel.FK_Registration_CustomerEligibililty" FromRole="Registration" ToRole="CustomerEligibililty" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -9860,30 +9830,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_CustomerEligibililty_CustomerEligibililty">
-          <End Role="CustomerEligibililty" Type="Self.CustomerEligibililty" Multiplicity="1" />
-          <End Role="CustomerEligibililty1" Type="Self.CustomerEligibililty" Multiplicity="0..1" />
-          <ReferentialConstraint>
-            <Principal Role="CustomerEligibililty">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="CustomerEligibililty1">
-              <PropertyRef Name="ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Registration_CustomerEligibililty">
-          <End Role="CustomerEligibililty" Type="Self.CustomerEligibililty" Multiplicity="0..1" />
-          <End Role="Registration" Type="Self.Registration" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CustomerEligibililty">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Registration">
-              <PropertyRef Name="CustomerEligibililtyID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_CustomerFlowStatusFlags_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
           <End Role="CustomerFlowStatusFlags" Type="Self.CustomerFlowStatusFlags" Multiplicity="*" />
@@ -11124,7 +11070,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySet Name="CustomerAgeRangeRawEvent" EntityType="Self.CustomerAgeRangeRawEvent" />
           <EntitySet Name="CustomerContactInfo" EntityType="Self.CustomerContactInfo" />
           <EntitySet Name="CustomerDelivaryErrors" EntityType="Self.CustomerDelivaryErrors" />
-          <EntitySet Name="CustomerEligibililty" EntityType="Self.CustomerEligibililty" />
           <EntitySet Name="CustomerEligibililtyRawEvent" EntityType="Self.CustomerEligibililtyRawEvent" />
           <EntitySet Name="CustomerFlowStatusFlags" EntityType="Self.CustomerFlowStatusFlags" />
           <EntitySet Name="CustomerIdUpdate" EntityType="Self.CustomerIdUpdate" />
@@ -11515,14 +11460,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <AssociationSet Name="FK_CustomerAgeRange_Registration" Association="Self.FK_CustomerAgeRange_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="CustomerAgeRange" EntitySet="CustomerAgeRange" />
-          </AssociationSet>
-          <AssociationSet Name="FK_CustomerEligibililty_CustomerEligibililty" Association="Self.FK_CustomerEligibililty_CustomerEligibililty">
-            <End Role="CustomerEligibililty" EntitySet="CustomerEligibililty" />
-            <End Role="CustomerEligibililty1" EntitySet="CustomerEligibililty" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Registration_CustomerEligibililty" Association="Self.FK_Registration_CustomerEligibililty">
-            <End Role="CustomerEligibililty" EntitySet="CustomerEligibililty" />
-            <End Role="Registration" EntitySet="Registration" />
           </AssociationSet>
           <AssociationSet Name="FK_CustomerFlowStatusFlags_Registration" Association="Self.FK_CustomerFlowStatusFlags_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -11924,7 +11861,60 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="AccessOption" EntitySet="AccessOption" />
             <End Role="AccessType" EntitySet="AccessType" />
           </AssociationSet>
+          <EntitySet Name="CustomerEligibililty" EntityType="WSCModel.CustomerEligibililty" />
+          <AssociationSet Name="FK_CustomerEligibililty_CustomerEligibililty" Association="WSCModel.FK_CustomerEligibililty_CustomerEligibililty">
+            <End Role="CustomerEligibililty" EntitySet="CustomerEligibililty" />
+            <End Role="CustomerEligibililty1" EntitySet="CustomerEligibililty" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Registration_CustomerEligibililty" Association="WSCModel.FK_Registration_CustomerEligibililty">
+            <End Role="CustomerEligibililty" EntitySet="CustomerEligibililty" />
+            <End Role="Registration" EntitySet="Registration" />
+          </AssociationSet>
         </EntityContainer>
+        <EntityType Name="CustomerEligibililty">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IDType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NationalityID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CityID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsEligibile" Type="Boolean" />
+          <Property Name="IsEligibleForAbsher" Type="Boolean" />
+          <Property Name="MaritalStatus" Type="Int32" />
+          <Property Name="Gender" Type="Int32" />
+          <Property Name="PassportID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="isoCode3" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PromissoryNoteID" Type="Int32" />
+          <NavigationProperty Name="CustomerEligibililty1" Relationship="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" FromRole="CustomerEligibililty" ToRole="CustomerEligibililty1" />
+          <NavigationProperty Name="CustomerEligibililty2" Relationship="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" FromRole="CustomerEligibililty1" ToRole="CustomerEligibililty" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Registration_CustomerEligibililty" FromRole="CustomerEligibililty" ToRole="Registration" />
+        </EntityType>
+        <Association Name="FK_CustomerEligibililty_CustomerEligibililty">
+          <End Type="WSCModel.CustomerEligibililty" Role="CustomerEligibililty" Multiplicity="1" />
+          <End Type="WSCModel.CustomerEligibililty" Role="CustomerEligibililty1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerEligibililty">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerEligibililty1">
+              <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Registration_CustomerEligibililty">
+          <End Type="WSCModel.CustomerEligibililty" Role="CustomerEligibililty" Multiplicity="0..1" />
+          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerEligibililty">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Registration">
+              <PropertyRef Name="CustomerEligibililtyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -12582,23 +12572,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
                 <ScalarProperty Name="Message" ColumnName="Message" />
                 <ScalarProperty Name="Data" ColumnName="Data" />
                 <ScalarProperty Name="Server" ColumnName="Server" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="CustomerEligibililty">
-            <EntityTypeMapping TypeName="WSCModel.CustomerEligibililty">
-              <MappingFragment StoreEntitySet="CustomerEligibililty">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
-                <ScalarProperty Name="IDType" ColumnName="IDType" />
-                <ScalarProperty Name="NationalityID" ColumnName="NationalityID" />
-                <ScalarProperty Name="CityID" ColumnName="CityID" />
-                <ScalarProperty Name="IsEligibile" ColumnName="IsEligibile" />
-                <ScalarProperty Name="IsEligibleForAbsher" ColumnName="IsEligibleForAbsher" />
-                <ScalarProperty Name="MaritalStatus" ColumnName="MaritalStatus" />
-                <ScalarProperty Name="Gender" ColumnName="Gender" />
-                <ScalarProperty Name="PassportID" ColumnName="PassportID" />
-                <ScalarProperty Name="isoCode3" ColumnName="isoCode3" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -15262,6 +15235,24 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
               <ScalarProperty Name="ID" ColumnName="AccessTypeID" />
             </EndProperty>
           </AssociationSetMapping>
+          <EntitySetMapping Name="CustomerEligibililty">
+            <EntityTypeMapping TypeName="WSCModel.CustomerEligibililty">
+              <MappingFragment StoreEntitySet="CustomerEligibililty">
+                <ScalarProperty Name="PromissoryNoteID" ColumnName="PromissoryNoteID" />
+                <ScalarProperty Name="isoCode3" ColumnName="isoCode3" />
+                <ScalarProperty Name="PassportID" ColumnName="PassportID" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="MaritalStatus" ColumnName="MaritalStatus" />
+                <ScalarProperty Name="IsEligibleForAbsher" ColumnName="IsEligibleForAbsher" />
+                <ScalarProperty Name="IsEligibile" ColumnName="IsEligibile" />
+                <ScalarProperty Name="CityID" ColumnName="CityID" />
+                <ScalarProperty Name="NationalityID" ColumnName="NationalityID" />
+                <ScalarProperty Name="IDType" ColumnName="IDType" />
+                <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

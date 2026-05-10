@@ -1,9 +1,11 @@
 ﻿using CallDeliveryAPIs.CarryDataContracts;
+using LP.WSC.Core.ActvationService;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.TapPaymentsIntegration;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.NBO.ConfirmDelivery;
+using RestSharp;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -16,6 +18,11 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 {
     public class ConfirmDeliveryOpreation : OperationBase
     {
+        private static Boolean disableAbsher = Convert.ToBoolean(ConfigurationManager.AppSettings["disableAbsher"]);
+        private static string DeliveryBaseUrl = ConfigurationManager.AppSettings["DeliveryBaseUrl"];
+        private static string DeliveryUrl = ConfigurationManager.AppSettings["DeliveryUrl"];
+
+
         public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, bool customerHasSIM)
         {
             ConfirmDeliveryResponse Response = new ConfirmDeliveryResponse();
@@ -396,7 +403,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
             int regId = 0;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            
+
             if (regId == 0)
             {
                 response.Response = new ValidationMsg()[ResponseCode.CallloginFirst].Result;
@@ -407,8 +414,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
             {
                 var customerAddress = db.OnboardingCustomerAddress.Where(a => a.RegId == regId).FirstOrDefault();
 
-                if (customerAddress != null)  isNew = false;
-                else  customerAddress = new OnboardingCustomerAddress();
+                if (customerAddress != null) isNew = false;
+                else customerAddress = new OnboardingCustomerAddress();
 
                 customerAddress.RegId = regId;
                 customerAddress.MobileNumber = mobileNumber;
@@ -425,6 +432,120 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                 response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             }
             return response;
+        }
+
+
+        public HBBDeliveryResponse CreateOrder(string firstName, string lastName, string contactNumber, string shortAddressCode, string city, string fullAddress)
+        {
+            int responsecode = 0;
+            HBBDeliveryResponse Response = new HBBDeliveryResponse();
+            ConfirmDelivery confirmdelivery = new ConfirmDelivery();
+            int regId = 0;
+            bool haveActiveBookedNumber = false;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
+            if (regId == 0)
+            {
+                Response.Response = new ValidationMsg()[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+
+            int operation = 0;
+            operation = (int)Core.Utilites.OperationType.ActivationSIM;
+            using (WSCEntities db = new WSCEntities())
+            {
+                haveActiveBookedNumber = db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.IsPrimary);
+                if (!disableAbsher && db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime > DateTime.Now && x.IsValid) == null && !haveActiveBookedNumber)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                    return Response;
+                }
+
+                Registration RegistrationDetails = db.Registration.FirstOrDefault(p => p.ID == regId);
+                Booked_Numbers booking = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 0);
+                if (booking == null)
+                {
+                    CustomerAgeRange FamilyDetails = new CustomerAgeRange();
+                    // check if family with different account --------
+                    booking = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 0);
+                    if (booking != null)
+                    {
+                        FamilyDetails = db.CustomerAgeRange.FirstOrDefault(x => x.MainRegId == regId && x.SubRegId == booking.RegId);
+                        if (FamilyDetails == null)
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.NumberNotPaid].Result;
+                            return Response;
+                        }
+
+                    }
+
+                    else
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.NumberNotPaid].Result;
+                        return Response;
+                    }
+
+
+                }
+
+                UserSelectedPlan userplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.BookedNumberId == booking.ID);
+                if (userplan == null)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.PlansNotPaid].Result;
+                    return Response;
+                }
+
+                var CustomerInfo = db.CustomerContactInfo.FirstOrDefault(x => x.RegId == regId);
+
+                //-------------------------delivery integration 
+
+                var client = new RestClient(DeliveryBaseUrl);
+
+                var request = new RestRequest(DeliveryBaseUrl, Method.POST);
+
+                request.AddHeader("Content-Type", "application/json");
+
+                var body = new
+                {
+                    planId = userplan.SubscriptionTypeIDs,
+                    promissoryNoteId = RegistrationDetails?.CustomerEligibililty?.PromissoryNoteID,
+                    customerIdType = RegistrationDetails?.CustomerEligibililty.IDType,
+                    customerId = RegistrationDetails?.CustomerEligibililty.IDNumber,
+                    firstName = firstName,
+                    lastName = lastName,
+                    contactNumber = CustomerInfo.ContactNumber,
+                    shortAddressCode = shortAddressCode,
+                    city = city,
+                    address1 = fullAddress,
+                    email = RegistrationDetails.Email
+                };
+                request.AddJsonBody(body);
+
+
+                var apiResponse = client.Execute<HBBDeliveryResponse>(request);
+
+                if (apiResponse.IsSuccessful && apiResponse.Data != null)
+                {
+
+                    Response = apiResponse.Data;
+
+                    confirmdelivery.SaveDeliveryRequest(booking.ID, Convert.ToString(apiResponse.Data.orderId) ?? string.Empty, 0, 0, fullAddress, CustomerInfo.ContactNumber, firstName + "" + lastName, regId, RegistrationDetails.Email, null, operation, 4, false, out responsecode);
+
+
+
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                    return Response;
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Failed].Result;
+                    return Response;
+                }
+
+            }
+
         }
     }
 }

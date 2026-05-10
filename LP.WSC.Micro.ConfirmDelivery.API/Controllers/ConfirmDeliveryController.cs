@@ -383,11 +383,11 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
         #endregion
         [Route("CreateOrder")]
         [HttpPost]
-        public ConfirmDeliveryResponse CreateOrder(string firstName, string lastName, string contactNumber, string shortAddressCode, string city, string fullAddress)
+        public HBBDeliveryResponse CreateOrder(string firstName, string lastName, string contactNumber, string shortAddressCode, string city, string fullAddress)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "firstName", firstName }, { "lastName", lastName }, { "contactNumber", contactNumber }, { "shortAddressCode", shortAddressCode }, { "city", city }, { "fullAddress", fullAddress } };
-            ConfirmDeliveryResponse returnParam = new ConfirmDeliveryResponse();
+            HBBDeliveryResponse returnParam = new HBBDeliveryResponse();
             WebAPIResponse faildresponse;
 
             using (Audit audit = new Audit(param, () => returnParam))

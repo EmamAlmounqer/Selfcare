@@ -51,10 +51,6 @@ namespace LP.WSC.Micro.Activation.API.v3
         private static string promissoryUrl = ConfigurationManager.AppSettings["promissoryUrl"];
         private static string promissoryStatusupdateUrl = ConfigurationManager.AppSettings["promissoryStatusupdateUrl"];
 
-
-
-
-
         public ModulesResponse Modules(bool IncludeCustomerData)
         {
             Registration user = new Registration();
@@ -461,7 +457,6 @@ namespace LP.WSC.Micro.Activation.API.v3
             }
         }
 
-
         public ModulesResponse NewModules(bool IncludeCustomerData)
         {
             AbsherDetails AbsherDetail = null;
@@ -750,7 +745,6 @@ namespace LP.WSC.Micro.Activation.API.v3
             return _ModuleStates;
         }
 
-
         public CreditCardInfo GetCreditCardInfo(int regId)
         {
             CreditCardInfo creditCardInfo = null;
@@ -782,8 +776,6 @@ namespace LP.WSC.Micro.Activation.API.v3
             }
             return creditCardInfo;
         }
-
-
 
         public submitCustomerContact submitCustomerContact(string Name, string ContactNumber, string OTP)
         {
@@ -882,9 +874,6 @@ namespace LP.WSC.Micro.Activation.API.v3
 
 
         }
-
-
-
 
         public SendActivationOTP SendActivationOTP(string MSISDN)
         {
@@ -1271,12 +1260,16 @@ namespace LP.WSC.Micro.Activation.API.v3
 
                         var body = new
                         {
-                            customerNationalId = RegistrationDetails.CustomerEligibililty.ID,
+                            customerNationalId = RegistrationDetails.CustomerEligibililty.NationalityID,
                             customerPhoneNumber = customerInfo?.ContactNumber,
                             cityOfIssuance = RegistrationDetails.CustomerEligibililty.CityID,
-                            planId = Plans?.SubscriptionTypeIDs,
-                            transactionId = paymentDetails.PaymentTransactionId
-                        };
+                            planId = Convert.ToInt16(Plans?.SubscriptionTypeIDs),
+                            transactionId = paymentDetails.PaymentTransactionId,
+                            channel = "Online",
+                            idNumber = RegistrationDetails.CustomerEligibililty.IDNumber
+
+                        }
+                    ;
 
                         request.AddJsonBody(body);
 
@@ -1287,6 +1280,9 @@ namespace LP.WSC.Micro.Activation.API.v3
                         {
 
                             Response = apiResponse.Data;
+
+                            RegistrationDetails.CustomerEligibililty.PromissoryNoteID = apiResponse.Data.id;
+                            db.SaveChanges();
 
 
                             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1326,6 +1322,7 @@ namespace LP.WSC.Micro.Activation.API.v3
             DateTime parsedDate;
             DateTime.TryParse(updatedAt, out parsedDate);
 
+            status = status.ToLower();
             var body = new
             {
                 id = id.ToString(),
@@ -1346,9 +1343,6 @@ namespace LP.WSC.Micro.Activation.API.v3
             {
                 response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             }
-
-
-
 
             return response;
 
