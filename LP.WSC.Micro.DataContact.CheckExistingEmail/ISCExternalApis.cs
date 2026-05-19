@@ -266,7 +266,14 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         booleanResult CancelOnboarding(string Email, string MSISDN);
 
-
+        [OperationContract]
+        void UpdateHBBDeliveryRequest(
+  int id,
+  string status,
+  int ETA = -1,
+  bool IsCanceledByDriver = false,
+  string DriverCancelationReason = "",
+  int DriverCancelationReasonId = -1);
 
 
     }

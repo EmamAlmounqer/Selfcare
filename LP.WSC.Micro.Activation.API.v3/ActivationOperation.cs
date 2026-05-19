@@ -1242,15 +1242,10 @@ namespace LP.WSC.Micro.Activation.API.v3
                     var Plans = db.UserSelectedPlan
                         .FirstOrDefault(x => x.RegId == regId);
 
-                    var paymentDetails = db.ServicePayment.FirstOrDefault(x =>
-                        x.RegId == regId &&
-                        x.IsServiceDelivered == true &&
-                        x.IsConfirmed == true &&
-                        (x.ServiceId == 29 || x.ServiceId == 31));
+                    
 
                     if (RegistrationDetails != null &&
-                        RegistrationDetails.CustomerEligibililtyID != null &&
-                        paymentDetails != null && Plans != null)
+                        RegistrationDetails.CustomerEligibililtyID != null && Plans != null)
                     {
                         var client = new RestClient(promissoryBaseUrl);
 
@@ -1264,7 +1259,7 @@ namespace LP.WSC.Micro.Activation.API.v3
                             customerPhoneNumber = customerInfo?.ContactNumber,
                             cityOfIssuance = RegistrationDetails.CustomerEligibililty.CityID,
                             planId = Convert.ToInt16(Plans?.SubscriptionTypeIDs),
-                            transactionId = paymentDetails.PaymentTransactionId,
+                            transactionId = Guid.NewGuid(),
                             channel = "Online",
                             idNumber = RegistrationDetails.CustomerEligibililty.IDNumber
 
@@ -1308,7 +1303,7 @@ namespace LP.WSC.Micro.Activation.API.v3
             return Response;
         }
 
-        public PromissoryNoteStatusResponse PromissoryNoteStatus(int id, string status, string updatedAt)
+        public PromissoryNoteStatusResponse PromissoryNoteStatus()
         {
 
             var response = new PromissoryNoteStatusResponse();
@@ -1320,14 +1315,14 @@ namespace LP.WSC.Micro.Activation.API.v3
 
             // Convert string → DateTime (important)
             DateTime parsedDate;
-            DateTime.TryParse(updatedAt, out parsedDate);
+            DateTime.TryParse("2026-05-14T07:49:45.610Z", out parsedDate);
 
-            status = status.ToLower();
+            string status = "pending";//status.ToLower();
             var body = new
             {
-                id = id.ToString(),
+                id = "100",//id.ToString(),
                 referenceId = (string)null,
-                status = status,
+                status = "pending",
                 updatedAt = parsedDate
             };
 

@@ -1,16 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ServiceModel;
-using LP.WSC.Core.General;
-using LP.WSC.Micro.DataContact.ExternalApis;
-using VMSA.Common.AuditLog;
+﻿using LP.WSC.Core.General;
 using LP.WSC.Core.Utilites;
-using System.ServiceModel.Web;
-using System.Linq;
-using RestSharp;
-using System.Configuration;
-using Newtonsoft.Json;
 using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContact.ExternalApis;
+using Newtonsoft.Json;
+using RestSharp;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.ServiceModel;
+using System.ServiceModel.Web;
+using System.Threading.Tasks;
+using VMSA.Common.AuditLog;
 //using LP.WSC.Micro.DataContact.ExternalApis.SREServes;
 
 namespace LP.WSC.Micro.ExternalApis
@@ -5011,6 +5012,54 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
+        public void UpdateHBBDeliveryRequest(
+    int id,
+    string status,
+    int ETA = -1,
+    bool IsCanceledByDriver = false,
+    string DriverCancelationReason = "",
+    int DriverCancelationReasonId = -1)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "id", id }, { "status", status }, { "ETA", ETA }, { "IsCanceledByDriver", IsCanceledByDriver }, { "DriverCancelationReason", DriverCancelationReason }, { "DriverCancelationReasonId", DriverCancelationReasonId } };
+            booleanResult returnParam = new booleanResult() { Response = new ResponseResult() { IsSuccess = true } };
+            using (Audit audit = new Audit(param, () => returnParam))
+                try
+                {
+                    var externalApisOperation = new ExternalApisOperation();
+
+                    externalApisOperation.UpdateHBBDeliveryRequest(id, status, ETA, IsCanceledByDriver, DriverCancelationReason, DriverCancelationReasonId);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "UpdateHBBDeliveryRequest");
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+
+                    throw ex;
+                }
+        }
 
     }
 }

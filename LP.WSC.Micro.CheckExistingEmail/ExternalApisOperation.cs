@@ -15,6 +15,7 @@ using System.Configuration;
 using System.Diagnostics;
 using System.Linq;
 using System.Security.Cryptography;
+using System.Threading.Tasks;
 using System.Web.UI;
 
 namespace LP.WSC.Micro.ExternalApis
@@ -2824,6 +2825,145 @@ namespace LP.WSC.Micro.ExternalApis
 
             }
             return result;
+        }
+
+        public void UpdateHBBDeliveryRequest(
+   int id,
+   string status,
+   int ETA = -1,
+   bool IsCanceledByDriver = false,
+   string DriverCancelationReason = "",
+   int DriverCancelationReasonId = -1)
+        {
+            NotificationEngine notification = new NotificationEngine();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                DeliveryRequest delivery = db.DeliveryRequest.FirstOrDefault(p => p.ID == id);
+
+                if (delivery != null)
+                {
+                    var mappedStatus = MapHBBStatus(status);
+
+                    // DRIVER COMING
+                    if (delivery.DriverComingDateTime == null &&
+                        mappedStatus == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING)
+                    {
+                        delivery.DriverComingDateTime = DateTime.Now;
+
+                        if (ETA > 0)
+                        {
+                            delivery.DriverArrivingETA = DateTime.Now.AddSeconds(ETA);
+                        }
+
+                        delivery.DeliveryStatusId =
+                            (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverComing;
+                    }
+
+                    // DRIVER HERE
+                    if (delivery.DriverHereDateTime == null &&
+                        mappedStatus == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE)
+                    {
+                        delivery.DriverHereDateTime = DateTime.Now;
+
+                        delivery.DeliveryStatusId =
+                            (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverHere;
+
+                        Task.Run(() =>
+                            notification.CallNotification(
+                                "CheckStatus",
+                                new PostEventData(),
+                                "DeliveryDriverArrived")
+                            .GetAwaiter()
+                            .GetResult());
+                    }
+
+                    // TRIP STARTED
+                    if (mappedStatus == CallDeliveryAPIs.DeliverBookingStatus.TRIP_STARTED)
+                    {
+                        delivery.DeliveryStatusId =
+                            (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverComing;
+                    }
+
+                    // TRIP ENDED
+                    if (delivery.TripEndedDateTime == null &&
+                        mappedStatus == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED)
+                    {
+                        delivery.TripEndedDateTime = DateTime.Now;
+
+                        delivery.DeliveryStatusId =
+                            (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
+                    }
+
+                    // CANCELED
+                    if (delivery.DriverCancelationTime == null &&
+                        mappedStatus == CallDeliveryAPIs.DeliverBookingStatus.CANCELED &&
+                        IsCanceledByDriver)
+                    {
+                        delivery.DriverCancelationTime = DateTime.Now;
+                        delivery.DeliveryClosingReason = 0;
+                        delivery.ClosedDateTime = DateTime.Now;
+
+                        delivery.DeliveryStatusId =
+                            (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
+
+                        Task.Run(() =>
+                            notification.CallNotification(
+                                "CheckStatus",
+                                new PostEventData(),
+                                "DeliveryCancelledByDriver")
+                            .GetAwaiter()
+                            .GetResult());
+
+                        if (!string.IsNullOrEmpty(DriverCancelationReason))
+                        {
+                            delivery.DriverCancelationReason = DriverCancelationReason;
+
+                            if (DriverCancelationReasonId != -1)
+                            {
+                                delivery.DriverCancellationID = DriverCancelationReasonId;
+                            }
+                        }
+                    }
+
+                    db.SaveChanges();
+                }
+            }
+        }
+
+        private CallDeliveryAPIs.DeliverBookingStatus MapHBBStatus(string status)
+        {
+            switch (status?.ToLower())
+            {
+                case "new_order":
+                case "pending":
+                case "on_hold":
+                case "hub_assigned":
+                    return CallDeliveryAPIs.DeliverBookingStatus.UPCOMING;
+
+                case "in_picking":
+                case "picked":
+                case "consolidated":
+                case "ready_to_pack":
+                case "in_packing":
+                case "packed":
+                    return CallDeliveryAPIs.DeliverBookingStatus.DRIVER_ASSIGNED;
+
+                case "ready_to_ship":
+                    return CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING;
+
+                case "shipped":
+                    return CallDeliveryAPIs.DeliverBookingStatus.TRIP_STARTED;
+
+                case "delivered":
+                    return CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED;
+
+                case "cancelled":
+                    return CallDeliveryAPIs.DeliverBookingStatus.CANCELED;
+
+                default:
+                    throw new Exception($"Unknown HBB status: {status}");
+            }
         }
 
     }

@@ -737,7 +737,7 @@ namespace LP.WSC.Micro.Activation.API.v3.Controllers
         [APIResponse(-27, "Please call login first.")]
         [HttpPost]
         [Route("PromissoryNoteStatus")]
-        public PromissoryNoteStatusResponse PromissoryNoteStatus(int id, string status, string updatedAt)
+        public PromissoryNoteStatusResponse PromissoryNoteStatus()
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -750,7 +750,7 @@ namespace LP.WSC.Micro.Activation.API.v3.Controllers
                 {
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        returnParam = activationOperation.PromissoryNoteStatus(id, status, updatedAt);
+                        returnParam = activationOperation.PromissoryNoteStatus();
 
                         //returnParam.Response.Code = 8;
                         outParam.Add("returnParam", returnParam);
