@@ -286,5 +286,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<SIMDeliveryOptionMapping> SIMDeliveryOptionMapping { get; set; }
         public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
+        public virtual DbSet<PromissoryNoteDetails> PromissoryNoteDetails { get; set; }
     }
 }

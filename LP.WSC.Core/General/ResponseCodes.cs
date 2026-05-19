@@ -3682,9 +3682,14 @@ namespace LP.WSC.Core.General
 
 
         [Description("please complete your onboarding process first.")]
-        [WSCEnumAttribute("-7905")]
+        [WSCEnumAttribute("-7906")]
         CompleteYourOnboarding,
-       
+
+        [Description("There is no promissoryNote pinding.")]
+        [WSCEnumAttribute("-7907")]
+        nopindingpromissoryNote,
+        
+
 
 
 

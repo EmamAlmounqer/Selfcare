@@ -690,7 +690,6 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Gender" Type="int" />
           <Property Name="PassportID" Type="nvarchar" MaxLength="100" />
           <Property Name="isoCode3" Type="nvarchar" MaxLength="50" />
-          <Property Name="PromissoryNoteID" Type="int" />
         </EntityType>
         <EntityType Name="CustomerEligibililtyRawEvent">
           <Key>
@@ -1974,6 +1973,24 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="TransactionDate" Type="datetime" />
           <Property Name="CreationDate" Type="datetime" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.PromissoryNoteDetails' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="PromissoryNoteDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="PromissoryID" />
+            <PropertyRef Name="status" />
+            <PropertyRef Name="BookedNumberID" />
+            <PropertyRef Name="RegID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PromissoryID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="status" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="createdAt" Type="nvarchar" MaxLength="50" />
+          <Property Name="updatedAt" Type="nvarchar" MaxLength="50" />
+          <Property Name="BookedNumberID" Type="int" Nullable="false" />
+          <Property Name="RegID" Type="int" Nullable="false" />
+        </EntityType>
         <EntityType Name="PromoCode">
           <Key>
             <PropertyRef Name="ID" />
@@ -2506,6 +2523,7 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="Status" Type="int" />
           <Property Name="UpdateStatusDate" Type="datetime" />
           <Property Name="PaymentStatus" Type="int" />
+          <Property Name="ContractNumber" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="ServicePaymentRetryDetails">
           <Key>
@@ -3123,6 +3141,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="CreationDate" Type="datetime" />
           <Property Name="WSCAPISessionID" Type="nvarchar" MaxLength="50" />
+          <Property Name="OTPVerified" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="WSCSessionData">
           <Key>
@@ -5284,6 +5303,17 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
     [ProcessFulfuilments].[ID] AS [ID], 
     [ProcessFulfuilments].[Key] AS [Key]
     FROM [dbo].[ProcessFulfuilments] AS [ProcessFulfuilments]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="PromissoryNoteDetails" EntityType="Self.PromissoryNoteDetails" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [PromissoryNoteDetails].[ID] AS [ID], 
+    [PromissoryNoteDetails].[PromissoryID] AS [PromissoryID], 
+    [PromissoryNoteDetails].[status] AS [status], 
+    [PromissoryNoteDetails].[createdAt] AS [createdAt], 
+    [PromissoryNoteDetails].[updatedAt] AS [updatedAt], 
+    [PromissoryNoteDetails].[BookedNumberID] AS [BookedNumberID], 
+    [PromissoryNoteDetails].[RegID] AS [RegID]
+    FROM [dbo].[PromissoryNoteDetails] AS [PromissoryNoteDetails]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="Province_BackUp" EntityType="Self.Province_BackUp" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -8437,6 +8467,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <NavigationProperty Name="ServicePaymentRetryDetails" Relationship="Self.FK_ServicePaymentRetryDetails_ServicePayment" FromRole="ServicePayment" ToRole="ServicePaymentRetryDetails" />
           <NavigationProperty Name="TygoOrders" Relationship="Self.FK_TygoOrders_ServicePayment" FromRole="ServicePayment" ToRole="TygoOrders" />
           <NavigationProperty Name="UserSelectedPlan" Relationship="Self.FK_UserSelectedPlan_ServicePayment" FromRole="ServicePayment" ToRole="UserSelectedPlan" />
+          <Property Name="ContractNumber" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="ServicePaymentRetryDetails">
           <Key>
@@ -9109,6 +9140,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <NavigationProperty Name="WSCSession1" Relationship="Self.FK_WSCSession_WSCSession2" FromRole="WSCSession" ToRole="WSCSession1" />
           <NavigationProperty Name="WSCSession2" Relationship="Self.FK_WSCSession_WSCSession2" FromRole="WSCSession1" ToRole="WSCSession" />
           <NavigationProperty Name="WSCSessionData" Relationship="Self.FK_WSCSessionData_WSCSessionData2" FromRole="WSCSession" ToRole="WSCSessionData" />
+          <Property Name="OTPVerified" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="WSCSessionData">
           <Key>
@@ -11862,6 +11894,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="AccessType" EntitySet="AccessType" />
           </AssociationSet>
           <EntitySet Name="CustomerEligibililty" EntityType="WSCModel.CustomerEligibililty" />
+          <EntitySet Name="PromissoryNoteDetails" EntityType="WSCModel.PromissoryNoteDetails" />
           <AssociationSet Name="FK_CustomerEligibililty_CustomerEligibililty" Association="WSCModel.FK_CustomerEligibililty_CustomerEligibililty">
             <End Role="CustomerEligibililty" EntitySet="CustomerEligibililty" />
             <End Role="CustomerEligibililty1" EntitySet="CustomerEligibililty" />
@@ -11870,7 +11903,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             <End Role="CustomerEligibililty" EntitySet="CustomerEligibililty" />
             <End Role="Registration" EntitySet="Registration" />
           </AssociationSet>
-        </EntityContainer>
+          </EntityContainer>
         <EntityType Name="CustomerEligibililty">
           <Key>
             <PropertyRef Name="ID" />
@@ -11886,10 +11919,25 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <Property Name="Gender" Type="Int32" />
           <Property Name="PassportID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="isoCode3" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PromissoryNoteID" Type="Int32" />
           <NavigationProperty Name="CustomerEligibililty1" Relationship="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" FromRole="CustomerEligibililty" ToRole="CustomerEligibililty1" />
           <NavigationProperty Name="CustomerEligibililty2" Relationship="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" FromRole="CustomerEligibililty1" ToRole="CustomerEligibililty" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Registration_CustomerEligibililty" FromRole="CustomerEligibililty" ToRole="Registration" />
+        </EntityType>
+        <EntityType Name="PromissoryNoteDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="PromissoryID" />
+            <PropertyRef Name="status" />
+            <PropertyRef Name="BookedNumberID" />
+            <PropertyRef Name="RegID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PromissoryID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="status" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="createdAt" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="updatedAt" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BookedNumberID" Type="Int32" Nullable="false" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
         </EntityType>
         <Association Name="FK_CustomerEligibililty_CustomerEligibililty">
           <End Type="WSCModel.CustomerEligibililty" Role="CustomerEligibililty" Multiplicity="1" />
@@ -11915,7 +11963,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-      </Schema>
+        </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
@@ -14390,6 +14438,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySetMapping Name="ServicePayment">
             <EntityTypeMapping TypeName="WSCModel.ServicePayment">
               <MappingFragment StoreEntitySet="ServicePayment">
+                <ScalarProperty Name="ContractNumber" ColumnName="ContractNumber" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
                 <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
@@ -15060,6 +15109,7 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySetMapping Name="WSCSession">
             <EntityTypeMapping TypeName="WSCModel.WSCSession">
               <MappingFragment StoreEntitySet="WSCSession">
+                <ScalarProperty Name="OTPVerified" ColumnName="OTPVerified" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="WSCAPISessionID" ColumnName="WSCAPISessionID" />
@@ -15238,7 +15288,6 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
           <EntitySetMapping Name="CustomerEligibililty">
             <EntityTypeMapping TypeName="WSCModel.CustomerEligibililty">
               <MappingFragment StoreEntitySet="CustomerEligibililty">
-                <ScalarProperty Name="PromissoryNoteID" ColumnName="PromissoryNoteID" />
                 <ScalarProperty Name="isoCode3" ColumnName="isoCode3" />
                 <ScalarProperty Name="PassportID" ColumnName="PassportID" />
                 <ScalarProperty Name="Gender" ColumnName="Gender" />
@@ -15249,6 +15298,19 @@ warning 6002: The table/view 'VMWSC.dbo.SIMDeliveryOptionMapping' does not have 
                 <ScalarProperty Name="NationalityID" ColumnName="NationalityID" />
                 <ScalarProperty Name="IDType" ColumnName="IDType" />
                 <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PromissoryNoteDetails">
+            <EntityTypeMapping TypeName="WSCModel.PromissoryNoteDetails">
+              <MappingFragment StoreEntitySet="PromissoryNoteDetails">
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+                <ScalarProperty Name="updatedAt" ColumnName="updatedAt" />
+                <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="PromissoryID" ColumnName="PromissoryID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

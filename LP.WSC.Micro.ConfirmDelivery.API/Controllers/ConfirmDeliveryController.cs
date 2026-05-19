@@ -234,7 +234,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
         /// <returns></returns>
         [Route("SaveDeliverSIMInfo")]
         [HttpPost]
-        public SaveDeliveryInfoResponse SaveDeliverSIMInfo(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, string address)
+        public SaveDeliveryInfoResponse SaveDeliverSIMInfo(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, string address,string national_address, bool IsHBB=false)
         {
             var returnParam = new SaveDeliveryInfoResponse();
             WebAPIResponse failedResponse;
@@ -243,7 +243,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
                 using (ConfirmDeliveryOpreation opration = new ConfirmDeliveryOpreation())
                 {
                     returnParam = opration.SaveDeliveryInfo(longitude, latitude,
-                        navigationInstruction, mobileNumber, customerName, operation, address);
+                        navigationInstruction, mobileNumber, customerName, operation, address, national_address, IsHBB);
                 }
 
             }
@@ -381,12 +381,12 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
 
         [APIResponse(-27, "Please call login first.")]
         #endregion
-        [Route("CreateOrder")]
+        [Route("ConfirmHBBRequest")]
         [HttpPost]
-        public HBBDeliveryResponse CreateOrder(string firstName, string lastName, string contactNumber, string shortAddressCode, string city, string fullAddress)
+        public HBBDeliveryResponse ConfirmHBBRequest()
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "firstName", firstName }, { "lastName", lastName }, { "contactNumber", contactNumber }, { "shortAddressCode", shortAddressCode }, { "city", city }, { "fullAddress", fullAddress } };
+            var param = new Dictionary<string, object> { };
             HBBDeliveryResponse returnParam = new HBBDeliveryResponse();
             WebAPIResponse faildresponse;
 
@@ -396,7 +396,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
                 {
                     using (ConfirmDeliveryOpreation opration = new ConfirmDeliveryOpreation())
                     {
-                        //returnParam = opration.ConfirmDeliverSIMNow(longitude, latitude, navigationInstruction, mobileNumber, customerName, operation, customerHasSIM);
+                        returnParam = opration.ConfirmHBBRequest();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CreateOrder");
                         //return returnParam;

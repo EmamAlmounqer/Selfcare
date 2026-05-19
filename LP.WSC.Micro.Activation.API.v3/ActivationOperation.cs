@@ -1242,7 +1242,30 @@ namespace LP.WSC.Micro.Activation.API.v3
                     var Plans = db.UserSelectedPlan
                         .FirstOrDefault(x => x.RegId == regId);
 
-                    
+                    //--- number details ----//
+                    Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0 && x.ProductCode == "12");
+                    if (NumberDetails == null)
+                    {
+                        List<int> customerAgeRange = db.CustomerAgeRange
+                        .Where(x => x.MainRegId == regId && x.BookedNumberId != null)
+                        .Select(x => x.BookedNumberId.Value)
+                        .ToList();
+
+                        NumberDetails = db.Booked_Numbers.FirstOrDefault(x =>
+                        customerAgeRange.Contains(x.ID) &&
+                        (x.ReservationStatus == 1 || x.ReservationStatus == 3) &&
+                         x.BookingStatus == 0 &&
+                         x.ProductCode == "12");
+
+                        if (NumberDetails == null)
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.NewNumberNotreserved].Result;
+
+                            return Response;
+                        }
+                    }
+
+
 
                     if (RegistrationDetails != null &&
                         RegistrationDetails.CustomerEligibililtyID != null && Plans != null)
@@ -1276,7 +1299,18 @@ namespace LP.WSC.Micro.Activation.API.v3
 
                             Response = apiResponse.Data;
 
-                            RegistrationDetails.CustomerEligibililty.PromissoryNoteID = apiResponse.Data.id;
+                            PromissoryNoteDetails _PromissoryDetails = new PromissoryNoteDetails
+                            {
+                                PromissoryID = Convert.ToString(apiResponse.Data.id),
+                                createdAt = apiResponse.Data.createdAt,
+                                updatedAt = apiResponse.Data.updatedAt,
+                                status = apiResponse.Data.status,
+                                RegID = regId,
+                                BookedNumberID = NumberDetails.ID
+                            };
+                            db.PromissoryNoteDetails.Add(_PromissoryDetails);
+
+
                             db.SaveChanges();
 
 
@@ -1305,43 +1339,92 @@ namespace LP.WSC.Micro.Activation.API.v3
 
         public PromissoryNoteStatusResponse PromissoryNoteStatus()
         {
-
             var response = new PromissoryNoteStatusResponse();
 
-            var client = new RestClient(promissoryBaseUrl);
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            PromissoryNoteDetails promissoryNoteDetails = null;
 
-            var request = new RestRequest(promissoryStatusupdateUrl, Method.POST);
-            request.AddHeader("Content-Type", "application/json");
-
-            // Convert string → DateTime (important)
-            DateTime parsedDate;
-            DateTime.TryParse("2026-05-14T07:49:45.610Z", out parsedDate);
-
-            string status = "pending";//status.ToLower();
-            var body = new
+            if (regId != 0)
             {
-                id = "100",//id.ToString(),
-                referenceId = (string)null,
-                status = "pending",
-                updatedAt = parsedDate
-            };
+                using (WSCEntities db = new WSCEntities())
+                {
 
-            request.AddJsonBody(body);
+                    Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0 && x.ProductCode == "12");
+                    if (NumberDetails == null)
+                    {
+                        List<int> customerAgeRange = db.CustomerAgeRange
+                        .Where(x => x.MainRegId == regId && x.BookedNumberId != null)
+                        .Select(x => x.BookedNumberId.Value)
+                        .ToList();
 
-            RestResponse apiResponse = (RestResponse)client.Execute(request);
+                        NumberDetails = db.Booked_Numbers.FirstOrDefault(x =>
+                        customerAgeRange.Contains(x.ID) &&
+                        (x.ReservationStatus == 1 || x.ReservationStatus == 3) &&
+                         x.BookingStatus == 0 &&
+                         x.ProductCode == "12");
 
-            if (apiResponse.IsSuccessful)
-            {
-                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        if (NumberDetails == null)
+                        {
+                            response.Response = (new ValidationMsg())[ResponseCode.NewNumberNotreserved].Result;
+
+                            return response;
+                        }
+                    }
+                    promissoryNoteDetails = db.PromissoryNoteDetails.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == NumberDetails.ID);
+
+                    if (promissoryNoteDetails == null)
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.nopindingpromissoryNote].Result;
+
+                        return response;
+                    }
+
+                    var client = new RestClient(promissoryBaseUrl);
+
+                    // Example:
+                    // promissoryBaseUrl = "https://domain.com"
+                    // promissoryStatusupdateUrl = "/api/v1/promissory-note"
+
+                    var request = new RestRequest(
+                        $"{promissoryStatusupdateUrl}/{promissoryNoteDetails.PromissoryID}",
+                        Method.GET);
+
+                    request.AddHeader("Accept", "application/json");
+
+                   var apiResponse =client.Execute<PromissoryNoteStatusResponse>(request);
+
+                    if (apiResponse.IsSuccessful && apiResponse.Data != null)
+                    {
+                        promissoryNoteDetails.status = apiResponse.Data.status;
+                        promissoryNoteDetails.updatedAt = Convert.ToString(apiResponse.Data.updatedAt);
+
+                        db.SaveChanges();
+                        // Update local values from API response
+                        response.status = apiResponse.Data.status;
+                        response.updatedAt = apiResponse.Data.updatedAt;
+
+                        // Optional
+                        response.isClaimed = apiResponse.Data.isClaimed;
+                        response.totalAmount = apiResponse.Data.totalAmount;
+
+                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    }
+                    else
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    }
+
+                    return response;
+                }
+
             }
+
+
             else
             {
-                response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return response;
             }
-
-            return response;
-
-
         }
     }
 

@@ -23,6 +23,7 @@ namespace LP.WSC.DataAccess
         public int ID { get; set; }
         public Nullable<System.DateTime> CreationDate { get; set; }
         public string WSCAPISessionID { get; set; }
+        public bool OTPVerified { get; set; }
     
         public virtual WSCSession WSCSession1 { get; set; }
         public virtual WSCSession WSCSession2 { get; set; }
