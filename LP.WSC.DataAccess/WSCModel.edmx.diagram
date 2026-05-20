@@ -412,9 +412,9 @@
         <AssociationConnector Association="WSCModel.CourierProvince" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.AccessTypeOptions" ManuallyRouted="false" />
         <EntityTypeShape EntityType="WSCModel.CustomerEligibililty" Width="1.5" PointX="17.375" PointY="37" />
-        <EntityTypeShape EntityType="WSCModel.PromissoryNoteDetails" Width="1.5" PointX="19.375" PointY="36.75" />
         <AssociationConnector Association="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" />
         <AssociationConnector Association="WSCModel.FK_Registration_CustomerEligibililty" />
+        <EntityTypeShape EntityType="WSCModel.PromissoryNoteDetails" Width="1.5" PointX="19.375" PointY="36.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

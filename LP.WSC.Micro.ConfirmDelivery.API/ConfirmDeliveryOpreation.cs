@@ -14,6 +14,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.ServiceModel.Channels;
 using System.ServiceModel.Web;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 {
@@ -509,29 +510,35 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     return Response;
                 }
 
+                string _shortAddressCode = string.IsNullOrWhiteSpace(customerAddress.AddressDetails)
+    ? string.Empty
+    : customerAddress.AddressDetails.Length <= 20
+        ? customerAddress.AddressDetails
+        : customerAddress.AddressDetails.Substring(0, 20);
+
                 //-------------------------delivery integration 
 
-                var client = new RestClient(DeliveryUrl);
+                var client = new RestClient(DeliveryBaseUrl); 
 
                 client.Authenticator = new HttpBasicAuthenticator(
     ConfigurationManager.AppSettings["delivery_username"],
     ConfigurationManager.AppSettings["delivery_password"]
 );
 
-                var request = new RestRequest(DeliveryBaseUrl, Method.POST);
+                var request = new RestRequest(DeliveryUrl, Method.POST);
 
                 request.AddHeader("Content-Type", "application/json");
 
                 var body = new
                 {
-                    planId = userplan.SubscriptionTypeIDs,
+                    planId = 1048, //userplan.SubscriptionTypeIDs,
                     promissoryNoteId = promissoryNoteDetails.PromissoryID,
                     customerIdType = RegistrationDetails?.CustomerEligibililty.IDType,
                     customerId = RegistrationDetails?.CustomerEligibililty.IDNumber,
                     firstName = customerAddress.CustomerName,
                     lastName = customerAddress.CustomerName,
                     contactNumber = CustomerInfo.ContactNumber,
-                    shortAddressCode = customerAddress.AddressDetails,
+                    shortAddressCode = _shortAddressCode,
                     city = RegistrationDetails?.CustomerEligibililty.CityID,
                     address1 = customerAddress.AddressDetails,
                     email = RegistrationDetails.Email
@@ -558,11 +565,14 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     {
                         Response = apiResponse.Data;
 
+                        double longitude = double.TryParse(customerAddress?.Longitude, out double result)? result: 0;
+                        double Latitude = double.TryParse(customerAddress?.Latitude, out double _result) ? _result : 0;
+
                         confirmdelivery.SaveDeliveryRequest(
                             booking.ID,
                             Convert.ToString(apiResponse.Data.orderId) ?? string.Empty,
-                            0,
-                            0,
+                            longitude,
+                            Latitude,
                             customerAddress.AddressDetails,
                             CustomerInfo.ContactNumber,
                             customerAddress.CustomerName,

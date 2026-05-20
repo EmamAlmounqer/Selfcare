@@ -666,11 +666,7 @@ namespace LP.WSC.Micro.Activation.API.v3.Controllers
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
                         returnParam = activationOperation.PromissoryNote();
-                        //returnParam.id = 123;
-                        //returnParam.status = "PENDING";
-                        //returnParam.createdAt = "2025-11-12T10:00:00";
-                        //returnParam.updatedAt = "2025-11-14T17:36:00";
-                        //returnParam.Response.Code = 8;
+                        
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PromissoryNote");
 

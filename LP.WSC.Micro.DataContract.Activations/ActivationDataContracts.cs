@@ -366,17 +366,17 @@ namespace LP.WSC.Micro.DataContract.Activations
     [DataContract]
     public class PromissoryNoteStatusResponse : ReturnResponse
     {
-
+        [DataMember]
         public long id { get; set; }
 
         public string status { get; set; }
-
+        [DataMember]
         public decimal totalAmount { get; set; }
-
+        [DataMember]
         public bool isClaimed { get; set; }
-
+        [DataMember]
         public DateTime createdAt { get; set; }
-
+        [DataMember]
         public DateTime updatedAt { get; set; }
 
     }

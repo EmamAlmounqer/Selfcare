@@ -1,31 +1,32 @@
-﻿using System;
+﻿using LP.WSC.Core.AbsherIntegration;
+using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.General;
+using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContact.RegisterCCWVerify;
+using LP.WSC.Micro.DataContact.SimReplacement;
+using LP.WSC.Micro.DataContract.Activations;
+using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
+using Newtonsoft.Json;
+using RestSharp;
+using RestSharp.Authenticators;
+using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
-using System.Web;
 using System.Net;
 using System.Net.Http;
-using System.Web.Http;
-using System.ServiceModel;
-using LP.WSC.Core.General;
-using VMSA.Common.AuditLog;
-using LP.WSC.Micro.DataContract.Activations;
-using LP.WSC.Core.SessionsManagement;
-using LP.WSC.DataAccess;
-using RestSharp;
-using LP.WSC.Micro.DataContact.SimReplacement;
-using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
-using System.Configuration;
-using LP.WSC.Core.POPlanServices;
-using Newtonsoft.Json;
-using LP.WSC.Core.Utilites;
-using LP.WSC.Micro.DataContact.RegisterCCWVerify;
-using System.Threading.Tasks;
-using LP.WSC.Core.CRMIntegration;
-using System.Web.Script.Serialization;
 using System.Net.Http.Headers;
-using LP.WSC.Core.AbsherIntegration;
+using System.ServiceModel;
 using System.Threading;
+using System.Threading.Tasks;
+using System.Web;
+using System.Web.Http;
+using System.Web.Script.Serialization;
 using System.Web.Util;
+using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.Activation.API.v3
 {
@@ -1272,16 +1273,21 @@ namespace LP.WSC.Micro.Activation.API.v3
                     {
                         var client = new RestClient(promissoryBaseUrl);
 
+                        client.Authenticator = new HttpBasicAuthenticator(
+   ConfigurationManager.AppSettings["promissory_username"],
+   ConfigurationManager.AppSettings["promissory_password"]
+);
+
                         var request = new RestRequest(promissoryUrl, Method.POST);
 
                         request.AddHeader("Content-Type", "application/json");
 
                         var body = new
                         {
-                            customerNationalId = RegistrationDetails.CustomerEligibililty.NationalityID,
+                            customerNationalId = RegistrationDetails.CustomerEligibililty.IDNumber,
                             customerPhoneNumber = customerInfo?.ContactNumber,
                             cityOfIssuance = RegistrationDetails.CustomerEligibililty.CityID,
-                            planId = Convert.ToInt16(Plans?.SubscriptionTypeIDs),
+                            planId = 1048,//Convert.ToInt16(Plans?.SubscriptionTypeIDs),
                             transactionId = Guid.NewGuid(),
                             channel = "Online",
                             idNumber = RegistrationDetails.CustomerEligibililty.IDNumber
@@ -1381,6 +1387,11 @@ namespace LP.WSC.Micro.Activation.API.v3
 
                     var client = new RestClient(promissoryBaseUrl);
 
+                    client.Authenticator = new HttpBasicAuthenticator(
+ConfigurationManager.AppSettings["promissory_username"],
+ConfigurationManager.AppSettings["promissory_password"]
+);
+
                     // Example:
                     // promissoryBaseUrl = "https://domain.com"
                     // promissoryStatusupdateUrl = "/api/v1/promissory-note"
@@ -1388,6 +1399,8 @@ namespace LP.WSC.Micro.Activation.API.v3
                     var request = new RestRequest(
                         $"{promissoryStatusupdateUrl}/{promissoryNoteDetails.PromissoryID}",
                         Method.GET);
+
+
 
                     request.AddHeader("Accept", "application/json");
 
@@ -1400,6 +1413,7 @@ namespace LP.WSC.Micro.Activation.API.v3
 
                         db.SaveChanges();
                         // Update local values from API response
+                        response.id = apiResponse.Data.id;
                         response.status = apiResponse.Data.status;
                         response.updatedAt = apiResponse.Data.updatedAt;
 
