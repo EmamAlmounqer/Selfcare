@@ -565,14 +565,14 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     {
                         Response = apiResponse.Data;
 
-                        double longitude = double.TryParse(customerAddress?.Longitude, out double result)? result: 0;
-                        double Latitude = double.TryParse(customerAddress?.Latitude, out double _result) ? _result : 0;
+                        //double longitude = double.TryParse(customerAddress?.Longitude, out double result)? result: 0;
+                        //double Latitude = double.TryParse(customerAddress?.Latitude, out double _result) ? _result : 0;
 
                         confirmdelivery.SaveDeliveryRequest(
                             booking.ID,
                             Convert.ToString(apiResponse.Data.orderId) ?? string.Empty,
-                            longitude,
-                            Latitude,
+                            0,
+                            0,
                             customerAddress.AddressDetails,
                             CustomerInfo.ContactNumber,
                             customerAddress.CustomerName,

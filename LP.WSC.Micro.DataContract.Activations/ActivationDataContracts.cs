@@ -368,7 +368,7 @@ namespace LP.WSC.Micro.DataContract.Activations
     {
         [DataMember]
         public long id { get; set; }
-
+        [DataMember]
         public string status { get; set; }
         [DataMember]
         public decimal totalAmount { get; set; }

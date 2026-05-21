@@ -85,15 +85,18 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 string ProductsCategory = System.Configuration.ConfigurationManager.AppSettings["productAttribute"];
                                 string Products5GCategory = System.Configuration.ConfigurationManager.AppSettings["5GAttribute"];
                                 string RegularPostpaidCategory = System.Configuration.ConfigurationManager.AppSettings["RegularPostPaid"];
+                                string RegularHBBCategory = System.Configuration.ConfigurationManager.AppSettings["RegularHBB"];
 
                                 POPlanServices POClient = new POPlanServices();
                                 var POFamilyProdact = POClient.GetProductsByCategory(ProductsCategory);
                                 var PO5GProdact = POClient.GetProductsByCategory(Products5GCategory);
                                 var POPostpaidProdact = POClient.GetProductsByCategory(RegularPostpaidCategory);
+                                var POHBBProdact = POClient.GetProductsByCategory(RegularHBBCategory);
 
                                 productcodes = POFamilyProdact.ConvertAll<string>(y => y.ProductCode.ToString());
                                 productcodes.AddRange(PO5GProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
                                 productcodes.AddRange(POPostpaidProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
+                                productcodes.AddRange(POHBBProdact.ConvertAll<string>(y => y.ProductCode.ToString()));
                             }
                             else // different email
                             {
