@@ -233,7 +233,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                         MVIVAnavigationId5 = bundle.MVIVAnavigationId5,
                         MVIVAofferEndDate = bundle.MVIVAofferEndDate,
                         MVIVAofferStartDate = bundle.MVIVAofferStartDate,
-                        FeatureAttributes = bundle.FeatureAttributes,
+                        CommitmentInDays = bundle.CommitmentInDays,
+                        FeatureAttributes = bundle.FeatureAttributes?.Where(x => x.Type != "BundleCommitmentInDays").ToList(),
                         SmartTags = LP.WSC.Core.General.TransformToGenericItems.ToGenericItems(matchedPlan?.SmartTags),
                     });
                 }
@@ -644,6 +645,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.V6.API
                         MVIVAofferStartDate = mVIVAblueStrips.MVIVAofferStartDate,
                         FeatureAttributes = LP.WSC.Core.General.TransformFeatures.ParseFeatureAttribute(service.PlanPrice.FeatureAttributes)
                     };
+
+                    predefinedBundle.CommitmentInDays = predefinedBundle.FeatureAttributes?.FirstOrDefault(x => x.Type == "BundleCommitmentInDays")?.List?.FirstOrDefault()?.Value;
                     predefinedBundle.HighlightService = PredefinedBundleUtil.GetHighlightService(predefinedBundle);
                     getPreDefinedBundlesResponse.Add(predefinedBundle);
                     //Add hidden BTL plan for eligible customers

@@ -667,12 +667,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
                                 savedPlan.PlanCode = planCode;
                             }
                             if (planprice != null)
-                                savedPlan.FeatureAttributes = LP.WSC.Core.General.TransformFeatures.ParseFeatureAttribute(planprice.FeatureAttributes);
+                            {
+                                var featureAttributes = LP.WSC.Core.General.TransformFeatures.ParseFeatureAttribute(planprice.FeatureAttributes);
+                                var commitment = featureAttributes?.FirstOrDefault(x => x.Type == "BundleCommitmentInDays");
+                                savedPlan.CommitmentInDays = commitment?.List?.FirstOrDefault()?.Value;
+                                savedPlan.FeatureAttributes = featureAttributes?.Where(x => x.Type != "BundleCommitmentInDays").ToList();
+
+                            }
+
 
                             var matchedPlan = configResponse.PopularPlanList.FirstOrDefault(configured =>
-                      Convert.ToInt16(savedPlan.ProductCode) == int.Parse(configured.ProductCode) &&
-                      savedPlan.PlanCode == configured.PlanCode
-                  );
+                                Convert.ToInt16(savedPlan.ProductCode) == int.Parse(configured.ProductCode) &&
+                                savedPlan.PlanCode == configured.PlanCode
+                            );
 
                             savedPlan.PackTag = matchedPlan?.PackTag;
                             savedPlan.SmartTags = LP.WSC.Core.General.TransformToGenericItems.ToGenericItems(matchedPlan?.SmartTags);
@@ -1520,5 +1527,23 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.V6
 
             return socialChannels;
         }
+
+        public GetPopularPlansResponse GetPopularPlansConfig()
+        {
+            GetPopularPlansResponse configResponse = new GetPopularPlansResponse();
+            string channel = HttpClientContext.Get("ChannelID");
+            // calling StoreFront to get tree
+            using (var client = new StoreFrontServicesClient())
+            {
+                using (new OperationContextScope(client.InnerChannel))
+                {
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("System", "http://tempuri.org", systemName));
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Channel", "http://tempuri.org", channel));
+                    configResponse = client.GetPopularPlansList((int)Screens.StoreFront);
+                }
+            }
+            return configResponse;
+        }
     }
+
 }

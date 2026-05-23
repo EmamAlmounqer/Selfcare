@@ -911,6 +911,9 @@ namespace LP.WSC.Micro.StoreFront.DataContract
         public decimal OriginalPriceVATIncl { get; set; }        
         [DataMember]
         public string PackTag { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public string CommitmentInDays { set; get; }
         [DataMember]
         public int ProductCode { set; get; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]

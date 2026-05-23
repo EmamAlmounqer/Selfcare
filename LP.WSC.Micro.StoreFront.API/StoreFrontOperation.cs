@@ -2067,12 +2067,11 @@ namespace LP.WSC.Micro.StoreFront.API
                         Promotions = b.Promotions,
                         simType = b.simType,
                         VATPercentage = b.VATPercentage,
-                        FeatureAttributes = b.FeatureAttributes,
+                        FeatureAttributes = b.FeatureAttributes?.Where(f => f.Type != "BundleCommitmentInDays")?.ToList(),
                         SmartTags = LP.WSC.Core.General.TransformToGenericItems.ToGenericItems(configuredPopularPlan?.SmartTags),
-
+                        CommitmentInDays = b.CommitmentInDays,
                     })
                     .ToList();
-
 
                 preDefinedBundleList.AddRange(matchingBundles);
             }
@@ -2527,8 +2526,7 @@ namespace LP.WSC.Micro.StoreFront.API
                             }
                         }
 
-                        getPreDefinedBundlesResponse.Add(
-                        new PreDefinedBundleV4()
+                        var preDefinedBundle = new PreDefinedBundleV4()
                         {
                             IsPopular = service.IsPopular,
                             DiscountPercentage = service.PlanPrice.DiscountPercent,
@@ -2555,8 +2553,11 @@ namespace LP.WSC.Micro.StoreFront.API
                             PlanCardPrice = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
                             OriginalPriceVATIncl = (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount) + (_excludedCodesFromVAT.Any(x => x == productCode) ? 0 : (_vATPercent * (service.PlanPrice.TotalCost - service.PlanPrice.DiscountAmount))),
                             FeatureAttributes = LP.WSC.Core.General.TransformFeatures.ParseFeatureAttribute(service.PlanPrice.FeatureAttributes)
+                        };
 
-                        });
+                        preDefinedBundle.CommitmentInDays = preDefinedBundle.FeatureAttributes?.FirstOrDefault(x => x.Type == "BundleCommitmentInDays")?.List?.FirstOrDefault()?.Value;
+
+                        getPreDefinedBundlesResponse.Add(preDefinedBundle);
                     }
                 }
 

@@ -77,6 +77,9 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public string PackTag { get; set; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]
+        public string CommitmentInDays { set; get; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
         public List<FeatureAttribute> FeatureAttributes { get; set; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         [DataMember]

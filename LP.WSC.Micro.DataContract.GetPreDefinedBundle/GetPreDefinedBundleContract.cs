@@ -451,6 +451,9 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public string PackTag { get; set; }
         [DataMember]
         public int ProductCode { set; get; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [DataMember]
+        public string CommitmentInDays { set; get; }
         [DataMember]
         public string HighlightService { get; set; }
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
